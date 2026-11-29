@@ -92,7 +92,7 @@ const TH = {
   stableStepMs: 200,
   stableRounds: 3,
   maxStableMs: 3000,
-  pageTimeoutMs: 25000,
+  pageTimeoutMs: 40000, // W1367：25000→40000（CI 瞬时慢页余量·判定强度不变·真失败仍红）
   navTimeoutMs: 20000,
   selectorTimeoutMs: 6000,
 };
@@ -429,6 +429,17 @@ function staticJsonTargets(relPath) {
 }
 
 // ---------------- 单页探针 ----------------
+/**
+ * W1367：探针错误是否属「瞬态可重试」。
+ *
+ * 只认**超时类**（probe-timeout / timeout）：CI 上偶发慢页会被单页硬超时打断，
+ * 经 fail-closed 语义放大成整槽红（历史实证：第 43 门禁偶发 6 页 probe_error 判红）。
+ * 真缺陷（pageerror / console-error）**不重试**——重试只为吸收瞬时抖动，不掩盖真问题。
+ */
+function isTransientProbeError(msg) {
+  return /probe-timeout|timeout/i.test(String(msg || ''));
+}
+
 async function probePage(browser, relPath, cfg) {
   const abs = path.join(ROOT, relPath);
   const timing = { start: nowMs() };
@@ -889,7 +900,8 @@ function judgeProbe(probe, thresholds) {
     const fail = makeVerdict('fail', 'probe-error', probe.probeError);
     verdicts.PROBE = fail;
     for (const item of CRITERIA) verdicts[item] = fail;
-    return { page: probe.page, family: probe.family || 'unknown', verdicts };
+    // W1367：透传 probeRetried（重试后仍失败 ⇒ 汇总行标注「重试后仍失败」）
+    return { page: probe.page, family: probe.family || 'unknown', verdicts, probeRetried: probe.probeRetried };
   }
 
   const stability = probe.stability || {};
@@ -1047,6 +1059,22 @@ async function runProbes(pages, cfg) {
     let p;
     try {
       p = await probePage(browser, relPath, cfg);
+      if (p && p.probeError && isTransientProbeError(p.probeError)) {
+        // W1367 抗抖动：瞬态超时**整页重试一次**（判定强度不降级——重试仍失败照记 probe_error）
+        let p2 = null;
+        try {
+          p2 = await probePage(browser, relPath, cfg);
+        } catch (e2) {
+          p2 = { probeError: String((e2 && e2.message) || e2).slice(0, 200) };
+        }
+        p.probeRetried = 1;
+        if (p2 && !p2.probeError) {
+          p2.probeRetried = 1;
+          p = p2;
+        } else if (p2 && p2.probeError) {
+          p.probeError = p2.probeError;
+        }
+      }
     } catch (e) {
       p = {
         page: relPath,
@@ -1200,7 +1228,12 @@ function printSummary(judged, cmp, cfg, elapsed, mode) {
   for (const r of (cmp ? cmp.newFail : []).slice(0, 40)) {
     console.log(`FAIL ${r.page} :: ${r.item} ${r.cur} (${r.kind}) ${r.measured}`);
   }
-  if (probeErr.length) console.log('probe_error 页：' + probeErr.map((j) => j.page).join(', '));
+  if (probeErr.length) {
+    // W1367：失败页名与「重试后仍失败」标记同列一行（verify 第 43 槽回显 stdout 末 6 行⇒ 可被 CI 日志取到）
+    const names = probeErr.map((j) => j.page + (j.probeRetried ? '(重试后仍失败)' : ''));
+    const shown = names.slice(0, 30);
+    console.log('probe_error 页：' + shown.join(', ') + (names.length > shown.length ? ` …共 ${names.length} 页` : ''));
+  }
   console.log(gateSummaryLine(GATE_NAME, nFail));
   return nFail; // W1155（深度审计 #12）：把含覆盖缺口的总 FAIL 数交回 main 供退出码判定
 }
@@ -1315,6 +1348,19 @@ function buildSelfTestCases() {
       expectNa: ['V4'],
       expectExit: 0,
     },
+    {
+      // W1367：瞬态判定锁——超时类可重试，真缺陷（pageerror/console-error）不重试
+      name: 'T13 瞬态判定：仅超时类可重试（真缺陷不重试）',
+      probes: [makeProbe()],
+      baseline: [],
+      expectNoFail: true,
+      expectTransient: [
+        ['probe-timeout 40000ms', true],
+        ['Timeout 25000ms exceeded', true],
+        ['pageerror: TypeError: x is not a function', false],
+        ['console-error: boom', false],
+      ],
+    },
   ];
 }
 
@@ -1350,6 +1396,14 @@ function runSelfTest() {
       if (bad.length || judged[0].verdicts.PROBE.status !== 'ok') {
         ok = false;
         detail.push('期望全 ok 实为 ' + bad.concat(judged[0].verdicts.PROBE.status !== 'ok' ? ['PROBE'] : []).join(','));
+      }
+    }
+    // W1367：瞬态判定断言（超时类 ⇒ 可重试；真缺陷 ⇒ 不重试）
+    for (const [msg, want] of c.expectTransient || []) {
+      const got = isTransientProbeError(msg);
+      if (got !== want) {
+        ok = false;
+        detail.push(`瞬态判定(${msg}) 期望 ${want} 实为 ${got}`);
       }
     }
     if (c.expectExit !== undefined && cmp.exit !== c.expectExit) {

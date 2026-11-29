@@ -1,3 +1,17 @@
+### W1367（2026-11-29）：第 43 门禁抗抖动与诊断明细 + release 批次号截断修复
+
+**本批要点**（W1367 第 43 门禁抗抖动与诊断明细 + release 批次号截断修复批）：
+
+> - **触发事件**：W1366 推送后 CI 首跑「第 43 门禁 可视化数据断言：6 FAIL」判红，**重跑即绿**；本地同提交态实跑 0 FAIL（228 页 · probe_error 0 页）⇒ 判定为 CI 端偶发 flaky，而非代码缺陷。
+> - **根因（三处）**：① 第 43 门禁 **fail-closed**——任何页面探针异常/超时即整页记 FAIL，叠加单页硬超时 25s ⇒ CI 上偶发慢页被放大成整槽红（6 页 probe_error）；② `verify_delivery.py` 的标准 tail 只回显 **stdout 末 1 行** ⇒ 失败页面名不进 CI 日志，每次 flaky 只能靠重跑定位；③ `.github/workflows/release.yml` 的批次号提取用 `grep -oE 'W[0-9]{3}'` ⇒ 把 `W1366` 截成 **W136**，每次发布的「本版内容批次」都写错。
+> - **修法（三处对齐）**：① `check_chart_values.js` 新增纯函数 `isTransientProbeError`（**只认超时类**，真缺陷不重试）⇒ 超时**整页重试一次**；单页超时 25s→40s；重试标记经 `judgeProbe` 透传到汇总行（标注「重试后仍失败」）。② `verify_delivery.py` 把 `fail_tail` 参数化推广为 **stdoutN**（`stdout4` 向后兼容），第 43 槽设 `stdout6` ⇒ 失败回显带出 probe_error 页与 FAIL 明细行。③ release 提取正则改 `W[0-9]{3,4}`（兼容三/四位数）。
+> - **判定强度不降级（注入式负向证明）**：把单页超时临时压到 1ms 实跑 ⇒ 3 页全部标「(重试后仍失败)」，汇总仍 **18 FAIL / exit 1** ⇒ 重试只吸收瞬时抖动，真失败照红。
+> - **守卫**：新增 `tests/unit/test_w1367_gate_resilience.py` **6 项单测**——脚本内建自检全绿（含新增「T13 瞬态判定」）· 第 43 槽 fail_tail=stdout6 · stdoutN 回显带出明细行 · stdout4 旧口径不变 · release 正则兼容 3/4 位且从真实 CHANGELOG 首段抽到完整四位数 · 重试路径与瞬态判定函数在位。
+> - **过程实测踩坑**：守卫单测首跑 1 红 5 绿——自写的 `_code_lines` 漏了 `f.read()`（把文件对象当字符串用）⇒ 修正后 6 绿。
+> - **验证**：`node scripts/check_chart_values.js --self-test` **13/13 通过** · release 提取实跑得 **W1366**（修前 W136）· 注入漂移下「重试发生 + 判定不降级」双证 · verify 43 槽失败回显带出页面名。
+> - **文件**：`scripts/check_chart_values.js`、`scripts/verify_delivery.py`、`.github/workflows/release.yml`、`tests/unit/test_w1367_gate_resilience.py`、`docs/00-导读/W批次编号对账表.md`（W1367 认领行）、`scripts/output/_w1367_spec.json`。
+
+
 ### W1366（2026-11-29）：pre-push hook 批次号提取与「本批已推笔数」判据绑定修复
 
 **本批要点**（W1366 pre-push hook 批次号提取与「本批已推笔数」判据绑定修复批）：
@@ -939,18 +953,6 @@
 >
 > - **状态**：**根因治本**（非豁免压红）——两处未钉 SHA 是 W1301 的实引入缺陷，本批按「修实例必修根」同批治本；台账写窗顶破（正本 60 行）按判据归档已收官 W1240 腾移，正本留 59 行 + 本批认领行 = 60 行（窗口内），**未放宽任何阈值**。
 
-### W1303（2026-11-22）：西游小游戏三合一与十八款合集入口
-
-**本批要点**（W1303 西游小游戏三合一与十八款合集入口）：
-
-> - **三合一游戏页**：`assets/game/journey-trials.html` + `journey-trials.css` + `js/*.js`（core/main/action/roguelike/cards）。护师西行 Canvas 2D 横版动作，三试三 Boss，另含修罗挑战与无尽循环；八十一难轻 Roguelike，行者选择（悟空/八戒/沙僧）、十二/十八难、途中事件与法宝；卡牌斗法五阵，前四阵随机、二郎神压轴并带天眼通。
-> - **十八款合集入口**：`assets/game/index.html` + `index.css` + `index.js`，收录既有 15 款与本次 3 个独立入口；分类筛选、搜索、排序、随机一款、战绩与最近玩过；支持 `journey-trials.html#action|#rogue|#cards` 深链。
-> - **体验层**：WebAudio 合成音效与静音开关；移动端横屏提示、全屏入口；战绩写入 localStorage；技能效果清单与角色卡技能摘要；所有数据内嵌，file:// 离线可玩，零外域依赖。
-> - **文件**：assets/game/journey-trials.html, assets/game/journey-trials.css, assets/game/js/core.js, assets/game/js/main.js, assets/game/js/action.js, assets/game/js/roguelike.js, assets/game/js/cards.js, assets/game/index.html, assets/game/index.css, assets/game/index.js, scripts/output/_w1303_spec.json。
-> - **验证**：全部 JS `node --check` 通过；Playwright `file://` 桌面与 430×844 移动端实测三模式与合集，控制台 0 错误、无横向溢出；无尽轮次切换、十八难事件触发、五阵随机顺序与行者增益均实测通过。
-> - **落位说明**：按既有 15 款小游戏惯例落在 `assets/game/`，不进 `site/data/` 与站点导航；`assets/game/` 受 `.git/info/exclude` 本地忽略，本批文件以 `git add -f` 入库。
-
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -958,7 +960,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1366），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1367），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

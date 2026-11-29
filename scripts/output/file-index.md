@@ -1,3 +1,23 @@
+## W1367 第 43 门禁抗抖动与诊断明细 + release 批次号截断修复（2026-11-29）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（2 件） | W1367 | 内容批次号提取正则兼容三/四位数（修前把 W1366 截成 W136） |
+| archive/docs/（6 件） | W1367 | 对账表段迁移归档（收官链尾） |
+| docs/00-导读/（2 件） | W1367 | 本批认领行（W1367）+ 收官状态回填 |
+| scripts/（3 件） | W1367 | 第 43 门禁抗抖动：瞬态超时整页重试一次 + 单页超时 25s→40s + 重 |
+| scripts/output/（15 件） | W1367 | 本批 file-index 段（cascade 写入） |
+| site/（3 件） | W1367 | 页脚批次版本行滚动（cascade 写入） |
+| site/data/（2 件） | W1367 | 页脚批次版本行滚动（cascade 写入） |
+| tests/unit/（3 件） | W1367 | 抗抖动与诊断明细守卫单测（6 项·含 stdoutN 回显与 release 正 |
+| CHANGELOG.md | W1367 | 第 43 门禁抗抖动与诊断明细 + release 批次号截断修复批 |
+| HANDOVER.md | W1367 | 里程碑块（cascade 写入） |
+| AGENTS.md | W1367 | 版本脚注滚动（cascade 写入） |
+| README.md | W1367 | 版本脚注滚动（cascade 写入） |
+| STRUCTURE.md | W1367 | 版本脚注滚动（cascade 写入） |
+| CITATION.cff | W1367 | 版本滚动（cascade 写入） |
+| pytest.ini | W1367 | pytest collected 计数实体化刷新（stats 实算） |
+
 ## W1366 pre-push hook 批次号提取与「本批已推笔数」判据绑定修复（2026-11-29）
 
 | 文件 | W | 说明 |
@@ -1366,59 +1386,5 @@
 | site/dukou-engine.html | W1304 | 页脚版本链推进（收官链 versions 步） |
 | scripts/output/_vermilion_solid_cache.json | W1304 | 判据缓存刷新（收官链 refresh 步·已跟踪件） |
 | README.md | W1304 | 版本面跟随（收官链 versions 步） |
-
-## W1303 西游小游戏三合一与十八款合集入口（2026-11-22）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| assets/game/journey-trials.html | W1303 | 三合一游戏页（护师西行/八十一难/卡牌斗法） |
-| assets/game/journey-trials.css | W1303 | 三合一游戏样式与移动端/全屏适配 |
-| assets/game/js/core.js | W1303 | 共享核心、数据加载、音效合成 |
-| assets/game/js/main.js | W1303 | 模式切换、hash 深链、音效开关、引用复制 |
-| assets/game/js/action.js | W1303 | 护师西行 Canvas 动作、修罗与无尽 |
-| assets/game/js/roguelike.js | W1303 | 八十一难、行者/长途/事件/法宝 |
-| assets/game/js/cards.js | W1303 | 卡牌五阵、随机顺序、天眼通、技能说明 |
-| assets/game/index.html | W1303 | 十八款小游戏合集入口 |
-| assets/game/index.css | W1303 | 合集页样式 |
-| assets/game/index.js | W1303 | 合集数据、筛选/搜索/排序/战绩/最近玩过 |
-| assets/game/INDEX.md | W1303 | 目录文件清单刷新（gen_folder_docs） |
-| assets/game/README.md | W1303 | 目录导读刷新（gen_folder_docs） |
-| assets/INDEX.md | W1303 | assets 子目录清单刷新（含 game/） |
-| assets/README.md | W1303 | assets 目录导读刷新 |
-| scripts/output/_w1303_spec.json | W1303 | 本批 spec |
-| CHANGELOG.md | W1303 | 本批段（待 W1302 收官后落段） |
-| HANDOVER.md | W1303 | 里程碑块（待 W1302 收官后落段） |
-| docs/00-导读/W批次编号对账表.md | W1303 | W1303 认领行（待落段） |
-| scripts/output/file-index.md | W1303 | 本批 file-index 段（待 cascade） |
-| scripts/output/stats.json | W1303 | stats 重跑（待收官） |
-| scripts/output/stats-index.md | W1303 | stats 刷新 |
-| scripts/output/stats-changelog.json | W1303 | stats 刷新 |
-| scripts/output/INDEX.md | W1303 | 目录文档刷新（gen_folder_docs） |
-| scripts/output/README.md | W1303 | 目录文档刷新（gen_folder_docs） |
-| scripts/output/tools-inventory.md | W1303 | 工具盘点刷新 |
-| scripts/output/_cascade_files_W1303.txt | W1303 | 级联落盘清单（cascade 生成） |
-| README.md | W1303 | 版本面推进（version_surface） |
-| STRUCTURE.md | W1303 | 版本面推进（version_surface） |
-| CITATION.cff | W1303 | 版本面推进（version_surface） |
-| docs/00-导读/项目说明.md | W1303 | 版本面推进（version_surface） |
-| .github/workflows/README.md | W1303 | 版本面推进（version_surface） |
-| archive/docs/workflows-readme-history.md | W1303 | workflows README 历史归档（version_surface） |
-| archive/docs/AGENTS-ARCHIVE.md | W1303 | AGENTS 脚注滚动归档（cascade 写入） |
-| AGENTS.md | W1303 | 版本脚注滚动（cascade 写入） |
-| site/index.html | W1303 | 页脚批次链滚动（version_surface） |
-| site/data/cross-time-danmaku.html | W1303 | 页脚批次链滚动（version_surface） |
-| site/data/tag-cloud.html | W1303 | 页脚批次链滚动（version_surface） |
-| site/dukou-engine.html | W1303 | 页脚批次链滚动（version_surface） |
-| site/rss.xml | W1303 | RSS 批次链刷新 |
-| docs/INDEX.md | W1303 | docs 索引刷新 |
-| assets/INDEX.md | W1303 | assets 目录索引刷新（含 game/） |
-| assets/README.md | W1303 | assets 目录导读刷新 |
-| site/static/images/INDEX.md | W1303 | 图片目录索引刷新（如触发） |
-| site/static/images/README.md | W1303 | 图片目录导读刷新（如触发） |
-| scripts/output/_vermilion_solid_cache.json | W1303 | 朱砂实底门禁缓存随页脚批次链更新 |
-| scripts/output/_vermilion_solid_report.json | W1303 | 朱砂实底报告刷新 |
-| assets/game/js/INDEX.md | W1303 | js 目录索引刷新（gen_folder_docs） |
-| assets/game/js/README.md | W1303 | js 目录导读刷新（gen_folder_docs） |
-| archive/docs/W批次编号对账表-ARCHIVE.md | W1303 | 台账行窗口归档（如触发） |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

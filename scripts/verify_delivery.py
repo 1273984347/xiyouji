@@ -934,6 +934,7 @@ _STRICT_GATES = [
         marker="---- 第 43 门禁 可视化数据断言：",
         crash_msg="可视化数据断言门禁执行异常（第 43 槽·crash 即拦）: %s",
         fail_msg="可视化数据断言缺口",
+        fail_tail="stdout6",  # W1367：失败回显带出 probe_error 页 / FAIL 明细（可诊断）
         marker_msg="可视化数据断言门禁输出缺汇总行（疑似未真正执行·防静默跳过）：%r",
         ok_msg="可视化数据断言通过（%s）",
         ok_line=-2,
@@ -1599,6 +1600,21 @@ def _run_simple_gate(ctx, gate):
         )
 
 
+def _strict_fail_detail(gate, stdout_lines, stderr_lines):
+    """严格段失败回显明细（W1367：fail_tail 参数化推广为 stdoutN·"stdout4" 向后兼容）。
+
+    标准口径 = stdout 末 1 行 + stderr 末 2 行；"stdoutN" = stdout 末 N 行。
+    第 43 槽用 "stdout6" ⇒ 失败消息带出「probe_error 页 / FAIL 明细」行——此前只回显
+    末 1 行汇总，失败页面名不进 CI 日志 ⇒ 每次 flaky 只能靠重跑定位。
+    """
+    ft = gate.fail_tail if isinstance(gate.fail_tail, str) else ""
+    if ft.startswith("stdout"):
+        n = int(ft[6:]) if ft[6:].isdigit() else 4
+        return " / ".join(stdout_lines[-n:])
+    tail = stdout_lines[-1:] + stderr_lines[-2:]
+    return " / ".join(tail[:6])
+
+
 def _run_strict_gate(ctx, gate):
     """严格委托门禁通用体（W728 重构）：crash 即拦 + 汇总行防静默跳过（W650 四段式）。
 
@@ -1618,11 +1634,7 @@ def _run_strict_gate(ctx, gate):
         ctx.rep.fail(gate.crash_msg % e)
         return
     if r.returncode != 0:
-        if gate.fail_tail == "stdout4":
-            detail = " / ".join(r.stdout.splitlines()[-4:])
-        else:
-            tail = r.stdout.splitlines()[-1:] + r.stderr.splitlines()[-2:]
-            detail = " / ".join(tail[:6])
+        detail = _strict_fail_detail(gate, r.stdout.splitlines(), r.stderr.splitlines())
         ctx.rep.fail("%s（exit %d）：%s" % (gate.fail_msg, r.returncode, detail))
     elif gate.marker not in r.stdout:
         ctx.rep.fail(gate.marker_msg % r.stdout[-160:])

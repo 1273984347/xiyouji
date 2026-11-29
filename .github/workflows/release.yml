@@ -99,7 +99,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          CONTENT_BATCH=$(grep -m1 -oE '^### (v[0-9.]+（[^）]*）：)?W[0-9]{3}' CHANGELOG.md | grep -oE 'W[0-9]{3}' | head -n1)
+          # W1367：批次号位数兼容 3/4 位（旧写法 W[0-9]{3} 把 W1366 截成 W136 ⇒ 发布说明批次号写错）
+          CONTENT_BATCH=$(grep -m1 -oE '^### (v[0-9.]+（[^）]*）：)?W[0-9]{3,4}' CHANGELOG.md | grep -oE 'W[0-9]{3,4}' | head -n1)
           if [ -z "$CONTENT_BATCH" ]; then
             echo "::error::无法从 CHANGELOG.md 首段提取 W### 内容批次号"
             exit 1
