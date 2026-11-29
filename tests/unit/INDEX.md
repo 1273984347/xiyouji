@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（157）
+## 文件（158）
 
 ### Python 脚本
 
@@ -49,6 +49,7 @@
 - `test_check_search_index_fresh.py`
 - `test_ci_repair_apt_mirror.py`
 - `test_ci_sim.py`
+- `test_ci_sim_batch_binding.py`
 - `test_ci_wiring.py`
 - `test_commit_scope.py`
 - `test_cross_line_rewrite.py`

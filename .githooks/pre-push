@@ -5,7 +5,10 @@
 set -uo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
-BATCH="$(git log -1 --format=%s | grep -oE 'W[0-9]{4}' | head -1)"
+# W1366 根修：仓内提交标题的批次号主体是**小写** `w####`（`fix(w1365): …`），
+# 旧写法 `grep -oE 'W[0-9]{4}'` 只认大写 ⇒ batch 恒为空 ⇒ ci_sim 的「本批已推笔数」
+# 判据恒静默恒绿（声明≠落地·铁律 E1）。改为大小写不敏感 + 规范大写。
+BATCH="$(git log -1 --format=%s | grep -oiE 'w[0-9]{4}' | head -1 | tr '[:lower:]' '[:upper:]')"
 echo "[pre-push] W1287 推前闸门（本地等价验证·快档）batch=$BATCH"
 if py -3 -c "import sys" >/dev/null 2>&1; then
   py -3 scripts/ci_sim.py --push-gate --fast --batch "$BATCH"

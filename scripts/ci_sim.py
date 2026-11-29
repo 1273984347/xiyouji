@@ -167,12 +167,47 @@ def _unpushed_commits() -> tuple[int, str]:
         n, len(set(wnums)), wnums[0], wnums[-1])
 
 
-def _batch_pushed_count(batch: str) -> tuple[int, str]:
-    """本批已推送的提交数（按 subject 里的 W 号计数）——用于告警「轮数已被放大」。"""
-    p = subprocess.run(["git", "-C", ROOT, "log", "--format=%s", "-n", "40"],
-                       capture_output=True, text=True, encoding="utf-8", errors="replace")
-    n = sum(1 for ln in (p.stdout or "").splitlines() if batch and batch in ln)
-    return n, ("本批已推送提交数=%d" % n)
+_BATCH_RE = re.compile(r"[Ww](\d{4})")
+
+
+def _extract_batch(subject: str) -> str:
+    """从提交标题提取批次号并规范为 `W####`（大小写不敏感）。
+
+    W1366 根修：仓内提交标题的批次号主体是**小写** `w####`（`fix(w1365): …`），
+    旧 hook 用 `grep -oE 'W[0-9]{4}'` 只认大写 ⇒ batch 恒为空 ⇒
+    「本批已推笔数」判据恒静默恒绿（声明≠落地·铁律 E1）。
+    """
+    m = _BATCH_RE.search(subject or "")
+    return ("W" + m.group(1)) if m else ""
+
+
+def _count_batch_subjects(subjects: list, batch: str) -> int:
+    """统计标题列表中属于该批的笔数（大小写不敏感）。
+
+    纯函数：单测注入标题列表即可测，不依赖 `git log -n 40` 窗口内容
+    （窗口随提交滚动老化 ⇒ 依赖它的测试必然腐坏）。
+    """
+    if not batch:
+        return 0
+    key = batch.lower()
+    return sum(1 for s in subjects if key in s.lower())
+
+
+def _batch_pushed_count(batch: str, subjects: list | None = None) -> tuple[int, int, str]:
+    """本批已推送的提交数（按 subject 里的 W 号计数）——用于告警「轮数已被放大」。
+
+    返回 (rc, n, msg)：rc=1 ⇒ 「统计不可用」（批次号解析不出 ⇒ fail closed，
+    不静默当 0 放行·W1366）；batch 传空时用 HEAD 标题兜底提取，显式值优先。
+    """
+    if subjects is None:
+        p = subprocess.run(["git", "-C", ROOT, "log", "--format=%s", "-n", "40"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        subjects = (p.stdout or "").splitlines()
+    key = batch or _extract_batch(subjects[0] if subjects else "")
+    if not key:
+        return 1, 0, "本批已推送提交数=未统计（提交标题未含 W 号·判据不可用）"
+    n = _count_batch_subjects(subjects, key)
+    return 0, n, ("本批已推送提交数=%d（batch=%s）" % (n, key))
 
 
 def _run(cmd: str, cwd: str) -> tuple[int, str]:
@@ -240,10 +275,9 @@ def main() -> int:
             elif tmpl == "__UNPUSHED__":
                 rc, out = _unpushed_commits()
             elif tmpl == "__BATCHCOUNT__":
-                n, msg = _batch_pushed_count(args.batch)
+                rc, n, msg = _batch_pushed_count(args.batch)
                 out = msg + ("　⇒ 告警：本批已推多笔 ⇒ CI 轮数被放大，后续批次须合并推送"
                              if n >= 2 else "")
-                rc = 0
             else:
                 cmd = tmpl.format(py=_py(), root=wt, nodepath=_node_path())
                 rc, out = _run(cmd, wt)

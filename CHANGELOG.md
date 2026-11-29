@@ -1,3 +1,16 @@
+### W1366（2026-11-29）：pre-push hook 批次号提取与「本批已推笔数」判据绑定修复
+
+**本批要点**（W1366 pre-push hook 批次号提取与「本批已推笔数」判据绑定修复批）：
+
+> - **根因（三层·可复算取证）**：① `.githooks/pre-push` 用 `grep -oE "W[0-9]{4}"` 提取批次号，**只认大写 W**，而仓内提交标题的批次号主体是**小写** `w####`（`fix(w1365): …`）⇒ 提取恒为空；② `_batch_pushed_count` 的匹配是 `batch in ln`（**大小写敏感子串**）⇒ 即便显式传大写 `W1363` 也只误匹配到 1 笔（该批实际 6 笔）；③ batch 为空时短路 ⇒ n=0 ⇒ 判据**恒静默恒绿**（声明≠落地·铁律 E1）。
+> - **取证（改前·可复算）**：`W1363`→n=1（不告警·阈值 n≥2）；`w1363`→n=6（告警）；`''`→n=0（静默 PASS）。Git Bash 实跑：旧写法在真实 HEAD 标题 `fix(w1365): …` 上提取为空，新写法得 `W1365`。
+> - **修法（三处对齐）**：① hook 提取改 `grep -oiE "w[0-9]{4}" | tr "[:lower:]" "[:upper:]"`（大小写不敏感 + 规范大写）；② `ci_sim.py` 抽纯函数 `_extract_batch` 与 `_count_batch_subjects`（匹配改大小写不敏感），`_batch_pushed_count` 支持**注入标题列表**（单测不依赖会滚动的 `git log -n 40` 窗口）；③ 批次号解析不出时**判红**（fail closed·不静默当 0），batch 传空时用 HEAD 标题兜底提取、显式值优先。
+> - **守卫（教训转机器判据）**：新增 `tests/unit/test_ci_sim_batch_binding.py` **10 项单测**——提取四形态、匹配大小写不敏感、空 batch 判红、HEAD 兜底提取、注入式计数，以及「hook 提取命令必须带 `-i`」的**可执行行**断言。
+> - **过程实测踩坑**：守卫断言若做**全文匹配**，注释里为教学保留的旧写法会被误判为残留 ⇒ 断言只认**可执行行**（既有口径）——首轮单测因此 1 红 9 绿，修正后 10 绿。
+> - **验证**：改后 `W1363`→n=6（触发告警）、`w1363`→n=6、空 batch→兜底 `W1365` n=3；Git Bash 四种 subject 实跑通过；`pre_push_gate.py` 真全量绿。
+> - **文件**：`.githooks/pre-push`、`scripts/ci_sim.py`、`tests/unit/test_ci_sim_batch_binding.py`、`docs/00-导读/W批次编号对账表.md`（W1366 认领行 + 收官回填）、`scripts/output/_w1366_spec.json`。
+
+
 ### W1365（2026-11-28）：热力图暗色态色阶不可见修复（10 页·ZH/EN 各 5）
 
 **本批要点**（W1365 热力图暗色态色阶不可见修复批）：
@@ -938,20 +951,6 @@
 > - **落位说明**：按既有 15 款小游戏惯例落在 `assets/game/`，不进 `site/data/` 与站点导航；`assets/game/` 受 `.git/info/exclude` 本地忽略，本批文件以 `git add -f` 入库。
 
 
-### W1302（2026-11-22）：hero-batch 绢本源件入站 (8 张 webp 1920×1078 → site/static/images/silk-src/ · 哈希+目视双证甄别)
-
-> **来源**：用户 2026-11-22 指令「先把 hero-batch 素材入仓」⇒ 立项 W1302（hero-batch 绢本源件入站批）。
->
-> - **取证**：hero-batch = W1253–W1258「丝路 hero / OG 接缝修法」工作区（CHANGELOG 段与文件 mtime 11-16 吻合）；**66 张图逐张 MD5 复扫 = 2 HIT / 64 MISS**，2 处 HIT 即 `og-03-v5E` == 站内 `og-silk-hero-03-ye-talin.webp`、`og-12-v5G` == 站内 `og-silk-hero-12-jinghu.webp` ⇒ **成品已在校验命中**；**目视核验**：`asset-dark/light-*.png` 实为 **2000×1174 的「4 场景 2×2 整批拼版」**（非单张资产）、`review/trim-review-*.png` 为 2400×1356 全批总览 ⇒ 38 张属评审对照证据；`backup-v1/` 8 组 1920×1078 绢本场景（白骨精 / 山阳行路等）经目视与站内 `og-silk-hero-04/08/10`（另一组山水构图）**内容不同** ⇒ 站内缺失组。
->
-> - **施工**：8 张高分辨率 webp（3.61 MB）移入 `site/static/images/silk-src/`（同卷 rename·体积逐一吻合）；**用户裁决范围**：仅 webp 入站，JPG 原图（8 张 52.78 MB）不入库；台账认领行 + `preflight_check` **PASS**（首次 FAIL：台账正本 61 段 > 60 窗口 ⇒ 按判据跑 `archive_ledger_rows.py --apply` 迁出已收官 W1238–W1239 两行腾窗 ⇒ 正本留 59 行 ⇒ 复跑 PASS，**未放宽任何判据**）。
->
-> - **文件**：STRUCTURE.md, docs/11-方案报告/设计与架构方案/系统架构方案-分层模块与部署-2026-10-20.md, docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md, site/static/images/silk-src/silk-hero-04-baigu-furen.webp, site/static/images/silk-src/silk-hero-05-huoyanshan-yaowang.webp, site/static/images/silk-src/silk-hero-06-heifengshan.webp, site/static/images/silk-src/silk-hero-07-dumu-qiao.webp, site/static/images/silk-src/silk-hero-08-shanye-xinglu.webp, site/static/images/silk-src/silk-hero-09-wukong-tanyu.webp, site/static/images/silk-src/silk-hero-10-jingubang.webp, site/static/images/silk-src/silk-hero-11-fabao-sanjian.webp, site/static/images/INDEX.md, site/static/images/silk-src/INDEX.md, docs/11-方案报告/计划方案/T135-任务计划执行与经验沉淀报告-2026-11-22.md, docs/11-方案报告/README.md, HANDOVER.md, docs/00-导读/W批次编号对账表.md, archive/docs/W批次编号对账表-ARCHIVE.md, CHANGELOG.md, docs/INDEX.md, scripts/output/_w1302_spec.json, scripts/output/_cascade_files_W1302.txt, scripts/output/file-index.md, scripts/output/stats.json, scripts/output/stats-index.md, scripts/output/stats-changelog.json, scripts/output/tools-inventory.md, scripts/output/INDEX.md, scripts/output/README.md, site/data/search-index-zh.js, site/en/search-index-en.js, site/sitemap.xml
->
-> - **验证**：8 张落位核对体积逐一吻合（538.7 / 397.4 / 576.9 / 379.7 / 553.5 / 456.8 / 312.7 / 479.8 KB）· `git status` 新增路径仅 `site/static/images/silk-src/`（未触任何既有页面/脚本）· 哈希复扫与目视结论互相印证 · 全量门禁 0 FAIL。
->
-> - **状态**：**素材唯一副本已保住并入公开仓**；本批同时**纠正了上一轮评估的过宽表述**——「hero-batch 含未入仓唯一成品」实为「成品已在校验命中，缺的是源件组」；其余 38 张评审拼版 + 18 张迭代版 + 8 张 JPG 原图按用户裁决不入库（留 tmpe 待清理）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -959,7 +958,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1365），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1366），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

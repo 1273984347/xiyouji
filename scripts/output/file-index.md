@@ -1,3 +1,24 @@
+## W1366 pre-push hook 批次号提取与「本批已推笔数」判据绑定修复（2026-11-29）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .githooks/（1 件） | W1366 | pre-push 闸门批次号提取改大小写不敏感 + 规范大写（W1366 根修） |
+| .github/workflows/（1 件） | W1366 | 版本滚动（cascade 写入） |
+| archive/docs/（6 件） | W1366 | 对账表段迁移归档（收官链尾） |
+| docs/00-导读/（2 件） | W1366 | 本批认领行（W1366）+ 收官状态回填 |
+| scripts/（2 件） | W1366 | 「本批已推笔数」判据：抽纯函数 + 匹配大小写不敏感 + 空 batch 判红（ |
+| scripts/output/（14 件） | W1366 | 本批 file-index 段（cascade 写入） |
+| site/（3 件） | W1366 | 页脚批次版本行滚动（cascade 写入） |
+| site/data/（2 件） | W1366 | 页脚批次版本行滚动（cascade 写入） |
+| tests/unit/（3 件） | W1366 | 批次号绑定守卫单测（10 项·含注入式计数与 fail-closed 负样本） |
+| CHANGELOG.md | W1366 | pre-push hook 批次号提取与判据绑定修复批 |
+| HANDOVER.md | W1366 | 里程碑块（cascade 写入） |
+| AGENTS.md | W1366 | 版本脚注滚动（cascade 写入） |
+| README.md | W1366 | 版本脚注滚动（cascade 写入） |
+| STRUCTURE.md | W1366 | 版本脚注滚动（cascade 写入） |
+| CITATION.cff | W1366 | 版本滚动（cascade 写入） |
+| pytest.ini | W1366 | pytest collected 计数实体化刷新（1997→2007·stats 实算） |
+
 ## W1365 热力图暗色态色阶不可见修复（2026-11-28）
 
 | 文件 | W | 说明 |
@@ -1399,41 +1420,5 @@
 | assets/game/js/INDEX.md | W1303 | js 目录索引刷新（gen_folder_docs） |
 | assets/game/js/README.md | W1303 | js 目录导读刷新（gen_folder_docs） |
 | archive/docs/W批次编号对账表-ARCHIVE.md | W1303 | 台账行窗口归档（如触发） |
-
-## W1302 hero-batch 绢本源件入站 (8 张 webp 1920×1078 → site/static/images/silk-src/ · 哈希+目视双证甄别)（2026-11-22）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| CHANGELOG.md | W1302 | 本批改动（收官链级联/规范面产物） |
-| HANDOVER.md | W1302 | 本批改动（收官链级联/规范面产物） |
-| archive/docs/W批次编号对账表-ARCHIVE.md | W1302 | 台账历史行迁出（写窗腾移·W1238-W1239） |
-| docs/00-导读/W批次编号对账表.md | W1302 | 本批改动（收官链级联/规范面产物） |
-| docs/11-方案报告/README.md | W1302 | 本批改动（收官链级联/规范面产物） |
-| docs/11-方案报告/计划方案/T135-任务计划执行与经验沉淀报告-2026-11-22.md | W1302 | 本批改动（收官链级联/规范面产物） |
-| docs/INDEX.md | W1302 | 目录件重建（收官链 index 步） |
-| scripts/output/INDEX.md | W1302 | 目录件重建（收官链 refresh 步） |
-| scripts/output/README.md | W1302 | 目录件重建（收官链 refresh 步） |
-| scripts/output/_cascade_files_W1302.txt | W1302 | 级联件清单（收官链 cascade） |
-| scripts/output/_w1302_spec.json | W1302 | 本批 spec |
-| scripts/output/file-index.md | W1302 | 文件索引台面（收官链 index 步） |
-| scripts/output/stats-changelog.json | W1302 | 统计变更史追加 |
-| scripts/output/stats-index.md | W1302 | 统计索引刷新 |
-| scripts/output/stats.json | W1302 | 统计计数链刷新 |
-| scripts/output/tools-inventory.md | W1302 | 工具清单刷新（收官链 refresh 步） |
-| site/data/search-index-zh.js | W1302 | 搜索索引重建（收官链 index 步） |
-| site/en/search-index-en.js | W1302 | 搜索索引重建（收官链 index 步） |
-| site/static/images/INDEX.md | W1302 | 目录件重建（收官链 refresh 步） |
-| site/static/images/silk-src/INDEX.md | W1302 | 目录件重建（收官链 refresh 步） |
-| site/static/images/silk-src/silk-hero-04-baigu-furen.webp | W1302 | 丝路绢本源件入站（1920×1078·站内缺失组） |
-| site/static/images/silk-src/silk-hero-05-huoyanshan-yaowang.webp | W1302 | 丝路绢本源件入站（1920×1078·站内缺失组） |
-| site/static/images/silk-src/silk-hero-06-heifengshan.webp | W1302 | 丝路绢本源件入站（1920×1078·站内缺失组） |
-| site/static/images/silk-src/silk-hero-07-dumu-qiao.webp | W1302 | 丝路绢本源件入站（1920×1078·站内缺失组） |
-| site/static/images/silk-src/silk-hero-08-shanye-xinglu.webp | W1302 | 丝路绢本源件入站（1920×1078·站内缺失组） |
-| site/static/images/silk-src/silk-hero-09-wukong-tanyu.webp | W1302 | 丝路绢本源件入站（1920×1078·站内缺失组） |
-| site/static/images/silk-src/silk-hero-10-jingubang.webp | W1302 | 丝路绢本源件入站（1920×1078·站内缺失组） |
-| site/static/images/silk-src/silk-hero-11-fabao-sanjian.webp | W1302 | 丝路绢本源件入站（1920×1078·站内缺失组） |
-| STRUCTURE.md | W1302 | 报告数标记面跟随（248→249·本批报告入库） |
-| docs/11-方案报告/设计与架构方案/系统架构方案-分层模块与部署-2026-10-20.md | W1302 | 报告数标记面跟随（248→249·本批报告入库） |
-| docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md | W1302 | 报告数标记面跟随（248→249·本批报告入库） |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。
