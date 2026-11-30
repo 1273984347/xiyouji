@@ -25,6 +25,28 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1315（2026-11-24）：门禁链共享知识下沉（8 模块依赖环清零 + 体积窗兜底字面量清除）
+
+> **来源**：用户 2026-11-24 指令「先跑批一，把 R5 双下沉和 R3 兜底字面量清理掉」＋同日续令「继续处理 R1 和 T5」——对象为 brooks-lint 健康检查（综合 94/100）确认的四条发现（R5 依赖环 / R3 常量副本 / R1 巨函数 / T5 空体测试）。
+>
+> - **根因（入口模块兼职共享库）**：同一决策分散住在三个 CLI 入口——常量链 `MAX_DOC_BYTES` / `LEDGER_WINDOW` 在 batch_closeout 顶层、`check_footnote_shape` 在 check_doc_size_budget、账本链 `ROOT` / `LEDGER` / `ARCHIVE_LEDGER` / `parse_ledger` 在 preflight_check ⇒ 消费方只能反向 import 入口，形成 `batch_cascade → check_doc_size_budget → batch_closeout → backfill_changelog → batch_cascade` 与 `preflight_check ↔ check_audit_trigger / check_backlog_review` 的 8 模块强连通分量。
+>
+> - **修法（双下沉·位置迁移非语义改写）**：`scripts/utils/gate_common.py` 新增治理文档共享段——`MAX_DOC_BYTES`(262144) / `LEDGER_WINDOW`(60) / `LEDGER_REL` / `ARCHIVE_LEDGER_REL` / `parse_ledger`（含 `_locate_status_idx` / `_locate_status` / `_split_touches` / `_locate_touches`）/ `check_footnote_shape`（含 `footnote_tail_shape_ok` 与两条尾句正则）。batch_closeout、check_doc_size_budget、check_audit_trigger、check_backlog_review、check_pitfalls_split、batch_cascade 改为向下引用；preflight_check 保留同名再导出面（测试与旧消费方零改动）。
+>
+> - **R3 兜底字面量清除**：check_pitfalls_split 的 `except → MAX_DOC_BYTES = 262144` 删除（导入失败即抛错）；check_doc_size_budget 的 `_SAME_SOURCE_ERR` fail-closed 分支与 `MAX_DOC_BYTES if MAX_DOC_BYTES else 262144` 三元同步删除——共享层导入失败在模块加载即抛，fail-fast 强于原静默降级。
+>
+> - **R1 认知负担治理**：`check_doc_sync.run_self_test` 361 行 → 21 行（39 个用例迁为模块级 `_SELFTEST_CASES` 数据表 + `_selftest_case` 条目工厂，用例文案/顺序/断言前缀逐字保留）；`check_pitfalls_split.evaluate` 233 行 → 33 行编排器，C1-C7 各拆独立判据函数（最长 44 行；C5 指针分支再抽 `_c5_check_pointer`），判据文案与输出数字逐项不变。
+>
+> - **T5 空体测试改真断言**：`test_kpi_17_dimensions_documented` 原只有 docstring、恒绿 ⇒ 改为断言 `dimensions` 16 条且 `W191` 不在数组内（17 = 16 数据维度 + W191 专题口径）；W191 若入数组即红，杜绝 KPI 口径静默漂移。
+>
+> - **验证**：scripts 依赖图 SCC 8 → 0（全仓脚本级 Tarjan 复算）；定向单测 135 passed（preflight_check / preflight_touches / four_digit_wnum / doc_size_budget / agents_tail_anchor / w1120 / pitfalls_split / audit_trigger / w1102）；三个门禁 `--self-test` 全过（doc-sync 39/39）；全量单测 1632 passed / 4 skipped（212.3s）+ 根级测试 251 passed；pitfalls 门禁 C1-C7 实盘输出逐项与改前一致（C4 281/281 · C5 263/12/278/0/16/0/0）；ruff 全过。
+>
+> - **连带发现（不在本批修·留待裁决）**：`tests/unit/test_w1102_batch_closeout.py::test_main_executes_steps_in_declared_order` 调 `bc.main()` 时只 mock 了 `bc.run`，而 `_run_backfill_prev_hash` 走 `_sp.run` 直连子进程 ⇒ 单测会真实回填本仓台账 hash（本批工作树中 W1312/W1314 的 hash 即由此产生）。属测试隔离缺陷，与本批改动无关。
+>
+> - **文件**：.github/workflows/README.md, CHANGELOG.md, CITATION.cff, HANDOVER.md, README.md, STRUCTURE.md, archive/docs/W批次编号对账表-ARCHIVE.md, docs/00-导读/W批次编号对账表.md, docs/00-导读/项目说明.md, scripts/batch_cascade.py, scripts/batch_closeout.py, scripts/check_audit_trigger.py, scripts/check_backlog_review.py, scripts/check_doc_size_budget.py, scripts/check_doc_sync.py, scripts/check_pitfalls_split.py, scripts/preflight_check.py, scripts/output/file-index.md, scripts/utils/gate_common.py, site/rss.xml, tests/test_narratology_data.py
+>
+> - **状态**：8 模块环清零 · 巨函数降至 ≤44 行 · 空体测试转真断言 · 判据零放宽（位置迁移/结构拆分/测试补断言；常量值、门禁文案与退出码逐字不变）。
+
 ### W1314（2026-11-24）：交接文档结构断言判据校正（尾链取行 + 四段骨架·两条存量假阳性清零）
 
 > **来源**：用户 2026-11-24 指令「先不推送，帮我裁决那两个遗留的假阳性问题」——对象为 W1312/W1313 收官链连续报出的两条 SELF-CHECK 告警。

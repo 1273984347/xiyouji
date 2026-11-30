@@ -16,7 +16,7 @@
   "slim_copy": "工作树 3.6G，全拷无必要：只拷文本件（.md/.py/.js/.json/.html/.css/.yml/.txt…）≈6344 文件/185MB、30 秒；命令见 docs/agent/gates.md「判据变异测试台」节",
   "runner": "`.js` 门禁用 node 启动（W1376 根修：原实现一律 python ⇒ Python 解析 JS 必报错，构成假阳性）"
  },
- "_status": "verified 2026-12-01（W1376 建 12 条 · W1377 增 8 条 · W1378 增 4 条含造索引态/新建文件）：全部在 git worktree 实跑；判红 20 条、负对照 4 条保持绿。覆盖率 20/113，其余 93 个未验证（清单见 .workbuddy/reports/mutation-backlog-2026-12-01.md）。",
+ "_status": "verified 2026-12-01（W1376 建 12 · W1377 增 8 · W1378 增 4 · W1379 增 8）：全部在 git worktree 实跑；判红 28 条、负对照 4 条保持绿。覆盖率 28/113（24.8%）；剩余未覆盖清单与阻断原因见 .workbuddy/reports/mutation-backlog-2026-12-01.md。",
  "specs": [
   {
    "id": "MUT-001",
@@ -446,6 +446,142 @@
    "expect": "FAIL",
    "expect_marker": "无 tooltip 可查细节",
    "note": "新建一个含图页但图元无 tooltip 绑定、且缺数据来源/结论段。风险：图表对读者是黑箱——看得到形状、查不到数值与出处（这是可视化页最常见的实质性缺陷）。"
+  },
+  {
+   "id": "MUT-025",
+   "slot": 64,
+   "section": "移动视口",
+   "script": "scripts/check_mobile_viewport.py",
+   "mutations": [
+    {
+     "type": "replace_text",
+     "target": "site/system.css",
+     "find": "    flex-wrap: wrap;\n    gap: 12px 20px;",
+     "replace": "    gap: 12px 20px;"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "违规 1",
+   "note": "删掉页脚导航的 flex-wrap（A3 契约）。风险：窄屏回退为 nowrap 压缩子项 ⇒ 中文逐字竖排（W1165 实证的视觉事故）。"
+  },
+  {
+   "id": "MUT-026",
+   "slot": 70,
+   "section": "产物服务地址",
+   "script": "scripts/check_no_hardcoded_endpoint.py",
+   "mutations": [
+    {
+     "type": "replace_text",
+     "target": "site/about.html",
+     "find": "</body>",
+     "replace": "<script>const api = 'http://localhost:8080/api';</script></body>"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "回环/内网地址硬编码",
+   "note": "往页面塞一个 localhost 回环地址。风险：站点是 file:// 直开的静态站，回环地址在任何读者机器上都不可达，功能静默失效。"
+  },
+  {
+   "id": "MUT-027",
+   "slot": 52,
+   "section": "仓库布局",
+   "script": "scripts/check_repo_layout.py",
+   "mutations": [
+    {
+     "type": "create_file",
+     "target": "zz_mut_stray.txt",
+     "content": "stray file\n"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "未声明文件",
+   "note": "在仓库根目录新建一个未声明文件。风险：根目录是分类契约的入口，一旦允许随意落地，后续「哪个目录装什么」就失去可执行判据。"
+  },
+  {
+   "id": "MUT-028",
+   "slot": null,
+   "section": "治理契约",
+   "script": "scripts/check_governance_docs.py",
+   "mutations": [
+    {
+     "type": "replace_text",
+     "target": "docs/00-导读/新Agent启动Prompt.md",
+     "find": "【第 3 步 · 结构与历史（深挖时）】",
+     "replace": "【第 9 步 · 结构与历史（深挖时）】"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "治理文档维护契约检查失败",
+   "note": "把启动 Prompt 的第 3 步编号改成第 9 步（五段骨架顺序破坏）。风险：新会话按步执行时跳步/错序，且这种改动肉眼极难发现。"
+  },
+  {
+   "id": "MUT-029",
+   "slot": 79,
+   "section": "回退块保真",
+   "script": "scripts/check_fallback_fidelity.py",
+   "mutations": [
+    {
+     "type": "replace_text",
+     "target": "site/data/chapter-stats.html",
+     "find": "const EMBEDDED_DATA =",
+     "replace": "const EMBEDDED_MOCK ="
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "变量名含 MOCK",
+   "note": "把内嵌真值块改名成 MOCK 形态。风险：回退块用示例数据冒充真值 ⇒ file:// 直开时读者看到的是假数据，且没有任何报错。"
+  },
+  {
+   "id": "MUT-030",
+   "slot": 48,
+   "section": "计划方案合规",
+   "script": "scripts/check_plan_template.py",
+   "args": [
+    "--gate"
+   ],
+   "mutations": [
+    {
+     "type": "create_file",
+     "target": "docs/11-方案报告/计划方案/zz-mut-zero.md",
+     "content": ""
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "0 字节",
+   "note": "在计划目录放一个 0 字节计划件。风险：空壳计划看似「已立项」，实际没有任何判据/验收，等于把待办伪装成方案（W1043 实证）。"
+  },
+  {
+   "id": "MUT-031",
+   "slot": 18,
+   "section": "元信息块",
+   "script": "scripts/check_frontmatter.py",
+   "mutations": [
+    {
+     "type": "create_file",
+     "target": "docs/01-全书逐回解读/zz-mut-nofm.md",
+     "content": "# 变异样本\n\n没有元信息块的正文。\n"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "缺 '> 生成来源：' 行",
+   "note": "新增一篇正文却缺四行血缘/核验元信息。风险：内容无法追溯来源与核验状态，读者无法判断可信度（这是全仓 611 篇存量豁免、新文必须补齐的那条线）。"
+  },
+  {
+   "id": "MUT-032",
+   "slot": null,
+   "section": "设计令牌对账",
+   "script": "scripts/check_design_doc_drift.py",
+   "mutations": [
+    {
+     "type": "replace_text",
+     "target": "site/tokens.css",
+     "find": "--ink:",
+     "replace": "--ink-mut:"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "问题 2",
+   "note": "把 tokens.css 里的 `--ink` 定义改名（声明仍在、定义消失）。风险：设计文档声明的令牌在实现里不存在，样式静默回退——这类漂移没有视觉报错，只有颜色悄悄不对。"
   }
  ]
 }
