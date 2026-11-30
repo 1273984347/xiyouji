@@ -236,4 +236,4 @@
 | W1371 | batch_closeout 的 add 步加「路径截断」fail-closed 守卫 | 8d4e15ac3 | W1371 | **已收官**（8d4e15ac3） | 主会话 2026-12-01（W1371） | scripts/batch_closeout.py |
 | W1372 | 备件批 3 落地（变异测试台 / 提交前风险预判）+ 7 例单测 | a6358dcb1 | W1372 | **已收官**（a6358dcb1） | 主会话 2026-12-01（W1372） | scripts/mutation_lab.py · scripts/risk_precheck.py · scripts/output/mutation-specs.json · tests/unit/test_mutation_lab.py · tests/unit/test_risk_precheck.py |
 | W1373 | S-4 方案 B：生成 scripts/ENTRY-MAP.md 入口分类索引（+ build_entry_map 抽 collect_entries/修 ROOT 层数） + Backlog 对账清偿（52 批点名） | df12cd0da | W1373 | **已收官**（df12cd0da·Backlog 对账已执行·S-4 方案 B 入口分类索引落地·W1320 行形态补正） | 主会话 2026-12-01（W1373） | scripts/ tests/unit |
-| W1374 | 入口索引挂载为门禁（gen_entry_map --check 挂第 45 槽旁·无编号段） | —（待回填） | —（待回填） | **在途** | 主会话 2026-12-01（W1374） | scripts/ docs/ tests/unit |
+| W1374 | 入口索引挂载为门禁（gen_entry_map --check 挂第 45 槽旁·无编号段） | 33f871aff | W1374 | **已收官**（33f871aff·入口索引无编号严格段·挂载首跑即自证有效） | 主会话 2026-12-01（W1374） | scripts/ docs/ tests/unit |
