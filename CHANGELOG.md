@@ -1,3 +1,15 @@
+### W1368（2026-11-30）：对抗审查清偿 + 备件批 1 落地
+
+**本批要点**（W1368 对抗审查清偿 + 备件批 1 落地批）：
+
+> **来源**：AIOps 备件批 1 落地前项目五检被 W1164 硬拦（对抗审查距 W1327 已 40 批 ≥ 20×2）⇒ 按 docs/agent/adversarial-audit-prompt.md 派发 A–G 全仓只读审查，得 P1×1/P2×8/P3×10；本批先修完 A 组 9 项再落地批 1。
+> - **A 组 9 项全修（逐项实测）**：① P1 mutation_lab --apply 原只判 isdir ⇒ 传 `.` 即接受主工作树且改写无还原；改 realpath 三重拒绝 + 写前备份 finally 还原；修此条另抓 2 缺陷（门禁路径与 cwd 重复拼接致 Python exit 2 被误记判红成假 ok、_inside 对盘根 D:// 比较恒假）。② 测试根定位由 parents[3] 改向上搜索，定位失败抛错而非 skip（原迁 tests/unit 后 7 条全 skip 仍显示绿）。③ 测试补 scripts/<name> 字面量锚点满足第 42 槽兼容分支。④ check_refresh_order 补 git 返回码分支 + XY 语义（MM 判违规）。⑤ audit_oneoff 空集不再 return 0 绕过守卫。⑥ apply_batch 改三阶段（预检→复制→暂存），冲突批次零复制。⑦ preflight C1 比集合、C7 改 json 解析预约表。⑧ build_entry_map 优先在版 .githooks。⑨ check_path_form 排除表按目录名逐段判断（--scan archive 806→0）。
+> - **落地三工具**：check_path_form.py（502 文件 0 违规；扫描面守卫 ≥300 防「没扫到」伪装「零违规」）、check_refresh_order.py（未暂存/MM 判违规，git 失败不再当无改动）、audit_oneoff.py（1043 文件 → 190 无引用；空集走守卫）。统一契约：低于阈值 ⇒ 退出码 2 + 不落盘 + 逐项诊断。
+> - **自伤修复**：检查器把自己的 docstring 示例判 P1；P3 Set-Content 规则对 .py 天然误报（该串在非 ps 文件里只能是字符串）⇒ 收窄到 .ps1/.psm1，--scan scripts tests 由 3 违规降为 0。
+> - **第 42 槽**：A-1/A-2 走测试面（4+3 例），A-5 补 test_audit_oneoff.py（2 例）⇒ 0 FAIL；未走豁免（--save-baseline 因 3 个历史脚本未分类而拒绝重建）。
+> - **验证**：pytest 三份单测 9 passed；check_script_coverage 0 FAIL；台账体积窗触发后按门禁指引执行 archive_ledger_rows.py --apply（迁出 W1308-W1309，正本 59 行）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/INDEX.md、scripts/audit_oneoff.py、scripts/check_path_form.py、scripts/check_refresh_order.py、scripts/output/_cascade_files_W1368.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1368_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_audit_oneoff.py、tests/unit/test_check_path_form.py、tests/unit/test_check_refresh_order.py。
+
 ### W1367（2026-11-29）：第 43 门禁抗抖动与诊断明细 + release 批次号截断修复
 
 **本批要点**（W1367 第 43 门禁抗抖动与诊断明细 + release 批次号截断修复批）：
@@ -941,18 +953,6 @@
 >
 > - **状态**：**对抗审查 P0/P1 同批治本完毕**（spec 大小写归一 + 台账 hash 合并口径 + 黏行无损还原 + 报告 6 处声明更正）；**P2 项**（INDEX/README 血缘元信息硬编码日期、spec 越界登记 1 行、changelog_body 文件清单缺版本面件）登记待下一批。
 
-### W1304（2026-11-22）：修 W1301 遗留根因 (actions/cache restore+save 钉 40-hex full SHA·Workflow Lint 红灯治本)
-
-> **来源**：W1301/W1302/W1303 合并推送（`0c926a0aa`）后，远端 **Workflow Lint 红灯**——根因是 W1301 引入的 CI 跨 run 缓存两处 action 引用**未钉 40 位 full SHA**（`actions/cache/restore@v4` · `actions/cache/save@v4`），违反仓内铁律 W663/T4（action 一律钉 40-hex full SHA）。
->
-> - **执行**：两处 `uses:` 改为 `actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830` 与 `actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830`（`actions/cache` v4 tag 指向的 commit SHA·经 GitHub API 实查）；**判据与强度一字未改**，仅把 tag 引用钉成不可变 SHA（与仓内其余 95 条 uses 同口径）。
->
-> - **文件**：.github/workflows/README.md, .github/workflows/ci.yml, AGENTS.md, CHANGELOG.md, CITATION.cff, HANDOVER.md, README.md, STRUCTURE.md, archive/docs/AGENTS-ARCHIVE.md, archive/docs/W批次编号对账表-ARCHIVE.md, archive/docs/workflows-readme-history.md, docs/00-导读/W批次编号对账表.md, docs/00-导读/项目说明.md, scripts/output/INDEX.md, scripts/output/README.md, scripts/output/_cascade_files_W1304.txt, scripts/output/_vermilion_solid_cache.json, scripts/output/_w1266_allrender.json, scripts/output/_w1304_spec.json, scripts/output/chart-legend-render-audit.json, scripts/output/file-index.md, scripts/output/stats.json, scripts/output/svg_text_contrast_graphic_report.json, scripts/output/svg_text_contrast_report.json, scripts/output/tools-inventory.md, site/data/cross-time-danmaku.html, site/data/tag-cloud.html, site/dukou-engine.html, site/index.html, site/rss.xml
->
-> - **验证**：本地 `python scripts/check_action_refs.py` **PASS**（97 条 uses 全为 40 位 full SHA · 去重 16 个 repo/ref · shell 面「不可变引用」形态 PASS）；`ci.yml` **YAML 解析 OK**（12 jobs）；远端 Workflow Lint 由 failure 转绿由本轮 CI 实证。
->
-> - **状态**：**根因治本**（非豁免压红）——两处未钉 SHA 是 W1301 的实引入缺陷，本批按「修实例必修根」同批治本；台账写窗顶破（正本 60 行）按判据归档已收官 W1240 腾移，正本留 59 行 + 本批认领行 = 60 行（窗口内），**未放宽任何阈值**。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -960,7 +960,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1367），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1368），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

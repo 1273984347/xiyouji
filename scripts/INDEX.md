@@ -51,7 +51,7 @@
 - `rag/`
 - `utils/`
 
-## 文件（251）
+## 文件（254）
 
 ### Python 脚本
 
@@ -68,6 +68,7 @@
 - `archive_ledger_rows.py`
 - `archive_segments.py`
 - `archive_tier2.py`
+- `audit_oneoff.py`
 - `audit_repo.py`
 - `backfill_changelog.py`
 - `baseline_snapshot.py`
@@ -157,6 +158,7 @@
 - `check_page_admission.py`
 - `check_page_css_deps.py`
 - `check_parser_anchor_coverage.py`
+- `check_path_form.py`
 - `check_perf_shadow.py`
 - `check_pitfall_id_unique.py`
 - `check_pitfalls_split.py`
@@ -167,6 +169,7 @@
 - `check_public_repo_secrets.py`
 - `check_reader_integrity.py`
 - `check_reader_rss_fresh.py`
+- `check_refresh_order.py`
 - `check_registration_surface.py`
 - `check_repo_layout.py`
 - `check_review_trigger.py`

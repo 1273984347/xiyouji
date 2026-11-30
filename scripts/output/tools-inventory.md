@@ -4,11 +4,11 @@
 > 范围=git 跟踪态顶层 `*.py|*.js|*.mjs`（子目录与 gitignore 本地件不在内）；用途=模块 docstring 首行。
 > 场景化路由（要做什么→用哪个）见 [../README.md](../README.md) 场景速查表。
 
-生成时间：2026-11-29 23:51
+生成时间：2026-11-30 01:49
 
-共 **242** 件（门禁与校验 116 · 批次与登记 12 · 统计与对账 3 · 生成与索引 10 · 运维与临时区 1 · 工具 93 · 一次性（下划线前缀） 7）
+共 **245** 件（门禁与校验 118 · 批次与登记 12 · 统计与对账 3 · 生成与索引 10 · 运维与临时区 1 · 工具 94 · 一次性（下划线前缀） 7）
 
-## 门禁与校验（116）
+## 门禁与校验（118）
 
 | 脚本 | 用途 |
 |:---|:---|
@@ -94,6 +94,7 @@
 | `check_page_admission.py` | check_page_admission.py — 新建页准入门禁（W916 建置·C-W818-01 清偿·静态版）。 |
 | `check_page_css_deps.py` | check_page_css_deps.py — 页面样式表依赖普查（W1273 立·批三归并的硬前置） |
 | `check_parser_anchor_coverage.py` | check_parser_anchor_coverage.py — 解析器锚点覆盖面扫描（W965 沉淀·W964 双虫探针常驻化）。 |
+| `check_path_form.py` | 路径形态机检（R-3）。堵住坑表里出现 155 次的「路径形态」类返工。 |
 | `check_perf_shadow.py` | check_perf_shadow.py — 性能影子槽判据件（W849 建立·verify_delivery 第 47 门禁）。 |
 | `check_pitfall_id_unique.py` | check_pitfall_id_unique.py —— 坑表编号唯一性判据（W1106 建）。 |
 | `check_pitfalls_split.py` | check_pitfalls_split.py —— 坑表六主题拆分结构判据（W1290 拆分的结构守卫）。 |
@@ -104,6 +105,7 @@
 | `check_public_repo_secrets.py` | check_public_repo_secrets.py — 公开仓敏感内容扫描（可复跑防线） |
 | `check_reader_integrity.py` | 第 62 门禁：site/reader 完整性（C1 占位词 / C2 GitHub 链接 / C3 单 h1 / C4 标题唯一）。 |
 | `check_reader_rss_fresh.py` | check_reader_rss_fresh.py — reader 站与 RSS 产物新鲜度门禁（W1232·审计登记「reader/rss  |
+| `check_refresh_order.py` | 生成器产物顺序断言（R-5）。堵住「先 refresh 再 add」这类隐性知识（W1019 实证）。 |
 | `check_registration_surface.py` | check_registration_surface.py — 登记面一致性自检闸（W1116 建） |
 | `check_repo_layout.py` | check_repo_layout.py — 第 52 门禁：仓库布局（W1011 挂槽·用户 2026-10-29「全都做」） |
 | `check_screenshot_gates.js` | check_screenshot_gates.js — 图表/渲染动态门禁（W551 新建，挂 screenshot-review workfl |
@@ -175,7 +177,7 @@
 |:---|:---|
 | `tmpe_tidy.py` | tmpe_tidy.py — tmpe 本地临时区策略化治理工具（W738 起·策略源=tmpe/policy.yml）。 |
 
-## 工具（93）
+## 工具（94）
 
 | 脚本 | 用途 |
 |:---|:---|
@@ -183,6 +185,7 @@
 | `acceptance_snapshot.py` | acceptance_snapshot.py — W496 转正工具：验收数字当批现测速览。 |
 | `agent_start.py` | Agent 开局状态摘要 agent_start（W705 建·W707 加 --task）——把「读文档的负担」转移到系统。 |
 | `agg_entities.py` | agg_entities.py — B-5 聚合器先行（W651 启动·读 100 回 chapter-meta 出 entities 两类） |
+| `audit_oneoff.py` | 一次性产物引用审计（清理前必跑）。回答「这 809 个 _* 文件能不能删」。 |
 | `audit_repo.py` | 全仓深度审计可复用入口（W1149 沉淀）。 |
 | `backfill_changelog.py` | CHANGELOG / file-index 递延段补写器（W842）。 |
 | `baseline_snapshot.py` | baseline_snapshot.py — W464 Phase 3 观测基线快照生成器（入库脚本） |
