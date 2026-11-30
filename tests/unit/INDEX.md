@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（167）
+## 文件（168）
 
 ### Python 脚本
 
@@ -179,6 +179,7 @@
 - `test_w1333_a1_crossref.py`
 - `test_w1335_archive_sharding.py`
 - `test_w1367_gate_resilience.py`
+- `test_w1375_entrymap_step.py`
 - `test_w851_j1_name_audit.py`
 - `test_w851_visual_regression_probe.py`
 

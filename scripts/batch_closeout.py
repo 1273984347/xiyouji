@@ -38,6 +38,7 @@ STEPS = [
     ('stats',      'stats.py --w <批号>'),
     ('versions',   '版本面推进（跨文件字面量·幂等·只引用 version_surface）'),
     ('index',      '搜索索引 + 文档索引（**须在 versions 之后**：版本面推进会改 README/STRUCTURE/项目说明等 docs 条目·索引早于推进则内嵌索引陈旧·W1117 修）'),
+    ('entrymap',   '入口索引重生（gen_entry_map **须在 versions/index 之后**：文档提及面已定稿；产物本步自 add + --check 自校验·W1375）'),
     ('docnums',    '文案数字 ↔ 证据件对表闸（清单驱动·读最终产物·W1116）'),
     ('regsurface', '登记面一致性闸（六项·W1116）'),
     ('csp',        'generate_csp（**csp/cspcheck 仍为末两步**：前面步骤会改内联脚本）'),
@@ -505,6 +506,37 @@ def _run_index():
     return True
 
 
+def _run_entrymap():
+    """entrymap 步（W1375）：重生入口索引并暂存。
+
+    为什么排在这里：`scripts/ENTRY-MAP.md` 的「文档指令」类来自 docs/ 与根级治理文档的
+    `scripts/<name>` 提及面，而 cascade / refresh / stats / versions / index 五步都会改这些文档
+    ⇒ 早于它们生成必留陈旧（W1374 实证：gates.md 加一句提及即让索引过期、门禁判红）。
+    故排在 `index` 之后。
+
+    为什么自 add：`add` 步在链首（生成器按 Git 索引收集须前置），本步产物在其后写出
+    ⇒ 必须自行入暂存，否则 C4-f 判「工作树未提交残留」。
+
+    fail-closed：生成器带产量守卫（脚本数下限 / 门禁注册数 0），非零退出说明扫描面塌了，
+    不能带病提交；`--check` 再核一次，防「生成器跑了但没写到预期路径」。
+    """
+    rc, out = run([sys.executable, 'scripts/gen_entry_map.py'])
+    print('[entrymap] gen_entry_map -> %s' % ('OK' if rc == 0 else 'FAIL'))
+    if rc != 0:
+        print(out.strip()[-400:])
+        return False
+    if not _add_paths(['scripts/ENTRY-MAP.md', 'scripts/output/entry-map.json']):
+        return False
+    rc2, out2 = run([sys.executable, 'scripts/gen_entry_map.py', '--check'])
+    print('[entrymap] --check -> %s' % ('OK' if rc2 == 0 else 'FAIL'))
+    if rc2 != 0:
+        print(out2.strip()[-400:])
+        return False
+    tail = [l for l in out.strip().splitlines() if l]
+    print('[entrymap] PASS 索引已重生并入暂存（%s）' % (tail[-1] if tail else '无输出'))
+    return True
+
+
 def _run_stats(batch):
     """stats 步：实体化计数（缺批号则跳过）。"""
     if not batch:
@@ -892,7 +924,9 @@ def _run_content_stage(a, batch):
     #   此前每批靠人记得重跑）⇒ 此处固化刷新步（自带 add）⇒ 收官后入库产物必然新鲜。
     if not _run_refresh_artifacts(dry=getattr(a, "dry_run", False)):
         return False
-    return _run_index()
+    if not _run_index():
+        return False
+    return _run_entrymap()
 
 
 def _run_finalize(a, batch):

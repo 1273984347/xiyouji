@@ -435,7 +435,6 @@
     "version_surface.py"
    ],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/10-方法论沉淀/幂等守卫与判定口径三类自相矛盾根修.md",
     "docs/10-方法论沉淀/批次交付流水线.md",
     "docs/10-方法论沉淀/改动后影响面扫描.md",
@@ -461,7 +460,8 @@
     "tests/unit/test_w1120_size_threshold_and_rebuild.py",
     "tests/unit/test_w1124_closeout_rebuild.py",
     "tests/unit/test_w1151_closeout_add_chunk.py",
-    "tests/unit/test_w1230_execution_faces.py"
+    "tests/unit/test_w1230_execution_faces.py",
+    "tests/unit/test_w1375_entrymap_step.py"
    ],
    "weak_refs": [
     "check_script_coverage.py",
@@ -751,7 +751,6 @@
     "check_script_coverage.py"
    ],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/agent/adversarial-audit-prompt.md"
    ]
   },
@@ -773,9 +772,7 @@
     "check_script_coverage.py",
     "security_scan.py"
    ],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/check_capacity_budget.py",
@@ -1557,7 +1554,6 @@
     "verify_delivery.py"
    ],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/文档规范.md",
     "docs/10-方法论沉淀/E2文档同步区分历史vs现役.md",
     "docs/agent-guardrails/merge-patch.md",
@@ -2240,9 +2236,7 @@
     "tests/unit/test_pitfalls_split.py"
    ],
    "weak_refs": [],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/check_placeholder_hash_carrier.py",
@@ -3163,6 +3157,7 @@
    "ci": [],
    "hook": [],
    "by_script": [
+    "batch_closeout.py",
     "verify_delivery.py"
    ],
    "make": [],
