@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（168）
+## 文件（169）
 
 ### Python 脚本
 
@@ -79,6 +79,7 @@
 - `test_lint_links_refactor.py`
 - `test_milestone_block_regex.py`
 - `test_mutation_lab.py`
+- `test_mutation_specs.py`
 - `test_new_page.py`
 - `test_obs_sample.py`
 - `test_page_css_deps.py`

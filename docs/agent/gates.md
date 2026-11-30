@@ -273,3 +273,63 @@ localStorage 置主题而样板只认 prefers-color-scheme 媒体查询 ⇒ 「�
 83. **SVG 标签裁切与重叠**（check_chart_label_clipping.py + chart_label_clipping_probe.js·W1266·批二新增）——量测：每个 svg text 的屏幕包围盒 vs **所属 svg 的视窗（元素内容盒）**（UA 默认 `svg:root{overflow:hidden}` ⇒ 真实裁剪线在**内容盒**·非 border box）⇒ 越界 > **1.5px** 判裁切；同容器内两两相交 ≥ **4px²** 且交集/较小者 > **0.30** 判重叠；**窄口径（左+右）与宽口径（四向）双口径并列**（两者都对·差别在判据宽窄·非误差）；svg 视窗宽 < **200px** 不参与；**豁免须显式登记**（`chart-label-clipping-exemptions.txt`·有意裁剪须登记）；**三基准并排输出**（视窗 / border box / viewBox 映射矩形）⇒ 防「基准对照形同虚设」的假对照。基线冻结 + `--strict` + 探针报告缺失或零命中 ⇒ fail-closed。汇总行恒为 `---- 第 83 门禁 SVG 标签裁切与重叠：N FAIL ----`。
 
 84. **归档覆盖（T5/T6）**（check_archive_health.py --gate·W1336·用户 2026-11-27 批准升为阻断）——判据两条：**T5 覆盖完备性**——台账（正本 + 台账归档）里**声明已收官/已闭环/已落地/已推送**的 W 号，必须在 CHANGELOG 正本或 CHANGELOG 家族任一归档卷找到段；行内自述「作废 / 在途 / 待批次落段 / 合并段 / 追记 / 收编 / 占位空号 / 让号」属合法无段；无法自述的历史缺口须在 `archive/docs/ARCHIVE-T5-EXEMPTIONS.md` 登记核实动作与结论（**禁止为让门禁变绿而加行**）；同家族内一号多卷 = 重复 FAIL。**T6 总量**——`archive/docs/` 递归字节合计 ≤ 12MB。口径边界：T1b（tier2 单卷破 1MB）/ T2（归档 scripts 台账对账）/ T3（冷存储标注）仍属报告面不进本槽，避免门禁长期常红。汇总行恒为 `---- 归档覆盖门禁（T5/T6）：N FAIL ----`。卷谱系与真实区间看 `archive/docs/ARCHIVE-MANIFEST.md`（gen_archive_manifest.py --check 对拍）。
+---
+
+## 判据变异测试台（X-3 · W1376 补规格）
+
+> **为什么单列**：门禁的 `--self-test` 只证明「脚本能跑、对已知样例判对」；它不证明「能抓到被注入的缺陷」。只有「往受检对象里注入一个真缺陷 → 门禁必须转红」才算验证过判据。没有规格的门禁，等于**未验证的 oracle**。
+
+**工具**：`scripts/mutation_lab.py`（只读；`--apply` 只在副本里注入，主工作树一律拒绝）
+
+```bash
+# 1 建瘦拷贝（3.6G 全拷无必要，只拷文本件：实测 6345 文件 / 199MB / 27 秒）
+python - <<'PY'
+import os, shutil
+SRC, DST = ".", ".workbuddy/tmp/wt-mut"
+EXTS = {".md", ".py", ".js", ".json", ".html", ".css", ".yml", ".yaml", ".txt", ".cff", ".toml", ".ini"}
+SKIP = {".git", "node_modules", "__pycache__", ".pytest_cache", ".ruff_cache", "tmpe",
+        ".workbuddy", ".venv", "venv", "dist", "build", ".pw-browsers"}
+for dp, dns, fns in os.walk(SRC):
+    rel = os.path.relpath(dp, SRC).replace("\\", "/")
+    dns[:] = [d for d in dns if d not in SKIP]
+    if rel.startswith("scripts/output"):
+        continue
+    for fn in fns:
+        if os.path.splitext(fn)[1].lower() in EXTS:
+            s, d = os.path.join(dp, fn), os.path.join(DST, rel, fn)
+            os.makedirs(os.path.dirname(d), exist_ok=True)
+            shutil.copy2(s, d)
+PY
+
+# 2 副本必须是**独立 git 仓库**并有一次基线提交
+#    —— check_pitfall_id_unique 用 git 差分识别「新增条目」：无基线时重号只能降级为 NOTE（会漏判）
+cd .workbuddy/tmp/wt-mut && git init -q . && git add -A && git commit -qm baseline
+
+# 3 跑全部规格（.js 门禁由 node 启动·W1376 根修）
+cd - && py -3 scripts/mutation_lab.py --apply --worktree .workbuddy/tmp/wt-mut
+```
+
+**规格现状（`scripts/output/mutation-specs.json`）**：**12 条 · 覆盖 10/113 门禁（8.8%）**。
+
+| 规格 | 门禁 | 注入的缺陷 | 期望 |
+|---|---|---|---|
+| MUT-001 | 第 54 槽 坑表编号唯一 | 新增条目改成既有 E-297（重号） | 红·`撞既有编号` |
+| MUT-002 | 第 32 槽 CLAUDE速查 | 删掉 `@AGENTS.md` 导入指令 | 红·`缺 @AGENTS.md` |
+| MUT-003 | 第 34 槽 CSS变量引用 | 引用不存在的 `--ink-faint-typo` | 红·`未定义变量` |
+| MUT-004 | 第 35 槽 声明分隔 | 同行两条声明缺分号 | 红·`违例 1 处` |
+| MUT-005 | 内联语法（无编号） | 插入 `var a = ;` 内联脚本 | 红·`内联脚本语法错误` |
+| MUT-006 | 腐蚀插件（无编号） | 还原 `""X""` 双引号翻倍 | 红·`硬错误` |
+| MUT-007 | 第 40 槽 chapter双源 | 内嵌 `total_chapters` 100→99 | 红·`漂移 1 项` |
+| MUT-008 | 第 46 槽 搜索索引 | 改索引条目标题 | 红·`条目数 期望` |
+| MUT-009 | 第 41 槽 AGENTS分层 | 破坏 gates.md 第 84 条编号形态 | 红·`1 FAIL` |
+| MUT-010 | 第 36 槽 孤立选择器 | 注入残缀行 + 下行 `{` | 红·`违例 1 处` |
+| MUT-011 | 第 34 槽（负对照） | 插入无关 CSS 注释 | **绿** |
+| MUT-012 | 第 54 槽（负对照） | 新增合法条目（全新 E-401） | **绿** |
+
+**两条负对照不能省**：没有它们，「永远红的门禁」也能通过全部 FAIL 规格。
+
+**`expect_marker` 是硬要求**（W1376 加）：判红还必须由**判据自己**打出预期字样。否则「脚本崩了 / 解释器不对 / 参数错」都会被记成「成功抓到缺陷」——`.js` 用 Python 启动就是实例（Python 解析 JS 必报错）。
+
+**防腐烂**：`tests/unit/test_mutation_specs.py` 会核每条规格的 `script` / `target` / `find` 是否仍与仓库实况相符；改判据文本或改被改文件后，规格失配即测红，逼着同步更新，而不是静默跳过。
+
+**未覆盖的 103 个门禁仍是未验证的 oracle**：补规格优先按历史 FAIL 频次（见 aiops 诊断报告 §6.2），不是按字母序。

@@ -1,3 +1,18 @@
+### W1376（2026-12-01）：变异测试规格补齐
+
+**本批要点**（W1376 变异测试规格补齐批）：
+
+> **来源**：S-4 收尾后遗留项——变异测试台只有 2 条未核实的示例规格（`_status: unverified`），`--coverage` 的 1.8% 不可当真实覆盖率。本批把规格补到 **12 条（10 判红 + 2 负对照）**，全部实跑核验。
+> - **覆盖率由 1.8% 升到 8.8%**：113 个门禁中 10 个已有「注入缺陷必转红」的证明；其余 103 个仍是未验证的 oracle（文档已如实标注）。
+> - **两处假阳性根修**（不修则「虚假通过」）：① `.js` 门禁原用 `sys.executable` 启动 ⇒ Python 解析 JS 必然 SyntaxError、退出码非零 ⇒ 被记成「门禁判红」；改为按扩展名选 `node`。② 新增 `expect_marker` 字段：判红还必须由**判据自己**打出预期字样，否则「脚本崩了 / 参数错」都会被算成「抓到缺陷」。
+> - **两条负对照（MUT-011/012）不可省**：一条插无关 CSS 注释、一条新增合法坑表条目（全新 E-401），门禁必须保持绿——否则「永远红的门禁」也能通过全部 FAIL 规格。
+> - **十处注入（均已实测转红）**：坑表重号（54）· 删 @AGENTS.md 指针（32）· 未定义 CSS 变量（34）· 同行声明缺分号（35）· 内联脚本语法错（内联语法段）· 双引号翻倍腐蚀（腐蚀插件段）· chapter 内嵌统计减一（40）· 搜索索引标题篡改（46）· 破坏 gates.md 第 84 条编号形态（41）· 残缀选择器（36）。
+> - **关键前置（写进文档与规格 `_precondition`）**：副本必须是**独立 git 仓库且有一次基线提交**——`check_pitfall_id_unique` 用 git 差分识别「新增条目」，无基线时重号只能降级为 NOTE（本批实测：先是 0 FAIL，建基线后立刻转红）。瘦拷贝实测 6345 文件 / 199MB / 27 秒。
+> - **防腐烂**：新增 `tests/unit/test_mutation_specs.py` 4 例——schema 与 id 唯一、每条 `script/target/find` 必须仍在仓库里（改判据文本即测红，逼同步更新）、负对照至少 2 条、测试台两处根修的存在性锁。
+> - **双副本验证**：迭代副本 12/12 ok；另建**全新副本**（含独立基线）复跑仍 12/12 ok（`ran=12 bad=0`），排除「只在被改过的副本上成立」。
+> - **文档**：`docs/agent/gates.md` 新增「判据变异测试台（X-3）」节（可直接粘贴的建副本命令 + 12 条规格表 + 覆盖率口径）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1376.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1376_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_mutation_specs.py。
+
 ### W1375（2026-12-01）：收官链新增 entrymap 步
 
 **本批要点**（W1375 收官链 entrymap 步批）：
@@ -888,24 +903,6 @@
 >
 > - **状态**：第 43 槽冻结项清零 · 判据零放宽（仅新增 1 条经拍板的合法占位源形态）。
 
-### W1312（2026-11-24）：EN cave-estate 嵌入回退数据归一化治本（file:// 下 22 个 text y=NaN 清零·第 43 槽 EN 基线收紧）
-
-> **来源**：用户 2026-11-24 指令「用 praxis:debug 跑一遍可视化页空白问题的取证流程；用 praxis:tdd 为 verify_delivery.py 补充判据单测」→ 用户批复「好的，执行吧」。
->
-> - **取证（先证据后结论）**：第 43 槽全量 228 页扫描中 site/en/cave-estate.html V1 = fail:console-error（n=522）。file:// 直开实测 #chart-region 内 22 个 text.val 的 y="NaN" 且文本为空；同页 http 模式 0 条 NaN、中文页 0 条 NaN ⇒ 症状只出现在「file:// + EN 嵌入回退」组合。
->
-> - **根因（一条解释全部症状）**：file:// 下 fetch 被拒 → loadData() catch 直接返回原始 EMBEDDED_DATA，而 by_region 归一化只写在 fetch 成功分支；EN 嵌入版 by_region 是原始嵌套组 [{region, caves:[{name, owner, luxury}]}]，renderRegionChart 读 d.luxury 得 undefined ⇒ scaleLinear(NaN) ⇒ 22 个空标签 + 动画逐帧重设属性产生数百条 console 报错。中文页嵌入版已是扁平形态 {region, luxury, name}，故不受影响。
->
-> - **修复（治根不治点）**：抽出 normalizeRegion() 作为唯一归一化入口，fetch 与嵌入回退两条路径共用；嵌入分支返回 Object.assign({}, EMBEDDED_DATA, {by_region: normalizeRegion(...)})。内联脚本改动后重跑 generate_csp.py（1 页更新·874 页 915 哈希零漂移）。
->
-> - **验证**：单页复测 V1 ok、冻结 0、可收紧 1 → 删除基线冻结行后全量 228 页复测 0 FAIL、冻结存量 1（余 site/en/dukou-engine.html 的 CSP 占位符·与本批无关）、可收紧 0。
->
-> - **判据单测（TDD）**：新增 tests/unit/test_verify_scope_fallback.py 18 例，覆盖 _parse_scope / _classify_scope / _has_embedded_fallback 三条「决定门禁跑不跑」的纯判据；生产代码零改动（git diff scripts/verify_delivery.py 为空）；变异测试两次证明测试会咬（破坏标记剔除 ⇒ 1 例红；破坏越界回退 full ⇒ 4 例红），还原后 18/18 绿。
->
-> - **文件**：.github/workflows/README.md, AGENTS.md, CHANGELOG.md, CITATION.cff, HANDOVER.md, README.md, STRUCTURE.md, archive/docs/AGENTS-ARCHIVE.md, archive/docs/W批次编号对账表-ARCHIVE.md, archive/docs/workflows-readme-history.md, docs/00-导读/W批次编号对账表.md, docs/00-导读/项目说明.md, docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md, pytest.ini, scripts/output/INDEX.md, scripts/output/README.md, scripts/output/_cascade_files_W1312.txt, scripts/output/_vermilion_solid_cache.json, scripts/output/_w1266_allrender.json, scripts/output/_w1312_spec.json, scripts/output/chart-legend-render-audit.json, scripts/output/chart-values-baseline-en.txt, scripts/output/file-index.md, scripts/output/stats-changelog.json, scripts/output/stats-index.md, scripts/output/stats.json, scripts/output/svg_text_contrast_graphic_report.json, scripts/output/svg_text_contrast_report.json, scripts/output/tools-inventory.md, site/data/cross-time-danmaku.html, site/data/tag-cloud.html, site/dukou-engine.html, site/en/cave-estate.html, site/index.html, site/rss.xml, tests/unit/INDEX.md, tests/unit/README.md, tests/unit/test_verify_scope_fallback.py
->
-> - **状态**：修复 + 基线收紧 + 判据单测完成 · 判据零放宽。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -913,7 +910,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1375），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1376），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

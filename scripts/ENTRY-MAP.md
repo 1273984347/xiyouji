@@ -256,7 +256,7 @@
 | `scripts/history_grep.py` | `tests/unit/test_history_grep.py` |
 | `scripts/ime_scroll_probe.py` | `tests/unit/test_w1134_interaction_probes.py` |
 | `scripts/j1_name_audit.py` | `tests/unit/test_w1230_execution_faces.py`、`tests/unit/test_w851_j1_name_audit.py` |
-| `scripts/mutation_lab.py` | `tests/unit/test_mutation_lab.py` |
+| `scripts/mutation_lab.py` | `tests/unit/test_mutation_lab.py`、`tests/unit/test_mutation_specs.py` |
 | `scripts/new_page.py` | `tests/unit/test_new_page.py` |
 | `scripts/obs_sample.py` | `tests/unit/test_obs_sample.py`、`tests/unit/test_w1230_execution_faces.py` |
 | `scripts/perf_optimize.py` | `tests/unit/test_perf_optimize.py`、`tests/unit/test_w1230_execution_faces.py` |

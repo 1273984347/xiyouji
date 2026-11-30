@@ -1,45 +1,225 @@
 {
-  "_readme": "判据变异测试规格（X-3）。每条声明「注入什么缺陷 → 期望哪个门禁转红」。没有规格的门禁即未验证的 oracle。",
-  "_schema": {
-    "id": "MUT-NNN，唯一",
-    "slot": "槽号 1-83（用于覆盖率统计）",
-    "script": "scripts/xxx.py 或 .js，被验证的门禁",
-    "worktree": "在哪个工作树副本里注入（执行时才需要）",
-    "mutations": "[{target, type, find, replace}]，type ∈ replace_text | append_line | delete_line",
-    "expect": "FAIL（期望门禁判红）；填 PASS 表示这是一条负对照（注入无关改动，门禁应保持绿）",
-    "note": "为什么这个缺陷代表真实风险"
-  },
-  "specs": [
+ "_readme": "判据变异测试规格（X-3）。每条声明「注入什么缺陷 → 期望哪个门禁转红」。没有规格的门禁即未验证的 oracle。",
+ "_schema": {
+  "id": "MUT-NNN，唯一",
+  "slot": "槽号（无编号段填 null，另见 section）",
+  "section": "门禁段名（verify_delivery 的 section）",
+  "script": "scripts/xxx.py 或 .js，被验证的门禁",
+  "mutations": "[{target, type, find, replace}]，type ∈ replace_text | delete_line",
+  "expect": "FAIL（期望判红）；PASS 表示负对照（注入无关改动，门禁应保持绿）",
+  "expect_marker": "expect=FAIL 时必填：判红输出里必须出现的字样。防「脚本崩溃/解释器错」冒充「抓到缺陷」（W1376 加）",
+  "note": "为什么这个缺陷代表真实风险"
+ },
+ "_precondition": {
+  "worktree": "绝不在主工作树跑。副本须是**独立 git 仓库**（git init + 一次基线提交）——check_pitfall_id_unique 用 git 差分识别「新增条目」，无基线时重号只能降级为 NOTE（W1376 实测）",
+  "slim_copy": "工作树 3.6G，全拷无必要：只拷文本件（.md/.py/.js/.json/.html/.css/.yml/.txt…）≈6344 文件/185MB、30 秒；命令见 docs/agent/gates.md「判据变异测试台」节",
+  "runner": "`.js` 门禁用 node 启动（W1376 根修：原实现一律 python ⇒ Python 解析 JS 必报错，构成假阳性）"
+ },
+ "_status": "verified 2026-12-01（W1376）：12 条全部在瘦拷贝 worktree 实跑，status=ok；其中 10 条判红（expect_marker 命中）、2 条负对照保持绿。脚本覆盖率 10/113 门禁——其余 103 个仍是未验证的 oracle。",
+ "specs": [
+  {
+   "id": "MUT-001",
+   "slot": 54,
+   "section": "坑表编号唯一",
+   "script": "scripts/check_pitfall_id_unique.py",
+   "mutations": [
     {
-      "id": "MUT-001",
-      "slot": 46,
-      "script": "scripts/check_search_index_fresh.py",
-      "mutations": [
-        {
-          "target": "site/data/search-index-zh.js",
-          "type": "delete_line",
-          "find": "条目",
-          "replace": ""
-        }
-      ],
-      "expect": "FAIL",
-      "note": "示例：删掉搜索索引的一行，第 46 槽应报陈旧/条目数不符。确认真实字段名后再启用。"
-    },
-    {
-      "id": "MUT-002",
-      "slot": 31,
-      "script": "scripts/check_doc_sync.py",
-      "mutations": [
-        {
-          "target": "README.md",
-          "type": "replace_text",
-          "find": "共 629",
-          "replace": "共 628"
-        }
-      ],
-      "expect": "FAIL",
-      "note": "示例：把 A1-A6 计数改小 1，第 31 槽的计数链应对拍失败。"
+     "target": "docs/agent/pitfalls-topics/data-trust.md",
+     "type": "replace_text",
+     "find": "（W1105 实证·E-101）",
+     "replace": "（W1105 实证·E-297）"
     }
-  ],
-  "_status": "unverified——下列 2 条为示例规格，目标字段名未经实跑核对；补规格前 --coverage 的 covered 不可当真实覆盖率"
+   ],
+   "expect": "FAIL",
+   "expect_marker": "撞既有编号",
+   "note": "把一条新增条目的编号改成既有 E-297 ⇒ 同一编号两份本体。风险：指纹库/反查表按号索引，重号会让「按号定位修法」指错条目。"
+  },
+  {
+   "id": "MUT-002",
+   "slot": 32,
+   "section": "CLAUDE速查",
+   "script": "scripts/check_claude_md.py",
+   "mutations": [
+    {
+     "target": "CLAUDE.md",
+     "type": "replace_text",
+     "find": "@AGENTS.md",
+     "replace": "@/dev/null"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "缺 @AGENTS.md",
+   "note": "删掉导入指令（指针形态仍在但目标失效）。风险：CLAUDE.md 不再加载铁律，会话看不到约束。"
+  },
+  {
+   "id": "MUT-003",
+   "slot": 34,
+   "section": "CSS变量引用",
+   "script": "scripts/check_css_var_refs.py",
+   "mutations": [
+    {
+     "target": "site/about.html",
+     "type": "replace_text",
+     "find": "color: var(--ink-faint);",
+     "replace": "color: var(--ink-faint-typo);"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "未定义变量",
+   "note": "引用不存在的 CSS 变量。风险：浏览器静默丢弃该声明，颜色回退默认值，视觉漂移且无报错。"
+  },
+  {
+   "id": "MUT-004",
+   "slot": 35,
+   "section": "声明分隔",
+   "script": "scripts/check_css_decl_separators.py",
+   "mutations": [
+    {
+     "target": "site/about.html",
+     "type": "replace_text",
+     "find": "</style>",
+     "replace": ".mut-a { color: red background: blue; }\n    </style>"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "违例 1 处",
+   "note": "同一行两条声明缺分号分隔。风险：解析器把两条并成一条非法声明整体丢弃（全站曾 442 处）。"
+  },
+  {
+   "id": "MUT-005",
+   "slot": null,
+   "section": "内联语法",
+   "script": "scripts/check_js_syntax.js",
+   "mutations": [
+    {
+     "target": "site/about.html",
+     "type": "replace_text",
+     "find": "</body>",
+     "replace": "<script>var a = ;</script></body>"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "内联脚本语法错误",
+   "note": "插入语法错误的内联脚本。风险：整段脚本不执行，图表/交互静默消失，页面结构仍完整 ⇒ 只跑 HTML 校验发现不了。"
+  },
+  {
+   "id": "MUT-006",
+   "slot": null,
+   "section": "腐蚀插件",
+   "script": "scripts/check_corruption.py",
+   "mutations": [
+    {
+     "target": "site/about.html",
+     "type": "replace_text",
+     "find": "</body>",
+     "replace": "\"\"Abc\"\"</body>"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "硬错误",
+   "note": "还原「双引号翻倍」腐蚀形态（W424 实证 32 处）。风险：页面文本出现多余引号，属门禁全绿但肉眼可见的脏数据。"
+  },
+  {
+   "id": "MUT-007",
+   "slot": 40,
+   "section": "chapter双源",
+   "script": "scripts/check_chapter_stats_sync.py",
+   "mutations": [
+    {
+     "target": "site/data/chapter-stats.html",
+     "type": "replace_text",
+     "find": "\"total_chapters\": 100,",
+     "replace": "\"total_chapters\": 99,"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "漂移 1 项",
+   "note": "页面内嵌统计比真值少 1 回。风险：双源漂移——页面对着读者说谎，而重跑脚本才知道真值。"
+  },
+  {
+   "id": "MUT-008",
+   "slot": 46,
+   "section": "搜索索引",
+   "script": "scripts/check_search_index_fresh.py",
+   "mutations": [
+    {
+     "target": "site/data/search-index-zh.js",
+     "type": "replace_text",
+     "find": "\"title\":\"404 · 此页不在航线上 — 详解西游记\",\"category\"",
+     "replace": "\"title\":\"404 MUT\",\"category\""
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "条目数 期望",
+   "note": "改索引里的一条标题。风险：站内搜索指向错误标题/内容，且索引是构建产物、不重生成就永远对不上。"
+  },
+  {
+   "id": "MUT-009",
+   "slot": 41,
+   "section": "AGENTS分层",
+   "script": "scripts/check_agents_layers.py",
+   "mutations": [
+    {
+     "target": "docs/agent/gates.md",
+     "type": "replace_text",
+     "find": "84. **归档覆盖（T5/T6）**",
+     "replace": "84x **归档覆盖（T5/T6）**"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "1 FAIL",
+   "note": "破坏 gates.md 的编号条目形态（第 84 条不再被识别）⇒ 两方编号对账失配。风险：门禁清单与实现悄悄脱钩。"
+  },
+  {
+   "id": "MUT-010",
+   "slot": 36,
+   "section": "孤立选择器",
+   "script": "scripts/check_css_orphan_selectors.py",
+   "mutations": [
+    {
+     "target": "site/data/81-hardships.html",
+     "type": "replace_text",
+     "find": "</style>",
+     "replace": "    .mut-orphan .ibox-\n    {\n    </style>"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "违例 1 处",
+   "note": "注入「残缀行 + 下行 {」形态（全站曾 84 处）。风险：与后继规则拼成永不匹配的四级后代选择器，规则静默死亡。"
+  },
+  {
+   "id": "MUT-011",
+   "slot": 34,
+   "section": "CSS变量引用",
+   "script": "scripts/check_css_var_refs.py",
+   "mutations": [
+    {
+     "target": "site/about.html",
+     "type": "replace_text",
+     "find": "</style>",
+     "replace": "/* mut: 无关注释 */\n    </style>"
+    }
+   ],
+   "expect": "PASS",
+   "expect_marker": "",
+   "note": "**负对照**：注入与判据无关的 CSS 注释，门禁必须保持绿。缺这条则「永远红的门禁」也能通过全部 FAIL 规格。"
+  },
+  {
+   "id": "MUT-012",
+   "slot": 54,
+   "section": "坑表编号唯一",
+   "script": "scripts/check_pitfall_id_unique.py",
+   "mutations": [
+    {
+     "target": "docs/agent/pitfalls-topics/data-trust.md",
+     "type": "replace_text",
+     "find": "- **EN 页 fetch 到「中文数据集」",
+     "replace": "- **变异测试负对照：合法新增条目不得判红**（W9999 实证·E-401·跨项目通用）：仅用于证明判据不会对「用新号的新条目」误报。\n- **EN 页 fetch 到「中文数据集」"
+    }
+   ],
+   "expect": "PASS",
+   "expect_marker": "",
+   "note": "**负对照**：新增一条用全新编号（E-401）的条目，门禁必须保持绿。防判据把「所有新增」一律当重号，把正常写坑表的动作卡死。"
+  }
+ ]
 }

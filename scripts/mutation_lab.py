@@ -9,6 +9,9 @@
   --plan               对指定脚本做启发式扫描，打印可注入点（阈值/返回/断言），只读
   --apply --worktree X 在给定工作树副本里执行规格（必须显式给 --worktree，绝不在主工作树执行）
 
+规格字段 `expect_marker`（W1376）：期望判红时必须由门禁自己打出的字样。缺它则「脚本崩了」
+也会被当成「抓到缺陷」——`.js` 用错解释器就是典型（Python 解析 JS 必报错 ⇒ 假阳性）。
+
 用法：
   py -3 .workbuddy/pending/checks/mutation_lab.py --coverage
   py -3 .workbuddy/pending/checks/mutation_lab.py --plan --script scripts/check_doc_sync.py
@@ -167,13 +170,23 @@ def cmd_apply(wt, only, spec_path):
             if ok:
                 # gate 已拼过 wt 前缀，cwd 又是 wt ⇒ 必须传绝对路径，否则被拼两次、python 以 exit 2 退出，
                 # 而 exit 2 会被当成「门禁判红」记成功（假 ok，2026-11-30 实测抓出）
-                r = subprocess.run([sys.executable, os.path.abspath(gate)], cwd=wt, capture_output=True,
+                # W1376 根修：.js 门禁必须用 node 启动。原实现一律 sys.executable ⇒ Python 解析 JS
+                # 必然 SyntaxError、退出码非零 ⇒ 被记成「门禁判红」的**假阳性**（规格会虚假通过）。
+                exe = "node" if gate.endswith(".js") else sys.executable
+                r = subprocess.run([exe, os.path.abspath(gate)], cwd=wt, capture_output=True,
                                    text=True, encoding="utf-8", errors="ignore", timeout=300)
                 turned_red = r.returncode != 0
                 expect_red = s.get("expect", "FAIL") == "FAIL"
-                results.append({"id": s["id"], "status": "ok" if turned_red == expect_red else "MISMATCH",
+                status = "ok" if turned_red == expect_red else "MISMATCH"
+                # W1376：expect_marker —— 判红还必须**由判据自己**打出预期字样。
+                # 否则「脚本崩了 / 解释器错 / 参数错」都会被当成「成功抓到缺陷」，规格形同虚设。
+                mk = s.get("expect_marker") or ""
+                if status == "ok" and expect_red and mk and mk not in (r.stdout or ""):
+                    status = "red_without_marker"
+                results.append({"id": s["id"], "status": status,
                                 "exit": r.returncode, "expect": s.get("expect"),
-                                "turned_red": turned_red})
+                                "turned_red": turned_red,
+                                "marker": mk if mk else None})
         finally:
             for target, text in backups.items():
                 try:
