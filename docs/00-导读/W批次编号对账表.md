@@ -236,4 +236,4 @@
 | W1369 | 备件批 2 落地（坑表指纹抽取 / 入口脚本映射）+ 两份单测 | 24e8292da | W1369 | **已收官**（24e8292da） | 主会话 2026-12-01（W1369） | scripts/extract_fingerprints.py · scripts/build_entry_map.py · tests/unit/test_extract_fingerprints.py · tests/unit/test_build_entry_map.py |
 | W1370 | S-2 去掉 subprocess.run 全局猴补丁（显式 ctx.run）+ S-1 前提订正（段数去硬编码） | 307728f07 | W1370 | **已收官**（307728f07） | 主会话 2026-12-01（W1370） | scripts/verify_delivery.py |
 | W1371 | batch_closeout 的 add 步加「路径截断」fail-closed 守卫 | 8d4e15ac3 | W1371 | **已收官**（8d4e15ac3） | 主会话 2026-12-01（W1371） | scripts/batch_closeout.py |
-| W1372 | 备件批 3 落地（变异测试台 / 提交前风险预判）+ 7 例单测 | —（待回填） | —（待回填） | **在途** | 主会话 2026-12-01（W1372） | scripts/mutation_lab.py · scripts/risk_precheck.py · scripts/output/mutation-specs.json · tests/unit/test_mutation_lab.py · tests/unit/test_risk_precheck.py |
+| W1372 | 备件批 3 落地（变异测试台 / 提交前风险预判）+ 7 例单测 | a6358dcb1 | W1372 | **已收官**（a6358dcb1） | 主会话 2026-12-01（W1372） | scripts/mutation_lab.py · scripts/risk_precheck.py · scripts/output/mutation-specs.json · tests/unit/test_mutation_lab.py · tests/unit/test_risk_precheck.py |
