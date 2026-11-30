@@ -9,7 +9,7 @@
   --plan               对指定脚本做启发式扫描，打印可注入点（阈值/返回/断言），只读
   --apply --worktree X 在给定工作树副本里执行规格（必须显式给 --worktree，绝不在主工作树执行）
 
-规格字段 `expect_marker`（W1376）：期望判红时必须由门禁自己打出的字样。缺它则「脚本崩了」
+规格字段 `stage`（W1378）：为 true 时把注入后的文件 `git add` 进副本索引，用于验证读索引的判据（第 51 槽「提交范围」）；收尾 `git reset` 还原索引态。\n\n规格字段 `expect_marker`（W1376）：期望判红时必须由门禁自己打出的字样。缺它则「脚本崩了」
 也会被当成「抓到缺陷」——`.js` 用错解释器就是典型（Python 解析 JS 必报错 ⇒ 假阳性）。
 
 用法：
@@ -98,6 +98,13 @@ def cmd_plan(script):
     return 0
 
 
+def _git_in(wt, args):
+    """在副本里跑一条 git 命令，返回 (rc, 输出)。"""
+    r = subprocess.run(["git", "-C", wt] + list(args), capture_output=True,
+                       text=True, encoding="utf-8", errors="ignore", timeout=120)
+    return r.returncode, (r.stdout or "") + (r.stderr or "")
+
+
 def _inside(child, parent):
     """child 是否等于 parent 或位于其下（均取 realpath，防 ../ 与符号链接绕过）。"""
     c, p = os.path.realpath(child), os.path.realpath(parent)
@@ -140,10 +147,22 @@ def cmd_apply(wt, only, spec_path):
                     results.append({"id": s["id"], "status": "target_outside_worktree", "target": m["target"]})
                     ok = False
                     break
-                if not os.path.isfile(target):
+                # create_file 的目标**本就不该存在**，故存在性检查对它跳过（W1378）
+                if m["type"] != "create_file" and not os.path.isfile(target):
                     results.append({"id": s["id"], "status": "target_missing", "target": m["target"]})
                     ok = False
                     break
+                if m["type"] == "create_file":
+                    # W1378：新建文件（供「新增文件」类判据：提交范围/spec 反查、脚本覆盖、元信息块）
+                    # 目标原本不存在是常态；存在则视为 find_not_matched（避免覆盖既有文件）
+                    if os.path.exists(target):
+                        results.append({"id": s["id"], "status": "target_exists", "target": m["target"]})
+                        ok = False
+                        break
+                    backups.setdefault(target, None)  # None ⇒ 收尾时删除
+                    with open(target, "w", encoding="utf-8", newline="") as fh:
+                        fh.write(m.get("content") or "")
+                    continue
                 with open(target, encoding="utf-8", errors="surrogateescape", newline="") as fh:
                     text = fh.read()
                 if m["type"] == "replace_text":
@@ -167,6 +186,17 @@ def cmd_apply(wt, only, spec_path):
                 backups.setdefault(target, text)
                 with open(target, "w", encoding="utf-8", newline="") as fh:
                     fh.write(new_text)
+            # W1378：spec.stage —— 把注入后的文件 `git add` 进副本索引，供读索引的判据（第 51 槽
+            # 「提交范围」= 索引 ⊆ spec）验证。只在副本里做，finally 用 `git reset` 还原索引态。
+            staged = []
+            if ok and s.get("stage"):
+                rels = [m["target"].replace("\\", "/") for m in s["mutations"]]
+                rc_s, out_s = _git_in(wt, ["add", "--"] + rels)
+                if rc_s != 0:
+                    results.append({"id": s["id"], "status": "stage_failed", "detail": out_s.strip()[:200]})
+                    ok = False
+                else:
+                    staged = rels
             if ok:
                 # gate 已拼过 wt 前缀，cwd 又是 wt ⇒ 必须传绝对路径，否则被拼两次、python 以 exit 2 退出，
                 # 而 exit 2 会被当成「门禁判红」记成功（假 ok，2026-11-30 实测抓出）
@@ -192,10 +222,18 @@ def cmd_apply(wt, only, spec_path):
         finally:
             for target, text in backups.items():
                 try:
-                    with open(target, "w", encoding="utf-8", newline="") as fh:
-                        fh.write(text)
+                    if text is None:
+                        if os.path.exists(target):
+                            os.unlink(target)
+                    else:
+                        with open(target, "w", encoding="utf-8", newline="") as fh:
+                            fh.write(text)
                 except OSError as exc:
                     print("RESTORE_FAIL %s :: %s" % (target, exc))
+            if staged:
+                rc_r, out_r = _git_in(wt, ["reset", "--"] + staged)
+                if rc_r != 0:
+                    print("UNSTAGE_FAIL %s :: %s" % (staged, out_r.strip()[:200]))
             if backups:
                 print("restored %d file(s)" % len(backups))
 

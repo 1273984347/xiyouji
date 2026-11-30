@@ -177,7 +177,6 @@
 
 
 
-| W1318 | 容量 #2b 治本（共享基线块 68,902→57,296 B：无损压缩 + 全站 637 页重同步·机制线未动）+ batch_closeout 回填测试隔离根修（单测不再真改台账） | 79085c6e8 | W1318（2026-11-25） | 已收官（#2b 55.95 KiB 机制线内·#1 软线 9→7 页·#3 −7.05 MB·判据零放宽·hash 79085c6e8 首笔回填） | mavis | — | 本会话（W1318） | scripts/inline_css.py, scripts/batch_closeout.py, tests/unit/test_w1102_batch_closeout.py, site/reader（636 件）, site/dukou-engine.html, site/_template.html, site/data/_shell.html, docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md, docs/00-导读/W批次编号对账表.md, CHANGELOG.md, HANDOVER.md, scripts/output/_w1318_spec.json |
 | W1319 | CSS 源瘦身（零消费规则 16 条 + 死声明/重复层清零：共享基线块 57,296→54,067 B·余量 48→3,277 B）+ DESIGN §3.3 过时 hero 规格更正 | 52ccc58b7 | W1319（2026-11-25） | 已收官（#2b 余量 48→3,277 B·637 页重同步·validate 核心 88 槽全过 + pytest 1891 passed·两笔 52ccc58b7 + 77e246fb9·hash 首笔回填） | mavis | — | 本会话（W1319） | site/tokens.css, site/system.css, site/reader（634 件）, site/dukou-engine.html, site/_template.html, site/data/_shell.html, DESIGN.md, CHANGELOG.md, HANDOVER.md, docs/00-导读/W批次编号对账表.md, scripts/output/_w1319_spec.json |
 | W1320 | Backlog 对账批（W1021 触发器 35 批点名）：W1288/W1289 遗留逐条实况核验（六结一常设）+ §二 候选陈旧项移出 + 计数链现势全一致 | 37b98188b | W1320 | **已收官**（37b98188b·Backlog 对账已执行·待办=1 常设项「批级多笔推送」·W1373 补正行形态：原行含 11 格，状态/会话/touches 三列被挤到第 8-11 格 ⇒ in-flight 判定与 ledger_backfill 列定位双失能） | mavis · 本会话（W1320） | HANDOVER.md, CHANGELOG.md, docs/00-导读/W批次编号对账表.md |
 | W1321 | 巨批分笔与多推送固化（批次交付流水线 §二 第 6/7 步 + §五 失败模式·选项①）+ safe_commit 索引态分歧机器判据（W1320 dukou 实证·单测 2 例） | 18844072c | W1321（2026-11-25） | 已收官（常设项固化 + 机器判据单测 2 例·hash 18844072c 首笔回填） | mavis | — | 本会话（W1321） | docs/10-方法论沉淀/批次交付流水线.md, HANDOVER.md, scripts/safe_commit.py, tests/unit/test_safe_commit_expect_spec.py, CHANGELOG.md, docs/00-导读/W批次编号对账表.md, scripts/output/_w1321_spec.json |
@@ -237,3 +236,4 @@
 | W1375 | 收官链新增 entrymap 步（入口索引随批自动重生·免「每批必记得重跑」） | 0ebdf9947 | W1375 | **已收官**（0ebdf9947·入口索引随批重生·收官链自证跑通） | 主会话 2026-12-01（W1375） | scripts/ tests/unit |
 | W1376 | 变异测试规格补 10 条（+2 负对照）+ 修测试台两处假阳性（.js 用 node 启动 / expect_marker） | b1fe064ee | W1376 | **已收官**（b1fe064ee·12 条规格双副本实测·覆盖率 1.8%→8.8%） | 主会话 2026-12-01（W1376） | scripts/ tests/unit docs/agent |
 | W1377 | 变异规格按 FAIL 频次增补 8 条（13→20，覆盖率 15%）+ 测试台加 args 支持 | 5a230278a | W1377 | **已收官**（5a230278a·20 条规格 worktree 实跑 ran=20 bad=0·覆盖率 15%） | 主会话 2026-12-01（W1377） | scripts/ docs/agent |
+| W1378 | 测试台支持造索引态（stage）与新建文件（create_file）+ 规格补 4 条（含提交范围/可引用性/图表完备度） | —（待回填） | —（待回填） | **在途** | 主会话 2026-12-01（W1378） | scripts/ tests/unit docs/agent |

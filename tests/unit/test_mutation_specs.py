@@ -43,6 +43,11 @@ def test_spec_schema_and_unique_ids():
         if s["expect"] == "FAIL":
             assert s.get("expect_marker"), "%s 缺 expect_marker" % s["id"]
         assert s["mutations"], "%s 无 mutations" % s["id"]
+        for m in s["mutations"]:
+            assert m["type"] in ("replace_text", "delete_line", "create_file"), \
+                "%s 未知 type：%s" % (s["id"], m["type"])
+            if m["type"] == "create_file":
+                assert m.get("content") is not None, "%s create_file 缺 content" % s["id"]
 
 
 def test_every_spec_target_and_find_still_match():
@@ -54,6 +59,11 @@ def test_every_spec_target_and_find_still_match():
             continue
         for m in s["mutations"]:
             tp = ROOT / m["target"]
+            if m["type"] == "create_file":
+                # create_file 的目标**本就不该存在**（W1378）；存在反而说明上轮没清理干净
+                if tp.exists():
+                    bad.append("%s: create_file 目标已存在（残留？）%s" % (s["id"], m["target"]))
+                continue
             if not tp.is_file():
                 bad.append("%s: 目标不存在 %s" % (s["id"], m["target"]))
                 continue
@@ -69,6 +79,14 @@ def test_has_negative_controls():
     specs = load()["specs"]
     neg = [s["id"] for s in specs if s["expect"] == "PASS"]
     assert len(neg) >= 2, "负对照不足 2 条：%s" % neg
+
+
+def test_runner_supports_stage_and_create_file():
+    """W1378 能力锁：stage（造索引态）与 create_file（新建文件）必须在实现里存在。"""
+    src = (ROOT / "scripts" / "mutation_lab.py").read_text(encoding="utf-8")
+    assert 's.get("stage")' in src, "mutation_lab 未接入 stage"
+    assert '"create_file"' in src, "mutation_lab 未接入 create_file"
+    assert '"add", "--"' in src and '"reset", "--"' in src, "stage 未做 add/reset 成对"
 
 
 def test_runner_picks_node_for_js_gates():

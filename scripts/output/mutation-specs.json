@@ -5,17 +5,18 @@
   "slot": "槽号（无编号段填 null，另见 section）",
   "section": "门禁段名（verify_delivery 的 section）",
   "script": "scripts/xxx.py 或 .js，被验证的门禁",
-  "mutations": "[{target, type, find, replace}]，type ∈ replace_text | delete_line",
+  "mutations": "[{target, type, find, replace, content}]，type ∈ replace_text | delete_line | create_file（新建文件·content 为全文）",
   "expect": "FAIL（期望判红）；PASS 表示负对照（注入无关改动，门禁应保持绿）",
   "expect_marker": "expect=FAIL 时必填：判红输出里必须出现的字样。防「脚本崩溃/解释器错」冒充「抓到缺陷」（W1376 加）",
-  "note": "为什么这个缺陷代表真实风险"
+  "note": "为什么这个缺陷代表真实风险",
+  "stage": "true 时把注入后的文件 git add 进副本索引（读索引的判据用·如第 51 槽）；收尾 git reset 还原"
  },
  "_precondition": {
-  "worktree": "绝不在主工作树跑。**推荐 `git worktree add --detach ../xiyouji-mut HEAD`**（实测 20 秒/979MB）——它是完整检出 + 独立 git，git 差分型判据（坑表新增条目、CSP 漂移、提交范围）与生产同构；建好后须跑一次 `gen_folder_docs.py --refresh` 并提交基线，使派生的 INDEX.md 与副本自洽。次选：只拷文本件的瘦拷贝（6345 文件/199MB/27 秒，见 gates.md），但 目录文档/文档口径/脚本覆盖 等多类别会因缺派生件而基线就红。",
+  "worktree": "绝不在主工作树跑。**`git worktree add --detach ../xiyouji-mut HEAD`**（实测 20 秒/979MB）+ 跑一次 `gen_folder_docs --refresh` 并提交基线。需要浏览器/playwright 的门禁（chart_values / vermilion_solid）与依赖已提交历史的门禁（plan_template）在此环境不可验，勿硬配。",
   "slim_copy": "工作树 3.6G，全拷无必要：只拷文本件（.md/.py/.js/.json/.html/.css/.yml/.txt…）≈6344 文件/185MB、30 秒；命令见 docs/agent/gates.md「判据变异测试台」节",
   "runner": "`.js` 门禁用 node 启动（W1376 根修：原实现一律 python ⇒ Python 解析 JS 必报错，构成假阳性）"
  },
- "_status": "verified 2026-12-01（W1376 首批 12 条；W1377 增补 8 条）：全部在 worktree 实跑，status=ok；判红 17 条（expect_marker 命中）、负对照 3 条保持绿。覆盖率 17/113 门禁——其余 96 个仍是未验证的 oracle。",
+ "_status": "verified 2026-12-01（W1376 建 12 条 · W1377 增 8 条 · W1378 增 4 条含造索引态/新建文件）：全部在 git worktree 实跑；判红 20 条、负对照 4 条保持绿。覆盖率 20/113，其余 93 个未验证（清单见 .workbuddy/reports/mutation-backlog-2026-12-01.md）。",
  "specs": [
   {
    "id": "MUT-001",
@@ -375,6 +376,76 @@
    "expect": "PASS",
    "expect_marker": "",
    "note": "**负对照**：改人工维护的目录 README（门禁按设计豁免其正文），必须保持绿。防「目录文档门禁」把任何 README 改动都判红。"
+  },
+  {
+   "id": "MUT-021",
+   "slot": 51,
+   "section": "提交范围",
+   "script": "scripts/check_commit_scope.py",
+   "stage": true,
+   "mutations": [
+    {
+     "type": "create_file",
+     "target": "scripts/zz_mut_probe.py",
+     "content": "# mutation probe：不属于任何批次 spec 的新文件\n"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "代提风险",
+   "note": "往索引里塞一个不属于本批 spec 的新文件（= 代提他方在途件，历史发生 3 次）。风险：一份提交里混进另一批的东西，复查时无法按批追。"
+  },
+  {
+   "id": "MUT-022",
+   "slot": 28,
+   "section": "可引用性",
+   "script": "scripts/check_citability.py",
+   "args": [
+    "--gate"
+   ],
+   "mutations": [
+    {
+     "type": "create_file",
+     "target": "site/data/zz-mut-probe.html",
+     "content": "<!DOCTYPE html><html lang=\"zh\"><head><meta charset=\"utf-8\"><title>mut probe</title></head><body><main><h1>mut probe</h1><p>无出处、无引用格式、无下载入口的页面。</p></main></body></html>\n"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "基线外违规",
+   "note": "新增一个可视化页但不带任何可引用锚点（数据路径/生成脚本/引用格式/下载入口四缺）。风险：页面对着结论却无法被外部引用与复核。"
+  },
+  {
+   "id": "MUT-023",
+   "slot": 51,
+   "section": "提交范围",
+   "script": "scripts/check_commit_scope.py",
+   "stage": true,
+   "mutations": [
+    {
+     "type": "replace_text",
+     "target": "docs/agent/gates.md",
+     "find": "（X-3 · W1376 建",
+     "replace": "（X-3 · mut · W1376 建"
+    }
+   ],
+   "expect": "PASS",
+   "expect_marker": "",
+   "note": "**负对照**：暂存一个**在 spec 内**的文件（gates.md），提交范围门禁必须保持绿。防判据把任何暂存都当「代提」。"
+  },
+  {
+   "id": "MUT-024",
+   "slot": 82,
+   "section": "图表内容完备度",
+   "script": "scripts/check_chart_content_completeness.py",
+   "mutations": [
+    {
+     "type": "create_file",
+     "target": "site/data/zz-mut-chart.html",
+     "content": "<!DOCTYPE html><html lang=\"zh\"><head><meta charset=\"utf-8\"><title>mut chart</title></head><body><main><h1>mut chart</h1><svg width=\"100\" height=\"100\"><circle cx=\"10\" cy=\"10\" r=\"5\"></circle></svg></main></body></html>\n"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "无 tooltip 可查细节",
+   "note": "新建一个含图页但图元无 tooltip 绑定、且缺数据来源/结论段。风险：图表对读者是黑箱——看得到形状、查不到数值与出处（这是可视化页最常见的实质性缺陷）。"
   }
  ]
 }

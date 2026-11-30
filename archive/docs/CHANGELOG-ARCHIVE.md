@@ -25,6 +25,22 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1314（2026-11-24）：交接文档结构断言判据校正（尾链取行 + 四段骨架·两条存量假阳性清零）
+
+> **来源**：用户 2026-11-24 指令「先不推送，帮我裁决那两个遗留的假阳性问题」——对象为 W1312/W1313 收官链连续报出的两条 SELF-CHECK 告警。
+>
+> - **裁决①尾链 = 判据实现缺陷（假阳性）**：原实现 `txt[rfind("最后更新："):]` 命中「维护契约」段内的引用行 ⇒ 尾链 = 整篇正文 ⇒ 日期计数恒 >3、首条 W 取自正文进度 ⇒ 每批必误报。W560 立此判据时文档形态不同，W707 结构收敛后未同步。正确口径 = 同一条 `> 最后更新：` 行内日期条目 ≤3（维护契约②「最新 1–3 批」）。
+>
+> - **裁决②「九、使用说明」= 判据过期（假阳性）**：该段已随 W707 结构收敛退役，现行维护契约明确零/一/二/三 四段骨架；判据仍按旧九段形态断言 ⇒ 每批必误报。改为四段存在且有序（同时覆盖原「零<一<二」部分断言）。
+>
+> - **修法（判据校正·非放宽）**：把交接文档结构断言抽成纯函数 `audit_handover_text(txt, batch)`（可单测），`_post_check` 只保留 CR 自愈并调用该函数；尾链改用 `^> 最后更新：` 行定位 + ISO 日期计数；九段判据删除，四段骨架含「三、方法论沉淀」。
+>
+> - **验证**：新增 `tests/unit/test_w1314_handover_audit.py` 7 例——先红（旧实现无该函数/基准样本误报尾链）后绿；真实 HANDOVER 审计仅剩「头链首条非 W1314」一条**正确**告警（本批入链后消失）；邻接 batch_cascade 测试全绿。
+>
+> - **文件**：.github/workflows/README.md, AGENTS.md, CHANGELOG.md, CITATION.cff, HANDOVER.md, README.md, STRUCTURE.md, archive/docs/AGENTS-ARCHIVE.md, archive/docs/W批次编号对账表-ARCHIVE.md, archive/docs/workflows-readme-history.md, docs/00-导读/W批次编号对账表.md, docs/00-导读/项目说明.md, docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md, pytest.ini, scripts/batch_cascade.py, scripts/output/INDEX.md, scripts/output/README.md, scripts/output/_cascade_files_W1314.txt, scripts/output/_vermilion_solid_cache.json, scripts/output/_w1266_allrender.json, scripts/output/_w1314_spec.json, scripts/output/chart-legend-render-audit.json, scripts/output/file-index.md, scripts/output/stats-changelog.json, scripts/output/stats-index.md, scripts/output/stats.json, scripts/output/svg_text_contrast_graphic_report.json, scripts/output/svg_text_contrast_report.json, scripts/output/tools-inventory.md, site/data/cross-time-danmaku.html, site/data/tag-cloud.html, site/dukou-engine.html, site/index.html, site/rss.xml, site/sitemap.xml, tests/unit/INDEX.md, tests/unit/README.md, tests/unit/test_w1314_handover_audit.py
+>
+> - **状态**：两条存量假阳性清零 · 判据零放宽（尾链口径与四段骨架均对齐文档现行契约，并各配机器断言）。
+
 ### W1313（2026-11-24）：CSP 面占位符语法治本（connect-src 非法源清零·合法保留域占位源·注入器双形态替换）
 
 > **来源**：用户 2026-11-24 指令「先处理 dukou-engine.html 的占位符冻结项」→ 口径拍板「CSP 内改用合法占位源（推荐）」。

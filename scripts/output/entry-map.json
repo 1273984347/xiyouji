@@ -3587,7 +3587,6 @@
    ],
    "docs": [
     "DESIGN.md",
-    "docs/00-导读/W批次编号对账表.md",
     "docs/10-方法论沉淀/白屏三连根因复盘与防回归清单.md",
     "docs/S4-学术投稿/04-文献研究/艺术学四类文献-参考与借鉴工作稿.md",
     "docs/agent/pitfalls-topics/css-visual.md",

@@ -185,3 +185,4 @@
 + W1375 收官链新增 entrymap 步，入口索引随批自动重生·无 workflow 结构改动）。
 + W1376 变异测试规格补至 12 条并修测试台两处假阳性·无 workflow 结构改动）。
 + W1377 变异规格按 FAIL 频次增补 8 条并加 args 支持·无 workflow 结构改动）。
++ W1378 测试台加 stage 与 create_file，规格补 4 条至 24 条·无 workflow 结构改动）。
