@@ -178,3 +178,4 @@
 + W1368 对抗审查 A–G 清偿与备件批 1 三工具入仓·无 workflow 结构改动）。
 + W1369 备件批 2 两工具入仓与测试面补齐·无 workflow 结构改动）。
 + W1370 去全局猴补丁并改显式 ctx.run，段数去硬编码·无 workflow 结构改动）。
++ W1371 收官链 add 步识别路径截断并 fail-closed·无 workflow 结构改动）。

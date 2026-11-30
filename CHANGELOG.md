@@ -1,3 +1,13 @@
+### W1371（2026-12-01）：收官链 add 步路径截断守卫
+
+**本批要点**（W1371 收官链 add 步路径截断守卫批）：
+
+> **来源**：W1370 收官时 `[add]` 报「跳过 3 个尚不存在的路径：ocs/…、cripts/…」，追查确认**不是** `batch_closeout` 的缺陷——`collect_paths` 解析 spec 行正确（实测 33 项零截断），截断来自调用方脚本「先 strip 再去 [3:]」（` M path` → `M path` → 切掉 `path` 首字符）。本批修的是**暴露面**：错误路径原本被当「尚未创建」静默跳过，一路带到第 45/31 槽才以「工作树未提交残留」显现。
+> - **改法**：`_add_paths` 对缺失项做反查——用 `git ls-files`（含未跟踪未忽略）建「去前 k 字符」索引，若某缺失路径恰好等于某真实路径去掉前 k 字符（k≤3），判为截断并 **fail-closed**（不做部分暂存），同时打印「错误值 ⇒ 应为值」。
+> - **验证（三向）**：`cripts/verify_delivery.py` ⇒ rc=False 且提示「应为 scripts/verify_delivery.py（去前 1 字符）」；真实路径 ⇒ rc=True 正常 add；真·未落盘报告件 ⇒ 仍按原设计跳过且 rc=True（不误伤 W1114 口径）。
+> - **未改**：`collect_paths` 的解析逻辑与 W1114 的「不存在则跳过」语义保持不变，只在疑似截断时升级为阻断。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、scripts/batch_closeout.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1371.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1371_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html。
+
 ### W1370（2026-12-01）：去猴补丁：显式 ctx.run 与段数去硬编码
 
 **本批要点**（W1370 去除 subprocess 全局猴补丁批）：
@@ -918,24 +928,6 @@
 >
 > - **状态**：**L-11 闭合 · 豁免基线清零 · L-12 转闭合（既有闸门覆盖）· 归档腾窗已使能**；**L-08 维持未清偿**（按用户裁决分 8 小批·W1309–W1315·归档腾窗前置条件已达成）；tmpe 冻结区等 48h 窗后清、8 张 JPG 原图保留本地。
 
-### W1307（2026-11-23）：遗留清偿批 (L-08 目录件伪血缘治本 409 件一次清且此后幂等 + L-09/L-10 W1304 spec 对齐 + W1306 行 hash 回填)
-
-> **来源**：用户 2026-11-23 指令「继续」（承接 W1306 遗留收敛判据批）⇒ 立项 W1307（遗留清偿批）。
->
-> - **L-08 治本**：`scripts/gen_folder_docs.py` 两处**硬编码日期**（生成时点 2026-10-18 / 生成日期 2026-10-18）改为**不再写死日期**（指向本文件 git 提交时间）⇒ 全仓 **409 件目录件一次性刷新**（631 增 / 632 删·仅日期行）⇒ **伪血缘消除**且**此后 refresh 幂等**（此前每次 refresh 必改日期 ⇒ 「门禁自产残留」噪声源之一）。
->
-> - **L-09/L-10 治本**：`_w1304_spec.json` 的 file_index_rows 剔除**越界行** `scripts/output/chart-legend-render-audit.md`（不在 W1304 提交树内）⇒ 31→30 行与提交实算**逐条相等**；同一 spec 的 changelog_body「文件」行按 `git show --name-only -z` 实算重写（16 项→30 项）⇒ 报告型文档与实况脱节修正；两面段经 `rebuild_section --batch W1304 --apply` 同步。
->
-> - **W1306 行 hash 回填**：用仓内**独占回填工具** `ledger_backfill.py --w 1306 --hash a62b3cc54 --status …`（锁旧指纹→改→出新指纹 `02350f9286b3`）⇒ **C4-g 判据实测通过**（该 hash 在 main 历史链上）。
->
-> - **文件**：.github/workflows/README.md, AGENTS.md, CHANGELOG.md, CITATION.cff, HANDOVER.md, STRUCTURE.md, archive/docs/AGENTS-ARCHIVE.md, archive/docs/W批次编号对账表-ARCHIVE.md, archive/docs/workflows-readme-history.md, docs/00-导读/W批次编号对账表.md, docs/00-导读/遗留总账.md, docs/00-导读/项目说明.md, docs/11-方案报告/README.md, docs/11-方案报告/计划方案/T136-任务计划执行与经验沉淀报告-2026-11-23.md, docs/11-方案报告/设计与架构方案/系统架构方案-分层模块与部署-2026-10-20.md, docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md, docs/INDEX.md, scripts/output/INDEX.md, scripts/output/README.md, scripts/output/_cascade_files_W1307.txt, scripts/output/_vermilion_solid_cache.json, scripts/output/_w1266_allrender.json, scripts/output/_w1304_spec.json, scripts/output/_w1307_spec.json, scripts/output/chart-legend-render-audit.json, scripts/output/stats-changelog.json, scripts/output/stats.json, scripts/output/svg_text_contrast_graphic_report.json, scripts/output/svg_text_contrast_report.json, scripts/output/tools-inventory.md, site/data/cross-time-danmaku.html, site/data/search-index-zh.js, site/data/tag-cloud.html, site/dukou-engine.html, site/en/search-index-en.js, site/index.html, site/rss.xml, site/sitemap.xml
->
-> - **验证**：第 31 门禁 **0 FAIL**（C4-g 5 行存量悬空在豁免基线内 ⇒ NOTE）· 第 48 门禁计划方案模板 **PASS（全项符合）**· refresh 二次运行**零 diff**（幂等自证）· 台账正本 60 行（窗口内·登记前先归档已收官 W1243）· **判据与阈值零放宽**。
->
-> - **声明与实况不符项**：① 初判 `ledger_backfill --w W1306` 报错为工具缺陷 ⇒ 实为**参数格式**（要整数）⇒ 已改正；② 本批属「订正」而非擅改历史段：W1304 spec 与其两面段按提交实算对齐，已在 T136 §九 声明。
->
-> - **状态**：**遗留总账 L-08/L-09/L-10 三项治本闭合**（未清偿 5 → 2）· **L-11/L-12 维持未清偿**（涉收官链核心路径 `_run_backfill_prev_hash` 与链尾结构 ⇒ 独立批次治本）· 豁免基线 5 行他方悬空 hash 不代改。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -943,7 +935,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1370），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1371），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

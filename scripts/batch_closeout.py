@@ -372,6 +372,33 @@ def _add_paths(paths):
     """
     exist = [p for p in paths if os.path.exists(os.path.join(ROOT, p))]
     missing = [p for p in paths if p not in exist]
+    # W1371 根修（路径截断静默）：spec 行把路径写成「少首字符」形态（实证：调用方用
+    # `status --porcelain` 先 strip 再切 [3:] ⇒ " M docs/x" 变 "ocs/x"）时，原实现只当
+    # 「尚未创建」跳过，错误路径一路带到 C4-f 才以「工作树未提交残留」暴露，排查成本高。
+    # ⇒ 若某缺失路径「去掉前 k 个字符后恰好存在」，判为截断并 fail-closed（不做部分暂存）。
+    truncated = []
+    if missing:
+        # 真实路径集（跟踪 + 未跟踪未忽略）→ 反查「哪条真路径去掉前 k 字符 == 该缺失项」
+        real = set()
+        for extra in ([], ["--others", "--exclude-standard"]):
+            rc, so = run(["git", "-C", ROOT, "-c", "core.quotepath=false", "ls-files"] + extra)
+            if rc == 0:
+                real.update(x.strip().replace("\\", "/") for x in so.splitlines() if x.strip())
+        probe = {}
+        for q in real:
+            for k in (1, 2, 3):
+                probe.setdefault(q[k:], q)
+        for p in missing:
+            good = probe.get(p.replace("\\", "/"))
+            if good:
+                truncated.append((p, good, len(good) - len(p)))
+    if truncated:
+        print('[add] FAIL 疑似路径截断 %d 件（去前 k 字符后存在）——spec.file_index_rows 写错了：'
+              % len(truncated))
+        for bad, good, k in truncated[:5]:
+            print('        %s  ⇒  应为 %s（去前 %d 字符）' % (bad, good, k))
+        print('        处置：修 spec 行后重跑收官链（不做部分暂存）')
+        return False
     if missing:
         print('[add] 跳过 %d 个尚不存在的路径（尚未创建·如报告件未落盘）：%s'
               % (len(missing), '、'.join(missing[:5])))
