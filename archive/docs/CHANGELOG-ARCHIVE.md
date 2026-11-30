@@ -25,6 +25,22 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1310（2026-11-24）：绢本系列 8 张源件入仓（5472×3072 JPEG·补缺·新目录避免覆盖·像素级判别证画面不同）
+
+> **来源**：用户 2026-11-24 指令「请将核对后剩余的 8 张 silk/hero 原图去重后入仓并完成验证」。
+>
+> - **去重与判别双证据**：tmpe 候选 86 件 → MD5 去重 **47 件** → 仓内已逐字存在 **39 件**（ci_shallow / w1287 工作树只是仓内 assets/ 的副本）⇒ 真正未入库 **8 件**；与仓内同名件尺寸相同（均 5472×3072）但**画面不同**（像素判别 corr 0.34–0.58、dhash hamming 22–32 ⇒ 非压缩差异）⇒ 属**补缺**而非冗余。
+>
+> - **入仓（新目录·不覆盖既有件）**：assets/promo/silk-hero-src/ —— 既有 assets/promo/silk-hero-set/ 下同名件画面不同 ⇒ 同名入仓即覆盖丢失 ⇒ 独立目录并存 + 目录内 SOURCE.md 说明三者关系与去重依据；8 件按字节拷贝，拷贝后 md5 与源**逐件一致**（8/8）+ PIL 解码校验通过；保留 JPEG 原件不转码（与仓内既有同规格 JPG 做法一致）。
+>
+> - **文件**：.github/workflows/README.md, AGENTS.md, CHANGELOG.md, CITATION.cff, HANDOVER.md, README.md, STRUCTURE.md, archive/docs/AGENTS-ARCHIVE.md, archive/docs/workflows-readme-history.md, assets/promo/INDEX.md, assets/promo/silk-hero-src/INDEX.md, assets/promo/silk-hero-src/README.md, assets/promo/silk-hero-src/SOURCE.md, assets/promo/silk-hero-src/silk-hero-04-baigu-furen.jpg, assets/promo/silk-hero-src/silk-hero-05-huoyanshan-yaowang.jpg, assets/promo/silk-hero-src/silk-hero-06-heifengshan.jpg, assets/promo/silk-hero-src/silk-hero-07-dumu-qiao.jpg, assets/promo/silk-hero-src/silk-hero-08-shanye-xinglu.jpg, assets/promo/silk-hero-src/silk-hero-09-wukong-tanyu.jpg, assets/promo/silk-hero-src/silk-hero-10-jingubang.jpg, assets/promo/silk-hero-src/silk-hero-11-fabao-sanjian.jpg, docs/00-导读/W批次编号对账表.md, docs/00-导读/项目说明.md, docs/11-方案报告/README.md, docs/11-方案报告/计划方案/T139-任务计划执行与经验沉淀报告-2026-11-24.md, docs/11-方案报告/设计与架构方案/系统架构方案-分层模块与部署-2026-10-20.md, docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md, docs/INDEX.md, scripts/output/INDEX.md, scripts/output/README.md, scripts/output/_cascade_files_W1310.txt, scripts/output/_vermilion_solid_cache.json, scripts/output/_w1266_allrender.json, scripts/output/_w1309_spec.json, scripts/output/_w1310_spec.json, scripts/output/chart-legend-render-audit.json, scripts/output/file-index.md, scripts/output/stats-changelog.json, scripts/output/stats-index.md, scripts/output/stats.json, scripts/output/svg_text_contrast_graphic_report.json, scripts/output/svg_text_contrast_report.json, scripts/output/tools-inventory.md, site/data/cross-time-danmaku.html, site/data/search-index-zh.js, site/data/tag-cloud.html, site/dukou-engine.html, site/en/search-index-en.js, site/index.html, site/rss.xml
+>
+> - **验证**：MD5 + 像素级双证据（去重与判别）· 拷贝完整性 8/8 · 尺寸均 5472×3072 · 既有 silk-hero-set/ 12 件未动（零覆盖）· 目录件由收官链 refresh 生成 · 门禁以本批收官时的实跑结果为准（未跑完前不作「绿」的声明）· 判据与阈值**零放宽**。
+>
+> - **声明与实况不符项**：① 初判「同名 ⇒ 同一画面」⇒ 像素级判别证伪（corr 0.55、hamming 22）⇒ 改为补缺入仓；② 初判「backup-v1 为高清原图·仓内为缩放版」⇒ 实测两者同尺寸 5472×3072 ⇒ 差异在画面内容而非分辨率。
+>
+> - **状态**：**8 张源件补缺入仓完成**（源件唯一副本风险关闭）· 判据零放宽。
+
 ### W1309（2026-11-23）：L-08 闭合（目录件伪血缘一次全清 406 件·残留 0 + 生成器去硬编码日期与 buckets 契约治本 + W1308 五处治本补记坑表 E-316~E-320 + 计数链 421→426）
 
 > **来源**：用户 2026-11-23 指令「请启动 W1309 首批 L-08 目录件伪血缘处理，并在同批补记 W1308 五处治本坑表 E 号、同步计数链」。

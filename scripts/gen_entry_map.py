@@ -443,8 +443,11 @@ def main() -> int:
             for p, why in stale:
                 print("  %s  %s" % (why, os.path.relpath(p, root).replace("\\", "/")))
             print("  处置：py -3 scripts/gen_entry_map.py")
+            # 与其余门禁同形：末行为汇总行（供 verify_delivery 严格段取 ok 详情 / 人工速读）
+            print("---- 入口索引门禁：%d FAIL / %d 脚本 ----" % (len(stale), total))
             return 1
         print("OK    入口索引与实况一致（%d 脚本）" % total)
+        print("---- 入口索引门禁：0 FAIL / %d 脚本 ----" % total)
         return 0
 
     os.makedirs(os.path.dirname(js_abs), exist_ok=True)

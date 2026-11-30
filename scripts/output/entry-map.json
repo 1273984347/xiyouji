@@ -2,12 +2,12 @@
  "source": "gen_entry_map.py",
  "total_scripts": 249,
  "by_category": {
-  "gate": 76,
+  "gate": 77,
   "ci": 27,
   "hook": 0,
   "make": 12,
   "script": 58,
-  "test": 43,
+  "test": 42,
   "doc": 4,
   "none": 29
  },
@@ -3158,19 +3158,24 @@
   },
   {
    "script": "scripts/gen_entry_map.py",
-   "cat": "test",
-   "gate_slots": 0,
+   "cat": "gate",
+   "gate_slots": 1,
    "ci": [],
    "hook": [],
-   "by_script": [],
+   "by_script": [
+    "verify_delivery.py"
+   ],
    "make": [],
    "tests": [
     "tests/unit/test_gen_entry_map.py"
    ],
    "weak_refs": [
-    "build_entry_map.py"
+    "build_entry_map.py",
+    "verify_delivery.py"
    ],
-   "docs": []
+   "docs": [
+    "docs/agent/gates.md"
+   ]
   },
   {
    "script": "scripts/gen_folder_docs.py",

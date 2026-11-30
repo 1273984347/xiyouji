@@ -115,12 +115,15 @@ def test_deterministic_and_check_detects_stale(tmp_path):
     ok = run("--root", str(root), "--min-scripts", "1", "--check")
     assert ok.returncode == 0, ok.stdout + ok.stderr
     assert "一致" in ok.stdout
+    # 末行汇总行供 verify_delivery 严格段取 ok 详情（W1374 挂第 45 槽旁）
+    assert ok.stdout.strip().splitlines()[-1].startswith("---- 入口索引门禁：0 FAIL / "), ok.stdout
 
     # 人为篡改 ⇒ 必须判过期（否则本文件会静默腐烂）
     out_md.write_text(out_md.read_text(encoding="utf-8") + "\n手改一行\n", encoding="utf-8")
     stale = run("--root", str(root), "--min-scripts", "1", "--check")
     assert stale.returncode == 1, stale.stdout
     assert "过期" in stale.stdout
+    assert stale.stdout.strip().splitlines()[-1].startswith("---- 入口索引门禁："), stale.stdout
 
 
 def test_guard_blocks_low_script_count(tmp_path):

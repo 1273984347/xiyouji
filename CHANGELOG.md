@@ -1,3 +1,16 @@
+### W1374（2026-12-01）：入口索引挂载为门禁
+
+**本批要点**（W1374 入口索引挂门禁批）：
+
+> **来源**：用户指令「把 --check 挂进第 45 槽旁」。S-4 方案 B 的索引此前只能手动跑，本批把「索引过期」变成红灯。
+> - **挂载形态**：新增 **无编号** 严格段「入口索引」（`gen_entry_map.py --check`，执行位紧跟第 45 槽「目录文档」）。**不编号的理由**：给 39 个既有槽顺延重编号要改 CHANGELOG 与全部文档引用，风险远大于收益；本仓本就有 18 个无编号 Gate 段，`gate_count` 仍取「第 N 槽/门禁」max=84 不变（计数链零churn）。
+> - **三处同源改动**（缺一律启动期断言炸）：`EXPECTED_SECTION_NAMES` 插「入口索引」、`_STRICT_GATES` 插同名 Gate、`SCOPE_DOCS_SECTIONS` 登记（docs 档同跑·约 1s，不占 full-only）。
+> - **防假绿**：`--check` 成功/失败都补汇总行 `---- 入口索引门禁：N FAIL / N 脚本 ----`，严格段以该行为 marker（缺行=未真正执行即 FAIL）；退出码语义 0 一致 / 1 过期 / 2 产量守卫。
+> - **实测（本条最有说服力）**：挂载后首跑即**红**——因为 `verify_delivery.py` 的 fail 文案里写了 `python scripts/gen_entry_map.py`，该引用让 `gen_entry_map.py` 的入口来源从「单测覆盖」变成「脚本互调」，索引数据随之过期。重生成后转绿：**249 脚本 · 门禁 77（+1，生成器自身已被门禁调用）· 单测 42**。即门禁上线即自证有效，不是空转。
+> - **文档**：`docs/agent/gates.md` 第 45 条追加「相邻无编号段」小节（触发场景 / 为何不编号 / 修法 / 防假绿 / 单测）。
+> - **验证**：`pytest tests/unit/test_gen_entry_map.py` 4 passed（新增两条汇总行断言）；`--scope docs` 该段 `0 FAIL / 249 脚本`。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/gates.md、scripts/ENTRY-MAP.md、scripts/gen_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1374.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1374_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/verify_delivery.py、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/test_gen_entry_map.py。
+
 ### W1373（2026-12-01）：S-4 入口索引生成与 Backlog 对账
 
 **本批要点**（W1373 S-4 方案 B 落地 + Backlog 对账清偿批）：
@@ -896,22 +909,6 @@
 >
 > - **状态**：**登记滞后清零 + 复盘落档**；46 件冻结窗件待 48h 窗开（已挂定时复查）· 4 个活跃工作树禁碰。
 
-### W1310（2026-11-24）：绢本系列 8 张源件入仓（5472×3072 JPEG·补缺·新目录避免覆盖·像素级判别证画面不同）
-
-> **来源**：用户 2026-11-24 指令「请将核对后剩余的 8 张 silk/hero 原图去重后入仓并完成验证」。
->
-> - **去重与判别双证据**：tmpe 候选 86 件 → MD5 去重 **47 件** → 仓内已逐字存在 **39 件**（ci_shallow / w1287 工作树只是仓内 assets/ 的副本）⇒ 真正未入库 **8 件**；与仓内同名件尺寸相同（均 5472×3072）但**画面不同**（像素判别 corr 0.34–0.58、dhash hamming 22–32 ⇒ 非压缩差异）⇒ 属**补缺**而非冗余。
->
-> - **入仓（新目录·不覆盖既有件）**：assets/promo/silk-hero-src/ —— 既有 assets/promo/silk-hero-set/ 下同名件画面不同 ⇒ 同名入仓即覆盖丢失 ⇒ 独立目录并存 + 目录内 SOURCE.md 说明三者关系与去重依据；8 件按字节拷贝，拷贝后 md5 与源**逐件一致**（8/8）+ PIL 解码校验通过；保留 JPEG 原件不转码（与仓内既有同规格 JPG 做法一致）。
->
-> - **文件**：.github/workflows/README.md, AGENTS.md, CHANGELOG.md, CITATION.cff, HANDOVER.md, README.md, STRUCTURE.md, archive/docs/AGENTS-ARCHIVE.md, archive/docs/workflows-readme-history.md, assets/promo/INDEX.md, assets/promo/silk-hero-src/INDEX.md, assets/promo/silk-hero-src/README.md, assets/promo/silk-hero-src/SOURCE.md, assets/promo/silk-hero-src/silk-hero-04-baigu-furen.jpg, assets/promo/silk-hero-src/silk-hero-05-huoyanshan-yaowang.jpg, assets/promo/silk-hero-src/silk-hero-06-heifengshan.jpg, assets/promo/silk-hero-src/silk-hero-07-dumu-qiao.jpg, assets/promo/silk-hero-src/silk-hero-08-shanye-xinglu.jpg, assets/promo/silk-hero-src/silk-hero-09-wukong-tanyu.jpg, assets/promo/silk-hero-src/silk-hero-10-jingubang.jpg, assets/promo/silk-hero-src/silk-hero-11-fabao-sanjian.jpg, docs/00-导读/W批次编号对账表.md, docs/00-导读/项目说明.md, docs/11-方案报告/README.md, docs/11-方案报告/计划方案/T139-任务计划执行与经验沉淀报告-2026-11-24.md, docs/11-方案报告/设计与架构方案/系统架构方案-分层模块与部署-2026-10-20.md, docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md, docs/INDEX.md, scripts/output/INDEX.md, scripts/output/README.md, scripts/output/_cascade_files_W1310.txt, scripts/output/_vermilion_solid_cache.json, scripts/output/_w1266_allrender.json, scripts/output/_w1309_spec.json, scripts/output/_w1310_spec.json, scripts/output/chart-legend-render-audit.json, scripts/output/file-index.md, scripts/output/stats-changelog.json, scripts/output/stats-index.md, scripts/output/stats.json, scripts/output/svg_text_contrast_graphic_report.json, scripts/output/svg_text_contrast_report.json, scripts/output/tools-inventory.md, site/data/cross-time-danmaku.html, site/data/search-index-zh.js, site/data/tag-cloud.html, site/dukou-engine.html, site/en/search-index-en.js, site/index.html, site/rss.xml
->
-> - **验证**：MD5 + 像素级双证据（去重与判别）· 拷贝完整性 8/8 · 尺寸均 5472×3072 · 既有 silk-hero-set/ 12 件未动（零覆盖）· 目录件由收官链 refresh 生成 · 门禁以本批收官时的实跑结果为准（未跑完前不作「绿」的声明）· 判据与阈值**零放宽**。
->
-> - **声明与实况不符项**：① 初判「同名 ⇒ 同一画面」⇒ 像素级判别证伪（corr 0.55、hamming 22）⇒ 改为补缺入仓；② 初判「backup-v1 为高清原图·仓内为缩放版」⇒ 实测两者同尺寸 5472×3072 ⇒ 差异在画面内容而非分辨率。
->
-> - **状态**：**8 张源件补缺入仓完成**（源件唯一副本风险关闭）· 判据零放宽。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -919,7 +916,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1373），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1374），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

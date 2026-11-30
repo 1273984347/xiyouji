@@ -109,6 +109,7 @@ EXPECTED_SECTION_NAMES = [
     "可视化数据",
     "英文站",
     "目录文档",
+    "入口索引",
     "搜索索引",
     "性能影子",
     "计划方案合规",
@@ -164,6 +165,7 @@ _DOC_FILES_RE = re.compile(
 )
 _SITE_FILES_RE = re.compile(r"^(site/.+\.(html|css|js|xml)|dataset/.+\.json|scripts/output/data/.+\.json)$")
 SCOPE_DOCS_SECTIONS = {
+    "入口索引",
     "docs链接",
     "治理契约",
     "索引健康",
@@ -969,6 +971,22 @@ _STRICT_GATES = [
         fail_msg="目录文档新鲜度违规（生成清单与磁盘漂移·先 git add 本批新件再重跑 python scripts/gen_folder_docs.py --refresh——生成器按 Git 索引收集·refresh 先于 add 必漏新件（W896 口径·W900/W901 连踩）·人工维护件自动跳过）",
         marker_msg="目录文档门禁输出缺汇总行（疑似未真正执行·防静默跳过）：%r",
         ok_msg="目录文档新鲜度通过（%s）",
+        ok_line=-1,
+    ),
+    _StrictGate(
+        section="入口索引",
+        script="gen_entry_map.py",
+        args=("--check",),
+        timeout=120,
+        marker="---- 入口索引门禁：",
+        crash_msg="入口索引门禁执行异常（W1374 挂载·crash 即拦）: %s",
+        fail_msg=(
+            "scripts/ENTRY-MAP.md 或 scripts/output/entry-map.json 与实况不一致"
+            "（改/加/删脚本后未重新生成）——修法：python scripts/gen_entry_map.py"
+            " 然后 git add scripts/ENTRY-MAP.md scripts/output/entry-map.json"
+        ),
+        marker_msg="入口索引门禁输出缺汇总行（疑似未真正执行·防静默跳过）：%r",
+        ok_msg="入口索引通过：%s",
         ok_line=-1,
     ),
     _StrictGate(

@@ -11,12 +11,12 @@
 
 | 类别 | 脚本数 | 含义 |
 |---|---:|---|
-| 挂门禁 | 76 | 由 verify_delivery.py 注册，跑交付门禁即执行；**改它必须先跑 `--scope docs`** |
+| 挂门禁 | 77 | 由 verify_delivery.py 注册，跑交付门禁即执行；**改它必须先跑 `--scope docs`** |
 | CI 独立 | 27 | 由 .github/workflows 调用、未挂门禁，push 时在 CI 执行 |
 | 钩子 | 0 | 由 git 钩子调用、且未挂门禁 |
 | Makefile 目标 | 12 | 无门禁/CI/钩子入口，由 Makefile 目标触发（人工 `make <目标>`） |
 | 脚本互调 | 58 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
-| 单测覆盖 | 43 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
+| 单测覆盖 | 42 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
 | 文档指令 | 4 | 只在文档里出现，靠文档中的命令人工触发 |
 | 无入口 | 29 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
 
@@ -28,7 +28,7 @@
 - **本表不判断「是否仍在用」**：`无入口` 只是「七个入口面都没有痕迹」，不等于可删——先 `git log -1 -- <路径>` 看最近改动与提交消息。
 - **入口来源只列本类**：一个脚本可能同时被 CI 与文档调用，按优先级只显示命中的最高类别；完整多入口数据见 `scripts/output/entry-map.json` 的 `ci`/`hook`/`make`/`tests`/`docs` 字段。
 
-## 挂门禁（76）
+## 挂门禁（77）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -106,6 +106,7 @@
 | `scripts/check_tooltip_spacing.py` | verify_delivery.py |
 | `scripts/check_vermilion_solid.js` | verify_delivery.py |
 | `scripts/check_w_range_literal.py` | verify_delivery.py |
+| `scripts/gen_entry_map.py` | verify_delivery.py |
 | `scripts/generate_csp.py` | verify_delivery.py |
 | `scripts/validate_en.py` | verify_delivery.py |
 
@@ -225,7 +226,7 @@
 | `scripts/w1167_badge_inject.py` | `agent_start.py`、`check_data_badge_coverage.py`（另 1 处） |
 | `scripts/w1167_nav_inject.py` | `agent_start.py`、`check_nav_parity.py`（另 2 处） |
 
-## 单测覆盖（43）
+## 单测覆盖（42）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -252,7 +253,6 @@
 | `scripts/extract_fingerprints.py` | `tests/unit/test_extract_fingerprints.py` |
 | `scripts/fixed_ancestor_probe.py` | `tests/unit/test_w1147_probes.py`、`tests/unit/test_w1230_execution_faces.py` |
 | `scripts/font_weight_probe.py` | `tests/unit/test_w1134_interaction_probes.py` |
-| `scripts/gen_entry_map.py` | `tests/unit/test_gen_entry_map.py` |
 | `scripts/history_grep.py` | `tests/unit/test_history_grep.py` |
 | `scripts/ime_scroll_probe.py` | `tests/unit/test_w1134_interaction_probes.py` |
 | `scripts/j1_name_audit.py` | `tests/unit/test_w1230_execution_faces.py`、`tests/unit/test_w851_j1_name_audit.py` |
