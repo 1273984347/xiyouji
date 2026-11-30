@@ -9,6 +9,8 @@ AIOps 的槽位映射若只按槽号建，会误判。本工具产出「入口�
   py -3 .workbuddy/pending/checks/build_entry_map.py --out .workbuddy/aiops/knowledge/entry_map.json
 
 输出：{generated_at, entry_count, script_count, entries:[{entry, kind, script, line, raw}]}
+
+复用：`collect_entries(root)` 为模块级函数，gen_entry_map.py 直接调用（W1373）。
 """
 import argparse
 import collections
@@ -19,7 +21,21 @@ import os
 import re
 import sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+def _find_root(start: str) -> str:
+    """向上找仓库根（pytest.ini 或 .git）。禁用固定层数：本脚本既可能在
+    .workbuddy/pending/checks/（3 层）运行，也可能在 scripts/（1 层）运行，
+    写死层数会在落地后把 ROOT 指到盘根（W1373 实测：入口数 0，扫描路径成了盘根下的 .github）。"""
+    cur = os.path.abspath(start)
+    while True:
+        if os.path.exists(os.path.join(cur, "pytest.ini")) or os.path.isdir(os.path.join(cur, ".git")):
+            return cur
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            return os.path.abspath(start)
+        cur = parent
+
+
+ROOT = _find_root(os.path.dirname(os.path.abspath(__file__)))
 CALL_RE = re.compile(r"(?:python3?|py -3(?:\.\d+)?|node)\s+[\"']?(scripts/[\w./-]+\.(?:py|js))")
 # 弱引用：任意位置出现 scripts/xxx.py（变量拼接、npm script、python -m 之外的间接形态）。
 # 单独标记 strength=weak，供消费方按需过滤——它的价值是把覆盖率从 30/102 抬到可用区间，
@@ -46,16 +62,12 @@ def scan_file(path, entry, kind, out):
         pass
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=ROOT)
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--min-entries", type=int, default=6,
-                    help="入口数下限；低于判为源发现失效并退出码 2（0 = 关闭）")
-    ap.add_argument("--min-scripts", type=int, default=30,
-                    help="脚本数下限；低于判为源发现失效并退出码 2（0 = 关闭）")
-    args = ap.parse_args()
-    root = os.path.abspath(args.root)
+def collect_entries(root):
+    """扫描四类强入口（workflow / hook / 两个编排脚本），返回去重排序后的条目列表。
+
+    单一事实源：main() 与 gen_entry_map.py 都走这里，扫描口径只维护一次。
+    """
+    root = os.path.abspath(root)
     entries = []
 
     for wf in sorted(glob.glob(os.path.join(root, ".github", "workflows", "*.yml"))):
@@ -89,6 +101,21 @@ def main() -> int:
     for e in entries:
         uniq[(e["entry"], e["script"])] = e
     entries = sorted(uniq.values(), key=lambda x: (x["entry"], x["script"]))
+
+    return entries
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=ROOT)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--min-entries", type=int, default=6,
+                    help="入口数下限；低于判为源发现失效并退出码 2（0 = 关闭）")
+    ap.add_argument("--min-scripts", type=int, default=30,
+                    help="脚本数下限；低于判为源发现失效并退出码 2（0 = 关闭）")
+    args = ap.parse_args()
+    root = os.path.abspath(args.root)
+    entries = collect_entries(root)
 
     by_entry = collections.Counter(e["entry"] for e in entries)
     n_scripts = len({e["script"] for e in entries})

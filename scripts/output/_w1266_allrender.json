@@ -1403,7 +1403,7 @@
     },
     {
       "page": "site/data/cross-time-danmaku.html",
-      "sha": "e7819a9f1b5b",
+      "sha": "da3c58f7f44b",
       "static": {
         "svg": true,
         "cls": true,
@@ -5373,7 +5373,7 @@
     },
     {
       "page": "site/data/tag-cloud.html",
-      "sha": "9abffa867647",
+      "sha": "f3e86ccd9957",
       "static": {
         "svg": false,
         "cls": true,
@@ -6233,7 +6233,7 @@
     },
     {
       "page": "site/dukou-engine.html",
-      "sha": "ea2b29bb50cd",
+      "sha": "20b7f6efc5eb",
       "static": {
         "svg": true,
         "cls": false,
@@ -6352,7 +6352,7 @@
     },
     {
       "page": "site/index.html",
-      "sha": "164b10574e94",
+      "sha": "1100f7b3eef1",
       "static": {
         "svg": true,
         "cls": false,
@@ -8507,9 +8507,9 @@
           "w": 1002,
           "h": 620,
           "marks": 24,
-          "texts": 21,
+          "texts": 22,
           "kind": "chart",
-          "basis": "1002x620·图元 24·文本 21·命中图表词表"
+          "basis": "1002x620·图元 24·文本 22·命中图表词表"
         },
         {
           "cls": "",

@@ -51,7 +51,11 @@
 - `rag/`
 - `utils/`
 
-## 文件（258）
+## 文件（260）
+
+### Markdown 文档
+
+- `ENTRY-MAP.md`
 
 ### Python 脚本
 
@@ -209,6 +213,7 @@
 - `font_weight_probe.py`
 - `gen_archive_manifest.py`
 - `gen_dataset_index.py`
+- `gen_entry_map.py`
 - `gen_folder_docs.py`
 - `gen_og_cover.py`
 - `gen_rss.py`

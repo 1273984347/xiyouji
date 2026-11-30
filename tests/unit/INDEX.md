@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（166）
+## 文件（167）
 
 ### Python 脚本
 
@@ -70,6 +70,7 @@
 - `test_folder_docs_gate.py`
 - `test_folder_docs_summary.py`
 - `test_four_digit_wnum.py`
+- `test_gen_entry_map.py`
 - `test_history_grep.py`
 - `test_inline_css_resync.py`
 - `test_inlined_css_source.py`

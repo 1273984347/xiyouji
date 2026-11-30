@@ -1,0 +1,4901 @@
+{
+ "source": "gen_entry_map.py",
+ "total_scripts": 249,
+ "by_category": {
+  "gate": 76,
+  "ci": 27,
+  "hook": 0,
+  "make": 12,
+  "script": 58,
+  "test": 43,
+  "doc": 4,
+  "none": 29
+ },
+ "rows": [
+  {
+   "script": "scripts/__init__.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "run_all.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/_audit_render_states.js",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "screenshot-review.yml"
+   ],
+   "hook": [],
+   "by_script": [
+    "_render_scope.js"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_contract_smoke.js",
+    "check_dark_state_gate.js"
+   ],
+   "docs": [
+    "docs/agent/pitfalls-topics/flow-collab.md",
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/_check_json_copies.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_json_copies.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/_check_pipeline_consistency.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/_cite_probe.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "check_claude_md.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [],
+   "docs": [
+    "docs/agent/pitfalls-topics/data-trust.md",
+    "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/_gen_search_index.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "check_search_index_fresh.py",
+    "new_page.py",
+    "verify_delivery.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_search_index_fresh.py"
+   ],
+   "weak_refs": [
+    "batch_closeout.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/00-导读/文档规范.md",
+    "docs/agent/batch-closeout-checklist.md",
+    "docs/agent/gates.md",
+    "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/_render_scope.js",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_dark_state_gate.js"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "_audit_render_states.js",
+    "check_dark_state_gate.js"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/a11y_audit.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "ci.yml"
+   ],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_a11y_audit.py"
+   ],
+   "weak_refs": [
+    "acceptance_snapshot.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/03-主题与情节专题/妖怪生态学专题.md",
+    "docs/S4-学术投稿/01-论文/设计方向-新中式数字雅集.md",
+    "docs/S4-学术投稿/05-投稿/装饰投稿/设计方向-新中式数字雅集.md",
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/acceptance_snapshot.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/agent/pitfalls-topics/data-trust.md",
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/agent_start.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1104_agent_start_freshness.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "doc_areas.py"
+   ],
+   "docs": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "docs/10-方法论沉淀/治理文档分层与按需查表.md",
+    "docs/superpowers/plans/2026-10-11-agents-layered-restructure.md"
+   ]
+  },
+  {
+   "script": "scripts/agg_entities.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/archive_file.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "batch_cascade.py",
+    "check_script_coverage.py",
+    "gen_tools_inventory.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/archive_ledger_rows.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "batch_closeout.py",
+    "check_doc_size_budget.py",
+    "check_registration_surface.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "batch_cascade.py",
+    "batch_closeout.py",
+    "check_doc_size_budget.py",
+    "check_doc_sync.py",
+    "check_registration_surface.py",
+    "gen_tools_inventory.py"
+   ],
+   "docs": [
+    "docs/10-方法论沉淀/归档分卷维护手册.md"
+   ]
+  },
+  {
+   "script": "scripts/archive_segments.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_doc_size_budget.py",
+    "preflight_check.py",
+    "rebuild_section.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_archive_segments.py",
+    "tests/unit/test_archive_segments_migration_plan.py",
+    "tests/unit/test_archive_segments_plan_scope.py",
+    "tests/unit/test_archive_segments_transaction.py",
+    "tests/unit/test_w1142_volume_remedies.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "archive_ledger_rows.py",
+    "batch_cascade.py",
+    "batch_closeout.py",
+    "check_doc_size_budget.py",
+    "check_script_coverage.py",
+    "gen_tools_inventory.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/00-导读/文档规范.md",
+    "docs/10-方法论沉淀/归档分卷维护手册.md"
+   ]
+  },
+  {
+   "script": "scripts/archive_tier2.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_archive_health.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_archive_health.py",
+    "tests/unit/test_w1230_execution_faces.py",
+    "tests/unit/test_w1335_archive_sharding.py"
+   ],
+   "weak_refs": [
+    "check_archive_health.py",
+    "check_script_coverage.py",
+    "gen_archive_manifest.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/10-方法论沉淀/归档分卷维护手册.md"
+   ]
+  },
+  {
+   "script": "scripts/audit_oneoff.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_audit_oneoff.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/audit_repo.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1149_reader_dataset.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/10-方法论沉淀/全仓深度审计SOP-可复用.md"
+   ]
+  },
+  {
+   "script": "scripts/backfill_changelog.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "batch_closeout.py",
+    "check_segment_gaps.py",
+    "rebuild_section.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1120_size_threshold_and_rebuild.py",
+    "tests/unit/test_w1122_pending_faces.py",
+    "tests/unit/test_w1124_closeout_rebuild.py",
+    "tests/unit/test_w1157_changelog_block_guard.py"
+   ],
+   "weak_refs": [
+    "batch_cascade.py",
+    "check_script_coverage.py",
+    "version_surface.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/baseline_snapshot.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/batch_cascade.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "archive_segments.py",
+    "backfill_changelog.py",
+    "check_cascade_line_anchor.py",
+    "gen_version_footer.py",
+    "preflight_check.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_agents_tail_anchor.py",
+    "tests/unit/test_archive_segments_migration_plan.py",
+    "tests/unit/test_batch_cascade_status_wnum.py",
+    "tests/unit/test_batch_spec.py",
+    "tests/unit/test_cascade_chain_entry_date_prefix.py",
+    "tests/unit/test_cascade_handover_rotate.py",
+    "tests/unit/test_cascade_line_anchor.py",
+    "tests/unit/test_cascade_precheck.py",
+    "tests/unit/test_milestone_block_regex.py",
+    "tests/unit/test_preflight_touches.py",
+    "tests/unit/test_w1120_cascade_file_index_idempotence.py",
+    "tests/unit/test_w1122_cascade_idempotence.py",
+    "tests/unit/test_w1124_closeout_rebuild.py",
+    "tests/unit/test_w1127_closeout_tools.py",
+    "tests/unit/test_w1314_handover_audit.py"
+   ],
+   "weak_refs": [
+    "backfill_changelog.py",
+    "batch_closeout.py",
+    "check_doc_size_budget.py",
+    "gen_tools_inventory.py",
+    "preflight_check.py",
+    "version_surface.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/10-方法论沉淀/幂等守卫与判定口径三类自相矛盾根修.md",
+    "docs/10-方法论沉淀/批次交付流水线.md",
+    "docs/10-方法论沉淀/改动后影响面扫描.md",
+    "docs/superpowers/plans/2026-10-11-version-space-inventory.md"
+   ]
+  },
+  {
+   "script": "scripts/batch_closeout.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "build_entry_map.py",
+    "pre_push_gate.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_batch_closeout_group_expand.py",
+    "tests/unit/test_batch_closeout_hash_repair.py",
+    "tests/unit/test_w1102_batch_closeout.py",
+    "tests/unit/test_w1114_version_surface.py",
+    "tests/unit/test_w1120_size_threshold_and_rebuild.py",
+    "tests/unit/test_w1124_closeout_rebuild.py",
+    "tests/unit/test_w1151_closeout_add_chunk.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "rebuild_section.py"
+   ],
+   "docs": [
+    "AGENTS.md",
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/agent/periodic-ops-checklist.md"
+   ]
+  },
+  {
+   "script": "scripts/batch_screenshots.js",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "screenshot-review.yml"
+   ],
+   "hook": [],
+   "by_script": [
+    "check_screenshot_scope.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_chart_values.js",
+    "pre_release_screenshot.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/batch_spec.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "backfill_changelog.py",
+    "batch_cascade.py",
+    "batch_closeout.py",
+    "check_commit_scope.py",
+    "safe_commit.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_batch_spec.py",
+    "tests/unit/test_w1142_volume_remedies.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/agent/pitfalls-topics/data-trust.md"
+   ]
+  },
+  {
+   "script": "scripts/build_entry_map.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "gen_entry_map.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_build_entry_map.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/build_reader.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_reader_rss_fresh.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1149_reader_dataset.py"
+   ],
+   "weak_refs": [
+    "check_cross_line_rewrite.py",
+    "check_reader_rss_fresh.py",
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/bump_footer_version.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/bump_version.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "verify_delivery.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_index_health.py"
+   ],
+   "docs": [
+    "docs/00-导读/文档规范.md",
+    "docs/00-导读/统计口径说明.md",
+    "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
+    "docs/superpowers/plans/2026-10-11-version-space-inventory.md"
+   ]
+  },
+  {
+   "script": "scripts/cascade_idempotence.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "batch_cascade.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1122_cascade_idempotence.py"
+   ],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/cascade_lock.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "batch_cascade.py",
+    "preflight_check.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/chart_label_clipping_probe.js",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_chart_label_clipping.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_chart_label_clipping.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/chart_render_probe.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "ci.yml"
+   ],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_chart_render_probe.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_action_refs.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "security.yml",
+    "workflow-lint.yml"
+   ],
+   "hook": [],
+   "by_script": [
+    "check_install_pins.py",
+    "external_rule_scope.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_external_rule_coverage.py"
+   ],
+   "docs": [
+    "docs/10-方法论沉淀/CI提速与门禁健壮性方法论.md"
+   ]
+  },
+  {
+   "script": "scripts/check_agents_layers.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_doc_sync.py",
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/10-方法论沉淀/治理文档分层与按需查表.md",
+    "docs/superpowers/plans/2026-10-13-code-refactor-w728.md"
+   ]
+  },
+  {
+   "script": "scripts/check_archive_health.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "batch_cascade.py",
+    "gen_archive_manifest.py",
+    "gen_folder_docs.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_archive_health.py",
+    "tests/unit/test_w1230_execution_faces.py",
+    "tests/unit/test_w1335_archive_sharding.py"
+   ],
+   "weak_refs": [
+    "archive_tier2.py",
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/10-方法论沉淀/归档分卷维护手册.md"
+   ]
+  },
+  {
+   "script": "scripts/check_audit_trigger.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "preflight_check.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_audit_trigger.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/agent/adversarial-audit-prompt.md"
+   ]
+  },
+  {
+   "script": "scripts/check_backlog_review.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "preflight_check.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_backlog_review.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "security_scan.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/check_capacity_budget.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1205_batch_scripts.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/check_cascade_line_anchor.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "batch_cascade.py",
+    "version_surface.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_cascade_line_anchor.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "batch_cascade.py",
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_chapter_stats_sync.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_chart_colorblind.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "new_page.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/check_chart_content_completeness.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "batch_closeout.py",
+    "ci_sim.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_chart_content_completeness.py",
+    "tests/unit/test_w1277_p3_fixes.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_chart_data.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_chart_values.js"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_chart_data.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "DESIGN.md",
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/check_chart_degrade.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/check_chart_design_parity.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_chart_design_parity.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/agent/pitfalls-topics/flow-collab.md"
+   ]
+  },
+  {
+   "script": "scripts/check_chart_label_clipping.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "chart_label_clipping_probe.js",
+    "ci_sim.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_chart_label_clipping.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_chart_values.js",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_visualization_data.py",
+    "tests/unit/test_w1367_gate_resilience.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "HANDOVER.md",
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/10-方法论沉淀/人机创意工作流方法论.md"
+   ]
+  },
+  {
+   "script": "scripts/check_citability.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_chart_values.js",
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/check_citations.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "sync_search_corpus.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/00-导读/文档规范.md",
+    "docs/00-导读/统计口径说明.md",
+    "docs/10-方法论沉淀/Preflight与Subagent模板.md",
+    "docs/S4-学术投稿/01-论文/可验证性方向-匿名稿.md",
+    "docs/S4-学术投稿/01-论文/可验证性方向-投稿版.md",
+    "docs/S4-学术投稿/01-论文/可验证性方向-数字人文研究适配版.md",
+    "docs/S4-学术投稿/01-论文/可验证性方向-英文short-paper.md",
+    "docs/S4-学术投稿/03-审查与核验/审查报告-全目录有据可依复核-2026-10-06.md",
+    "docs/S4-学术投稿/03-审查与核验/审查报告-明清小说方向-2026-09-26.md",
+    "docs/S4-学术投稿/03-审查与核验/引用核验报告-PaperCheck-明清小说方向-2026-10-06.md",
+    "docs/S4-学术投稿/03-审查与核验/数据核验与复现报告-可验证性方向-2026-09-28.md",
+    "docs/S4-学术投稿/03-审查与核验/数据核验与复现报告-明清小说方向-2026-09-28.md",
+    "docs/S4-学术投稿/04-文献研究/艺术学四类文献-参考与借鉴工作稿.md",
+    "docs/S4-学术投稿/05-投稿/CSSCI投稿/可验证性方向-匿名稿.md",
+    "docs/S4-学术投稿/05-投稿/CSSCI投稿/可验证性方向-投稿版.md",
+    "docs/S4-学术投稿/05-投稿/SSCI投稿/可验证性方向-英文short-paper.md",
+    "docs/S4-学术投稿/05-投稿/数字人文研究投稿/可验证性方向-匿名稿.md",
+    "docs/S4-学术投稿/05-投稿/数字人文研究投稿/可验证性方向-投稿版.md",
+    "docs/S4-学术投稿/05-投稿/数字人文研究投稿/可验证性方向-数字人文研究适配版.md",
+    "docs/S4-学术投稿/05-投稿/科技与出版投稿/可验证性方向-投稿版.md",
+    "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/check_claude_md.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_commit_scope.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "risk_precheck.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_batch_spec.py",
+    "tests/unit/test_commit_scope.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_content_consistency.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_content_hygiene.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "batch_cascade.py",
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_contract_smoke.js",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "screenshot-review.yml"
+   ],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_corruption.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_crop.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1230_wire_archive.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/agent/pitfalls-topics/flow-collab.md"
+   ]
+  },
+  {
+   "script": "scripts/check_cross_line_rewrite.py",
+   "cat": "make",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "ci_sim.py"
+   ],
+   "make": [
+    "cross-line"
+   ],
+   "tests": [
+    "tests/unit/test_cross_line_rewrite.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/agent/pitfalls-topics/flow-collab.md"
+   ]
+  },
+  {
+   "script": "scripts/check_csp_drift.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1110_gate_slots.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_css_decl_separators.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_css_inline_residue.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_css_inline_residue.py"
+   ],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_css_orphan_selectors.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_css_var_refs.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_css_var_selfref.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "batch_closeout.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1110_gate_slots.py"
+   ],
+   "weak_refs": [
+    "batch_closeout.py",
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_dark_heatmap_ramps.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_dark_heatmap_ramps.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/check_dark_state_gate.js",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "screenshot-review.yml"
+   ],
+   "hook": [],
+   "by_script": [
+    "_render_scope.js"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "_audit_render_states.js",
+    "check_dark_heatmap_ramps.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_dashboard_kpi.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_data_badge_coverage.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_data_copy_chain.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "ci_sim.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_data_copy_chain.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_data_drift.js",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "risk_precheck.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/test_analyzer_smoke.py",
+    "tests/unit/test_w1231_data_drift.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/agent/pitfalls-topics/flow-collab.md",
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/check_dataset_manifest.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "audit_repo.py",
+    "gen_dataset_index.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1149_reader_dataset.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "gen_dataset_index.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/10-方法论沉淀/全仓深度审计SOP-可复用.md"
+   ]
+  },
+  {
+   "script": "scripts/check_dataset_provenance.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "gen_dataset_index.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1138_dataset_provenance.py",
+    "tests/unit/test_w1141_gate_mount.py",
+    "tests/unit/test_w1143_benchmark.py",
+    "tests/unit/test_w1145_quote_exactness.py"
+   ],
+   "weak_refs": [
+    "gen_dataset_index.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/10-方法论沉淀/全仓深度审计SOP-可复用.md"
+   ]
+  },
+  {
+   "script": "scripts/check_db_schema.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "ci_sim.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_db_schema.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/agent/agent-web.md"
+   ]
+  },
+  {
+   "script": "scripts/check_design_asset_manifest.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1135_gates.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_design_doc_drift.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "export_design_tokens.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/check_design_identity.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_doc_numbers.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "batch_closeout.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "batch_closeout.py",
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_doc_size_budget.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "batch_cascade.py",
+    "preflight_check.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_agents_tail_anchor.py",
+    "tests/unit/test_batch_spec.py",
+    "tests/unit/test_doc_size_budget.py",
+    "tests/unit/test_w1120_size_threshold_and_rebuild.py",
+    "tests/unit/test_w1142_volume_remedies.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "archive_segments.py",
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/10-方法论沉淀/批次交付流水线.md",
+    "docs/agent/closeout-agent-prompt.md"
+   ]
+  },
+  {
+   "script": "scripts/check_doc_sync.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "check_pitfalls_split.py",
+    "ci_sim.py",
+    "mutation_lab.py",
+    "release.py",
+    "risk_precheck.py",
+    "stats.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_doc_sync_ledger_hash.py",
+    "tests/unit/test_preflight_touches.py",
+    "tests/unit/test_risk_precheck.py",
+    "tests/unit/test_stats_sync.py",
+    "tests/unit/test_status_z_parse.py",
+    "tests/unit/test_w1130_c9_report_scope.py",
+    "tests/unit/test_w1145_archive_glob.py",
+    "tests/unit/test_w1151_c4_archive_table.py",
+    "tests/unit/test_w1215_count_markers.py"
+   ],
+   "weak_refs": [
+    "ledger_close_check.py",
+    "release.py",
+    "stats.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/00-导读/文档规范.md",
+    "docs/10-方法论沉淀/E2文档同步区分历史vs现役.md",
+    "docs/agent-guardrails/merge-patch.md",
+    "docs/agent/closeout-agent-prompt.md",
+    "docs/agent/pitfalls-topics/flow-collab.md",
+    "docs/superpowers/plans/2026-10-11-version-space-inventory.md"
+   ]
+  },
+  {
+   "script": "scripts/check_docker_pin.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "security.yml"
+   ],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_external_rule_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_dual_source_scan.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "batch_cascade.py",
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_dynamic_links.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/check_embedded_stale_markers.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_emoji_icons.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_en_data_source.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_external_rule_coverage.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "security.yml"
+   ],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_fallback_fidelity.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_folder_docs.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_lfs_text_purity.py",
+    "ci_sim.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_folder_docs_gate.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "gen_folder_docs.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_frontmatter.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/00-导读/文档规范.md"
+   ]
+  },
+  {
+   "script": "scripts/check_glossary.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/00-导读/文档规范.md",
+    "docs/10-方法论沉淀/人机创意工作流方法论.md"
+   ]
+  },
+  {
+   "script": "scripts/check_gov_doc_claims.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "preflight_check.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_placeholder_hash_carrier.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_governance_docs.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/test_verify_delivery_version.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/check_gsap_motion.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_emoji_icons.py",
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_html_head_content.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_icon_fields.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_emoji_icons.py",
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_index_health.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "ci_sim.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "gen_folder_docs.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/00-导读/文档规范.md"
+   ]
+  },
+  {
+   "script": "scripts/check_inlined_css.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_inlined_css_source.py"
+   ],
+   "weak_refs": [
+    "check_capacity_budget.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/check_install_pins.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "security.yml"
+   ],
+   "hook": [],
+   "by_script": [
+    "external_rule_scope.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_external_rule_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_interaction_binding.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "ci_sim.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_interaction_binding.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_js_syntax.js",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_js_syntax.py",
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/10-方法论沉淀/前端显示问题诊断SOP.md"
+   ]
+  },
+  {
+   "script": "scripts/check_js_syntax.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "ci.yml"
+   ],
+   "hook": [],
+   "by_script": [
+    "release.py"
+   ],
+   "make": [
+    "audit"
+   ],
+   "tests": [],
+   "weak_refs": [
+    "check_corruption.py",
+    "check_js_syntax.js",
+    "gen_tools_inventory.py"
+   ],
+   "docs": [
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/check_json_copies.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "_check_json_copies.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "_check_json_copies.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_kpi_card_base.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_lfs_text_purity.py",
+   "cat": "make",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_folder_docs.py",
+    "ci_sim.py"
+   ],
+   "make": [
+    "lfs-text-purity"
+   ],
+   "tests": [],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_mobile_viewport.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1165_mobile_viewport.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_motion_ban.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_gsap_motion.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "acceptance_snapshot.py",
+    "check_gsap_motion.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_motion_guard.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1135_gates.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/agent/pitfalls-topics/flow-collab.md"
+   ]
+  },
+  {
+   "script": "scripts/check_nav_parity.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_no_brand_refs.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "security.yml"
+   ],
+   "hook": [],
+   "by_script": [
+    "gen_folder_docs.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_no_goatcounter.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "ci.yml"
+   ],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_no_goatcounter.py"
+   ],
+   "weak_refs": [
+    "judge_gate.py"
+   ],
+   "docs": [
+    "docs/agent/pitfalls-topics/flow-collab.md"
+   ]
+  },
+  {
+   "script": "scripts/check_no_hardcoded_endpoint.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_placeholder_hash_carrier.py",
+    "generate_csp.py",
+    "inject_service_endpoint.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1205_batch_scripts.py"
+   ],
+   "weak_refs": [
+    "generate_csp.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/check_orchestration_refs.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "ci.yml"
+   ],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_page_admission.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "ci_sim.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_page_admission.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_page_css_deps.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_page_css_deps.py"
+   ],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_parser_anchor_coverage.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "batch_cascade.py",
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_path_form.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_path_form.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/check_perf_shadow.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_pitfall_id_unique.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "check_pitfalls_split.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1106_pitfall_id_unique.py",
+    "tests/unit/test_w1110_gate_slots.py",
+    "tests/unit/test_w1112_judge_fix.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_pitfalls_split.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_pitfalls_split.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/check_placeholder_hash_carrier.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "ci_sim.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_placeholder_hash_carrier.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_plan_template.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "ci_sim.py",
+    "plan_template_review.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_plan_template.py",
+    "tests/unit/test_plan_template_read_disk.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_powershell_parse.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1110_gate_slots.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_public_layer_coverage.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_public_layer_coverage_ext.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_public_repo_secrets.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_public_repo_secrets.py"
+   ],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_reader_integrity.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "audit_repo.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1149_reader_dataset.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/10-方法论沉淀/全仓深度审计SOP-可复用.md"
+   ]
+  },
+  {
+   "script": "scripts/check_reader_rss_fresh.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_refresh_order.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_refresh_order.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/check_registration_surface.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "batch_closeout.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1116_selfcheck_gates.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "batch_closeout.py",
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_repo_layout.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_repo_layout.py",
+    "tests/unit/test_w1124_closeout_rebuild.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_review_trigger.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "preflight_check.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_review_trigger.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "gen_tools_inventory.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_screenshot_gates.js",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "screenshot-review.yml"
+   ],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_chart_data.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/agent/gates.md"
+   ]
+  },
+  {
+   "script": "scripts/check_screenshot_scope.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "screenshot-review.yml"
+   ],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1126_screenshot_scope.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/check_screenshot_theme_delta.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_script_coverage.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_script_coverage.py",
+    "tests/unit/test_script_hygiene.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/check_search_index_fresh.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_search_index_fresh.py"
+   ],
+   "weak_refs": [
+    "_gen_search_index.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/check_segment_gaps.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1127_closeout_tools.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_seo_head.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "inject_seo_head.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "inject_descriptions.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/check_stat_events.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "stat_event_probe.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1168_stat_events.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_story_timeline_sync.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_chapter_stats_sync.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_structure.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_orchestration_refs.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/10-方法论沉淀/前端显示问题诊断SOP.md",
+    "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/check_svg_text_contrast.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "batch_closeout.py",
+    "ci_sim.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1282_graphic_contrast_scope.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_template_contract.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "new_page.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_token_coverage.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1276_token_scope.py"
+   ],
+   "weak_refs": [
+    "acceptance_snapshot.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/check_tooltip_spacing.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1135_gates.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_vermilion_solid.js",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_vermilion_solid.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_w_range_literal.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/ci_repair_apt_mirror.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "ci.yml",
+    "screenshot-review.yml"
+   ],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/ci_sim.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "ci-sim.yml"
+   ],
+   "hook": [
+    "hook:pre-push"
+   ],
+   "by_script": [
+    "check_lfs_text_purity.py",
+    "pre_push_gate.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_ci_sim.py"
+   ],
+   "weak_refs": [
+    "pre_push_gate.py"
+   ],
+   "docs": [
+    "README.md",
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/agent/gates.md",
+    "docs/agent/pitfalls-topics/flow-collab.md"
+   ]
+  },
+  {
+   "script": "scripts/color_delta_guard.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1103_color_delta_guard.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/containment_block_scan.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1147_probes.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/10-方法论沉淀/CSS包含块退化与交互后态机检范式.md",
+    "docs/agent/pitfalls-topics/flow-collab.md"
+   ]
+  },
+  {
+   "script": "scripts/data_validate.py",
+   "cat": "make",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [
+    "data-validate"
+   ],
+   "tests": [
+    "tests/test_data_validate.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/superpowers/plans/2026-09-30-maintenance-backlog-registry.md"
+   ]
+  },
+  {
+   "script": "scripts/debug_page.js",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/detect_unwrapped_tables.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "screenshot-review.yml"
+   ],
+   "hook": [],
+   "by_script": [
+    "check_screenshot_scope.py"
+   ],
+   "make": [
+    "audit"
+   ],
+   "tests": [],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/diagnose_overflow.js",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "pre_release_screenshot.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/dismiss_pillow_alerts.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_dismiss_pillow_alerts.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/agent/pitfalls-topics/flow-collab.md"
+   ]
+  },
+  {
+   "script": "scripts/dismiss_scorecard_alerts.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_dismiss_scorecard_alerts.py"
+   ],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/doc_areas.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "check_doc_sync.py",
+    "verify_delivery.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [],
+   "docs": [
+    "docs/superpowers/plans/2026-10-13-code-refactor-w728.md"
+   ]
+  },
+  {
+   "script": "scripts/docs_index.py",
+   "cat": "make",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "check_index_health.py"
+   ],
+   "make": [
+    "docs-index"
+   ],
+   "tests": [
+    "tests/test_docs_index.py",
+    "tests/unit/test_docs_index.py"
+   ],
+   "weak_refs": [
+    "agent_start.py",
+    "batch_closeout.py",
+    "check_folder_docs.py",
+    "check_index_health.py",
+    "gen_folder_docs.py"
+   ],
+   "docs": [
+    "docs/00-导读/文档规范.md",
+    "docs/INDEX.md",
+    "docs/agent/batch-closeout-checklist.md"
+   ]
+  },
+  {
+   "script": "scripts/drl_spotcheck.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/test_drl_spotcheck.py"
+   ],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/embed_json.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_embed_json.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/export_design_tokens.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_chart_colorblind.py",
+    "check_design_doc_drift.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_tool_scripts_cli.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_design_doc_drift.py",
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/00-导读/design.md",
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/external_rule_scope.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "workflow-lint.yml"
+   ],
+   "hook": [],
+   "by_script": [
+    "check_action_refs.py",
+    "check_install_pins.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [],
+   "docs": [
+    "docs/agent/pitfalls-topics/flow-collab.md"
+   ]
+  },
+  {
+   "script": "scripts/extract_datasets.js",
+   "cat": "doc",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/superpowers/plans/2026-09-30-maintenance-backlog-registry.md"
+   ]
+  },
+  {
+   "script": "scripts/extract_fingerprints.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_extract_fingerprints.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/extract_strings.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/fetch_gate_stats.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "stat_event_probe.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "gen_tools_inventory.py",
+    "judge_gate.py"
+   ],
+   "docs": [
+    "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/fixed_ancestor_probe.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1147_probes.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/10-方法论沉淀/CSS包含块退化与交互后态机检范式.md"
+   ]
+  },
+  {
+   "script": "scripts/font_weight_probe.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1134_interaction_probes.py"
+   ],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/gen_archive_manifest.py",
+   "cat": "make",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_archive_health.py"
+   ],
+   "make": [
+    "archive-manifest"
+   ],
+   "tests": [
+    "tests/unit/test_w1335_archive_sharding.py"
+   ],
+   "weak_refs": [
+    "archive_tier2.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/10-方法论沉淀/归档分卷维护手册.md"
+   ]
+  },
+  {
+   "script": "scripts/gen_dataset_index.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_dataset_manifest.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/gen_entry_map.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_gen_entry_map.py"
+   ],
+   "weak_refs": [
+    "build_entry_map.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/gen_folder_docs.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "batch_closeout.py",
+    "check_folder_docs.py",
+    "gen_tools_inventory.py",
+    "verify_delivery.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_folder_docs_gate.py"
+   ],
+   "weak_refs": [
+    "agent_start.py",
+    "check_folder_docs.py",
+    "gen_tools_inventory.py"
+   ],
+   "docs": [
+    "docs/00-导读/INDEX.md",
+    "docs/00-导读/遗留总账.md",
+    "docs/07-学以致用/INDEX.md",
+    "docs/08-提升认知/INDEX.md",
+    "docs/09-精神塑造/INDEX.md",
+    "docs/12-提示词库/INDEX.md",
+    "docs/12-提示词库/README.md",
+    "docs/README.md",
+    "docs/S2-外部分享/INDEX.md",
+    "docs/S2-外部分享/README.md",
+    "docs/S2-学术投稿/INDEX.md",
+    "docs/S2-学术投稿/README.md",
+    "docs/S3-方法论外部分享/INDEX.md",
+    "docs/S4-学术投稿/00-决策导航/README.md",
+    "docs/S4-学术投稿/01-论文/README.md",
+    "docs/S4-学术投稿/02-大纲与规划/README.md",
+    "docs/S4-学术投稿/03-审查与核验/AIGC/INDEX.md",
+    "docs/S4-学术投稿/03-审查与核验/AIGC/README.md",
+    "docs/S4-学术投稿/03-审查与核验/README.md",
+    "docs/S4-学术投稿/03-审查与核验/查重/INDEX.md",
+    "docs/S4-学术投稿/03-审查与核验/查重/README.md",
+    "docs/S4-学术投稿/04-文献研究/README.md",
+    "docs/S4-学术投稿/05-投稿/CSSCI投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/CSSCI投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/SCI投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/SCI投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/SSCI投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/SSCI投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/中文核心期刊要目总览投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/中文核心期刊要目总览投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/南京艺术学院学报（美术与设计）投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/南京艺术学院学报（美术与设计）投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/数字人文研究投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/数字人文研究投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/文艺研究投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/文艺研究投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/新美术投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/新美术投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/明清小说研究投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/明清小说研究投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/民族艺术投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/民族艺术投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/科技与出版投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/科技与出版投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/美术研究投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/美术研究投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/艺术学研究投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/艺术学研究投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/艺术理论与艺术史学刊投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/艺术理论与艺术史学刊投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/艺术百家投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/艺术百家投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/艺术设计研究投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/艺术设计研究投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/装饰投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/装饰投稿/README.md",
+    "docs/S4-学术投稿/05-投稿/装饰投稿/图表/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/装饰投稿/图表/README.md",
+    "docs/S4-学术投稿/05-投稿/设计投稿/INDEX.md",
+    "docs/S4-学术投稿/05-投稿/设计投稿/README.md",
+    "docs/S4-学术投稿/06-文献/PDF/README.md",
+    "docs/S4-学术投稿/06-文献/README.md",
+    "docs/S4-学术投稿/06-文献/md/INDEX.md",
+    "docs/S4-学术投稿/06-文献/md/README.md",
+    "docs/S4-学术投稿/06-文献/readers/2024_Ping-Wang_西游重译本文体计量比较_DSH39-1/INDEX.md",
+    "docs/S4-学术投稿/06-文献/readers/2024_Ping-Wang_西游重译本文体计量比较_DSH39-1/README.md",
+    "docs/S4-学术投稿/06-文献/readers/2024_Ping-Wang_西游重译本文体计量比较_DSH39-1/assets/INDEX.md",
+    "docs/S4-学术投稿/06-文献/readers/2024_Ping-Wang_西游重译本文体计量比较_DSH39-1/assets/README.md",
+    "docs/S4-学术投稿/06-文献/readers/2024_Ping-Wang_西游重译本文体计量比较_DSH39-1/assets/equations/INDEX.md",
+    "docs/S4-学术投稿/06-文献/readers/2024_Ping-Wang_西游重译本文体计量比较_DSH39-1/assets/equations/README.md",
+    "docs/S4-学术投稿/06-文献/readers/INDEX.md",
+    "docs/S4-学术投稿/06-文献/readers/README.md",
+    "docs/S4-学术投稿/07-图表/README.md",
+    "docs/S4-学术投稿/08-框架/README.md",
+    "docs/S4-学术投稿/tools/INDEX.md",
+    "docs/_templates/INDEX.md",
+    "docs/_templates/README.md",
+    "docs/_templates/duipai/INDEX.md",
+    "docs/agent-guardrails/INDEX.md",
+    "docs/agent-guardrails/README.md",
+    "docs/agent/INDEX.md",
+    "docs/agent/README.md",
+    "docs/agent/batch-closeout-checklist.md",
+    "docs/agent/pitfalls-topics/INDEX.md",
+    "docs/agent/pitfalls-topics/README.md",
+    "docs/superpowers/INDEX.md",
+    "docs/superpowers/README.md",
+    "docs/superpowers/plans/INDEX.md",
+    "docs/superpowers/plans/README.md"
+   ]
+  },
+  {
+   "script": "scripts/gen_og_cover.py",
+   "cat": "doc",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "check_seo_head.py"
+   ],
+   "docs": [
+    "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/gen_rss.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_reader_rss_fresh.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1232_gates.py"
+   ],
+   "weak_refs": [
+    "check_reader_rss_fresh.py",
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/gen_sitemap.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "new_page.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "batch_closeout.py",
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/gen_tools_inventory.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "gen_folder_docs.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_tools_inventory.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/gen_version_footer.py",
+   "cat": "make",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [
+    "dukou-footer"
+   ],
+   "tests": [],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/10-方法论沉淀/归档分卷维护手册.md"
+   ]
+  },
+  {
+   "script": "scripts/generate_csp.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "batch_closeout.py",
+    "chart_render_probe.py",
+    "check_csp_drift.py",
+    "check_no_goatcounter.py",
+    "check_placeholder_hash_carrier.py",
+    "ci_sim.py",
+    "new_page.py",
+    "risk_precheck.py",
+    "verify_delivery.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_placeholder_hash_carrier.py",
+    "tests/unit/test_w1110_gate_slots.py",
+    "tests/unit/test_w1168_stat_events.py"
+   ],
+   "weak_refs": [
+    "chart_render_probe.py",
+    "check_csp_drift.py",
+    "check_placeholder_hash_carrier.py",
+    "gen_tools_inventory.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "AGENTS.md",
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/00-导读/文档规范.md",
+    "docs/00-导读/新Agent启动Prompt.md",
+    "docs/10-方法论沉淀/前端显示问题诊断SOP.md",
+    "docs/agent-guardrails/README.md",
+    "docs/agent/batch-closeout-checklist.md",
+    "docs/agent/gates.md",
+    "docs/agent/pitfalls-topics/js-csp-runtime.md",
+    "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/history_grep.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_history_grep.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/10-方法论沉淀/归档分卷维护手册.md"
+   ]
+  },
+  {
+   "script": "scripts/icon_probe.js",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_emoji_icons.py",
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/ime_scroll_probe.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1134_interaction_probes.py"
+   ],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/inject_chart_a11y.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/inject_descriptions.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/inject_rum.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/inject_seo_head.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "new_page.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/inject_service_endpoint.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_no_hardcoded_endpoint.py",
+    "generate_csp.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1205_batch_scripts.py"
+   ],
+   "weak_refs": [
+    "check_no_hardcoded_endpoint.py",
+    "generate_csp.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/inject_visit_log.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "judge_gate.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/inline_css.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "build_reader.py",
+    "check_citability.py",
+    "check_token_coverage.py",
+    "relink_public_css.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_inline_css_resync.py",
+    "tests/unit/test_style_block_judgement.py",
+    "tests/unit/test_w1275_relink_persist.py"
+   ],
+   "weak_refs": [
+    "check_capacity_budget.py",
+    "check_citability.py",
+    "stats.py"
+   ],
+   "docs": [
+    "DESIGN.md",
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/10-方法论沉淀/白屏三连根因复盘与防回归清单.md",
+    "docs/S4-学术投稿/04-文献研究/艺术学四类文献-参考与借鉴工作稿.md",
+    "docs/agent/pitfalls-topics/css-visual.md",
+    "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
+    "docs/superpowers/plans/2026-10-02-gate28-citability-prd.md",
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/interaction_components.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "interaction_state_probe.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1147_probes.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/10-方法论沉淀/CSS包含块退化与交互后态机检范式.md"
+   ]
+  },
+  {
+   "script": "scripts/interaction_state_probe.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "interaction_components.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/10-方法论沉淀/CSS包含块退化与交互后态机检范式.md"
+   ]
+  },
+  {
+   "script": "scripts/j1_name_audit.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1230_execution_faces.py",
+    "tests/unit/test_w851_j1_name_audit.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "DESIGN.md"
+   ]
+  },
+  {
+   "script": "scripts/judge_gate.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "fetch_gate_stats.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "baseline_snapshot.py",
+    "check_script_coverage.py",
+    "fetch_gate_stats.py",
+    "gen_tools_inventory.py"
+   ],
+   "docs": [
+    "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/ledger_backfill.py",
+   "cat": "make",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "ledger_close_check.py",
+    "preflight_check.py"
+   ],
+   "make": [
+    "ledger"
+   ],
+   "tests": [
+    "tests/unit/test_ledger_first_hash.py"
+   ],
+   "weak_refs": [
+    "batch_closeout.py",
+    "check_registration_surface.py",
+    "gen_tools_inventory.py",
+    "ledger_mutation_test.py",
+    "preflight_check.py"
+   ],
+   "docs": [
+    "docs/00-导读/文档规范.md",
+    "docs/10-方法论沉淀/批次交付流水线.md",
+    "docs/agent/pitfalls-topics/flow-collab.md"
+   ]
+  },
+  {
+   "script": "scripts/ledger_close_check.py",
+   "cat": "make",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [
+    "ledger"
+   ],
+   "tests": [],
+   "weak_refs": [
+    "gen_tools_inventory.py",
+    "ledger_mutation_test.py"
+   ],
+   "docs": [
+    "docs/00-导读/文档规范.md"
+   ]
+  },
+  {
+   "script": "scripts/ledger_mutation_test.py",
+   "cat": "make",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [
+    "ledger"
+   ],
+   "tests": [],
+   "weak_refs": [
+    "gen_entry_map.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/lint_links.py",
+   "cat": "make",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "ci_sim.py",
+    "gen_folder_docs.py",
+    "release.py"
+   ],
+   "make": [
+    "links"
+   ],
+   "tests": [
+    "tests/unit/test_lint_links_refactor.py"
+   ],
+   "weak_refs": [
+    "gen_folder_docs.py",
+    "verify_delivery.py",
+    "worktree_rehearse.py"
+   ],
+   "docs": [
+    "docs/00-导读/文档规范.md",
+    "docs/00-导读/统计口径说明.md",
+    "docs/10-方法论沉淀/改动后影响面扫描.md",
+    "docs/agent-guardrails/merge-patch.md",
+    "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
+   ]
+  },
+  {
+   "script": "scripts/mobile_viewport_probe.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "check_mobile_viewport.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1165_mobile_viewport.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/mutation_lab.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_mutation_lab.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/new_page.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_new_page.py"
+   ],
+   "weak_refs": [
+    "agent_start.py",
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/obs_sample.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_obs_sample.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/optimize-html-size.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/package_analysis_sync.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "ci_sim.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/patch_ratio.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/perf_monitor.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "obs_sample.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/perf_optimize.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_perf_optimize.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/plan_template_review.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_plan_template.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "check_stat_events.py"
+   ],
+   "docs": [
+    "docs/agent/gates.md"
+   ]
+  },
+  {
+   "script": "scripts/plates_verify.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1230_wire_archive.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/pre-commit-validate.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_tool_scripts_cli.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/pre_push_gate.py",
+   "cat": "make",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "batch_closeout.py",
+    "build_entry_map.py"
+   ],
+   "make": [
+    "gate"
+   ],
+   "tests": [
+    "tests/unit/test_pre_push_gate.py"
+   ],
+   "weak_refs": [
+    "batch_closeout.py"
+   ],
+   "docs": [
+    "AGENTS.md",
+    "docs/10-方法论沉淀/批次交付流水线.md",
+    "docs/agent/periodic-ops-checklist.md"
+   ]
+  },
+  {
+   "script": "scripts/pre_release_screenshot.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_tool_scripts_cli.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/preflight_check.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "archive_ledger_rows.py",
+    "check_doc_size_budget.py",
+    "ledger_backfill.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_four_digit_wnum.py",
+    "tests/unit/test_ledger_first_hash.py",
+    "tests/unit/test_preflight_check.py",
+    "tests/unit/test_preflight_touches.py",
+    "tests/unit/test_release_prep.py"
+   ],
+   "weak_refs": [
+    "gen_tools_inventory.py",
+    "ledger_close_check.py",
+    "ledger_mutation_test.py",
+    "safe_commit.py"
+   ],
+   "docs": [
+    "AGENTS.md",
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/00-导读/文档规范.md",
+    "docs/10-方法论沉淀/DRL真循环.md",
+    "docs/10-方法论沉淀/Preflight与Subagent模板.md",
+    "docs/10-方法论沉淀/多Agent干扰治理与touches纪律.md",
+    "docs/10-方法论沉淀/并行Edit竞态问题.md",
+    "docs/10-方法论沉淀/批次交付流水线.md",
+    "docs/10-方法论沉淀/改动后影响面扫描.md",
+    "docs/agent/batch-closeout-checklist.md",
+    "docs/agent/pitfalls-topics/git-concurrency.md",
+    "docs/superpowers/plans/2026-10-14-interference-governance-roadmap.md"
+   ]
+  },
+  {
+   "script": "scripts/rebuild_section.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "batch_cascade.py",
+    "batch_closeout.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1120_cascade_file_index_idempotence.py",
+    "tests/unit/test_w1120_size_threshold_and_rebuild.py",
+    "tests/unit/test_w1124_closeout_rebuild.py"
+   ],
+   "weak_refs": [
+    "batch_closeout.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/release.py",
+   "cat": "make",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [
+    "release"
+   ],
+   "tests": [],
+   "weak_refs": [
+    "gen_entry_map.py",
+    "gen_tools_inventory.py",
+    "pre_release_screenshot.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/release_prep.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_release_prep.py"
+   ],
+   "weak_refs": [
+    "gen_tools_inventory.py"
+   ],
+   "docs": [
+    "docs/10-方法论沉淀/批次交付流水线.md"
+   ]
+  },
+  {
+   "script": "scripts/relink_public_css.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_token_coverage.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_relink_public_css.py",
+    "tests/unit/test_w1275_relink_persist.py"
+   ],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/render_check.js",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/render_classify_probe.js",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/reserve_w.py",
+   "cat": "doc",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "preflight_check.py"
+   ],
+   "docs": [
+    "AGENTS.md",
+    "docs/10-方法论沉淀/批次交付流水线.md",
+    "docs/agent-guardrails/merge-patch.md",
+    "docs/agent/pitfalls-topics/cascade-changelog.md",
+    "docs/agent/pitfalls-topics/flow-collab.md"
+   ]
+  },
+  {
+   "script": "scripts/review_sweep.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/risk_precheck.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_risk_precheck.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/run_all.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "ci.yml"
+   ],
+   "hook": [],
+   "by_script": [
+    "audit_repo.py",
+    "ci_sim.py",
+    "pre_push_gate.py"
+   ],
+   "make": [
+    "analyze",
+    "analyze-list",
+    "analyze-only"
+   ],
+   "tests": [
+    "tests/unit/test_w1154_run_all_discovery.py"
+   ],
+   "weak_refs": [
+    "pre_push_gate.py"
+   ],
+   "docs": [
+    "docs/00-导读/协议边界速查.md"
+   ]
+  },
+  {
+   "script": "scripts/safe_commit.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_batch_spec.py",
+    "tests/unit/test_safe_commit_expect_spec.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "check_commit_scope.py",
+    "check_script_coverage.py",
+    "preflight_check.py"
+   ],
+   "docs": [
+    "AGENTS.md",
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/10-方法论沉淀/多Agent干扰治理与touches纪律.md",
+    "docs/10-方法论沉淀/批次交付流水线.md",
+    "docs/agent/pitfalls-topics/git-concurrency.md"
+   ]
+  },
+  {
+   "script": "scripts/scan_targets.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_emoji_icons.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/sec002_negative_probe.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "security.yml"
+   ],
+   "hook": [],
+   "by_script": [
+    "security_scan.py"
+   ],
+   "make": [],
+   "tests": [],
+   "weak_refs": [],
+   "docs": [
+    "docs/agent/pitfalls-topics/flow-collab.md"
+   ]
+  },
+  {
+   "script": "scripts/security_scan.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "security.yml"
+   ],
+   "hook": [],
+   "by_script": [
+    "sec002_negative_probe.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_security_scan.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/文档规范.md",
+    "docs/superpowers/plans/2026-10-13-code-refactor-w728.md"
+   ]
+  },
+  {
+   "script": "scripts/slice_screenshots.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "screenshot-review.yml"
+   ],
+   "hook": [],
+   "by_script": [
+    "batch_screenshots.js",
+    "check_screenshot_scope.py"
+   ],
+   "make": [
+    "slice"
+   ],
+   "tests": [
+    "tests/unit/test_slice_screenshots.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "pre_release_screenshot.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/source_collate.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/spot_check_nlp.py",
+   "cat": "doc",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/agent-guardrails/merge-patch.md",
+    "docs/superpowers/plans/2026-09-30-maintenance-backlog-registry.md"
+   ]
+  },
+  {
+   "script": "scripts/stat_event_probe.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1168_stat_events.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/agent/gates.md"
+   ]
+  },
+  {
+   "script": "scripts/stats.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "batch_closeout.py",
+    "check_dashboard_kpi.py",
+    "check_doc_sync.py",
+    "ci_sim.py",
+    "new_page.py",
+    "release.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_stats_sync.py",
+    "tests/unit/test_tracked_files.py",
+    "tests/unit/test_w1215_count_markers.py"
+   ],
+   "weak_refs": [
+    "agent_start.py",
+    "batch_cascade.py",
+    "batch_closeout.py",
+    "check_doc_sync.py",
+    "check_stat_events.py",
+    "doc_areas.py",
+    "gen_tools_inventory.py",
+    "verify_delivery.py"
+   ],
+   "docs": [
+    "docs/00-导读/文档规范.md",
+    "docs/agent/batch-closeout-checklist.md",
+    "docs/agent/gates.md",
+    "docs/agent/pitfalls-topics/flow-collab.md"
+   ]
+  },
+  {
+   "script": "scripts/subject_band.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_crop.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1230_wire_archive.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/agent/pitfalls-topics/git-concurrency.md"
+   ]
+  },
+  {
+   "script": "scripts/svg_text_contrast_probe.js",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "ci.yml"
+   ],
+   "hook": [],
+   "by_script": [
+    "batch_closeout.py",
+    "check_svg_text_contrast.py",
+    "ci_sim.py",
+    "verify_delivery.py"
+   ],
+   "make": [
+    "dukou-footer"
+   ],
+   "tests": [
+    "tests/unit/test_w1282_graphic_contrast_scope.py"
+   ],
+   "weak_refs": [
+    "check_svg_text_contrast.py"
+   ],
+   "docs": [
+    "docs/10-方法论沉淀/归档分卷维护手册.md"
+   ]
+  },
+  {
+   "script": "scripts/sync_data_json.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/sync_search_corpus.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "ci_sim.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_sync_search_corpus.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/tmpe_tidy.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "batch_cascade.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_tmpe_tidy.py",
+    "tests/unit/test_w1230_execution_faces.py"
+   ],
+   "weak_refs": [
+    "batch_cascade.py",
+    "check_script_coverage.py",
+    "gen_tools_inventory.py"
+   ],
+   "docs": [
+    "docs/agent/batch-closeout-checklist.md"
+   ]
+  },
+  {
+   "script": "scripts/tracked_files.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_archive_health.py",
+    "check_corruption.py",
+    "check_folder_docs.py",
+    "docs_index.py",
+    "gen_folder_docs.py",
+    "gen_tools_inventory.py",
+    "stats.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_tools_inventory.py",
+    "tests/unit/test_tracked_files.py"
+   ],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/validate_en.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [
+    "validate-en"
+   ],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py",
+    "verify_delivery.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/verify_chapters.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/verify_delivery.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "ci.yml"
+   ],
+   "hook": [
+    "hook:pre-commit"
+   ],
+   "by_script": [
+    "agent_start.py",
+    "build_entry_map.py",
+    "check_claude_md.py",
+    "check_pitfall_id_unique.py",
+    "check_plan_template.py",
+    "check_script_coverage.py",
+    "ci_sim.py",
+    "new_page.py",
+    "pre_push_gate.py",
+    "risk_precheck.py",
+    "stats.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/test_analyzer_smoke.py",
+    "tests/test_verify_delivery_version.py",
+    "tests/unit/test_check_chart_design_parity.py",
+    "tests/unit/test_check_search_index_fresh.py",
+    "tests/unit/test_pitfalls_split.py",
+    "tests/unit/test_preflight_check.py",
+    "tests/unit/test_risk_precheck.py",
+    "tests/unit/test_tool_scripts_cli.py",
+    "tests/unit/test_verify_failclosed.py",
+    "tests/unit/test_verify_registry.py",
+    "tests/unit/test_verify_scope_fallback.py"
+   ],
+   "weak_refs": [
+    "agent_start.py",
+    "check_agents_layers.py",
+    "check_capacity_budget.py",
+    "check_commit_scope.py",
+    "check_doc_sync.py",
+    "check_gov_doc_claims.py",
+    "check_gsap_motion.py",
+    "check_index_health.py",
+    "check_lfs_text_purity.py",
+    "check_script_coverage.py",
+    "doc_areas.py",
+    "gen_entry_map.py",
+    "gen_tools_inventory.py",
+    "ledger_close_check.py",
+    "pre_push_gate.py",
+    "safe_commit.py",
+    "stats.py",
+    "worktree_rehearse.py"
+   ],
+   "docs": [
+    "AGENTS.md",
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/00-导读/文档规范.md",
+    "docs/00-导读/新Agent启动Prompt.md",
+    "docs/00-导读/统计口径说明.md",
+    "docs/10-方法论沉淀/人机创意工作流方法论.md",
+    "docs/10-方法论沉淀/幂等守卫与判定口径三类自相矛盾根修.md",
+    "docs/10-方法论沉淀/批次交付流水线.md",
+    "docs/S4-学术投稿/01-论文/可验证性方向-匿名稿.md",
+    "docs/S4-学术投稿/01-论文/可验证性方向-投稿版.md",
+    "docs/S4-学术投稿/01-论文/可验证性方向-数字人文研究适配版.md",
+    "docs/S4-学术投稿/02-大纲与规划/可验证性方向-论文三大纲.md",
+    "docs/S4-学术投稿/05-投稿/CSSCI投稿/可验证性方向-匿名稿.md",
+    "docs/S4-学术投稿/05-投稿/CSSCI投稿/可验证性方向-投稿版.md",
+    "docs/S4-学术投稿/05-投稿/数字人文研究投稿/可验证性方向-匿名稿.md",
+    "docs/S4-学术投稿/05-投稿/数字人文研究投稿/可验证性方向-投稿版.md",
+    "docs/S4-学术投稿/05-投稿/数字人文研究投稿/可验证性方向-数字人文研究适配版.md",
+    "docs/S4-学术投稿/05-投稿/科技与出版投稿/可验证性方向-投稿版.md",
+    "docs/agent-guardrails/README.md",
+    "docs/agent-guardrails/merge-patch.md",
+    "docs/agent/batch-closeout-checklist.md",
+    "docs/agent/closeout-agent-prompt.md",
+    "docs/agent/periodic-ops-checklist.md",
+    "docs/superpowers/plans/2026-10-02-gate28-citability-prd.md",
+    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md",
+    "docs/superpowers/plans/2026-10-11-version-space-inventory.md",
+    "docs/superpowers/plans/2026-10-13-code-refactor-w728.md",
+    "docs/superpowers/plans/2026-10-14-interference-governance-roadmap.md"
+   ]
+  },
+  {
+   "script": "scripts/verify_v2_pages.js",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/version_surface.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "batch_cascade.py",
+    "batch_closeout.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_commit_scope.py",
+    "tests/unit/test_w1114_version_surface.py",
+    "tests/unit/test_w1117_version_surface_idempotence.py"
+   ],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/visual_regression_probe.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "ci.yml"
+   ],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1230_execution_faces.py",
+    "tests/unit/test_w851_visual_regression_probe.py"
+   ],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": [
+    "DESIGN.md",
+    "docs/agent-guardrails/README.md",
+    "docs/agent/pitfalls-topics/css-visual.md"
+   ]
+  },
+  {
+   "script": "scripts/w1167_analytics_inject.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "check_no_goatcounter.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1167_nav_badge.py",
+    "tests/unit/test_w1168_stat_events.py"
+   ],
+   "weak_refs": [
+    "build_reader.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/w1167_badge_inject.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "check_data_badge_coverage.py",
+    "new_page.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1167_nav_badge.py"
+   ],
+   "weak_refs": [
+    "check_data_badge_coverage.py"
+   ],
+   "docs": [
+    "docs/agent/gates.md",
+    "docs/agent/pitfalls-topics/flow-collab.md"
+   ]
+  },
+  {
+   "script": "scripts/w1167_nav_inject.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "agent_start.py",
+    "check_nav_parity.py",
+    "check_no_goatcounter.py",
+    "new_page.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1142_volume_remedies.py",
+    "tests/unit/test_w1167_nav_badge.py"
+   ],
+   "weak_refs": [
+    "build_reader.py",
+    "check_nav_parity.py"
+   ],
+   "docs": [
+    "docs/agent/gates.md"
+   ]
+  },
+  {
+   "script": "scripts/w1327_related_links.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1327_related_links.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/w1330_recent_inject.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1330_dashboard_interactions.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/w1331_chart_portrait_fix.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1331_chart_portrait.py"
+   ],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/w1331_chart_portrait_probe.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1331_chart_portrait.py"
+   ],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
+   "script": "scripts/w1333_a1_crossref.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1333_a1_crossref.py"
+   ],
+   "weak_refs": [
+    "pre_push_gate.py"
+   ],
+   "docs": [
+    "docs/agent/pitfalls-topics/flow-collab.md"
+   ]
+  },
+  {
+   "script": "scripts/worktree_rehearse.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "check_script_coverage.py"
+   ],
+   "docs": []
+  }
+ ]
+}

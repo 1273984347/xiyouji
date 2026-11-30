@@ -6,7 +6,7 @@
 > 轨标：教学讲解
 > 本文件用于跨 session 交接，记录当前进度、下一步可推进方向、方法论沉淀与待办事项。
 > 创建于 2026-07-25（v2.0.41 W068 后）
-> 最后更新：2026-12-01（W1372 备件批 3：变异测试台与风险预判落地）·2026-12-01（W1371 收官链 add 步路径截断守卫）·（W1260 及更早批次详见 CHANGELOG.md）
+> 最后更新：2026-12-01（W1373 S-4 入口索引生成与 Backlog 对账）·2026-12-01（W1372 备件批 3：变异测试台与风险预判落地）·（W1260 及更早批次详见 CHANGELOG.md）
 > 与 [CHANGELOG.md](CHANGELOG.md)（变更日志）/ [STRUCTURE.md](STRUCTURE.md)（目录结构）/ [README.md](README.md)（项目说明）/ [docs/00-导读/项目说明.md](docs/00-导读/项目说明.md)（项目状态）配套使用。
 > **维护契约（防乱写）**：本文件是项目进度中枢，只允许结构性编辑——① 保持「零 / 一 / 二 / 三」四段骨架不变；②「最后更新」行只写最新 1–3 批摘要（每批 ≤ 1 行），**禁止把历史批次堆进该行**（历史已归档 / 在 CHANGELOG）；③ 每批详细记录只写 CHANGELOG + 归档（历史段禁改）；④ 任何「当前 HEAD / 当前版本」表述必须与 `git rev-parse --short HEAD` 核对后更新；⑤ 本文件是状态快照，与 CHANGELOG（时间线）冲突时以 CHANGELOG 为准。
 > **历史归档**：v2.0.39-v2.2.49（W066-W280）段的详细进度记录已迁移至 [archive/docs/HANDOVER-ARCHIVE.md](archive/docs/HANDOVER-ARCHIVE.md)。本文件仅保留 v2.2.50+（W277）现役记录与全局概要。
@@ -21,27 +21,20 @@
 
 
 
-**原唯一长期阻塞「档 B 真实生成需 LLM_API_KEY」已于 W402 解除**（provider 化 Base URL·渡口问津生成式问答·LLM_API_KEY 配于本地 .env 已 gitignore）。**访问数据基线已接入（W403·localStorage 自建·仅本浏览器可见）**，**S2 分发完成（W404 精选 27 篇发布版 + 合集页 curated.html + W405 第二批 27 篇随笔发布版·44 篇随笔全发布）**，**GoatCounter 已接入并完成自托管修复（W425 注册接入 + W426 gc.zgo.at 大陆 DNS 污染 → count.js 本地自托管·计数回传 goatcounter.com·线上实测 HTTP 200）**；**真实跨访客读者量仍待回传验证**（部署生效后观察后台数据）；有流量则继续分发（S4 学术投稿等），无流量则停止内容生产。另存在平行入口 `xiyouji-agent-web`（OpenAI-compatible 自研引擎·引擎三键配于服务端 .env·W680 起·`PROJECT_CWD`=仓库根（自动解析·W596）直接对话/检索/跑脚本），与 scripts/rag 档B 二选一或并行。**安全审计 P0-1/P1-1 已处置（W411）**：Web Agent 默认权限改 acceptEdits + 可选 AGENT_WEB_TOKEN 认证 + 权限/工作目录白名单 + 仅回环监听 127.0.0.1·MCP 4 工具路径白名单拒越界。**安全审计剩余项已处置（W412）**：P0-2 禁运行时覆盖引擎凭证/端点键（前端表单移除·仅服务端 .env·W680 起=LLM_* 三键）·P1-2 静态站 XSS 转义 6 页·P2 RAG 参数钳制/LLM 端点校验/SSE 超时与断开清理/DOMPurify 消毒/依赖锁定·P3 日志收敛/CORS 白名单/死代码/版本漂移；密钥吊销轮换需用户在 DeepSeek 控制台操作（P1-3 仅告知）。**W424 对抗性审查修正与全仓整理已处置**：A4 门禁校准 209（verify EXPECT_A4 201→209）·3D 页 defer 修复·EN 页 Ch. 腐蚀修复·security 依赖审计修复（只扫仓库 requirements.txt·high 103→0）·新Agent启动Prompt/workflows README/DESIGN 同步·全仓清理（截图 416MB + 过期报告 14 + 原始审计 JSON 4）·RAG 索引重建。**W424 SRI/CSP 已处置**：95 外部脚本标签 SRI（SHA-384）·159 页 meta CSP（680 内联脚本哈希·script-src-attr none）·EN 腐蚀第二波（""X"" 32 处 + 反引号 4 处）·6 页 sankey 漏引修复·复盘沉淀批次（腐蚀/插件引用门禁 + 方法论新增 + 内容同步）。**W417 文档健康治理已处置**：CHANGELOG/file-index/交接文档归档精简降达标·verify_delivery 新增 A1-A6 真实计数校验（611==611）·actions 升级消除 Node 20 deprecation·RAG 索引重建演练通过·bump_version 增强（--desc/W 范围锚点/页脚同步）·LICENSE 双协议边界补强·sitemap 补全 154 页。**W418 内容质量深化已处置**：全站死链巡检（site/en/ 29 broken 链接修复——EN 版存在指向同目录/无 EN 版回退中文原版 ../data/*.html 加 lang="zh-CN" 标注·docs/ 全量 4784 链接 0 broken）+ A1 逐回解读 23 回补 `> 导航：` 引用行（100 回导航全覆盖 100/100）。**W419 修复 A1 深度解读 SD 错位已处置**：22 篇 SD（SD038-052/056-062）编号≠真实回号归位（根因 W286 合并脚本只读源第一行·元数据在第三行→fallback 按编号放置）·按正文真实回号范围式复制 40-72 回全覆盖（原 63-72 十连回空白消除）·源文件 24 篇元数据/H1/正文内嵌/关联行修正·第 56 回补写 SD101。**W420 A1 内容质量深化已处置**：A1 深度解读 100/100 补全（第038/039回新增 SD102/SD103·source 切片 101→103）+ 56 回「对应原著/数据指标」结构化元数据补齐 + 99 回导航上一回/下一回错链修复（此前约 60 回指向非相邻回）+ 10 回 sd-crossref 关联块死链修复（66 处·docs/01 1715 链接 0 broken）。**W421 Screenshot Review 提速优化已处置**：screenshot-review.yml 新增改动范围判定（页脚/文档-only 跳过·site/data 变更定向截图·static/脚本/workflow 变更全量·schedule/dispatch 全量）+ batch_screenshots.js --only-pages 定向截图 + Playwright 浏览器缓存 + checkout fetch-depth 0。**W422 全量治理已处置**：perf.yml 补 push 触发（LHCI 预算门禁首次在真实发布路径运行）·verify_delivery 新增 4 项门禁（A1 导航相邻性/docs/01 链接/sitemap 覆盖/site/data 回退模式）·文档健康归档（CHANGELOG 83 行·file-index 127 行·交接文档 556 行）·双索引规则校准（新文档执行 + 存量以 file-index 追溯）·README 命令修正 + JS 检查进 CI·认知总览计数校准（756/611/211/209）·Dependabot/mypy report-only/a11y 口径/artifact 瘦身/_DEBRIS 清理。**W459 V2 审查收尾已处置**：D2 回目跳转死链修复（方案错误约定 `第NNN回-回目摘要.md` → A1_DOC_MAP 内嵌 100 条真实文件名映射·路径深度 ../→../../）+ check_dynamic_links.py 动态链接门禁挂 verify_delivery（补 lint_links 静态盲区·首跑抓出 tag-cloud dashboard 死链 + EN source_doc 虚构路径并同批修复）+ V2 方案文档回写 + 首页精选补 geo-3d 入口；W456-W458 积压改动同批基线提交（5d02b00）。当前 HEAD = W1372（变异测试台与提交前风险预判落地，均带测试面；详见 CHANGELOG）。
+**原唯一长期阻塞「档 B 真实生成需 LLM_API_KEY」已于 W402 解除**（provider 化 Base URL·渡口问津生成式问答·LLM_API_KEY 配于本地 .env 已 gitignore）。**访问数据基线已接入（W403·localStorage 自建·仅本浏览器可见）**，**S2 分发完成（W404 精选 27 篇发布版 + 合集页 curated.html + W405 第二批 27 篇随笔发布版·44 篇随笔全发布）**，**GoatCounter 已接入并完成自托管修复（W425 注册接入 + W426 gc.zgo.at 大陆 DNS 污染 → count.js 本地自托管·计数回传 goatcounter.com·线上实测 HTTP 200）**；**真实跨访客读者量仍待回传验证**（部署生效后观察后台数据）；有流量则继续分发（S4 学术投稿等），无流量则停止内容生产。另存在平行入口 `xiyouji-agent-web`（OpenAI-compatible 自研引擎·引擎三键配于服务端 .env·W680 起·`PROJECT_CWD`=仓库根（自动解析·W596）直接对话/检索/跑脚本），与 scripts/rag 档B 二选一或并行。**安全审计 P0-1/P1-1 已处置（W411）**：Web Agent 默认权限改 acceptEdits + 可选 AGENT_WEB_TOKEN 认证 + 权限/工作目录白名单 + 仅回环监听 127.0.0.1·MCP 4 工具路径白名单拒越界。**安全审计剩余项已处置（W412）**：P0-2 禁运行时覆盖引擎凭证/端点键（前端表单移除·仅服务端 .env·W680 起=LLM_* 三键）·P1-2 静态站 XSS 转义 6 页·P2 RAG 参数钳制/LLM 端点校验/SSE 超时与断开清理/DOMPurify 消毒/依赖锁定·P3 日志收敛/CORS 白名单/死代码/版本漂移；密钥吊销轮换需用户在 DeepSeek 控制台操作（P1-3 仅告知）。**W424 对抗性审查修正与全仓整理已处置**：A4 门禁校准 209（verify EXPECT_A4 201→209）·3D 页 defer 修复·EN 页 Ch. 腐蚀修复·security 依赖审计修复（只扫仓库 requirements.txt·high 103→0）·新Agent启动Prompt/workflows README/DESIGN 同步·全仓清理（截图 416MB + 过期报告 14 + 原始审计 JSON 4）·RAG 索引重建。**W424 SRI/CSP 已处置**：95 外部脚本标签 SRI（SHA-384）·159 页 meta CSP（680 内联脚本哈希·script-src-attr none）·EN 腐蚀第二波（""X"" 32 处 + 反引号 4 处）·6 页 sankey 漏引修复·复盘沉淀批次（腐蚀/插件引用门禁 + 方法论新增 + 内容同步）。**W417 文档健康治理已处置**：CHANGELOG/file-index/交接文档归档精简降达标·verify_delivery 新增 A1-A6 真实计数校验（611==611）·actions 升级消除 Node 20 deprecation·RAG 索引重建演练通过·bump_version 增强（--desc/W 范围锚点/页脚同步）·LICENSE 双协议边界补强·sitemap 补全 154 页。**W418 内容质量深化已处置**：全站死链巡检（site/en/ 29 broken 链接修复——EN 版存在指向同目录/无 EN 版回退中文原版 ../data/*.html 加 lang="zh-CN" 标注·docs/ 全量 4784 链接 0 broken）+ A1 逐回解读 23 回补 `> 导航：` 引用行（100 回导航全覆盖 100/100）。**W419 修复 A1 深度解读 SD 错位已处置**：22 篇 SD（SD038-052/056-062）编号≠真实回号归位（根因 W286 合并脚本只读源第一行·元数据在第三行→fallback 按编号放置）·按正文真实回号范围式复制 40-72 回全覆盖（原 63-72 十连回空白消除）·源文件 24 篇元数据/H1/正文内嵌/关联行修正·第 56 回补写 SD101。**W420 A1 内容质量深化已处置**：A1 深度解读 100/100 补全（第038/039回新增 SD102/SD103·source 切片 101→103）+ 56 回「对应原著/数据指标」结构化元数据补齐 + 99 回导航上一回/下一回错链修复（此前约 60 回指向非相邻回）+ 10 回 sd-crossref 关联块死链修复（66 处·docs/01 1715 链接 0 broken）。**W421 Screenshot Review 提速优化已处置**：screenshot-review.yml 新增改动范围判定（页脚/文档-only 跳过·site/data 变更定向截图·static/脚本/workflow 变更全量·schedule/dispatch 全量）+ batch_screenshots.js --only-pages 定向截图 + Playwright 浏览器缓存 + checkout fetch-depth 0。**W422 全量治理已处置**：perf.yml 补 push 触发（LHCI 预算门禁首次在真实发布路径运行）·verify_delivery 新增 4 项门禁（A1 导航相邻性/docs/01 链接/sitemap 覆盖/site/data 回退模式）·文档健康归档（CHANGELOG 83 行·file-index 127 行·交接文档 556 行）·双索引规则校准（新文档执行 + 存量以 file-index 追溯）·README 命令修正 + JS 检查进 CI·认知总览计数校准（756/611/211/209）·Dependabot/mypy report-only/a11y 口径/artifact 瘦身/_DEBRIS 清理。**W459 V2 审查收尾已处置**：D2 回目跳转死链修复（方案错误约定 `第NNN回-回目摘要.md` → A1_DOC_MAP 内嵌 100 条真实文件名映射·路径深度 ../→../../）+ check_dynamic_links.py 动态链接门禁挂 verify_delivery（补 lint_links 静态盲区·首跑抓出 tag-cloud dashboard 死链 + EN source_doc 虚构路径并同批修复）+ V2 方案文档回写 + 首页精选补 geo-3d 入口；W456-W458 积压改动同批基线提交（5d02b00）。当前 HEAD = W1373（生成 scripts/ENTRY-MAP.md 入口分类索引，按七类入口归类并清偿 Backlog 对账；详见 CHANGELOG）。
 
 **冻结适用范围（W793 立·单一权威表述）**：内容扩容维持 W626 归档裁决冻结（2026-09-30 起判归档；**2026-10-27 重判=中间态**——账号 10-01 重启、数据链恢复、30 日 UV=78，归档线已脱离但分发线 200 未达·W793 二选一维持；详见 docs/11-方案报告/调研与数据复盘/读者数据复盘.md W981 订正注）；已点名解冻项（WP-D2/E、B-5/B-6 第二步、B-7）均已全部收官，不再另议；工程/治理/门禁批不受限（W626 原文即「仅推进 P0/P1 工程批」）；新增内容扩容批须二选一：**用户点名**，或 **judge_gate 重判为「继续分发」**（30 日 UV≥30）。
-## 一、当前进度（W1372 备件批 3 两工具入仓：变异测试台与风险预判；更早批次详见 CHANGELOG.md）
+## 一、当前进度（W1373 S-4 方案 B 入口索引生成器落地，Backlog 对账清偿；更早批次详见 CHANGELOG.md）
 
 > **待办单一入口（2026-11-27 用户令）**：未完成项、进行中项与其可复算判据集中在 [TODOS.md](TODOS.md)（只列未完成·完成即删）；本区只记已完成批次的结论。
 
+- **W1373 S-4 入口索引**：`gen_entry_map.py` 七类入口分类（249 脚本），`build_entry_map` 抽 `collect_entries` + ROOT 层数根修。
 - **W1372 备件批 3 落地**：变异测试台 / 风险预判两工具入仓，7 例单测。
 - **W1371 路径截断守卫**：add 步识别「少首字符」并 fail-closed。
 - **W1370 去猴补丁**：subprocess 短路改显式 ctx.run，行为零变化；段数去硬编码。
 - **W1369 备件批 2 落地**：坑表指纹抽取 / 入口脚本映射两工具入仓，产量守卫 + 5 例单测。
 - **W1368 对抗审查清偿 + 备件批 1 落地**：三工具入仓（路径形态机检 / 产物顺序断言 / 产物审计），A 组 9 项修复全绿。
-- **W1367 第 43 门禁抗抖动与诊断明细 + release 批次号截断修复批**：
-  - 触发事件：W1366 推送后 CI 首跑「第 43 门禁 可视化数据断言：6 FAIL」红，重跑即绿 ⇒ 偶发 flaky（本地同提交态 0 FAIL）
-  - 根因（三处·可复算）：① 第 43 门禁 **fail-closed** + 单页硬超时 25s ⇒ CI 上偶发慢页被放大成整槽红（6 页 probe_error）；② verify 的标准 tail 只回显 stdout 末 1 行 ⇒ **失败页面名不进 CI 日志**，每次 flaky 只能靠重跑定位；③ `release.yml` 批次号提取用 `W[0-9]{3}` ⇒ 把 W1366 截成 **W136** ⇒ 发布说明批次号写错
-  - 修法：① 脚本新增纯函数 `isTransientProbeError`（**只认超时类**）——超时整页**重试一次**，真缺陷（pageerror/console-error）不重试；单页超时 25s→40s；重试标记经 `judgeProbe` 透传到汇总行（标注「重试后仍失败」）；② verify 把 `fail_tail` 参数化推广为 **stdoutN**（`stdout4` 向后兼容），第 43 槽设 `stdout6` ⇒ 失败回显带出 probe_error 页与 FAIL 明细；③ release 提取正则改 `W[0-9]{3,4}`
-  - **判定强度不降级**：注入漂移（超时阈值压到 1ms）实跑 ⇒ 3 页全部标「(重试后仍失败)」且汇总仍 **18 FAIL / exit 1**（重试只吸收瞬时抖动，真失败照红）
-  - 守卫：新增 `tests/unit/test_w1367_gate_resilience.py` **6 项单测**——脚本内建自检全绿（含新增「T13 瞬态判定」）· 第 43 槽 fail_tail=stdout6 · stdoutN 回显带出明细行 · stdout4 旧口径不变 · release 正则兼容 3/4 位且从真实 CHANGELOG 首段抽到完整四位数 · 重试路径与瞬态判定函数在位
-  - 过程实测踩坑：守卫单测首跑 1 红 5 绿——自写的 `_code_lines` 漏了 `f.read()`（把文件对象当字符串用）⇒ 修正后 6 绿
-  - 验证：`node scripts/check_chart_values.js --self-test` **13/13 通过** · release 提取实跑得 **W1366**（修前 W136）· 注入漂移下重试与不降级双证 · `verify_delivery.py --scope full` 43 槽失败回显带出页面名
-> 历史概要（W1367 及更早）的详细记录见 [CHANGELOG.md](CHANGELOG.md)（W534 裁剪：里程碑概要按维护契约只留最近 5 版，删前逐批断言 CHANGELOG 有段·信息零丢失·W713 归位=指针须指窗口最老可见块。W1137 恢复：指针行于 W1130-W1136 间被滚动链吞失·本批按 W1130 原形态恢复。W1341 滚动：W1335 块淘汰；W1342 滚动：W1336 块淘汰；W1343 滚动：W1337 块淘汰；W1344 滚动：W1338 块淘汰；W1345 滚动：W1339 块淘汰；W1346 滚动：W1340 块淘汰——第 74 槽 C7 概要块保持 6；指针按 W713 始终归位至窗口最老块）
+> 历史概要（W1368 及更早）的详细记录见 [CHANGELOG.md](CHANGELOG.md)（W534 裁剪：里程碑概要按维护契约只留最近 5 版，删前逐批断言 CHANGELOG 有段·信息零丢失·W713 归位=指针须指窗口最老可见块。W1137 恢复：指针行于 W1130-W1136 间被滚动链吞失·本批按 W1130 原形态恢复。W1341 滚动：W1335 块淘汰；W1342 滚动：W1336 块淘汰；W1343 滚动：W1337 块淘汰；W1344 滚动：W1338 块淘汰；W1345 滚动：W1339 块淘汰；W1346 滚动：W1340 块淘汰——第 74 槽 C7 概要块保持 6；指针按 W713 始终归位至窗口最老块）
 
 
 
@@ -67,7 +60,7 @@
 - **V1 现有页面内容深化**：dashboard 交互增强已落地（W1328 `#cat=` 深链筛选；W1330 `#q=` 搜索深链 + `/` 聚焦 + 最近浏览 + 回到顶部）；KPI 数值更新按数据链路批处理
 - **V2 新增可视化维度**：西游地理 3D（`site/data/journey-geo-3d.html`）与人物关系动态网络（`site/data/character-relationship-3d.html`）**已落地（W1320 对账核验）**；八十一难难度热力图深化**已落地（W1323 五阶段难度地形·中英双页）** ⇒ 无待办
 - **V3 跨页面导航增强**：标签云已落地（`site/data/tag-cloud.html`·W1320 对账核验）；footer 同类关联链接与看板深链筛选**已落地（W1327 看板 45 页 + W1328 全站补齐至 85 页·#cat= 深链）** ⇒ 无待办
-- **V4 移动端体验**：375px/320px 全量探针已复跑（270 页 0 FAIL·0 裁切；W1329 修 8 页裁切 + rum-viewer 触摸线）；竖版图表专项（DX 评审）尚未单独立项
+- **V4 移动端体验**：375px/320px 全量探针已复跑（270 页 0 FAIL·0 裁切；W1329 修 8 页裁切 + rum-viewer 触摸线）；**竖版图表专项已落地（W1331·2026-11-26「竖版图表专项与 T112 视觉遗留核验」·落地件 `scripts/w1331_chart_portrait_fix.py` + `w1331_chart_portrait_probe.py`）**——本次对账前的「尚未单独立项」为陈旧陈述（W1373 订正）
 - **E9 治理经验移植**（W663 立项·D1-D3 已裁决）：GateKeeper / 绿洲 / 大赛三仓治理反向移植 —— W 编号对账口径复用
 - **S2 分享发布**：12 篇 A2 随笔 + 15 篇 A4 专题 → 博客 / 公众号 / 知乎
 - **S4 学术投稿**：基于 `docs/04-文化与历史背景/` + 学术论文索引 50 条撰写投稿
@@ -86,6 +79,13 @@
 > 诊断 SOP 读 [docs/10-方法论沉淀/](docs/10-方法论沉淀/README.md)；
 > 本区历史叙事全文已迁 archive/docs/HANDOVER-ARCHIVE.md（W973·grep 查）。
 ## 四、待办事项（短期）
+
+> **对账注记（W1373·Backlog 对账已执行·W1021 触发器 52 批点名）**：本轮按 git 与测试实况逐条核，**未决待办 = 0 条**（§四 无 `- [ ]` 条目；§二 仅有方向清单、无待办）。四项实证：
+> ① **登记滞后 3 行清偿**：W1366/W1367 由 `ledger_backfill --from-git` 反填为「已收官 + 首笔 hash」（1dc8012ad / 243ac4f6c，指纹 657ee7f68e4e / 382f11da2452 在案）；**W1320 行原残 11 格**（主题/commit/版段之后直接接了「对账注记 + 会话名 + 文件清单」，状态列被挤到第 8 格）⇒ 触发器的 in-flight 判定与 `ledger_backfill` 的列定位双失能（该批 dry-run 报「找不到状态形态格」）⇒ 整行重写为规范 7 格，token 归位状态列。根因：补记对账注记时按「追加格子」写进同一行，而非改状态列。
+> ② **计数链现势核对（stats vs 实算）**：`pitfalls_total=429` = 六主题实算 429 ✓；`gate_count=84`（槽口径）与 `verify` 89 段（段口径）**是两个量、各自成立**，非漂移 ✓；`a4_docs=209` = 直属 210 减 README ✓；`a3_docs=215` ✓。
+> ③ **方向清单陈旧项 1 条（已订正）**：§二 V4「竖版图表专项（DX 评审）尚未单独立项」**已过期** —— W1331（2026-11-26）即「竖版图表专项与 T112 视觉遗留核验」批，落地件 `scripts/w1331_chart_portrait_fix.py` / `w1331_chart_portrait_probe.py` 在树；已改该行为「已落地」并列实证。其余 V 类声明实证成立（V2 三件 `site/data/{journey-geo-3d,character-relationship-3d,tag-cloud}.html` 实存 ✓）。
+> ④ **常设项照旧**：「批级多笔推送」为 W1321 固化的机制常态（容量 #7 × 637 页重同步必然分笔），非待办、不计入未决数。
+> **结论**：登记面与本轮实况一致，无新增未决待办；下轮对账由 W1021 触发器再点名。
 
 > **W1322 三选一取证注记（2026-11-25·用户指令「三个都做」）**：三项逐项实读后仅一项成立——① 记录对账 / 例外到期：豁免簿已于 W1291 由 259 条清零、坑表写窗由 W1290 六主题拆分解除、W1320 对账确认 N1-N5 计数链全一致 ⇒ 无待偿项，不立项；② Web Agent 评估：`evals/golden-50` validate 50/50 通过、`--self-check` 4/4，缺的只是需用户侧 LLM 三键的基线真跑（WF-1 已于 W686 作废）⇒ 不重复建壳；③ 可访问性：真缺口 = 第 14 槽只阻断 E2-2、其余 39 条规则 P1 无阻断位 ⇒ 由 W1322 落地（P1 清零 + 全规则 P1=0 锁）。
 

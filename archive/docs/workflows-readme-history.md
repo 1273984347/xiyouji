@@ -180,3 +180,4 @@
 + W1370 去全局猴补丁并改显式 ctx.run，段数去硬编码·无 workflow 结构改动）。
 + W1371 收官链 add 步识别路径截断并 fail-closed·无 workflow 结构改动）。
 + W1372 备件批 3 两工具入仓：变异测试台与风险预判·无 workflow 结构改动）。
++ W1373 S-4 方案 B 入口索引生成器落地，Backlog 对账清偿·无 workflow 结构改动）。
