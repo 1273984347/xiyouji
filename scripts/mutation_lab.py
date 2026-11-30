@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""判据变异测试台（X-3）。默认只统计覆盖率，不动任何文件。
+
+核心命题：门禁的 self-test 只证明「脚本能跑且对已知样例判对」，不证明「能抓到被注入的缺陷」。
+只有「往受检对象里注入一个真缺陷 → 门禁必须转红」才能证明判据有效。
+
+三种模式：
+  --coverage           列出全部门禁脚本，标记哪些已有变异规格（默认模式）
+  --plan               对指定脚本做启发式扫描，打印可注入点（阈值/返回/断言），只读
+  --apply --worktree X 在给定工作树副本里执行规格（必须显式给 --worktree，绝不在主工作树执行）
+
+用法：
+  py -3 .workbuddy/pending/checks/mutation_lab.py --coverage
+  py -3 .workbuddy/pending/checks/mutation_lab.py --plan --script scripts/check_doc_sync.py
+  py -3 .workbuddy/pending/checks/mutation_lab.py --apply --worktree .workbuddy/tmp/mut-01 --only MUT-001
+"""
+import argparse
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+
+def _find_root(start: str) -> str:
+    """向上找仓库根（pytest.ini 或 .git）。固定层数在不同落地位置会指错——
+    备件包内是 3 层（checks→pending→.workbuddy→root），落地到 scripts/ 是 1 层。"""
+    cur = os.path.abspath(start)
+    while True:
+        if os.path.exists(os.path.join(cur, "pytest.ini")) or os.path.isdir(os.path.join(cur, ".git")):
+            return cur
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            return os.path.abspath(start)
+        cur = parent
+
+
+ROOT = _find_root(os.path.dirname(os.path.abspath(__file__)))
+SPEC = os.path.join(ROOT, "scripts", "output", "mutation-specs.json")
+
+
+def load_specs(path=None):
+    spec = path or SPEC
+    if not os.path.exists(spec):
+        return []
+    with open(spec, encoding="utf-8") as fh:
+        return json.load(fh).get("specs", [])
+
+
+def all_gates():
+    py = sorted(glob.glob(os.path.join(ROOT, "scripts", "check_*.py")))
+    js = sorted(glob.glob(os.path.join(ROOT, "scripts", "check_*.js")))
+    return [os.path.relpath(p, ROOT).replace("\\", "/") for p in py + js]
+
+
+def cmd_coverage():
+    specs = load_specs()
+    gates = all_gates()
+    covered = {}
+    for s in specs:
+        covered.setdefault(s["script"], []).append(s["id"])
+    n_cov = len([g for g in gates if g in covered])
+    print("gates=%d  covered=%d  uncovered=%d  coverage=%.1f%%"
+          % (len(gates), n_cov, len(gates) - n_cov, 100.0 * n_cov / max(1, len(gates))))
+    for g in gates:
+        mark = ",".join(covered.get(g, [])) or "-"
+        print("  %-52s %s" % (g, mark))
+    print("\n未覆盖的门禁 = 未验证的 oracle。建议按历史 FAIL 频次从高到低补规格（见 aiops 报告 §6.2）。")
+    return 0
+
+
+def cmd_plan(script):
+    p = os.path.join(ROOT, script)
+    if not os.path.exists(p):
+        print("FAIL 脚本不存在: %s" % script)
+        return 2
+    pats = [
+        (r"^\s*(?:if|elif).*(?:>=|<=|==|!=|>|<)\s*\d+", "阈值/比较点：改 ±1 应触发判红"),
+        (r"^\s*return\s+0\b", "成功返回点：改为 1 可测失败路径是否真被消费"),
+        (r"fail_msg\s*=|rep\.fail\(", "失败上报点：确认上游是否真的把它当 FAIL"),
+        (r"except\s+Exception", "异常吞没点：确认是否 fail-open"),
+    ]
+    hits = []
+    with open(p, encoding="utf-8", errors="ignore") as fh:
+        for lineno, line in enumerate(fh, 1):
+            for rx, why in pats:
+                if re.search(rx, line):
+                    hits.append((lineno, why, line.strip()[:110]))
+                    break
+    print("%s  可注入点=%d" % (script, len(hits)))
+    for lineno, why, raw in hits[:25]:
+        print("  L%-4d %-34s %s" % (lineno, why, raw))
+    if len(hits) > 25:
+        print("  （其余 %d 处省略；仅打印前 25 处）" % (len(hits) - 25))
+    return 0
+
+
+def _inside(child, parent):
+    """child 是否等于 parent 或位于其下（均取 realpath，防 ../ 与符号链接绕过）。"""
+    c, p = os.path.realpath(child), os.path.realpath(parent)
+    # 盘根形态（D://）经 rstrip 后为 D:，再拼分隔符才是 D://，否则 "D:" + "\\" 永远匹配不上
+    p = p.rstrip("\\/") or p
+    return c == p or c.startswith(p + os.sep)
+
+
+def cmd_apply(wt, only, spec_path):
+    """在**非主工作树**里注入变异 → 跑门禁 → 无论成败都还原原文件。
+
+    安全约束（A 组 #1 修复）：
+      1. `--worktree` 解析 realpath 后若等于仓库根、或为仓库根的祖先 ⇒ 拒绝
+         （原实现只判 isdir，传 `.` 即被接受，可在主树就地改坏门禁脚本）；
+      2. 每个 target 必须落在 worktree 内（防 `../` 越界写到主树）；
+      3. 改写前保存原文，`finally` 逐文件还原；还原失败单独报 RESTORE_FAIL（不吞）。
+    """
+    if not wt or not os.path.isdir(wt):
+        print("REFUSED 必须显式给 --worktree 且目录存在；本工具绝不在主工作树注入缺陷")
+        return 2
+    wt_real, root_real = os.path.realpath(wt), os.path.realpath(ROOT)
+    if wt_real == root_real or _inside(root_real, wt_real):
+        print("REFUSED --worktree 指向主工作树或其祖先：%s" % wt_real)
+        print("  本工具会就地改写受检文件，主树一律不允许；请用 git worktree add 建副本，或复制到 .workbuddy/tmp/ 下。")
+        return 2
+
+    specs = [x for x in load_specs(spec_path) if not only or x["id"] == only]
+    results = []
+    for s in specs:
+        gate = os.path.join(wt, s["script"])
+        if not os.path.isfile(gate):
+            results.append({"id": s["id"], "status": "gate_missing", "gate": s["script"]})
+            continue
+        backups = {}
+        try:
+            ok = True
+            for m in s["mutations"]:
+                target = os.path.join(wt, m["target"])
+                if not _inside(target, wt_real):
+                    results.append({"id": s["id"], "status": "target_outside_worktree", "target": m["target"]})
+                    ok = False
+                    break
+                if not os.path.isfile(target):
+                    results.append({"id": s["id"], "status": "target_missing", "target": m["target"]})
+                    ok = False
+                    break
+                with open(target, encoding="utf-8", errors="surrogateescape", newline="") as fh:
+                    text = fh.read()
+                if m["type"] == "replace_text":
+                    if m["find"] not in text:
+                        results.append({"id": s["id"], "status": "find_not_matched", "target": m["target"]})
+                        ok = False
+                        break
+                    new_text = text.replace(m["find"], m["replace"], 1)
+                elif m["type"] == "delete_line":
+                    lines = text.split("\n")
+                    kept = [l for l in lines if m["find"] not in l]
+                    if len(kept) == len(lines):
+                        results.append({"id": s["id"], "status": "find_not_matched", "target": m["target"]})
+                        ok = False
+                        break
+                    new_text = "\n".join(kept)
+                else:
+                    results.append({"id": s["id"], "status": "unsupported_type", "type": m["type"]})
+                    ok = False
+                    break
+                backups.setdefault(target, text)
+                with open(target, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(new_text)
+            if ok:
+                # gate 已拼过 wt 前缀，cwd 又是 wt ⇒ 必须传绝对路径，否则被拼两次、python 以 exit 2 退出，
+                # 而 exit 2 会被当成「门禁判红」记成功（假 ok，2026-11-30 实测抓出）
+                r = subprocess.run([sys.executable, os.path.abspath(gate)], cwd=wt, capture_output=True,
+                                   text=True, encoding="utf-8", errors="ignore", timeout=300)
+                turned_red = r.returncode != 0
+                expect_red = s.get("expect", "FAIL") == "FAIL"
+                results.append({"id": s["id"], "status": "ok" if turned_red == expect_red else "MISMATCH",
+                                "exit": r.returncode, "expect": s.get("expect"),
+                                "turned_red": turned_red})
+        finally:
+            for target, text in backups.items():
+                try:
+                    with open(target, "w", encoding="utf-8", newline="") as fh:
+                        fh.write(text)
+                except OSError as exc:
+                    print("RESTORE_FAIL %s :: %s" % (target, exc))
+            if backups:
+                print("restored %d file(s)" % len(backups))
+
+    for x in results:
+        print(json.dumps(x, ensure_ascii=False))
+    bad = [x for x in results if x.get("status") != "ok"]
+    print("ran=%d bad=%d" % (len(results), len(bad)))
+    return 0 if not bad else 1
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--coverage", action="store_true")
+    ap.add_argument("--plan", action="store_true")
+    ap.add_argument("--script", default="")
+    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--worktree", default="")
+    ap.add_argument("--only", default="")
+    ap.add_argument("--spec", default=SPEC, help="变异规格文件（缺省 .workbuddy/pending/mutations.json）")
+    args = ap.parse_args()
+    if args.apply:
+        return cmd_apply(args.worktree, args.only, args.spec)
+    if args.plan:
+        if not args.script:
+            print("FAIL --plan 需要 --script")
+            return 2
+        return cmd_plan(args.script)
+    return cmd_coverage()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

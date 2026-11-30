@@ -51,7 +51,7 @@
 - `rag/`
 - `utils/`
 
-## 文件（256）
+## 文件（258）
 
 ### Python 脚本
 
@@ -234,6 +234,7 @@
 - `ledger_mutation_test.py`
 - `lint_links.py`
 - `mobile_viewport_probe.py`
+- `mutation_lab.py`
 - `new_page.py`
 - `obs_sample.py`
 - `optimize-html-size.py`
@@ -253,6 +254,7 @@
 - `relink_public_css.py`
 - `reserve_w.py`
 - `review_sweep.py`
+- `risk_precheck.py`
 - `run_all.py`
 - `safe_commit.py`
 - `scan_targets.py`

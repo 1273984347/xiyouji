@@ -1,0 +1,45 @@
+{
+  "_readme": "判据变异测试规格（X-3）。每条声明「注入什么缺陷 → 期望哪个门禁转红」。没有规格的门禁即未验证的 oracle。",
+  "_schema": {
+    "id": "MUT-NNN，唯一",
+    "slot": "槽号 1-83（用于覆盖率统计）",
+    "script": "scripts/xxx.py 或 .js，被验证的门禁",
+    "worktree": "在哪个工作树副本里注入（执行时才需要）",
+    "mutations": "[{target, type, find, replace}]，type ∈ replace_text | append_line | delete_line",
+    "expect": "FAIL（期望门禁判红）；填 PASS 表示这是一条负对照（注入无关改动，门禁应保持绿）",
+    "note": "为什么这个缺陷代表真实风险"
+  },
+  "specs": [
+    {
+      "id": "MUT-001",
+      "slot": 46,
+      "script": "scripts/check_search_index_fresh.py",
+      "mutations": [
+        {
+          "target": "site/data/search-index-zh.js",
+          "type": "delete_line",
+          "find": "条目",
+          "replace": ""
+        }
+      ],
+      "expect": "FAIL",
+      "note": "示例：删掉搜索索引的一行，第 46 槽应报陈旧/条目数不符。确认真实字段名后再启用。"
+    },
+    {
+      "id": "MUT-002",
+      "slot": 31,
+      "script": "scripts/check_doc_sync.py",
+      "mutations": [
+        {
+          "target": "README.md",
+          "type": "replace_text",
+          "find": "共 629",
+          "replace": "共 628"
+        }
+      ],
+      "expect": "FAIL",
+      "note": "示例：把 A1-A6 计数改小 1，第 31 槽的计数链应对拍失败。"
+    }
+  ],
+  "_status": "unverified——下列 2 条为示例规格，目标字段名未经实跑核对；补规格前 --coverage 的 covered 不可当真实覆盖率"
+}

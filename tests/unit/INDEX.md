@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（164）
+## 文件（166）
 
 ### Python 脚本
 
@@ -77,6 +77,7 @@
 - `test_lfs_text_purity.py`
 - `test_lint_links_refactor.py`
 - `test_milestone_block_regex.py`
+- `test_mutation_lab.py`
 - `test_new_page.py`
 - `test_obs_sample.py`
 - `test_page_css_deps.py`
@@ -97,6 +98,7 @@
 - `test_relink_public_css.py`
 - `test_repo_layout.py`
 - `test_review_trigger.py`
+- `test_risk_precheck.py`
 - `test_safe_commit_expect_spec.py`
 - `test_script_hygiene.py`
 - `test_security_scan.py`

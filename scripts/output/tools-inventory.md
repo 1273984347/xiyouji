@@ -4,9 +4,9 @@
 > 范围=git 跟踪态顶层 `*.py|*.js|*.mjs`（子目录与 gitignore 本地件不在内）；用途=模块 docstring 首行。
 > 场景化路由（要做什么→用哪个）见 [../README.md](../README.md) 场景速查表。
 
-生成时间：2026-12-01 01:44
+生成时间：2026-12-01 02:05
 
-共 **247** 件（门禁与校验 118 · 批次与登记 12 · 统计与对账 3 · 生成与索引 10 · 运维与临时区 1 · 工具 96 · 一次性（下划线前缀） 7）
+共 **249** 件（门禁与校验 118 · 批次与登记 12 · 统计与对账 3 · 生成与索引 10 · 运维与临时区 1 · 工具 98 · 一次性（下划线前缀） 7）
 
 ## 门禁与校验（118）
 
@@ -177,7 +177,7 @@
 |:---|:---|
 | `tmpe_tidy.py` | tmpe_tidy.py — tmpe 本地临时区策略化治理工具（W738 起·策略源=tmpe/policy.yml）。 |
 
-## 工具（96）
+## 工具（98）
 
 | 脚本 | 用途 |
 |:---|:---|
@@ -234,6 +234,7 @@
 | `interaction_state_probe.py` | interaction_state_probe.py — 交互后态探针（W1147 待办①·12 类开合组件清单驱动）。 |
 | `j1_name_audit.py` | j1_name_audit.py — J1 命名冲突审计（W851·设计迁移阶段 1 验收件） |
 | `mobile_viewport_probe.py` | mobile_viewport_probe.py — 移动视口渲染探针（W1165 · V4 375px 回归）。 |
+| `mutation_lab.py` | 判据变异测试台（X-3）。默认只统计覆盖率，不动任何文件。 |
 | `new_page.py` | new_page.py — 可视化页面脚手架 |
 | `obs_sample.py` | obs_sample.py — OBS-10/11/14 逐批采样件（W850 建·Q2 裁决的取数入口）。 |
 | `optimize-html-size.py` | W230 E3 · HTML 文件体积优化脚本 |
@@ -252,6 +253,7 @@
 | `render_classify_probe.js` | 滚动穿透（触发 IntersectionObserver 懒渲染 · 防「图在视口外未渲染」被误判为无图） |
 | `reserve_w.py` | reserve_w.py — 批次号预约（防并行会话撞号·W1041 立） |
 | `review_sweep.py` | review_sweep.py — 全变动复审扫荡器（S-25·W699）。 |
+| `risk_precheck.py` | risk_precheck.py — 提交前风险预判（C-1·只读·不阻断）。 |
 | `run_all.py` | run_all.py — 批量运行 A-AH 34 类分析脚本 |
 | `safe_commit.py` | safe_commit.py — 并行会话 ref-lock 竞争安全提交（W698·P2-2） |
 | `scan_targets.py` | W941 · UI 图标位 emoji 基准扫描器（机检判据·独立于替换逻辑） |
