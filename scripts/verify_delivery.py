@@ -31,7 +31,8 @@ fail-closed 委派语义（W831·用户批准修 B1/B2·CLAUDE.md 第 10 条授�
 结构（W728 重构：原 905 行单体 main() 拆为五层·行为与输出逐字节不变）：
   模块级常量 → scope 分级工具 → 版本解析工具 → _Reporter/_GateContext（上报与执行态）
   → 门禁参数表（_SimpleGate×18 / _StrictGate×34·委托合计 52）→ 通用 runner×2 → 13 个段函数
-  → 收尾三函数 → main() 编排（65 段执行序 == EXPECTED_SECTION_NAMES 声明序·段自洽锁对账）。
+  → 收尾三函数 → main() 编排（执行序 == EXPECTED_SECTION_NAMES 声明序·段自洽锁对账；
+    段数以 len(EXPECTED_SECTION_NAMES) 运行时实读为准，本文不写死数字——S-1 前提订正）。
 """
 
 import json
@@ -40,6 +41,11 @@ import re
 import subprocess
 import sys
 import time
+
+# S-2（W1370）：保留真实 subprocess.run 引用。原实现用全局猴补丁
+# `subprocess.run = self._scoped_run` 做 scope 短路，副作用是任何模块的 subprocess 调用都被拦截，
+# 且调试时 `subprocess.run` 的行为与直觉不符。
+_RAW_RUN = subprocess.run
 import urllib.request
 from typing import NamedTuple
 
@@ -273,7 +279,7 @@ def _tree_state_hash():
 
     def _g(*a):
         try:
-            r = subprocess.run(['git'] + list(a), capture_output=True, text=True,
+            r = _RAW_RUN(['git'] + list(a), capture_output=True, text=True,
                                encoding='utf-8', errors='replace', timeout=60)
             return r.stdout if r.returncode == 0 else ''
         except (OSError, subprocess.SubprocessError):
@@ -331,7 +337,7 @@ def _git_changed_files():
     files = set()
     for args in (["diff", "--cached", "--name-only"], ["diff", "--name-only"]):
         try:
-            r = subprocess.run(
+            r = _RAW_RUN(
                 ["git", "-c", "core.quotePath=false"] + args, cwd=ROOT, capture_output=True, text=True, timeout=30
             )
         except Exception:
@@ -340,7 +346,7 @@ def _git_changed_files():
             return None
         files |= {ln.strip().replace("\\", "/") for ln in r.stdout.splitlines() if ln.strip()}
     try:
-        r = subprocess.run(
+        r = _RAW_RUN(
             ["git", "-c", "core.quotePath=false", "ls-files", "--others", "--exclude-standard"],
             cwd=ROOT,
             capture_output=True,
@@ -496,10 +502,9 @@ class _SkipResult:
 class _GateContext:
     """门禁执行上下文：scope 分级态 + 段登记 + subprocess 统一短路 + 跨段共享量。
 
-    时序契约（W698 原注释明示）：subprocess 补丁必须在本类构造末尾安装——
-    scope=="auto" 的 _git_changed_files() 要走真实 subprocess.run；提前打补丁会使其
-    吃到伪造结果（彼时 sections_ran 为空 → cur="" → 不在任何生效集 → 全部伪造跳过），
-    auto 档将永远退化为 docs 子集。
+    时序契约（W698 立·S-2/W1370 改造）：原实现以「构造末尾安装 subprocess.run 猴补丁」实现短路，
+    现改为显式 `ctx.run()`——module 级 git 助手走 `_RAW_RUN`，因此不再存在「补丁装早了导致
+    auto 档退化为 docs 子集」的时序陷阱。
     """
 
     def __init__(self, reporter):
@@ -530,12 +535,15 @@ class _GateContext:
         self.wnum = None  # 现役 W###（同上）
         self.max_w_html = 0  # dukou-engine.html 全文最高 W###（范围漂移段消费）
         self.doc_all = ""  # 六文档全文拼接（范围漂移段消费）
-        self._real_run = subprocess.run
-        subprocess.run = self._scoped_run
+        self._real_run = _RAW_RUN  # S-2：显式引用真实实现，不再改写全局函数
 
     def section(self, name):
         """登记段名（段自洽锁 + scope 短路的「当前段」判定均消费此列表）。"""
         self.sections_ran.append(name)
+
+    def run(self, cmd, *args, **kwargs):
+        """门禁段执行子进程的唯一入口（S-2）：等价于原猴补丁效果，但调用点显式可见。"""
+        return self._scoped_run(cmd, *args, **kwargs)
 
     def _scoped_run(self, cmd, *args, **kwargs):
         """subprocess 层统一短路（W698）：当前段不在生效集 → 打印跳过 + 伪造成功结果。"""
@@ -1576,7 +1584,7 @@ def _run_simple_gate(ctx, gate):
     exe = "node" if gate.runner == "node" else sys.executable
     cmd = [exe, os.path.join(_HERE, gate.script)] + list(gate.args)
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=gate.timeout)
+        r = ctx.run(cmd, capture_output=True, text=True, timeout=gate.timeout)
     except FileNotFoundError as e:
         if gate.missing_warn:
             ctx.rep.warn(gate.missing_warn)  # W424 M2 登记式降级（node 运行期缺失·受控）
@@ -1624,7 +1632,7 @@ def _run_strict_gate(ctx, gate):
     ctx.section(gate.section)
     exe = "node" if gate.runner == "node" else sys.executable
     try:
-        r = subprocess.run(
+        r = ctx.run(
             [exe, os.path.join(_HERE, gate.script)] + list(gate.args),
             capture_output=True,
             text=True,
@@ -1894,7 +1902,7 @@ def _gate_docs_links(ctx):
     lint_links 内建三豁免=archive 冻结档/gitignore 本地件/fenced+inline code 去噪）。"""
     ctx.section("docs链接")
     try:
-        r = subprocess.run(
+        r = ctx.run(
             [sys.executable, os.path.join(_HERE, "lint_links.py"), "--dir", os.path.join(ROOT, "docs")],
             capture_output=True,
             text=True,
@@ -2021,7 +2029,7 @@ def _gate_a11y(ctx):
     ctx.section("a11y对比")
     a11y_py = os.path.join(_HERE, "a11y_audit.py")
     try:
-        r = subprocess.run(
+        r = ctx.run(
             [sys.executable, a11y_py, "--dir", "site", "--format", "json", "--quiet"],
             capture_output=True,
             text=True,

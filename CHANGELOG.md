@@ -1,3 +1,14 @@
+### W1370（2026-12-01）：去猴补丁：显式 ctx.run 与段数去硬编码
+
+**本批要点**（W1370 去除 subprocess 全局猴补丁批）：
+
+> **来源**：备件包 S-2；S-1 经复核发现前提不成立（段自洽锁已做成员双向断言），降级为「段数去硬编码」并随本批完成。
+> - **改造**：`subprocess.run = self._scoped_run` 全局猴补丁删除，改为 `_RAW_RUN` 常量 + `ctx.run()` 显式入口；4 个执行点（简单段/严格段/docs 链接/a11y）改走 `ctx.run`，3 处 module 级 git 助手显式走 `_RAW_RUN`。
+> - **顺带消除时序陷阱**：原注释记录的「补丁装早了会让 auto 档退化为 docs 子集」不再存在——助手显式走真实调用。
+> - **S-1 前提订正**：模块头原写「65 段」实为 89 段；且 `_check_section_lock` 早已对「缺段/多段」双向判红 ⇒ 单注册表重构的收益远低于估算（2 天），改为段数运行时实读、不在文档写死。
+> - **验证（三档对照）**：`--scope docs` 改前改后逐行一致（132 OK · 51 段 · 0 差异）；`--scope auto` 退出 0；`--scope full --no-replay` **89/89 段 · OK 95→96 · FAIL 1→0**，唯一差异是另一处独立修复（第 45 槽目录文档）由红转绿。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1370.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1370_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/verify_delivery.py、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/sitemap.xml。
+
 ### W1369（2026-12-01）：备件批 2 落地：坑表指纹抽取与入口脚本映射
 
 **本批要点**（W1369 备件批 2 落地批）：
@@ -925,26 +936,6 @@
 >
 > - **状态**：**遗留总账 L-08/L-09/L-10 三项治本闭合**（未清偿 5 → 2）· **L-11/L-12 维持未清偿**（涉收官链核心路径 `_run_backfill_prev_hash` 与链尾结构 ⇒ 独立批次治本）· 豁免基线 5 行他方悬空 hash 不代改。
 
-### W1306（2026-11-23）：遗留收敛落机器判据 (C4-g 台账 hash 历史链有效性 + C4-h 审查 P2 编号化登记 + 收尾两分类声明)
-
-> **来源**：用户 2026-11-23 追问「为什么每次结束都有遗留的任务要下一批去做？」⇒ 立项 W1306（遗留收敛落机器判据批）。
->
-> - **问题归因（四类·见报告 §四）**：A 自指不可知（数学必然）· B 链外改动打破链内闭合（**本会话自造**）· C 压缩推送挤出历史链（并发共享面）· D 审查后置发现（P2 必留）。
->
-> - **判据 3（治 C）**：第 31 门禁新增 **C4-g「台账 hash 历史链有效性」**——判定口径**必须**用 `git rev-list HEAD` 前缀匹配（`git rev-parse --verify` 只查对象库存在性 ⇒ 对被压缩掉的 commit **假阳性**）；**存量豁免基线**登记在遗留总账（5 行悬空 ⇒ 基线内 NOTE、基线外 FAIL ⇒ 判据上线不即红）。
->
-> - **判据 4（治 D）**：第 31 门禁新增 **C4-h「审查 P2 编号化登记」**——现役段含 P2 而遗留总账「未清偿项」区无 L-xx 登记 ⇒ FAIL（**P2 不得只留在报告/聊天里**）；对抗审查模板同步补该义务；审查 P2 三项已登记为 **L-08/L-09/L-10**。
->
-> - **判据 5（治自己造成的遗留）**：收官模板新增「**遗留两分类声明**」必填条款——① 我能单方面闭合的**必须为 0**（否则本批不得收官）② 需他人/用户裁决的列明编号与对象。
->
-> - **文件**：CHANGELOG.md, HANDOVER.md, archive/docs/W批次编号对账表-ARCHIVE.md, docs/00-导读/W批次编号对账表.md, docs/00-导读/遗留总账.md, docs/agent/adversarial-audit-prompt.md, docs/agent/closeout-agent-prompt.md, scripts/check_doc_sync.py, tests/unit/test_doc_sync_ledger_hash.py, scripts/output/_w1306_spec.json, scripts/output/_cascade_files_W1306.txt, scripts/output/file-index.md, scripts/output/stats-changelog.json, scripts/output/stats-index.md, scripts/output/stats.json, scripts/output/tools-inventory.md, scripts/output/INDEX.md, scripts/output/README.md, tests/unit/INDEX.md, tests/unit/README.md, docs/INDEX.md
->
-> - **验证**：`python scripts/check_doc_sync.py` **0 FAIL**（C4-g 5 行降为存量豁免 NOTE）· 新增单测 `tests/unit/test_doc_sync_ledger_hash.py` **5 passed**（台账 hash 定位·祖先前缀匹配·豁免基线两态·短 hash 前缀）· 台账写窗顶破按判据归档已收官 W1242 腾移（正本 59 行 + 本批认领行 = 60 行·窗口内）· **判据与阈值零放宽**（只加严不加松）。
->
-> - **状态**：**3/5 条已落成机器判据**（判据 3/4/5）；**判据 1（自指不可知 ⇒ 自动回填扩到「错值」修指）与判据 2（收官链链末自检：链跑完后工作树必须干净）**涉及收官链核心路径，本批未动（风险高）⇒ 已登记为遗留总账 L-11/L-12 候补项，下一批单独治本。
->
-> - **声明与实况不符项**：① 本批初判「豁免基线解析失败 ⇒ 判据有 bug」——实为**两处自身实现缺陷**（正则缺 `re.M` + 捕获组是纯数字而正本解析出 `W####`）⇒ 已修（并各有单测覆盖）；② 上一轮普查曾误报「悬空 hash 0 行」⇒ 实为**取错列**（hash 在第 4 段不是第 3 段）⇒ 已复核为 5 行。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -952,7 +943,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1369），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1370），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

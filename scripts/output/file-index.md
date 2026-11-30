@@ -1,3 +1,12 @@
+## W1370 去猴补丁：显式 ctx.run 与段数去硬编码（2026-12-01）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| cripts/（1 件） | W1370 | 改造 |
+| cripts/output/（1 件） | W1370 | 级联/登记 |
+| ocs/00-导读/（1 件） | W1370 | 级联/登记 |
+| scripts/output/（1 件） | W1370 | 级联/登记 |
+
 ## W1369 备件批 2 落地：坑表指纹抽取与入口脚本映射（2026-12-01）
 
 | 文件 | W | 说明 |
@@ -1284,50 +1293,5 @@
 | site/sitemap.xml | W1307 | 本批改动（收官链级联/规范面产物） |
 | scripts/output/file-index.md | W1307 | 文件索引台面（收官链 index 步） |
 
-
-## W1306 遗留收敛落机器判据 (C4-g 台账 hash 历史链有效性 + C4-h 审查 P2 编号化登记 + 收尾两分类声明)（2026-11-23）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| CHANGELOG.md | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| HANDOVER.md | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| archive/docs/W批次编号对账表-ARCHIVE.md | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| docs/00-导读/W批次编号对账表.md | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| docs/00-导读/遗留总账.md | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| docs/agent/adversarial-audit-prompt.md | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| docs/agent/closeout-agent-prompt.md | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| scripts/check_doc_sync.py | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| tests/unit/test_doc_sync_ledger_hash.py | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| scripts/output/_w1306_spec.json | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| scripts/output/_cascade_files_W1306.txt | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| scripts/output/file-index.md | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| scripts/output/stats-changelog.json | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| scripts/output/stats-index.md | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| scripts/output/stats.json | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| scripts/output/tools-inventory.md | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| scripts/output/INDEX.md | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| scripts/output/README.md | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| tests/unit/INDEX.md | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| tests/unit/README.md | W1306 | 本批改动（遗留收敛判据/模板/单测） |
-| scripts/output/_w1266_allrender.json | W1306 | 渲染/探针档案刷新（收官链 refresh 步） |
-| scripts/output/chart-legend-render-audit.json | W1306 | 渲染/探针档案刷新（收官链 refresh 步） |
-| scripts/output/svg_text_contrast_graphic_report.json | W1306 | 渲染/探针档案刷新（收官链 refresh 步） |
-| scripts/output/svg_text_contrast_report.json | W1306 | 渲染/探针档案刷新（收官链 refresh 步） |
-| .github/workflows/README.md | W1306 | 版本面/页脚链推进（收官链 versions 步） |
-| AGENTS.md | W1306 | 版本面/页脚链推进（收官链 versions 步） |
-| CITATION.cff | W1306 | 版本面/页脚链推进（收官链 versions 步） |
-| README.md | W1306 | 版本面/页脚链推进（收官链 versions 步） |
-| STRUCTURE.md | W1306 | 版本面/页脚链推进（收官链 versions 步） |
-| archive/docs/AGENTS-ARCHIVE.md | W1306 | 版本面/页脚链推进（收官链 versions 步） |
-| archive/docs/workflows-readme-history.md | W1306 | 版本面/页脚链推进（收官链 versions 步） |
-| docs/00-导读/项目说明.md | W1306 | 版本面/页脚链推进（收官链 versions 步） |
-| docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md | W1306 | 版本面/页脚链推进（收官链 versions 步） |
-| pytest.ini | W1306 | 判据产物刷新（收官链 refresh 步·已跟踪件） |
-| scripts/output/_vermilion_solid_cache.json | W1306 | 判据产物刷新（收官链 refresh 步·已跟踪件） |
-| site/data/cross-time-danmaku.html | W1306 | 判据产物刷新（收官链 refresh 步·已跟踪件） |
-| site/data/tag-cloud.html | W1306 | 判据产物刷新（收官链 refresh 步·已跟踪件） |
-| site/dukou-engine.html | W1306 | 判据产物刷新（收官链 refresh 步·已跟踪件） |
-| site/index.html | W1306 | 判据产物刷新（收官链 refresh 步·已跟踪件） |
-| site/rss.xml | W1306 | 判据产物刷新（收官链 refresh 步·已跟踪件） |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。
