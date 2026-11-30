@@ -97,6 +97,19 @@ def test_runner_supports_node_deps_and_timeout():
     assert 's.get("timeout")' in src and "300" in src, "timeout 未接入执行链"
 
 
+def test_closure_gate_spec_uses_registered_args():
+    """W1381：check_json_copies 的规格必须带 verify 注册的 --closure-only。"""
+    import re
+    vd = (ROOT / "scripts" / "verify_delivery.py").read_text(encoding="utf-8")
+    blocks = re.split(r"\n    _(?:Strict|Simple)Gate\(", vd)
+    reg = [b for b in blocks if "check_json_copies.py" in b]
+    assert reg and "--closure-only" in reg[0], "verify 注册的实参变了"
+    specs = json.loads((ROOT / "scripts" / "output" / "mutation-specs.json").read_text(encoding="utf-8"))["specs"]
+    for sid in ("MUT-035", "MUT-036"):
+        sp = next(x for x in specs if x["id"] == sid)
+        assert "--closure-only" in sp.get("args", []), "%s 实参未对齐注册面" % sid
+
+
 def test_browser_gate_specs_present():
     """W1380：两个浏览器门禁必须各有规格，且声明 node_deps=True。"""
     specs = json.loads((ROOT / "scripts" / "output" / "mutation-specs.json").read_text(encoding="utf-8"))["specs"]

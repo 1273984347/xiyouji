@@ -277,7 +277,7 @@ localStorage 置主题而样板只认 prefers-color-scheme 媒体查询 ⇒ 「�
 
 ---
 
-## 判据变异测试台（X-3 · W1376 建 · W1377-W1380 扩至 34 条·含两浏览器门禁）
+## 判据变异测试台（X-3 · W1376 建 · W1377-W1381 扩至 36 条·含浏览器与闭合性门禁）
 
 > **为什么单列**：门禁的 `--self-test` 只证明「脚本能跑、对已知样例判对」；它不证明「能抓到被注入的缺陷」。只有「往受检对象里注入一个真缺陷 → 门禁必须转红」才算验证过判据。没有规格的门禁，等于**未验证的 oracle**。
 
@@ -301,7 +301,7 @@ cd ../xiyouji && py -3 scripts/mutation_lab.py --apply --worktree ../xiyouji-mut
 
 ### 规格现状（`scripts/output/mutation-specs.json`）
 
-**34 条 · 覆盖 30/113 门禁（26.5%）**，其中 30 条判红 + 4 条负对照。剩余 83 个按历史 FAIL 频次排好序（含逐条阻断原因）见 `.workbuddy/reports/mutation-backlog-2026-12-01.md`。
+**36 条 · 覆盖 31/113 门禁（27.4%）**，其中 31 条判红 + 5 条负对照。剩余 82 个按历史 FAIL 频次排好序（含逐条阻断原因）见 `.workbuddy/reports/mutation-backlog-2026-12-01.md`。
 
 | 规格 | 门禁 | 注入的缺陷 | 期望 |
 |---|---|---|---|
@@ -339,6 +339,8 @@ cd ../xiyouji && py -3 scripts/mutation_lab.py --apply --worktree ../xiyouji-mut
 | **MUT-032** | 设计令牌对账（2 次） | `--ink` 定义改名（声明仍在、实现消失） | 红·`问题 2` |
 | **MUT-033** | **49 朱砂实底**（浏览器门禁） | 新建页放 4 块朱砂实底（>400px²） | 红·`非豁免 4 处` |
 | **MUT-034** | **43 可视化数据断言**（浏览器门禁） | 新建页不在基线内（fail-closed 拒通过） | 红·`基线未覆盖 1 页` |
+| **MUT-035** | **81 页面引用闭合**（1 次） | 新建页 fetch 未部署的 JSON | 红·`基线外新增 1 条` |
+| **MUT-036** | 81 页面引用闭合（负对照） | 新建页 fetch 已部署的 JSON | **绿** |
 
 ### 三条纪律
 
@@ -348,7 +350,7 @@ cd ../xiyouji && py -3 scripts/mutation_lab.py --apply --worktree ../xiyouji-mut
 4. **`stage`（造索引态）**：读索引的判据（第 51 槽「提交范围」）看不到工作树改动 ⇒ 规格须 `"stage": true`，测试台把注入文件 `git add` 进副本索引、收尾 `git reset` 还原（W1378）。
 5. **`create_file`（新建文件）**：验证「新增文件」类判据（提交范围 / 可引用性 / 图表完备度）。目标文件本就不该存在，测试台收尾会删除；`test_mutation_specs` 反而断言它**不应残留**。
 6. **判红的语义要对**：`check_commit_scope` 有「按文件集反查 spec」的兜底 ⇒ 暂存既有文件不会判红，必须造出**任何 spec 都不包含**的新文件才验得到（W1378 实测踩过）。
-7. **浏览器门禁要带 `node_deps: true` + `timeout`**：playwright 装在**主库** `scripts/node_modules/`（被 gitignore 排除），git worktree 副本不含 ⇒ 不拷依赖会让门禁崩溃、被误记「判红成功」（W1380 实测：上一批用 `NODE_PATH=/d/xiyouji/node_modules` 指错路径，真正在 `scripts/node_modules/`）。`node_deps` 从主库拷 playwright 两包（19MB）进副本，幂等；`timeout` 浏览器全扫可调大（MUT-034 用 900s）。
+8. **判据注册面决定注入面**：`check_json_copies` 全量跑报 158 条「内容漂移」（实为 CRLF/LF 行尾差异），但 verify 注册的是 `--closure-only`（只判闭合性）⇒ 规格必须对齐真实调用实参，不带该参数会验错判据（W1381）。同一脚本的不同模式可能是完全不同的门禁面。\n\n7. **浏览器门禁要带 `node_deps: true` + `timeout`**：playwright 装在**主库** `scripts/node_modules/`（被 gitignore 排除），git worktree 副本不含 ⇒ 不拷依赖会让门禁崩溃、被误记「判红成功」（W1380 实测：上一批用 `NODE_PATH=/d/xiyouji/node_modules` 指错路径，真正在 `scripts/node_modules/`）。`node_deps` 从主库拷 playwright 两包（19MB）进副本，幂等；`timeout` 浏览器全扫可调大（MUT-034 用 900s）。
 
 **防腐烂**：`tests/unit/test_mutation_specs.py` 会核每条规格的 `script` / `target` / `find` 是否仍与仓库实况相符；改判据文本或改被改文件后规格失配即测红，逼着同步更新，而不是静默跳过。
 

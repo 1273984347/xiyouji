@@ -188,3 +188,4 @@
 + W1378 测试台加 stage 与 create_file，规格补 4 条至 24 条·无 workflow 结构改动）。
 + W1379 变异规格补至 32 条，覆盖率 24.8%，历史 FAIL 频次>0 门禁全部覆盖·无 workflow 结构改动）。
 + W1380 浏览器门禁变异规格 2 条，测试台加 node_deps/timeout·无 workflow 结构改动）。
++ W1381 页面引用闭合变异规格 2 条，按 verify 注册实参对齐·无 workflow 结构改动）。
