@@ -1,3 +1,15 @@
+### W1369（2026-12-01）：备件批 2 落地：坑表指纹抽取与入口脚本映射
+
+**本批要点**（W1369 备件批 2 落地批）：
+
+> **来源**：备件包批 2——把只读分析工具落到仓库，并补第 42 槽测试面（不走豁免，避开 --save-baseline 被历史未分类脚本阻断的问题）。
+> - **A-3 坑表指纹抽取**：多源自动发现（root pitfalls.md + docs/agent/pitfalls-topics/*.md，空源自动跳过），实测 **429 条 / 288 带 E-NN**（141 条无号、68 条无修法段）；产量下限守卫 --min-entries 300，低于即退出码 2 且不写产物。
+> - **A-4 入口脚本映射**：识别「解释器 + scripts/路径」强引用与同现路径弱引用，实测 **12 入口 / 55 脚本**；钩子入口优先在版 .githooks 并写 hook-source 元条目；守卫 --min-entries 6 / --min-scripts 30。
+> - **测试面**：新增 test_extract_fingerprints.py（2 例：解析计数与编号抽取 / 产量守卫 fail-closed）与 test_build_entry_map.py（3 例：workflow 强引用 / .githooks 优先于 .git/hooks / 脚本数守卫），**5 passed**。
+> - **第 42 槽**：两工具均由测试面覆盖，0 FAIL；未新增豁免行、未重建 baseline。
+> - **验证**：pytest 5 passed；check_script_coverage 0 FAIL；两工具落地后正样本条目数与源码实测一致。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/INDEX.md、scripts/build_entry_map.py、scripts/extract_fingerprints.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1369.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1369_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_build_entry_map.py、tests/unit/test_extract_fingerprints.py。
+
 ### W1368（2026-11-30）：对抗审查清偿 + 备件批 1 落地
 
 **本批要点**（W1368 对抗审查清偿 + 备件批 1 落地批）：
@@ -933,26 +945,6 @@
 >
 > - **声明与实况不符项**：① 本批初判「豁免基线解析失败 ⇒ 判据有 bug」——实为**两处自身实现缺陷**（正则缺 `re.M` + 捕获组是纯数字而正本解析出 `W####`）⇒ 已修（并各有单测覆盖）；② 上一轮普查曾误报「悬空 hash 0 行」⇒ 实为**取错列**（hash 在第 4 段不是第 3 段）⇒ 已复核为 5 行。
 
-### W1305（2026-11-22）：对抗审查 P0/P1 同批治本 (spec 大小写归一 + 台账 hash 合并口径 + 黏行无损还原 + T135 声明不符项更正)
-
-> **来源**：W1305 对抗审查（独立只读 subagent·实跑像素级比对与历史链核验）报出 P0/P1 ⇒ 同批治本。
->
-> - **P1-1 跨平台判据静默失效（真缺陷·本会话引入）**：`scripts/output/_w1302_spec.json` 用了**大写 W**（全仓 350+ spec 中唯一）⇒ Linux/macOS CI 上 `_w*_spec.json` 类 glob **匹配不到** ⇒ `check_commit_scope` 退化为「无 spec·不判」、`backfill_changelog`/`check_capacity_budget` 漏统计 ⇒ **判据静默失效（假绿）**。已 `git mv` 改回小写 `_w1302_spec.json` 并同步两面段登记（Windows 大小写不敏感正是它长期未暴露的原因）。
->
-> - **P0-1 台账 hash 合并口径**：压缩推送使 **5 行** hash 悬空（不在 main 历史链上）——W1294/W1295/W1296/W1301/W1303；本会话认领的 **W1302** 已改指合并承载 commit `0c926a0aa`（`merge-base --is-ancestor` 实测 True），**W1304** 填真值 `2a123f53b`。他方认领的 4 行**不代改**（台账规则：只改本会话认领的行），只在 W1305 行登记待其回填。
->
-> - **P0-2 黏行结构损坏（按原文无损还原）**：台账 W1303 行被截断（只剩 hash 列），其后 6 列被接到 W1304 行尾 ⇒ 已按原文**逐字还原**为两行（与 `0c926a0aa` 原文逐字符相等·审查实测 OLD==NEW）。
->
-> - **P1-2 报告与实况不符项更正**：T135 报告 8 处表述更正 + 新增「§九 声明与实况不符项」小节（对抗审查实据：入站 06/11 与站内直层同名文件**同名不同物**（MAE 45.43 / 36.25·灰度相关 0.471 / 0.371）；`backup-v1/` 实为 **5472×3072 jpg 源件**·入站为转码降采样件；66 张 MD5 复扫**已不可复现**·如实标注）。
->
-> - **文件**：CHANGELOG.md, HANDOVER.md, archive/docs/W批次编号对账表-ARCHIVE.md, docs/00-导读/W批次编号对账表.md, docs/11-方案报告/计划方案/T135-任务计划执行与经验沉淀报告-2026-11-22.md, scripts/output/_w1302_spec.json, scripts/output/_w1302_spec.json, scripts/output/_w1305_spec.json, scripts/output/_cascade_files_W1305.txt, scripts/output/file-index.md, scripts/output/INDEX.md, scripts/output/README.md, scripts/output/stats-changelog.json, scripts/output/stats-index.md, scripts/output/stats.json, scripts/output/tools-inventory.md
->
-> - **验证**：`check_action_refs.py` PASS（97/97 uses 全 40-hex）· `check_doc_sync.py` 0 FAIL · `check_registration_surface --batch W1305` 六项全通过 · `check_pitfalls_split.py` 0 FAIL（421=421）· pytest 1827 passed · 远端 CI 6 workflow 全绿（2a123f53b）。
->
-> - **声明与实况不符项**：① 本批初判「合并推送＝merge·历史保留·hash 无一失效」——实测 `git log -1 --format=%P 0c926a0aa` **只有 1 个父** ⇒ 是压缩推送，原 commit 退出历史链（**已两次自我更正**）；② `git rev-parse --verify` 判 hash 有效是**假阳性**（只查对象库存在性·悬空对象也能解析）⇒ 正确口径是 `git merge-base --is-ancestor`；③ T135 原称 06/11 为「同场景不同压缩版」——像素级比对证明是**两张不同的画**（已在 §九 更正）。
->
-> - **状态**：**对抗审查 P0/P1 同批治本完毕**（spec 大小写归一 + 台账 hash 合并口径 + 黏行无损还原 + 报告 6 处声明更正）；**P2 项**（INDEX/README 血缘元信息硬编码日期、spec 越界登记 1 行、changelog_body 文件清单缺版本面件）登记待下一批。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -960,7 +952,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1368），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1369），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

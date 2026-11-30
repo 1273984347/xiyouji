@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""入口 → 脚本映射生成器（X-1）。只读，输出 JSON。
+
+为什么需要：磁盘 scripts/check_*.py 有 102 个，verify_delivery.py 只引用 69 个；
+其余由 .github/workflows/*.yml 与钩子调用。同一脚本从不同入口触发时 scope 与相邻槽位不同，
+AIOps 的槽位映射若只按槽号建，会误判。本工具产出「入口三列映射」的地基数据。
+
+用法：
+  py -3 .workbuddy/pending/checks/build_entry_map.py --out .workbuddy/aiops/knowledge/entry_map.json
+
+输出：{generated_at, entry_count, script_count, entries:[{entry, kind, script, line, raw}]}
+"""
+import argparse
+import collections
+import datetime
+import glob
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+CALL_RE = re.compile(r"(?:python3?|py -3(?:\.\d+)?|node)\s+[\"']?(scripts/[\w./-]+\.(?:py|js))")
+# 弱引用：任意位置出现 scripts/xxx.py（变量拼接、npm script、python -m 之外的间接形态）。
+# 单独标记 strength=weak，供消费方按需过滤——它的价值是把覆盖率从 30/102 抬到可用区间，
+# 代价是可能收进注释里的路径，故不与强引用混用。
+WEAK_RE = re.compile(r"(scripts/[\w./-]+\.(?:py|js))")
+REF_RE = re.compile(r"check_[a-z0-9_]+\.py")
+
+
+def scan_file(path, entry, kind, out):
+    try:
+        with open(path, encoding="utf-8", errors="ignore") as fh:
+            for lineno, line in enumerate(fh, 1):
+                strong = set()
+                for m in CALL_RE.finditer(line):
+                    strong.add(m.group(1))
+                    out.append({"entry": entry, "kind": kind, "script": m.group(1),
+                                "line": lineno, "strength": "strong", "raw": line.strip()[:160]})
+                for m in WEAK_RE.finditer(line):
+                    if m.group(1) in strong:
+                        continue
+                    out.append({"entry": entry, "kind": kind, "script": m.group(1),
+                                "line": lineno, "strength": "weak", "raw": line.strip()[:160]})
+    except OSError:
+        pass
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=ROOT)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--min-entries", type=int, default=6,
+                    help="入口数下限；低于判为源发现失效并退出码 2（0 = 关闭）")
+    ap.add_argument("--min-scripts", type=int, default=30,
+                    help="脚本数下限；低于判为源发现失效并退出码 2（0 = 关闭）")
+    args = ap.parse_args()
+    root = os.path.abspath(args.root)
+    entries = []
+
+    for wf in sorted(glob.glob(os.path.join(root, ".github", "workflows", "*.yml"))):
+        scan_file(wf, os.path.basename(wf), "workflow", entries)
+
+    # A 组 #8：原实现只读 .git/hooks（本机安装副本、不入库）⇒ 干净克隆/CI 上钩子入口全部丢失。
+    # 先在版的 .githooks/ 优先，回退本机 .git/hooks，两者都在时以 .githooks 为准并记录来源。
+    for hook in ("pre-commit", "pre-push", "post-commit", "post-merge"):
+        for base in (".githooks", os.path.join(".git", "hooks")):
+            p = os.path.join(root, base, hook)
+            if os.path.exists(p):
+                scan_file(p, "hook:" + hook, "hook", entries)
+                entries.append({"entry": "hook:" + hook, "kind": "hook-source",
+                                "script": "(%s)" % base, "line": 0, "strength": "meta",
+                                "raw": p})
+                break
+
+    for rel in ("scripts/pre_push_gate.py", "scripts/batch_closeout.py"):
+        p = os.path.join(root, rel)
+        if os.path.exists(p):
+            scan_file(p, rel, "script", entries)
+            with open(p, encoding="utf-8", errors="ignore") as fh:
+                for lineno, line in enumerate(fh, 1):
+                    for m in REF_RE.finditer(line):
+                        entries.append({"entry": rel, "kind": "script-ref",
+                                        "script": "scripts/" + m.group(0),
+                                        "line": lineno, "strength": "ref",
+                                        "raw": line.strip()[:160]})
+
+    uniq = {}
+    for e in entries:
+        uniq[(e["entry"], e["script"])] = e
+    entries = sorted(uniq.values(), key=lambda x: (x["entry"], x["script"]))
+
+    by_entry = collections.Counter(e["entry"] for e in entries)
+    n_scripts = len({e["script"] for e in entries})
+
+    # 产量下限守卫（v1.2·2026-11-24）：CI 目录改路径 / 调用形态变化时，旧行为会静默产出空映射。
+    if args.min_entries and len(by_entry) < args.min_entries:
+        print("FAIL  入口数 %d 低于下限 %d，疑似源发现失效；未写出 out 文件。" % (len(by_entry), args.min_entries))
+        print("  已扫描: %s" % os.path.join(root, ".github", "workflows", "*.yml"))
+        for k, v in by_entry.most_common():
+            print("  entry %-28s %3d" % (k, v))
+        print("  处置：① 确认 .github/workflows 与 .git/hooks 是否改路径 → 同步 scan 列表；"
+              "② 确属正常缩减则加 --min-entries %d" % max(1, len(by_entry)))
+        return 2
+    if args.min_scripts and n_scripts < args.min_scripts:
+        print("FAIL  脚本数 %d 低于下限 %d，疑似调用形态变化（如改用 npm run / python -m）；未写出 out 文件。"
+              % (n_scripts, args.min_scripts))
+        print("  处置：① 检查 CALL_RE/WEAK_RE 是否仍匹配当前写法；② 确属正常缩减则加 --min-scripts %d"
+              % max(1, n_scripts))
+        return 2
+
+    payload = {
+        "generated_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "entry_count": len(by_entry),
+        "script_count": n_scripts,
+        "by_entry": dict(by_entry.most_common()),
+        "entries": entries,
+    }
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=1)
+
+    print("entries=%d  distinct_scripts=%d" % (len(by_entry), payload["script_count"]))
+    for k, v in by_entry.most_common(12):
+        print("  %-28s %3d" % (k, v))
+    print("out=%s" % args.out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -4,9 +4,9 @@
 > 范围=git 跟踪态顶层 `*.py|*.js|*.mjs`（子目录与 gitignore 本地件不在内）；用途=模块 docstring 首行。
 > 场景化路由（要做什么→用哪个）见 [../README.md](../README.md) 场景速查表。
 
-生成时间：2026-11-30 01:49
+生成时间：2026-12-01 00:25
 
-共 **245** 件（门禁与校验 118 · 批次与登记 12 · 统计与对账 3 · 生成与索引 10 · 运维与临时区 1 · 工具 94 · 一次性（下划线前缀） 7）
+共 **247** 件（门禁与校验 118 · 批次与登记 12 · 统计与对账 3 · 生成与索引 10 · 运维与临时区 1 · 工具 96 · 一次性（下划线前缀） 7）
 
 ## 门禁与校验（118）
 
@@ -177,7 +177,7 @@
 |:---|:---|
 | `tmpe_tidy.py` | tmpe_tidy.py — tmpe 本地临时区策略化治理工具（W738 起·策略源=tmpe/policy.yml）。 |
 
-## 工具（94）
+## 工具（96）
 
 | 脚本 | 用途 |
 |:---|:---|
@@ -192,6 +192,7 @@
 | `batch_closeout.py` | batch_closeout.py —— 落段收官一键脚本（工具层·不碰门禁脚本）。 |
 | `batch_screenshots.js` | Default top-level pages to screenshot beyond site/data/*.html. |
 | `batch_spec.py` | batch_spec.py — 级联 spec 的唯一解析入口（W1009·两处重复实现合并） |
+| `build_entry_map.py` | 入口 → 脚本映射生成器（X-1）。只读，输出 JSON。 |
 | `build_reader.py` | build_reader.py — 站内阅读器渲染器（W593 单板块 → W660 多板块映射驱动） |
 | `bump_footer_version.py` | 将站点 footer 版本印章从旧版本升到新版本（默认 v2.3.8 W357 -> v2.3.9 W358，可 --from/--to 指定） |
 | `bump_version.py` | bump_version.py — 降级六文档同步（W393）的辅助同步工具 |
@@ -215,6 +216,7 @@
 | `export_design_tokens.py` | export_design_tokens.py — 设计令牌机器可读导出（PD-5 · W652） |
 | `external_rule_scope.py` | external_rule_scope.py — W1197：外部规则扫描面的共享识别。 |
 | `extract_datasets.js` | extract_datasets.js — 从 site/data/*.html 提取 EMBEDDED_DATA 为 dataset/*.js |
+| `extract_fingerprints.py` | 坑表 → 指纹库抽取器（X-2）。只读坑表，输出结构化 JSON，不修改任何源文件。 |
 | `extract_strings.py` | Dump every chrome text node and every CJK-bearing script literal from a  |
 | `fixed_ancestor_probe.py` | fixed_ancestor_probe.py — 运行时包含块退化探针（position:fixed 元素 offsetParent ∈ {n |
 | `font_weight_probe.py` | 暗色字重探针（W1134）——证明「暗色模式字重降档」真实生效。 |

@@ -51,7 +51,7 @@
 - `rag/`
 - `utils/`
 
-## 文件（254）
+## 文件（256）
 
 ### Python 脚本
 
@@ -75,6 +75,7 @@
 - `batch_cascade.py`
 - `batch_closeout.py`
 - `batch_spec.py`
+- `build_entry_map.py`
 - `build_reader.py`
 - `bump_footer_version.py`
 - `bump_version.py`
@@ -201,6 +202,7 @@
 - `embed_json.py`
 - `export_design_tokens.py`
 - `external_rule_scope.py`
+- `extract_fingerprints.py`
 - `extract_strings.py`
 - `fetch_gate_stats.py`
 - `fixed_ancestor_probe.py`

@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（162）
+## 文件（164）
 
 ### Python 脚本
 
@@ -28,6 +28,7 @@
 - `test_batch_closeout_group_expand.py`
 - `test_batch_closeout_hash_repair.py`
 - `test_batch_spec.py`
+- `test_build_entry_map.py`
 - `test_cascade_chain_entry_date_prefix.py`
 - `test_cascade_handover_rotate.py`
 - `test_cascade_line_anchor.py`
@@ -65,6 +66,7 @@
 - `test_doc_sync_ledger_hash.py`
 - `test_docs_index.py`
 - `test_embed_json.py`
+- `test_extract_fingerprints.py`
 - `test_folder_docs_gate.py`
 - `test_folder_docs_summary.py`
 - `test_four_digit_wnum.py`
