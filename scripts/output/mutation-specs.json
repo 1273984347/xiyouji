@@ -11,11 +11,11 @@
   "note": "为什么这个缺陷代表真实风险"
  },
  "_precondition": {
-  "worktree": "绝不在主工作树跑。副本须是**独立 git 仓库**（git init + 一次基线提交）——check_pitfall_id_unique 用 git 差分识别「新增条目」，无基线时重号只能降级为 NOTE（W1376 实测）",
+  "worktree": "绝不在主工作树跑。**推荐 `git worktree add --detach ../xiyouji-mut HEAD`**（实测 20 秒/979MB）——它是完整检出 + 独立 git，git 差分型判据（坑表新增条目、CSP 漂移、提交范围）与生产同构；建好后须跑一次 `gen_folder_docs.py --refresh` 并提交基线，使派生的 INDEX.md 与副本自洽。次选：只拷文本件的瘦拷贝（6345 文件/199MB/27 秒，见 gates.md），但 目录文档/文档口径/脚本覆盖 等多类别会因缺派生件而基线就红。",
   "slim_copy": "工作树 3.6G，全拷无必要：只拷文本件（.md/.py/.js/.json/.html/.css/.yml/.txt…）≈6344 文件/185MB、30 秒；命令见 docs/agent/gates.md「判据变异测试台」节",
   "runner": "`.js` 门禁用 node 启动（W1376 根修：原实现一律 python ⇒ Python 解析 JS 必报错，构成假阳性）"
  },
- "_status": "verified 2026-12-01（W1376）：12 条全部在瘦拷贝 worktree 实跑，status=ok；其中 10 条判红（expect_marker 命中）、2 条负对照保持绿。脚本覆盖率 10/113 门禁——其余 103 个仍是未验证的 oracle。",
+ "_status": "verified 2026-12-01（W1376 首批 12 条；W1377 增补 8 条）：全部在 worktree 实跑，status=ok；判红 17 条（expect_marker 命中）、负对照 3 条保持绿。覆盖率 17/113 门禁——其余 96 个仍是未验证的 oracle。",
  "specs": [
   {
    "id": "MUT-001",
@@ -220,6 +220,161 @@
    "expect": "PASS",
    "expect_marker": "",
    "note": "**负对照**：新增一条用全新编号（E-401）的条目，门禁必须保持绿。防判据把「所有新增」一律当重号，把正常写坑表的动作卡死。"
+  },
+  {
+   "id": "MUT-013",
+   "slot": 45,
+   "section": "目录文档",
+   "script": "scripts/check_folder_docs.py",
+   "args": [
+    "--gate"
+   ],
+   "mutations": [
+    {
+     "type": "delete_line",
+     "target": "scripts/INDEX.md",
+     "find": "`gen_entry_map.py`"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "C3 文件清单漂移",
+   "note": "从 INDEX.md 里删掉一条文件条目（磁盘有、清单无）。这就是「目录增删后清单过期」的日常形态，历史 FAIL 频次最高（15 次）。"
+  },
+  {
+   "id": "MUT-014",
+   "slot": 31,
+   "section": "文档口径",
+   "script": "scripts/check_doc_sync.py",
+   "mutations": [
+    {
+     "type": "replace_text",
+     "target": "HANDOVER.md",
+     "find": "429<!--stats:pitfalls_total-->",
+     "replace": "428<!--stats:pitfalls_total-->"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "C5b:",
+   "note": "把治理文档里的坑表计数改小 1（标记数字与 stats.json、坑表实测三方不一致）。风险：计数链是「文档说多少」与「实际多少」的唯一对拍面。"
+  },
+  {
+   "id": "MUT-015",
+   "slot": 17,
+   "section": "索引健康",
+   "script": "scripts/check_index_health.py",
+   "mutations": [
+    {
+     "type": "delete_line",
+     "target": "scripts/output/file-index.md",
+     "find": "| docs/agent/（1 件） | W1376"
+    },
+    {
+     "type": "delete_line",
+     "target": "scripts/output/file-index.md",
+     "find": "| scripts/（1 件） | W1376"
+    },
+    {
+     "type": "delete_line",
+     "target": "scripts/output/file-index.md",
+     "find": "| scripts/output/（1 件） | W1376"
+    },
+    {
+     "type": "delete_line",
+     "target": "scripts/output/file-index.md",
+     "find": "| tests/unit/（1 件） | W1376"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "段为空壳",
+   "note": "把某一批的文件索引段清空（只剩标题、无登记行）。风险：空壳段让「这一批改了什么」永久失去可追溯性，且肉眼很难发现。"
+  },
+  {
+   "id": "MUT-016",
+   "slot": 42,
+   "section": "脚本覆盖",
+   "script": "scripts/check_script_coverage.py",
+   "mutations": [
+    {
+     "type": "replace_text",
+     "target": "scripts/output/script-coverage-baseline.txt",
+     "find": "archive_file.py  # ①归档动作",
+     "replace": "archive_file_renamed.py  # ①归档动作"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "不在豁免清单",
+   "note": "把豁免清单里的一行改成不存在的脚本名（模拟改名没同步）。风险：真实脚本一夜之间「无覆盖也无豁免」，而清单里那一行成了幽灵。"
+  },
+  {
+   "id": "MUT-017",
+   "slot": 30,
+   "section": "降级声明",
+   "script": "scripts/check_chart_degrade.py",
+   "mutations": [
+    {
+     "type": "replace_text",
+     "target": "site/data/81-hardships-view.html",
+     "find": "<!-- chart-degrade: stacked -->",
+     "replace": "<!-- chart-degrade: bogus -->"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "违例 1 条",
+   "note": "把窄屏降级声明的枚举值写错（四值之外的拼写）。风险：声明语法失效 ⇒ 该页在窄屏上没有降级形态，PHP/移动端会出现裁切。"
+  },
+  {
+   "id": "MUT-018",
+   "slot": 63,
+   "section": "数据集清单",
+   "script": "scripts/check_dataset_manifest.py",
+   "mutations": [
+    {
+     "type": "replace_text",
+     "target": "dataset/README.md",
+     "find": "| 81-hardships.json | 6 | 16.7 KB",
+     "replace": "| 81-hardships.json | 6 | 99.9 KB"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "1 FAIL",
+   "note": "把数据集清单里的文件体积改错。风险：清单是外部使用者判断「该下哪个文件」的唯一依据，体积/键数与实际不符等同谎报。"
+  },
+  {
+   "id": "MUT-019",
+   "slot": null,
+   "section": "内联残留",
+   "script": "scripts/check_css_inline_residue.py",
+   "mutations": [
+    {
+     "type": "replace_text",
+     "target": "site/data/81-hardships.html",
+     "find": "</style>",
+     "replace": "    .mut-residue >\n    </style>"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "残渣：1 处",
+   "note": "在 style 块里插入一条无主选择器残渣（选择器片段没有规则体）。风险：与后续规则拼成永不匹配的复合选择器，样式静默失效。"
+  },
+  {
+   "id": "MUT-020",
+   "slot": 45,
+   "section": "目录文档",
+   "script": "scripts/check_folder_docs.py",
+   "args": [
+    "--gate"
+   ],
+   "mutations": [
+    {
+     "type": "replace_text",
+     "target": "scripts/README.md",
+     "find": "# scripts/",
+     "replace": "# scripts/\n\n> 负对照：README 正文不参与清单校验。"
+    }
+   ],
+   "expect": "PASS",
+   "expect_marker": "",
+   "note": "**负对照**：改人工维护的目录 README（门禁按设计豁免其正文），必须保持绿。防「目录文档门禁」把任何 README 改动都判红。"
   }
  ]
 }

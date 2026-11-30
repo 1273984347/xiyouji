@@ -25,6 +25,24 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1313（2026-11-24）：CSP 面占位符语法治本（connect-src 非法源清零·合法保留域占位源·注入器双形态替换）
+
+> **来源**：用户 2026-11-24 指令「先处理 dukou-engine.html 的占位符冻结项」→ 口径拍板「CSP 内改用合法占位源（推荐）」。
+>
+> - **根因**：CSP host-source 语法只允许 ALPHA/DIGIT/「-」/「.」——构建期占位符 `__XIJ_SERVICE_BASE__` 含下划线 ⇒ Chrome 判 invalid source 并报 console error（第 43 槽 site/en/dukou-engine.html V1 fail 的冻结项）；generate_csp.py 的 RAG_ORIGIN 直接引用该 token ⇒ dukou 两页 + index + dashboard 四页 CSP 同病。
+>
+> - **修法（契约 C-8 语义不变）**：新增 `CSP_PLACEHOLDER = https://xij-service-base.invalid`（`.invalid` 保留域·语法合法·浏览器解析零报错且不会发起请求）；generate_csp 的 RAG_ORIGIN 改取该常量并重生成 4 页 CSP；site/_headers 平台层 CSP 同步；inject_service_endpoint 对文本位与 CSP 面两种占位形态一并替换（collect_targets/--check 同步扩面）；守卫承认该 CSP 占位源合法。
+>
+> - **判据面**：第 70 槽新增 1 条合法形态（经用户拍板·非放宽既有阈值）；第 71 槽不变（CSP meta 属非哈希载体）；第 43 槽 EN 基线再收紧 1 行（828→826）。
+>
+> - **验证**：第 43 槽 228 页 0 FAIL / 冻结 0 / 可收紧 0 · 第 70 槽违规 0 · 第 71 槽违规 0 · CSP 零漂移（874 页 / 915 哈希）· pytest 19 passed（新增 3 例 + 守卫自测 6→7 例）· 注入器双形态替换有专项单例。
+>
+> - **文件**：.github/workflows/README.md, AGENTS.md, CHANGELOG.md, CITATION.cff, HANDOVER.md, README.md, STRUCTURE.md, archive/docs/AGENTS-ARCHIVE.md, archive/docs/W批次编号对账表-ARCHIVE.md, archive/docs/workflows-readme-history.md, docs/00-导读/W批次编号对账表.md, docs/00-导读/项目说明.md, docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md, docs/agent/gates.md, pytest.ini, scripts/check_no_hardcoded_endpoint.py, scripts/generate_csp.py, scripts/inject_service_endpoint.py, scripts/output/INDEX.md, scripts/output/README.md, scripts/output/_cascade_files_W1313.txt, scripts/output/_vermilion_solid_cache.json, scripts/output/_w1266_allrender.json, scripts/output/_w1313_spec.json, scripts/output/chart-legend-render-audit.json, scripts/output/chart-values-baseline-en.txt, scripts/output/file-index.md, scripts/output/stats-changelog.json, scripts/output/stats-index.md, scripts/output/stats.json, scripts/output/svg_text_contrast_graphic_report.json, scripts/output/svg_text_contrast_report.json, scripts/output/tools-inventory.md, site/_headers, site/dashboard.html, site/data/cross-time-danmaku.html, site/data/tag-cloud.html, site/dukou-engine.html, site/en/dukou-engine.html, site/index.html, site/rss.xml, site/sitemap.xml, tests/unit/INDEX.md, tests/unit/README.md, tests/unit/test_check_no_hardcoded_endpoint.py
+>
+> - **遗留（存量假阳性·与本批无关）**：收官链 SELF-CHECK 报「交接文档尾链异常」与「九、使用说明段缺失」两项——前者因检查用 rfind 命中「维护契约」段内的引用行、后者因 HANDOVER 骨架早已收敛为四段；两项均非本批引入，待另批裁决（不在本批放宽或改判据）。
+>
+> - **状态**：第 43 槽冻结项清零 · 判据零放宽（仅新增 1 条经拍板的合法占位源形态）。
+
 ### W1312（2026-11-24）：EN cave-estate 嵌入回退数据归一化治本（file:// 下 22 个 text y=NaN 清零·第 43 槽 EN 基线收紧）
 
 > **来源**：用户 2026-11-24 指令「用 praxis:debug 跑一遍可视化页空白问题的取证流程；用 praxis:tdd 为 verify_delivery.py 补充判据单测」→ 用户批复「好的，执行吧」。

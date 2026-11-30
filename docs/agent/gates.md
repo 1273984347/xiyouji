@@ -275,61 +275,63 @@ localStorage 置主题而样板只认 prefers-color-scheme 媒体查询 ⇒ 「�
 84. **归档覆盖（T5/T6）**（check_archive_health.py --gate·W1336·用户 2026-11-27 批准升为阻断）——判据两条：**T5 覆盖完备性**——台账（正本 + 台账归档）里**声明已收官/已闭环/已落地/已推送**的 W 号，必须在 CHANGELOG 正本或 CHANGELOG 家族任一归档卷找到段；行内自述「作废 / 在途 / 待批次落段 / 合并段 / 追记 / 收编 / 占位空号 / 让号」属合法无段；无法自述的历史缺口须在 `archive/docs/ARCHIVE-T5-EXEMPTIONS.md` 登记核实动作与结论（**禁止为让门禁变绿而加行**）；同家族内一号多卷 = 重复 FAIL。**T6 总量**——`archive/docs/` 递归字节合计 ≤ 12MB。口径边界：T1b（tier2 单卷破 1MB）/ T2（归档 scripts 台账对账）/ T3（冷存储标注）仍属报告面不进本槽，避免门禁长期常红。汇总行恒为 `---- 归档覆盖门禁（T5/T6）：N FAIL ----`。卷谱系与真实区间看 `archive/docs/ARCHIVE-MANIFEST.md`（gen_archive_manifest.py --check 对拍）。
 ---
 
-## 判据变异测试台（X-3 · W1376 补规格）
+---
+
+## 判据变异测试台（X-3 · W1376 建 · W1377 扩到 20 条）
 
 > **为什么单列**：门禁的 `--self-test` 只证明「脚本能跑、对已知样例判对」；它不证明「能抓到被注入的缺陷」。只有「往受检对象里注入一个真缺陷 → 门禁必须转红」才算验证过判据。没有规格的门禁，等于**未验证的 oracle**。
 
 **工具**：`scripts/mutation_lab.py`（只读；`--apply` 只在副本里注入，主工作树一律拒绝）
 
+### 建副本（推荐：真 git worktree）
+
 ```bash
-# 1 建瘦拷贝（3.6G 全拷无必要，只拷文本件：实测 6345 文件 / 199MB / 27 秒）
-python - <<'PY'
-import os, shutil
-SRC, DST = ".", ".workbuddy/tmp/wt-mut"
-EXTS = {".md", ".py", ".js", ".json", ".html", ".css", ".yml", ".yaml", ".txt", ".cff", ".toml", ".ini"}
-SKIP = {".git", "node_modules", "__pycache__", ".pytest_cache", ".ruff_cache", "tmpe",
-        ".workbuddy", ".venv", "venv", "dist", "build", ".pw-browsers"}
-for dp, dns, fns in os.walk(SRC):
-    rel = os.path.relpath(dp, SRC).replace("\\", "/")
-    dns[:] = [d for d in dns if d not in SKIP]
-    if rel.startswith("scripts/output"):
-        continue
-    for fn in fns:
-        if os.path.splitext(fn)[1].lower() in EXTS:
-            s, d = os.path.join(dp, fn), os.path.join(DST, rel, fn)
-            os.makedirs(os.path.dirname(d), exist_ok=True)
-            shutil.copy2(s, d)
-PY
-
-# 2 副本必须是**独立 git 仓库**并有一次基线提交
-#    —— check_pitfall_id_unique 用 git 差分识别「新增条目」：无基线时重号只能降级为 NOTE（会漏判）
-cd .workbuddy/tmp/wt-mut && git init -q . && git add -A && git commit -qm baseline
-
-# 3 跑全部规格（.js 门禁由 node 启动·W1376 根修）
-cd - && py -3 scripts/mutation_lab.py --apply --worktree .workbuddy/tmp/wt-mut
+git worktree add --detach ../xiyouji-mut HEAD      # 实测 20 秒 / 979MB（完整检出 + 独立 git）
+cd ../xiyouji-mut
+py -3 scripts/gen_folder_docs.py --refresh          # 让派生的 INDEX.md 与副本自洽
+git add -A && git commit -qm "baseline: refresh folder docs"
+cd ../xiyouji && py -3 scripts/mutation_lab.py --apply --worktree ../xiyouji-mut
 ```
 
-**规格现状（`scripts/output/mutation-specs.json`）**：**12 条 · 覆盖 10/113 门禁（8.8%）**。
+**为什么不用「只拷文本件」的瘦拷贝**：瘦树 6345 文件 / 199MB / 27 秒更快，但 `目录文档 / 文档口径 / 脚本覆盖 / 降级声明` 等多类门禁的基线直接红（缺图片、缺 `scripts/output` 派生件），**只能覆盖约 10 个门禁**。完整 worktree 才能覆盖高频门禁——实测 20 条规格在 worktree 上 `ran=20 bad=0`。
+
+**两条硬前置**：
+1. 副本必须是**独立 git 仓库**（worktree 天然满足）。`check_pitfall_id_unique` 用 git 差分识别「新增条目」——无基线时重号只降级为 NOTE（W1376 实测：`新增条目 0 条`、rc=0；建基线后立刻 rc=1）。
+2. 有 playwright 依赖的门禁（`check_chart_values` / `check_vermilion_solid`）在副本里跑不了（无 `node_modules`）——它们不在此列，别硬配规格。
+
+### 规格现状（`scripts/output/mutation-specs.json`）
+
+**20 条 · 覆盖 17/113 门禁（15.0%）**，其中 17 条判红 + 3 条负对照。
 
 | 规格 | 门禁 | 注入的缺陷 | 期望 |
 |---|---|---|---|
-| MUT-001 | 第 54 槽 坑表编号唯一 | 新增条目改成既有 E-297（重号） | 红·`撞既有编号` |
-| MUT-002 | 第 32 槽 CLAUDE速查 | 删掉 `@AGENTS.md` 导入指令 | 红·`缺 @AGENTS.md` |
-| MUT-003 | 第 34 槽 CSS变量引用 | 引用不存在的 `--ink-faint-typo` | 红·`未定义变量` |
-| MUT-004 | 第 35 槽 声明分隔 | 同行两条声明缺分号 | 红·`违例 1 处` |
-| MUT-005 | 内联语法（无编号） | 插入 `var a = ;` 内联脚本 | 红·`内联脚本语法错误` |
-| MUT-006 | 腐蚀插件（无编号） | 还原 `""X""` 双引号翻倍 | 红·`硬错误` |
-| MUT-007 | 第 40 槽 chapter双源 | 内嵌 `total_chapters` 100→99 | 红·`漂移 1 项` |
-| MUT-008 | 第 46 槽 搜索索引 | 改索引条目标题 | 红·`条目数 期望` |
-| MUT-009 | 第 41 槽 AGENTS分层 | 破坏 gates.md 第 84 条编号形态 | 红·`1 FAIL` |
-| MUT-010 | 第 36 槽 孤立选择器 | 注入残缀行 + 下行 `{` | 红·`违例 1 处` |
-| MUT-011 | 第 34 槽（负对照） | 插入无关 CSS 注释 | **绿** |
-| MUT-012 | 第 54 槽（负对照） | 新增合法条目（全新 E-401） | **绿** |
+| MUT-001 | 54 坑表编号唯一 | 新增条目改成既有 E-297 | 红·`撞既有编号` |
+| MUT-002 | 32 CLAUDE速查 | 删掉 `@AGENTS.md` 导入指令 | 红·`缺 @AGENTS.md` |
+| MUT-003 | 34 CSS变量引用 | 引用不存在的 `--ink-faint-typo` | 红·`未定义变量` |
+| MUT-004 | 35 声明分隔 | 同行两条声明缺分号 | 红·`违例 1 处` |
+| MUT-005 | 内联语法 | 插入 `var a = ;` | 红·`内联脚本语法错误` |
+| MUT-006 | 腐蚀插件 | 还原 `""X""` 双引号翻倍 | 红·`硬错误` |
+| MUT-007 | 40 chapter双源 | 内嵌 `total_chapters` 100→99 | 红·`漂移 1 项` |
+| MUT-008 | 46 搜索索引 | 篡改索引条目标题 | 红·`条目数 期望` |
+| MUT-009 | 41 AGENTS分层 | 破坏 gates.md 第 84 条编号形态 | 红·`1 FAIL` |
+| MUT-010 | 36 孤立选择器 | 注入残缀行 + 下行 `{` | 红·`违例 1 处` |
+| MUT-011 | 34（负对照） | 插入无关 CSS 注释 | **绿** |
+| MUT-012 | 54（负对照） | 新增合法条目（全新 E-401） | **绿** |
+| **MUT-013** | **45 目录文档**（历史 FAIL 15 次） | INDEX.md 少一条文件条目 | 红·`C3 文件清单漂移` |
+| **MUT-014** | **31 文档口径**（7 次） | HANDOVER 坑表计数 429→428 | 红·`C5b:` |
+| **MUT-015** | **17 索引健康**（3 次） | 清空某一批的文件索引段 | 红·`段为空壳` |
+| **MUT-016** | **42 脚本覆盖**（2 次） | 豁免清单一行改成不存在的脚本名 | 红·`不在豁免清单` |
+| **MUT-017** | **30 降级声明**（2 次） | 降级枚举值写成 `bogus` | 红·`违例 1 条` |
+| **MUT-018** | 63 数据集清单 | 清单里的文件体积改错 | 红·`1 FAIL` |
+| **MUT-019** | 内联残留 | style 块插入无主选择器残渣 | 红·`残渣：1 处` |
+| **MUT-020** | 45 目录文档（负对照） | 改人工维护的目录 README | **绿** |
 
-**两条负对照不能省**：没有它们，「永远红的门禁」也能通过全部 FAIL 规格。
+### 三条纪律
 
-**`expect_marker` 是硬要求**（W1376 加）：判红还必须由**判据自己**打出预期字样。否则「脚本崩了 / 解释器不对 / 参数错」都会被记成「成功抓到缺陷」——`.js` 用 Python 启动就是实例（Python 解析 JS 必报错）。
+1. **负对照不能省**：没有它们，「永远红的门禁」也能通过全部 FAIL 规格。
+2. **`expect_marker` 是硬要求**：判红还必须由**判据自己**打出预期字样。否则「脚本崩了 / 解释器不对 / 参数错」都算「抓到缺陷」——`.js` 用 Python 启动就是实例（W1376 实测）。
+3. **报告型门禁必须带 `args`**：`check_folder_docs` 不带 `--gate` 时 rc 恒 0，规格会「通过」但没验判据（W1377 加 `args` 字段）。
 
-**防腐烂**：`tests/unit/test_mutation_specs.py` 会核每条规格的 `script` / `target` / `find` 是否仍与仓库实况相符；改判据文本或改被改文件后，规格失配即测红，逼着同步更新，而不是静默跳过。
+**防腐烂**：`tests/unit/test_mutation_specs.py` 会核每条规格的 `script` / `target` / `find` 是否仍与仓库实况相符；改判据文本或改被改文件后规格失配即测红，逼着同步更新，而不是静默跳过。
 
-**未覆盖的 103 个门禁仍是未验证的 oracle**：补规格优先按历史 FAIL 频次（见 aiops 诊断报告 §6.2），不是按字母序。
+**未覆盖的 96 个门禁仍是未验证的 oracle**：补规格按历史 FAIL 频次排（本批按 CHANGELOG FAIL 行统计：搜索索引 21 / 目录文档 15 / 文档口径 7 / 提交范围 6 / 可引用性 5 / 可视化数据 5 / 计划方案合规 5…），不是按字母序。

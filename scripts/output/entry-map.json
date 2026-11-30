@@ -114,7 +114,6 @@
     "batch_closeout.py"
    ],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/文档规范.md",
     "docs/agent/batch-closeout-checklist.md",
     "docs/agent/gates.md",
@@ -786,9 +785,7 @@
     "tests/unit/test_w1205_batch_scripts.py"
    ],
    "weak_refs": [],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/check_cascade_line_anchor.py",
@@ -2463,9 +2460,7 @@
     "tests/unit/test_w1126_screenshot_scope.py"
    ],
    "weak_refs": [],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/check_screenshot_theme_delta.py",
@@ -2515,9 +2510,7 @@
     "_gen_search_index.py",
     "verify_delivery.py"
    ],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/check_segment_gaps.py",
@@ -3277,6 +3270,7 @@
     "docs/agent/INDEX.md",
     "docs/agent/README.md",
     "docs/agent/batch-closeout-checklist.md",
+    "docs/agent/gates.md",
     "docs/agent/pitfalls-topics/INDEX.md",
     "docs/agent/pitfalls-topics/README.md",
     "docs/superpowers/INDEX.md",
@@ -4507,9 +4501,7 @@
    "weak_refs": [
     "check_script_coverage.py"
    ],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/tmpe_tidy.py",

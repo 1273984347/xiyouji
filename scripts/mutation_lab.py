@@ -173,7 +173,9 @@ def cmd_apply(wt, only, spec_path):
                 # W1376 根修：.js 门禁必须用 node 启动。原实现一律 sys.executable ⇒ Python 解析 JS
                 # 必然 SyntaxError、退出码非零 ⇒ 被记成「门禁判红」的**假阳性**（规格会虚假通过）。
                 exe = "node" if gate.endswith(".js") else sys.executable
-                r = subprocess.run([exe, os.path.abspath(gate)], cwd=wt, capture_output=True,
+                # W1377：支持 spec.args —— 报告型门禁（如 check_folder_docs --gate）只有带参才 fail-closed，
+                # 不带参跑出来的 rc 恒 0，规格会「通过」但根本没验判据。
+                r = subprocess.run([exe, os.path.abspath(gate)] + list(s.get("args") or []), cwd=wt, capture_output=True,
                                    text=True, encoding="utf-8", errors="ignore", timeout=300)
                 turned_red = r.returncode != 0
                 expect_red = s.get("expect", "FAIL") == "FAIL"

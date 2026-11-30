@@ -1,3 +1,17 @@
+### W1377（2026-12-01）：变异规格按频次增补
+
+**本批要点**（W1377 变异规格按 FAIL 频次增补批）：
+
+> **来源**：用户指令「按频次补一批规格」。先按 CHANGELOG（现行 + 5 份归档，16747 行）统计「FAIL 行中提及门禁段名」的频次，再按频次从高到低挑可执行的门禁，不按字母序。
+> - **频次实测（top）**：搜索索引 21 · 目录文档 15 · 文档口径 7 · 提交范围 6 · 可引用性 5 · 可视化数据 5 · 计划方案合规 5 · 坑表编号 4 · 索引健康 3 · 脚本覆盖/降级声明/朱砂实底/内联语法/设计令牌/元信息块 各 2。
+> - **新增 8 条**：目录文档（45·频次 15）· 文档口径（31·7）· 索引健康（17·3）· 脚本覆盖（42·2）· 降级声明（30·2）· 数据集清单（63）· 内联残留 · 目录文档负对照。全部在 worktree 实跑核验，**17 条判红 + 3 条负对照**。
+> - **覆盖率 8.8% → 15.0%**（17/113）；其余 96 个门禁仍是未验证的 oracle，已在 gates.md 如实标注。
+> - **副本方法换了（关键经验）**：瘦拷贝（只拷文本件，27 秒）只能覆盖约 10 个门禁——目录文档/文档口径/脚本覆盖 等基线直接红（缺图片与 `scripts/output` 派生件）。改用 **`git worktree add --detach`**（实测 20 秒 / 979MB，完整检出 + 独立 git），高频门禁才跑得起来；建好后须跑一次 `gen_folder_docs --refresh` 并提交基线。
+> - **测试台补 `args` 支持**（W1377）：报告型门禁（如 `check_folder_docs --gate`）不带参时 rc 恒 0，规格会「通过」却没验判据——这类假通过比没规格更危险。
+> - **排除项（如实记录）**：`check_vermilion_solid` / `check_chart_values` 依赖 playwright，副本无 `node_modules` ⇒ 无法在此环境配规格；`check_commit_scope` 判据读暂存区，测试台不建索引 ⇒ 暂不覆盖。
+> - **验证**：`mutation_lab --apply --worktree ../xiyouji-mut` ⇒ **ran=20 bad=0**（含前 12 条在同一 worktree 的复跑）；`pytest test_mutation_specs + test_mutation_lab` 7 passed。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/gates.md、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1377.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1377_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html。
+
 ### W1376（2026-12-01）：变异测试规格补齐
 
 **本批要点**（W1376 变异测试规格补齐批）：
@@ -885,24 +899,6 @@
 >
 > - **状态**：两条存量假阳性清零 · 判据零放宽（尾链口径与四段骨架均对齐文档现行契约，并各配机器断言）。
 
-### W1313（2026-11-24）：CSP 面占位符语法治本（connect-src 非法源清零·合法保留域占位源·注入器双形态替换）
-
-> **来源**：用户 2026-11-24 指令「先处理 dukou-engine.html 的占位符冻结项」→ 口径拍板「CSP 内改用合法占位源（推荐）」。
->
-> - **根因**：CSP host-source 语法只允许 ALPHA/DIGIT/「-」/「.」——构建期占位符 `__XIJ_SERVICE_BASE__` 含下划线 ⇒ Chrome 判 invalid source 并报 console error（第 43 槽 site/en/dukou-engine.html V1 fail 的冻结项）；generate_csp.py 的 RAG_ORIGIN 直接引用该 token ⇒ dukou 两页 + index + dashboard 四页 CSP 同病。
->
-> - **修法（契约 C-8 语义不变）**：新增 `CSP_PLACEHOLDER = https://xij-service-base.invalid`（`.invalid` 保留域·语法合法·浏览器解析零报错且不会发起请求）；generate_csp 的 RAG_ORIGIN 改取该常量并重生成 4 页 CSP；site/_headers 平台层 CSP 同步；inject_service_endpoint 对文本位与 CSP 面两种占位形态一并替换（collect_targets/--check 同步扩面）；守卫承认该 CSP 占位源合法。
->
-> - **判据面**：第 70 槽新增 1 条合法形态（经用户拍板·非放宽既有阈值）；第 71 槽不变（CSP meta 属非哈希载体）；第 43 槽 EN 基线再收紧 1 行（828→826）。
->
-> - **验证**：第 43 槽 228 页 0 FAIL / 冻结 0 / 可收紧 0 · 第 70 槽违规 0 · 第 71 槽违规 0 · CSP 零漂移（874 页 / 915 哈希）· pytest 19 passed（新增 3 例 + 守卫自测 6→7 例）· 注入器双形态替换有专项单例。
->
-> - **文件**：.github/workflows/README.md, AGENTS.md, CHANGELOG.md, CITATION.cff, HANDOVER.md, README.md, STRUCTURE.md, archive/docs/AGENTS-ARCHIVE.md, archive/docs/W批次编号对账表-ARCHIVE.md, archive/docs/workflows-readme-history.md, docs/00-导读/W批次编号对账表.md, docs/00-导读/项目说明.md, docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md, docs/agent/gates.md, pytest.ini, scripts/check_no_hardcoded_endpoint.py, scripts/generate_csp.py, scripts/inject_service_endpoint.py, scripts/output/INDEX.md, scripts/output/README.md, scripts/output/_cascade_files_W1313.txt, scripts/output/_vermilion_solid_cache.json, scripts/output/_w1266_allrender.json, scripts/output/_w1313_spec.json, scripts/output/chart-legend-render-audit.json, scripts/output/chart-values-baseline-en.txt, scripts/output/file-index.md, scripts/output/stats-changelog.json, scripts/output/stats-index.md, scripts/output/stats.json, scripts/output/svg_text_contrast_graphic_report.json, scripts/output/svg_text_contrast_report.json, scripts/output/tools-inventory.md, site/_headers, site/dashboard.html, site/data/cross-time-danmaku.html, site/data/tag-cloud.html, site/dukou-engine.html, site/en/dukou-engine.html, site/index.html, site/rss.xml, site/sitemap.xml, tests/unit/INDEX.md, tests/unit/README.md, tests/unit/test_check_no_hardcoded_endpoint.py
->
-> - **遗留（存量假阳性·与本批无关）**：收官链 SELF-CHECK 报「交接文档尾链异常」与「九、使用说明段缺失」两项——前者因检查用 rfind 命中「维护契约」段内的引用行、后者因 HANDOVER 骨架早已收敛为四段；两项均非本批引入，待另批裁决（不在本批放宽或改判据）。
->
-> - **状态**：第 43 槽冻结项清零 · 判据零放宽（仅新增 1 条经拍板的合法占位源形态）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -910,7 +906,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1376），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1377），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
