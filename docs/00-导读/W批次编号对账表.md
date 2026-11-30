@@ -177,7 +177,6 @@
 
 
 
-| W1320 | Backlog 对账批（W1021 触发器 35 批点名）：W1288/W1289 遗留逐条实况核验（六结一常设）+ §二 候选陈旧项移出 + 计数链现势全一致 | 37b98188b | W1320 | **已收官**（37b98188b·Backlog 对账已执行·待办=1 常设项「批级多笔推送」·W1373 补正行形态：原行含 11 格，状态/会话/touches 三列被挤到第 8-11 格 ⇒ in-flight 判定与 ledger_backfill 列定位双失能） | mavis · 本会话（W1320） | HANDOVER.md, CHANGELOG.md, docs/00-导读/W批次编号对账表.md |
 | W1321 | 巨批分笔与多推送固化（批次交付流水线 §二 第 6/7 步 + §五 失败模式·选项①）+ safe_commit 索引态分歧机器判据（W1320 dukou 实证·单测 2 例） | 18844072c | W1321（2026-11-25） | 已收官（常设项固化 + 机器判据单测 2 例·hash 18844072c 首笔回填） | mavis | — | 本会话（W1321） | docs/10-方法论沉淀/批次交付流水线.md, HANDOVER.md, scripts/safe_commit.py, tests/unit/test_safe_commit_expect_spec.py, CHANGELOG.md, docs/00-导读/W批次编号对账表.md, scripts/output/_w1321_spec.json |
 | W1322 | a11y P1 清零与全规则 P1 锁（E2-23 隐式 label 假阳性根修 + 六页 focus-visible + 热力图面板语义）+ 第 14 槽语义强化 | 279fd71e9560ed576d6295ec408d82824f683f49 | W1322（2026-11-25） | 已收官（a11y P1 清零 + 全规则 P1 锁·hash 下一批回填·E-311 纪律） | mavis | — | 本会话（W1322） | scripts/a11y_audit.py, tests/unit/test_a11y_audit.py, scripts/verify_delivery.py, docs/agent/gates.md, site/data/heaven-power-network.html, site/en/heaven-power-network.html, site/data/monster-hierarchy-network.html, site/en/monster-hierarchy-network.html, site/data/underworld-power-network.html, site/en/underworld-power-network.html, site/data/hardship-difficulty-heatmap.html |
 | W1323 | 八十一难难度热力图深化（V2 余项）：五阶段难度地形（卡片 + 聚合表 + 实时洞察·中英双页·数值全部运行时计算） | 24b1f390d | —（待回填） | **已收官**（24b1f390d·git 反填·E-311） | mavis | — | 本会话（W1323） | site/data/hardship-difficulty-heatmap.html, site/en/hardship-difficulty-heatmap.html |
@@ -237,3 +236,4 @@
 | W1377 | 变异规格按 FAIL 频次增补 8 条（13→20，覆盖率 15%）+ 测试台加 args 支持 | 5a230278a | W1377 | **已收官**（5a230278a·20 条规格 worktree 实跑 ran=20 bad=0·覆盖率 15%） | 主会话 2026-12-01（W1377） | scripts/ docs/agent |
 | W1378 | 测试台支持造索引态（stage）与新建文件（create_file）+ 规格补 4 条（含提交范围/可引用性/图表完备度） | 3ed7294c2 | W1378 | **已收官**（3ed7294c2·24 条规格 ran=24 bad=0·覆盖率 17.7%） | 主会话 2026-12-01（W1378） | scripts/ tests/unit docs/agent |
 | W1379 | 变异规格补 8 条至 32 条（覆盖率 24.8%）：频次1全清零 + 计划方案合规/元信息块/设计令牌 （plan_template 靠目录卫生判据判红，无需副本内提交能力） | e1e04959f | W1379 | **已收官**（e1e04959f·32 条规格 ran=32 bad=0·覆盖率 24.8%·频次>0 门禁全覆盖） | 主会话 2026-12-01（W1379） | scripts/output docs/agent |
+| W1380 | 浏览器门禁变异规格 2 条（朱砂实底/可视化数据）+ 测试台加 node_deps/timeout | —（待回填） | —（待回填） | **在途** | 主会话 2026-12-01（W1380） | scripts/ tests/unit docs/agent |

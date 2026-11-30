@@ -9,7 +9,7 @@
   --plan               对指定脚本做启发式扫描，打印可注入点（阈值/返回/断言），只读
   --apply --worktree X 在给定工作树副本里执行规格（必须显式给 --worktree，绝不在主工作树执行）
 
-规格字段 `stage`（W1378）：为 true 时把注入后的文件 `git add` 进副本索引，用于验证读索引的判据（第 51 槽「提交范围」）；收尾 `git reset` 还原索引态。\n\n规格字段 `expect_marker`（W1376）：期望判红时必须由门禁自己打出的字样。缺它则「脚本崩了」
+规格字段 `node_deps`（W1380）：为 true 时把主库 `scripts/node_modules` 下的 playwright 两包拷进副本（gitignore 导致 worktree 不含它们，缺依赖会让门禁崩溃被误记判红）。\n\n规格字段 `timeout`（W1380）：门禁执行超时秒数（默认 300，浏览器全扫门禁可调大）。\n\n规格字段 `stage`（W1378）：为 true 时把注入后的文件 `git add` 进副本索引，用于验证读索引的判据（第 51 槽「提交范围」）；收尾 `git reset` 还原索引态。\n\n规格字段 `expect_marker`（W1376）：期望判红时必须由门禁自己打出的字样。缺它则「脚本崩了」
 也会被当成「抓到缺陷」——`.js` 用错解释器就是典型（Python 解析 JS 必报错 ⇒ 假阳性）。
 
 用法：
@@ -23,6 +23,7 @@ import json
 import os
 import re
 import subprocess
+import shutil
 import sys
 
 def _find_root(start: str) -> str:
@@ -96,6 +97,34 @@ def cmd_plan(script):
     if len(hits) > 25:
         print("  （其余 %d 处省略；仅打印前 25 处）" % (len(hits) - 25))
     return 0
+
+
+def _ensure_node_deps(wt, script):
+    """为 .js 门禁准备浏览器依赖（W1380）。
+
+    根因：playwright 装在**主库** `scripts/node_modules/`（被 .gitignore 排除），
+    git worktree 副本不含它 ⇒ 门禁 require('playwright') 抛错 ⇒ 被误记「判红成功」的假阳性。
+    Node 从脚本所在目录向上找 node_modules，故只需把 playwright 两包拷进副本的
+    `scripts/node_modules/`；幂等（已存在则跳过），只拷必需两包（19MB）不拷全量（34MB）。
+    返回 (ok, detail)。
+    """
+    if not script.endswith(".js"):
+        return True, ""
+    src_root = os.path.join(ROOT, "scripts", "node_modules")
+    dst_root = os.path.join(wt, "scripts", "node_modules")
+    need = ("playwright", "playwright-core")
+    missing = [d for d in need if not os.path.isdir(os.path.join(src_root, d))]
+    if missing:
+        return False, "主库缺 playwright 依赖：" + ",".join(missing)
+    made = []
+    for d in need:
+        dst = os.path.join(dst_root, d)
+        if os.path.isdir(dst):
+            continue
+        os.makedirs(dst_root, exist_ok=True)
+        shutil.copytree(os.path.join(src_root, d), dst)
+        made.append(d)
+    return True, ("已拷入 " + ",".join(made)) if made else "已就绪"
 
 
 def _git_in(wt, args):
@@ -203,10 +232,18 @@ def cmd_apply(wt, only, spec_path):
                 # W1376 根修：.js 门禁必须用 node 启动。原实现一律 sys.executable ⇒ Python 解析 JS
                 # 必然 SyntaxError、退出码非零 ⇒ 被记成「门禁判红」的**假阳性**（规格会虚假通过）。
                 exe = "node" if gate.endswith(".js") else sys.executable
+                # W1380：.js 浏览器门禁需要 playwright——主库在 scripts/node_modules（gitignore），
+                # 副本不含 ⇒ 拷入两包（幂等）。失败则记 deps_failed，绝不当成「判红成功」。
+                if s.get("node_deps"):
+                    dep_ok, dep_msg = _ensure_node_deps(wt, s["script"])
+                    if not dep_ok:
+                        results.append({"id": s["id"], "status": "deps_failed", "detail": dep_msg[:200]})
+                        ok = False
                 # W1377：支持 spec.args —— 报告型门禁（如 check_folder_docs --gate）只有带参才 fail-closed，
                 # 不带参跑出来的 rc 恒 0，规格会「通过」但根本没验判据。
                 r = subprocess.run([exe, os.path.abspath(gate)] + list(s.get("args") or []), cwd=wt, capture_output=True,
-                                   text=True, encoding="utf-8", errors="ignore", timeout=300)
+                                   text=True, encoding="utf-8", errors="ignore",
+                                   timeout=int(s.get("timeout") or 300))
                 turned_red = r.returncode != 0
                 expect_red = s.get("expect", "FAIL") == "FAIL"
                 status = "ok" if turned_red == expect_red else "MISMATCH"

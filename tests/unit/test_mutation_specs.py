@@ -88,6 +88,26 @@ def test_runner_supports_stage_and_create_file():
     assert '"create_file"' in src, "mutation_lab 未接入 create_file"
     assert '"add", "--"' in src and '"reset", "--"' in src, "stage 未做 add/reset 成对"
 
+def test_runner_supports_node_deps_and_timeout():
+    """W1380 能力锁：浏览器门禁依赖自准备（node_deps）与超时可配（timeout）。"""
+    src = (ROOT / "scripts" / "mutation_lab.py").read_text(encoding="utf-8")
+    assert "def _ensure_node_deps(" in src, "缺 _ensure_node_deps"
+    assert 's.get("node_deps")' in src, "node_deps 未接入执行链"
+    assert "playwright-core" in src, "依赖清单未含 playwright-core"
+    assert 's.get("timeout")' in src and "300" in src, "timeout 未接入执行链"
+
+
+def test_browser_gate_specs_present():
+    """W1380：两个浏览器门禁必须各有规格，且声明 node_deps=True。"""
+    specs = json.loads((ROOT / "scripts" / "output" / "mutation-specs.json").read_text(encoding="utf-8"))["specs"]
+    by_id = {s["id"]: s for s in specs}
+    for sid, script in (("MUT-033", "check_vermilion_solid.js"), ("MUT-034", "check_chart_values.js")):
+        assert sid in by_id, "%s 缺失" % sid
+        sp = by_id[sid]
+        assert sp["script"].endswith(script), (sid, sp["script"])
+        assert sp.get("node_deps") is True, "%s 未声明 node_deps" % sid
+        assert sp.get("expect_marker"), "%s 缺 expect_marker" % sid
+
 
 def test_runner_picks_node_for_js_gates():
     """W1376 根修锁：.js 门禁必须用 node 启动（用 python 会 SyntaxError ⇒ 假阳性）。"""

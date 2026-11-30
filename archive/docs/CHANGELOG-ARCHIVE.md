@@ -25,6 +25,22 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1316（2026-11-25）：站内搜索语料单源化（第三份副本清零 + 生成器落地）
+
+> **来源**：用户 2026-11-25 指令「先回填台账 hash 再开批二」＋批二方向裁决「以权威 JSON 重建（推荐）」——对象为批一 triage 的 R2（2.1MB 单文件内嵌语料）与取证新发现的三副本不一致。
+>
+> - **取证（先证据后结论）**：text-search-app.js 内嵌 chapters 是**第三份语料**——与 source/原文/分回（剥 H1 与尾部识字表、去空白归一）**0/100 回一致**；与 dataset/text-search.json（已由 check_citations.py 与分回逐回全等机器对账）仅 **8/100 回一致**；共少 **789 字**（92 回不一致，7 回差 ≥20 字，多为漏标点/僻字，与 W737「恢复丢段与僻字」方向相反）。原定「从分回 md 生成且逐字节一致」前提不成立。
+>
+> - **修法（以权威 JSON 为唯一事实源）**：新增 `scripts/sync_search_corpus.py`（JSON → chapters 块渲染·幂等·`--check` 干跑 exit 1）；内嵌块头注释去数字字面量（字符数由页面 KPI 运行时计算·防静态漂移）；text-search.html 说明同步。首次重建即修正 92 回共 789 字；内嵌块 2.1MB → 2.06MB（行内换行归一）。容量 #4 实测 2.83MB / 3MB（未触发·余量 5.7%）。
+>
+> - **防漂移**：生成器登记 ci_sim GATES（`--check`）+ 第 42 槽脚本覆盖登记 + 单测 5 例（幂等/边界/危险序列 fail-closed/正文含方括号/真实仓树零漂移）。pytest.ini collected 标记 1887→1893。
+>
+> - **验证**：`sync_search_corpus.py --check` 重建前后各跑（1→0）；`node --check` 通过；全量单测 1638 passed / 4 skipped（199.0s）+ 根级 251 passed；ruff 全过；渲染复核档案 text-search.html sha 已随页面更新。
+>
+> - **文件**：.github/workflows/README.md, CHANGELOG.md, CITATION.cff, HANDOVER.md, README.md, STRUCTURE.md, docs/00-导读/W批次编号对账表.md, docs/00-导读/项目说明.md, docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md, pyproject.toml, pytest.ini, scripts/check_script_coverage.py, scripts/ci_sim.py, scripts/INDEX.md, scripts/output/_w1205_capacity_audit.json, scripts/output/chart-legend-render-audit.json, scripts/output/file-index.md, scripts/output/stats-changelog.json, scripts/output/stats-index.md, scripts/output/stats.json, scripts/output/svg_text_contrast_graphic_report.json, scripts/output/svg_text_contrast_report.json, scripts/output/tools-inventory.md, scripts/output/_vermilion_solid_cache.json, scripts/sync_search_corpus.py, site/data/text-search.html, site/rss.xml, site/static/js/text-search-app.js, tests/unit/INDEX.md, tests/unit/README.md, tests/unit/test_sync_search_corpus.py
+>
+> - **状态**：站内搜索语料三副本归一到权威 JSON · 生成器幂等可复核 · 判据零放宽（内容修正按权威源·容量/门禁阈值未动）。
+
 ### W1315（2026-11-24）：门禁链共享知识下沉（8 模块依赖环清零 + 体积窗兜底字面量清除）
 
 > **来源**：用户 2026-11-24 指令「先跑批一，把 R5 双下沉和 R3 兜底字面量清理掉」＋同日续令「继续处理 R1 和 T5」——对象为 brooks-lint 健康检查（综合 94/100）确认的四条发现（R5 依赖环 / R3 常量副本 / R1 巨函数 / T5 空体测试）。

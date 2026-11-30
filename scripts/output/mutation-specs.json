@@ -9,14 +9,16 @@
   "expect": "FAIL（期望判红）；PASS 表示负对照（注入无关改动，门禁应保持绿）",
   "expect_marker": "expect=FAIL 时必填：判红输出里必须出现的字样。防「脚本崩溃/解释器错」冒充「抓到缺陷」（W1376 加）",
   "note": "为什么这个缺陷代表真实风险",
-  "stage": "true 时把注入后的文件 git add 进副本索引（读索引的判据用·如第 51 槽）；收尾 git reset 还原"
+  "stage": "true 时把注入后的文件 git add 进副本索引（读索引的判据用·如第 51 槽）；收尾 git reset 还原",
+  "node_deps": "true 时拷入主库 scripts/node_modules 的 playwright 两包进副本（worktree 不含 gitignore 依赖）",
+  "timeout": "门禁执行超时秒数（默认 300，浏览器全扫可调大）"
  },
  "_precondition": {
   "worktree": "绝不在主工作树跑。**`git worktree add --detach ../xiyouji-mut HEAD`**（实测 20 秒/979MB）+ 跑一次 `gen_folder_docs --refresh` 并提交基线。需要浏览器/playwright 的门禁（chart_values / vermilion_solid）与依赖已提交历史的门禁（plan_template）在此环境不可验，勿硬配。",
   "slim_copy": "工作树 3.6G，全拷无必要：只拷文本件（.md/.py/.js/.json/.html/.css/.yml/.txt…）≈6344 文件/185MB、30 秒；命令见 docs/agent/gates.md「判据变异测试台」节",
   "runner": "`.js` 门禁用 node 启动（W1376 根修：原实现一律 python ⇒ Python 解析 JS 必报错，构成假阳性）"
  },
- "_status": "verified 2026-12-01（W1376 建 12 · W1377 增 8 · W1378 增 4 · W1379 增 8）：全部在 git worktree 实跑；判红 28 条、负对照 4 条保持绿。覆盖率 28/113（24.8%）；剩余未覆盖清单与阻断原因见 .workbuddy/reports/mutation-backlog-2026-12-01.md。",
+ "_status": "verified 2026-12-01（W1376 建 12 · W1377 增 8 · W1378 增 4 · W1379 增 8 · W1380 浏览器门禁 2）：全部在 git worktree 实跑；判红 30 条、负对照 4 条保持绿。覆盖率 30/113；剩余未覆盖清单见 .workbuddy/reports/mutation-backlog-2026-12-01.md。",
  "specs": [
   {
    "id": "MUT-001",
@@ -582,6 +584,42 @@
    "expect": "FAIL",
    "expect_marker": "问题 2",
    "note": "把 tokens.css 里的 `--ink` 定义改名（声明仍在、定义消失）。风险：设计文档声明的令牌在实现里不存在，样式静默回退——这类漂移没有视觉报错，只有颜色悄悄不对。"
+  },
+  {
+   "id": "MUT-033",
+   "slot": 49,
+   "section": "朱砂实底",
+   "script": "scripts/check_vermilion_solid.js",
+   "node_deps": true,
+   "timeout": 600,
+   "mutations": [
+    {
+     "type": "create_file",
+     "target": "site/data/zz-mut-accent.html",
+     "content": "<!DOCTYPE html><html lang=\"zh\"><head><meta charset=\"utf-8\"><title>mut accent</title></head><body><main><h1>mut accent</h1><div style=\"width:40px;height:40px;background:#c8463a\"></div><!DOCTYPE html><html lang=\"zh\"><head><meta charset=\"utf-8\"><title>mut accent</title></head><body><main><h1>mut accent</h1><div style=\"width:40px;height:40px;background:#c8463a\"></div><!DOCTYPE html><html lang=\"zh\"><head><meta charset=\"utf-8\"><title>mut accent</title></head><body><main><h1>mut accent</h1><div style=\"width:40px;height:40px;background:#c8463a\"></div><!DOCTYPE html><html lang=\"zh\"><head><meta charset=\"utf-8\"><title>mut accent</title></head><body><main><h1>mut accent</h1><div style=\"width:40px;height:40px;background:#c8463a\"></div></main></body></html>\n"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "非豁免 4 处",
+   "note": "新建页面放 4 块朱砂实底（40x40px，>400px²，均为 rgb(200,70,58)），超出每页≤3 的限额。风险：朱砂实底是视觉重心，一页多处会把读者注意力撕碎——这是 W826 裁决 2 严口径守的线。"
+  },
+  {
+   "id": "MUT-034",
+   "slot": 43,
+   "section": "可视化数据断言",
+   "script": "scripts/check_chart_values.js",
+   "node_deps": true,
+   "timeout": 900,
+   "mutations": [
+    {
+     "type": "create_file",
+     "target": "site/data/zz-mut-chart.html",
+     "content": "<!DOCTYPE html><html lang=\"zh\"><head><meta charset=\"utf-8\"><title>mut chart</title></head><body><main><h1>mut chart</h1><div class=\"chart\" id=\"chart\"></div><svg id=\"viz\" width=\"400\" height=\"200\"></svg><script>const EMBEDDED_DATA = [{v:1},{v:2},{v:3}];</script></main></body></html>\n"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "基线未覆盖 1 页",
+   "note": "新建一个可视化页但不在基线内。风险：新增页面若不在基线登记就无人验证其数据正确性——门禁的 fail-closed 规则（refuse to pass）必须在新增页时拦下，否则数据缺陷可绕过断言上线。"
   }
  ]
 }
