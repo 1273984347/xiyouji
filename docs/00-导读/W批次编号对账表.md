@@ -236,4 +236,4 @@
 | W1373 | S-4 方案 B：生成 scripts/ENTRY-MAP.md 入口分类索引（+ build_entry_map 抽 collect_entries/修 ROOT 层数） + Backlog 对账清偿（52 批点名） | df12cd0da | W1373 | **已收官**（df12cd0da·Backlog 对账已执行·S-4 方案 B 入口分类索引落地·W1320 行形态补正） | 主会话 2026-12-01（W1373） | scripts/ tests/unit |
 | W1374 | 入口索引挂载为门禁（gen_entry_map --check 挂第 45 槽旁·无编号段） | 33f871aff | W1374 | **已收官**（33f871aff·入口索引无编号严格段·挂载首跑即自证有效） | 主会话 2026-12-01（W1374） | scripts/ docs/ tests/unit |
 | W1375 | 收官链新增 entrymap 步（入口索引随批自动重生·免「每批必记得重跑」） | 0ebdf9947 | W1375 | **已收官**（0ebdf9947·入口索引随批重生·收官链自证跑通） | 主会话 2026-12-01（W1375） | scripts/ tests/unit |
-| W1376 | 变异测试规格补 10 条（+2 负对照）+ 修测试台两处假阳性（.js 用 node 启动 / expect_marker） | —（待回填） | —（待回填） | **在途** | 主会话 2026-12-01（W1376） | scripts/ tests/unit docs/agent |
+| W1376 | 变异测试规格补 10 条（+2 负对照）+ 修测试台两处假阳性（.js 用 node 启动 / expect_marker） | b1fe064ee | W1376 | **已收官**（b1fe064ee·12 条规格双副本实测·覆盖率 1.8%→8.8%） | 主会话 2026-12-01（W1376） | scripts/ tests/unit docs/agent |
