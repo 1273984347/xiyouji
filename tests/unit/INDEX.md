@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（174）
+## 文件（175）
 
 ### Python 脚本
 
@@ -186,6 +186,7 @@
 - `test_w1385_ci_sim_cache_injection.py`
 - `test_w1388_entry_map_determinism.py`
 - `test_w1391_tool_batch.py`
+- `test_w1392_dep_security.py`
 - `test_w851_j1_name_audit.py`
 - `test_w851_visual_regression_probe.py`
 

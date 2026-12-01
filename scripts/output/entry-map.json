@@ -3723,7 +3723,8 @@
    "make": [],
    "tests": [
     "tests/unit/test_mutation_lab.py",
-    "tests/unit/test_mutation_specs.py"
+    "tests/unit/test_mutation_specs.py",
+    "tests/unit/test_w1392_dep_security.py"
    ],
    "weak_refs": [
     "batch_closeout.py"

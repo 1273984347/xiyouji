@@ -1,3 +1,16 @@
+### W1392（2026-12-02）：构建期依赖安全债清偿批
+
+**本批要点**（W1392 构建期依赖安全债清偿批）：
+
+> **来源**：W1391 推送上屏时 GitHub 报 default branch 依赖告警（2 critical / 1 moderate），本地 `npm audit` 复核为 3 处 `package-lock.json` 共 7 条（含 dependabot 未列的 minimatch 与 ws）；用户 2026-12-02 裁决「单开治理批，先跑 npm audit fix」。
+> - **修法**：三处逐树 `npm audit fix --ignore-scripts`，**不用 `--force`**——全部修复皆在 semver 兼容区间内（非破坏性），且跳过 postinstall 的 playwright 浏览器下载（浏览器已缓存，避免无谓 150MB 拉取）。
+> - **版本变更**：cross-spawn 7.0.6→7.1.2（Windows 批处理命令注入 GHSA）；minimatch 11.0.5→11.0.10（ReDoS/内存耗尽，三树同升）；glob 14.0.4→14.0.7（braceExpandMax 缺失）；ws 升至 8.23.1（pong 无界 DoS）；lighthouse 锁文件另清 14 条 `extraneous` 陈旧条目（npm 裁剪，非包丢失）。
+> - **判据（全绿）**：三树 `npm audit` 均 **0 vulnerabilities**（修前 scripts 2 / desktop 2 / lighthouse 3）；`npm ci --dry-run` 三树通过（锁文件可被 CI 复现安装）；playwright 实启浏览器 OK、eslint v10.11.0、lhci 0.16.0、desktop `npm test` **33/33 pass**。
+> - **范围控制**：只动三处 lockfile，`package.json` 零改动（既有 `overrides.minimatch ^11.0.5` 已容纳 11.0.10）；运行时面零依赖变更（全部为构建期工具链）。
+> - **验证（全绿）**：pytest 2095 passed（tests 全树·4 skipped·2099 collected → 本批新增 3 例）；级联/门禁面照常。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/lighthouse/package-lock.json、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1392.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1392_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/package-lock.json、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1392_dep_security.py、xiyouji-desktop/package-lock.json
+
 ### W1391（2026-12-02）：工具链判据化批与复盘触发器双址根修
 
 **本批要点**（W1391 工具链判据化批·复盘 S-01/S-02 落地 + lfs fail-closed 清偿）：
@@ -813,19 +826,6 @@
 > - **文件**：见 file-index W1329 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1328（2026-11-26）：V3 收尾与看板深链
-
-> **来源**：用户 2026-11-26 指令「按新纪律继续处理下一批」（1+3+4 组合）——V3 收尾 + 看板交互增强 + 治理计数收口。
-> - **V3 收尾**：新增文件名族规则（关系网络 17 / 人物与文风 6 / 地理与行程 5 / 叙事与文本 5 / 专题图谱 5 / 交互工具与导航 2），非看板页 100% 归族；连同 W1327 的 45 页，全站 85 个 site/data 内容页均有页脚同类入口（5 个数据中枢工具页无 footer·反向锁死）。
-> - **footer 形态升级**：关联链接统一 class=footer-related-link（计数判据不惧标签链接混入）；看板类别标签成为 ../dashboard.html#cat=<类别> 深链。
-> - **看板交互**：新增 #cat= 深链解析（activateCategory / syncHash / readHashCategory + hashchange）——页脚一键直达对应类别；file:// 禁 replaceState 时 try/catch 静默降级。
-> - **补页脚**：glossary / poetry-density / story-timeline 三页补齐标准 site-footer（原先只有裸反馈链接），版式与其余 pages 一致。
-> - **计数勘正**：A-L 静态标签 12 → 8（4 张 A-L 卡在顶部 KPI 概览、不在专题网格）；新增「筛选标签计数 ≡ 网格实卡」机器判据（同时锁住 W1327 的 51→41）。
-> - **治理收口**：HANDOVER V2/V3 标「无待办」；遗留总账未清偿 12 → 0（全部已闭合）。
-> - **验证**：check PASS（90 页守恒 = 85 注入 + 5 跳过；死链 0 / 自页 0 / 分组不一致 0 / 杂散 0 / 标签计数漂移 0）；单测 9 例；浏览器实测深链（URL #cat=a-l、tab 选中、网格 8 张 A-L）；CSP 零漂移；lint_links 24980 链接 0 broken。
-> - **文件**：见 file-index W1328 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -833,7 +833,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1391），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1392），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
