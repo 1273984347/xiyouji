@@ -2,8 +2,8 @@
 """坑表 → 指纹库抽取器（X-2）。只读坑表，输出结构化 JSON，不修改任何源文件。
 
 用法（v2.2 起缺省自动发现多源，无需 --src）：
-  py -3 .workbuddy/pending/checks/extract_fingerprints.py --out .workbuddy/aiops/knowledge/fingerprints.json
-  py -3 .workbuddy/pending/checks/extract_fingerprints.py --min-entries 500   # 负样本自检：应退出码 2
+  py -3 .workbuddy/pending/checks/extract_fingerprints.py --out .workbuddy/aiops/knowledge/fingerprints.json  # brand-ban 历史留痕（W1386 豁免登记）
+  py -3 .workbuddy/pending/checks/extract_fingerprints.py --min-entries 500   # 负样本自检：应退出码 2  # brand-ban 历史留痕（W1386 豁免登记）
 
 **产量下限守卫（v2.2·2026-11-24 加）**：抽取到的条目数 < `--min-entries`（缺省 300）⇒ 打印 FAIL
 并退出码 2，**不写出 out 文件**。理由：坑表已从单文件拆成六主题，若将来再拆而本工具的源清单

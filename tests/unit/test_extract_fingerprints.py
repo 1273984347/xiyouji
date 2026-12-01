@@ -5,7 +5,7 @@
   2. 无 "⇒" 的条目计入 missing_fix
   3. 产量下限守卫：--min-entries 99 ⇒ 退出码 2 且不写产物
 
-同一份测试在应用前（.workbuddy/pending/checks/）与应用后（scripts/）都可用。
+同一份测试在应用前（.workbuddy/pending/checks/）与应用后（scripts/）都可用。  # brand-ban 历史留痕（W1386 豁免登记）
 """
 import json
 import subprocess
@@ -25,7 +25,7 @@ ROOT = _repo_root()
 
 # 第 42 槽兼容分支判据锚点：语料含 `scripts/<name>` 字面量即算覆盖（勿改路径拼接）
 CANON_REL = "scripts/extract_fingerprints.py"
-PENDING_REL = ".workbuddy/pending/checks/extract_fingerprints.py"
+PENDING_REL = ".workbuddy/pending/checks/extract_fingerprints.py"  # brand-ban 历史留痕（W1386 豁免登记）
 
 SAMPLE = """# 样例坑表
 
@@ -39,7 +39,7 @@ def find_script() -> Path:
     for cand in (ROOT / CANON_REL, ROOT / PENDING_REL):
         if cand.exists():
             return cand
-    raise AssertionError("extract_fingerprints.py 未找到：scripts/ 与 .workbuddy/pending/checks/ 均无")
+    raise AssertionError("extract_fingerprints.py 未找到：scripts/ 与 .workbuddy/pending/checks/ 均无")  # brand-ban 历史留痕（W1386 豁免登记）
 
 
 def run(*args: str):

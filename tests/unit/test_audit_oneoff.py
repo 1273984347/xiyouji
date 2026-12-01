@@ -4,7 +4,7 @@
   1. 空目录 + 默认 `--min-files` → 退出码 2 且**不写产物**（「没扫到」不得伪装「全干净」）
   2. 空目录 + 显式 `--min-files 0` → 退出码 0 且写出空结果（有意为之的局部/空扫描仍可用）
 
-同一份测试在应用前（.workbuddy/pending/checks/）与应用后（scripts/）都可用。
+同一份测试在应用前（.workbuddy/pending/checks/）与应用后（scripts/）都可用。  # brand-ban 历史留痕（W1386 豁免登记）
 """
 import json
 import subprocess
@@ -25,14 +25,14 @@ ROOT = _repo_root()
 # 第 42 槽（check_script_coverage）兼容分支的判据锚点：语料含 `scripts/<name>` 字面量即算覆盖。
 # 不要改成路径拼接，否则字面量消失、第 42 槽会报假红。
 CANON_REL = "scripts/audit_oneoff.py"
-PENDING_REL = ".workbuddy/pending/checks/audit_oneoff.py"
+PENDING_REL = ".workbuddy/pending/checks/audit_oneoff.py"  # brand-ban 历史留痕（W1386 豁免登记）
 
 
 def find_script() -> Path:
     for cand in (ROOT / CANON_REL, ROOT / PENDING_REL):
         if cand.exists():
             return cand
-    raise AssertionError("audit_oneoff.py 未找到：scripts/ 与 .workbuddy/pending/checks/ 均无")
+    raise AssertionError("audit_oneoff.py 未找到：scripts/ 与 .workbuddy/pending/checks/ 均无")  # brand-ban 历史留痕（W1386 豁免登记）
 
 
 def run(*args: str):

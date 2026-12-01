@@ -235,4 +235,5 @@
 | W1382 | 公共层覆盖率棘轮规格 2 条（一破一守）——历史 FAIL 频次>0 门禁全覆盖收官 | 2ac06ffd9 | W1382 | **已收官**（2ac06ffd9·棘轮规格 2 条·覆盖率 28.3%·高频门禁全覆盖·ran=38 bad=0） | 主会话 2026-12-01（W1382） | scripts/output tests/unit docs/agent |
 | W1383 | 变异测试台接入收官链（mutation 步：自建副本→prepare→apply→清理，38 条规格每批自动跑） | 79d9f456b | W1383 | **已收官**（79d9f456b·mutation 步入链·38 条规格每批自动跑 ran=38 bad=0） | 主会话 2026-12-01（W1383） | scripts/ tests/unit docs/agent |
 | W1384 | 渲染复核页级 sha 增量缓存（收官链最大瓶颈 7m25s→3.8s·全链约 12m→约 4m45s） | 638ecc1a2 | W1384 | **已收官**（638ecc1a2·渲染复核 sha 增量缓存·全链 3m48s·省 69%） | 主会话 2026-12-01（W1384） | scripts/output tests/unit scripts |
-| W1385 | ci_sim 缓存注入 | —（待回填） | —（待回填） | 在途（认领·未收官） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1385） | — |
+| W1385 | ci_sim 缓存注入 | e533516f3 | —（待回填） | **已收官**（e533516f3·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1385） | — |
+| W1386 | CI 债清偿 forward-fix | —（待回填） | —（待回填） | 在途（认领·未收官） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1386） | — |

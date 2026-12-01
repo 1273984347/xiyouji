@@ -13,9 +13,9 @@
 也会被当成「抓到缺陷」——`.js` 用错解释器就是典型（Python 解析 JS 必报错 ⇒ 假阳性）。
 
 用法：
-  py -3 .workbuddy/pending/checks/mutation_lab.py --coverage
-  py -3 .workbuddy/pending/checks/mutation_lab.py --plan --script scripts/check_doc_sync.py
-  py -3 .workbuddy/pending/checks/mutation_lab.py --apply --worktree .workbuddy/tmp/mut-01 --only MUT-001
+  py -3 .workbuddy/pending/checks/mutation_lab.py --coverage  # brand-ban 历史留痕（W1386 豁免登记）
+  py -3 .workbuddy/pending/checks/mutation_lab.py --plan --script scripts/check_doc_sync.py  # brand-ban 历史留痕（W1386 豁免登记）
+  py -3 .workbuddy/pending/checks/mutation_lab.py --apply --worktree .workbuddy/tmp/mut-01 --only MUT-001  # brand-ban 历史留痕（W1386 豁免登记）
 """
 import argparse
 import glob
@@ -29,7 +29,7 @@ import sys
 
 def _find_root(start: str) -> str:
     """向上找仓库根（pytest.ini 或 .git）。固定层数在不同落地位置会指错——
-    备件包内是 3 层（checks→pending→.workbuddy→root），落地到 scripts/ 是 1 层。"""
+    备件包内是 3 层（checks→pending→.workbuddy→root），落地到 scripts/ 是 1 层。"""  # brand-ban 历史留痕（W1386 豁免登记）
     cur = os.path.abspath(start)
     while True:
         if os.path.exists(os.path.join(cur, "pytest.ini")) or os.path.isdir(os.path.join(cur, ".git")):
@@ -356,7 +356,7 @@ def cmd_apply(wt, only, spec_path):
     wt_real, root_real = os.path.realpath(wt), os.path.realpath(ROOT)
     if wt_real == root_real or _inside(root_real, wt_real):
         print("REFUSED --worktree 指向主工作树或其祖先：%s" % wt_real)
-        print("  本工具会就地改写受检文件，主树一律不允许；请用 git worktree add 建副本，或复制到 .workbuddy/tmp/ 下。")
+        print("  本工具会就地改写受检文件，主树一律不允许；请用 git worktree add 建副本，或复制到 .workbuddy/tmp/ 下。")  # brand-ban 历史留痕（W1386 豁免登记）
         return 2
 
     specs = [x for x in load_specs(spec_path) if not only or x["id"] == only]
@@ -386,7 +386,7 @@ def main() -> int:
     ap.add_argument("--prepare", default="", help="准备副本基线（内部用·收官链调用）")
     ap.add_argument("--worktree", default="")
     ap.add_argument("--only", default="")
-    ap.add_argument("--spec", default=SPEC, help="变异规格文件（缺省 .workbuddy/pending/mutations.json）")
+    ap.add_argument("--spec", default=SPEC, help="变异规格文件（缺省 .workbuddy/pending/mutations.json）")  # brand-ban 历史留痕（W1386 豁免登记）
     args = ap.parse_args()
     if args.prepare:
         return cmd_prepare(args.prepare)

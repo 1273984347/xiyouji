@@ -1,3 +1,15 @@
+### W1386（2026-12-01）：CI 债清偿 forward-fix
+
+**本批要点**（W1386 CI 债清偿 forward-fix·用户三项裁决落地）：
+
+> **来源**：W1385 推送后 CI 定性三笔存量债，用户裁决：verify_delivery E402 import 上移（铁律 8 例外·批准）+ 品牌声明性豁免扩登记（批准）+ npm audit fix（批准）。
+> - **Code Quality（ruff scripts/ 全仓·自建置以来首次清零）**：① verify_delivery 三行 import（urllib.request/typing/doc_areas）上移顶部 import 块——E402 ×3 系 W1370 S-2 推送时带上的存量（import 于模块加载时执行与位置无关·语义零变化·铁律 8 例外经用户批准）；② build_entry_map/risk_precheck I001（--fix 导入排序）；③ check_refresh_order/check_path_form E741（l→ln/loc 改名）。
+> - **Security 品牌字面量 40 处清零**：① 8 处「backlog 报告指针」（CHANGELOG 历史段×3 / gates.md×2 / _w1378·_w1379 spec / mutation-specs）——判据新增 `_HISTORICAL_POINTER_PATTERNS` **零改动豁免**（字面量来自路径本身、改动即破坏指针精度·CHANGELOG 历史段禁改铁律 8；收敛到 backlog 报告指针一种形态·不放宽任意工作区路径）；② 32 处迁移期历史留痕行（pending/checks 时代的 docstring 用法行与测试功能常量 PENDING_REL 等）——行级 brand-ban 标记（W1062 既有机制·值必须保留字面量的功能行不改值）。判据自检 63/63。
+> - **Security npm audit**：xiyouji-agent-web react-router / react-router-dom 2 high（registry 新告警·与提交无关·fixAvailable=True）→ `npm audit fix` 升级（package-lock 15/11 行·生产树 found 0 vulnerabilities），test:server **163 passed / 0 fail**（dev 依赖被 --omit=dev 安装态剪除致本地 tsx 缺失，npm install 补全后复跑即绿——与升级无关）。
+> - **W1385 台账回填（E-311 首动作）**：状态→**已收官**（e533516f3·git 反填）。
+> - **验证**：pytest 2074 passed（tests 全树·4 skipped）·ruff scripts/ **0 违规**（自建置首次）·品牌 **0 命中** rc=0（自检 63/63）·嵌套推导式 0 处·mutation 38/38·agent-web 163/0。
+> - **文件**：CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、AGENTS.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/pitfalls.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、.github/workflows/README.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、pitfalls.md、scripts/audit_oneoff.py、scripts/build_entry_map.py、scripts/check_no_brand_refs.py、scripts/check_path_form.py、scripts/check_refresh_order.py、scripts/extract_fingerprints.py、scripts/mutation_lab.py、scripts/risk_precheck.py、scripts/verify_delivery.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1386.txt、scripts/output/_w1386_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_audit_oneoff.py、tests/unit/test_build_entry_map.py、tests/unit/test_check_path_form.py、tests/unit/test_check_refresh_order.py、tests/unit/test_extract_fingerprints.py、tests/unit/test_mutation_lab.py、tests/unit/test_risk_precheck.py、xiyouji-agent-web/package-lock.json
+
 ### W1385（2026-12-01）：ci_sim 探针缓存注入
 
 **本批要点**（W1385 ci_sim 探针缓存注入 + main CI pytest 债清偿批）：
@@ -838,27 +850,6 @@
 > - **文件**：见 file-index W1323 段。
 >
 > - **状态**：V2 余项收口（判据零放宽·无新增豁免）。
-### W1322（2026-11-25）：a11y P1 清零与全规则 P1 锁（隐式 label 假阳性根修 + 焦点可见 + 面板语义）
-
-> **来源**：用户 2026-11-25 指令「三个都做」经实况取证后的可执行项（可访问性门禁核验批）。另两项（记录对账 / Web Agent 评估）经实读证据确认已由既有机制覆盖，本批不重复立项——证据与结论见 HANDOVER 注记。
->
-> - **取证（先证后改）**：a11y_audit.py 全站 875 页实测 P0=0、P1=12，四类：E2-23 四条 / E2-4 六条 / E2-1 一条 / E2-12 一条；而第 14 槽只解析 summary.E2-2（对比度）⇒ 其余 39 条规则的 P1 **没有任何阻断位**，12 条长期只出现在报告里。
->
-> - **根修①（检测器假阳性）**：E2-23 只认 `label[for]` / aria-label / aria-labelledby / title，未认 WCAG 3.3.2 认可的**隐式包裹**（控件位于 `<label>` 内）⇒ 81-hardships 与 relationships 中英四页共四条 P1 全属误判（页面本就合规）。新增 `_implicit_label_lines()`：按 label 块取**首个**可标注后代（符合「一个 label 只标注一个控件」）⇒ 假阳性清零且不放过真缺 label 的控件。单测五例（正例三 + 负例二）。
->
-> - **修②（真实焦点可见）**：天庭 / 妖怪 / 阴司三个关系网络页（中英共六页）`.node-circle:focus { outline:none }` 无替代 ⇒ 拆 hover 与 focus-visible 两态，focus-visible 补 2px 实心 outline + offset。节点本有 tabindex=0 与 keydown ⇒ 键盘用户真实受益，不是为过检而写死样式。
->
-> - **修③（面板语义）**：81 难难度热力图的 `#hardship-detail` 是页内非模态详情块（有独立关闭按钮 + ESC 关闭 + 无遮罩），却标 `role=dialog` ⇒ 改为 `role=region` + `aria-live=polite`（内容更新可被读屏播报），同批消 E2-1 与 E2-12 两条 P1。
->
-> - **机器判据（语义强化·W1322 锁）**：第 14 槽新增「全 40 条规则 P1 合计=0」断言（原 E2-2 P0+P1 判据保留）⇒ P1 回归即红；P2/P3 仍不阻断，判据不放宽、无新增豁免。
->
-> - **验证**：a11y_audit 全站 875 页 P0=0 / P1=0；test_a11y_audit.py 58 passed（新增五例）；收官链全量与推送判据见 pre_push_gate。
->
-> - **不做**：P2/P3 存量（5768 / 6854）不清零——不属 P1 阻断面，避免巨批；检测器其余判据不动。
->
-> - **文件**：见 file-index W1322 段。
->
-> - **状态**：a11y P1 清零并上锁（判据加严·无豁免/无放宽）。
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -866,7 +857,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1385），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1386），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

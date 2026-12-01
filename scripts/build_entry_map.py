@@ -6,7 +6,7 @@
 AIOps 的槽位映射若只按槽号建，会误判。本工具产出「入口三列映射」的地基数据。
 
 用法：
-  py -3 .workbuddy/pending/checks/build_entry_map.py --out .workbuddy/aiops/knowledge/entry_map.json
+  py -3 .workbuddy/pending/checks/build_entry_map.py --out .workbuddy/aiops/knowledge/entry_map.json  # brand-ban 历史留痕（W1386 豁免登记）
 
 输出：{generated_at, entry_count, script_count, entries:[{entry, kind, script, line, raw}]}
 
@@ -21,9 +21,10 @@ import os
 import re
 import sys
 
+
 def _find_root(start: str) -> str:
     """向上找仓库根（pytest.ini 或 .git）。禁用固定层数：本脚本既可能在
-    .workbuddy/pending/checks/（3 层）运行，也可能在 scripts/（1 层）运行，
+    .workbuddy/pending/checks/（3 层）运行，也可能在 scripts/（1 层）运行，  # brand-ban 历史留痕（W1386 豁免登记）
     写死层数会在落地后把 ROOT 指到盘根（W1373 实测：入口数 0，扫描路径成了盘根下的 .github）。"""
     cur = os.path.abspath(start)
     while True:
@@ -44,22 +45,38 @@ WEAK_RE = re.compile(r"(scripts/[\w./-]+\.(?:py|js))")
 REF_RE = re.compile(r"check_[a-z0-9_]+\.py")
 
 
+def _scan_line(line, lineno, entry, kind, out):
+    """单行扫描（W1386 自 scan_file 拆出·行为不变）：强引用收集 + 去重后的弱引用。"""
+    strong = set()
+    for m in CALL_RE.finditer(line):
+        strong.add(m.group(1))
+        out.append({"entry": entry, "kind": kind, "script": m.group(1),
+                    "line": lineno, "strength": "strong", "raw": line.strip()[:160]})
+    for m in WEAK_RE.finditer(line):
+        if m.group(1) in strong:
+            continue
+        out.append({"entry": entry, "kind": kind, "script": m.group(1),
+                    "line": lineno, "strength": "weak", "raw": line.strip()[:160]})
+
+
 def scan_file(path, entry, kind, out):
     try:
         with open(path, encoding="utf-8", errors="ignore") as fh:
             for lineno, line in enumerate(fh, 1):
-                strong = set()
-                for m in CALL_RE.finditer(line):
-                    strong.add(m.group(1))
-                    out.append({"entry": entry, "kind": kind, "script": m.group(1),
-                                "line": lineno, "strength": "strong", "raw": line.strip()[:160]})
-                for m in WEAK_RE.finditer(line):
-                    if m.group(1) in strong:
-                        continue
-                    out.append({"entry": entry, "kind": kind, "script": m.group(1),
-                                "line": lineno, "strength": "weak", "raw": line.strip()[:160]})
+                _scan_line(line, lineno, entry, kind, out)
     except OSError:
         pass
+
+
+def _collect_script_refs(p, rel, entries):
+    """编排脚本内的 check_* 引用收集（W1386 自 collect_entries 拆出·行为不变）。"""
+    with open(p, encoding="utf-8", errors="ignore") as fh:
+        for lineno, line in enumerate(fh, 1):
+            for m in REF_RE.finditer(line):
+                entries.append({"entry": rel, "kind": "script-ref",
+                                "script": "scripts/" + m.group(0),
+                                "line": lineno, "strength": "ref",
+                                "raw": line.strip()[:160]})
 
 
 def collect_entries(root):
@@ -89,13 +106,7 @@ def collect_entries(root):
         p = os.path.join(root, rel)
         if os.path.exists(p):
             scan_file(p, rel, "script", entries)
-            with open(p, encoding="utf-8", errors="ignore") as fh:
-                for lineno, line in enumerate(fh, 1):
-                    for m in REF_RE.finditer(line):
-                        entries.append({"entry": rel, "kind": "script-ref",
-                                        "script": "scripts/" + m.group(0),
-                                        "line": lineno, "strength": "ref",
-                                        "raw": line.strip()[:160]})
+            _collect_script_refs(p, rel, entries)
 
     uniq = {}
     for e in entries:

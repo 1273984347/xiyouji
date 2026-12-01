@@ -22,9 +22,10 @@ import re
 import subprocess
 import sys
 
+
 def _find_root(start: str) -> str:
     """向上找仓库根（pytest.ini 或 .git）。固定层数在不同落地位置会指错——
-    备件包内是 3 层（checks→pending→.workbuddy→root），落地到 scripts/ 是 1 层。"""
+    备件包内是 3 层（checks→pending→.workbuddy→root），落地到 scripts/ 是 1 层。"""  # brand-ban 历史留痕（W1386 豁免登记）
     cur = os.path.abspath(start)
     while True:
         if os.path.exists(os.path.join(cur, "pytest.ini")) or os.path.isdir(os.path.join(cur, ".git")):
@@ -67,6 +68,33 @@ def hit(rule_re, paths):
     return [p for p in paths if rx.search(p)]
 
 
+def _collect_findings(paths):
+    """规则表扫描（W1386 自 main 拆出·行为不变）：RK-5 为「改 docs 未带 CHANGELOG」成对规则。"""
+    findings = []
+    for code, level, rx, slots, why, cmd in RULES:
+        hits = hit(rx, paths)
+        if not hits:
+            continue
+        if code == "RK-5" and any(p == "CHANGELOG.md" for p in paths):
+            continue
+        findings.append({"rule": code, "level": level, "slots": slots,
+                         "why": why, "cmd": cmd, "paths": hits[:5], "count": len(hits)})
+    return findings
+
+
+def _count_form_in_docs(paths):
+    """RK-1 内容特征加成探测（W1386 自 main 拆出·行为不变）：docs 改动且出现计数形态。"""
+    doc_hits = [p for p in paths if p.startswith("docs/") and p.endswith(".md")]
+    for p in doc_hits[:20]:
+        try:
+            with open(os.path.join(ROOT, p), encoding="utf-8", errors="ignore") as fh:
+                if COUNT_RE.search(fh.read(20000)):
+                    return True
+        except OSError:
+            continue
+    return False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--paths", nargs="+", default=None, help="待判路径；缺省读暂存区")
@@ -80,34 +108,15 @@ def main() -> int:
         print("NOTE  无待判路径（暂存区为空）。这是预判工具，不是门禁——空输入不算失败。")
         return 0
 
-    findings = []
-    for code, level, rx, slots, why, cmd in RULES:
-        hits = hit(rx, paths)
-        if not hits:
-            continue
-        # RK-5 是「成对规则」：改了 docs 却没带 CHANGELOG 才算命中
-        if code == "RK-5" and any(p == "CHANGELOG.md" for p in paths):
-            continue
-        findings.append({"rule": code, "level": level, "slots": slots,
-                         "why": why, "cmd": cmd, "paths": hits[:5], "count": len(hits)})
+    findings = _collect_findings(paths)
 
     # RK-1 的内容特征加成：docs 改动且出现计数形态 → 升为 HIGH
     doc_hits = [p for p in paths if p.startswith("docs/") and p.endswith(".md")]
-    if doc_hits:
-        counted = False
-        for p in doc_hits[:20]:
-            try:
-                with open(os.path.join(ROOT, p), encoding="utf-8", errors="ignore") as fh:
-                    if COUNT_RE.search(fh.read(20000)):
-                        counted = True
-                        break
-            except OSError:
-                continue
-        if counted:
-            findings.append({"rule": "RK-1b", "level": "HIGH", "slots": "3 / 31",
-                             "why": "docs 正文含「共 N 篇/N 条」类计数形态（第 31 槽 C5/C5d 高危）",
-                             "cmd": "py -3 scripts/check_doc_sync.py",
-                             "paths": doc_hits[:5], "count": len(doc_hits)})
+    if doc_hits and _count_form_in_docs(paths):
+        findings.append({"rule": "RK-1b", "level": "HIGH", "slots": "3 / 31",
+                         "why": "docs 正文含「共 N 篇/N 条」类计数形态（第 31 槽 C5/C5d 高危）",
+                         "cmd": "py -3 scripts/check_doc_sync.py",
+                         "paths": doc_hits[:5], "count": len(doc_hits)})
 
     if args.json:
         print(json.dumps({"paths": len(paths), "findings": findings}, ensure_ascii=False, indent=2))

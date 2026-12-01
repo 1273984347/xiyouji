@@ -21,8 +21,8 @@
      （理由：`violations=0` 与「一个文件都没扫到」输出完全相同，后者会被误当作清洁证明）
 
 用法：
-  py -3 .workbuddy/pending/checks/check_path_form.py --scan scripts tests --out .workbuddy/aiops/signals/path_form.json --strict
-  py -3 .workbuddy/pending/checks/check_path_form.py --scan docs --min-scanned 0   # 局部扫描须显式关守卫
+  py -3 .workbuddy/pending/checks/check_path_form.py --scan scripts tests --out .workbuddy/aiops/signals/path_form.json --strict  # brand-ban 历史留痕（W1386 豁免登记）
+  py -3 .workbuddy/pending/checks/check_path_form.py --scan docs --min-scanned 0   # 局部扫描须显式关守卫  # brand-ban 历史留痕（W1386 豁免登记）
 """
 import argparse
 import glob
@@ -55,28 +55,33 @@ def iter_files(roots):
                 yield p
 
 
+def _check_line(path, lineno, line, out):
+    """单行规则判定（W1386 自 check 拆出·行为不变）：注释行与 URL 行跳过，按扩展名分档。"""
+    stripped = line.lstrip()
+    if stripped.startswith("#") or stripped.startswith("//"):
+        return
+    if "http://" in line or "https://" in line:
+        return
+    ext = os.path.splitext(path)[1].lower()
+    if ext in (".py", ".js"):
+        if QUOTED_MSYS.search(line):
+            out.append((path, lineno, "P1", "MSYS 路径前缀（应改盘符形态 C:/...）", line.strip()[:140]))
+    elif ext in (".ps1", ".psm1"):
+        if PS_ECHO_Q.search(line):
+            out.append((path, lineno, "P2", "PowerShell echo $?（$? 是布尔，不能当退出码）", line.strip()[:140]))
+        # P3 只对 .ps1/.psm1 生效：Set-Content 在 .py/.js 里只能是字符串或文档，
+        # 永远不可能被执行 ⇒ 对非 ps 文件判定必然误报（2026-11-30 实测：本文件
+        # docstring、正则定义、消息串三处被自己判红）。
+        if PS_WRITE.search(line):
+            out.append((path, lineno, "P3", "ps 写文件 cmdlet（文本写入应走 open() 或 Write 工具）", line.strip()[:140]))
+
+
 def check(path):
     out = []
     try:
         with open(path, encoding="utf-8", errors="ignore") as fh:
             for lineno, line in enumerate(fh, 1):
-                stripped = line.lstrip()
-                if stripped.startswith("#") or stripped.startswith("//"):
-                    continue
-                if "http://" in line or "https://" in line:
-                    continue
-                ext = os.path.splitext(path)[1].lower()
-                if ext in (".py", ".js"):
-                    if QUOTED_MSYS.search(line):
-                        out.append((path, lineno, "P1", "MSYS 路径前缀（应改盘符形态 C:/...）", line.strip()[:140]))
-                elif ext in (".ps1", ".psm1"):
-                    if PS_ECHO_Q.search(line):
-                        out.append((path, lineno, "P2", "PowerShell echo $?（$? 是布尔，不能当退出码）", line.strip()[:140]))
-                    # P3 只对 .ps1/.psm1 生效：Set-Content 在 .py/.js 里只能是字符串或文档，
-                    # 永远不可能被执行 ⇒ 对非 ps 文件判定必然误报（2026-11-30 实测：本文件
-                    # docstring、正则定义、消息串三处被自己判红）。
-                    if PS_WRITE.search(line):
-                        out.append((path, lineno, "P3", "ps 写文件 cmdlet（文本写入应走 open() 或 Write 工具）", line.strip()[:140]))
+                _check_line(path, lineno, line, out)
     except OSError:
         pass
     return out
@@ -113,8 +118,8 @@ def main() -> int:
         os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
         with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
             json.dump({"scanned": len(files),
-                       "violations": [{"file": p, "line": l, "rule": r, "msg": m, "raw": w}
-                                      for p, l, r, m, w in hits]},
+                       "violations": [{"file": p, "line": loc, "rule": r, "msg": m, "raw": w}
+                                      for p, loc, r, m, w in hits]},
                       fh, ensure_ascii=False, indent=1)
     if args.strict and hits:
         return 1

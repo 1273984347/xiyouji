@@ -93,6 +93,13 @@ _DECLARE_MARKERS = (
     "brandban",
 )
 
+# W1386 新增·「历史报告指针」路径形态（零改动豁免·逐条理由见 is_declaration_line 内注释）。
+# 收敛口径：只豁免「指向真实存在的 backlog 报告」的行；其余工作区路径形态的字面量
+# 一律不行——pending/checks 等历史留痕行由行级 brand-ban 标记管（32 行·W1386 批）。
+_HISTORICAL_POINTER_PATTERNS = (
+    ".workbuddy/reports/mutation-backlog",
+)
+
 
 def is_declaration_line(text):
     """该行是否为「声明句」（含被禁字面量但属于禁令/元叙述声明）→ 豁免。
@@ -102,7 +109,16 @@ def is_declaration_line(text):
     因为「铁律 19」这类禁令正文的中文标点/换行形态多变，用正则锁死形态必被绕过。
     """
     low = text.lower()
-    return any(m.lower() in low for m in _DECLARE_MARKERS)
+    if any(m.lower() in low for m in _DECLARE_MARKERS):
+        return True
+    # W1386 新增·「历史报告指针」豁免（用户批准 16-⑦·2026-12-01）——指向真实存在的
+    # 工作区报告文件（W1378 立「不进 docs/」）的行：字面量来自**路径本身**，改动即破坏
+    # 指针精度，而 CHANGELOG 历史段禁改（铁律 8）⇒ 零改动豁免是唯一不冲突的修法。
+    # 登记面收敛到「backlog 报告指针」这一种路径形态（不放宽到任意工作区路径——
+    # pending/checks 等「路径历史留痕」仍须行级 brand-ban 标记，守卫强度不降）。
+    if any(p in low for p in _HISTORICAL_POINTER_PATTERNS):
+        return True
+    return False
 
 
 def brand_patterns():

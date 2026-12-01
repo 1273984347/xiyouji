@@ -13,8 +13,9 @@ from pathlib import Path
 
 import pytest
 
+
 def _repo_root() -> Path:
-    """向上找仓库根（pytest.ini 或 .git）。固定层数会在 tests/unit/ 与 .workbuddy/pending/tests/
+    """向上找仓库根（pytest.ini 或 .git）。固定层数会在 tests/unit/ 与 .workbuddy/pending/tests/  # brand-ban 历史留痕（W1386 豁免登记）
     两种深度下取到不同目录（A 组 #2：原 parents[3] 迁到 tests/unit 后指向 D:////）。"""
     here = Path(__file__).resolve()
     for p in here.parents:
@@ -30,14 +31,14 @@ ROOT = _repo_root()
 # 语料中出现 `scripts/<name>` 完整字面量即算「四面覆盖」。下面这行是**判据锚点**，
 # 不要改成 os.path.join 拼接，否则字面量消失、落地后第 42 槽会报假红（A 组 #3）。
 CANON_REL = "scripts/check_refresh_order.py"
-PENDING_REL = ".workbuddy/pending/checks/check_refresh_order.py"
+PENDING_REL = ".workbuddy/pending/checks/check_refresh_order.py"  # brand-ban 历史留痕（W1386 豁免登记）
 
 
 def find_script() -> Path:
     for cand in (ROOT / CANON_REL, ROOT / PENDING_REL):
         if cand.exists():
             return cand
-    raise AssertionError("check_refresh_order.py 未找到：scripts/ 与 .workbuddy/pending/checks/ 均无（定位失败必须报错，不能 skip 成绿）")
+    raise AssertionError("check_refresh_order.py 未找到：scripts/ 与 .workbuddy/pending/checks/ 均无（定位失败必须报错，不能 skip 成绿）")  # brand-ban 历史留痕（W1386 豁免登记）
 
 
 def git(repo: Path, *args: str):

@@ -8,7 +8,7 @@
    unreferenced = 无任何引用的候选删除项（仍须人看一眼再删）。
 
 用法：
-  py -3 .workbuddy/pending/checks/audit_oneoff.py --dir scripts/output --out .workbuddy/aiops/reports/oneoff_audit.json
+  py -3 .workbuddy/pending/checks/audit_oneoff.py --dir scripts/output --out .workbuddy/aiops/reports/oneoff_audit.json  # brand-ban 历史留痕（W1386 豁免登记）
 """
 import argparse
 import json

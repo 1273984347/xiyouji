@@ -10,7 +10,7 @@
 
 退出码：默认 0；`--strict` 有违规返回 1。可直接插在任一生成器之后。
 用法：
-  py -3 .workbuddy/pending/checks/check_refresh_order.py --paths docs/INDEX.md scripts/output/file-index.md --strict
+  py -3 .workbuddy/pending/checks/check_refresh_order.py --paths docs/INDEX.md scripts/output/file-index.md --strict  # brand-ban 历史留痕（W1386 豁免登记）
 """
 import argparse
 import os
@@ -28,7 +28,7 @@ def porcelain(path: str, root: str = ROOT):
     if r.returncode != 0:
         # git 失败（非仓库 / 权限 / 索引锁）时不能当「无改动」——那是最危险的空绿
         return None, r.returncode, (r.stderr or "").strip()
-    return [l for l in r.stdout.splitlines() if l.strip()], 0, ""
+    return [ln for ln in r.stdout.splitlines() if ln.strip()], 0, ""
 
 
 def main() -> int:

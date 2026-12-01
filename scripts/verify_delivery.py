@@ -41,15 +41,18 @@ import re
 import subprocess
 import sys
 import time
-
-# S-2（W1370）：保留真实 subprocess.run 引用。原实现用全局猴补丁
-# `subprocess.run = self._scoped_run` 做 scope 短路，副作用是任何模块的 subprocess 调用都被拦截，
-# 且调试时 `subprocess.run` 的行为与直觉不符。
-_RAW_RUN = subprocess.run
 import urllib.request
 from typing import NamedTuple
 
 from doc_areas import AREA_DIRS, count_content_md
+
+# S-2（W1370）：保留真实 subprocess.run 引用。原实现用全局猴补丁
+# `subprocess.run = self._scoped_run` 做 scope 短路，副作用是任何模块的 subprocess 调用都被拦截，
+# 且调试时 `subprocess.run` 的行为与直觉不符。
+# W1386：三行 import（urllib.request/typing/doc_areas）原落在 _RAW_RUN 之后（E402 ×3·
+# CI Code Quality 存量红）——经用户批准上移至顶部 import 块（语义零变化·import 在模块
+# 加载时执行与位置无关；doc_areas 为 scripts/ 本地模块，sys.path[0] 即 scripts/）。
+_RAW_RUN = subprocess.run
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(_HERE, ".."))  # scripts/.. = 项目根 xiyouji

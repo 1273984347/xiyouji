@@ -23,14 +23,14 @@ ROOT = _repo_root()
 
 # 第 42 槽兼容分支判据锚点（勿改路径拼接）
 CANON_REL = "scripts/build_entry_map.py"
-PENDING_REL = ".workbuddy/pending/checks/build_entry_map.py"
+PENDING_REL = ".workbuddy/pending/checks/build_entry_map.py"  # brand-ban 历史留痕（W1386 豁免登记）
 
 
 def find_script() -> Path:
     for cand in (ROOT / CANON_REL, ROOT / PENDING_REL):
         if cand.exists():
             return cand
-    raise AssertionError("build_entry_map.py 未找到：scripts/ 与 .workbuddy/pending/checks/ 均无")
+    raise AssertionError("build_entry_map.py 未找到：scripts/ 与 .workbuddy/pending/checks/ 均无")  # brand-ban 历史留痕（W1386 豁免登记）
 
 
 def run(*args: str):

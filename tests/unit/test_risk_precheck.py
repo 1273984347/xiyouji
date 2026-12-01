@@ -23,7 +23,7 @@ ROOT = _repo_root()
 
 # 第 42 槽兼容分支判据锚点（勿改路径拼接）
 CANON_REL = "scripts/risk_precheck.py"
-PENDING_REL = ".workbuddy/pending/checks/risk_precheck.py"
+PENDING_REL = ".workbuddy/pending/checks/risk_precheck.py"  # brand-ban 历史留痕（W1386 豁免登记）
 
 
 def find_script() -> Path:
