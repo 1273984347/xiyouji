@@ -236,4 +236,4 @@
 | W1380 | 浏览器门禁变异规格 2 条（朱砂实底/可视化数据）+ 测试台加 node_deps/timeout | 4fb3e714e | W1380 | **已收官**（4fb3e714e·两浏览器门禁规格·覆盖率 26.5%·ran=34 bad=0） | 主会话 2026-12-01（W1380） | scripts/ tests/unit docs/agent |
 | W1381 | 页面引用闭合变异规格 2 条（+1 负对照）· 按 verify 注册实参 --closure-only 对齐 | dd664061d | W1381 | **已收官**（dd664061d·闭合性规格 2 条·覆盖率 27.4%·ran=36 bad=0） | 主会话 2026-12-01（W1381） | scripts/output tests/unit docs/agent |
 | W1382 | 公共层覆盖率棘轮规格 2 条（一破一守）——历史 FAIL 频次>0 门禁全覆盖收官 | 2ac06ffd9 | W1382 | **已收官**（2ac06ffd9·棘轮规格 2 条·覆盖率 28.3%·高频门禁全覆盖·ran=38 bad=0） | 主会话 2026-12-01（W1382） | scripts/output tests/unit docs/agent |
-| W1383 | 变异测试台接入收官链（mutation 步：自建副本→prepare→apply→清理，38 条规格每批自动跑） | —（待回填） | —（待回填） | **在途** | 主会话 2026-12-01（W1383） | scripts/ tests/unit docs/agent |
+| W1383 | 变异测试台接入收官链（mutation 步：自建副本→prepare→apply→清理，38 条规格每批自动跑） | 79d9f456b | W1383 | **已收官**（79d9f456b·mutation 步入链·38 条规格每批自动跑 ran=38 bad=0） | 主会话 2026-12-01（W1383） | scripts/ tests/unit docs/agent |
