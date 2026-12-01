@@ -18,7 +18,7 @@
   "slim_copy": "工作树 3.6G，全拷无必要：只拷文本件（.md/.py/.js/.json/.html/.css/.yml/.txt…）≈6344 文件/185MB、30 秒；命令见 docs/agent/gates.md「判据变异测试台」节",
   "runner": "`.js` 门禁用 node 启动（W1376 根修：原实现一律 python ⇒ Python 解析 JS 必报错，构成假阳性）"
  },
- "_status": "verified 2026-12-01（W1376 建 12 · W1377 增 8 · W1378 增 4 · W1379 增 8 · W1380 浏览器 2 · W1381 闭合性 2）：全部在 git worktree 实跑；判红 31 条、负对照 5 条保持绿。覆盖率 31/113；剩余未覆盖清单见 .workbuddy/reports/mutation-backlog-2026-12-01.md。",
+ "_status": "verified 2026-12-01（W1376 建 12 · W1377 增 8 · W1378 增 4 · W1379 增 8 · W1380 浏览器 2 · W1381 闭合性 2 · W1382 棘轮 2）：全部在 git worktree 实跑；判红 32 条、负对照 6 条保持绿。覆盖率 32/113；剩余未覆盖清单见 .workbuddy/reports/mutation-backlog-2026-12-01.md。",
  "specs": [
   {
    "id": "MUT-001",
@@ -658,6 +658,38 @@
    "expect": "PASS",
    "expect_marker": "",
    "note": "**负对照**：新建页面 fetch 一个已部署的 JSON，闭合门禁必须保持绿。防判据把任何新页面的 fetch 都判红。"
+  },
+  {
+   "id": "MUT-037",
+   "slot": 76,
+   "section": "公共层样式覆盖率",
+   "script": "scripts/check_public_layer_coverage.py",
+   "mutations": [
+    {
+     "type": "create_file",
+     "target": "site/data/zz-mut-classes.html",
+     "content": "<!DOCTYPE html><html lang=\"zh\"><head><meta charset=\"utf-8\"><title>mut classes</title></head><body><div class=\"zzmutclass00 zzmutclass01 zzmutclass02 zzmutclass03 zzmutclass04 zzmutclass05 zzmutclass06 zzmutclass07 zzmutclass08 zzmutclass09 zzmutclass10 zzmutclass11 zzmutclass12 zzmutclass13 zzmutclass14 zzmutclass15 zzmutclass16 zzmutclass17 zzmutclass18 zzmutclass19 zzmutclass20 zzmutclass21 zzmutclass22 zzmutclass23 zzmutclass24 zzmutclass25 zzmutclass26 zzmutclass27 zzmutclass28 zzmutclass29 zzmutclass30 zzmutclass31 zzmutclass32 zzmutclass33 zzmutclass34 zzmutclass35 zzmutclass36 zzmutclass37 zzmutclass38 zzmutclass39\">x</div></body></html>\n"
+    }
+   ],
+   "expect": "FAIL",
+   "expect_marker": "棘轮破",
+   "note": "新建一个页面塞 40 个全新私有 class（公共层没有）。风险：覆盖率=公共类数/全部使用类数，只增分母不增分子 ⇒ 12.0% 跌破 11.8% 棘轮。这模拟「新页面全用私有类、样式治理倒退」的真实风险。40 个留足余量（当前 11.6%）。"
+  },
+  {
+   "id": "MUT-038",
+   "slot": 76,
+   "section": "公共层样式覆盖率",
+   "script": "scripts/check_public_layer_coverage.py",
+   "mutations": [
+    {
+     "type": "create_file",
+     "target": "site/data/zz-mut-classes-few.html",
+     "content": "<!DOCTYPE html><html lang=\"zh\"><head><meta charset=\"utf-8\"><title>mut few</title></head><body><div class=\"zzmutfew00 zzmutfew01 zzmutfew02 zzmutfew03 zzmutfew04\">x</div></body></html>\n"
+    }
+   ],
+   "expect": "PASS",
+   "expect_marker": "",
+   "note": "**负对照**：新建页只带 5 个私有 class，覆盖率仍在棘轮之上 ⇒ 门禁保持绿。防判据把「新增私有类」一律判红（棘轮是下限不是零容忍）。"
   }
  ]
 }

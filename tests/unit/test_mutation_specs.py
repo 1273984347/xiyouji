@@ -97,6 +97,19 @@ def test_runner_supports_node_deps_and_timeout():
     assert 's.get("timeout")' in src and "300" in src, "timeout 未接入执行链"
 
 
+def test_ratchet_gate_specs_present():
+    """W1382：棘轮门禁须有一破一守两条规格，且私有 class 数拉开梯度。"""
+    import re
+    specs = json.loads((ROOT / "scripts" / "output" / "mutation-specs.json").read_text(encoding="utf-8"))["specs"]
+    by_id = {s["id"]: s for s in specs}
+    bad = by_id["MUT-037"]["mutations"][0]["content"]
+    few = by_id["MUT-038"]["mutations"][0]["content"]
+    n_bad = len(re.findall(r"zzmutclass\d+", bad))
+    n_few = len(re.findall(r"zzmutfew\d+", few))
+    assert n_bad >= 40 and n_few == 5, (n_bad, n_few)
+    assert by_id["MUT-037"]["expect"] == "FAIL" and by_id["MUT-038"]["expect"] == "PASS"
+
+
 def test_closure_gate_spec_uses_registered_args():
     """W1381：check_json_copies 的规格必须带 verify 注册的 --closure-only。"""
     import re

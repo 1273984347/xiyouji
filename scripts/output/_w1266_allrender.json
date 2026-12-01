@@ -1403,7 +1403,7 @@
     },
     {
       "page": "site/data/cross-time-danmaku.html",
-      "sha": "38d409254708",
+      "sha": "9649d4b0ab50",
       "static": {
         "svg": true,
         "cls": true,
@@ -5373,7 +5373,7 @@
     },
     {
       "page": "site/data/tag-cloud.html",
-      "sha": "1402c83cee7e",
+      "sha": "95fb6d631cb2",
       "static": {
         "svg": false,
         "cls": true,
@@ -6233,7 +6233,7 @@
     },
     {
       "page": "site/dukou-engine.html",
-      "sha": "753fe50cd554",
+      "sha": "d80f82dee636",
       "static": {
         "svg": true,
         "cls": false,
@@ -6352,7 +6352,7 @@
     },
     {
       "page": "site/index.html",
-      "sha": "9110bbc3d7bd",
+      "sha": "698e4632c9fa",
       "static": {
         "svg": true,
         "cls": false,
@@ -11069,17 +11069,17 @@
         "lib": true
       },
       "pageVerdict": "has_chart",
-      "pageBasis": "渲染后有图表 svg 1 个（最大者：511x307·图元 1500·文本 0）",
+      "pageBasis": "渲染后有图表 svg 1 个（最大者：511x307·图元 1499·文本 0）",
       "svgKinds": [
         {
           "cls": "",
           "id": "svg-render",
           "w": 511,
           "h": 307,
-          "marks": 1500,
+          "marks": 1499,
           "texts": 0,
           "kind": "chart",
-          "basis": "511x307·图元 1500·文本 0"
+          "basis": "511x307·图元 1499·文本 0"
         },
         {
           "cls": "ic-moon",

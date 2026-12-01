@@ -1,3 +1,15 @@
+### W1382（2026-12-01）：公共层覆盖率棘轮规格
+
+**本批要点**（W1382 棘轮规格收官批）：
+
+> **来源**：用户确认「值得」——覆盖最后一个历史 FAIL 频次 >0 的门禁 `check_public_layer_coverage`（第 76 槽）。
+> - **新增 2 条规格**：MUT-037（新建页塞 40 个全新私有 class ⇒ `棘轮破`·实测 12.0%→11.6%）· MUT-038 负对照（只带 5 个 ⇒ 保持绿）。规格 36→38，覆盖率 27.4%→**28.3%**（32/113）。
+> - **上一批判断错了（关键）**：我原判「棘轮下限 11.8% 必须批量改页几十页才破线，成本高风险大」——**错**。根因是覆盖率 = 公共类数 / 全部使用类数（117/972），**加新 class 只增分母不增分子** ⇒ 单页塞 21 个即破线，40 个留足余量（11.6%）。批量改页的判断来自把「加载面棘轮 0.8%」与「类覆盖率棘轮 11.8%」混为一谈——前者确需 228 页，后者只需一个页面。
+> - **历史高频门禁全覆盖**：CHANGELOG 现行 + 5 份归档中 FAIL 频次 >0 的门禁已全部有规格。剩余 81 个频次全为 0（历史从未以 FAIL 出现），清单见 `.workbuddy/reports/mutation-backlog-2026-12-01.md`，按「改到哪块补哪条」增量处理，不再专门刷。
+> - **两条原阻断解除**：`check_json_copies` 按注册实参 `--closure-only` 验闭合性（W1381）、`check_public_layer_coverage` 单页破棘轮（本批）——gates.md 已同步。
+> - **验证**：38 条全量 `ran=38 bad=0`；pytest 12 passed。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、pytest.ini、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1382.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1382_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/test_mutation_specs.py。
+
 ### W1381（2026-12-01）：页面引用闭合变异规格
 
 **本批要点**（W1381 页面引用闭合规格批）：
@@ -860,25 +872,6 @@
 > - **文件**：见 file-index W1319 段（site/reader 634 件按目录分组登记）。
 >
 > - **状态**：容量 #2b 余量 48 B → 3,277 B；判据/机制线/白名单零变更；两笔提交（457 + 210 件）绕 #7 <500。
-### W1318（2026-11-25）：容量 #2b 治本（共享 CSS 无损压缩 + 全站重同步）+ 测试隔离缺陷根修
-
-> **来源**：用户 2026-11-25 指令「继续容量软线治理」并裁决「两个都做」——对象①容量 #2b 共享基线块机制线（67.29 KB > 56 KB 越线）；对象②W1315 连带发现/W1317 实证的 batch_closeout 测试隔离缺陷（pytest 会真实回填本仓台账）。
->
-> - **取证①（#2b 根因）**：共享基线块 = tokens.css + system.css 剥注释副本（68,902 B/67.29 KiB）；W1224 设线时约 55 KB，此后设计系统增长 12 KB 未同步瘦身。全站 637 个内联页（634 reader + dukou-engine + _template + _shell）同块复制。
->
-> - **修法①（无损压缩 + 全站重同步）**：`inline_css.py` 新增 `minify()`——字符串段原样保留（tokens.css 含 'rgb(192, 57, 43)' 类字符串令牌），仅对代码段做 8 类等价变换（换行折叠/连续空白/`{ } ; ,` 两侧/`;}`/`:` 后/`>` 两侧/前导零/`!important`）+ 无空白 url 去引号；并补 `url(static/` 前缀替换形态（去引号后原规则失配会致子目录页字体 404）。637 页重同步：块 68,902 → 57,296 B（55.95 KiB·余量 48 B），#2b 转绿。
->
-> - **修法②（测试隔离根修）**：`batch_closeout._apply_backfill` 原用 `_sp.run` 直连子进程 ⇒ 单测 mock 不住 `bc.run` ⇒ `bc.main()` 会真实回填本仓台账（W1317 收官因此多出两笔提交）。改走可注入 `run()` + 非零 rc 告警；新增回归测试（subprocess.run 换成抛错桩，退回直连即红）。
->
-> - **连带收益**：#1 单页 HTML 最大 448,093 → 436,487 B、软线越线 9 → 7 页；#3 全站 HTML 79.44 → 72.39 MB（−7.05 MB）；#2 页特有最大 49.53 KB 不变。
->
-> - **验证**：check_inlined_css 通过（内联 634 · min 57,267B ≥ 20,000 · 特征全过）；capacity #2b 0 越线（#7 仅因未提交暂态，分两笔提交后清零）；inline_css 单页实测字体 url 前缀正确（无无前缀 static/ 残留）；pytest 全量见收官链；verify_delivery 全量见收官链。
->
-> - **残余风险（登记）**：#2b 余量仅 48 B ⇒ 共享 CSS 任何净增长都会再次触发机制线（判据按设计工作）；下一批须二选一：CSS 源瘦身（推荐）或由用户裁决机制线校准。
->
-> - **文件**：见 file-index W1318 段（site/reader 636 件按目录分组登记）。
->
-> - **状态**：容量 #2b 转绿（56 KiB 机制线未动）；测试隔离缺陷根治；判据零放宽（压缩为无损等价变换·分类器与阈值均未改）。
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -886,7 +879,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1381），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1382），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

@@ -277,7 +277,7 @@ localStorage 置主题而样板只认 prefers-color-scheme 媒体查询 ⇒ 「�
 
 ---
 
-## 判据变异测试台（X-3 · W1376 建 · W1377-W1381 扩至 36 条·含浏览器与闭合性门禁）
+## 判据变异测试台（X-3 · W1376 建 · W1377-W1382 扩至 38 条·历史高频门禁全覆盖）
 
 > **为什么单列**：门禁的 `--self-test` 只证明「脚本能跑、对已知样例判对」；它不证明「能抓到被注入的缺陷」。只有「往受检对象里注入一个真缺陷 → 门禁必须转红」才算验证过判据。没有规格的门禁，等于**未验证的 oracle**。
 
@@ -301,7 +301,7 @@ cd ../xiyouji && py -3 scripts/mutation_lab.py --apply --worktree ../xiyouji-mut
 
 ### 规格现状（`scripts/output/mutation-specs.json`）
 
-**36 条 · 覆盖 31/113 门禁（27.4%）**，其中 31 条判红 + 5 条负对照。剩余 82 个按历史 FAIL 频次排好序（含逐条阻断原因）见 `.workbuddy/reports/mutation-backlog-2026-12-01.md`。
+**38 条 · 覆盖 32/113 门禁（28.3%）**，其中 32 条判红 + 6 条负对照。**历史 FAIL 频次 > 0 的门禁已全部覆盖**；剩余 81 个频次全为 0，清单见 `.workbuddy/reports/mutation-backlog-2026-12-01.md`。
 
 | 规格 | 门禁 | 注入的缺陷 | 期望 |
 |---|---|---|---|
@@ -341,6 +341,8 @@ cd ../xiyouji && py -3 scripts/mutation_lab.py --apply --worktree ../xiyouji-mut
 | **MUT-034** | **43 可视化数据断言**（浏览器门禁） | 新建页不在基线内（fail-closed 拒通过） | 红·`基线未覆盖 1 页` |
 | **MUT-035** | **81 页面引用闭合**（1 次） | 新建页 fetch 未部署的 JSON | 红·`基线外新增 1 条` |
 | **MUT-036** | 81 页面引用闭合（负对照） | 新建页 fetch 已部署的 JSON | **绿** |
+| **MUT-037** | **76 公共层样式覆盖率**（1 次） | 新建页塞 40 个私有 class（只增分母不增分子） | 红·`棘轮破` |
+| **MUT-038** | 76 公共层样式覆盖率（负对照） | 新建页只带 5 个私有 class | **绿** |
 
 ### 三条纪律
 
@@ -354,7 +356,9 @@ cd ../xiyouji && py -3 scripts/mutation_lab.py --apply --worktree ../xiyouji-mut
 
 **防腐烂**：`tests/unit/test_mutation_specs.py` 会核每条规格的 `script` / `target` / `find` 是否仍与仓库实况相符；改判据文本或改被改文件后规格失配即测红，逼着同步更新，而不是静默跳过。
 
-**未覆盖的 93 个门禁仍是未验证的 oracle**。频次清单（含逐条阻断原因）见 `.workbuddy/reports/mutation-backlog-2026-12-01.md`（不进 `docs/`，避免与批次门禁耦合）。
+**历史 FAIL 频次 > 0 的门禁已全部覆盖**（W1382 收官）。剩余 81 个频次 0 的门禁仍是未验证的 oracle，但无历史证据指向它们——按「改到哪块补哪条」增量处理，不专门刷。频次清单（含逐条阻断原因）见 `.workbuddy/reports/mutation-backlog-2026-12-01.md`（不进 `docs/`，避免与批次门禁耦合）。
+
+**已解除的原阻断**：`check_json_copies` 按注册实参 `--closure-only` 验闭合性（W1381），`check_public_layer_coverage` 用单页 40 新 class 破棘轮（W1382，原判「必须批量改页」是错的）。
 
 **本环境不可验的三类**（如数记录，勿硬配假规格）：`check_json_copies` 需连同 `scripts/output/data`（135 件真值原件）一起带进副本；`check_public_layer_coverage` 是棘轮下限（11.8%），单点注入改不动到阈值以下；`check_content_consistency` 副本基线 88 条新增（需先重生成基准）。
 

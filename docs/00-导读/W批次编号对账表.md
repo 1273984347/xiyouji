@@ -177,7 +177,6 @@
 
 
 
-| W1322 | a11y P1 清零与全规则 P1 锁（E2-23 隐式 label 假阳性根修 + 六页 focus-visible + 热力图面板语义）+ 第 14 槽语义强化 | 279fd71e9560ed576d6295ec408d82824f683f49 | W1322（2026-11-25） | 已收官（a11y P1 清零 + 全规则 P1 锁·hash 下一批回填·E-311 纪律） | mavis | — | 本会话（W1322） | scripts/a11y_audit.py, tests/unit/test_a11y_audit.py, scripts/verify_delivery.py, docs/agent/gates.md, site/data/heaven-power-network.html, site/en/heaven-power-network.html, site/data/monster-hierarchy-network.html, site/en/monster-hierarchy-network.html, site/data/underworld-power-network.html, site/en/underworld-power-network.html, site/data/hardship-difficulty-heatmap.html |
 | W1323 | 八十一难难度热力图深化（V2 余项）：五阶段难度地形（卡片 + 聚合表 + 实时洞察·中英双页·数值全部运行时计算） | 24b1f390d | —（待回填） | **已收官**（24b1f390d·git 反填·E-311） | mavis | — | 本会话（W1323） | site/data/hardship-difficulty-heatmap.html, site/en/hardship-difficulty-heatmap.html |
 | W1324 | 方法论沉淀文档审查（28 篇只读评审 + 报告落位） | d7fce25c8 | —（待回填） | 已收官（W1324+W1325 合并提交·首笔回填） | 主会话 2026-11-25（W1324） | — | 本会话（W1324） | docs/11-方案报告/审查与评审/方法论审查报告-2026-11-25.md · docs/11-方案报告/README.md |
 | W1325 | 方法论审查 P0-P3 全量处置（4 篇物理归档 + 1 篇合并 + 全目录指针/计数/路径修订） | d7fce25c8 | —（待回填） | 已收官（W1324+W1325 合并提交·首笔回填） | 主会话 2026-11-25（W1325） | — | 本会话（W1325） | docs/10-方法论沉淀/（27 篇非 README） · archive/docs/复盘报告/（5 件） · docs/INDEX.md · scripts/output/rag_index.json |
@@ -237,3 +236,4 @@
 | W1379 | 变异规格补 8 条至 32 条（覆盖率 24.8%）：频次1全清零 + 计划方案合规/元信息块/设计令牌 （plan_template 靠目录卫生判据判红，无需副本内提交能力） | e1e04959f | W1379 | **已收官**（e1e04959f·32 条规格 ran=32 bad=0·覆盖率 24.8%·频次>0 门禁全覆盖） | 主会话 2026-12-01（W1379） | scripts/output docs/agent |
 | W1380 | 浏览器门禁变异规格 2 条（朱砂实底/可视化数据）+ 测试台加 node_deps/timeout | 4fb3e714e | W1380 | **已收官**（4fb3e714e·两浏览器门禁规格·覆盖率 26.5%·ran=34 bad=0） | 主会话 2026-12-01（W1380） | scripts/ tests/unit docs/agent |
 | W1381 | 页面引用闭合变异规格 2 条（+1 负对照）· 按 verify 注册实参 --closure-only 对齐 | dd664061d | W1381 | **已收官**（dd664061d·闭合性规格 2 条·覆盖率 27.4%·ran=36 bad=0） | 主会话 2026-12-01（W1381） | scripts/output tests/unit docs/agent |
+| W1382 | 公共层覆盖率棘轮规格 2 条（一破一守）——历史 FAIL 频次>0 门禁全覆盖收官 | —（待回填） | —（待回填） | **在途** | 主会话 2026-12-01（W1382） | scripts/output tests/unit docs/agent |
