@@ -112,14 +112,11 @@ def pct(x):
 
 def render_report(rows, res, mode, elapsed, queries_path):
     per = res["per_query"]
-    total = {
-        "n": len(per),
-        **{
-            "recall@%d" % k: sum(i["recall@%d" % k] for i in per) / len(per)
-            for k in KS
-        },
-        **{"hit@%d" % k: sum(i["hit@%d" % k] for i in per) / len(per) for k in KS},
-    }
+    # W1385：嵌套推导式→显式循环（guardrails 嵌套推导式判据·行为不变）
+    total = {"n": len(per)}
+    for k in KS:
+        total["recall@%d" % k] = sum(i["recall@%d" % k] for i in per) / len(per)
+        total["hit@%d" % k] = sum(i["hit@%d" % k] for i in per) / len(per)
     by_origin = aggregate(per, "origin")
     by_type = aggregate(per, "type")
 

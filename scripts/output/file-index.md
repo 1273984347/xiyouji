@@ -1,3 +1,28 @@
+## W1385 ci_sim 探针缓存注入（2026-12-01）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .agent/skills/（1 件） | W1385 | stats 标记刷新 |
+| .github/workflows/（1 件） | W1385 | 级联派生面 |
+| archive/docs/（7 件） | W1385 | 级联派生面 |
+| docs/00-导读/（3 件） | W1385 | 认领行 + 归档迁出 2 行 |
+| docs/11-方案报告/（1 件） | W1385 | stats 标记刷新 |
+| docs/agent/（7 件） | W1385 | 订正：变异台纪律项改无序形态（计数面归纯·E-324 ③） |
+| scripts/（6 件） | W1385 | 改造：cascade manifest 自 add（W1385 根修）+ E74 |
+| scripts/output/（17 件） | W1385 | refresh 派生面 |
+| scripts/rag/（2 件） | W1385 | 改写嵌套推导式→显式循环（guardrails 债清偿·行为不变） |
+| site/（3 件） | W1385 | 级联派生面 |
+| site/data/（3 件） | W1385 | 级联派生面 |
+| tests/unit/（5 件） | W1385 | 级联派生面 |
+| AGENTS.md | W1385 | 级联派生面 |
+| CHANGELOG.md | W1385 | 级联派生面 |
+| CITATION.cff | W1385 | 级联派生面 |
+| HANDOVER.md | W1385 | 级联派生面 |
+| README.md | W1385 | 级联派生面 |
+| STRUCTURE.md | W1385 | 级联派生面 |
+| pitfalls.md | W1385 | E-324 反查行 |
+| pytest.ini | W1385 | stats collected 刷新 |
+
 ## W1384 渲染复核增量缓存（2026-12-01）
 
 | 文件 | W | 说明 |
@@ -977,27 +1002,5 @@
 | CITATION.cff | W1322 | 本批改动（版本面推进 W1322） |
 | pyproject.toml | W1322 | 本批改动（版本面推进 W1322） |
 | pytest.ini | W1322 | 本批改动（collected 计数） |
-
-## W1321 巨批分笔与多推送固化（2026-11-25）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1321 | 本批改动（版本面推进 W1321） |
-| archive/docs/（3 件） | W1321 | 本批改动（台账行窗口迁出） |
-| docs/00-导读/（2 件） | W1321 | 本批改动（W1321 登记） |
-| docs/10-方法论沉淀/（1 件） | W1321 | 改：§二 第 6/7 步 + §五 巨批分笔与多推送固化 |
-| scripts/（1 件） | W1321 | 改：新增索引态 vs 工作树分歧拒绝判据 |
-| scripts/output/（15 件） | W1321 | 本批改动（收官 spec） |
-| site/（4 件） | W1321 | 本批改动（收官生成） |
-| site/data/（2 件） | W1321 | 本批改动（版本面页脚推进） |
-| tests/unit/（1 件） | W1321 | 改：新增分歧拒绝/重新暂存放行两例 |
-| HANDOVER.md | W1321 | 本批改动（常设项转已处置 + W1321 注记） |
-| CHANGELOG.md | W1321 | 本批改动（W1321 段） |
-| AGENTS.md | W1321 | 本批改动（脚注条目 W1321） |
-| README.md | W1321 | 本批改动（版本面推进 W1321） |
-| STRUCTURE.md | W1321 | 本批改动（版本面推进 W1321） |
-| CITATION.cff | W1321 | 本批改动（版本面推进 W1321） |
-| pyproject.toml | W1321 | 本批改动（版本面推进 W1321） |
-| pytest.ini | W1321 | 本批改动（collected 计数） |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

@@ -344,15 +344,16 @@ cd ../xiyouji && py -3 scripts/mutation_lab.py --apply --worktree ../xiyouji-mut
 | **MUT-037** | **76 公共层样式覆盖率**（1 次） | 新建页塞 40 个私有 class（只增分母不增分子） | 红·`棘轮破` |
 | **MUT-038** | 76 公共层样式覆盖率（负对照） | 新建页只带 5 个私有 class | **绿** |
 
-### 三条纪律
+### 纪律（W1376 立·逐批增补；条目用无序列表——编号形态会混入第 42 槽「N. **」注册表计数正则·W1385 订正）
 
-1. **负对照不能省**：没有它们，「永远红的门禁」也能通过全部 FAIL 规格。
-2. **`expect_marker` 是硬要求**：判红还必须由**判据自己**打出预期字样。否则「脚本崩了 / 解释器不对 / 参数错」都算「抓到缺陷」——`.js` 用 Python 启动就是实例（W1376 实测）。
-3. **报告型门禁必须带 `args`**：`check_folder_docs` 不带 `--gate` 时 rc 恒 0，规格会「通过」但没验判据（W1377 加 `args` 字段）。
-4. **`stage`（造索引态）**：读索引的判据（第 51 槽「提交范围」）看不到工作树改动 ⇒ 规格须 `"stage": true`，测试台把注入文件 `git add` 进副本索引、收尾 `git reset` 还原（W1378）。
-5. **`create_file`（新建文件）**：验证「新增文件」类判据（提交范围 / 可引用性 / 图表完备度）。目标文件本就不该存在，测试台收尾会删除；`test_mutation_specs` 反而断言它**不应残留**。
-6. **判红的语义要对**：`check_commit_scope` 有「按文件集反查 spec」的兜底 ⇒ 暂存既有文件不会判红，必须造出**任何 spec 都不包含**的新文件才验得到（W1378 实测踩过）。
-8. **判据注册面决定注入面**：`check_json_copies` 全量跑报 158 条「内容漂移」（实为 CRLF/LF 行尾差异），但 verify 注册的是 `--closure-only`（只判闭合性）⇒ 规格必须对齐真实调用实参，不带该参数会验错判据（W1381）。同一脚本的不同模式可能是完全不同的门禁面。\n\n7. **浏览器门禁要带 `node_deps: true` + `timeout`**：playwright 装在**主库** `scripts/node_modules/`（被 gitignore 排除），git worktree 副本不含 ⇒ 不拷依赖会让门禁崩溃、被误记「判红成功」（W1380 实测：上一批用 `NODE_PATH=/d/xiyouji/node_modules` 指错路径，真正在 `scripts/node_modules/`）。`node_deps` 从主库拷 playwright 两包（19MB）进副本，幂等；`timeout` 浏览器全扫可调大（MUT-034 用 900s）。
+- **负对照不能省**：没有它们，「永远红的门禁」也能通过全部 FAIL 规格。
+- **`expect_marker` 是硬要求**：判红还必须由**判据自己**打出预期字样。否则「脚本崩了 / 解释器不对 / 参数错」都算「抓到缺陷」——`.js` 用 Python 启动就是实例（W1376 实测）。
+- **报告型门禁必须带 `args`**：`check_folder_docs` 不带 `--gate` 时 rc 恒 0，规格会「通过」但没验判据（W1377 加 `args` 字段）。
+- **`stage`（造索引态）**：读索引的判据（第 51 槽「提交范围」）看不到工作树改动 ⇒ 规格须 `"stage": true`，测试台把注入文件 `git add` 进副本索引、收尾 `git reset` 还原（W1378）。
+- **`create_file`（新建文件）**：验证「新增文件」类判据（提交范围 / 可引用性 / 图表完备度）。目标文件本就不该存在，测试台收尾会删除；`test_mutation_specs` 反而断言它**不应残留**。
+- **判红的语义要对**：`check_commit_scope` 有「按文件集反查 spec」的兜底 ⇒ 暂存既有文件不会判红，必须造出**任何 spec 都不包含**的新文件才验得到（W1378 实测踩过）。
+- **浏览器门禁要带 `node_deps: true` + `timeout`**：playwright 装在**主库** `scripts/node_modules/`（被 gitignore 排除），git worktree 副本不含 ⇒ 不拷依赖会让门禁崩溃、被误记「判红成功」（W1380 实测：上一批用 `NODE_PATH=/d/xiyouji/node_modules` 指错路径，真正在 `scripts/node_modules/`）。`node_deps` 从主库拷 playwright 两包（19MB）进副本，幂等；`timeout` 浏览器全扫可调大（MUT-034 用 900s）。
+- **判据注册面决定注入面**：`check_json_copies` 全量跑报 158 条「内容漂移」（实为 CRLF/LF 行尾差异），但 verify 注册的是 `--closure-only`（只判闭合性）⇒ 规格必须对齐真实调用实参，不带该参数会验错判据（W1381）。同一脚本的不同模式可能是完全不同的门禁面。
 
 **收官链自动执行（W1383）**：`batch_closeout.py` 新增 `mutation` 步（排 `regsurface` 之后、`csp` 之前，不破坏 `order[-3:-1]==['csp','cspcheck']` 锁）——自动建 `../xiyouji-mut-check` 副本 → `mutation_lab --prepare` 建基线 → `--apply` 跑全量 → `finally` 清理副本。fail-closed：副本已存在 / 基线失败 / apply 非 0 即中止整链；测试台 `ran=0` 也返回 rc=2（空跑不冒充全过）。**代价**：实测约 95 秒/批（副本 14s + 全量 71s + 清理），`--skip-gate` 时不跳过（本链功能步骤）。
 

@@ -460,7 +460,8 @@
     "tests/unit/test_w1151_closeout_add_chunk.py",
     "tests/unit/test_w1230_execution_faces.py",
     "tests/unit/test_w1375_entrymap_step.py",
-    "tests/unit/test_w1383_mutation_step.py"
+    "tests/unit/test_w1383_mutation_step.py",
+    "tests/unit/test_w1385_ci_sim_cache_injection.py"
    ],
    "weak_refs": [
     "check_script_coverage.py",
@@ -2735,7 +2736,8 @@
    ],
    "make": [],
    "tests": [
-    "tests/unit/test_ci_sim.py"
+    "tests/unit/test_ci_sim.py",
+    "tests/unit/test_w1385_ci_sim_cache_injection.py"
    ],
    "weak_refs": [
     "pre_push_gate.py"

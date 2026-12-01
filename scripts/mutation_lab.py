@@ -22,9 +22,10 @@ import glob
 import json
 import os
 import re
-import subprocess
 import shutil
+import subprocess
 import sys
+
 
 def _find_root(start: str) -> str:
     """向上找仓库根（pytest.ini 或 .git）。固定层数在不同落地位置会指错——
@@ -173,6 +174,169 @@ def cmd_prepare(wt):
     return 0
 
 
+def _sync_targets_from_main(wt, wt_real, specs):
+    """把主树现势覆盖进副本的 spec 目标面 + stats.json（锚点纪元对齐·W1385）。
+
+    specs 的 find 锚由 test_mutation_specs 钉在主树工作树内容，而副本基线是 HEAD ⇒
+    批次内推进活计数（如 pitfalls_total 429→430）时「锚点面（主树）」与
+    「注入面（副本=HEAD）」必然分叉 ⇒ MUT-014 find_not_matched（W1385 实证）。
+    同步集 = ① 全部 replace_text 的 target（锚点面）；② scripts/output/stats.json
+    （C5b 对账的另一端——doc 标记与 stats 值必须同纪元，否则注入后「数字恰好一致」
+    反而判绿）。副本随链清理、主树零接触；create_file 的目标本就不该存在，不在同步集。
+    """
+    synced = []
+    seen = set()
+    for s in specs:
+        for m in s.get("mutations", []):
+            t = m.get("target")
+            if not t or m.get("type") == "create_file" or t in seen:
+                continue
+            seen.add(t)
+            src = os.path.join(ROOT, t)
+            dst = os.path.join(wt, t)
+            if os.path.isfile(src) and os.path.isfile(dst) and _inside(dst, wt_real):
+                shutil.copyfile(src, dst)
+                synced.append(t)
+    stats_rel = os.path.join("scripts", "output", "stats.json")
+    stats_src = os.path.join(ROOT, stats_rel)
+    stats_dst = os.path.join(wt, stats_rel)
+    if os.path.isfile(stats_src) and os.path.isfile(stats_dst):
+        shutil.copyfile(stats_src, stats_dst)
+        if stats_rel not in synced:
+            synced.append(stats_rel)
+    return synced
+
+
+def _apply_one_mutation(wt, wt_real, spec_id, m, backups, results):
+    """应用单条变异（原 cmd_apply 内层循环体·W1385 拆出·行为不变）。
+
+    成功（含 create_file 就地写入）返回 True；失败已记 results 返回 False
+    （调用方据此终止本规格后续变异，与原 break 语义一致）。
+    """
+    target = os.path.join(wt, m["target"])
+    if not _inside(target, wt_real):
+        results.append({"id": spec_id, "status": "target_outside_worktree", "target": m["target"]})
+        return False
+    # create_file 的目标**本就不该存在**，故存在性检查对它跳过（W1378）
+    if m["type"] != "create_file" and not os.path.isfile(target):
+        results.append({"id": spec_id, "status": "target_missing", "target": m["target"]})
+        return False
+    if m["type"] == "create_file":
+        # W1378：新建文件（供「新增文件」类判据：提交范围/spec 反查、脚本覆盖、元信息块）
+        # 目标原本不存在是常态；存在则视为 target_exists（避免覆盖既有文件）
+        if os.path.exists(target):
+            results.append({"id": spec_id, "status": "target_exists", "target": m["target"]})
+            return False
+        backups.setdefault(target, None)  # None ⇒ 收尾时删除
+        with open(target, "w", encoding="utf-8", newline="") as fh:
+            fh.write(m.get("content") or "")
+        return True
+    with open(target, encoding="utf-8", errors="surrogateescape", newline="") as fh:
+        text = fh.read()
+    if m["type"] == "replace_text":
+        if m["find"] not in text:
+            results.append({"id": spec_id, "status": "find_not_matched", "target": m["target"]})
+            return False
+        new_text = text.replace(m["find"], m["replace"], 1)
+    elif m["type"] == "delete_line":
+        lines = text.split("\n")
+        kept = [ln for ln in lines if m["find"] not in ln]
+        if len(kept) == len(lines):
+            results.append({"id": spec_id, "status": "find_not_matched", "target": m["target"]})
+            return False
+        new_text = "\n".join(kept)
+    else:
+        results.append({"id": spec_id, "status": "unsupported_type", "type": m["type"]})
+        return False
+    backups.setdefault(target, text)
+    with open(target, "w", encoding="utf-8", newline="") as fh:
+        fh.write(new_text)
+    return True
+
+
+def _run_gate_once(wt, gate, s, results):
+    """跑一次门禁并记结果（ok / MISMATCH / red_without_marker·原 cmd_apply 门禁段拆出）。"""
+    # gate 已拼过 wt 前缀，cwd 又是 wt ⇒ 必须传绝对路径，否则被拼两次、python 以 exit 2 退出，
+    # 而 exit 2 会被当成「门禁判红」记成功（假 ok，2026-11-30 实测抓出）
+    # W1376 根修：.js 门禁必须用 node 启动。原实现一律 sys.executable ⇒ Python 解析 JS
+    # 必然 SyntaxError、退出码非零 ⇒ 被记成「门禁判红」的**假阳性**（规格会虚假通过）。
+    exe = "node" if gate.endswith(".js") else sys.executable
+    # W1380：.js 浏览器门禁需要 playwright——主库在 scripts/node_modules（gitignore），
+    # 副本不含 ⇒ 拷入两包（幂等）。失败则记 deps_failed，绝不当成「判红成功」。
+    if s.get("node_deps"):
+        dep_ok, dep_msg = _ensure_node_deps(wt, s["script"])
+        if not dep_ok:
+            results.append({"id": s["id"], "status": "deps_failed", "detail": dep_msg[:200]})
+            return
+    # W1377：支持 spec.args —— 报告型门禁（如 check_folder_docs --gate）只有带参才 fail-closed，
+    # 不带参跑出来的 rc 恒 0，规格会「通过」但根本没验判据。
+    r = subprocess.run([exe, os.path.abspath(gate)] + list(s.get("args") or []), cwd=wt, capture_output=True,
+                       text=True, encoding="utf-8", errors="ignore",
+                       timeout=int(s.get("timeout") or 300))
+    turned_red = r.returncode != 0
+    expect_red = s.get("expect", "FAIL") == "FAIL"
+    status = "ok" if turned_red == expect_red else "MISMATCH"
+    # W1376：expect_marker —— 判红还必须**由判据自己**打出预期字样。
+    # 否则「脚本崩了 / 解释器错 / 参数错」都会被当成「成功抓到缺陷」，规格形同虚设。
+    mk = s.get("expect_marker") or ""
+    if status == "ok" and expect_red and mk and mk not in (r.stdout or ""):
+        status = "red_without_marker"
+    results.append({"id": s["id"], "status": status,
+                    "exit": r.returncode, "expect": s.get("expect"),
+                    "turned_red": turned_red,
+                    "marker": mk if mk else None})
+
+
+def _restore_backups(wt, backups, staged):
+    """还原全部被注入文件（create_file 的 None ⇒ 删除）并退回副本索引态（原 finally 体拆出）。"""
+    for target, text in backups.items():
+        try:
+            if text is None:
+                if os.path.exists(target):
+                    os.unlink(target)
+            else:
+                with open(target, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(text)
+        except OSError as exc:
+            print("RESTORE_FAIL %s :: %s" % (target, exc))
+    if staged:
+        rc_r, out_r = _git_in(wt, ["reset", "--"] + staged)
+        if rc_r != 0:
+            print("UNSTAGE_FAIL %s :: %s" % (staged, out_r.strip()[:200]))
+    if backups:
+        print("restored %d file(s)" % len(backups))
+
+
+def _apply_one_spec(wt, wt_real, s, results):
+    """注入单规格全部变异 → 按需 stage → 跑门禁（原 cmd_apply 每规格段·W1385 拆出·行为不变）。"""
+    gate = os.path.join(wt, s["script"])
+    if not os.path.isfile(gate):
+        results.append({"id": s["id"], "status": "gate_missing", "gate": s["script"]})
+        return
+    backups = {}
+    staged = []
+    try:
+        ok = True
+        for m in s["mutations"]:
+            if not _apply_one_mutation(wt, wt_real, s["id"], m, backups, results):
+                ok = False
+                break
+        # W1378：spec.stage —— 把注入后的文件 `git add` 进副本索引，供读索引的判据（第 51 槽
+        # 「提交范围」= 索引 ⊆ spec）验证。只在副本里做，finally 用 `git reset` 还原索引态。
+        if ok and s.get("stage"):
+            rels = [m["target"].replace("\\", "/") for m in s["mutations"]]
+            rc_s, out_s = _git_in(wt, ["add", "--"] + rels)
+            if rc_s != 0:
+                results.append({"id": s["id"], "status": "stage_failed", "detail": out_s.strip()[:200]})
+                ok = False
+            else:
+                staged = rels
+        if ok:
+            _run_gate_once(wt, gate, s, results)
+    finally:
+        _restore_backups(wt, backups, staged)
+
+
 def cmd_apply(wt, only, spec_path):
     """在**非主工作树**里注入变异 → 跑门禁 → 无论成败都还原原文件。
 
@@ -181,6 +345,10 @@ def cmd_apply(wt, only, spec_path):
          （原实现只判 isdir，传 `.` 即被接受，可在主树就地改坏门禁脚本）；
       2. 每个 target 必须落在 worktree 内（防 `../` 越界写到主树）；
       3. 改写前保存原文，`finally` 逐文件还原；还原失败单独报 RESTORE_FAIL（不吞）。
+    W1385 拆分：目标面同步（_sync_targets_from_main）/ 单变异应用（_apply_one_mutation）/
+    门禁执行（_run_gate_once）/ 单规格编排与还原（_apply_one_spec + _restore_backups）
+    ——本函数自 W1372 落地即超结构档上限（E-323「先提交再跑判据」致新增 .py 从未过
+    guardrails· latent），本批加同步块后被重新扫描当场暴露，借拆分归位。
     """
     if not wt or not os.path.isdir(wt):
         print("REFUSED 必须显式给 --worktree 且目录存在；本工具绝不在主工作树注入缺陷")
@@ -192,118 +360,13 @@ def cmd_apply(wt, only, spec_path):
         return 2
 
     specs = [x for x in load_specs(spec_path) if not only or x["id"] == only]
+    synced = _sync_targets_from_main(wt, wt_real, specs)
+    if synced:
+        print("[apply] 目标面对齐主树现势 %d 件（锚点纪元对齐·W1385）" % len(synced))
+
     results = []
     for s in specs:
-        gate = os.path.join(wt, s["script"])
-        if not os.path.isfile(gate):
-            results.append({"id": s["id"], "status": "gate_missing", "gate": s["script"]})
-            continue
-        backups = {}
-        try:
-            ok = True
-            for m in s["mutations"]:
-                target = os.path.join(wt, m["target"])
-                if not _inside(target, wt_real):
-                    results.append({"id": s["id"], "status": "target_outside_worktree", "target": m["target"]})
-                    ok = False
-                    break
-                # create_file 的目标**本就不该存在**，故存在性检查对它跳过（W1378）
-                if m["type"] != "create_file" and not os.path.isfile(target):
-                    results.append({"id": s["id"], "status": "target_missing", "target": m["target"]})
-                    ok = False
-                    break
-                if m["type"] == "create_file":
-                    # W1378：新建文件（供「新增文件」类判据：提交范围/spec 反查、脚本覆盖、元信息块）
-                    # 目标原本不存在是常态；存在则视为 find_not_matched（避免覆盖既有文件）
-                    if os.path.exists(target):
-                        results.append({"id": s["id"], "status": "target_exists", "target": m["target"]})
-                        ok = False
-                        break
-                    backups.setdefault(target, None)  # None ⇒ 收尾时删除
-                    with open(target, "w", encoding="utf-8", newline="") as fh:
-                        fh.write(m.get("content") or "")
-                    continue
-                with open(target, encoding="utf-8", errors="surrogateescape", newline="") as fh:
-                    text = fh.read()
-                if m["type"] == "replace_text":
-                    if m["find"] not in text:
-                        results.append({"id": s["id"], "status": "find_not_matched", "target": m["target"]})
-                        ok = False
-                        break
-                    new_text = text.replace(m["find"], m["replace"], 1)
-                elif m["type"] == "delete_line":
-                    lines = text.split("\n")
-                    kept = [l for l in lines if m["find"] not in l]
-                    if len(kept) == len(lines):
-                        results.append({"id": s["id"], "status": "find_not_matched", "target": m["target"]})
-                        ok = False
-                        break
-                    new_text = "\n".join(kept)
-                else:
-                    results.append({"id": s["id"], "status": "unsupported_type", "type": m["type"]})
-                    ok = False
-                    break
-                backups.setdefault(target, text)
-                with open(target, "w", encoding="utf-8", newline="") as fh:
-                    fh.write(new_text)
-            # W1378：spec.stage —— 把注入后的文件 `git add` 进副本索引，供读索引的判据（第 51 槽
-            # 「提交范围」= 索引 ⊆ spec）验证。只在副本里做，finally 用 `git reset` 还原索引态。
-            staged = []
-            if ok and s.get("stage"):
-                rels = [m["target"].replace("\\", "/") for m in s["mutations"]]
-                rc_s, out_s = _git_in(wt, ["add", "--"] + rels)
-                if rc_s != 0:
-                    results.append({"id": s["id"], "status": "stage_failed", "detail": out_s.strip()[:200]})
-                    ok = False
-                else:
-                    staged = rels
-            if ok:
-                # gate 已拼过 wt 前缀，cwd 又是 wt ⇒ 必须传绝对路径，否则被拼两次、python 以 exit 2 退出，
-                # 而 exit 2 会被当成「门禁判红」记成功（假 ok，2026-11-30 实测抓出）
-                # W1376 根修：.js 门禁必须用 node 启动。原实现一律 sys.executable ⇒ Python 解析 JS
-                # 必然 SyntaxError、退出码非零 ⇒ 被记成「门禁判红」的**假阳性**（规格会虚假通过）。
-                exe = "node" if gate.endswith(".js") else sys.executable
-                # W1380：.js 浏览器门禁需要 playwright——主库在 scripts/node_modules（gitignore），
-                # 副本不含 ⇒ 拷入两包（幂等）。失败则记 deps_failed，绝不当成「判红成功」。
-                if s.get("node_deps"):
-                    dep_ok, dep_msg = _ensure_node_deps(wt, s["script"])
-                    if not dep_ok:
-                        results.append({"id": s["id"], "status": "deps_failed", "detail": dep_msg[:200]})
-                        ok = False
-                # W1377：支持 spec.args —— 报告型门禁（如 check_folder_docs --gate）只有带参才 fail-closed，
-                # 不带参跑出来的 rc 恒 0，规格会「通过」但根本没验判据。
-                r = subprocess.run([exe, os.path.abspath(gate)] + list(s.get("args") or []), cwd=wt, capture_output=True,
-                                   text=True, encoding="utf-8", errors="ignore",
-                                   timeout=int(s.get("timeout") or 300))
-                turned_red = r.returncode != 0
-                expect_red = s.get("expect", "FAIL") == "FAIL"
-                status = "ok" if turned_red == expect_red else "MISMATCH"
-                # W1376：expect_marker —— 判红还必须**由判据自己**打出预期字样。
-                # 否则「脚本崩了 / 解释器错 / 参数错」都会被当成「成功抓到缺陷」，规格形同虚设。
-                mk = s.get("expect_marker") or ""
-                if status == "ok" and expect_red and mk and mk not in (r.stdout or ""):
-                    status = "red_without_marker"
-                results.append({"id": s["id"], "status": status,
-                                "exit": r.returncode, "expect": s.get("expect"),
-                                "turned_red": turned_red,
-                                "marker": mk if mk else None})
-        finally:
-            for target, text in backups.items():
-                try:
-                    if text is None:
-                        if os.path.exists(target):
-                            os.unlink(target)
-                    else:
-                        with open(target, "w", encoding="utf-8", newline="") as fh:
-                            fh.write(text)
-                except OSError as exc:
-                    print("RESTORE_FAIL %s :: %s" % (target, exc))
-            if staged:
-                rc_r, out_r = _git_in(wt, ["reset", "--"] + staged)
-                if rc_r != 0:
-                    print("UNSTAGE_FAIL %s :: %s" % (staged, out_r.strip()[:200]))
-            if backups:
-                print("restored %d file(s)" % len(backups))
+        _apply_one_spec(wt, wt_real, s, results)
 
     for x in results:
         print(json.dumps(x, ensure_ascii=False))

@@ -1,3 +1,18 @@
+### W1385（2026-12-01）：ci_sim 探针缓存注入
+
+**本批要点**（W1385 ci_sim 探针缓存注入 + main CI pytest 债清偿批）：
+
+> **来源**：用户批准「ci_sim 缓存注入值得做」并按 W1384 同款流程开批。排查发现 ci_sim 临时 worktree 天然空缓存（W1301 探针缓存是 gitignore 本地件）⇒ 每次全量采集（graphic scope-all 最重）。
+> - **注入（纯加速·零语义改动）**：worktree 建好后把主树 `_svg_probe_cache_{graphic,body}.json` 拷入 worktree `scripts/output/`——W1301 缓存键 = 页 sha + 探针 sha + 口径元数据，任一不匹配探针自动回落全采（fail-closed 在探针自身）⇒ 注入只可能加速、不可能改变判定；缓存件不入库、不进干净断言（`ls-files --others --exclude-standard` 排除 gitignore 件）。实跑 `--ci-steps` 全链：注入打印、两口径探针、还原产物、干净断言全过。
+> - **根修（cascade manifest 自 add）**：排查揪出 HEAD 既有第 45 槽 C3 幽灵红——W1384 的级联 manifest 系链后补 spec 行、链后补暂存混进提交，链内 add/refresh/gate 对它全程不可见（gen_folder_docs 按 git 索引收集·W896 口径镜像面）⇒ INDEX.md 少一件入库、HEAD/CI 恒红。修 = `_run_cascade` 在 `--apply` 成功后立即自 add manifest（与 entrymap「产物本步自 add」同范式·E-324）；首版 `'_cascade_files_W%s'` 双 W 拼接被单测当场抓出。本批 INDEX.md 顺带治愈。
+> - **清偿 main CI pytest 既有红（11 项·required check「Unit Tests (pytest)」failure 在案）**：① test_verify_failclosed ×8——W1370 S-2 改 `ctx.run` 显式入口后测试夹具 `_Ctx` 未跟（期望 FAIL 的用例「碰巧绿」、期望 OK/WARN 的全红），补同形 run（动态查找 subprocess.run 保 monkeypatch 缝合面）；② test_check_public_repo_secrets——test_check_path_form 样本把完整本机路径字面量写进测试源码被自家扫描器判 local_path（同文件 L58 既有拆写防自伤范式漏照做），照范式修；③ test_w1141 + test_check_placeholder_hash_carrier——W1376 往 gates.md 变异台节写的 7 条建议项用 `N. **` 编号形态混进注册表计数正则（84 真槽+7 建议项=91≠H1 84），改无序形态归纯计数面，顺手修同节字面 `\n\n` 粘连缺陷（第 7 条被塞进第 8 条行内）；④ 文档规范「现役 89 段」→90（verify 实数·N2 同源）。
+> - **清偿 guardrails 既有红（E-323 未推送集口径实证）**：mutation_lab.py `cmd_apply` 自 W1372 落地即超结构档上限（complexity 35>15·「先提交再跑判据」致从未被扫），拆分五 helper（目标面同步/单变异应用/门禁执行/单规格编排/还原）归位 + I001/E741 清偿；guardrails 嵌套推导式判据全 scripts 面 8 处存量（motion_ban/color_delta_guard/_w1266_render_legend/plan_template_review/rag×4——均未推送批引入）改写为显式循环（行为不变·各自 self-test/单测对拍）；_w1266_render_legend UP009/B023 顺手清偿。
+> - **连带同步**：E-324 入坑表（三处：索引壳反查行 + flow-collab 条目 + 归档叙事）；MUT-014 锚点随 pitfalls_total 429→430 同步（活计数标记的规格锚由守卫测试逼同步·机制按设计工作）；搜索索引与 rss 重生成（HEAD 的 rss 领衔还停在 W1367·顺带治愈）；stats 刷新（pytest_collected 2068→2077·pitfalls 429→430）。
+> - **未做（诚实登记）**：RAG page_router 指纹失效机制按裁决随下次动 RAG 批次搭车；scripts/ 面存量 ruff 违规余 6 处（build_entry_map I001、risk_precheck I001、check_refresh_order E741——均非本批文件；verify_delivery E402 ×3 在铁律 8 禁改清单）登记待专项批。
+> - **测试**：新增 `tests/unit/test_w1385_ci_sim_cache_injection.py` 10 例（探针缓存注入 4 + cascade manifest 自 add 5 + 变异台目标面同步 1）。
+> - **验证**：pytest 2074 passed（tests 全树·pre_push_gate 同面·4 skipped）；ci_sim `--ci-steps` 21 项全 PASS（注入生效 + 干净断言绿）；ruff 改动面 0 违规。
+> - **文件**：.agent/skills/puti-shouye/SKILL.md、AGENTS.md、CITATION.cff、CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/pitfalls-detail-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/文档规范.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、pytest.ini、scripts/batch_closeout.py、scripts/check_motion_ban.py、scripts/ci_sim.py、scripts/color_delta_guard.py、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1385.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1266_render_legend.py、scripts/output/_w1385_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/plan_template_review.py、scripts/rag/eval/eval_retrieval.py、scripts/rag/page_router.py、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_check_path_form.py、tests/unit/test_verify_failclosed.py、tests/unit/test_w1385_ci_sim_cache_injection.py
+
 ### W1384（2026-12-01）：渲染复核增量缓存
 
 **本批要点**（W1384 收官链效率优化批）：
@@ -844,23 +859,6 @@
 > - **文件**：见 file-index W1322 段。
 >
 > - **状态**：a11y P1 清零并上锁（判据加严·无豁免/无放宽）。
-### W1321（2026-11-25）：巨批分笔与多推送固化（选项①）+ safe_commit 索引态分歧机器判据
-
-> **来源**：W1320 Backlog 对账批登记的常设项「批级多笔推送」；用户 2026-11-25 指令「按推荐处置固化该常设项」= 采纳选项①（接受现状并固化进批次流程），并同批根治 W1320 暴露的「索引态捕获旧页」风险。
->
-> - **固化①（流程面）**：`docs/10-方法论沉淀/批次交付流水线.md` §二 第 6 步新增三条硬规则——(a) 巨批分笔：容量 #7 越线时按目录分组拆笔、每笔 ≤500、**每笔必须自洽**（页面与探针/渲染档案不得跨笔拆开，第 80/82 槽按页 sha fail-closed）；(b) 逐笔推送 + 临时 worktree：一次推送只带 1 笔，首笔在主线不干净时 `git worktree add` 后在临时树推；(c) 索引态提交前须无「暂存后改写」分歧。§五 失败模式速查新增两条（#7 越线处置、探针陈旧的分笔根因）。
->
-> - **固化②（登记面订正）**：第 7 步原断言「同批第二笔回填会被物理拦下 ⇒ 同批回填物理不可行」与 W1318/W1319/W1320 连续三次实证相反 ⇒ 订正为「回填笔在首笔推送后即 1 笔领先、闸门放行；物理不可行仅指同一次 push 带两笔」。
->
-> - **机器判据（根治）**：`safe_commit` 新增 `_index_worktree_divergence()`——索引态提交（`--expect-spec` 无 pathspec）前扫 `git status`，X∈{M,A,R,C} 且 Y∈{M,D} 即拒绝并列出分歧件；W1320 实证：dukou 版本页脚在 `git add` 之后被重写，首笔捕获旧页 ⇒ 该笔单独检出时第 80/82 槽判红、只能本地重建。单测新增 2 例（拒绝 + 重新 add 后放行·含 blob 内容断言），全套 9 passed。
->
-> - **不做**：选项②（单笔内分块 + 探针免刷新压回 1 笔）不再立项——收益是 CI 轮数，成本是验收面等价性证明，判为不划算。
->
-> - **验证**：test_safe_commit_expect_spec.py 9 passed；verify_delivery / pytest 全量见收官链；本批无站点页面内容改动（版本面页脚除外），探针刷新随收官链。
->
-> - **文件**：见 file-index W1321 段。
->
-> - **状态**：常设项结清（转已处置 [x]）；判据加严（新增拒绝路径·无豁免/无放宽）。
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -868,7 +866,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1384），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1385），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

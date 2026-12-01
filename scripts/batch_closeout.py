@@ -71,6 +71,22 @@ def _run_cascade(spec_path, batch, dry=False):
     sys.stdout.write(out)
     if rc != 0:
         return False
+    # W1385 根修（W896 口径族）：manifest 落盘即自 add。gen_folder_docs 按 **git 索引**
+    # 收集（verify 第 45 槽 fail_msg 同款表述），manifest 若滞留未跟踪态，链内 refresh 步
+    # 生成的 INDEX.md 会「少一件」入库 ⇒ 下一轮 HEAD 检出（CI / ci_sim）第 45 槽 C3
+    # 「索引有清单无」幽灵红——W1384 实证：manifest 行系链后增补进 spec，链内
+    # add/refresh/gate 对它全程不可见，INDEX 陈旧 + manifest 靠链后补暂存混进同一笔提交。
+    # 自 add 与 entrymap 步「产物本步自 add」同范式：文件是 cascade 自己刚写的（单写路径·
+    # 无代提风险）；manifest 内容与 spec rows 的从属关系由 --expect-spec 对账兜底。
+    if not dry:
+        manifest = os.path.join('scripts', 'output', '_cascade_files_%s.txt' % batch)
+        if os.path.isfile(os.path.join(ROOT, manifest)):
+            add_rc, add_out = run(['git', 'add', '--', manifest], cwd=ROOT)
+            if add_rc != 0:
+                print('[cascade] FAIL manifest 自 add（rc=%d）：%s'
+                      % (add_rc, str(add_out).strip()[:200]))
+                return False
+            print('[cascade] manifest 自 add：%s（防 INDEX 少件入库·W1385）' % manifest)
     return True
 
 
@@ -584,7 +600,7 @@ def _run_entrymap():
     if rc2 != 0:
         print(out2.strip()[-400:])
         return False
-    tail = [l for l in out.strip().splitlines() if l]
+    tail = [ln for ln in out.strip().splitlines() if ln]
     print('[entrymap] PASS 索引已重生并入暂存（%s）' % (tail[-1] if tail else '无输出'))
     return True
 

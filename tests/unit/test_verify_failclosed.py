@@ -47,6 +47,15 @@ class _Ctx:
     def section(self, name):
         self.sections_ran.append(name)
 
+    def run(self, cmd, *args, **kwargs):
+        """S-2 后门禁段统一走显式 ctx.run（W1370）——夹具与生产 _Ctx 同形。
+
+        与生产 _Ctx.run 的差异：不做 scope 短路与段级计时（本测试钉的是
+        门禁体自身的异常语义，不钉调度层），并保留 _patch_run 的
+        subprocess.run 动态查找缝合面（monkeypatch 可见）。
+        """
+        return subprocess.run(cmd, *args, **kwargs)
+
 
 def _gate(**kw):
     base = dict(section="测试段", script=" whatever.py ".strip(), ok_msg="通过（%s）",

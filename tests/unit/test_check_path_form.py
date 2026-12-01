@@ -15,6 +15,7 @@ from pathlib import Path
 
 import pytest
 
+
 def _repo_root() -> Path:
     """向上找仓库根（pytest.ini 或 .git）。固定层数会在 tests/unit/ 与 .workbuddy/pending/tests/
     两种深度下取到不同目录（A 组 #2：原 parents[3] 迁到 tests/unit 后指向 D:////）。"""
@@ -49,7 +50,9 @@ def run(script: Path, *args: str):
 
 
 def test_clean_file_passes(tmp_path):
-    (tmp_path / "ok.py").write_text("x = 'C:/Users/a'\n", encoding="utf-8")
+    # 样本与 L58 同纪律：完整形态不落测试源码（防自家检查器判本文件 local_path·E-324 批内修）。
+    win_path_example = "C:/" + "Users/a"
+    (tmp_path / "ok.py").write_text("x = '%s'\n" % win_path_example, encoding="utf-8")
     r = run(find_script(), "--scan", str(tmp_path), "--min-scanned", "0", "--strict")
     assert r.returncode == 0, r.stdout + r.stderr
     assert "violations=0" in r.stdout

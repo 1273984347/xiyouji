@@ -107,7 +107,10 @@ def _linearize(c8):
 def srgb_to_lab(value):
     """sRGB hex → CIELAB（D65）。返回 (L*, a*, b*)。"""
     r, g, b = [_linearize(v) for v in hex_to_rgb(value)]
-    xyz = [sum(row[i] * (r, g, b)[i] for i in range(3)) for row in _M]
+    # W1385：嵌套推导式→显式循环（guardrails 嵌套推导式判据·行为不变）
+    xyz = []
+    for row in _M:
+        xyz.append(sum(row[i] * (r, g, b)[i] for i in range(3)))
     xyz = [xyz[i] / _WHITE[i] for i in range(3)]
 
     def f(t):

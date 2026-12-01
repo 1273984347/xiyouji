@@ -27,6 +27,18 @@ py -3 scripts/ci_sim.py --ci-steps      # 先复现 CI 前置步骤序列（重�
 本工具**不改主工作树任何文件**：只在系统临时目录建 `git worktree`（detached），在其中
 跑门禁，结束后 `git worktree remove --force` 清理。门禁在干净检出里若产生缓存类副产物
 （如 `scripts/output/*.json` 增量缓存），只落在临时 worktree 内，随清理一并消失。
+
+## 探针缓存注入（W1385）
+
+两口径 SVG 探针的 W1301 跨 run 缓存（`scripts/output/_svg_probe_cache_{graphic,body}.json`）
+是 **gitignore 本地件** ⇒ 新建 worktree 天然空缓存 ⇒ ci_sim 每次付全量采集（graphic
+scope-all 最重）。W1385 起：worktree 建好后把主树热缓存**拷入** worktree 再跑探针。
+
+注入是**纯加速**：W1301 缓存键 = 页内容 sha + 探针脚本 sha + 口径元数据（阈值/底色口径/
+扫描面/状态集/工具开关），任一不匹配 ⇒ 探针自动回落全量重采（fail-closed 在探针自身）⇒
+注入只可能加速、不可能改变判定。缓存文件不入库、也不进干净断言——
+`git ls-files --others --exclude-standard` 按 .gitignore 排除该文件族（E-308 判据面不变）。
+
 """
 
 from __future__ import annotations
@@ -80,6 +92,29 @@ def _node_path() -> str:
     if os.name == "nt":
         return 'set "NODE_PATH=%s" &&' % nm
     return "NODE_PATH=%s" % nm
+
+
+# W1385：SVG 探针跨 run 缓存注入——把主树热缓存带进干净检出（病根与 fail-closed 语义见模块头）。
+PROBE_CACHE_FILES = ("_svg_probe_cache_graphic.json", "_svg_probe_cache_body.json")
+
+
+def _inject_probe_caches(wt: str, root: str | None = None) -> list:
+    """把主树的探针增量缓存拷进 worktree scripts/output/（缺失即跳过·纯加速零语义改动）。
+
+    返回实际拷贝的文件名列表（供 main 打印与单测断言）。root 参数仅供单测注入，
+    生产路径恒为主工作树 ROOT。
+    """
+    src_root = root if root is not None else ROOT
+    copied = []
+    for name in PROBE_CACHE_FILES:
+        src = os.path.join(src_root, "scripts", "output", name)
+        if not os.path.isfile(src):
+            continue  # 主树无缓存（首次运行/已被清）⇒ 探针全采，等价旧行为
+        dst_dir = os.path.join(wt, "scripts", "output")
+        os.makedirs(dst_dir, exist_ok=True)
+        shutil.copyfile(src, os.path.join(dst_dir, name))
+        copied.append(name)
+    return copied
 
 
 # 推前闸门项（W1287·把「一批 = 一轮 CI」从纪律变机器约束）
@@ -253,6 +288,11 @@ def main() -> int:
         print("建 worktree 失败：%s" % (add.stderr or add.stdout).strip())
         shutil.rmtree(tmp, ignore_errors=True)
         return 2
+
+    # W1385：主树探针热缓存注入（两口径探针在干净检出里不再从零全采）。
+    injected = _inject_probe_caches(wt)
+    if injected:
+        print("缓存注入：%s（W1301 键含页 sha+探针 sha+口径·不匹配探针自动全采）" % "、".join(injected))
 
     results = []
     try:

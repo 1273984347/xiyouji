@@ -71,8 +71,11 @@ def main():
             if st not in private:  # INLINED 副本跳过（共享 CSS 已在源文件扫过）
                 continue
             scan_css(st, rel, fails)
-        # 剔除白名单上下文行后再扫其余文本（内联 JS 等）
-        lines = [ln for ln in rest.splitlines() if not any(h in ln for h in WHITELIST_HINTS)]
+        # 剔除白名单上下文行后再扫其余文本（内联 JS 等）（W1385：嵌套推导式→显式循环·行为不变）
+        lines = []
+        for ln in rest.splitlines():
+            if not any(h in ln for h in WHITELIST_HINTS):
+                lines.append(ln)
         body = "\n".join(lines)
         for pat, desc in BAN:
             for m in pat.finditer(body):

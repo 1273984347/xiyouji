@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """W1266 线 A1 · 渲染级分类与图例复核探针 v3（只读渲染·不改任何页面）。
 
 分类口径（渲染级实证·见 cc.RENDER_RULEBOOK）：
@@ -58,8 +57,12 @@ def _load_prev(path: Path) -> dict:
         # 门禁会读到空值（fail-open）。缺任一必要字段 ⇒ 丢弃、回落全量重扫。
         need = ("page", "sha", "pageVerdict", "verdict", "basis", "legendItems",
                 "visibleLegend", "seriesEvidence", "consoleErrors", "static", "svgKinds")
-        return {r["page"]: r for r in data.get("rows", [])
-                if isinstance(r, dict) and all(k in r for k in need)}
+        # W1385：嵌套推导式→显式循环（guardrails 嵌套推导式判据·行为不变）
+        rows_map = {}
+        for r in data.get("rows", []):
+            if isinstance(r, dict) and all(k in r for k in need):
+                rows_map[r["page"]] = r
+        return rows_map
     except (OSError, ValueError, KeyError, TypeError):
         return {}
 
@@ -103,7 +106,8 @@ def main():
         for rel, sha in pending:
             page = ctx.new_page()
             errors = []
-            page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+            # W1385（B023）：默认参绑定本轮 errors——lambda 闭包不绑循环变量（行为不变）
+            page.on("console", lambda m, errs=errors: errs.append(m.text) if m.type == "error" else None)
             path = ROOT / rel
             url = "file:///" + path.as_posix().replace("\\", "/")
             # W1286：sha 按 LF 归一（见 _page_sha）——W1384 起在 pending 阶段预算。

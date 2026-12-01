@@ -1576,3 +1576,17 @@ E-305
 #### E-323（原文全量·W1333 新增）
 
 - **「改动集」判据只扫工作树 ⇒ 先提交再跑判据时恒空 ⇒ 已提交的新 .py 从未过 lint，CI 首红**（W1333 实证·E-323·跨项目通用·与 E-322 同批两连红）：W1333 首笔 `954a6d50e` push 后六项 workflow 中五项绿、CI 红，失败作业为 `Code Quality (ruff + black)`：`scripts/w1333_a1_crossref.py:92:9 B007 Loop control variable i not used`。取证：本地首轮 pre_push_gate 的 guardrails 曾 PASS（那时 .py 还在工作树），第二轮（提交后 amend 再跑）却显示 `SKIP 本批无 .py 改动`——因为 `pre_push_gate._changed_py()` 走 `batch_closeout._changed_py_files()`（工作树/索引/未跟踪三态并集），而 `check_changed.ps1` 的 `Get-ChangedPyFiles` 同样只取 `git diff --name-only HEAD` + `git ls-files --others`；提交后两者皆空 ⇒ 整步 SKIP（非 PASS）。⇒ 修法（根因）：两层同时并入未推送提交范围——`check_changed.ps1` 追加 `git diff --name-only @{u}...HEAD`；`pre_push_gate._changed_py()` 追加同口径 `.py` 并集去重（`git rev-parse --abbrev-ref --symbolic-full-name @{u}` 取上游，无上游则不加）。修后实测 `_changed_py()` 返回 `['scripts/pre_push_gate.py', 'scripts/w1333_a1_crossref.py']`、`pwsh check_changed.ps1` 结论通过（2 文件、0 阻断）。⇒ 纪律：① 「改动集」类判据须覆盖「工作树 + 索引 + 未跟踪 + 未推送提交」四态；② SKIP 须区分「无可检项」与「取数面漏态」；③ 本批 CI 红只能 forward-fix（新增提交），禁 rerun/force-push。
+
+#### E-324（原文全量·W1385 新增）
+
+- **级联 manifest 落盘后必须立刻自 add——生成器按 git 索引收集，滞留未跟踪态的件会让 INDEX.md「少一件」入库 ⇒ 下一轮 HEAD 检出第 45 槽 C3 幽灵红**（W1385 实证·E-324·跨项目通用·与 E-311「流程闭合」族同族的「链内可见性」族）：
+  - **现象**：HEAD（W1384 提交 `638ecc1a2`）上 ci_sim 与主树第 45 槽同报「C3 文件清单漂移：scripts/output（索引有清单无 `['_cascade_files_W1384.txt']`）」——清单件已入库、`scripts/output/INDEX.md`（第 45 槽逐文件清单面）却没列它；主树与干净检出双红 ⇒ 既有态漂移而非本批引入。
+  - **机制**：gen_folder_docs 的清单口径 = `tf.tracked_in_dir`（**git 索引**）——W896 口径「refresh 先于 add 必漏新件」的镜像面。W1384 批内 manifest 由 cascade 步落盘，但 spec.file_index_rows 的 manifest 行系链后增补 ⇒ 链内 add 步（step 6）不暂存它 ⇒ refresh 步（step 8）的 git 索引里看不到 ⇒ INDEX.md 少一件入库；链后补 spec 行 + 补暂存让 manifest 混进同一笔提交——**gate 之后才进暂存的件逃过链内全部门禁**（post-gate staging 盲区）。
+  - **判据分工自证有效**：「链内绿 / HEAD 红」的分歧正是 ci_sim（干净检出预演·E-310）与 CI 的职责面——红灯抓的是真漂移，不是误报；本批 ci_sim 首跑即命中。
+  - **根修**：batch_closeout `_run_cascade` 在 `--apply` 成功后立即 `git add -- scripts/output/_cascade_files_<批号>.txt`（与 entrymap 步「产物本步自 add」同范式·单写路径无代提风险·manifest 名 = `'_cascade_files_%s.txt' % batch`，batch 自带 W 前缀——首版误写成 `_cascade_files_W%s` 双 W 拼接、isfile 恒 False，单测当场抓出）；行为锁 4 例入 `test_w1385_ci_sim_cache_injection.py`。
+  - **同批连带清偿（11 个 HEAD 既有 pytest 红·main CI「Unit Tests (pytest)」failure 在案）**：
+    ① `test_verify_failclosed` ×8 —— W1370 S-2 把门禁段执行改为显式 `ctx.run` 入口后，测试夹具 `_Ctx` 未跟（无 run 方法 ⇒ 门禁体 AttributeError 落 FAIL 路径，期望 OK/WARN/特定消息的用例全红；期望 FAIL 的用例反而「碰巧绿」——红绿分布恰好暴露了接口断裂）。修 = 夹具补同形 `run` 方法（**动态查找** `subprocess.run`，保住 `_patch_run` 的 monkeypatch 缝合面；不复制生产 `_Ctx` 的 scope 短路/计时层——本测试钉的是门禁体异常语义，不钉调度层）。
+    ② `test_check_public_repo_secrets::test_repo_scan_has_no_red_hits` —— `test_check_path_form.py:52` 的测试样本把完整字面量 `C:/Users/a` 写进**测试自身源码**，被 secrets 扫描器判 `local_path`（同文件 L58 早有「样本拆写防自伤」范式，此样本漏照做）。修 = 同范式拆写（`"C:/" + "Users/a"`，扫描载荷内容不变）。
+    ③ `test_w1141_gate_mount` + `test_check_placeholder_hash_carrier::test_declaration_surfaces_in_sync` —— W1376 往 gates.md「判据变异测试台」节写入的 7 条建议项用 `N. **` 编号形态，混进测试的「编号条目实数」计数正则（`^\d+\. \*\*`：84 真槽 + 7 建议项 = 91 ≠ H1 声明 84）；修 = 建议项改无序 `- **` 形态（内容零改动·计数面归纯·H1 与条目数回到同源 84）+ 顺手修同节字面 `\n\n` 粘连缺陷（第 7 条被塞进第 8 条行内）。「编号列表」形态在共享文档里是**计数契约的语法**——非注册表内容禁用该形态。
+    ④ `docs/00-导读/文档规范.md`「现役 89 段」→ 90（verify 实数·N2 WARN 同源面）。
+  - ⇒ **纪律**：① cascade manifest 自 add 后才允许链内 refresh 跑；② spec.file_index_rows 收官链开跑前定稿，链后增补 = 该件对链内扫描器不存在；③ 「链内绿 / HEAD 红」分歧先查「产物是否在 gate 之后才进暂存」；④ pre_push_gate 的 pytest 面 = `pytest tests -q`（全树），跳跑它 = 把 required check 的债推给 CI——W1385 实证长期跳跑积成 11 红、main required check failure。

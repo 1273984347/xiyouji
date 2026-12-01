@@ -192,3 +192,4 @@
 + W1382 公共层覆盖率棘轮规格 2 条，历史高频门禁全覆盖收官·无 workflow 结构改动）。
 + W1383 变异测试台接入收官链，38 条规格每批自动执行·无 workflow 结构改动）。
 + W1384 渲染复核加页级 sha 增量缓存，收官链耗时降 62%·无 workflow 结构改动）。
++ W1385 ci_sim 缓存注入与 cascade manifest 自 add 根修，清偿 main CI pytest 既有红·无 workflow 结构改动）。

@@ -91,7 +91,11 @@ def _clean_title(t, name):
 
 def hit_at(expect, top_files, n):
     """top-N 命中判定：gold 组内任一子串命中 top_files 前 n 个（纯函数·单测覆盖）。"""
-    return any(any(e in f for e in expect) for f in top_files[:n])
+    # W1385：嵌套推导式→显式循环（guardrails 嵌套推导式判据·行为不变）
+    for f in top_files[:n]:
+        if any(e in f for e in expect):
+            return True
+    return False
 
 
 def load_pages(site_data=SITE_DATA):
@@ -132,9 +136,13 @@ def build_or_load(model, pages, rebuild=False):
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     np.save(CACHE_VEC, vecs)
     with open(CACHE_IDX, "w", encoding="utf-8") as f:
+        # W1385：嵌套推导式→显式循环（guardrails 嵌套推导式判据·行为不变）
+        page_rows = []
+        for p in pages:
+            page_rows.append({k: p[k] for k in ("file", "title", "desc")})
         json.dump({"model": EMBED_MODEL, "dim": int(vecs.shape[1]),
                    "fingerprint": fp,
-                   "pages": [{k: p[k] for k in ("file", "title", "desc")} for p in pages]},
+                   "pages": page_rows},
                   f, ensure_ascii=False)
     return vecs
 

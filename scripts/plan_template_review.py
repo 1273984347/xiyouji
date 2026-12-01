@@ -161,8 +161,11 @@ def detect_kind(text, name):
     heads = re.findall(r'^#{1,4}\s*(.+)$', text, re.M)
     # 报告半边只看「章节标题」不看正文提及——纯计划件常在自检表/证据列里提到「验收证据」「经验沉淀」，
     # 那是引用不是章节（实证：执行前计划-T03 正文出现「经验沉淀」6 次但无该章节）。
-    report_head = [h for h in heads
-                   if any(k in h for k in ('验收证据', '可行性自评', '经验沉淀', '风险与偏差'))]
+    # W1385：嵌套推导式→显式循环（guardrails 嵌套推导式判据·行为不变）
+    report_head = []
+    for h in heads:
+        if any(k in h for k in ('验收证据', '可行性自评', '经验沉淀', '风险与偏差')):
+            report_head.append(h)
     has_plan = ('执行前计划' in name
                 or re.search(r'^#{1,4}\s*5\.[1-9]', text, re.M) is not None
                 or '任务标识' in text)
