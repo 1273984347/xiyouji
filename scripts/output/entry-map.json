@@ -6,8 +6,8 @@
   "ci": 27,
   "hook": 0,
   "make": 12,
-  "script": 58,
-  "test": 42,
+  "script": 59,
+  "test": 41,
   "doc": 4,
   "none": 29
  },
@@ -459,7 +459,8 @@
     "tests/unit/test_w1124_closeout_rebuild.py",
     "tests/unit/test_w1151_closeout_add_chunk.py",
     "tests/unit/test_w1230_execution_faces.py",
-    "tests/unit/test_w1375_entrymap_step.py"
+    "tests/unit/test_w1375_entrymap_step.py",
+    "tests/unit/test_w1383_mutation_step.py"
    ],
    "weak_refs": [
     "check_script_coverage.py",
@@ -3173,6 +3174,7 @@
     "batch_closeout.py",
     "check_folder_docs.py",
     "gen_tools_inventory.py",
+    "mutation_lab.py",
     "verify_delivery.py"
    ],
    "make": [],
@@ -3793,17 +3795,21 @@
   },
   {
    "script": "scripts/mutation_lab.py",
-   "cat": "test",
+   "cat": "script",
    "gate_slots": 0,
    "ci": [],
    "hook": [],
-   "by_script": [],
+   "by_script": [
+    "batch_closeout.py"
+   ],
    "make": [],
    "tests": [
     "tests/unit/test_mutation_lab.py",
     "tests/unit/test_mutation_specs.py"
    ],
-   "weak_refs": [],
+   "weak_refs": [
+    "batch_closeout.py"
+   ],
    "docs": [
     "docs/00-导读/W批次编号对账表.md",
     "docs/agent/gates.md"

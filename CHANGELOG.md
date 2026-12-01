@@ -1,3 +1,16 @@
+### W1383（2026-12-01）：变异测试台接入收官链
+
+**本批要点**（W1383 变异规格自动执行批）：
+
+> **来源**：用户指令「把变异测试台接入收官链」——此前 38 条规格只写在 JSON 里、靠人记得手跑，本批让收官链每批自动执行。
+> - **新增 `mutation` 步**（位置：`regsurface` 之后、`csp` 之前）：自建 `../xiyouji-mut-check` worktree → 调 `mutation_lab --prepare` 建基线 → `--apply` 跑全量 → `finally` 清理副本。不破坏 `order[-3:-1]==['csp','cspcheck']` 顺序锁；不写主树文件；`--skip-gate` 时不跳过（本链功能步骤）。
+> - **职责边界（治本，非绕过）**：收官链有「禁用 `git add -A`」的源码级锁（防代提他方件），而副本是独立临时仓库、全量暂存无代提风险。把副本基线准备内聚到测试台的 `--prepare` 子命令，收官链只管建副本与清理——而不是在收官链里绕过锁。
+> - **测试台两处加固**：① `--prepare` 子命令（refresh + 全量暂存 + 基线提交）；② **`ran=0` 判失败**（rc=2）——此前规格全被跳过（gate_missing/target_missing）时 `bad=0`、rc=0，空跑冒充全过，与 `expect_marker` 同族的假绿。
+> - **真跑抓到单测掩盖的 bug**：`cmd_prepare` 初版写 `rc, out = subprocess.run(...)`（CompletedProcess 不可解包）——fake_run 的单测全绿，端到端真跑立即 TypeError。修复后真跑 `ran=38 bad=0`、副本自清理；CLI 冒烟 `--prepare` 通过。新增源码级锁 `test_prepare_has_no_completedprocess_unpack` 防复发。
+> - **成本（如实登记）**：约 **95 秒/批**（建副本 14s + 全量规格 71s + 清理），收官链总时长从约 10 分钟增至约 11.5 分钟，换掉「人记得手跑否则规格腐烂」。
+> - **验证**：`_run_mutation()` 端到端真跑 `ran=38 bad=0`；46 例收官链测试无回归（含既有顺序锁）；变异相关 17 passed；gates.md 订正过期段落（json_copies/public_layer_coverage 的旧阻断陈述）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/batch_closeout.py、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1383.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1383_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1383_mutation_step.py。
+
 ### W1382（2026-12-01）：公共层覆盖率棘轮规格
 
 **本批要点**（W1382 棘轮规格收官批）：
@@ -853,25 +866,6 @@
 > - **文件**：见 file-index W1320 段。
 >
 > - **状态**：对账完成（6 结 1 常设）；判据/阈值零变更；单笔提交（文件数远小于 #7 上限）。
-### W1319（2026-11-25）：CSS 源瘦身（零消费规则与死声明清零·共享基线块余量 48→3,277 B）+ DESIGN Hero 规格更正
-
-> **来源**：W1318 收官登记「#2b 余量仅 48 B ⇒ 下一批须二选一：CSS 源瘦身（推荐）或由用户裁决机制线校准」；用户 2026-11-25 指令「好的，执行吧」= 批准做 CSS 源瘦身（不动机制线·不新增豁免·不调阈值）。
->
-> - **取证（零消费判定）**：对 875 个 site HTML（剔除共享 `<style>` 块后只看标记面）+ 26 个 site JS + scripts/ 生成器全扫，按「选择器内任一 class/id 记号词边界零命中且无同义选择器可匹配」判零消费。命中 16 条规则（1,576 B 源）：`.text-mono` / `.text-xs` / `.text-faint` / `.text-accent`、`.badge-{accent,blue,gold,green}`、`.link-ink`(含 :hover)、`.btn-primary`(含 :hover)、`.series-shape`、`text.heat-value`、`svg .label-strong`、`text.value-label`(含 `.is-strong`)；另检出跨文件完全重复块（tokens.css 与 system.css 各一份 W1261 暗色序列映射 8 条）、同选择器后段覆盖的死声明（`.hero` 双层、`.chart-tooltip` 首块、`svg text` font-family）、同一选择器表内重复项 2 处。
->
-> - **修法（只删已证无消费者的字节·判据零放宽）**：① 16 条零消费规则删除；② hero 双层合单——tokens 覆写层（`.hero` / `.hero::after`）与 system 基础层删除，定义收敛到 system.css W1261 节单处（position/overflow 并入，逐属性与旧级联终值等值）；③ `.chart-tooltip` 首块 6 条被后块 100% 覆盖的死声明删除（布局/动效位保留）；④ `svg text` 的 font-family 死声明、tick-text 选择器表重复项、system 侧 W1261 暗色映射重复块删除；⑤ `.value-label` 死选择器与 `.is-strong` 死规则删除（`.data-label` 有效选择器保留）。机制线、阈值、白名单、压缩算法均未改。
->
-> - **结果**：共享基线块 57,296 → **54,067 B**（52.80 KiB·机制线 57,344 B·余量 48 B → **3,277 B**）；637 页重同步；check_inlined_css 内联 634 页 min 54,041 B（≥20,000）；check_structure 873 文件 / 1966 style 块括号平衡通过；抽样渲染（dukou-engine / reader ch001 / dashboard / en-dashboard）零 console error，`.hero` / `.chart-tooltip` / `svg text` 计算样式与旧级联同值。
->
-> - **文档同步**：DESIGN.md §3.3 Hero 规格由「135deg 三色渐变 + 径向光晕」更正为现役「玄墨纯色 + 水墨山形图·无光晕」（旧文与 W334/W1261 已落地事实相反，且其描述的空 `::after` 规则本批删除）；§4A.8 现役实测重算（内联 637 页 / 三口径字节 / 共享块 54,067 B·余量 3,277 B）。
->
-> - **零消费证据边界**：`.btn-primary` / `.badge-*` 仅出现在 v2/v3 方案报告与样板 BRIEF（历史规格），现役 875 页标记面 0 消费；如后续迁移需要按 DESIGN 重新新增，不以保留死规则代替。
->
-> - **验证**：pytest 全量见收官链；verify_delivery 全量见收官链；容量 #2b 0 越线（#7 仅未提交暂态，两笔提交后清零）。
->
-> - **文件**：见 file-index W1319 段（site/reader 634 件按目录分组登记）。
->
-> - **状态**：容量 #2b 余量 48 B → 3,277 B；判据/机制线/白名单零变更；两笔提交（457 + 210 件）绕 #7 <500。
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -879,7 +873,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1382），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1383），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

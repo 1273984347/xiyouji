@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T23:50:57.506Z",
+ "generated_at": "2026-12-01T00:19:11.291Z",
  "threshold": 3,
  "scope": "data,en",
  "bg_mode": "body",
@@ -187,7 +187,7 @@
   "en/underworld-power-network.html": "160c712becf8",
   "en/visual-art.html": "3b0eb2768bbe",
   "en/workplace.html": "697bb1b73c40",
-  "data/cross-time-danmaku.html": "9649d4b0ab50"
+  "data/cross-time-danmaku.html": "268afcf40588"
  },
  "by_page": {}
 }

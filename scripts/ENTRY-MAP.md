@@ -15,8 +15,8 @@
 | CI 独立 | 27 | 由 .github/workflows 调用、未挂门禁，push 时在 CI 执行 |
 | 钩子 | 0 | 由 git 钩子调用、且未挂门禁 |
 | Makefile 目标 | 12 | 无门禁/CI/钩子入口，由 Makefile 目标触发（人工 `make <目标>`） |
-| 脚本互调 | 58 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
-| 单测覆盖 | 42 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
+| 脚本互调 | 59 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
+| 单测覆盖 | 41 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
 | 文档指令 | 4 | 只在文档里出现，靠文档中的命令人工触发 |
 | 无入口 | 29 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
 
@@ -163,7 +163,7 @@
 | `scripts/pre_push_gate.py` | make `gate` |
 | `scripts/release.py` | make `release` |
 
-## 脚本互调（58）
+## 脚本互调（59）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -199,7 +199,7 @@
 | `scripts/export_design_tokens.py` | `check_chart_colorblind.py`、`check_design_doc_drift.py` |
 | `scripts/fetch_gate_stats.py` | `stat_event_probe.py` |
 | `scripts/gen_dataset_index.py` | `check_dataset_manifest.py` |
-| `scripts/gen_folder_docs.py` | `agent_start.py`、`batch_closeout.py`（另 3 处） |
+| `scripts/gen_folder_docs.py` | `agent_start.py`、`batch_closeout.py`（另 4 处） |
 | `scripts/gen_rss.py` | `check_reader_rss_fresh.py` |
 | `scripts/gen_sitemap.py` | `agent_start.py`、`new_page.py` |
 | `scripts/gen_tools_inventory.py` | `gen_folder_docs.py` |
@@ -210,6 +210,7 @@
 | `scripts/interaction_state_probe.py` | `interaction_components.py` |
 | `scripts/judge_gate.py` | `fetch_gate_stats.py` |
 | `scripts/mobile_viewport_probe.py` | `agent_start.py`、`check_mobile_viewport.py` |
+| `scripts/mutation_lab.py` | `batch_closeout.py` |
 | `scripts/package_analysis_sync.py` | `ci_sim.py` |
 | `scripts/plan_template_review.py` | `check_plan_template.py` |
 | `scripts/preflight_check.py` | `archive_ledger_rows.py`、`check_doc_size_budget.py`（另 1 处） |
@@ -226,7 +227,7 @@
 | `scripts/w1167_badge_inject.py` | `agent_start.py`、`check_data_badge_coverage.py`（另 1 处） |
 | `scripts/w1167_nav_inject.py` | `agent_start.py`、`check_nav_parity.py`（另 2 处） |
 
-## 单测覆盖（42）
+## 单测覆盖（41）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -256,7 +257,6 @@
 | `scripts/history_grep.py` | `tests/unit/test_history_grep.py` |
 | `scripts/ime_scroll_probe.py` | `tests/unit/test_w1134_interaction_probes.py` |
 | `scripts/j1_name_audit.py` | `tests/unit/test_w1230_execution_faces.py`、`tests/unit/test_w851_j1_name_audit.py` |
-| `scripts/mutation_lab.py` | `tests/unit/test_mutation_lab.py`、`tests/unit/test_mutation_specs.py` |
 | `scripts/new_page.py` | `tests/unit/test_new_page.py` |
 | `scripts/obs_sample.py` | `tests/unit/test_obs_sample.py`、`tests/unit/test_w1230_execution_faces.py` |
 | `scripts/perf_optimize.py` | `tests/unit/test_perf_optimize.py`、`tests/unit/test_w1230_execution_faces.py` |

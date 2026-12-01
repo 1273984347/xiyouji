@@ -142,6 +142,37 @@ def _inside(child, parent):
     return c == p or c.startswith(p + os.sep)
 
 
+def cmd_prepare(wt):
+    """为变异测试准备副本基线（W1383）：刷新目录文档 → 全量暂存 → 提交基线提交。
+
+    为什么放在测试台而不是收官链：收官链有「禁用 git add -A」的源码级锁（防代提他方件），
+    而副本是独立临时仓库、全量暂存没有代提风险。把副本生命周期内聚到测试台，
+    收官链只负责建 worktree 与清理，职责边界清晰。
+
+    前置：调用方已建好 git worktree；本函数只在该目录内操作，绝不碰主树。
+    """
+    if not wt or not os.path.isdir(wt):
+        print("FAIL --prepare 需要已存在的副本目录")
+        return 2
+    root_real = os.path.realpath(ROOT)
+    wt_real = os.path.realpath(wt)
+    if wt_real == root_real or _inside(root_real, wt_real):
+        print("REFUSED --prepare 指向主工作树或其祖先")
+        return 2
+    r = subprocess.run([sys.executable, os.path.join(wt, "scripts", "gen_folder_docs.py"), "--refresh"],
+                       cwd=wt, capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=600)
+    if r.returncode != 0:
+        print("FAIL 副本基线刷新失败：" + (r.stdout + r.stderr).strip()[-300:])
+        return 1
+    for args in (["git", "add", "-A"], ["git", "commit", "-qm", "baseline: mutation check"]):
+        r = subprocess.run(args, cwd=wt, capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=120)
+        if r.returncode != 0:
+            print("FAIL 副本基线命令失败 %s :: %s" % (args, (r.stdout + r.stderr).strip()[-300:]))
+            return 1
+    print("OK 副本基线就绪：%s" % wt)
+    return 0
+
+
 def cmd_apply(wt, only, spec_path):
     """在**非主工作树**里注入变异 → 跑门禁 → 无论成败都还原原文件。
 
@@ -278,7 +309,9 @@ def cmd_apply(wt, only, spec_path):
         print(json.dumps(x, ensure_ascii=False))
     bad = [x for x in results if x.get("status") != "ok"]
     print("ran=%d bad=%d" % (len(results), len(bad)))
-    return 0 if not bad else 1
+    # W1383：ran=0 也算失败——规格全被跳过（gate_missing/target_missing）时 bad=0，
+    # 空跑不能冒充「全部通过」（防假绿，与 expect_marker 同族纪律）。
+    return 0 if results and not bad else 1
 
 
 def main() -> int:
@@ -287,10 +320,13 @@ def main() -> int:
     ap.add_argument("--plan", action="store_true")
     ap.add_argument("--script", default="")
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--prepare", default="", help="准备副本基线（内部用·收官链调用）")
     ap.add_argument("--worktree", default="")
     ap.add_argument("--only", default="")
     ap.add_argument("--spec", default=SPEC, help="变异规格文件（缺省 .workbuddy/pending/mutations.json）")
     args = ap.parse_args()
+    if args.prepare:
+        return cmd_prepare(args.prepare)
     if args.apply:
         return cmd_apply(args.worktree, args.only, args.spec)
     if args.plan:

@@ -354,12 +354,14 @@ cd ../xiyouji && py -3 scripts/mutation_lab.py --apply --worktree ../xiyouji-mut
 6. **判红的语义要对**：`check_commit_scope` 有「按文件集反查 spec」的兜底 ⇒ 暂存既有文件不会判红，必须造出**任何 spec 都不包含**的新文件才验得到（W1378 实测踩过）。
 8. **判据注册面决定注入面**：`check_json_copies` 全量跑报 158 条「内容漂移」（实为 CRLF/LF 行尾差异），但 verify 注册的是 `--closure-only`（只判闭合性）⇒ 规格必须对齐真实调用实参，不带该参数会验错判据（W1381）。同一脚本的不同模式可能是完全不同的门禁面。\n\n7. **浏览器门禁要带 `node_deps: true` + `timeout`**：playwright 装在**主库** `scripts/node_modules/`（被 gitignore 排除），git worktree 副本不含 ⇒ 不拷依赖会让门禁崩溃、被误记「判红成功」（W1380 实测：上一批用 `NODE_PATH=/d/xiyouji/node_modules` 指错路径，真正在 `scripts/node_modules/`）。`node_deps` 从主库拷 playwright 两包（19MB）进副本，幂等；`timeout` 浏览器全扫可调大（MUT-034 用 900s）。
 
+**收官链自动执行（W1383）**：`batch_closeout.py` 新增 `mutation` 步（排 `regsurface` 之后、`csp` 之前，不破坏 `order[-3:-1]==['csp','cspcheck']` 锁）——自动建 `../xiyouji-mut-check` 副本 → `mutation_lab --prepare` 建基线 → `--apply` 跑全量 → `finally` 清理副本。fail-closed：副本已存在 / 基线失败 / apply 非 0 即中止整链；测试台 `ran=0` 也返回 rc=2（空跑不冒充全过）。**代价**：实测约 95 秒/批（副本 14s + 全量 71s + 清理），`--skip-gate` 时不跳过（本链功能步骤）。
+
 **防腐烂**：`tests/unit/test_mutation_specs.py` 会核每条规格的 `script` / `target` / `find` 是否仍与仓库实况相符；改判据文本或改被改文件后规格失配即测红，逼着同步更新，而不是静默跳过。
 
 **历史 FAIL 频次 > 0 的门禁已全部覆盖**（W1382 收官）。剩余 81 个频次 0 的门禁仍是未验证的 oracle，但无历史证据指向它们——按「改到哪块补哪条」增量处理，不专门刷。频次清单（含逐条阻断原因）见 `.workbuddy/reports/mutation-backlog-2026-12-01.md`（不进 `docs/`，避免与批次门禁耦合）。
 
 **已解除的原阻断**：`check_json_copies` 按注册实参 `--closure-only` 验闭合性（W1381），`check_public_layer_coverage` 用单页 40 新 class 破棘轮（W1382，原判「必须批量改页」是错的）。
 
-**本环境不可验的三类**（如数记录，勿硬配假规格）：`check_json_copies` 需连同 `scripts/output/data`（135 件真值原件）一起带进副本；`check_public_layer_coverage` 是棘轮下限（11.8%），单点注入改不动到阈值以下；`check_content_consistency` 副本基线 88 条新增（需先重生成基准）。
+**原「本环境不可验」三类已全部解除**：`check_json_copies` 按注册实参 `--closure-only` 验闭合性（W1381）；`check_public_layer_coverage` 用单页 40 新 class 破棘轮（W1382）；两浏览器门禁用 `node_deps` 自动补 playwright（W1380）。
 
 **一条实测结论（省掉一层机制）**：原以为 `check_plan_template` 需要「在副本里提交」能力才能验证，实测它的**目录卫生判据**（0 字节 / 无 `.md` 扩展名）直接扫目录 ⇒ 用 `create_file` 造一个 0 字节计划件即可判红（MUT-030）。同类：`check_frontmatter` 走基线清单而非 git diff（MUT-031）。⇒ 这两条都不需要提交能力，故未引入该机制（避免造用不上的代码）。
