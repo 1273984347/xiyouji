@@ -151,11 +151,16 @@ def test_refresh_surface_warnings_detects_missing():
     assert bc_cascade.refresh_surface_warnings({}) == list(items)
 
 
-def test_last_batch_spec_satisfies_check():
-    """回归锚：上一批真实 spec 必须零告警（防清单比现实更严 ⇒ 每批都噪音）。"""
-    spec_path = ROOT / "scripts" / "output" / "_w1390_spec.json"
+def test_introducing_batch_spec_satisfies_check():
+    """回归锚：**引入本判据的那一批**（W1391）的 spec 必须 8/8 齐备。
+
+    为什么锚 W1391 而不是「上一批」：W1390 是纯文档批，本批实测它确实没碰
+    pytest.ini / 系统架构方案v2 / 朱砂缓存——用「上一批必 8/8」当锚，等于把
+    「每批都改纪元面」写进判据（假设），首批就误红。
+    """
+    spec_path = ROOT / "scripts" / "output" / "_w1391_spec.json"
     if not spec_path.is_file():
-        pytest.skip("W1390 spec 已不在（历史产物清理）")
+        pytest.skip("W1391 spec 已不在（历史产物清理）")
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     assert bc_cascade.refresh_surface_warnings(spec) == []
 
