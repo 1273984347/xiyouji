@@ -1269,3 +1269,5 @@
 | W1332 | 暗色对比度专项：夜读态探针 243 页 + 深底浅字根修 + 公共层 summary/--shadow-2 + L-13～L-15 闭合 | 6a6f9ca75 | —（待回填） | **已收官**（首笔回填 6a6f9ca75） | 主会话 2026-11-26（W1332） | — | 本会话（W1332） | — |
 - 2026-12-02（修剪迁入 1 行·W1333-W1333·号序切分）
 | W1333 | A1 逐回交叉引用（100 回 0 死链）+ reader 阅读体验（首个折叠 open）+ A5 两篇提质 | 954a6d50e | —（待回填） | **已收官**（首笔回填 954a6d50e） | 主会话 2026-11-26（W1333） | — | 本会话（W1333） | — |
+- 2026-12-02（修剪迁入 1 行·W1334-W1334·号序切分）
+| W1334 | 可观测性接入决策（方案 D：本地零依赖 trace，排除 Langfuse/OTel 自建）+ usage 前置（stream_options 承接 + 跨轮累计 + 结构化日志） | 8eafa3c1c | W1334（2026-11-27） | **已收官**（首笔回填 8eafa3c1c·同车安置他批遗留暂存件 4 件已在 CHANGELOG W1334 段披露） | 主会话 2026-11-27（W1334） | — | 本会话（W1334） | xiyouji-agent-web/server/engine/openai-compat.ts, xiyouji-agent-web/server/engine/types.ts, xiyouji-agent-web/server/engine/agent-loop.ts, xiyouji-agent-web/server/engine/openai-compat.test.ts, xiyouji-agent-web/server/chat.ts, xiyouji-agent-web/package.json, docs/11-方案报告/设计与架构方案/可观测性接入选型与决策-2026-11-27.md, docs/11-方案报告/README.md, CHANGELOG.md, HANDOVER.md |

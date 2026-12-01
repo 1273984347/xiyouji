@@ -1,3 +1,16 @@
+### W1394（2026-12-02）：tar 跨 major 升版批
+
+**本批要点**（W1394 tar 跨 major 升版批）：
+
+> **来源**：W1393 收官后 dependabot 余 2 条 high —— `tar 7.5.22`（`xiyouji-desktop` 与 `xiyouji-agent-web`，均 dev 依赖）。查证 GHSA-25mm-r35j-6hgm 的 **唯一补丁版本 = 8.0.0（跨 major）**，7.5.23/24 均不算修复；用户裁决「都做了」。
+> - **修法**：两树 `package.json` 的 `overrides` 各加 `"tar": "^8.0.4"`（不是直接依赖——tar 是 `app-builder-lib` / `node-gyp` / `cmake-js` 的传递依赖，ranges 均 `^7.5.x`，只有 override 能拉过 major）；用 **CI 同版本 npm 10** 重装生成锁。
+> - **兼容性证据（这是跨 major 的唯一风险面）**：desktop `npm test` 33/33；agent-web `test:server` 163 pass / 4 skipped 且 `npm run build` 成功；**desktop `npm run pack:dir` 打包成功**（`dist/win-unpacked/取经录.exe` 246MB·electron-builder 26.15.3 解包链未受 tar 8 影响）。
+> - **判据（全绿）**：两树 `npm audit` = 0、`npm ci`（npm 10）通过；`tests/unit/test_w1392_dep_security.py` 的受影响区间锁**扩到四树**并纳入 `tar >=7.5.22 <8.0.0`（回退即红），区间判定自证补 7.5.24 必中 / 8.0.4 必不中两例。
+> - **环境附记**：本机 electron 下载首跑因 TLS 中间证书失败（`unable to verify the first certificate`），以 `NODE_OPTIONS=--use-system-ca` 重跑通过——属本机 CA 链问题，与依赖改动无关，不入仓。
+> - **验证（全绿）**：pytest 2095 passed（tests 全树·4 skipped）；级联/门禁面照常。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：.github/workflows/README.md、.github/workflows/ci.yml、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1394.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1394_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1392_dep_security.py、xiyouji-agent-web/package-lock.json、xiyouji-agent-web/package.json、xiyouji-desktop/package-lock.json、xiyouji-desktop/package.json
+
 ### W1393（2026-12-02）：CI 债 forward-fix 批
 
 **本批要点**（W1393 CI 债 forward-fix 批）：
@@ -815,19 +828,6 @@
 > - **文件**：见 file-index W1331 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1330（2026-11-26）：V1 交互二期
-
-> **来源**：用户 2026-11-26 指令「按新纪律继续处理下一批」——V1 dashboard 交互二期。
-> - **搜索深链**：看板状态扩为 `#cat=…&q=…`（activateCategory + syncHash + readHashState + applyHashState），搜索输入防抖后同步地址，hashchange 可回退/分享；file:// 禁 replaceState 时 try/catch 静默降级。
-> - **键盘**：按 `/` 聚焦专题搜索（INPUT/TEXTAREA/contentEditable 内不劫持）；Esc 清空与方向键选择沿用。
-> - **最近浏览**：新增 site/static/js/recent.js 并注入 90 个 site/data 内容页（MARK 幂等）；写 localStorage `xy-recent-pages`（最多 5 条·去重置顶·仅 data/*.html 形态）；看板渲染 chips，空列表隐藏；隐私模式/配额满静默。标题取「副段」（站点名段跳过），避免工具页只剩「详解西游记」。
-> - **回到顶部**：滚动 600px 后出现 44px 圆形按钮，reduced-motion 下瞬时跳转，滚动监听 passive。
-> - **根修**：初版在 allCardsIndex/resultsBox 定义前调用 applyHashState ⇒ 浏览器实测 TDZ ReferenceError（搜索/键盘全链失效）⇒ 初始化顺序改为末尾执行，复测 console 0 error。
-> - **机器判据**：单测 7 例（90 页各引用恰一次 / 看板不载 recent.js / 交互 token 在位 / 注入幂等 / 缺 body fail-closed）+ 注入器 --check。
-> - **验证**：浏览器实测四项（最近浏览命中内容页、#q=妖怪 3 卡、/ 聚焦 topic-search、回顶 scrollY=0）；375 探针 dashboard 0 FAIL / 0 裁切；CSP 916 哈希零漂移；check_structure 873 文件通过。
-> - **文件**：见 file-index W1330 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -835,7 +835,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1393），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1394），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

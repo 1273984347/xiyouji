@@ -26,10 +26,13 @@ AFFECTED_RANGES = {
     "minimatch": [">=7.4.0 <=11.0.7"],              # ReDoS / escape / 全局缓存内存耗尽（三区间并集）
     "glob": [">=13.0.5 <=14.0.5"],                  # ignore 模式缺 braceExpandMax 上限
     "ws": [">=8.0.0 <8.23.0"],                      # pong 无界内存耗尽
+    # W1394：tar 的唯一补丁版本是 8.0.0（跨 major）；7.5.2x 全区间受影响
+    "tar": [">=7.5.22 <8.0.0"],
 }
 LOCKS = [
     "scripts/package-lock.json",
     "xiyouji-desktop/package-lock.json",
+    "xiyouji-agent-web/package-lock.json",
     "scripts/lighthouse/package-lock.json",
 ]
 
@@ -77,6 +80,8 @@ def test_range_check_self_proves():
     assert _in_range("3.1.5", ">=7.4.0 <=11.0.7") is False   # 老 major 不在受影响面
     assert _in_range("8.22.0", ">=8.0.0 <8.23.0") is True
     assert _in_range("8.23.1", ">=8.0.0 <8.23.0") is False
+    assert _in_range("7.5.24", ">=7.5.22 <8.0.0") is True    # 7.5.2x 全区间受影响（唯一补丁=8.0.0）
+    assert _in_range("8.0.4", ">=7.5.22 <8.0.0") is False
 
 
 def test_prepare_allows_empty_baseline(tmp_path):

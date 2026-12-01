@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1330（2026-11-26）：V1 交互二期
+
+> **来源**：用户 2026-11-26 指令「按新纪律继续处理下一批」——V1 dashboard 交互二期。
+> - **搜索深链**：看板状态扩为 `#cat=…&q=…`（activateCategory + syncHash + readHashState + applyHashState），搜索输入防抖后同步地址，hashchange 可回退/分享；file:// 禁 replaceState 时 try/catch 静默降级。
+> - **键盘**：按 `/` 聚焦专题搜索（INPUT/TEXTAREA/contentEditable 内不劫持）；Esc 清空与方向键选择沿用。
+> - **最近浏览**：新增 site/static/js/recent.js 并注入 90 个 site/data 内容页（MARK 幂等）；写 localStorage `xy-recent-pages`（最多 5 条·去重置顶·仅 data/*.html 形态）；看板渲染 chips，空列表隐藏；隐私模式/配额满静默。标题取「副段」（站点名段跳过），避免工具页只剩「详解西游记」。
+> - **回到顶部**：滚动 600px 后出现 44px 圆形按钮，reduced-motion 下瞬时跳转，滚动监听 passive。
+> - **根修**：初版在 allCardsIndex/resultsBox 定义前调用 applyHashState ⇒ 浏览器实测 TDZ ReferenceError（搜索/键盘全链失效）⇒ 初始化顺序改为末尾执行，复测 console 0 error。
+> - **机器判据**：单测 7 例（90 页各引用恰一次 / 看板不载 recent.js / 交互 token 在位 / 注入幂等 / 缺 body fail-closed）+ 注入器 --check。
+> - **验证**：浏览器实测四项（最近浏览命中内容页、#q=妖怪 3 卡、/ 聚焦 topic-search、回顶 scrollY=0）；375 探针 dashboard 0 FAIL / 0 裁切；CSP 916 哈希零漂移；check_structure 873 文件通过。
+> - **文件**：见 file-index W1330 段。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+
 ### W1329（2026-11-26）：V4 移动端回归与裁切根修
 
 > **来源**：用户 2026-11-26 指令「按新纪律继续处理下一批」——V4 移动端回归（375/320 全量复跑）。
