@@ -78,11 +78,25 @@ def is_text_path(path: str) -> bool:
 
 
 def _git_bytes(root: str, *args: str) -> bytes:
-    return subprocess.run(
+    """执行 git 并返回 stdout；**rc≠0 一律抛 RuntimeError**（W1391·fail-closed）。
+
+    病根（W1390 方案实证·E-145 同族）：原实现 `check=False` 且不核 rc ⇒ git 本体故障
+    （rc=129 未知选项 / 索引损坏）时 stdout=b"" ⇒ `index_entries` 空切分返回 []
+    ⇒ 判据得出「0 违例」**假 PASS**——判据自己瞎了却照常亮绿，是本仓最危险的红。
+    修法：rc≠0 直接抛，由 `run_gate` 的 RuntimeError 分支判红（rc=2·fail-closed）；
+    正常仓 rc=0 路径逐字节不变。`index_entries` 不包 try/except（异常须直达判据顶层）。
+    """
+    proc = subprocess.run(
         ["git", "-C", root, *args],
         capture_output=True,
         check=False,
-    ).stdout
+    )
+    if proc.returncode != 0:
+        err = (proc.stderr or b"")[:200].decode("utf-8", errors="replace").strip()
+        raise RuntimeError(
+            "git %s 失败 rc=%d: %s" % (args[0] if args else "<none>", proc.returncode, err)
+        )
+    return proc.stdout
 
 
 def index_entries(root: str) -> list[tuple[str, str]]:

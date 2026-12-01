@@ -46,6 +46,12 @@ THRESHOLDS = {"days": 3, "batches": 30, "commits": 80, "exemptions_stale_days": 
 
 # W1051 新增：目录面（复盘报告落盘目录）——独立于登记面的第二证据源
 REVIEW_DIR = os.path.join("docs", "11-方案报告", "工作复盘与优化分析报告")
+# W1391：目录面**双址**。病根（W1391 开工实证）：复盘系列曾整体迁档（W1390 把现役家并入
+#   `archive/docs/复盘报告/`），而本常量仍指旧址 ⇒ 目录面看不到最新一篇（2026-12-01）⇒
+#   触发器每批都报「距上篇复盘 4 天」并在 2× 阈值（6 天/60 批/160 提交）时**硬拦假阻塞**（W1164）。
+#   修法：两址并扫、取最新（登记面/目录面双源 thereafter 仍由 pick_latest_review 合并）。
+REVIEW_DIR_ARCHIVE = os.path.join("archive", "docs", "复盘报告")
+REVIEW_DIRS = (REVIEW_DIR, REVIEW_DIR_ARCHIVE)
 # W1051 新增：段正文「认领复盘批角色」标记（信号 C）——带否定词前瞻，
 #   「本批不认领复盘批角色」不命中；允许「认领**复盘批**角色」的加粗标记形态。
 RE_REVIEW_BODY = re.compile(
@@ -74,10 +80,15 @@ def is_review_segment(title, body):
                                      **复盘批**角色」⇒ 原口径漏认 ⇒ 触发器误报
 
     信号 C 带否定词前瞻（不/未/非/勿 + 认领）⇒ 「本批不认领复盘批角色」不命中。
+    信号 D 段标题含「复盘报告」   —— W1390 实证形态：段的实质是「复盘报告入库」，
+                                    但标题未用「工作复盘」四字也未写「复盘批」⇒ 登记面漏认
+                                    （目录面双址兜住了结论，登记面却持续报不一致）。
     """
     if "工作复盘" in title:
         return True
     if "复盘批" in title:
+        return True
+    if "复盘报告" in title:
         return True
     return bool(RE_REVIEW_BODY.search(body))
 
@@ -94,36 +105,39 @@ def find_last_review(changelog_text):
 
 
 def find_last_review_by_dir(root=None):
-    """目录面：复盘报告落盘目录下最新报告 → (w, date, title, source)；无则 None。
+    """目录面：复盘报告落盘目录（**双址**）下最新报告 → (w, date, title, source)；无则 None。
 
     独立证据面：复盘**报告文件真的落盘**这件事本身，比任何登记文字都权威
     ⇒ 段标题漏点题、CHANGELOG 段未写、登记滞后……都不再影响识别。
 
     取文件名日期最大者；W 号从文件首部（前 20 行）首个 W### 解析（首行 H1 即本批 W 号）。
+    W1391 起扫描 `REVIEW_DIRS` 两址（现役目录 + 迁档目录），跨址取最新——
+    系列迁档不再让本证据面失明。
     """
     root = root or ROOT
-    d = os.path.join(root, REVIEW_DIR)
-    if not os.path.isdir(d):
-        return None
     best = None
-    for fn in os.listdir(d):
-        if not fn.endswith(".md"):
+    for rel in REVIEW_DIRS:
+        d = os.path.join(root, rel)
+        if not os.path.isdir(d):
             continue
-        m = re.search(r"(\d{4}-\d{2}-\d{2})", fn)
-        if not m:
-            continue
-        w = 0
-        try:
-            with open(os.path.join(d, fn), encoding="utf-8") as f:
-                head = "".join([f.readline() for _ in range(20)])
-        except OSError:
-            continue
-        wm = re.search(r"W(\d{3,4})", head)
-        if wm:
-            w = int(wm.group(1))
-        cand = {"w": w, "date": m.group(1), "title": fn[:-3], "source": "目录面"}
-        if best is None or (cand["date"], cand["w"]) > (best["date"], best["w"]):
-            best = cand
+        for fn in os.listdir(d):
+            if not fn.endswith(".md"):
+                continue
+            m = re.search(r"(\d{4}-\d{2}-\d{2})", fn)
+            if not m:
+                continue
+            w = 0
+            try:
+                with open(os.path.join(d, fn), encoding="utf-8") as f:
+                    head = "".join([f.readline() for _ in range(20)])
+            except OSError:
+                continue
+            wm = re.search(r"W(\d{3,4})", head)
+            if wm:
+                w = int(wm.group(1))
+            cand = {"w": w, "date": m.group(1), "title": fn[:-3], "source": "目录面"}
+            if best is None or (cand["date"], cand["w"]) > (best["date"], best["w"]):
+                best = cand
     return best
 
 
@@ -370,6 +384,10 @@ def _self_test_locate_cases():
     rv3 = find_last_review("### W960（2026-10-31）：第 45 篇复盘批\n")
     if not rv3 or rv3["w"] != 960:
         fails.append("段标题含「复盘批」应被识别为复盘段（信号 B）")
+    # W1391：信号 D（标题含「复盘报告」）——W1390 形态（复盘报告入库但未用「工作复盘」字样）
+    rv4 = find_last_review("### W960（2026-10-31）：复盘报告与修复方案文档批\n")
+    if not rv4 or rv4["w"] != 960:
+        fails.append("段标题含「复盘报告」应被识别为复盘段（信号 D·W1390 实证形态）")
 
     # 负样本：否定语境 + 仅散文提及 ⇒ 均不得命中
     if find_last_review("### W960（2026-10-31）：某功能批\n\n> 本批不认领复盘批角色。\n") is not None:

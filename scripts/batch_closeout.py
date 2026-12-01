@@ -34,9 +34,11 @@ STEPS = [
     ('selfref',    'CSS 变量自引用体检（引用第 57 槽既有判据·只引用不复制）'),
     ('add',        'git add 本批改动（生成器按索引收集·须先 add）'),
     ('pycompile',  'py_compile 语法自检（**须在 add 之后**：索引态 + 工作树态 + 未跟踪三态清单的 .py 逐件编译·任一 SyntaxError 即中止整链·W1128）'),
+    ('backfill',   '台账 hash 缺口反填（W1298/L-03：只动 hash 列·状态列终态结论不丢；须在人审提交前完成·W1391 显式入表）'),
     ('refresh',    'gen_folder_docs --refresh（迭代至收敛）'),
     ('stats',      'stats.py --w <批号>'),
     ('versions',   '版本面推进（跨文件字面量·幂等·只引用 version_surface）'),
+    ('refreshartifacts', '探针报告 + 渲染复核两态刷新并自 add（W1297/L-01：页脚推进必使 80/82 槽陈旧·须在 versions 后 index 前·W1391 显式入表）'),
     ('index',      '搜索索引 + 文档索引（**须在 versions 之后**：版本面推进会改 README/STRUCTURE/项目说明等 docs 条目·索引早于推进则内嵌索引陈旧·W1117 修）'),
     ('entrymap',   '入口索引重生（gen_entry_map **须在 versions/index 之后**：文档提及面已定稿；产物本步自 add + --check 自校验·W1375）'),
     ('docnums',    '文案数字 ↔ 证据件对表闸（清单驱动·读最终产物·W1116）'),
@@ -967,50 +969,148 @@ def _run_backfill_prev_hash(dry=False):
     return True
 
 
-def _run_content_stage(a, batch):
+# ===== W1391（S-01）：STEPS 成为唯一执行源 + --resume-from 断点续跑 =====
+#
+# 病根（复盘 S-01）：STEPS 只是**声明**，真实执行序写死在 main() 的两个大函数里 ⇒
+#   ① 双写漂移：台账反填（L-03）与探针刷新（L-01）两段从未进表，表读起来「少两步」；
+#   ② spawn 瞬断（W1389 实证 exit 127 ×3）后只能整链重跑或手工直跑单步再人肉核对后续依赖。
+# 修法：每个 STEPS 条目配一个**薄包装**——包装体内引用模块级函数名（调用时才解析）
+#   ⇒ 单测对 `_run_*` 的 monkeypatch 继续生效；main() 按 step_order() 逐条执行，
+#   `--resume-from` 按同一张表切片。表与实现单源，机器锁见 tests/unit/test_w1391_tool_batch.py。
+
+def _step_cascade(a, batch):
+    return _run_cascade(a.spec, batch, dry=a.dry_run)
+
+
+def _step_archive(a, batch):
+    return _run_archive(dry=a.dry_run)
+
+
+def _step_rebuild(a, batch):
+    return _run_rebuild(a.spec, batch, dry=a.dry_run)
+
+
+def _step_precheck(a, batch):
+    return _run_prechecks(os.path.join(ROOT, 'docs', '00-导读', 'W批次编号对账表.md'))
+
+
+def _step_selfref(a, batch):
+    return selfref_precheck()
+
+
+def _step_add(a, batch):
+    return _add_paths(collect_paths(a.spec, a.paths))
+
+
+def _step_pycompile(a, batch):
+    return _run_pycompile()
+
+
+def _step_backfill(a, batch):
     # W1298（L-03）：自动回填台账「已收官但 hash 空缺」的行——提交含自身 hash ⇒ 同笔内写不对
     #   自己的 hash ⇒ **每批必然欠一笔回填**（E-311 纪律）⇒ 此前靠人工记着做 ⇒ 常态化漏
     #   ⇒ 此处机器化（只用 --hash·不动状态列 ⇒ 终态结论不丢·W1289 教训）。
-    if not _run_backfill_prev_hash_v2(dry=getattr(a, "dry_run", False), batch=batch):
-        return False
-    """内容生成段：refresh -> stats -> versions -> index（W1117 抽函数·降 main 复杂度）。
+    return _run_backfill_prev_hash_v2(dry=getattr(a, 'dry_run', False), batch=batch)
 
-    顺序要点（W1117 实测修）：**index 必须在 versions 之后**——版本面推进会改
-    README / STRUCTURE / 项目说明 等 docs 条目，索引若早于推进生成 ⇒ 内嵌索引不含推进后的内容
-    ⇒ 第 46 槽「搜索索引新鲜度」判红（字段漂移 + 内嵌索引陈旧）。
-    """
+
+def _step_refresh(a, batch):
     good, logs = refresh_until_stable()
     for line in logs:
         print('[refresh] ' + line)
-    if not good:
-        return False
-    if not _run_stats(batch):
-        return False
-    if not _run_versions(a.spec, batch):
-        return False
+    return good
+
+
+def _step_stats(a, batch):
+    return _run_stats(batch)
+
+
+def _step_versions(a, batch):
+    return _run_versions(a.spec, batch)
+
+
+def _step_refreshartifacts(a, batch):
     # W1297（L-01 治本）：版本面推进每批改 4 个页面页脚各 1 行 ⇒ 入库的探针报告 + 渲染档案
-    #   **每批必过期** ⇒ 第 80/82 槽的 fail-closed 新鲜度检测必然判红（W1292→W1296 连续五批实证·
-    #   此前每批靠人记得重跑）⇒ 此处固化刷新步（自带 add）⇒ 收官后入库产物必然新鲜。
-    if not _run_refresh_artifacts(dry=getattr(a, "dry_run", False)):
-        return False
-    if not _run_index():
-        return False
+    #   **每批必过期** ⇒ 第 80/82 槽 fail-closed 新鲜度检测必然判红（W1292→W1296 连续五批实证）
+    #   ⇒ 此处固化刷新步（自带 add）⇒ 收官后入库产物必然新鲜。
+    return _run_refresh_artifacts(dry=getattr(a, 'dry_run', False))
+
+
+def _step_index(a, batch):
+    """搜索索引 + 文档索引（**须在 versions 之后**：版本面推进会改 README/STRUCTURE/
+    项目说明等 docs 条目·索引早于推进则内嵌索引陈旧·W1117 修）。"""
+    return _run_index()
+
+
+def _step_entrymap(a, batch):
     return _run_entrymap()
 
 
-def _run_finalize(a, batch):
-    """链尾段（W1215 抽函数控 main 复杂度）：docnums → regsurface → csp → cspcheck → gate。"""
-    if not _run_docnums(a.spec):
-        return False
-    if not _run_regsurface(batch):
-        return False
-    if not _run_mutation():
-        return False
-    if not _run_csp(a.spec):
-        return False
-    if not _run_cspcheck():
-        return False
+def _step_docnums(a, batch):
+    return _run_docnums(a.spec)
+
+
+def _step_regsurface(a, batch):
+    return _run_regsurface(batch)
+
+
+def _step_mutation(a, batch):
+    return _run_mutation()
+
+
+def _step_csp(a, batch):
+    return _run_csp(a.spec)
+
+
+def _step_cspcheck(a, batch):
+    return _run_cspcheck()
+
+
+def _step_gate(a, batch):
     return _run_gate(getattr(a, 'skip_gate', False))
+
+
+STEP_RUNNERS = {
+    'cascade': _step_cascade,
+    'archive': _step_archive,
+    'rebuild': _step_rebuild,
+    'precheck': _step_precheck,
+    'selfref': _step_selfref,
+    'add': _step_add,
+    'pycompile': _step_pycompile,
+    'backfill': _step_backfill,
+    'refresh': _step_refresh,
+    'stats': _step_stats,
+    'versions': _step_versions,
+    'refreshartifacts': _step_refreshartifacts,
+    'index': _step_index,
+    'entrymap': _step_entrymap,
+    'docnums': _step_docnums,
+    'regsurface': _step_regsurface,
+    'mutation': _step_mutation,
+    'csp': _step_csp,
+    'cspcheck': _step_cspcheck,
+    'gate': _step_gate,
+}
+
+# 单源硬守卫（W1391）：表与执行器集合不等 ⇒ 立刻炸，而不是等某步被静默漏跑。
+assert set(STEP_RUNNERS) == set(step_order()), (
+    'STEPS 与 STEP_RUNNERS 不一致：缺 %s / 多 %s'
+    % (sorted(set(step_order()) - set(STEP_RUNNERS)), sorted(set(STEP_RUNNERS) - set(step_order())))
+)
+
+
+def resume_slice(start, names=None):
+    """按表序切片给 --resume-from 用：返回 (待执行步名列表, 错误信息)。
+
+    start 为空 ⇒ 全表；未知步名 ⇒ 返回错误（**不静默降级成全跑**——那会让「以为续跑」
+    的人重跑整链，把已绿的步重新踩一遍）。
+    """
+    seq = list(step_order() if names is None else names)
+    if not start:
+        return seq, ''
+    if start not in seq:
+        return [], '未知步名 %r（可用：%s）' % (start, '、'.join(seq))
+    return seq[seq.index(start):], ''
 
 
 def main(argv=None):
@@ -1022,36 +1122,42 @@ def main(argv=None):
     ap.add_argument('--dry-run', action='store_true', help='只做预检不落盘')
     ap.add_argument('--skip-gate', action='store_true',
                     help='跳过链尾 pre_push_gate 真全量（W1215·迭代期用·提交前须单跑）')
+    ap.add_argument('--resume-from', default='', choices=[''] + [n for n, _d in STEPS],
+                    help='从指定步续跑（W1391/S-01：spawn 瞬断后按表序跳过已绿步，免整链重跑；'
+                         '假定其前的步已绿，不重复核）')
     a = ap.parse_args(argv)
     if a.steps:
         for n, d in STEPS:
-            print('%-10s %s' % (n, d))
+            print('%-18s %s' % (n, d))
         return 0
+    if a.resume_from and a.dry_run:
+        print('[closeout] --resume-from 与 --dry-run 互斥：续跑语义是「前面的步已绿」，'
+              'dry 跑出来的不是绿')
+        return 2
     batch = a.batch
     if not batch and a.spec and os.path.isfile(a.spec):
         import json
         batch = json.loads(open(a.spec, encoding='utf-8').read()).get('batch')
-    led = os.path.join(ROOT, 'docs', '00-导读', 'W批次编号对账表.md')
-    if not _run_cascade(a.spec, batch, dry=a.dry_run):
-        return 1
-    if not _run_archive(dry=a.dry_run):
-        return 1
-    if not _run_rebuild(a.spec, batch, dry=a.dry_run):
-        return 1
-    if not _run_prechecks(led):
-        return 1
+    names, err = resume_slice(a.resume_from)
+    if err:
+        print('[closeout] ' + err)
+        return 2
+    if a.dry_run:
+        # dry 语义保持原样：只到 precheck（含），不落盘；selfref 及其后一律不跑。
+        names = names[:names.index('precheck') + 1]
+    if a.resume_from:
+        skipped = [n for n in step_order() if n not in names]
+        print('[closeout] 续跑自 %s ⇒ 跳过 %d 步（%s）'
+              % (a.resume_from, len(skipped), ' → '.join(skipped) or '无'))
+    for name in names:
+        if not STEP_RUNNERS[name](a, batch):
+            print('[closeout] FAIL 步 %s ⇒ 修复后可直接 --resume-from %s 续跑（免整链重跑）'
+                  % (name, name))
+            return 1
     if a.dry_run:
         print('[dry-run] 预检通过，未落盘（cascade/archive/rebuild 均以 dry 模式运行）')
         return 0
-    if not _add_paths(collect_paths(a.spec, a.paths)):
-        return 1
-    if not _run_pycompile():
-        return 1
-    if not _run_content_stage(a, batch):
-        return 1
-    if not _run_finalize(a, batch):
-        return 1
-    print('---- 收官链完成：顺序 ' + ' -> '.join(step_order()) + ' ----')
+    print('---- 收官链完成：顺序 ' + ' -> '.join(names) + ' ----')
     return 0
 
 

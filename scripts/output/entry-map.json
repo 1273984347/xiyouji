@@ -420,7 +420,8 @@
     "tests/unit/test_w1122_cascade_idempotence.py",
     "tests/unit/test_w1124_closeout_rebuild.py",
     "tests/unit/test_w1127_closeout_tools.py",
-    "tests/unit/test_w1314_handover_audit.py"
+    "tests/unit/test_w1314_handover_audit.py",
+    "tests/unit/test_w1391_tool_batch.py"
    ],
    "weak_refs": [
     "backfill_changelog.py",
@@ -459,7 +460,8 @@
     "tests/unit/test_w1230_execution_faces.py",
     "tests/unit/test_w1375_entrymap_step.py",
     "tests/unit/test_w1383_mutation_step.py",
-    "tests/unit/test_w1385_ci_sim_cache_injection.py"
+    "tests/unit/test_w1385_ci_sim_cache_injection.py",
+    "tests/unit/test_w1391_tool_batch.py"
    ],
    "weak_refs": [
     "check_script_coverage.py",
@@ -2403,7 +2405,8 @@
    "make": [],
    "tests": [
     "tests/unit/test_review_trigger.py",
-    "tests/unit/test_w1230_execution_faces.py"
+    "tests/unit/test_w1230_execution_faces.py",
+    "tests/unit/test_w1391_tool_batch.py"
    ],
    "weak_refs": [
     "check_script_coverage.py",

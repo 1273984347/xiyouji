@@ -24,6 +24,40 @@ import version_surface  # W1114：版本面字面量的共享单一事实源（�
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _root = os.path.realpath(ROOT)
 
+# W1391（S-02）：每批必刷面清单——判据化，不再靠记忆。
+#
+# 来源（四次实证）：W1386/W1387/W1389 三批各自漏写其中若干行（W1389 复盘 P-01 即 stats 纪元面
+# 三件），加上 W1391 自身——本判据首版把「stats 三件产物」误当纪元面，真正的漏行高危三件是
+# pytest.ini / 系统架构方案v2 / 朱砂缓存（被 stats·verify 静默改写却不在 refresh 派生面内），
+# 当批实测又漏了前两件 ⇒ 清单按实况订正后才算「判据比现实更严」。
+# 语义：这些文件由 refresh/stats 步**每批无条件改写**（与内容无关），若 spec.file_index_rows
+# 漏行 ⇒ 该件落了盘却没有登记行 ⇒ 第 31 门禁 C4-f「提交树 ⊉ 文件行清单」/索引面判红。
+# 处置：**WARN 不阻断**（复盘 S-02 裁定）——漏行的真伪由门禁终裁，此处只求「当批可见」，
+# 避免把「清单维护」变成新的硬阻塞面；但打印必达，且由单测钉住清单与两处产物路径一致。
+REQUIRED_REFRESH_SURFACES = (
+    # refresh 面 5 件（gen_folder_docs --refresh + tools 盘点）
+    "scripts/output/INDEX.md",
+    "scripts/output/README.md",
+    "scripts/output/tools-inventory.md",
+    "tests/unit/INDEX.md",
+    "tests/unit/README.md",
+    # stats 纪元面 3 件（W1389 复盘 P-01 点名的漏行三件：数字/口径与 stats 同纪元，
+    #   每批被 stats/verify 静默改写，且**不在** refresh 派生面里 ⇒ 最容易漏登记）
+    "pytest.ini",
+    "docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md",
+    "scripts/output/_vermilion_solid_cache.json",
+)
+
+
+def refresh_surface_warnings(spec):
+    """返回 spec.file_index_rows 缺失的必刷面路径（空列表 = 齐备）。纯函数·可单测。"""
+    present = set()
+    for row in spec.get("file_index_rows") or []:
+        cells = [c.strip() for c in str(row).strip().strip("|").split("|")]
+        if cells and cells[0]:
+            present.add(cells[0].lstrip("./"))
+    return [p for p in REQUIRED_REFRESH_SURFACES if p not in present]
+
 
 
 def load(path):
@@ -1196,6 +1230,17 @@ def main():
             print("[PRECHECK-FAIL] " + it)
         print("[PRECHECK] %d 项违例——修正 spec 后重跑（参照 AGENTS §4.3 desc 分隔符规则）" % len(pre_issues))
         return 1
+    # W1391（S-02）：必刷面漏行提示（WARN·不阻断）——W1386/W1387/W1389 三次实证都是「写 spec
+    # 时忘了几行」，漏行的代价是收官后补行返工一轮。此处把记忆变成判据，齐备时也留一行证据。
+    _missing = refresh_surface_warnings(spec)
+    if _missing:
+        for _p in _missing:
+            print("[SPEC-WARN] 必刷面缺行：%s（S-02·每批必刷·漏行会致第 31 门禁 C4-f 判红）" % _p)
+        print("[SPEC-WARN] 必刷面 %d/%d 齐备——%d 件缺行（非阻断·建议补齐后重跑）"
+              % (len(REQUIRED_REFRESH_SURFACES) - len(_missing), len(REQUIRED_REFRESH_SURFACES), len(_missing)))
+    else:
+        print("[SPEC-WARN] 必刷面 %d/%d 齐备（S-02 判据通过）"
+              % (len(REQUIRED_REFRESH_SURFACES), len(REQUIRED_REFRESH_SURFACES)))
     ctx = _Ctx(spec)
     ctx.light = bool(args.light)
     ctx.allow_gap = [x.strip() for x in args.allow_gap.split(",") if x.strip()]

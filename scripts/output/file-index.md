@@ -1,3 +1,27 @@
+## W1391 工具链判据化批与复盘触发器双址根修（2026-12-02）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1391 | 级联派生面 |
+| archive/docs/（6 件） | W1391 | 级联派生面 |
+| docs/00-导读/（2 件） | W1391 | W1391 认领行 |
+| docs/10-方法论沉淀/（1 件） | W1391 | S-01/S-02 落地写进方法论 |
+| docs/11-方案报告/（1 件） | W1391 | stats 纪元面（collected 计数） |
+| docs/agent/（1 件） | W1391 | E-145 补同族清偿一笔 |
+| docs/superpowers/（1 件） | W1391 | 状态改已实施 + 同族引用订正 E-145 |
+| scripts/（4 件） | W1391 | S-02 必刷面判据 |
+| scripts/output/（16 件） | W1391 | 本批改动 |
+| site/（3 件） | W1391 | 本批改动 |
+| site/data/（2 件） | W1391 | 本批改动 |
+| tests/unit/（3 件） | W1391 | 本批改动 |
+| AGENTS.md | W1391 | 级联派生面（版本脚注） |
+| CHANGELOG.md | W1391 | 本批段 |
+| CITATION.cff | W1391 | 级联派生面 |
+| HANDOVER.md | W1391 | 级联派生面 |
+| README.md | W1391 | 级联派生面 |
+| STRUCTURE.md | W1391 | 级联派生面 |
+| pytest.ini | W1391 | stats 纪元面（collected 计数） |
+
 ## W1390 复盘报告与 lfs 修复方案文档批（2026-12-02）
 
 | 文件 | W | 说明 |
@@ -980,27 +1004,5 @@
 | README.md | W1328 | 本批改动 |
 | STRUCTURE.md | W1328 | 本批改动 |
 | pytest.ini | W1328 | 本批改动 |
-
-## W1327 页脚同类关联链接补全（2026-11-25）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1327 | 本批改动 |
-| archive/docs/（8 件） | W1327 | 本批改动 |
-| docs/00-导读/（2 件） | W1327 | 本批改动 |
-| docs/10-方法论沉淀/（1 件） | W1327 | 本批改动 |
-| docs/11-方案报告/（1 件） | W1327 | 本批改动 |
-| scripts/（2 件） | W1327 | 本批改动 |
-| scripts/output/（14 件） | W1327 | 本批改动 |
-| site/（5 件） | W1327 | 本批改动 |
-| site/data/（46 件） | W1327 | 本批改动 |
-| tests/unit/（3 件） | W1327 | 本批改动 |
-| AGENTS.md | W1327 | 本批改动 |
-| CHANGELOG.md | W1327 | 本批改动 |
-| CITATION.cff | W1327 | 本批改动 |
-| HANDOVER.md | W1327 | 本批改动 |
-| README.md | W1327 | 本批改动 |
-| STRUCTURE.md | W1327 | 本批改动 |
-| pytest.ini | W1327 | 本批改动 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

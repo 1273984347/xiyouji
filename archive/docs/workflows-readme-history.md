@@ -198,3 +198,4 @@
 + W1388 入口索引 docs 扫描跟踪面口径，两机判定归一·无 workflow 结构改动）。
 + W1389 入口索引 git 参数顺序终修与跟踪面不变量锁，两机判定收官·无 workflow 结构改动）。
 + W1390 复盘系列 12 月篇与 lfs fail-closed 修复方案入库 - 纯文档面·无 workflow 结构改动）。
++ W1391 lfs fail-closed 核 rc、收官链 resume-from 与必刷面判据、复盘触发器目录面双址 - 纯工具面·无 workflow 结构改动）。

@@ -2158,3 +2158,8 @@
 ```text
 2026-12-01（W1385）：ci_sim 注入探针热缓存；cascade manifest 自 add 根修第 45 槽 HEAD 幽灵红；清偿 main CI pytest 既有红；pytest 二千零七十四 passed
 ```
+以下为 AGENTS.md 版本脚注早期条目（W1386-W1386）段的原文（单行沿革链·W1391 起级联自动滚动迁入·grep 查勿通读）：
+
+```text
+2026-12-01（W1386）：CI 三守卫存量债清偿（E402 上移经批准/品牌 40 处豁免+标记/npm audit 修复）；pytest 二千零七十四 passed
+```

@@ -1,3 +1,16 @@
+### W1391（2026-12-02）：工具链判据化批与复盘触发器双址根修
+
+**本批要点**（W1391 工具链判据化批·复盘 S-01/S-02 落地 + lfs fail-closed 清偿）：
+
+> **来源**：W1390 复盘报告待办 ①②（lfs 修复随内容批、S-01/S-02 随工具批）；用户 2026-12-02 裁决「先跑工具批」⇒ 内容扩容仍冻结，先清工具债。
+> - **lfs fail-closed 清偿（E-145 同族最后站点）**：`check_lfs_text_purity._git_bytes` 原 `check=False` 且不核 rc ⇒ git 本体故障（rc=129）时返回空 bytes ⇒ `index_entries` 空表 ⇒ 判据「0 违例」**假 PASS**（判据自己瞎了仍亮绿）。改为 rc≠0 抛 RuntimeError，由 `run_gate` 既有 RuntimeError 分支判红 rc=2；`index_entries` 不包 try/except（异常直达顶层）。两道机器锁：真仓非空不变量 + rc=129 语义锁（断言 rc=2 而非 0）。正常仓路径逐字节不变（实跑 0 FAIL / 6667 文本文件·self-test 全过）。
+> - **S-01 收官链断点续跑**：`batch_closeout` 的 STEPS 从「文档声明」升为**唯一执行源**——每条目配薄包装执行器（体内引用模块级名·调用时解析 ⇒ 单测 monkeypatch 语义不变），`main()` 按表逐条执行；新增 `--resume-from <步名>` 按表序切片，未知步名报错不降级为全跑，与 `--dry-run` 互斥。同时把两段**从未入表**的执行（台账反填 L-03、探针刷新 L-01）显式登记为 `backfill` / `refreshartifacts` ⇒ 表 18 段升 20 段，表与实现由单测双相等锁定。动机：W1389 实证 spawn 瞬断 exit 127 ×3 后只能整链重跑。
+> - **S-02 必刷面判据化**：refresh 5 件 + stats 纪元面 3 件落为 `REQUIRED_REFRESH_SURFACES`，cascade 每次运行打印 `[SPEC-WARN] 必刷面 N/8`（缺行逐件点名·WARN 不阻断，真伪由第 31 门禁终裁）。来源：W1386/W1387/W1389 三次「写 spec 时忘几行」被门禁拦回。
+> - **复盘触发器目录面双址（开工即撞·顺手根修）**：preflight 报「距上篇复盘 4 天」而 W1390 刚交复盘——根因是 W1390 把系列现役家并入 `archive/docs/复盘报告/`，`REVIEW_DIR` 仍指旧址 ⇒ 目录面看不到 2026-12-01 篇 ⇒ 每批误报，2× 阈值（6 天/60 批/160 提交·W1164 硬拦）时会造成**假阻塞**。改 `REVIEW_DIRS` 双址取最新；另补信号 D（段标题含「复盘报告」）修 W1390 登记面漏认。触发器状态：4 天/31 批/104 提交 → 0 天/0 批/3 提交。
+> - **验证（全绿）**：pytest 2091 passed（tests 全树·4 skipped·2081 collected → 本批新增 14 例）；lfs 门禁实跑 rc=0；两件自测（lfs self-test / 触发器 self-test）全过。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/10-方法论沉淀/批次交付流水线.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/superpowers/plans/2026-12-02-lfs-text-purity-failclosed-fix.md、pytest.ini、scripts/batch_cascade.py、scripts/batch_closeout.py、scripts/check_lfs_text_purity.py、scripts/check_review_trigger.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1391.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1391_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1391_tool_batch.py
+
 ### W1390（2026-12-02）：复盘报告与 lfs 修复方案文档批
 
 **本批要点**（W1390 复盘与方案文档批）：
@@ -813,20 +826,6 @@
 > - **文件**：见 file-index W1328 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1327（2026-11-25）：页脚同类关联链接补全
-
-> **来源**：
-> - **T1**：用户旅程 V3 第 3 项——页脚关联链接补全与智能推荐：把读完一页后的死路改成同类三页可继续。
-> - **推荐口径**：唯一来源为 site/dashboard.html 专题卡片（href + data-category，50 张站内卡），同类别按看板顺序循环取后 3 页、自页排除；类别成员不足 4 时取 n-1 条（Q+ 2 页互链 1 条）。
-> - **注入形态**：目标页 `<footer class="site-footer">` 内追加一组 `<nav class="footer-related">`（复用既有 .site-footer nav 与 .footer-meta 样式），零新增 CSS、零新增内联脚本、零外域，file:// 直开不变。
-> - **覆盖**：看板 50 张站内卡 = 45 页注入 + 5 个数据中枢工具页（整页无 site-footer，显式 NO_FOOTER 集并由 check 反向锁死：仍有 footer 或出现 MARK 即红）；其余 site/data 内容页不在看板卡上，无类别事实源，不纳入本批口径。
-> - **源数据勘正**：看板专题区静态文案「51 个专题页 / 全部 51」与实际 41 张网格卡不符（全页站内卡 50 = 41 专题网格 + 4 KPI 概览 + 5 数据中枢；运行时 updateCounts 只自愈标签页数字，静态文案与无 JS 场景不自愈），本批同步订正为 41。
-> - **W1325 遗留根修**：3 篇归档正本 41 条相对链接按迁移后深度重写（lint_links 默认排除 archive/，故 W1325 的 0 broken 结论不覆盖该面）；`docs/10-方法论沉淀/README.md` 三 skill 行补「已归档·指针」标。
-> - **对抗式审查（W1327 已派发）**：审查发现并本批根修 4 项——① 初版写盘未带 newline 致 45 页转 CRLF（已归一，check 增行尾 LF 判据）；② 新脚本四面无引用（补单测 7 例）；③ 看板静态「51」失实（实测网格 41 卡）；④ W1325 归档内链 41 条失效（已按新深度重写）。事实澄清：Q+ 仅 2 页互链 1 条、Q++ 3 页互链 2 条，故 45 页并非每页 3 条（合计 128 条）。
-> - **验证（全绿）**：w1327_related_links.py --check PASS（覆盖 50·死链 0·自页 0·分类不一致 0·杂散 0）；二次 --apply 实际改动 0（幂等）；单测 7 例；归档内链 41/41 可达；lint_links 24807 链接 0 broken；check_structure 873 文件通过。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-> - **文件**：见 file-index W1327 段。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -834,7 +833,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1390），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1391），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
