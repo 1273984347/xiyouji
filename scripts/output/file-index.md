@@ -6,9 +6,9 @@
 | archive/docs/（6 件） | W1393 | 级联派生面 |
 | docs/00-导读/（2 件） | W1393 | W1393 认领行 |
 | docs/11-方案报告/（1 件） | W1393 | stats 纪元面（collected 计数） |
-| scripts/（1 件） | W1393 | 级联派生面 |
+| scripts/（2 件） | W1393 | 级联派生面 |
 | scripts/lighthouse/（1 件） | W1393 | 按 CI 同版本 npm10 重生成（恢复被 npm11 误裁的必需条目） |
-| scripts/output/（16 件） | W1393 | 级联派生面 |
+| scripts/output/（17 件） | W1393 | 级联派生面 |
 | site/（4 件） | W1393 | 级联派生面 |
 | site/data/（3 件） | W1393 | 级联派生面 |
 | tests/unit/（2 件） | W1393 | gen_folder_docs 拾取新测试 |

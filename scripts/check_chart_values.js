@@ -369,10 +369,18 @@ function probeInPage(cfg) {
  */
 async function waitStable(page) {
   const t0 = nowMs();
+  // W1393 根修（「主线程忙 ≠ DOM 不稳定」）：采样预算从**首个成功样本**起算。
+  // 病根（W1393 实证·character-appearance.html 间歇红）：该页首帧有重同步渲染，
+  // 单次 page.evaluate 阻塞 ≈6s ⇒ 一次采样就把 3000ms 预算耗尽 ⇒ samples=1 直接判
+  // 「dom-unstable」假红（同一页连跑三次：OK / OK / FAIL，判据不可复现）。
+  // 修法：t0 仍是总起跑（防 evaluate 恒抛时无界），但预算起点改为首个成功样本时刻；
+  // 稳定性要求本身不变（仍需连续 stableRounds 次同签名）⇒ 不放宽判据，只不再把
+  // 「主线程被占用」误算成「DOM 在变」。
+  let budgetStart = null;
   let prev = null;
   let same = 0;
   let samples = 0;
-  while (nowMs() - t0 < TH.maxStableMs) {
+  while (nowMs() - (budgetStart === null ? t0 : budgetStart) < TH.maxStableMs) {
     let sig = null;
     let elements = -1;
     try {
@@ -386,6 +394,7 @@ async function waitStable(page) {
       });
       sig = r.sig;
       elements = r.n;
+      if (budgetStart === null) budgetStart = nowMs();
     } catch {
       sig = null;
     }
