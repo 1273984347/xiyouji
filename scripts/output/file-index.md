@@ -1,3 +1,26 @@
+## W1393 CI 债 forward-fix 批（2026-12-02）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（2 件） | W1393 | 级联派生面 |
+| archive/docs/（6 件） | W1393 | 级联派生面 |
+| docs/00-导读/（2 件） | W1393 | W1393 认领行 |
+| docs/11-方案报告/（1 件） | W1393 | stats 纪元面（collected 计数） |
+| scripts/（1 件） | W1393 | 级联派生面 |
+| scripts/lighthouse/（1 件） | W1393 | 按 CI 同版本 npm10 重生成（恢复被 npm11 误裁的必需条目） |
+| scripts/output/（16 件） | W1393 | 级联派生面 |
+| site/（4 件） | W1393 | 级联派生面 |
+| site/data/（3 件） | W1393 | 级联派生面 |
+| tests/unit/（2 件） | W1393 | gen_folder_docs 拾取新测试 |
+| xiyouji-agent-web/（1 件） | W1393 | ws 8.21.3→8.23.1（新公告：pong 无界内存耗尽·生产依赖阻断） |
+| AGENTS.md | W1393 | 级联派生面 |
+| CHANGELOG.md | W1393 | 本批段 |
+| CITATION.cff | W1393 | 级联派生面 |
+| HANDOVER.md | W1393 | 级联派生面 |
+| README.md | W1393 | 级联派生面 |
+| STRUCTURE.md | W1393 | 级联派生面 |
+| pytest.ini | W1393 | stats 纪元面（collected 2095） |
+
 ## W1392 构建期依赖安全债清偿批（2026-12-02）
 
 | 文件 | W | 说明 |
@@ -987,24 +1010,5 @@
 | README.md | W1330 | 本批改动 |
 | STRUCTURE.md | W1330 | 本批改动 |
 | pytest.ini | W1330 | 本批改动 |
-
-## W1329 V4 移动端回归与裁切根修（2026-11-26）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1329 | 本批改动 |
-| archive/docs/（3 件） | W1329 | 本批改动 |
-| docs/00-导读/（2 件） | W1329 | 本批改动 |
-| scripts/（1 件） | W1329 | 本批改动 |
-| scripts/output/（14 件） | W1329 | 本批改动 |
-| site/（5 件） | W1329 | 本批改动 |
-| site/data/（3 件） | W1329 | 本批改动 |
-| site/en/（6 件） | W1329 | 本批改动 |
-| AGENTS.md | W1329 | 本批改动 |
-| CHANGELOG.md | W1329 | 本批改动 |
-| CITATION.cff | W1329 | 本批改动 |
-| HANDOVER.md | W1329 | 本批改动 |
-| README.md | W1329 | 本批改动 |
-| STRUCTURE.md | W1329 | 本批改动 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

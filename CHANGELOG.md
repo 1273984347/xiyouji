@@ -1,3 +1,16 @@
+### W1393（2026-12-02）：CI 债 forward-fix 批
+
+**本批要点**（W1393 CI 债 forward-fix 批）：
+
+> **来源**：W1392（依赖债清偿）推送后 CI 三红——① Security 阻断 agent-web 生产依赖 ws（新公告 `>=8.0.0 <8.23.0`，W1392 时公告库尚未收录）；② Lighthouse CI 的 `npm ci` 报「Missing: proxy-agent@8.0.3 from lock file」；③ Site Smoke 的 `playwright install --with-deps` 在 apt 阶段 exit 100。三红逐条定性后两件在我方、一件在外部镜像。
+> - **① ws 升版**：`xiyouji-agent-web` 锁 `ws 8.21.3→8.23.1`（新公告：pong 无界内存耗尽；该树为**生产依赖**故 Security 硬阻断）。验证 `npm run test:server` **163 pass / 4 skipped**。
+> - **② lighthouse 锁按 CI 版本重生成**：根因是**版本错配**——本地 npm 11 的 `audit fix` 把 npm 10（CI 的 node 22 自带）仍需要的条目当 `extraneous` 裁掉 ⇒ npm 10 判锁与 package.json 不同步。改用 `npx npm@10 install --package-lock-only` 重生成（+214 行恢复必需条目），npm 10 与 npm 11 双版本 `npm ci` 均通过、`audit` 均 0。
+> - **③ 运行镜像固定**：`ubuntu-latest` 于 2026-12-02 轮转到 Ubuntu 26.04，apt 已无 `fonts-unifont` / `xfonts-cyrillic` / `fonts-wqy-zenhei` 等包 ⇒ `playwright install-deps` 必失败（exit 100）。凡用 `--with-deps` 的四个作业（pages-smoke / verify-delivery / e2e-interaction / agent-web-build）`runs-on` 固定 **ubuntu-24.04**，不再随 latest 漂移。
+> - **判据（全绿）**：三处 `npm ci`（npm 10 与 npm 11 双版本）通过；三处 `npm audit` = 0；agent-web 163 pass；`ci.yml` YAML 可解析且 12 作业镜像声明符合预期。
+> - **验证（全绿）**：pytest 2095 passed（tests 全树·4 skipped）；级联/门禁面照常。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：.github/workflows/README.md、.github/workflows/ci.yml、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/lighthouse/package-lock.json、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1393.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1393_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、xiyouji-agent-web/package-lock.json
+
 ### W1392（2026-12-02）：构建期依赖安全债清偿批
 
 **本批要点**（W1392 构建期依赖安全债清偿批）：
@@ -814,18 +827,6 @@
 > - **文件**：见 file-index W1330 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1329（2026-11-26）：V4 移动端回归与裁切根修
-
-> **来源**：用户 2026-11-26 指令「按新纪律继续处理下一批」——V4 移动端回归（375/320 全量复跑）。
-> - **探针复跑**：mobile_viewport_probe 全量 270 页（ZH + EN + reader 抽样）× 375/320 两档，以及 EN 148 页单档；修复后两档均 FAIL 0 / 溢出 0。
-> - **裁切根修（8 页）**：wukong-tangseng-benchmark 私有 `.chart-block{overflow:hidden}` 覆盖共享移动横滚模式；en/text-evolution 两张定宽图（min-width 800）缺滚动容器 ⇒ 加 `.chart-scroll`；en/pilgrim-team-dynamic-network 五列阶段卡在窄屏挤压 ⇒ 2 列/1 列降级；en/hardship-heatmap 的条形卡被表格 min-content 撑宽 ⇒ min-width:0 + 横滚；en/global-pattern 双列卡在 ≤480 降单列；en/cross-time-danmaku 与 en/social-media 的 notice code 长路径断行。
-> - **触摸线**：rum-viewer（未接公共壳的独立页）补 `.nav-item` 24px 双维下限（EN 标签实测 18px）。
-> - **机器判据**：第 64 槽新增 B5/B6——375/320 报告 clipped 页数必须为 0（内容被 overflow 裁掉＝不可达，不能以「可横滚」名义蒙混）。
-> - **报告**：mobile_viewport_report.json（375·270 页）、mobile_viewport_report_320.json（320·270 页）、mobile_viewport_report_en.json（EN·148 页）全部重生成并入库。
-> - **验证**：第 64 槽 0 违规（契约 7 项）· 自测 7/7 · check_structure 873 文件通过 · lint_links 0 broken。
-> - **文件**：见 file-index W1329 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -833,7 +834,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1392），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1393），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

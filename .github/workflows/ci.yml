@@ -89,7 +89,11 @@ jobs:
     name: Site Smoke (all pages HTTP 200)
     needs: changes
     if: needs.changes.outputs.site == 'true'
-    runs-on: ubuntu-latest
+    # W1393：镜像**固定 24.04**（不用 ubuntu-latest）。2026-12-02 实证：latest 轮转到
+    #   Ubuntu 26.04 后 apt 已无 fonts-unifont / xfonts-cyrillic 等包 ⇒ `playwright install
+    #   --with-deps` 必失败（exit 100）⇒ 本 job 红。凡用 --with-deps 的作业一律固定
+    #   24.04（pages-smoke / verify-delivery / e2e-interaction / agent-web-build）。
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -434,7 +438,7 @@ jobs:
 
   verify-delivery:
     name: Delivery Gate (verify_delivery.py)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         # W1155（深度审计 #55/#56）：默认 fetch-depth=1（浅克隆）⇒ merge-base/origin/main
@@ -555,7 +559,7 @@ jobs:
     name: E2E Interaction (test_site_quality.js)
     needs: changes
     if: needs.changes.outputs.site == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -621,7 +625,7 @@ jobs:
     name: Agent Web Build (xiyouji-agent-web)
     needs: changes
     if: needs.changes.outputs.agent_web == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
