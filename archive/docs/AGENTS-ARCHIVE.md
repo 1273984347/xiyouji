@@ -2153,3 +2153,8 @@
 ```text
 2026-12-01（W1384）：渲染复核加页级 sha 增量缓存，收官链耗时降 62%
 ```
+以下为 AGENTS.md 版本脚注早期条目（W1385-W1385）段的原文（单行沿革链·W1390 起级联自动滚动迁入·grep 查勿通读）：
+
+```text
+2026-12-01（W1385）：ci_sim 注入探针热缓存；cascade manifest 自 add 根修第 45 槽 HEAD 幽灵红；清偿 main CI pytest 既有红；pytest 二千零七十四 passed
+```

@@ -1963,7 +1963,9 @@
    ],
    "tests": [],
    "weak_refs": [],
-   "docs": []
+   "docs": [
+    "docs/superpowers/plans/2026-12-02-lfs-text-purity-failclosed-fix.md"
+   ]
   },
   {
    "script": "scripts/check_mobile_viewport.py",
@@ -4722,9 +4724,7 @@
     "tests/unit/test_w1330_dashboard_interactions.py"
    ],
    "weak_refs": [],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/w1331_chart_portrait_fix.py",
