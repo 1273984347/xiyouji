@@ -165,6 +165,32 @@ def test_introducing_batch_spec_satisfies_check():
     assert bc_cascade.refresh_surface_warnings(spec) == []
 
 
+# ===== ⑤ tools-inventory 重写幂等（时间戳入产物 ⇒ 判据不可复现）=====
+
+
+def test_tools_inventory_regen_is_idempotent(tmp_path, monkeypatch):
+    """重写锁：内容未变时 regen 不得重写文件（否则每批留残留 ⇒ C4-f 红 + ci_sim 恒 SKIP）。"""
+    import gen_tools_inventory as gti
+
+    out = tmp_path / "inv.md"
+    monkeypatch.setattr(gti, "OUT", str(out))
+    monkeypatch.setattr(gti, "collect_entries", lambda: [("a.py", '"""工具甲。"""\n')])
+    gti.regen()
+    assert out.is_file()
+    # 把时间戳改成旧值再 regen：若实现仍无条件重写，时间戳会被刷回当前时刻
+    stale = "\n".join(
+        "生成时间：2000-01-01 00:00" if ln.startswith("生成时间：") else ln
+        for ln in out.read_text(encoding="utf-8").splitlines()
+    ) + "\n"
+    out.write_text(stale, encoding="utf-8")
+    gti.regen()
+    assert out.read_text(encoding="utf-8") == stale, "内容未变却被重写（时间戳又前进了）"
+    # 内容变化时必须重写（否则形成「永不更新」的假绿）
+    monkeypatch.setattr(gti, "collect_entries", lambda: [("a.py", '"""工具乙。"""\n')])
+    gti.regen()
+    assert "工具乙" in out.read_text(encoding="utf-8")
+
+
 # ===== ④ 复盘触发器目录面双址（W1391 顺手根修·同属「判据失明」族）=====
 
 

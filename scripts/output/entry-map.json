@@ -3273,7 +3273,8 @@
    "make": [],
    "tests": [
     "tests/unit/test_tools_inventory.py",
-    "tests/unit/test_w1230_execution_faces.py"
+    "tests/unit/test_w1230_execution_faces.py",
+    "tests/unit/test_w1391_tool_batch.py"
    ],
    "weak_refs": [
     "check_script_coverage.py"

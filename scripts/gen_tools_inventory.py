@@ -137,11 +137,28 @@ def collect_entries():
     return entries
 
 
+def _split_ts(text):
+    """把「生成时间：…」行之外的内容作为对账主体（时间戳不参与差异判定）。"""
+    return "\n".join(ln for ln in text.splitlines() if not ln.startswith("生成时间："))
+
+
 def regen() -> int:
-    """生成并落盘。返回件数。"""
+    """生成并落盘。返回件数。
+
+    W1391 根修（「时间戳入产物 ⇒ 判据不可复现」）：原实现无条件重写文件、时间戳取
+    `now()` ⇒ 文件恒异 ⇒ ① 每批收官后工作树必留一处「未提交残留」，第 31 门禁 C4-f
+    判「漏 add」；② pre_push_gate 的 preflight 见到脏树 ⇒ ci_sim 恒 SKIP（本地失去
+    CI 等价预演）。实证：同一工作树两次跑 regen 仅时间戳变化（02:46 → 03:05）即触发两红。
+    ⇒ 内容未变（除时间戳）时**不重写**：时间戳只在清单内容真的变化时才前进，文件稳定。
+    """
     entries = collect_entries()
     text = build_inventory(entries)
     text = text.replace("{GENERATED_AT}", datetime.datetime.now().strftime("%Y-%m-%d %H:%M"))
+    if os.path.exists(OUT):
+        with open(OUT, encoding="utf-8") as fh:
+            old = fh.read()
+        if _split_ts(old) == _split_ts(text):
+            return len(entries)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
