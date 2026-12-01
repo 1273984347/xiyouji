@@ -236,4 +236,4 @@
 | W1389 | 入口索引 git 参数顺序终修 | 36924f1cd | —（待回填） | **已收官**（36924f1cd·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1389） | — |
 | W1390 | 复盘报告 12 月篇 + lfs fail-closed 修复方案 | b2e48a532 | —（待回填） | **已收官**（b2e48a532·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1390） | — |
 | W1391 | 工具链判据化：lfs fail-closed + 收官链续跑 + 必刷面判据 + 复盘触发器双址 | 6ce1d64b4 | —（待回填） | **已收官**（6ce1d64b4·git 反填·共 3 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1391） | — |
-| W1392 | 依赖树安全债清偿：三处 lockfile 升版（cross-spawn/minimatch/glob/ws） | —（待回填） | —（待回填） | 在途（认领·未收官） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1392） | — |
+| W1392 | 依赖树安全债清偿：三处 lockfile 升版（cross-spawn/minimatch/glob/ws） | 9d2d4b2bc | —（待回填） | **已收官**（9d2d4b2bc·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1392） | — |
