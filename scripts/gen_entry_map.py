@@ -39,6 +39,7 @@ import glob
 import json
 import os
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -121,6 +122,29 @@ def gate_scripts(root: str) -> dict:
     return dict(collections.Counter(GATE_RE.findall(text)))
 
 
+def _read_lines(path):
+    """读文件为行列表（含行尾）；OSError 返回 None（W1387 拍平三站共用·行为不变）。"""
+    try:
+        with open(path, encoding="utf-8", errors="ignore") as fh:
+            return fh.readlines()
+    except OSError:
+        return None
+
+
+def _line_script_hits(line, known, me=None):
+    """单行命中脚本集合（W1387 拆出·行为不变）：NAME_RE 直接命中 + import 模块扩展名命中。
+
+    me 传入时从结果剔除自身（脚本互调不算「被自己调用」）；test_refs 场景传 None 不影响。
+    """
+    hits = set(NAME_RE.findall(line)) & known
+    for mod in _import_modules(line):
+        for ext in (".py", ".js"):
+            if mod + ext in known:
+                hits.add(mod + ext)
+    hits.discard(me)
+    return hits
+
+
 def script_refs(root: str) -> dict:
     """scripts/ 下脚本 → {strong:set, weak:set} 引用它的其他脚本。
 
@@ -137,20 +161,11 @@ def script_refs(root: str) -> dict:
     out = collections.defaultdict(lambda: {"strong": set(), "weak": set()})
     for p in glob.glob(os.path.join(root, "scripts", "*.py")) + glob.glob(os.path.join(root, "scripts", "*.js")):
         me = os.path.basename(p)
-        try:
-            with open(p, encoding="utf-8", errors="ignore") as fh:
-                lines = fh.readlines()
-        except OSError:
+        lines = _read_lines(p)
+        if lines is None:
             continue
         for line in lines:
-            hits = set(NAME_RE.findall(line)) & known
-            for mod in _import_modules(line):
-                for ext in (".py", ".js"):
-                    if mod + ext in known:
-                        hits.add(mod + ext)
-            for tok in hits:
-                if tok == me:
-                    continue
+            for tok in _line_script_hits(line, known, me):
                 key = "strong" if STRONG_CTX.search(line) else "weak"
                 out[tok][key].add(me)
     return {k: {"strong": sorted(v["strong"]), "weak": sorted(v["weak"])} for k, v in out.items()}
@@ -192,39 +207,56 @@ def test_refs(root: str) -> dict:
     out = collections.defaultdict(set)
     for p in glob.glob(os.path.join(root, "tests", "**", "*.py"), recursive=True):
         me = "tests/" + os.path.relpath(p, os.path.join(root, "tests")).replace("\\", "/")
-        try:
-            with open(p, encoding="utf-8", errors="ignore") as fh:
-                lines = fh.readlines()
-        except OSError:
+        lines = _read_lines(p)
+        if lines is None:
             continue
         for line in lines:
-            hits = set(NAME_RE.findall(line)) & known
-            for mod in _import_modules(line):
-                for ext in (".py", ".js"):
-                    if mod + ext in known:
-                        hits.add(mod + ext)
-            for tok in hits:
-                if STRONG_CTX.search(line):
-                    out[tok].add(me)
+            if not STRONG_CTX.search(line):
+                continue
+            for tok in _line_script_hits(line, known):
+                out[tok].add(me)
     return {k: sorted(v) for k, v in out.items()}
 
 
 def doc_refs(root: str) -> dict:
-    """文档中出现的 scripts/<name> → 提及该脚本的文档相对路径列表（排序、去重）。"""
+    """文档中出现的 scripts/<name> → 提及该脚本的文档相对路径列表（排序、去重）。
+
+    W1387 根修②：docs 扫描以 **git 已跟踪** 为准——原实现磁盘 glob 会把本机未跟踪的
+    个人文档（如 docs/S4-学术投稿/·个人面·不在铁律 8 清单但永不入库）计入 ⇒ 提交的
+    映射含 CI 干净检出没有的条目 ⇒ 两机判定必失配（W1387 实证：入口索引 JSON 侧
+    1 FAIL）。两机确定性 = git ls-files 为唯一事实源（与 W1387 根修①钩子只读
+    .githooks/ 同纪律：映射不得含机器态）。
+    """
     out = collections.defaultdict(set)
     paths = [p for p in ROOT_DOCS if os.path.exists(os.path.join(root, p))]
-    paths += glob.glob(os.path.join(root, "docs", "**", "*.md"), recursive=True)
+    tracked = None
+    r = subprocess.run(
+        ["git", "-C", root, "-c", "core.quotepath=false", "-z", "ls-files", "--", "docs"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", check=False,
+    )
+    if r.returncode == 0:
+        # 真仓库 ⇒ 两机确定性口径（git 已跟踪为唯一事实源）。
+        for name in (r.stdout or "").split("\0"):
+            name = name.replace("\\", "/")
+            if name.endswith(".md"):
+                tracked.add(name)
+    # 非 git 环境（单测假根）⇒ tracked=None 回退磁盘口径，保持测试 hermetic；
+    # git 失败在真仓库不存在（preflight 五检前置），不构成判定面。
+    for p in glob.glob(os.path.join(root, "docs", "**", "*.md"), recursive=True):
+        rel = os.path.relpath(p, root).replace("\\", "/")
+        if tracked is not None and rel not in tracked:
+            continue
+        paths.append(p)
     for p in paths:
         rel = os.path.relpath(p, root).replace("\\", "/")
         if rel.startswith(DOC_EXCLUDE_PREFIX) or rel == MD_PATH.replace("\\", "/"):
             continue
-        try:
-            with open(p, encoding="utf-8", errors="ignore") as fh:
-                for line in fh:
-                    for m in REF_RE.finditer(line):
-                        out[m.group(1)].add(rel)
-        except OSError:
+        lines = _read_lines(p)
+        if lines is None:
             continue
+        for line in lines:
+            for m in REF_RE.finditer(line):
+                out[m.group(1)].add(rel)
     return {k: sorted(v) for k, v in out.items()}
 
 

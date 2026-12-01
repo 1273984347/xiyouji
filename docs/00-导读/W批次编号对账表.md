@@ -177,7 +177,6 @@
 
 
 
-| W1328 | V3 收尾：全站页脚关联补齐（85 页）+ 看板 #cat= 深链筛选 + 治理计数收口 | 841441cb2 | —（待回填） | **已收官**（首笔回填 841441cb2） | 主会话 2026-11-26（W1328） | — | 本会话（W1328） | scripts/w1327_related_links.py · site/data（85 页） · site/dashboard.html · tests/unit/test_w1327_related_links.py · HANDOVER.md · docs/00-导读/遗留总账.md · scripts/output/_w1328_spec.json |
 | W1329 | V4 移动端回归：375/320 全量探针复跑与新增失败根修（页脚第三组后的触摸/溢出复核） | e9b5d3c73 | —（待回填） | **已收官**（首笔回填 e9b5d3c73） | 主会话 2026-11-26（W1329） | — | 本会话（W1329） | scripts/mobile_viewport_probe.py · site/system.css · site/data（按探针结果） · scripts/output/mobile_viewport_report*.json · CHANGELOG.md · HANDOVER.md |
 | W1330 | V1 交互二期：看板搜索深链 #q= + 键盘 / 聚焦 + 最近浏览（localStorage）+ 回到顶部 | 134d664a8 | —（待回填） | **已收官**（首笔回填 134d664a8） | 主会话 2026-11-26（W1330） | — | 本会话（W1330） | site/dashboard.html · site/static/js/recent.js · site/data（90 页埋点） · scripts/w1330_recent_inject.py · tests/unit/test_w1330_dashboard_interactions.py · HANDOVER.md |
 | W1331 | 竖版图表专项：165 页双视口探针 + 81 页窄屏根修（375/320 FAIL 0）+ T112 视觉遗留 24 项核验 | cb73ca594 | —（待回填） | **已收官**（首笔回填 cb73ca594） | 主会话 2026-11-26（W1331） | — | 本会话（W1331） | — |
@@ -236,4 +235,5 @@
 | W1384 | 渲染复核页级 sha 增量缓存（收官链最大瓶颈 7m25s→3.8s·全链约 12m→约 4m45s） | 638ecc1a2 | W1384 | **已收官**（638ecc1a2·渲染复核 sha 增量缓存·全链 3m48s·省 69%） | 主会话 2026-12-01（W1384） | scripts/output tests/unit scripts |
 | W1385 | ci_sim 缓存注入 | e533516f3 | —（待回填） | **已收官**（e533516f3·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1385） | — |
 | W1386 | CI 债清偿 forward-fix | 6d28e4503 | —（待回填） | **已收官**（6d28e4503·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1386） | — |
-| W1387 | 入口索引钩子扫描确定性根修 | —（待回填） | —（待回填） | 在途（认领·未收官） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1387） | — |
+| W1387 | 入口索引钩子扫描确定性根修 | 4f707dd2e | —（待回填） | **已收官**（4f707dd2e·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1387） | — |
+| W1388 | 入口索引 docs 扫描跟踪面口径 | —（待回填） | —（待回填） | 在途（认领·未收官） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1388） | — |

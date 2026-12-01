@@ -1,3 +1,14 @@
+### W1388（2026-12-01）：入口索引 docs 扫描跟踪面口径
+
+**本批要点**（W1388 入口索引 docs 扫描跟踪面口径·CI 收官第二笔）：
+
+> **来源**：W1387 修钩子行后 CI 入口索引仍余 1 FAIL——JSON 侧残留本机未跟踪文档条目（docs/S4-学术投稿/·个人面·git ls-files = 0）。
+> - **根因**：gen_entry_map.doc_refs 的 docs 扫描走**磁盘 glob**——本机个人文档（永不入库）被计入提交的映射 ⇒ CI 干净检出重算少一批条目 ⇒ 判失配。与根修①同族（机器态不得进映射）。
+> - **根修**：docs 扫描以 **git ls-files 跟踪面**为唯一事实源（真仓库恒走跟踪口径；非 git 环境——单测假根——回退磁盘口径保持 hermetic，真仓库 preflight 五检前置 git 必在）。
+> - **W1387 台账回填（E-311 首动作）**：状态→**已收官**（4f707dd2e·git 反填）。
+> - **验证**：pytest 2074 passed（tests 全树·4 skipped）·本地 --check 0 FAIL / 249 脚本·test_gen_entry_map 4/4·干净检出复刻待 CI 终判。
+> - **文件**：CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、AGENTS.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、.github/workflows/README.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、scripts/ENTRY-MAP.md、scripts/gen_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1388.txt、scripts/output/_w1388_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md
+
 ### W1387（2026-12-01）：入口索引钩子扫描确定性根修
 
 **本批要点**（W1387 入口索引钩子扫描确定性根修·CI 收官笔）：
@@ -827,21 +838,6 @@
 > - **文件**：见 file-index W1325 段。
 >
 > - **状态**：P0/P1/P2/P3 按报告主题全部处置；结构件按用户裁决物理归档。
-### W1324（2026-11-25）：方法论沉淀文档审查（28 篇只读评审 + 报告落位）
-
-> **来源**：用户 2026-11-25 指令「按这个方案生成报告」——对 `docs/10-方法论沉淀/` 全量方法论文档做一次结构与论证质量评审（HOTL document-review 通用 rubric + `docs/12-提示词库/05-项目审查任务书.md` 取证要求）。
->
-> - **执行（只读审计·零被审文档改动）**：28 个 md（含 README，4,272 行 / 296,637 B）分四组评审；主会话复核 P0 2/2、P1 20/32（其余标 B），并纠正子代理 1 处证据误判（`ci.yml` 实含 `check_js_syntax.py --all`）。
->
-> - **结论**：保留 7 / 需修订 16 / 建议合并 1 / 建议归档 4；P0 2（三skill 退役后仍给执行指令；前端SOP「样式生效」覆盖声明失实）· P1 32 · P2 45 · P3 27；系统性问题=W1279 地图化后 11/28 篇 AGENTS 章节锚悬空 + 退役工具按现役描述 + 计数裸写（43槽/48段、87页/522行、450行、W700+ 等）。
->
-> - **落位**：报告入 [方法论审查报告-2026-11-25.md](docs/11-方案报告/审查与评审/方法论审查报告-2026-11-25.md)；[docs/11-方案报告/README.md](docs/11-方案报告/README.md) §一登记（23→24 篇·全局序号 152）。
->
-> - **不做**：不改 `docs/10-方法论沉淀/` 任何文件；指针回扫/归档/计数实体化另批施工（报告 §七给建议批次主题，实际以对账表认领为准）。
->
-> - **文件**：见 file-index W1324 段。
->
-> - **状态**：审查报告 V1.0（只读·零被审文档改动）；修复建议待分批立项。
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -849,7 +845,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1387），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1388），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

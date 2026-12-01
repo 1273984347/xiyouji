@@ -195,3 +195,4 @@
 + W1385 ci_sim 缓存注入与 cascade manifest 自 add 根修，清偿 main CI pytest 既有红·无 workflow 结构改动）。
 + W1386 CI 三守卫存量债清偿：E402 上移与品牌豁免登记与 npm audit 修复·无 workflow 结构改动）。
 + W1387 入口索引钩子扫描确定性根修：只读已跟踪 githooks 去本机回退·无 workflow 结构改动）。
++ W1388 入口索引 docs 扫描跟踪面口径，两机判定归一·无 workflow 结构改动）。

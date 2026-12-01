@@ -1,3 +1,24 @@
+## W1388 入口索引 docs 扫描跟踪面口径（2026-12-01）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1388 | 级联派生面 |
+| archive/docs/（6 件） | W1388 | 级联派生面 |
+| docs/00-导读/（2 件） | W1388 | W1387 回填行 + W1388 认领行 |
+| docs/agent/（6 件） | W1388 | 级联派生面 |
+| scripts/（2 件） | W1388 | 重生成（docs 条目去本机未跟踪面） |
+| scripts/output/（15 件） | W1388 | 级联派生面 |
+| site/（3 件） | W1388 | 级联派生面 |
+| site/data/（3 件） | W1388 | 级联派生面 |
+| tests/unit/（2 件） | W1388 | 级联派生面 |
+| AGENTS.md | W1388 | 级联派生面 |
+| CHANGELOG.md | W1388 | 级联派生面 |
+| CITATION.cff | W1388 | 级联派生面 |
+| HANDOVER.md | W1388 | 级联派生面 |
+| README.md | W1388 | 级联派生面 |
+| STRUCTURE.md | W1388 | 级联派生面 |
+| pitfalls.md | W1388 | 级联派生面 |
+
 ## W1387 入口索引钩子扫描确定性根修（2026-12-01）
 
 | 文件 | W | 说明 |
@@ -986,19 +1007,5 @@
 | scripts/output/stats-changelog.json | W1325 | stats 变更史 |
 | scripts/output/stats-index.md | W1325 | stats 反向索引 |
 | site/data/search-index-docs.js | W1325 | 搜索索引刷新 |
-
-## W1324 方法论沉淀文档审查（2026-11-25）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| docs/11-方案报告/（2 件） | W1324 | 新增审查报告 + README §一登记（23→24 篇） |
-| .github/workflows/README.md | W1324 | 版本面推进 W1324 |
-| CITATION.cff | W1324 | 版本面推进 W1324 |
-| docs/00-导读/W批次编号对账表.md | W1324 | 认领行 |
-| CHANGELOG.md | W1324 | W1324 段 + 编号规则上限 |
-| HANDOVER.md | W1324 | 进度块 + 最后更新 + HEAD 同步 |
-| scripts/output/file-index.md | W1324 | W1324 段 |
-| scripts/output/stats.json | W1324 | stats 重跑（报表面待提交后计入） |
-| site/data/search-index-docs.js | W1324 | 搜索索引刷新（新增报告条目） |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。
