@@ -1,3 +1,24 @@
+## W1387 入口索引钩子扫描确定性根修（2026-12-01）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1387 | 级联派生面 |
+| archive/docs/（6 件） | W1387 | 级联派生面 |
+| docs/00-导读/（2 件） | W1387 | W1386 回填行 + W1387 认领行 |
+| docs/agent/（6 件） | W1387 | 级联派生面 |
+| scripts/（2 件） | W1387 | 重生成（钩子行去本机态污染） |
+| scripts/output/（10 件） | W1387 | 级联派生面 |
+| site/（3 件） | W1387 | 级联派生面 |
+| site/data/（3 件） | W1387 | 级联派生面 |
+| tests/unit/（2 件） | W1387 | 级联派生面 |
+| AGENTS.md | W1387 | 级联派生面 |
+| CHANGELOG.md | W1387 | 级联派生面 |
+| CITATION.cff | W1387 | 级联派生面 |
+| HANDOVER.md | W1387 | 级联派生面 |
+| README.md | W1387 | 级联派生面 |
+| STRUCTURE.md | W1387 | 级联派生面 |
+| pitfalls.md | W1387 | 级联派生面 |
+
 ## W1386 CI 债清偿 forward-fix（2026-12-01）
 
 | 文件 | W | 说明 |
@@ -979,26 +1000,5 @@
 | scripts/output/file-index.md | W1324 | W1324 段 |
 | scripts/output/stats.json | W1324 | stats 重跑（报表面待提交后计入） |
 | site/data/search-index-docs.js | W1324 | 搜索索引刷新（新增报告条目） |
-
-## W1323 八十一难难度热力图深化（2026-11-25）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1323 | 本批改动（版本面推进 W1323） |
-| archive/docs/（3 件） | W1323 | 本批改动（台账行窗口迁出） |
-| docs/00-导读/（2 件） | W1323 | 本批改动（W1323 登记） |
-| docs/11-方案报告/（1 件） | W1323 | 本批改动（stats 标记跟随 pytest_collected） |
-| scripts/output/（17 件） | W1323 | 本批改动（收官 spec） |
-| site/（4 件） | W1323 | 本批改动（收官生成） |
-| site/data/（3 件） | W1323 | 改：新增五阶段难度地形板块（卡片 + 聚合表 + 运行时洞察） |
-| site/en/（1 件） | W1323 | 改：EN 同步五阶段难度地形板块 |
-| CHANGELOG.md | W1323 | 本批改动（W1323 段） |
-| HANDOVER.md | W1323 | 本批改动（进度块 + 最后更新） |
-| AGENTS.md | W1323 | 本批改动（脚注条目 W1323） |
-| README.md | W1323 | 本批改动（版本面推进 W1323） |
-| STRUCTURE.md | W1323 | 本批改动（版本面推进 W1323） |
-| CITATION.cff | W1323 | 本批改动（版本面推进 W1323） |
-| pyproject.toml | W1323 | 本批改动（版本面推进 W1323） |
-| pytest.ini | W1323 | 本批改动（collected 计数） |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

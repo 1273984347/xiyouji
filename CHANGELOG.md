@@ -1,3 +1,14 @@
+### W1387（2026-12-01）：入口索引钩子扫描确定性根修
+
+**本批要点**（W1387 入口索引钩子扫描确定性根修·CI 收官笔）：
+
+> **来源**：W1386 推送后 CI 唯一红 = Delivery Gate 入口索引 2 FAIL——提交的 ENTRY-MAP 钩子行含本机态引用（历次推送被 Unit Tests/Code Quality 红掩盖·今日清偿后才显形）。
+> - **根因**：build_entry_map.collect_entries 钩子扫描「回退本机 .git/hooks」——本机手写 pre-commit（W424 现役钩子）引用 verify_delivery.py ⇒ 本地生成的映射被机器态污染；CI 干净检出无该本机态 ⇒ 重算少一条 ⇒ 2 FAIL。
+> - **根修**：钩子扫描只读**已跟踪的 .githooks/**（确定性来源·干净检出本就随检出携带）；本机钩子态由 .githooks/ 承载（W1288 迁仓内·git config core.hooksPath 启用·E-312）。回退分支不存在任何 .githooks 覆盖不了的入口。
+> - **验证**：干净检出 worktree 内重算映射与提交态一致（复刻 CI 判定路径）；本地 --check 0 FAIL / 249 脚本；test_gen_entry_map 全过；pytest 2074 passed（tests 全树·4 skipped）。
+> - **W1386 台账回填（E-311 首动作）**：状态→**已收官**（6d28e4503·git 反填）。
+> - **文件**：CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、AGENTS.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、.github/workflows/README.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、scripts/ENTRY-MAP.md、scripts/build_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1387.txt、scripts/output/_w1387_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md
+
 ### W1386（2026-12-01）：CI 债清偿 forward-fix
 
 **本批要点**（W1386 CI 债清偿 forward-fix·用户三项裁决落地）：
@@ -831,25 +842,6 @@
 > - **文件**：见 file-index W1324 段。
 >
 > - **状态**：审查报告 V1.0（只读·零被审文档改动）；修复建议待分批立项。
-### W1323（2026-11-25）：八十一难难度热力图深化（V2 余项·五阶段难度地形）
-
-> **来源**：HANDOVER「二、下一步方向」V2 可视化深化余项——八十一难难度热力图深化（W1320 对账核验后唯一未完成项）；用户 2026-11-25 指令「开 W1323」执行。
->
-> - **取证（先看现状）**：页面已有 ① 四维矩阵 ② 四维分布 ③ 交叉洞察 ④ 联动清单，但 `stage`（前传/初段/中段/后段/终段）字段**从未进入任何分析或视图**——章节排序只用了 `chNum`，五阶段聚合是空白面。
->
-> - **执行（新增板块）**：① 页内新增「五阶段难度地形」区块——五张阶段卡（阶段名 / 均分 / 难度条 / 难数·极难数·求助均次）+ 一张聚合表（阶段 / 回目范围 / 难数 / 均分 / 极难 / 平均求助 / 最高分难）+ 一段**运行时生成**的演进洞察；② 中英双页同步（EN 页无清单板块，新板块编号 ④；中文页清单顺延为 ⑤）；③ 所有数值由 `EMBEDDED_DATA`（含 `window.__hmData` 覆写面）实时计算，**不写死任何数字**——避免静态文案随数据漂移；④ 难度条用 `--ink-soft` 填充、峰值卡仅 1px accent 边框，不触碰第 49 槽朱砂实底判据；无新增动画，动效契约不动。
->
-> - **门禁报错与根修（第 76 槽棘轮）**：首版新增十个 `.stage-*` 类名 ⇒ 公共层覆盖率 11.7% < 下限 11.8% 判红（口径＝公共层类 / 全站使用类）。修法不抬阈值：卡片复用 `.stat-card`、内部改用 header/strong/small 元素与 `data-*` 属性选择器，**零新增类名** ⇒ 棘轮保持原值。
->
-> - **实测结果（file:// 直开）**：中英双页各渲染 5 卡 / 5 行，峰值卡唯一；洞察输出「后段均分 6.9，为五段最高；终段降至 3.8」；除字体 file:// CORS（既有环境行为）外零 console error；热力图 324 格照常渲染。
->
-> - **验证**：check_chart_data 239 页 FAIL 0；check_chart_degrade 237 页违例 0；check_chart_content_completeness 基线外新增 0；a11y_audit 全站 P0=0 / P1=0（第 14 槽全规则锁维持）；generate_csp 已重算并 --check 零漂移；第 76 槽公共层覆盖率维持基线（零新增类名）。
->
-> - **不做**：不新增图表类型（避免图表词表与图例判据的口径扩张）；不触碰四维矩阵与既有洞察文案；不做内容扩容（冻结裁决不受影响）。
->
-> - **文件**：见 file-index W1323 段。
->
-> - **状态**：V2 余项收口（判据零放宽·无新增豁免）。
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -857,7 +849,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1386），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1387），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

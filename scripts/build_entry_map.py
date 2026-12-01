@@ -90,17 +90,20 @@ def collect_entries(root):
     for wf in sorted(glob.glob(os.path.join(root, ".github", "workflows", "*.yml"))):
         scan_file(wf, os.path.basename(wf), "workflow", entries)
 
-    # A 组 #8：原实现只读 .git/hooks（本机安装副本、不入库）⇒ 干净克隆/CI 上钩子入口全部丢失。
-    # 先在版的 .githooks/ 优先，回退本机 .git/hooks，两者都在时以 .githooks 为准并记录来源。
+    # A 组 #8（W1373）：钩子入口只扫**已跟踪的 .githooks/**。
+    # W1387 根修：原实现回退本机 .git/hooks——那是机器运行态（W424 手写 pre-commit 引用
+    # verify_delivery.py），会把本机态污染进提交的映射 ⇒ CI 干净检出重算必失配
+    # （W1387 实证：ENTRY-MAP 钩子行两机不一致 → CI Delivery Gate 入口索引 2 FAIL·
+    # 历次推送被其他红掩盖）。干净克隆/CI 上 .githooks/ 本就随检出存在，本机回退
+    # 分支没有任何它覆盖而 .githooks 覆盖不了的入口；本机钩子态由 .githooks/ 承载
+    # （W1288 迁仓内·git config core.hooksPath 启用·E-312）。
     for hook in ("pre-commit", "pre-push", "post-commit", "post-merge"):
-        for base in (".githooks", os.path.join(".git", "hooks")):
-            p = os.path.join(root, base, hook)
-            if os.path.exists(p):
-                scan_file(p, "hook:" + hook, "hook", entries)
-                entries.append({"entry": "hook:" + hook, "kind": "hook-source",
-                                "script": "(%s)" % base, "line": 0, "strength": "meta",
-                                "raw": p})
-                break
+        p = os.path.join(root, ".githooks", hook)
+        if os.path.exists(p):
+            scan_file(p, "hook:" + hook, "hook", entries)
+            entries.append({"entry": "hook:" + hook, "kind": "hook-source",
+                            "script": "(.githooks)", "line": 0, "strength": "meta",
+                            "raw": p})
 
     for rel in ("scripts/pre_push_gate.py", "scripts/batch_closeout.py"):
         p = os.path.join(root, rel)

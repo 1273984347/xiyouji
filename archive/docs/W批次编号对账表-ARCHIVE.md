@@ -1255,3 +1255,5 @@
 - 2026-12-01（修剪迁入 2 行·W1325-W1326·号序切分）
 | W1325 | 方法论审查 P0-P3 全量处置（4 篇物理归档 + 1 篇合并 + 全目录指针/计数/路径修订） | d7fce25c8 | —（待回填） | 已收官（W1324+W1325 合并提交·首笔回填） | 主会话 2026-11-25（W1325） | — | 本会话（W1325） | docs/10-方法论沉淀/（27 篇非 README） · archive/docs/复盘报告/（5 件） · docs/INDEX.md · scripts/output/rag_index.json |
 | W1326 | 两轮推送 CI 等待纪律（E-321 入坑表 + 流水线第 6 步/§五） | 7c6b20ae7 | —（待回填） | 已收官（首笔回填 7c6b20ae7） | 主会话 2026-11-25（W1326） | — | 本会话（W1326） | docs/agent/pitfalls-topics/git-concurrency.md · archive/docs/pitfalls-detail-ARCHIVE.md · pitfalls.md · docs/10-方法论沉淀/批次交付流水线.md |
+- 2026-12-01（修剪迁入 1 行·W1327-W1327·号序切分）
+| W1327 | 页脚同类关联链接补全（看板 50 卡→同类 3 条·45 页 footer 注入·check 模式锁覆盖/死链/自页/分类） | 8a9e418ee | —（待回填） | **已收官**（首笔回填 8a9e418ee·对抗审查已派发） | 主会话 2026-11-25（W1327） | — | 本会话（W1327） | scripts/w1327_related_links.py · site/data（45 页） · CHANGELOG.md · HANDOVER.md · docs/00-导读/W批次编号对账表.md · scripts/output/_w1327_spec.json |

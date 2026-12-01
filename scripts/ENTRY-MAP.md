@@ -144,7 +144,7 @@
 
 ## 钩子（0）
 
-（空）钩子当前调用的脚本均已挂门禁，按优先级归入「挂门禁」：`scripts/ci_sim.py`、`scripts/verify_delivery.py`。
+（空）钩子当前调用的脚本均已挂门禁，按优先级归入「挂门禁」：`scripts/ci_sim.py`。
 
 ## Makefile 目标（12）
 
