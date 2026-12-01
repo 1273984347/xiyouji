@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（170）
+## 文件（171）
 
 ### Python 脚本
 
@@ -182,6 +182,7 @@
 - `test_w1367_gate_resilience.py`
 - `test_w1375_entrymap_step.py`
 - `test_w1383_mutation_step.py`
+- `test_w1384_render_cache.py`
 - `test_w851_j1_name_audit.py`
 - `test_w851_visual_regression_probe.py`
 

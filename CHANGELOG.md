@@ -1,3 +1,17 @@
+### W1384（2026-12-01）：渲染复核增量缓存
+
+**本批要点**（W1384 收官链效率优化批）：
+
+> **来源**：用户指令「优化一下效率」。先逐段实测定位瓶颈，不凭印象优化。
+> - **实测剖析（全链 12m14s）**：`_w1266_render_legend.py --all` **7m25s（占 62%）** · 豁免页模式 40s · mutation 步 95s（刚加） · 两 SVG 探针 <1s（已缓存） · prepare 4.5s · 其余约 2m。**瓶颈是渲染全量重扫，不是新加的 mutation 步**。
+> - **根因**：脚本每次对全部含图页重跑浏览器（每页 `wait_for_timeout(2000)` + 导航，180 页），尽管产物里**已存每页 sha**、且第 82 门禁逐页校验「档案 sha == 页面实况 sha」。典型的「有缓存数据、无缓存逻辑」。
+> - **根修（页级增量缓存）**：读旧档案 `{page: rec}` → 逐页算 sha（LF 归一，与门禁同口径）→ 命中复用旧 rec、变化页才重扫 → 按当前 targets 输出（删除页自然消失）。两个模式都加。
+> - **实测效果**：`--all` **7m25s → 3.8s**（缓存全命中），豁免页 40s → 1.3s；改 1 页后重扫 1 页 = 5.2s。全链预计 **12m14s → 约 4m45s（省 62%）**。第 82 门禁仍 0 FAIL。
+> - **fail-open 防护**：旧档案缺判定字段（pageVerdict/verdict/basis/legendItems/visibleLegend/seriesEvidence/consoleErrors/static/svgKinds 任一）⇒ 丢弃该条、回落重扫。防「缓存命中但门禁读到空值」。
+> - **未优化项（诚实登记）**：`check_chart_values` 48s 无缓存但已并行 5 workers，加缓存要改生产判据本体、风险收益不成比例，不动；mutation 步 95s 以保真优先，不动。
+> - **测试**：新增 `tests/unit/test_w1384_render_cache.py` 4 例（sha LF 归一 / 旧档案缺失损坏 fail-open 到空 / 主循环按 pending 分流 / 门禁 sha 校验未削弱）+ `test_chart_render_probe.py` 共 13 passed。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/batch_closeout.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1384.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1266_render_legend.py、scripts/output/_w1384_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1384_render_cache.py。
+
 ### W1383（2026-12-01）：变异测试台接入收官链
 
 **本批要点**（W1383 变异规格自动执行批）：
@@ -847,25 +861,6 @@
 > - **文件**：见 file-index W1321 段。
 >
 > - **状态**：常设项结清（转已处置 [x]）；判据加严（新增拒绝路径·无豁免/无放宽）。
-### W1320（2026-11-25）：Backlog 对账批（W1021 触发器 35 批点名·遗留 7 条实况核验 + 候选陈旧清理）
-
-> **来源**：`check_backlog_review.py` 机械点名——距上次对账（W1284）已 **35 批 ≥ 阈值 25**；W1320 开工 preflight 同报。用户 2026-11-25 指令「好的，执行吧」= 批准开对账批（判据=git 与测试实况，非条目自述）。
->
-> - **取证与判定**：对 HANDOVER「四、待办」的 W1288/W1289 两块遗留逐条拿 git / 门禁 / 现势实跑核——① 复盘触发器：W1311（T140 复盘批）已清偿，现势 1 天 / 8 批 / 15 提交未触发；② 计数链 N1-N5：W1319 preflight 实读全一致（板块篇数 {1:100,2:215,3:209,4:42,5:19,6:44} / verify 88 段 / 83 槽 / 426 坑 / 启动 Prompt 三计数）；③ 坑表写窗：W1290 六主题拆分结构性解除（C7 逐文件 ≤262144 B·现最大 flow-collab.md 126,068 B）；④ `assets/game/`：W1303 纳入版本管理（`.git/info/exclude` 内有解除注记）；⑤ 探针刷新前置：`batch_closeout` 的 refresh 步已在 gate 之前（W1319 收官链实证）。⇒ 6 条结清。
->
-> - **唯一未结转常设项**：W1287「下一批压到 1 笔」——W1318 实推 3 笔、W1319 实推 4 笔；根因＝容量 #7「单笔 <500 文件」× 637 页共享 CSS 重同步必然分笔，push-gate 的「每次推送 ≤1 笔」已物理兜底 ⇒ 批级多笔为已知代价，登记为 [ ] 常设项并给两条处置候选（接受并固化 / 立项研究分块提交）。
->
-> - **§二 候选陈旧清理**：V2 地理 3D（journey-geo-3d.html）与人物关系动态网络（character-relationship-3d.html）、V3 标签云（tag-cloud.html）、手搓绕过级联治理批（W982 落地 + W989 收尾）均已落地 ⇒ 从候选移除；E9 治理经验移植保留（外部仓动作·需用户授权）。
->
-> - **他方面**：W1240/W1241 两条他方会话行已随台账行窗归档，正本无滞留告警。
->
-> - **触发器归零**：台账本批行状态列写入事件 token「Backlog 对账已执行」⇒ 下次数点从 W1320 起算。
->
-> - **验证**：check_backlog_review 点名前 35 批 → 本批后归零；verify_delivery / pytest 见收官链；本批零代码/零样式改动（纯文档与登记面）。
->
-> - **文件**：见 file-index W1320 段。
->
-> - **状态**：对账完成（6 结 1 常设）；判据/阈值零变更；单笔提交（文件数远小于 #7 上限）。
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -873,7 +868,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1383），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1384），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

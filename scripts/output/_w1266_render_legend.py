@@ -42,6 +42,28 @@ def judge(d, verdict, basis, series):
     return ("single", "渲染后图元系列证据 %d（≤1）⇒ 单系列" % series)
 
 
+def _page_sha(path: Path) -> str:
+    """页内容 sha（LF 归一，与 check_chart_content_completeness._page_sha 同口径）。"""
+    raw = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(raw).hexdigest()[:12]
+
+
+def _load_prev(path: Path) -> dict:
+    """读旧档案的 {page: rec}；缺失/损坏返回空（fail-open 到全量重扫·安全）。"""
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        # W1384：不仅要有 page/sha，判定字段也须齐全——缺字段的旧记录复用后
+        # 门禁会读到空值（fail-open）。缺任一必要字段 ⇒ 丢弃、回落全量重扫。
+        need = ("page", "sha", "pageVerdict", "verdict", "basis", "legendItems",
+                "visibleLegend", "seriesEvidence", "consoleErrors", "static", "svgKinds")
+        return {r["page"]: r for r in data.get("rows", [])
+                if isinstance(r, dict) and all(k in r for k in need)}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
 def main():
     from playwright.sync_api import sync_playwright
 
@@ -58,21 +80,34 @@ def main():
     else:
         targets = sorted(mapping.keys())
 
+    # W1384：页级增量缓存——旧档案按 sha 复用，只重扫变化页。
+    # 门禁逐页校验「档案 sha == 页面实况 sha」（check_chart_content_completeness L727），
+    # 故未变页复用旧 rec 与全量重扫等价；删除页按 targets 过滤自然消失。
+    target_json = ALL_JSON if all_mode else AUDIT_JSON
+    prev = _load_prev(target_json)
     rows = []
+    pending = []  # (rel, sha) 需重扫
+    for rel in targets:
+        path = ROOT / rel
+        sha = _page_sha(path)
+        hit = prev.get(rel)
+        if hit and hit.get("sha") == sha:
+            rows.append(hit)  # 复用（保留原判定与全部字段）
+        else:
+            pending.append((rel, sha))
+    print("渲染复核增量：目标 %d · 缓存命中 %d · 重扫 %d" % (len(targets), len(rows), len(pending)))
+
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         ctx = browser.new_context(viewport={"width": 1280, "height": 900})
-        for rel in targets:
+        for rel, sha in pending:
             page = ctx.new_page()
             errors = []
             page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
             path = ROOT / rel
             url = "file:///" + path.as_posix().replace("\\", "/")
-            # W1286：按仓内规范（LF）归一后计算 sha——`.gitattributes` 声明 `* text=auto eol=lf`
-            #   ⇒ blob 恒为 LF，而 Windows 工作树因 core.autocrlf=true 为 CRLF
-            #   ⇒ 不归一则「本地档案 sha」与「CI 上 blob sha」永不相等 ⇒ CI 恒判档案过期。
-            _raw = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
-            rec = {"page": rel, "sha": hashlib.sha256(_raw).hexdigest()[:12]}
+            # W1286：sha 按 LF 归一（见 _page_sha）——W1384 起在 pending 阶段预算。
+            rec = {"page": rel, "sha": sha}
             html_text = path.read_text(encoding="utf-8", errors="ignore")
             nodes = list(cc.iter_nodes(cc.parse_html(html_text)))
             _, static_cls, static_lib = cc.chart_evidence(nodes, html_text)

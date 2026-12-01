@@ -177,7 +177,6 @@
 
 
 
-| W1324 | 方法论沉淀文档审查（28 篇只读评审 + 报告落位） | d7fce25c8 | —（待回填） | 已收官（W1324+W1325 合并提交·首笔回填） | 主会话 2026-11-25（W1324） | — | 本会话（W1324） | docs/11-方案报告/审查与评审/方法论审查报告-2026-11-25.md · docs/11-方案报告/README.md |
 | W1325 | 方法论审查 P0-P3 全量处置（4 篇物理归档 + 1 篇合并 + 全目录指针/计数/路径修订） | d7fce25c8 | —（待回填） | 已收官（W1324+W1325 合并提交·首笔回填） | 主会话 2026-11-25（W1325） | — | 本会话（W1325） | docs/10-方法论沉淀/（27 篇非 README） · archive/docs/复盘报告/（5 件） · docs/INDEX.md · scripts/output/rag_index.json |
 | W1326 | 两轮推送 CI 等待纪律（E-321 入坑表 + 流水线第 6 步/§五） | 7c6b20ae7 | —（待回填） | 已收官（首笔回填 7c6b20ae7） | 主会话 2026-11-25（W1326） | — | 本会话（W1326） | docs/agent/pitfalls-topics/git-concurrency.md · archive/docs/pitfalls-detail-ARCHIVE.md · pitfalls.md · docs/10-方法论沉淀/批次交付流水线.md |
 | W1327 | 页脚同类关联链接补全（看板 50 卡→同类 3 条·45 页 footer 注入·check 模式锁覆盖/死链/自页/分类） | 8a9e418ee | —（待回填） | **已收官**（首笔回填 8a9e418ee·对抗审查已派发） | 主会话 2026-11-25（W1327） | — | 本会话（W1327） | scripts/w1327_related_links.py · site/data（45 页） · CHANGELOG.md · HANDOVER.md · docs/00-导读/W批次编号对账表.md · scripts/output/_w1327_spec.json |
@@ -237,3 +236,4 @@
 | W1381 | 页面引用闭合变异规格 2 条（+1 负对照）· 按 verify 注册实参 --closure-only 对齐 | dd664061d | W1381 | **已收官**（dd664061d·闭合性规格 2 条·覆盖率 27.4%·ran=36 bad=0） | 主会话 2026-12-01（W1381） | scripts/output tests/unit docs/agent |
 | W1382 | 公共层覆盖率棘轮规格 2 条（一破一守）——历史 FAIL 频次>0 门禁全覆盖收官 | 2ac06ffd9 | W1382 | **已收官**（2ac06ffd9·棘轮规格 2 条·覆盖率 28.3%·高频门禁全覆盖·ran=38 bad=0） | 主会话 2026-12-01（W1382） | scripts/output tests/unit docs/agent |
 | W1383 | 变异测试台接入收官链（mutation 步：自建副本→prepare→apply→清理，38 条规格每批自动跑） | 79d9f456b | W1383 | **已收官**（79d9f456b·mutation 步入链·38 条规格每批自动跑 ran=38 bad=0） | 主会话 2026-12-01（W1383） | scripts/ tests/unit docs/agent |
+| W1384 | 渲染复核页级 sha 增量缓存（收官链最大瓶颈 7m25s→3.8s·全链约 12m→约 4m45s） | —（待回填） | —（待回填） | **在途** | 主会话 2026-12-01（W1384） | scripts/output tests/unit scripts |

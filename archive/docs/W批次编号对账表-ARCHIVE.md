@@ -1250,3 +1250,5 @@
 | W1322 | a11y P1 清零与全规则 P1 锁（E2-23 隐式 label 假阳性根修 + 六页 focus-visible + 热力图面板语义）+ 第 14 槽语义强化 | 279fd71e9560ed576d6295ec408d82824f683f49 | W1322（2026-11-25） | 已收官（a11y P1 清零 + 全规则 P1 锁·hash 下一批回填·E-311 纪律） | mavis | — | 本会话（W1322） | scripts/a11y_audit.py, tests/unit/test_a11y_audit.py, scripts/verify_delivery.py, docs/agent/gates.md, site/data/heaven-power-network.html, site/en/heaven-power-network.html, site/data/monster-hierarchy-network.html, site/en/monster-hierarchy-network.html, site/data/underworld-power-network.html, site/en/underworld-power-network.html, site/data/hardship-difficulty-heatmap.html |
 - 2026-12-01（修剪迁入 1 行·W1323-W1323·号序切分）
 | W1323 | 八十一难难度热力图深化（V2 余项）：五阶段难度地形（卡片 + 聚合表 + 实时洞察·中英双页·数值全部运行时计算） | 24b1f390d | —（待回填） | **已收官**（24b1f390d·git 反填·E-311） | mavis | — | 本会话（W1323） | site/data/hardship-difficulty-heatmap.html, site/en/hardship-difficulty-heatmap.html |
+- 2026-12-01（修剪迁入 1 行·W1324-W1324·号序切分）
+| W1324 | 方法论沉淀文档审查（28 篇只读评审 + 报告落位） | d7fce25c8 | —（待回填） | 已收官（W1324+W1325 合并提交·首笔回填） | 主会话 2026-11-25（W1324） | — | 本会话（W1324） | docs/11-方案报告/审查与评审/方法论审查报告-2026-11-25.md · docs/11-方案报告/README.md |
