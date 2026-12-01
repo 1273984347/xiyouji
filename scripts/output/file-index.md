@@ -1,3 +1,26 @@
+## W1389 入口索引 git 参数顺序与跟踪面口径终修（2026-12-01）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1389 | 级联派生面 |
+| archive/docs/（6 件） | W1389 | 级联派生面 |
+| docs/00-导读/（2 件） | W1389 | W1388 回填行 + W1389 认领行 |
+| docs/11-方案报告/（1 件） | W1389 | stats 标记刷新（pytest_collected 2078→2081） |
+| docs/agent/（6 件） | W1389 | 级联派生面 |
+| scripts/（2 件） | W1389 | 重生成（S4 条目 93→0） |
+| scripts/output/（16 件） | W1389 | 级联派生面 |
+| site/（3 件） | W1389 | 级联派生面 |
+| site/data/（3 件） | W1389 | 级联派生面 |
+| tests/unit/（3 件） | W1389 | 级联派生面 |
+| AGENTS.md | W1389 | 级联派生面 |
+| CHANGELOG.md | W1389 | 级联派生面 |
+| CITATION.cff | W1389 | 级联派生面 |
+| HANDOVER.md | W1389 | 级联派生面 |
+| README.md | W1389 | 级联派生面 |
+| STRUCTURE.md | W1389 | 级联派生面 |
+| pitfalls.md | W1389 | 级联派生面 |
+| pytest.ini | W1389 | stats 标记刷新（pytest_collected 2078→2081） |
+
 ## W1388 入口索引 docs 扫描跟踪面口径（2026-12-01）
 
 | 文件 | W | 说明 |
@@ -982,30 +1005,5 @@
 | scripts/output/stats-changelog.json | W1326 | stats 变更史 |
 | scripts/output/stats-index.md | W1326 | stats 反向索引 |
 | site/data/search-index-docs.js | W1326 | 搜索索引刷新 |
-
-## W1325 方法论审查 P0-P3 全量处置（2026-11-25）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| archive/docs/复盘报告/（7 件） | W1325 | 5 篇归档/合并 + INDEX.md/README.md 刷新 |
-| docs/10-方法论沉淀/（28 件） | W1325 | 4 篇指针 + dispatching 指针 + 其余篇 P0-P3 修订 |
-| docs/INDEX.md | W1325 | docs_index 重建 |
-| docs/00-导读/W批次编号对账表.md | W1325 | 认领行 + 台账腾窗 |
-| archive/docs/W批次编号对账表-ARCHIVE.md | W1325 | 台账最老行迁出 |
-| CHANGELOG.md | W1325 | W1325 段 + 编号规则上限 |
-| HANDOVER.md | W1325 | 进度块 + 最后更新 + HEAD 同步 |
-| STRUCTURE.md | W1325 | stats 标记跟随（report_docs 256） |
-| docs/11-方案报告/设计与架构方案/（2 件） | W1325 | stats 标记跟随（report_docs 256） |
-| CITATION.cff | W1325 | 版本面推进 W1325 |
-| .github/workflows/README.md | W1325 | 版本面推进 W1325 |
-| scripts/output/file-index.md | W1325 | W1325 段 |
-| scripts/output/_w1325_spec.json | W1325 | 收官 spec |
-| scripts/output/INDEX.md | W1325 | 目录件刷新（补 spec 行） |
-| scripts/output/README.md | W1325 | 目录件刷新（文件数 965→966） |
-| scripts/output/tools-inventory.md | W1325 | 工具清单刷新（时间戳） |
-| scripts/output/stats.json | W1325 | report_docs 255→256 |
-| scripts/output/stats-changelog.json | W1325 | stats 变更史 |
-| scripts/output/stats-index.md | W1325 | stats 反向索引 |
-| site/data/search-index-docs.js | W1325 | 搜索索引刷新 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

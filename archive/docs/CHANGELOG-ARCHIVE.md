@@ -25,6 +25,26 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1325（2026-11-25）：方法论审查 P0-P3 全量处置（5 件物理归档/合并 + 全目录指针与计数对齐）
+
+> **来源**：用户 2026-11-25 指令「先把 P0 P1 P2 P3 的问题处理完」——承接 W1324 方法论审查报告的 106 条发现（P0 2 / P1 32 / P2 45 / P3 27）。
+>
+> - **结构件（物理归档/合并）**：`三skill闭环` / `记忆研究理论框架应用方法论` / `双索引可追溯改造` / `agent-web技术栈迁移评估` 4 篇迁 `archive/docs/复盘报告/`，原路径保留指针；`dispatching-parallel-agents四subagent并行模式` 并入 `多Agent干扰治理与touches纪律` §四之三；`docs/INDEX.md`、`docs/10-方法论沉淀/README.md`、站内搜索索引、RAG 索引同步。
+>
+> - **P0 根修**：① 三skill 退役后仍给执行指令 → 物理归档 + 顶部/§五/§七/§九 封条「历史记录·勿执行」；② 前端SOP「样式生效已覆盖」失实 → 改为「仅渲染基线间接覆盖，无专门判据」，删除 archived 脚本现役路径与 AGENTS §5.2 悬空锚点。
+>
+> - **P1 指针/路径/计数**：11 篇 AGENTS 章节锚统一改指「§一 铁律 2/14 + §三 常用命令」；`reserve_w.py` 入流水线第 1 步、`release_prep --check-spec` 命令订正、preflight「三轨」→ 现役 1–7 项核验；`text-search.html` → `dataset/text-search.json`；43槽/48段、87页/522行、450行、W700+、门禁 N4、第 45/48 槽全部改指针或实测值；`user_profile.md`/本机路径改仓内镜像说明。
+>
+> - **P2/P3**：头五要素补齐 / 重复段指针化 / 模糊措辞与行号清理 / 白屏计数与脚本状态对齐 / 素材案例边界标注 / 幂等验证命令 / README 编号说明 / DRL RunCommand 与行号引用订正。
+>
+> - **验证**：`verify_delivery.py` 全量核心全绿（5 项辅助 WARN 不阻断）；`lint_links` 0 broken；`generate_csp.py --check` 0 漂移；`docs_index.py` / `_gen_search_index.py` / `gen_folder_docs.py --refresh` 已重建；`stats.py --w W1325` 刷新 report_docs 255→256；RAG BM25 本地缓存重建（`rag_index.json` 为 gitignored 缓存）。
+>
+> - **不做**：不新增豁免/白名单/基线；不修改 `docs/11-方案报告/` 审查报告正文（W1324 保持审查时点快照）。
+>
+> - **文件**：见 file-index W1325 段。
+>
+> - **状态**：P0/P1/P2/P3 按报告主题全部处置；结构件按用户裁决物理归档。
+
 ### W1324（2026-11-25）：方法论沉淀文档审查（28 篇只读评审 + 报告落位）
 
 > **来源**：用户 2026-11-25 指令「按这个方案生成报告」——对 `docs/10-方法论沉淀/` 全量方法论文档做一次结构与论证质量评审（HOTL document-review 通用 rubric + `docs/12-提示词库/05-项目审查任务书.md` 取证要求）。

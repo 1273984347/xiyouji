@@ -1,3 +1,13 @@
+### W1389（2026-12-01）：入口索引 git 参数顺序与跟踪面口径终修
+
+**本批要点**（W1389 入口索引 git 参数顺序终修·CI 收官第三笔）：
+
+> **来源**：W1388 修 docs 跟踪面口径后本地绿、CI 仍 1 FAIL——干净检出复刻锁定真根因：doc_refs 的 git 调用  写在  **之前** ⇒ git 当顶层未知选项 rc=129 ⇒ fail-open 回磁盘口径 ⇒ 本机未跟踪面（S4×93 条）混进提交映射。
+> - **终修**：参数顺序归位（ls-files -z 顺序归位）+ 三道机器锁（tests/unit/test_w1388_entry_map_determinism.py）：① doc_refs 输出 ⊆ git 跟踪面（两机不变量·真仓实跑）；② 参数顺序源锁（禁回退）；③ 失败语义锁（tracked=None 仅限非 git 环境的 hermetic 回退）。
+> - **W1388 台账回填（E-311 首动作）**：状态→**已收官**（69ba35e89·git 反填）。
+> - **验证**：重生成映射 **S4 条目 93→0**·本地 --check 0 FAIL / 249 脚本·不变量测试 3/3·test_gen_entry_map 4/4·ruff 全改动面 0 违规·pytest 2074 passed（tests 全树·4 skipped）。
+> - **文件**：CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、AGENTS.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、pytest.ini、.github/workflows/README.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、scripts/ENTRY-MAP.md、scripts/gen_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1389.txt、scripts/output/_w1389_spec.json、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1388_entry_map_determinism.py
+
 ### W1388（2026-12-01）：入口索引 docs 扫描跟踪面口径
 
 **本批要点**（W1388 入口索引 docs 扫描跟踪面口径·CI 收官第二笔）：
@@ -819,25 +829,6 @@
 > - **文件**：见 file-index W1326 段。
 >
 > - **状态**：教训入库（无代码/页面改动；无新增豁免）。
-### W1325（2026-11-25）：方法论审查 P0-P3 全量处置（5 件物理归档/合并 + 全目录指针与计数对齐）
-
-> **来源**：用户 2026-11-25 指令「先把 P0 P1 P2 P3 的问题处理完」——承接 W1324 方法论审查报告的 106 条发现（P0 2 / P1 32 / P2 45 / P3 27）。
->
-> - **结构件（物理归档/合并）**：`三skill闭环` / `记忆研究理论框架应用方法论` / `双索引可追溯改造` / `agent-web技术栈迁移评估` 4 篇迁 `archive/docs/复盘报告/`，原路径保留指针；`dispatching-parallel-agents四subagent并行模式` 并入 `多Agent干扰治理与touches纪律` §四之三；`docs/INDEX.md`、`docs/10-方法论沉淀/README.md`、站内搜索索引、RAG 索引同步。
->
-> - **P0 根修**：① 三skill 退役后仍给执行指令 → 物理归档 + 顶部/§五/§七/§九 封条「历史记录·勿执行」；② 前端SOP「样式生效已覆盖」失实 → 改为「仅渲染基线间接覆盖，无专门判据」，删除 archived 脚本现役路径与 AGENTS §5.2 悬空锚点。
->
-> - **P1 指针/路径/计数**：11 篇 AGENTS 章节锚统一改指「§一 铁律 2/14 + §三 常用命令」；`reserve_w.py` 入流水线第 1 步、`release_prep --check-spec` 命令订正、preflight「三轨」→ 现役 1–7 项核验；`text-search.html` → `dataset/text-search.json`；43槽/48段、87页/522行、450行、W700+、门禁 N4、第 45/48 槽全部改指针或实测值；`user_profile.md`/本机路径改仓内镜像说明。
->
-> - **P2/P3**：头五要素补齐 / 重复段指针化 / 模糊措辞与行号清理 / 白屏计数与脚本状态对齐 / 素材案例边界标注 / 幂等验证命令 / README 编号说明 / DRL RunCommand 与行号引用订正。
->
-> - **验证**：`verify_delivery.py` 全量核心全绿（5 项辅助 WARN 不阻断）；`lint_links` 0 broken；`generate_csp.py --check` 0 漂移；`docs_index.py` / `_gen_search_index.py` / `gen_folder_docs.py --refresh` 已重建；`stats.py --w W1325` 刷新 report_docs 255→256；RAG BM25 本地缓存重建（`rag_index.json` 为 gitignored 缓存）。
->
-> - **不做**：不新增豁免/白名单/基线；不修改 `docs/11-方案报告/` 审查报告正文（W1324 保持审查时点快照）。
->
-> - **文件**：见 file-index W1325 段。
->
-> - **状态**：P0/P1/P2/P3 按报告主题全部处置；结构件按用户裁决物理归档。
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -845,7 +836,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1388），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1389），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

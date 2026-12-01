@@ -230,12 +230,15 @@ def doc_refs(root: str) -> dict:
     out = collections.defaultdict(set)
     paths = [p for p in ROOT_DOCS if os.path.exists(os.path.join(root, p))]
     tracked = None
+    # W1387 ②修正（W1388 实证）：`-z` 必须跟在 ls-files 之后——放在子命令前会被当成
+    # git 顶层选项 rc=129 ⇒ 静默 fail-open 回磁盘口径 ⇒ 本机未跟踪面混进映射（S4 实证）。
     r = subprocess.run(
-        ["git", "-C", root, "-c", "core.quotepath=false", "-z", "ls-files", "--", "docs"],
+        ["git", "-C", root, "-c", "core.quotepath=false", "ls-files", "-z", "--", "docs"],
         capture_output=True, text=True, encoding="utf-8", errors="replace", check=False,
     )
     if r.returncode == 0:
         # 真仓库 ⇒ 两机确定性口径（git 已跟踪为唯一事实源）。
+        tracked = set()
         for name in (r.stdout or "").split("\0"):
             name = name.replace("\\", "/")
             if name.endswith(".md"):

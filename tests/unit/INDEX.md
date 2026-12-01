@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（172）
+## 文件（173）
 
 ### Python 脚本
 
@@ -184,6 +184,7 @@
 - `test_w1383_mutation_step.py`
 - `test_w1384_render_cache.py`
 - `test_w1385_ci_sim_cache_injection.py`
+- `test_w1388_entry_map_determinism.py`
 - `test_w851_j1_name_audit.py`
 - `test_w851_visual_regression_probe.py`
 
