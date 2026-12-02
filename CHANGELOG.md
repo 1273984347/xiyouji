@@ -1,3 +1,17 @@
+### W1395（2026-12-02）：判定口径订正与数据源恢复方案批
+
+**本批要点**（W1395 判定口径订正与数据源恢复方案批）：
+
+> **来源**：W1392-W1394 依赖债收尾后复算判定，实证两件事——① `fetch_gate_stats.py` 实跑 **HTTP 404**（GoatCounter 站点已不存在），W981「数据链恢复」是 2026-10-27 的时点状态，现已失效；② 冻结条款末句把「继续分发」写成「30 日 UV≥30」，而 `judge_gate` 的分发线是 30 日 ≥200 / 7 日 ≥100 ⇒ **同一条款可推出相反结论**（78 分按原文像已解冻，按脚本是中间态）。用户 2026-12-02 裁决「先订正口径、落判定记录，并把数据源恢复那批一起规划」。
+> - **口径订正**：`HANDOVER.md` 冻结条款末句改为**与脚本同源的三档表述**（分发 = 7 日 ≥100 或 30 日 ≥200；中间态 = 其余；归档 = 30 日 <30），并在条款内写明原文错在「把脱离归档线当成解冻线」，附本次复算取证。
+> - **判定记录**：`读者数据复盘.md` 追加「判定记录（2026-12-02·以快照复算）」——输入 5/78、输出**中间态**，并显式标注**输入非新测**、取数链 404 证据、以及本条不可用作「当前读者量」。
+> - **现状订正**：`访问统计方案.md` §一 增 W1395 复核注——W981 的「已恢复」标注为时点状态，当前全站无任何跨访客来源。
+> - **恢复方案（规划件）**：`docs/superpowers/plans/2026-12-02-reader-data-source-recovery.md`——硬约束 6 条（静态站 / 零 PII / 可离线复算 / 与守卫兼容 / 近零成本 / 不破坏交付链）、候选矩阵 5 项、**推荐 Cloudflare Worker + KV 自建端点**（唯一同时满足「可导出快照 + 30 日可复算 + 零成本」）、6 步实施、5 条可复算判据、3 项需用户裁决（选型 / 账号凭据 / 是否接受页面出现一次外域请求——即是否推翻 W806「零外域」裁决）、4 条风险与降级。
+> - **判据（全绿）**：本批纯文档面——`check_doc_sync` 0 FAIL、`check_plan_template` 0 新增不合规（方案件放 `docs/superpowers/plans/` 不进 11-方案报告/计划方案 的 32 项模板口径）、`judge_gate` 复算输出与记录一致（中间态）。
+> - **验证（全绿）**：pytest 2095 passed（tests 全树·4 skipped）；级联/门禁面照常。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：.github/workflows/README.md、.github/workflows/ci.yml、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/11-方案报告/调研与数据复盘/访问统计方案.md、docs/11-方案报告/调研与数据复盘/读者数据复盘.md、docs/superpowers/plans/2026-12-02-reader-data-source-recovery.md、docs/superpowers/plans/INDEX.md、docs/superpowers/plans/README.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1395.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1395_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1392_dep_security.py、xiyouji-agent-web/package-lock.json、xiyouji-agent-web/package.json、xiyouji-desktop/package-lock.json、xiyouji-desktop/package.json
+
 ### W1394（2026-12-02）：tar 跨 major 升版批
 
 **本批要点**（W1394 tar 跨 major 升版批）：
@@ -815,19 +829,6 @@
 > - **文件**：见 file-index W1332 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1331（2026-11-26）：竖版图表专项与 T112 视觉遗留核验
-
-
-> **来源**：用户 2026-11-26 指令「开始 V4 竖版图表专项和 T112 视觉遗留核验」。
-> - **竖版图表专项**：新建双视口图表探针（`_w1331_chart_portrait_probe.py`：载体/压缩比/有效字号/标签越界/不可达裁切五类事实，file:// 实测 165 页）。375 竖屏基线 OK 54 / WARN 64 / **FAIL 47**——159 个 svg 被压到有效字号 <8px（最甚 2.7px），根因三类：固定 viewBox 的 svg 缺窄屏 min-width（容器有滚动条但无内容可滚·40 页）、svg 直挂 section 无滚动轴、绘制层标签越出 svg 边界。
-> - **根修**：`_w1331_chart_portrait_fix.py` 对 81 页注入窄屏 `@media` 块（222 条规则·`data-w1331="1"` 幂等标记）：`min-width` = viewBox 宽（保 1:1 + 横向可滚而非压缩，DESIGN §6.4 同源）、父容器不可滚时 `*:has(> 选择器)` 精确补 `overflow-x:auto`、越界标签 `overflow:visible`。重建块继承旧规则（分阶段修复不丢前一次成果）；8–9.5px 微压缩只记 WARN 不强行加宽（避免给运行时重设 viewBox 的响应式小图强加 min-width）。
-> - **实测结果**：**375：OK 109 / WARN 56 / FAIL 0；320：OK 100 / WARN 65 / FAIL 0**（WARN = 标签越出 svg 边界但容器可滚可达 + 8–9.5px 响应式小图）。最大修复项：journey-route #timeline 3.1px→10px、character-appearance #chart-timeline 3.2px→10px、concept-device #prismSvg 2.7px→10px。
-> - **T112 视觉遗留核验**：`_w1331_t112_verify.py` 对 T112 报告 §9.2/§9.4/§9.6 共 24 项做机器核验（S 静态可复算 / R 引用探针 / M 未自动化）：**已清偿 10 / 部分 3 / 存续 6 / 未核验 4 / 不属视觉面 1**。已清偿含徽标对比度、暗色簇间连线、SVG 文字越出视口、表格横滚、980px 图表、3D 固定高、FAB 遮挡、数据位衬线、hero 巨号、移动端不可达裁切；存续项按族归并登记遗留总账 **L-13～L-15**（图表绘制层+暗色对比度 / 公共层 summary 双三角+--shadow-2 / 视觉零散四项）。
-> - **机器判据**：单测 8 例（build_block 压缩/越界/缺锚点分支、真实页注入恰一块、规则与 viewBox 对账、grade 负样本、CLI smoke）；注入器 `--dry/--report/--revert` 三模式。
-> - **验证**：全量探针 375/320 双视口 FAIL 0；`_w1331_chart_portrait_report_375.json`/`_320.json` 入库存证；T112 核验 JSON 入库。
-> - **文件**：见 file-index W1331 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -835,7 +836,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1394），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1395），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

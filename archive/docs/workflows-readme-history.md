@@ -202,3 +202,4 @@
 + W1392 构建期依赖告警清零 - cross-spawn 与 minimatch 等升版，三处 lockfile 同步·无 workflow 结构改动）。
 + W1393 CI 三红清偿 - 锁按 CI npm 版本重生成、生产依赖 ws 升版、Playwright 作业固定 24.04·无 workflow 结构改动）。
 + W1394 构建期依赖 tar 升 8.0.4 - overrides 双树落地并附打包验证·无 workflow 结构改动）。
++ W1395 冻结条款口径订正与判定记录 - 附数据源恢复方案候选矩阵与判据·无 workflow 结构改动）。

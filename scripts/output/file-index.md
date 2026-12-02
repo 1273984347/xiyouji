@@ -1,3 +1,27 @@
+## W1395 判定口径订正与数据源恢复方案批（2026-12-02）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（2 件） | W1395 | 级联派生面 |
+| archive/docs/（6 件） | W1395 | 级联派生面 |
+| docs/00-导读/（2 件） | W1395 | W1395 认领行 |
+| docs/11-方案报告/（3 件） | W1395 | stats 纪元面（collected 计数） |
+| docs/superpowers/（3 件） | W1395 | 新增：数据源恢复方案（候选矩阵+判据+需裁决三项） |
+| scripts/（1 件） | W1395 | 级联派生面 |
+| scripts/output/（16 件） | W1395 | 级联派生面 |
+| site/（4 件） | W1395 | 级联派生面 |
+| site/data/（3 件） | W1395 | 级联派生面 |
+| tests/unit/（3 件） | W1395 | gen_folder_docs 拾取新测试 |
+| xiyouji-agent-web/（2 件） | W1395 | tar 7.5.22→8.0.4 |
+| xiyouji-desktop/（2 件） | W1395 | tar 7.5.22→8.0.4（跨 major·唯一补丁版本） |
+| AGENTS.md | W1395 | 级联派生面 |
+| CHANGELOG.md | W1395 | 本批段 |
+| CITATION.cff | W1395 | 级联派生面 |
+| HANDOVER.md | W1395 | 冻结条款末句订正为三档同源 + 本批进度 |
+| README.md | W1395 | 级联派生面 |
+| STRUCTURE.md | W1395 | 级联派生面 |
+| pytest.ini | W1395 | stats 纪元面（collected 2095） |
+
 ## W1394 tar 跨 major 升版批（2026-12-02）
 
 | 文件 | W | 说明 |
@@ -988,28 +1012,5 @@
 | README.md | W1332 | 本批改动 |
 | STRUCTURE.md | W1332 | 本批改动 |
 | pytest.ini | W1332 | 本批改动 |
-
-## W1331 竖版图表专项与 T112 视觉遗留核验（2026-11-26）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1331 | 本批改动 |
-| archive/docs/（5 件） | W1331 | 本批改动 |
-| docs/（1 件） | W1331 | 本批改动 |
-| docs/00-导读/（3 件） | W1331 | 本批改动 |
-| docs/11-方案报告/（4 件） | W1331 | 本批改动 |
-| scripts/（6 件） | W1331 | 本批改动 |
-| scripts/output/（22 件） | W1331 | 本批改动 |
-| site/（4 件） | W1331 | 本批改动 |
-| site/data/（40 件） | W1331 | 本批改动 |
-| site/en/（44 件） | W1331 | 本批改动 |
-| tests/unit/（3 件） | W1331 | 本批改动 |
-| AGENTS.md | W1331 | 本批改动 |
-| CHANGELOG.md | W1331 | 本批改动 |
-| CITATION.cff | W1331 | 本批改动 |
-| HANDOVER.md | W1331 | 本批改动 |
-| README.md | W1331 | 本批改动 |
-| STRUCTURE.md | W1331 | 本批改动 |
-| pytest.ini | W1331 | 本批改动 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

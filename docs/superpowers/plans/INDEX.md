@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（11）
+## 文件（12）
 
 ### Markdown 文档
 
@@ -25,6 +25,7 @@
 - `2026-10-14-interference-governance-roadmap.md`
 - `2026-10-18-pd3-heuristic-review-report.md`
 - `2026-12-02-lfs-text-purity-failclosed-fix.md`
+- `2026-12-02-reader-data-source-recovery.md`
 
 ---
 

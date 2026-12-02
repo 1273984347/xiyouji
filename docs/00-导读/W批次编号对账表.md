@@ -177,7 +177,6 @@
 
 
 
-| W1335 | 归档分卷收口（C 先行·B 终态）：清单双形态 + T5 覆盖/T6 总量判据 + 250 号宽范围卷 + 旧卷冻结只读 | 364544335 | W1335（2026-11-27） | **已收官**（首笔回填 364544335） | 主会话 2026-11-27（W1335） | — | 本会话（W1335） | scripts/gen_archive_manifest.py, scripts/check_archive_health.py, scripts/archive_tier2.py, tests/unit/test_w1335_archive_sharding.py, archive/docs/ARCHIVE-MANIFEST.md, archive/docs/ARCHIVE-T5-EXEMPTIONS.md, scripts/output/archive-manifest.json, docs/00-导读/文档规范.md, Makefile, CHANGELOG.md, HANDOVER.md |
 | W1336 | 页脚版本生成化（gen_version_footer + make dukou-footer）+ 归档覆盖门禁第 84 槽（T5/T6 阻断·用户批准铁律 8 面改动） | cdd9513c6 | W1336（2026-11-27） | **已收官**（首笔回填 cdd9513c6） | 主会话 2026-11-27（W1336） | — | 本会话（W1336） | scripts/gen_version_footer.py, scripts/check_archive_health.py, scripts/verify_delivery.py, docs/agent/gates.md, Makefile, site/dukou-engine.html, CHANGELOG.md, HANDOVER.md |
 | W1337 | 归档分卷维护手册（方法论第 30 篇：三层容器 / 清单寻址 / 六判据 / 六场景 / 反面清单 / 可证伪演练） | 42be83d01 | W1337（2026-11-27） | **已收官**（首笔回填 42be83d01） | 主会话 2026-11-27（W1337） | — | 本会话（W1337） | docs/10-方法论沉淀/归档分卷维护手册.md, docs/10-方法论沉淀/README.md, CHANGELOG.md, HANDOVER.md |
 | W1338 | 复盘批 T1：W1312-W1337 二十六批全区间复盘（容量治本/推送编排/归档结构三线）·报告落 docs/11-方案报告/工作复盘与优化分析报告/ | 6e54fcc50 | W1338（2026-11-27） | **已收官**（6e54fcc50·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-27（W1338） | — | 本会话（W1338） | docs/11-方案报告/工作复盘与优化分析报告/,docs/11-方案报告/README.md,TODOS.md |
@@ -237,3 +236,4 @@
 | W1392 | 依赖树安全债清偿：三处 lockfile 升版（cross-spawn/minimatch/glob/ws） | 9d2d4b2bc | —（待回填） | **已收官**（9d2d4b2bc·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1392） | — |
 | W1393 | CI 债 forward-fix：lighthouse 锁按 CI npm 版本重生成 + agent-web ws 升版 + Playwright 作业固定 24.04 | ea08eb021 | —（待回填） | **已收官**（ea08eb021·git 反填·共 3 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1393） | — |
 | W1394 | tar 跨 major 升 8.0.4（overrides 双树）+ 打包与单测验证 | c4410486c | —（待回填） | **已收官**（c4410486c·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1394） | — |
+| W1395 | 判定口径订正与数据源恢复方案：冻结条款三档同源 + 判定记录 + 恢复候选矩阵 | —（待回填） | —（待回填） | 在途（认领·未收官） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1395） | — |
