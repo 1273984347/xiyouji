@@ -1,3 +1,14 @@
+### W1402（2026-12-03）：降级路径坑位补录批
+
+**本批要点**（W1402 降级路径坑位补录批）：
+
+> **来源**：W1401 实测暴露「docstring 承诺的降级路径从未实现」——`tracked_files` 在 git 取数失败时静默返回空集，导致工具清单写出「共 0 件」、160 个用例连坐；用户令「下批补成 E-328，文档降级路径也一起进坑表」。范围限于坑表补录，不改工具行为。
+> - **E-328（流程域）**：文档 / docstring 里承诺的降级路径**必须与实现同测**——只写不测等于没有；实跑会退化成**静默归零**（空集既骗过人又骗过门禁）。纪律四条：① 降级路径要有 monkeypatch 触发失败面的用例，断言降级后的取值形态（不只测正常路径）；② 降级产物必须**可区分**（非空 / 带标记 / 抛错三选一），空集永不作默认；③ 生成器对「取数与磁盘规模严重不符」要 fail-closed；④ 出现「大批用例同时失败、单跑全绿」先查共享取数面是否瞬时返空，别归因环境抖动。
+> - **同族排查（轻量）**：扫 `scripts/*.py` 的「回退 / 降级 / fallback」承诺——`agent_start`（W1104 四类显式告警）、`check_action_refs`（CI 模式降级 WARN）、`batch_closeout --resume-from`（未知步名拒绝降级成全跑）均为**承诺与实现同源**；唯一失配项即 W1401 已修。
+> - **计数**：坑位 433→**434**（流程 228→229），stats 标记面跟随；`check_pitfalls_split` C1–C7 全 PASS（C4 本体 289 / 反查表 289·零遗漏零多余零重复）。
+> - **状态**：已落地（认领登记 W1402·待提交）。
+> - **文件**：.agent/skills/puti-shouye/SKILL.md、.githooks/pre-push、.github/workflows/README.md、.pre-commit-config.yaml、AGENTS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/遗留总账.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent-guardrails/merge-patch.md、docs/agent-guardrails/README.md、docs/agent/gates.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、HANDOVER.md、pitfalls.md、pytest.ini、README.md、scripts/agent_validate.py、scripts/check_pitfalls_split.py、scripts/check_script_coverage.py、scripts/gen_tools_inventory.py、scripts/install_hooks.sh、scripts/mutation_lab.py、scripts/output/_cascade_files_W1399.txt、scripts/output/_cascade_files_W1400.txt、scripts/output/_cascade_files_W1401.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1402_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/INDEX.md、scripts/output/mutation-specs.json、scripts/output/README.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/tracked_files.py、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、STRUCTURE.md、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_hook_wiring.py、tests/unit/test_mutation_specs.py、tests/unit/test_pitfalls_split.py、tests/unit/test_tracked_files.py、scripts/output/_cascade_files_W1402.txt
+
 ### W1401（2026-12-03）：推送链路坑位补录批
 
 **本批要点**（W1401 推送链路坑位补录批）：
@@ -824,18 +835,6 @@
 > - **文件**：见 file-index W1339 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1338（2026-11-27）：复盘批 T1：W1312-W1337 二十六批全区间复盘
-
-> **来源**：preflight T1 触发（距上篇复盘 3 天 ≥ 3 天；后续 26 批 / 56 提交，T2 ≥30 批与 T3 ≥80 提交未触发）——用户指令「先等 CI 跑完再开始 P1」，P1 即复盘批。
-> - **区间与规模**：W1312-W1337 二十六批 / 53 提交（`22885b0c7..HEAD`）/ 1,145 文件（+110,788 / −1,350,141 行）；净删除中 93.2% 来自共享 CSS 压缩两笔（462 文件 −839,538 行 / 212 文件 −418,488 行）。
-> - **三线收敛**：① 容量（W1315-W1319：8 模块依赖环清零 / 搜索语料三副本归一 / 索引去重 + gzip 压缩 / 共享 CSS 无损压缩与全站重同步 / CSS 源瘦身余量 48→3,277 B）；② 推送编排（W1320/W1321/W1326：Backlog 对账、巨批分笔 ≤500 件且每笔自洽、safe_commit 索引态分歧判据、两轮推送等待 E-321）；③ 归档结构（W1335-W1337：清单双形态 + T5/T6 判据 + 250 号宽范围卷 + 旧卷冻结 + 第 84 槽阻断 + 维护手册第 30 篇）。
-> - **视觉全量探针三维**：移动端 375/320（8 页裁切根修）、竖版图表 165 页（81 页根修·FAIL 0）、夜读态 243 页（FAIL 46→0·深底浅字 110 块/83 页根修 + 637 页重分发）、A1 交叉引用 100 回 0 死链。
-> - **报告**：`docs/11-方案报告/工作复盘与优化分析报告/工作复盘与优化分析报告-2026-11-27.md`（10 章模板 + 3 附录）——经验 E-01~E-08（Top1 手工不变量应生成化 4.75）/ 技能 S-03~S-05 任务卡 / 未用 U-01~U-05 / 场景 SC-01~SC-06 / 问题 P-01~P-12 与问题族 FAM-43~46（三族超复发阈值·均已有机器判据或挂账）/ 工作流 WF-10~12 / 行动 A-01~A-08。
-> - **同批清偿**：TODOS 挂起交付两行（C1/C2）判据经 W1334 首笔 `8eafa3c1c` 实测满足（5 件 + 2 件刷新产物已在库·工作树干净）⇒ 按「完成即删」清偿；复盘登记面与目录面的口径差已显式披露（不改判据·登记为 A-08）。
-> - **验证**：preflight PASS（N1-N5 一致）；区间 CI 五件套在 HEAD `4c12067b8` 全绿；本批改内联脚本 0 处（CSP 零漂移）；docs-only 面仍跑 full 全量（含第 80/82 槽探针与渲染档案刷新）。
-> - **文件**：见 file-index W1338 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -843,7 +842,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1401），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1402），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

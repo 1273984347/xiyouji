@@ -1,3 +1,30 @@
+## W1402 降级路径坑位补录批（2026-12-03）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .agent/skills/（1 件） | W1402 | 本批 touched |
+| .githooks/（1 件） | W1402 | 本批 touched |
+| .github/workflows/（1 件） | W1402 | 本批 touched |
+| archive/docs/（6 件） | W1402 | 本批 touched |
+| docs/00-导读/（3 件） | W1402 | 本批 touched |
+| docs/11-方案报告/（1 件） | W1402 | 本批 touched |
+| docs/agent/（8 件） | W1402 | 本批 touched |
+| docs/agent-guardrails/（2 件） | W1402 | 本批 touched |
+| scripts/（7 件） | W1402 | 本批 touched |
+| scripts/output/（18 件） | W1402 | 本批 touched |
+| site/（4 件） | W1402 | 本批 touched |
+| site/data/（3 件） | W1402 | 本批 touched |
+| tests/unit/（6 件） | W1402 | 本批 touched |
+| .pre-commit-config.yaml | W1402 | 本批 touched |
+| AGENTS.md | W1402 | 本批 touched |
+| CHANGELOG.md | W1402 | 本批 touched |
+| CITATION.cff | W1402 | 本批 touched |
+| HANDOVER.md | W1402 | 本批 touched |
+| pitfalls.md | W1402 | 本批 touched |
+| pytest.ini | W1402 | 本批 touched |
+| README.md | W1402 | 本批 touched |
+| STRUCTURE.md | W1402 | 本批 touched |
+
 ## W1401 推送链路坑位补录批（2026-12-03）
 
 | 文件 | W | 说明 |
@@ -1016,22 +1043,5 @@
 | README.md | W1339 | 当前批次行升版 |
 | STRUCTURE.md | W1339 | 当前批次行升版 |
 | CITATION.cff | W1339 | 版本字段升版 |
-
-## W1338 复盘批 T1：W1312-W1337 二十六批全区间复盘（2026-11-27）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1338 | 头部版本与里程碑区间行升版 |
-| archive/docs/（1 件） | W1338 | 台账行窗归档目标 |
-| docs/00-导读/（2 件） | W1338 | 认领行 + 行窗归档（迁出 W1279） |
-| docs/11-方案报告/（2 件） | W1338 | 新增：二十六批全区间复盘报告（10 章 + 3 附录） |
-| scripts/output/（5 件） | W1338 | 本批 spec |
-| site/（1 件） | W1338 | 页脚链前插 W1338（脚本生成） |
-| TODOS.md | W1338 | 清偿挂起交付两行（C1/C2）+ 最后更新行 |
-| CHANGELOG.md | W1338 | 新增 W1338 段 + 编号规则上限同步 |
-| HANDOVER.md | W1338 | HEAD + 进度段 + 最后更新行（概要块滚动） |
-| README.md | W1338 | 当前批次行升版 |
-| STRUCTURE.md | W1338 | 当前批次行升版 |
-| CITATION.cff | W1338 | 版本字段升版 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。
