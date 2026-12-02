@@ -1,0 +1,97 @@
+#!/bin/sh
+# 仓库唯一权威提交门禁（W1397 根修·随 clone 入库）。
+# 启用（每个克隆一次性）：git config core.hooksPath .githooks
+# 自检：git hook run pre-commit —— 返回 0 且输出含 verify_delivery 汇总行才算落地。
+# 根因说明：此前 core.hooksPath=.githooks 但本目录只有 pre-push，
+#           .git/hooks/pre-commit 被旁路 ⇒ gates.md「pre-commit 强制」不成立（W1397/E-312）。
+set -u
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT" || exit 1
+
+# 1) 敏感信息拦截（gitleaks 可用则拦；不可用显式 WARN，不静默放过）
+GL="$(command -v gitleaks 2>/dev/null || true)"
+if [ -n "$GL" ] && [ -x "$GL" ]; then
+  "$GL" git --pre-commit --staged --redact --no-banner || {
+    echo "敏感信息拦截：暂存内容疑似含密钥/凭证，提交被阻止。" >&2
+    exit 1
+  }
+else
+  echo "WARN gitleaks 不可用——本提交跳过密钥扫描（CI security_scan 兜底）。" >&2
+fi
+
+# 2) 交付门禁（--scope auto 按改动路径分级；解释器逐一实测，不按 PATH 形状挑）
+GATE="$ROOT/scripts/verify_delivery.py"
+if py -3 -c "import sys" >/dev/null 2>&1; then
+  py -3 "$GATE" --scope auto
+  RC=$?
+elif python3 -c "import sys" >/dev/null 2>&1; then
+  python3 "$GATE" --scope auto
+  RC=$?
+elif python -c "import sys" >/dev/null 2>&1; then
+  python "$GATE" --scope auto
+  RC=$?
+else
+  echo "ERR: 未找到可运行的 Python 3.12（py -3 / python3 / python 实测均失败）" >&2
+  exit 1
+fi
+if [ "$RC" -ne 0 ]; then
+  echo "" >&2
+  echo "交付校验未通过，提交被阻止。请先修复上述 FAIL 项。" >&2
+  echo "   （如确需跳过：git commit --no-verify）" >&2
+  exit 1
+fi
+
+# 3) 提交前三问（提醒不阻断·结论须落 CHANGELOG 验证栏或台账备注）
+echo ""
+echo "提交前三问自检（铁律 18·结论落 CHANGELOG 验证栏或台账备注）："
+echo "  ① 本批过程中遇到的问题是否全部在本批内解决或登记去向（无顺手跳过）？"
+echo "  ② 同类问题是否会再犯——防复发机器判据/坑表条目是否已落地（无判据的教训=未解决）？"
+echo "  ③ 其他 Agent 能否从项目内文件（AGENTS/CHANGELOG/pitfalls/台账）了解本批全部决策与遗留？"
+echo "     凡写入私有记忆的教训必须同步落仓（铁律 16-⑥ 载体铁则）。"
+
+# 4) 运行时可见性提醒（领先未推送笔数）
+UPSTREAM=$(git rev-parse --abbrev-ref --symbolic-full-name "@{u}" 2>/dev/null || echo origin/main)
+AHEAD=$(git rev-list --count "${UPSTREAM}..HEAD" 2>/dev/null || echo 0)
+if [ "$AHEAD" -ge 1 ]; then
+  if [ "$AHEAD" -ge 3 ]; then
+    echo "⚠ 本地领先 ${UPSTREAM} $AHEAD 笔未推送——机器故障即丢失，建议尽快 git push。"
+  else
+    echo "· 本地领先 ${UPSTREAM} $AHEAD 笔（可顺手 git push）。"
+  fi
+fi
+
+# 5) 残留计数（排除 staged-only 行）
+RESIDUE=$(git status --porcelain | grep -vc '^.[ ]' || true)
+if [ "$RESIDUE" -ge 1 ]; then
+  echo "· 工作树尚有 $RESIDUE 件未提交残留（不含本笔）——若属他批在途件，下次提交请按 spec 清单精确 add 勿用 add -u。"
+fi
+
+# >>> agent-guardrails block（由 scripts/install_hooks.sh 管理·勿手改）>>>
+# agent-guardrails：只检查暂存区的 .py（W1077 立·用户令）
+# 位置保证：gitleaks 与 verify_delivery 已在上面执行完毕，本段只追加、不替换任何既有检查。
+# 范围：git diff --cached --diff-filter=ACM；豁免 tmpe/ 与 _ 前缀一次性脚本（与 pyproject 口径一致）。
+ROOT="${ROOT:-$(git rev-parse --show-toplevel 2>/dev/null)}"
+[ -n "$ROOT" ] || exit 0
+STAGED_PY=$(git -C "$ROOT" diff --cached --name-only --diff-filter=ACM -- '*.py' | while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  case "$f" in tmpe/*) continue ;; esac
+  case "${f##*/}" in _*) continue ;; esac
+  [ -f "$ROOT/$f" ] && printf '%s\n' "$f"
+done)
+if [ -n "$STAGED_PY" ]; then
+  COUNT=$(printf '%s\n' "$STAGED_PY" | wc -l | tr -d ' ')
+  echo ""
+  echo "== agent-guardrails：暂存区 .py 结构检查（$COUNT 个；宽档阈值 + api_diff 阻断）=="
+  if command -v bash >/dev/null 2>&1; then
+    # shellcheck disable=SC2086
+    AGENT_GUARDRAILS_STAMP=1 bash "$ROOT/scripts/guardrails/check_changed.sh" --strict-api $STAGED_PY || {
+      echo ""
+      echo "agent-guardrails 检查未通过，提交被阻止（误报可 git commit --no-verify）。"
+      exit 1
+    }
+  else
+    echo "[SKIP] 未找到 bash，agent-guardrails 结构检查跳过（不阻断）。"
+  fi
+fi
+# <<< agent-guardrails block <<<
+exit 0

@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（176）
+## 文件（177）
 
 ### Python 脚本
 
@@ -73,6 +73,7 @@
 - `test_four_digit_wnum.py`
 - `test_gen_entry_map.py`
 - `test_history_grep.py`
+- `test_hook_wiring.py`
 - `test_inline_css_resync.py`
 - `test_inlined_css_source.py`
 - `test_ledger_first_hash.py`

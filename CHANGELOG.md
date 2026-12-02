@@ -1,3 +1,16 @@
+### W1397（2026-12-02）：pre-commit 失效 P0 根修批
+
+**本批要点**（W1397 pre-commit 失效 P0 根修批）：
+
+> **来源**：W1396 审计发现 `core.hooksPath=.githooks` 但仓库 `.githooks/` 只有 pre-push ⇒ `.git/hooks/pre-commit` 被旁路，`git hook run pre-commit` rc=1，gates.md「pre-commit 强制」为假机制（E-312）。用户 2026-12-02 令「下一批先修 pre-commit P0，别等现在；重新派发对抗审查」。
+> - **根修**：三处钩子位置收敛为仓库 `.githooks/` 单一权威目录——新增版本化 `.githooks/pre-commit`（gitleaks + `verify_delivery --scope auto` + 提交前三问 + 残留提示 + agent-guardrails 全链，去机器绝对路径），`install_hooks.sh` 目标从 `.git/hooks/` 改为 `.githooks/` 并在 hooksPath 未设时显式告警。
+> - **连带根因**：`install_hooks.sh` 原用 `awk -v bf=<mktemp 路径>`；Windows 返回反斜杠路径被 awk 当转义（`\U/\A/\L/\T`）⇒ guardrails 块被清空。改用 `ENVIRON` 传值，安装两次零差异幂等。
+> - **机器判据**：新增 `tests/unit/test_hook_wiring.py`（6 例）钉住单一目录、全链内容、可移植性、安装目标与 hooksPath 告警；`test_agent_validate.py` 补 4 例对抗审查修复。
+> - **对抗审查结果**：重派 subagent 报 2 个真实归因缺陷（反斜杠嵌套路径误判为根文件、只有行号却标 none）与 4 项契约风险；已全部修复——路径归一、precision 诚实化、JSON 通道校验 issues/notes、runner 异常转 InfraError、`--out` 失败转 ERROR envelope、T7 改 Z99。自测 14/14、相关单测 25 passed。
+> - **判据**：`git hook run pre-commit` 返回 0 且实跑 verify_delivery（首跑红 3 项系在途 spec 未登记，收官后复跑）；`verify_delivery --scope full` 核心 0 FAIL、`pre_push_gate` 全绿。
+> - **状态**：已落地（认领登记 W1397·待提交）。
+> - **文件**：.github/workflows/README.md、.githooks/pre-commit、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、TODOS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/MAINTAINING.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/agent_validate.py、scripts/install_hooks.sh、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1397.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1397_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/output/_w1266_allrender.json、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_agent_validate.py、tests/unit/test_hook_wiring.py
+
 ### W1396（2026-12-02）：Validation Harness phase-1 单门禁适配器批
 
 **本批要点**（W1396 Validation Harness phase-1 单门禁适配器批）：
@@ -817,18 +830,6 @@
 > - **文件**：见 file-index W1334 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1333（2026-11-26）：A1 交叉引用与 reader 阅读体验
-
-
-> **来源**：用户 2026-11-26 指令「开始 W1333」，方向经 AskUserQuestion 裁决为「1+2+4」：A1 交叉引用 + reader 阅读体验 + A5 两篇提质。
-> - **A1 逐回交叉引用**：新建 `scripts/w1333_a1_crossref.py`（--dry/--apply/--check 三模式·幂等标记 `<!-- w1333-crossref -->`）——按 chapter-meta（num / main_characters）给 100 回各注入 1 条「相邻回 + 人物主文件」关联行（别名表：观世音→观音、如来佛祖→如来；外传/深化不作主链接），**0 死链**；reader 重生成后自动改写为站内链接。
-> - **reader 阅读体验**：`build_reader.py` 的 `fold_sections` 让**首个折叠（剧情梗概）默认 open**——此前回目页三个折叠全收起、首屏可读内容为零；其余折叠保持渐进披露。重生成 636 页 + 内联 CSS 635 页重同步 + nav/analytics 补注入；第 62 槽 reader 完整性 0 FAIL、reader/RSS 新鲜度 0 FAIL。
-> - **A5 两篇提质**：`西游与禅宗公案专题.md` 修复 2 条坏引文（第1回多余 `”`、第3回引号错乱）并按原文补全；`佛道思想.md` 新增「禅宗公案读法 vs 内丹修炼次第」对照节（复用篇首已核验的第1/78/85 回引文）。引文核验 5+3 条命中率 100%；术语门禁新违规 0；元信息块 v2 通过。
-> - **同批根修（E-322·收官链拦下）**：`w1167_analytics_inject.py` 的幂等更新分支以 `</head>` 为右端整段重建 ⇒ 同区注入块（W1284 `label-contrast.js` / W1331 `chart-portrait <style>`）被洗掉 **168 页**（触发面=`build_reader.py` 收尾自动全站重跑注入器）⇒ 第 80 槽 graphic 违例 **0 → 1679**。改为**只按本块行形态收敛**，并按 HEAD 原文加法式补回 129 页；判据 = `--dry-run` 改动 0 / `--check` PASS + 单测 2 例（邻居保留 / 只换本块）。
-> - **机器判据**：单测 8 例（A1 六例 + 注入器保留与幂等两例）。
-> - **文件**：见 file-index W1333 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -836,7 +837,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1396），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1397），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

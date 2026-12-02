@@ -67,7 +67,7 @@ CHECKS = {
     },
 }
 
-# 判据 code → 处置提示（C1-C8 为现役全集；未知 code 走 FALLBACK，见 T7）。
+# 判据 code → 处置提示（C1-C8 有专用提示；C9/C10 及未来 code 走 FALLBACK，见 T7）。
 FIX_HINTS = {
     "C1": "README 抬头（W/日期）与 CHANGELOG 顶段对齐；或给该行加 doc-sync:exempt 豁免",
     "C2": "HANDOVER 头链链首 W 与 CHANGELOG 顶段对齐",
@@ -86,9 +86,10 @@ FALLBACK_HINT = (
 RE_CODE = re.compile(r"^([A-Z]\d+[a-z]?(?:-[a-z])?)\s*:")
 # 只认文档/数据面（md/html/json/css/js/yaml）。刻意不含 .py：判据消息里的
 # 「python scripts/stats.py …」是处置命令，不是违规文件（W1396 实测误归因）。
+# 第二支为根目录 md 通式（pitfalls.md / TODOS.md / DESIGN.md 等），前置断言防嵌套误吞。
 RE_FILE = re.compile(
-    r"((?:docs|site|scripts|tests|archive|dataset|source|\.github)/[\w.\-/]+\.(?:md|html|json|css|js|ya?ml))"
-    r"|((?:CHANGELOG|HANDOVER|README|STRUCTURE|AGENTS|CLAUDE)\.md)"
+    r"((?:docs|site|scripts|tests|archive|dataset|source|\.github)/[\w.\\/\-]+\.(?:md|html|json|css|js|ya?ml))"
+    r"|(?<![/\w])([A-Za-z][\w.-]*\.md)"
 )
 RE_LINE_PAIR = re.compile(r"L(\d+)\s*与\s*L(\d+)")  # C8：第一个是前次，第二个是违规行
 RE_LINE = re.compile(r"(?:L|行\s*)(\d+)")
@@ -120,18 +121,23 @@ def code_of(issue: str) -> str:
 
 
 def locate(code: str, message: str) -> tuple:
-    """提取 (file, line, precision)。提取不到即 None——不猜、不编造。"""
-    mf = RE_FILE.search(message or "")
+    """提取 (file, line, precision)。提取不到即 None——不猜、不编造。
+
+    Windows 反斜杠路径先归一为 /，否则 (?<![/\\w]) 前置断言会把嵌套路径误判为根文件。
+    """
+    msg = (message or "").replace("\\", "/")
+    mf = RE_FILE.search(msg)
     path = (mf.group(1) or mf.group(2)) if mf else None
     line = None
-    mp = RE_LINE_PAIR.search(message or "")
+    mp = RE_LINE_PAIR.search(msg)
     if code.startswith("C8") and mp:
         line = int(mp.group(2))
     else:
-        ml = RE_LINE.search(message or "")
+        ml = RE_LINE.search(msg)
         if ml:
             line = int(ml.group(1))
-    precision = "exact" if path and line else ("partial" if path else "none")
+    # 只有行号没有文件也算 partial——不能标 none 后从 unattributed 中消失。
+    precision = "exact" if path and line else ("partial" if path or line else "none")
     return path, line, precision
 
 
@@ -169,9 +175,9 @@ def last_json_line(stdout: str) -> dict:
             obj = json.loads(s)
         except ValueError:
             continue
-        if isinstance(obj, dict):
+        if isinstance(obj, dict) and {"issues", "notes"} <= set(obj):
             return obj
-    raise InfraError("判据 stdout 末段无合法 JSON（--json 通道失效或判据崩溃）")
+    raise InfraError("判据 stdout 末段无 harness.v1 JSON（issues/notes 缺失·判据崩溃或通道失效）")
 
 
 def _subprocess_runner(cmd: list, timeout: int) -> tuple:
@@ -184,6 +190,8 @@ def _subprocess_runner(cmd: list, timeout: int) -> tuple:
         )
     except subprocess.TimeoutExpired as exc:
         raise InfraError("判据超时（%ss）：%s" % (timeout, " ".join(cmd))) from exc
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise InfraError("判据无法执行（%s）：%s" % (type(exc).__name__, " ".join(cmd))) from exc
     return p.returncode, p.stdout or "", p.stderr or ""
 
 
@@ -221,7 +229,7 @@ def envelope(name: str, result: dict) -> dict:
         "verdict": "PASS" if rc == 0 else "FAIL",
         "count": len(records),
         "records": records,
-        "unattributed": [r["message"] for r in records if r["precision"] == "none"],
+        "unattributed": [r["message"] for r in records if not (r["file"] or r["line"])],
         "notes": result["notes"],
         "summary": {"by_code": by_code, "by_precision": by_precision},
     }
@@ -241,9 +249,14 @@ def write_out(path: str, data: dict) -> None:
     parent = os.path.dirname(os.path.abspath(path))
     os.makedirs(parent, exist_ok=True)
     tmp = "%s.tmp.%d" % (path, os.getpid())
-    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
-    os.replace(tmp, path)
+    # 不新增显式 raise（api_diff 视异常签名变化为破坏性）——OSError 自然上抛，main 统一转 ERROR。
+    try:
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
 
 
 def render_human(env: dict) -> str:
@@ -290,6 +303,15 @@ def _self_test() -> int:
          and fix_hint("C5d") == FIX_HINTS["C5"])
     case("T10 处置命令路径不误归因", lambda: locate(
         "C5d", "C5d: stats.json 漂移——重跑 python scripts/stats.py --w W1396")[0] is None)
+    case("T11 反斜杠嵌套路径归一", lambda: locate(
+        "C8", r"C8: docs\agent\gates.md 同段重复（L42 与 L48）")[:2]
+        == ("docs/agent/gates.md", 48))
+    case("T12 仅行号也算 partial", lambda: locate("C3", "C3: 第 L12 行漂移")[2] == "partial")
+    case("T13 无 issues/notes 的 JSON 不采信", lambda: _raises(
+        lambda: last_json_line('{"comment": "not a gate result"}')))
+    case("T14 仅行号不落 unattributed", lambda: envelope(
+        "doc-sync", {"rc": 1, "records": [to_record("doc-sync", CHECKS["doc-sync"], "C3: L12")],
+                     "notes": []})["unattributed"] == [])
 
     bad = 0
     for name, ok, err in cases:
@@ -313,8 +335,8 @@ def _fake_envelope(rc: int) -> dict:
 
 
 def _unknown_code_ok() -> bool:
-    rec = to_record("doc-sync", CHECKS["doc-sync"], "C9: 未来新增判据")
-    return rec["fix_hint"] == FALLBACK_HINT and rec["check"] == "doc-sync/C9"
+    rec = to_record("doc-sync", CHECKS["doc-sync"], "Z99: 未来新增判据")
+    return rec["fix_hint"] == FALLBACK_HINT and rec["check"] == "doc-sync/Z99"
 
 
 def _print_list() -> None:
@@ -345,11 +367,11 @@ def main(argv=None) -> int:
 
     try:
         env = envelope(a.gate, run_gate(a.gate))
-    except InfraError as exc:
+        if a.out and not a.no_out:
+            write_out(a.out, env)
+    except (InfraError, OSError) as exc:
         env = error_envelope(a.gate, exc)
 
-    if a.out and not a.no_out:
-        write_out(a.out, env)
     if a.json:
         print(json.dumps(env, ensure_ascii=False, indent=2))
     else:

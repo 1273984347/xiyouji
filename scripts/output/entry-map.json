@@ -4529,7 +4529,9 @@
    "ci": [
     "ci.yml"
    ],
-   "hook": [],
+   "hook": [
+    "hook:pre-commit"
+   ],
    "by_script": [
     "agent_start.py",
     "build_entry_map.py",

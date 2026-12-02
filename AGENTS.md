@@ -58,7 +58,7 @@ python scripts/verify_delivery.py --scope full                 # 全量门禁（
 python scripts/agent_validate.py --gate doc-sync --json        # 单门禁结构化验证（phase-1·默认不写盘·聚合器非门禁）
 python scripts/batch_closeout.py --spec scripts/output/_w####_spec.json   # 收官链单入口
 python scripts/pre_push_gate.py                                # 推送判据（guardrails→verify→pytest→ci_sim）
-git config core.hooksPath .githooks                            # 克隆后一次性·启用仓内 pre-push 闸门（W1288·E-312）
+git config core.hooksPath .githooks                            # 克隆后一次性·启用仓内 pre-commit + pre-push 双闸门（W1397·E-312 根修）
 python scripts/safe_commit.py -m "..." --expect-spec scripts/output/_w####_spec.json  # 提交（防代提）
 python scripts/generate_csp.py                                 # 改内联脚本后必跑（铁律 3）
 py -3 -m pytest tests/unit -q                                  # 单测面
@@ -75,4 +75,4 @@ Windows 单机的解释器三语境 / 编码 / heredoc / curl / 路径等环境�
 2. 每批核心 2 同步（CHANGELOG + HANDOVER）·批次经台账认领·提交一律 safe_commit（防代提）。
 3. 有复用价值的教训落 pitfalls（16-⑥ 载体铁则）·同类两犯的纪律**上提本文件铁律区**（上提后在坑条目预防段标注）。
 
-*本文件由 AGENTS 通读项目后生成于 2026-08-16（v2.3.73 W458）；W458-W707 沿革已迁 [archive/docs/AGENTS-ARCHIVE.md](archive/docs/AGENTS-ARCHIVE.md)（W709 建·W1391-W1391 级联自动滚动·脚注保留最近 5 条·每条 ≤120 字·日期阿拉伯形态·grep 查勿通读）；2026-12-02（W1392）：构建期依赖告警清零（三处 lockfile）；pytest 二千零九十五 passed；2026-12-02（W1393）：CI 三红清偿（锁对齐/依赖升版/镜像固定）；pytest 二千零九十五 passed；2026-12-02（W1394）：tar 升 8.0.4 并附打包验证；pytest 二千零九十五 passed；2026-12-02（W1395）：判定口径订正与恢复方案入库；pytest 二千零九十五 passed；2026-12-02（W1396）：Validation Harness phase-1 落地 doc-sync 适配器；pytest 二千一百一十五 passed。如与上述权威文档冲突，以权威文档为准。*
+*本文件由 AGENTS 通读项目后生成于 2026-08-16（v2.3.73 W458）；W458-W707 沿革已迁 [archive/docs/AGENTS-ARCHIVE.md](archive/docs/AGENTS-ARCHIVE.md)（W709 建·W1392-W1392 级联自动滚动·脚注保留最近 5 条·每条 ≤120 字·日期阿拉伯形态·grep 查勿通读）；2026-12-02（W1393）：CI 三红清偿（锁对齐/依赖升版/镜像固定）；pytest 二千零九十五 passed；2026-12-02（W1394）：tar 升 8.0.4 并附打包验证；pytest 二千零九十五 passed；2026-12-02（W1395）：判定口径订正与恢复方案入库；pytest 二千零九十五 passed；2026-12-02（W1396）：Validation Harness phase-1 落地 doc-sync 适配器；pytest 二千一百一十五 passed；2026-12-02（W1397）：pre-commit P0 根修与对抗审查修复；pytest 二千一百二十五 passed。如与上述权威文档冲突，以权威文档为准。*

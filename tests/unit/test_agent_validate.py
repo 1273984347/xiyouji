@@ -50,9 +50,37 @@ def test_no_location_is_null():
 
 
 def test_unknown_code_falls_back():
-    rec = av.to_record("doc-sync", av.CHECKS["doc-sync"], "C9: 未来新增判据")
-    assert rec["check"] == "doc-sync/C9"
-    assert rec["fix_hint"] == av.FALLBACK_HINT
+    for code in ("C9", "C10", "Z99"):
+        rec = av.to_record("doc-sync", av.CHECKS["doc-sync"], code + ": 未来新增判据")
+        assert rec["check"] == "doc-sync/" + code
+        assert rec["fix_hint"] == av.FALLBACK_HINT
+
+
+def test_backslash_nested_path_normalized():
+    file, line, precision = av.locate("C8", r"C8: docs\agent\gates.md 同段重复（L42 与 L48）")
+    assert (file, line, precision) == ("docs/agent/gates.md", 48, "exact")
+
+
+def test_line_only_is_partial_and_attributed():
+    env = av.envelope("doc-sync", {"rc": 1, "records": [
+        av.to_record("doc-sync", av.CHECKS["doc-sync"], "C3: L12")], "notes": []})
+    assert env["records"][0]["precision"] == "partial"
+    assert env["unattributed"] == []
+
+
+def test_json_without_gate_keys_rejected():
+    with pytest.raises(av.InfraError):
+        av.last_json_line('{"comment": "not a gate result"}')
+
+
+def test_out_failure_becomes_error_envelope(monkeypatch, capsys):
+    def boom(path, data):
+        raise av.InfraError("disk full")
+    monkeypatch.setattr(av, "write_out", boom)
+    monkeypatch.setattr(av, "run_gate", lambda name: {"rc": 0, "records": [], "notes": []})
+    rc = av.main(["--gate", "doc-sync", "--json", "--out", "tmpe/unwritable.json"])
+    assert rc == 2
+    assert json.loads(capsys.readouterr().out)["verdict"] == "ERROR"
 
 
 def test_variant_code_c5d():

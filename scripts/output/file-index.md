@@ -1,3 +1,27 @@
+## W1397 pre-commit 失效 P0 根修批（2026-12-02）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .githooks/（1 件） | W1397 | 本批 touched |
+| .github/workflows/（1 件） | W1397 | 本批 touched |
+| archive/docs/（6 件） | W1397 | 本批 touched |
+| docs/00-导读/（2 件） | W1397 | 本批 touched |
+| docs/11-方案报告/（1 件） | W1397 | 本批 touched |
+| docs/agent/（1 件） | W1397 | 本批 touched |
+| scripts/（3 件） | W1397 | 本批 touched |
+| scripts/output/（16 件） | W1397 | 本批 touched |
+| site/（3 件） | W1397 | 本批 touched |
+| site/data/（2 件） | W1397 | 本批 touched |
+| tests/unit/（4 件） | W1397 | 本批 touched |
+| AGENTS.md | W1397 | 本批 touched |
+| CHANGELOG.md | W1397 | 本批 touched |
+| CITATION.cff | W1397 | 本批 touched |
+| HANDOVER.md | W1397 | 本批 touched |
+| README.md | W1397 | 本批 touched |
+| STRUCTURE.md | W1397 | 本批 touched |
+| TODOS.md | W1397 | 本批 touched |
+| pytest.ini | W1397 | 本批 touched |
+
 ## W1396 Validation Harness phase-1 单门禁适配器批（2026-12-02）
 
 | 文件 | W | 说明 |
@@ -978,36 +1002,5 @@
 | xiyouji-agent-web/（1 件） | W1334 | package.json 登记新单测 |
 | xiyouji-agent-web/server/（1 件） | W1334 | chat.ts 落「问答 token 用量」结构化日志 |
 | xiyouji-agent-web/server/engine/（4 件） | W1334 | usage 承接三件（openai-compat/types/agent-loop）+ 新增 openai-compat.test.ts |
-
-## W1333 A1 交叉引用与 reader 阅读体验（2026-11-26）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .agent/skills/（1 件） | W1333 | 计数标记跟随（E-322 入表·427→428） |
-| .github/workflows/（1 件） | W1333 | 本批改动 |
-| archive/docs/（6 件） | W1333 | 本批改动 |
-| archive/scripts/（7 件） | W1333 | 目录件刷新（w1332 分组入索引） |
-| docs/（1 件） | W1333 | 本批改动 |
-| docs/00-导读/（2 件） | W1333 | 本批改动 |
-| docs/01-全书逐回解读/（100 件） | W1333 | 本批改动 |
-| docs/04-文化与历史背景/（2 件） | W1333 | 本批改动 |
-| docs/11-方案报告/（4 件） | W1333 | 本批改动 |
-| docs/agent/（7 件） | W1333 | 六主题计数跟随（stats 刷新） |
-| scripts/（8 件） | W1333 | 本批改动 |
-| scripts/guardrails/（1 件） | W1333 | 根修：Get-ChangedPyFiles 并入 @{u}...HEAD（E-3 |
-| scripts/output/（16 件） | W1333 | 本批改动 |
-| site/（8 件） | W1333 | 本批改动 |
-| site/data/（65 件） | W1333 | 本批改动 |
-| site/en/（60 件） | W1333 | 本批改动 |
-| site/reader/（636 件） | W1333 | 本批改动 |
-| tests/unit/（5 件） | W1333 | 本批改动 |
-| AGENTS.md | W1333 | 本批改动 |
-| CHANGELOG.md | W1333 | 本批改动 |
-| CITATION.cff | W1333 | 本批改动 |
-| HANDOVER.md | W1333 | 本批改动 |
-| README.md | W1333 | 本批改动 |
-| STRUCTURE.md | W1333 | 本批改动 |
-| pitfalls.md | W1333 | 索引壳计入 E-322（反查表） |
-| pytest.ini | W1333 | 本批改动 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

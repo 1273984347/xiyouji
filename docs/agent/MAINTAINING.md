@@ -66,8 +66,9 @@ AGENTS 版本脚注由级联自动滚动（保留最近 5 条·每条 ≤120 字
 - `make` 未安装：Makefile 目标不可用，直调 `python scripts/<对应脚本>`（映射见 Makefile 注释）。
 - 全局 Python 3.12·无项目 `.venv`：`pytest`/`playwright`/`pip_audit` 加 `-m` 前缀调用，**三语境分清**——① 仓内文档/工具表/CI/Makefile 一律写可移植形态 `python -m <工具>`（CI 在 Linux·`py` 不存在）；② 本机 PowerShell 侧统一 `py -3 -m`（该侧 `python` 是应用执行存根·调用即 exit 9009 无输出）；③ 本机 git-bash 侧 `python` 为实解释器可直呼。`py -3` 两 shell 一致指向全局 3.12，但**不得写成全仓约定**（`py` 非跨平台·CI/Linux 失效）。`ruff`/`uv`/`node`/`npm`/`git`/`gh`/`pwsh` 可直呼。
 - `pwsh`（PowerShell 7）与 `powershell`（5.1）并存：需 PowerShell 时一律用 `pwsh`（默认 UTF-8 无 BOM）；`powershell` 是 5.1（GBK 默认·W509 BOM 坑源），且仍遵守仓内「禁 PowerShell 写仓内文件」铁则。
-- 提交门禁 hook（.git/hooks/pre-commit）与本清单同口径取解释器：首选 `py -3`，回退系统 Python 3.12 绝对路径，两者均须实测可运行（`-c "import sys"` 返回 0）才选用；**不按 PATH 上的 `python`/`python3` 形状挑选**（两 shell 解析不同·见上一条）·不依赖任何厂商托管运行时路径。
-- pre-commit 框架**已装**（实测 4.6.0·W1014 订正本条与磁盘现势的矛盾）但**禁 `install`**：`pre-commit install` 会覆盖手写 `.git/hooks/pre-commit`，破坏零依赖门禁。`.pre-commit-config.yaml` 仅为「误 install 后核心门禁不丢」的等价备份（W424），现役执行路径恒为手写钩子；W1014 已删其指向退役件 `sync_docs.py` 的坏 hook 段。
+- 提交门禁 hook = **`.githooks/pre-commit`（W1397 根修·随 clone 入库的唯一权威钩子；与 pre-push 同目录）**，与 `.git/hooks/` 及用户级 `~/.githooks/` 两处旧副本脱离关系。`core.hooksPath=.githooks` 时 `.git/hooks/` 整体旁路，`git hook run pre-commit` 可自检是否真生效。取解释器同口径：首选 `py -3`，回退 `python3` / `python`，均须实测可运行（`-c "import sys"` 返回 0）才选用；**不按 PATH 形状挑选**·版本化钩子禁含机器绝对路径。
+- `scripts/install_hooks.sh` 幂等维护该文件中的 agent-guardrails 标记块（W1397 起目标从 `.git/hooks/` 改为 `.githooks/`）；Windows 下 `mktemp` 返回反斜杠路径，awk 传值须走 `ENVIRON`（`-v` 会把 `\U/\A/\L/\T` 当转义致块清空，已由 `test_hook_wiring.py` 钉住）。
+- pre-commit 框架**已装**（实测 4.6.0·W1014）但**禁 `install`**：`pre-commit install` 会覆盖手写钩子，破坏零依赖门禁。`.pre-commit-config.yaml` 仅为误 install 后的等价备份（W424）；现役执行路径恒为 `.githooks/pre-commit`；W1014 已删其指向退役件 `sync_docs.py` 的坏 hook 段。
 - 本机取数与命令坑（W902 自 Agent 记忆固化·长期实测）：`curl` 必须 `--ssl-no-revoke`（本机代理链下否则大面积失败）；`/tmp` 对 Windows Python 不可见（Git Bash 的 /tmp 是 MSYS 虚拟路径·Python 侧须用 `tempfile` 或仓内 tmpe/）；`gh api` 查询含中文的 search 语句必须走 `-f` 参数（URL 参数形态中文被编码截断）；PMC 取 PDF 常挂 Cloudflare → 用 Europe PMC `fullTextXML` 端点兜底。
 - **Bash 工具工作目录跨调用持久（W596 两犯）**：某条命令 `cd 子目录` 后，后续所有相对路径命令都落在子目录——长批次开头 `cd /d/xiyouji` 归位或全程绝对路径；「找不到文件」先查 pwd。
 - **Edit 工具前置 Read**：Edit 前必须先用 Read 工具读过该文件（sed/grep 的 Bash 读取不算）——直接 Edit 报 "File has not been read yet"；批量编辑前先对每个目标文件发 Read。

@@ -3,9 +3,11 @@
 > 轨标：任务清单（运维面）
 > **维护契约**：① 本文件只列**未完成**项——每完成一项先跑该行的「判据」，再**从本文件删除**，结论写入 CHANGELOG（批次面）与 HANDOVER（状态面）；② 新增项必须带**判据**（可执行、可复算），无判据不进表；③ 「进行中」同时最多 1 项，跨会话接手先读本文件与 [HANDOVER.md](HANDOVER.md)。
 > 录入规则细则见 [docs/00-导读/文档规范.md](docs/00-导读/文档规范.md)；批次流程见 [docs/10-方法论沉淀/批次交付流水线.md](docs/10-方法论沉淀/批次交付流水线.md)。
-> 最后更新：2026-12-02（W1396 已提交 658ec2973·进行中项完成即删·T7 pre-commit P0 独立批次仍待办）
+> 最后更新：2026-12-02（W1397 在途：T7 pre-commit P0 开始落实）
 
 ## 一、进行中
+
+- **W1397 · pre-commit 失效 P0 根修（T7 落实）**：在途。已完成占号 / 预检 / 认领行 / 对抗审查重派。根因＝`core.hooksPath=.githooks` 但仓库 `.githooks/` 只有 pre-push，`.git/hooks/pre-commit` 被旁路且 `install_hooks.sh` 仍写旧目录。修法＝单一权威目录 `.githooks/` + 版本化 pre-commit + 安装脚本改目标 + `test_hook_wiring.py` 机器判据。**判据**：`git hook run pre-commit` 返回 0 且实跑 verify_delivery；`verify_delivery --scope full` 0 FAIL；`pre_push_gate` 全绿；`safe_commit` 成功；**不 push**。续做见 HANDOVER「在途批 W1397」。
 
 
 ## 一之二、挂起交付（下一批首笔提交带走）

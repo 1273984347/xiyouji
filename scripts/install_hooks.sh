@@ -25,9 +25,15 @@ if [ -z "$TARGET" ]; then
 fi
 [ -d "$TARGET/.git" ] || { echo "[FAIL] 目标不是 git 仓库：$TARGET" >&2; exit 2; }
 
-HOOKS_DIR="$TARGET/.git/hooks"
+# W1397 根修：唯一权威钩子目录 = 仓库 .githooks/（与 core.hooksPath 同值）。
+# 旧路线 $TARGET/.git/hooks/pre-commit 会被 core.hooksPath 旁路，禁再写入。
+HOOKS_DIR="$TARGET/.githooks"
 HOOK="$HOOKS_DIR/pre-commit"
 mkdir -p "$HOOKS_DIR"
+if [ "$(git -C "$TARGET" config --get core.hooksPath 2>/dev/null || true)" != ".githooks" ]; then
+  echo "[WARN] core.hooksPath 未指向 .githooks——钩子文件已写入但不会生效。" >&2
+  echo "       启用：git -C \"$TARGET\" config core.hooksPath .githooks" >&2
+fi
 
 BLOCK_FILE=$(mktemp)
 TMP_FILE=$(mktemp)
@@ -79,7 +85,10 @@ if [ ! -f "$HOOK" ]; then
     printf '\nexit 0\n'
   } > "$TMP_FILE"
 elif grep -qF "$START" "$HOOK"; then
-  awk -v s="$START" -v e="$END" -v bf="$BLOCK_FILE" '
+  # W1397 根修：Windows 的 mktemp 返回 C:\... 路径，awk -v 会把 \U/\A/\L/\T 当转义
+  # ⇒ 块文件路径被改写、getline 读不到内容 ⇒ guardrails 段被清空。改用 ENVIRON 传值。
+  AWK_START="$START" AWK_END="$END" AWK_BF="$BLOCK_FILE" awk '
+    BEGIN {s=ENVIRON["AWK_START"]; e=ENVIRON["AWK_END"]; bf=ENVIRON["AWK_BF"]}
     $0 == s {print; while ((getline line < bf) > 0) print line; skip=1; next}
     skip && $0 == e {print e; skip=0; next}
     skip {next}
