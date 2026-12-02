@@ -145,3 +145,85 @@ def test_error_envelope_is_exit2():
 
 def test_self_test_passes():
     assert av._self_test() == 0
+
+
+# ---- W1398：a11y 注册项与归一适配（不改门禁本体） ----
+def _a11y_payload(summary=None, findings=None):
+    return {
+        "summary": summary or {"E2-2": {"P0": 0, "P1": 0, "P2": 0, "P3": 0}},
+        "findings": findings or [],
+    }
+
+
+def test_registry_has_two_gates():
+    assert set(av.CHECKS) == {"a11y", "doc-sync"}
+    assert av.CHECKS["a11y"]["slot"] == 14
+    assert av.CHECKS["a11y"]["args"] == ("--dir", "site", "--format", "json", "--quiet")
+    assert av.CHECKS["a11y"]["json_keys"] == ("summary", "findings")
+
+
+def test_a11y_missing_summary_e2_is_infra_error():
+    with pytest.raises(av.InfraError):
+        av.a11y_result("a11y", av.CHECKS["a11y"], {"summary": {}, "findings": []}, 0)
+
+
+def test_a11y_p1_blocks_even_if_script_rc_zero():
+    summary = {"E2-2": {"P0": 0, "P1": 1, "P2": 0, "P3": 0}}
+    payload = _a11y_payload(summary=summary, findings=[{
+        "file": "site\\index.html", "line": 42, "rule_id": "E2-2",
+        "severity": "P1", "message": "对比度 3.9:1",
+    }])
+    result = av.a11y_result("a11y", av.CHECKS["a11y"], payload, 0)
+    assert result["rc"] == 1
+    rec = result["records"][0]
+    assert (rec["check"], rec["file"], rec["line"], rec["precision"]) == (
+        "a11y/E2-2/P1", "site/index.html", 42, "exact")
+    assert rec["fix_hint"] == av.A11Y_FIX_HINTS["E2-2"]
+
+
+def test_a11y_p2_p3_non_blocking():
+    payload = _a11y_payload(findings=[{
+        "file": "site/index.html", "line": 9, "rule_id": "E9-9",
+        "severity": "P2", "message": "一般提示",
+    }])
+    result = av.a11y_result("a11y", av.CHECKS["a11y"], payload, 0)
+    assert result["rc"] == 0 and result["records"] == []
+    assert result["notes"] and "E9-9/P2×1" in result["notes"][0]
+
+
+def test_a11y_summary_p1_without_finding_adds_record():
+    summary = {"E2-2": {"P0": 0, "P1": 0}, "E9-9": {"P0": 0, "P1": 2}}
+    result = av.a11y_result("a11y", av.CHECKS["a11y"], _a11y_payload(summary), 0)
+    assert result["rc"] == 1
+    assert result["records"][0]["check"] == "a11y/summary/P1"
+    assert "2" in result["records"][0]["message"]
+
+
+def test_a11y_unknown_rule_uses_fallback():
+    payload = _a11y_payload(findings=[{
+        "file": "site/index.html", "line": 1, "rule_id": "Z99",
+        "severity": "P0", "message": "未来规则",
+    }])
+    result = av.a11y_result("a11y", av.CHECKS["a11y"], payload, 1)
+    assert result["records"][0]["fix_hint"] == av.A11Y_FALLBACK_HINT
+
+
+def test_run_gate_dispatches_a11y():
+    payload = json.dumps(_a11y_payload(findings=[{
+        "file": "site/index.html", "line": 7, "rule_id": "E2-2",
+        "severity": "P0", "message": "对比度不足",
+    }]))
+    result = av.run_gate("a11y", runner=lambda cmd, t: (1, payload, ""))
+    assert result["rc"] == 1 and result["records"][0]["line"] == 7
+
+
+def test_last_json_line_custom_keys():
+    payload = json.dumps(_a11y_payload())
+    assert av.last_json_line("NOTE x\n" + payload, ("summary", "findings"))["summary"]
+    with pytest.raises(av.InfraError):
+        av.last_json_line(payload, ("issues", "notes"))
+
+
+def test_last_json_line_indented_multiline():
+    payload = json.dumps(_a11y_payload(), indent=2)
+    assert av.last_json_line("NOTE x\n" + payload, ("summary", "findings"))["findings"] == []

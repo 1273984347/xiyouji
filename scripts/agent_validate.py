@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""agent_validate.py — Validation Harness phase-1：doc-sync 单门禁适配器（W1396）。
+"""agent_validate.py — Validation Harness phase-2：双门禁适配器（W1396 建 / W1398 扩面）。
 
 ## 定位（必读）
 
@@ -7,8 +7,8 @@
 只做三件事：调用一条既有判据 → 把输出转成结构化记录 → 按需落盘。
 不改判定、不改 CI、不改钩子、不 commit、不 push。
 
-本文件是 phase-1（单门禁），不是完整 H1 聚合器：注册表目前只有 doc-sync 一项。
-扩面 = 在 CHECKS 加一行 + 写一个取 JSON 的适配函数，不改本文件其余结构。
+phase-2 注册两项：doc-sync（第 31 槽）/ a11y（第 14 槽）。不是完整 H1 聚合器。
+扩面 = 在 CHECKS 加一行 + 必要时写一个归一函数（如 a11y_result），不改判据本体。
 
 ## 只读契约（W1396 用户令）
 
@@ -22,6 +22,7 @@
     python scripts/agent_validate.py --gate doc-sync
     python scripts/agent_validate.py --gate doc-sync --json
     python scripts/agent_validate.py --gate doc-sync --json --out tmpe/harness_last.json
+    python scripts/agent_validate.py --gate a11y --json
     python scripts/agent_validate.py --self-test
 
 ## 结构化契约（harness.v1）
@@ -35,9 +36,10 @@
 
 ## 数据源
 
-`scripts/check_doc_sync.py --check --json`。该判据的 stdout 是**混合流**：
-前有 NOTE 行与汇总行，JSON 固定在**最后一行** ⇒ 本适配器从末行向前找首个可解析
-JSON 对象；找不到即 exit 2（fail-closed，绝不静默绿）。
+`scripts/check_doc_sync.py --check --json`（键 issues/notes）与
+`scripts/a11y_audit.py --dir site --format json --quiet`（键 summary/findings），
+均与 verify_delivery 挂槽同实参。判据 stdout 可能混有 NOTE / 汇总行，JSON 在**末行** ⇒
+从末行向前找首个含该门禁必需键的可解析 JSON；找不到即 exit 2（fail-closed）。
 """
 from __future__ import annotations
 
@@ -64,6 +66,18 @@ CHECKS = {
         "timeout": 180,
         "anchor": "docs/agent/gates.md（第 31 槽）",
         "title": "文档口径体检",
+        "json_keys": ("issues", "notes"),
+    },
+    "a11y": {
+        "slot": 14,
+        "script": "a11y_audit.py",
+        "args": ("--dir", "site", "--format", "json", "--quiet"),
+        "timeout": 300,
+        "anchor": "docs/agent/gates.md（第 14 槽）",
+        "title": "a11y 对比度与全规则 P1 锁",
+        # 与 verify_delivery._gate_a11y 同实参；脚本自身 rc 只覆盖 P0，
+        # 门禁语义（P0+P1 与全规则 P1 锁）由 a11y_adapter 复算，不改判据本体。
+        "json_keys": ("summary", "findings"),
     },
 }
 
@@ -81,6 +95,15 @@ FIX_HINTS = {
 FALLBACK_HINT = (
     "该判据无专用处置提示——读 docs/agent/gates.md（第 31 槽）对应支；"
     "不要用豁免/白名单把红灯压绿（铁律 15）"
+)
+
+# a11y 规则 → 处置提示（E2-2 为现役 P0/P1 阻断高频；其余走通用 fallback）。
+A11Y_FIX_HINTS = {
+    "E2-2": "对比度不足：WCAG 2.2 AA 正文 ≥4.5:1 / 大文本 ≥3:1；修前景色或底色，不降阈值",
+}
+A11Y_FALLBACK_HINT = (
+    "该 a11y 规则无专用处置提示——读 docs/agent/gates.md（第 14 槽）与 DESIGN.md；"
+    "P0/P1 必须修，不许用基线或豁免压绿（铁律 15）"
 )
 
 RE_CODE = re.compile(r"^([A-Z]\d+[a-z]?(?:-[a-z])?)\s*:")
@@ -165,19 +188,90 @@ def to_record(name: str, spec: dict, issue: str) -> dict:
     }
 
 
-def last_json_line(stdout: str) -> dict:
-    """混合流取末个可解析 JSON 对象；失败 → InfraError（fail-closed）。"""
-    for line in reversed((stdout or "").splitlines()):
-        s = line.strip()
-        if not s.startswith("{"):
+def a11y_result(name: str, spec: dict, payload: dict, script_rc: int) -> dict:
+    """a11y 归一：记录 P0/P1 findings，并按第 14 槽语义复算门禁退出码。
+
+    a11y_audit 自身 rc 仅覆盖 P0；verify 第 14 槽还拦 E2-2 的 P0+P1 与全规则 P1 锁。
+    这里复算同一判据（只引用语义、不改判据本体），避免「脚本绿但门禁红」的假绿。
+    """
+    summary = payload.get("summary")
+    e22 = summary.get("E2-2") if isinstance(summary, dict) else None
+    if not isinstance(e22, dict):
+        raise InfraError("a11y 汇总缺 summary.E2-2 结构（判据不可执行·fail-closed）")
+    p01 = (e22.get("P0", 0) or 0) + (e22.get("P1", 0) or 0)
+    p1_all = sum((v.get("P1", 0) or 0) for v in summary.values() if isinstance(v, dict))
+    records = []
+    notes = []
+    nonblocking = {}
+    for f in payload.get("findings") or []:
+        if not isinstance(f, dict):
             continue
+        sev = str(f.get("severity") or "")
+        rule = str(f.get("rule_id") or "NA")
+        line = f.get("line")
+        line = int(line) if isinstance(line, (int, str)) and str(line).isdigit() else None
+        path = (f.get("file") or "").replace("\\", "/") or None
+        rec = {
+            "check": "%s/%s/%s" % (name, rule, sev),
+            "slot": spec["slot"],
+            "file": path,
+            "line": line,
+            "precision": "exact" if path and line else ("partial" if path or line else "none"),
+            "message": str(f.get("message") or ""),
+            "fix_hint": A11Y_FIX_HINTS.get(rule, A11Y_FALLBACK_HINT),
+            "anchor": spec["anchor"],
+        }
+        if sev in ("P0", "P1"):
+            records.append(rec)
+        else:
+            # 非阻断项按规则聚合计数，不逐条进 notes（实测 12430 条会淹没 Agent）。
+            key = "%s/%s" % (rule, sev)
+            nonblocking[key] = nonblocking.get(key, 0) + 1
+    if nonblocking:
+        top = sorted(nonblocking.items(), key=lambda kv: -kv[1])[:10]
+        notes.append("a11y 非阻断项 %d 条（P2/P3·按规则聚合）：%s"
+                     % (sum(nonblocking.values()),
+                        "、".join("%s×%d" % (k, v) for k, v in top)))
+    # summary 报了 P1 但 findings 未带该级（判据形态漂移）⇒ 补一条可追溯记录，防静默失明。
+    if p1_all and not any(r["check"].endswith("/P1") for r in records):
+        records.append({
+            "check": "%s/summary/P1" % name, "slot": spec["slot"], "file": None, "line": None,
+            "precision": "none",
+            "message": "全规则 P1 合计 %d（findings 未携带 P1 明细·W1322 锁）" % p1_all,
+            "fix_hint": A11Y_FALLBACK_HINT, "anchor": spec["anchor"],
+        })
+    gate_rc = 1 if (p01 or p1_all) else script_rc
+    return {"rc": gate_rc, "records": records, "notes": notes}
+
+
+def _json_ok(obj, required_keys):
+    return isinstance(obj, dict) and set(required_keys) <= set(obj)
+
+
+def last_json_line(stdout: str, required_keys: tuple = ("issues", "notes")) -> dict:
+    """取含 required_keys 的 JSON；先试整体（缩进多行），再试末行（混合流）；失败 → InfraError。
+
+    doc-sync 的 JSON 在末行，a11y_audit --format json 用 indent=2 输出多行——
+    两种形态都要吃，否则「判据绿但 Harness ERROR」= 假红灯（W1398 实证）。
+    """
+    text = (stdout or "").strip()
+    lines = text.splitlines()
+    # 从后往前找 JSON 起点：先试整体，再试「该行起至末尾」的多行块，最后试单行。
+    probes = [text]
+    probes.extend(lines[-1:])  # doc-sync 单行末行
+    # 只认行首 '{'（顶层 JSON 起点），避免缩进子对象导致 O(n²) 候选拼接。
+    for i in range(len(lines) - 1, -1, -1):
+        if lines[i].startswith("{"):
+            probes.append("\n".join(lines[i:]))
+    for cand in probes:
         try:
-            obj = json.loads(s)
+            obj = json.loads(cand)
         except ValueError:
             continue
-        if isinstance(obj, dict) and {"issues", "notes"} <= set(obj):
+        if _json_ok(obj, required_keys):
             return obj
-    raise InfraError("判据 stdout 末段无 harness.v1 JSON（issues/notes 缺失·判据崩溃或通道失效）")
+    raise InfraError(
+        "判据 stdout 无合规 JSON（缺 %s·判据崩溃或通道失效）" % "/".join(required_keys))
 
 
 def _subprocess_runner(cmd: list, timeout: int) -> tuple:
@@ -203,7 +297,9 @@ def run_gate(name: str, runner=None) -> dict:
         raise InfraError("判据脚本缺失：%s（fail-closed）" % spec["script"])
     runner = runner or _subprocess_runner
     rc, stdout, _stderr = runner([sys.executable, script, *spec["args"]], spec["timeout"])
-    payload = last_json_line(stdout)
+    payload = last_json_line(stdout, spec.get("json_keys", ("issues", "notes")))
+    if name == "a11y":
+        return a11y_result(name, spec, payload, rc)
     issues = payload.get("issues") or []
     notes = payload.get("notes") or []
     return {"rc": rc, "records": [to_record(name, spec, i) for i in issues], "notes": notes}
@@ -347,9 +443,9 @@ def _print_list() -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
-        description="Validation Harness phase-1：doc-sync 单门禁适配器（聚合器原型，不是门禁；"
+        description="Validation Harness phase-2：doc-sync / a11y 双门禁适配器（聚合器原型，不是门禁；"
                     "退出码镜像底层：0 绿 / 1 红 / 2 基础设施缺失）")
-    ap.add_argument("--gate", choices=sorted(CHECKS), help="要调用的判据（phase-1 仅 doc-sync）")
+    ap.add_argument("--gate", choices=sorted(CHECKS), help="要调用的判据（--list 查看注册表）")
     ap.add_argument("--json", action="store_true", help="stdout 只输出 harness.v1 JSON（默认不写盘）")
     ap.add_argument("--out", default="", help="显式落盘路径（如 tmpe/harness_last.json）；缺省不写")
     ap.add_argument("--no-out", action="store_true", help="显式声明不写盘（与默认等价）")

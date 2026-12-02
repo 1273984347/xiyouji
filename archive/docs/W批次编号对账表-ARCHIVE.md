@@ -1276,3 +1276,5 @@
 - 2026-12-02（修剪迁入 2 行·W1336-W1337·号序切分）
 | W1336 | 页脚版本生成化（gen_version_footer + make dukou-footer）+ 归档覆盖门禁第 84 槽（T5/T6 阻断·用户批准铁律 8 面改动） | cdd9513c6 | W1336（2026-11-27） | **已收官**（首笔回填 cdd9513c6） | 主会话 2026-11-27（W1336） | — | 本会话（W1336） | scripts/gen_version_footer.py, scripts/check_archive_health.py, scripts/verify_delivery.py, docs/agent/gates.md, Makefile, site/dukou-engine.html, CHANGELOG.md, HANDOVER.md |
 | W1337 | 归档分卷维护手册（方法论第 30 篇：三层容器 / 清单寻址 / 六判据 / 六场景 / 反面清单 / 可证伪演练） | 42be83d01 | W1337（2026-11-27） | **已收官**（首笔回填 42be83d01） | 主会话 2026-11-27（W1337） | — | 本会话（W1337） | docs/10-方法论沉淀/归档分卷维护手册.md, docs/10-方法论沉淀/README.md, CHANGELOG.md, HANDOVER.md |
+- 2026-12-03（修剪迁入 1 行·W1338-W1338·号序切分）
+| W1338 | 复盘批 T1：W1312-W1337 二十六批全区间复盘（容量治本/推送编排/归档结构三线）·报告落 docs/11-方案报告/工作复盘与优化分析报告/ | 6e54fcc50 | W1338（2026-11-27） | **已收官**（6e54fcc50·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-27（W1338） | — | 本会话（W1338） | docs/11-方案报告/工作复盘与优化分析报告/,docs/11-方案报告/README.md,TODOS.md |

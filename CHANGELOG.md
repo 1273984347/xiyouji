@@ -1,3 +1,15 @@
+### W1398（2026-12-03）：Validation Harness phase-2 a11y 单门禁接入批
+
+**本批要点**（W1398 Validation Harness phase-2 a11y 单门禁接入批）：
+
+> **来源**：W1396 / W1397 闭环后用户令「按 W1398 开批，只做注册表加单测」。范围严格限定 Harness 扩面，不改 CI / 钩子 / 门禁语义。
+> - **实现**：`agent_validate.py` 注册表新增 `a11y`（第 14 槽，`a11y_audit.py --dir site --format json --quiet`，与 verify_delivery 同实参）；新增 `a11y_result` 归一函数——按第 14 槽语义复算 P0+P1 与全规则 P1 锁，脚本 rc 只覆盖 P0 时不冒充绿。
+> - **机器通道**：`last_json_line` 支持 doc-sync 单行 JSON 与 a11y `indent=2` 多行 JSON（顶层行首 `{` 定位，避免 12430 行候选 O(n²) 拼接）；a11y 非阻断项按规则聚合为一条 note，不逐条淹没 Agent。
+> - **判据**：自测 14/14；`test_agent_validate.py` 28 passed（新增 9 例覆盖注册形态 / summary.E2-2 缺失 fail-closed / P1 阻断 / P2 非阻断 / summary-P1 补记录 / 未知规则 fallback / run_gate 分派 / 多行 JSON）；真跑 `--gate a11y --json` verdict=PASS / count=0 / 非阻断聚合 1 条。
+> - **只读契约**：默认不写盘、`--out` 才落盘、`--list` / `--self-test` 恒不写盘，均保持不变。
+> - **状态**：已落地（认领登记 W1398·待提交）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、CITATION.cff、README.md、STRUCTURE.md、docs/00-导读/项目说明.md、CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/README.md、scripts/agent_validate.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1398.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1398_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/file-index.md、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/entry-map.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_agent_validate.py
+
 ### W1397（2026-12-02）：pre-commit 失效 P0 根修批
 
 **本批要点**（W1397 pre-commit 失效 P0 根修批）：
@@ -815,21 +827,6 @@
 > - **文件**：见 file-index W1335 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1334（2026-11-27）：可观测性接入决策（方案 D）+ usage 前置
-
-> **来源**：用户 2026-11-27 指令「按方案 D 执行，先实现 usage 前置逻辑；生成决策文档」。
-> - **决策**：观测面走本地零依赖 trace（方案 D），排除 Langfuse Cloud / 自建 Langfuse / 标准 OTel 自建。决定性判据 = 云端留存上限 90 天 < 项目审计硬下限 180 天（Hobby 30 天 · Core $29 档 90 天 · Pro $199 档 3 年，2026-11-26 实取定价），叠加架构方案 v1 裁定 5 与 v2 裁定 5 两次否决付费 APM；依赖体积实测 3 / 15 / 67 包属可接受量级，故非排除理由。
-> - **usage 前置（本批施工）**：`openai-compat.ts` 请求侧带 `stream_options.include_usage`（HTTP 400 回退重试一次并去掉该字段）、响应侧 usage 帧与 choices 解耦解析 + 归一（total 缺失以 input+output 兜底）；`types.ts` 增 `TokenUsage` / `StreamEvent{type:"usage"}` / `AgentTurnResult.usage`；`agent-loop.ts` 跨轮累计；`chat.ts` 落「问答 token 用量」结构化日志。口径：未回传记 null 不记 0（沿用 OBS-14「缺样本 ≠ 0 ms」）。
-> - **只读接入实证（前序·未改代码）**：`auth_check` True；云端 2026-11-16 删旧路由（SDK 5 `api.trace.list` 抛 AttributeError），langfuse-mcp 0.14.0 的 v2 observations 回退实测 200；stdio 按拟用配置起服 11 工具，`fetch_traces` 等三工具 `isError=None`。
-> - **同车安置（他批遗留暂存件·用户授权）**：`TODOS.md`（新文件）+ `STRUCTURE.md` 待办入口行 + `scripts/check_repo_layout.py` 配套 + `HANDOVER.md` 待办单一入口指针，系他方会话「待办单一入口（2026-11-27 用户令）」的暂存件（台账无认领行、无独立版段）；用户 2026-11-27 裁决「四件一并提交并披露」⇒ 随本批入库并于此披露，归属原会话，后续补段由该会话按号序回写。
-> - **机器判据**：新增 `server/engine/openai-compat.test.ts` 6 例并登记 `test:server`（请求字段 / usage 帧 / 缺样本不造 0 / total 兜底 / 400 回退 / 与 tool_calls 共存）。
-> - **验证**：单测 6/6；`npm run test:server` 159 例 fail 0（155 通过 / 4 跳过：PG 不可达）；`tsc --noEmit` 退出码 0。
-> - **报告**：`docs/11-方案报告/设计与架构方案/可观测性接入选型与决策-2026-11-27.md`（§8 单列 5 项未验证项）。
-> - **处置收尾（腾窗）**：落段后 CHANGELOG 余量仅 366 字节（261778/262144）⇒ 跑 `archive_segments.py --keep 56 --apply` 迁出 8 段（W1271-W1278）至 `archive/docs/CHANGELOG-ARCHIVE.md`（守恒断言 A1-A5 全过·逐字节未改写）；file-index 同批迁出 8 段（W1271-W1278）至 `archive/docs/file-index-ARCHIVE.md`。迁后 CHANGELOG 216623 字节（余量 45521）、file-index 229636 字节（余量 32508）。
-> - **处置收尾（页脚 WARN 清零）**：`site/dukou-engine.html` 页脚版本 W1333→W1334；因页面内容变更使第 80/82 槽「报告/档案陈旧」fail-closed 触发 ⇒ 重跑 `svg_text_contrast_probe.js`（body + graphic 双口径·各 168 页 × 4 态·低对比 0）与 `_w1266_render_legend.py`（判定分布 multi_legend=3 / multi_nolegend=1 / nochart=7 / unknown=6）；两槽复跑 0 FAIL，`dukou-engine` 页脚 WARN 归零。
-> - **文件**：见 file-index W1334 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -837,7 +834,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1397），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1398），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

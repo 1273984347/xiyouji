@@ -4,7 +4,7 @@
 > 范围=git 跟踪态顶层 `*.py|*.js|*.mjs`（子目录与 gitignore 本地件不在内）；用途=模块 docstring 首行。
 > 场景化路由（要做什么→用哪个）见 [../README.md](../README.md) 场景速查表。
 
-生成时间：2026-12-02 08:59
+生成时间：2026-12-03 00:24
 
 共 **251** 件（门禁与校验 118 · 批次与登记 12 · 统计与对账 3 · 生成与索引 11 · 运维与临时区 1 · 工具 99 · 一次性（下划线前缀） 7）
 
@@ -185,7 +185,7 @@
 | `a11y_audit.py` | a11y_audit.py - 全站可访问性审查脚本 |
 | `acceptance_snapshot.py` | acceptance_snapshot.py — W496 转正工具：验收数字当批现测速览。 |
 | `agent_start.py` | Agent 开局状态摘要 agent_start（W705 建·W707 加 --task）——把「读文档的负担」转移到系统。 |
-| `agent_validate.py` | agent_validate.py — Validation Harness phase-1：doc-sync 单门禁适配器（W1396）。 |
+| `agent_validate.py` | agent_validate.py — Validation Harness phase-2：双门禁适配器（W1396 建 / W1398 扩面 |
 | `agg_entities.py` | agg_entities.py — B-5 聚合器先行（W651 启动·读 100 回 chapter-meta 出 entities 两类） |
 | `audit_oneoff.py` | 一次性产物引用审计（清理前必跑）。回答「这 809 个 _* 文件能不能删」。 |
 | `audit_repo.py` | 全仓深度审计可复用入口（W1149 沉淀）。 |

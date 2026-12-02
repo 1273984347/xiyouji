@@ -145,13 +145,16 @@
     "ci.yml"
    ],
    "hook": [],
-   "by_script": [],
+   "by_script": [
+    "agent_validate.py"
+   ],
    "make": [],
    "tests": [
     "tests/unit/test_a11y_audit.py"
    ],
    "weak_refs": [
     "acceptance_snapshot.py",
+    "agent_validate.py",
     "verify_delivery.py"
    ],
    "docs": [
