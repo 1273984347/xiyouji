@@ -61,13 +61,35 @@ def _run_ls_files(repo_root: str | None = None) -> set[str] | None:
     return {p for p in raw.split("\0") if p}
 
 
+_SKIP_DIRS = {".git", "node_modules", "__pycache__", ".workbuddy", "tmpe", ".mypy_cache", ".pytest_cache"}
+
+
+def _disk_fallback(root: str) -> set[str]:
+    """git 不可用时的降级扫描（docstring 承诺的「回退磁盘扫描」·W1401 补实现）。
+
+    W1401 实证：原实现把 None 直接折成 `set()` ⇒ git 一失败就变「全仓零文件」，
+    `gen_tools_inventory` 于是产出「共 0 件」清单 ⇒ 160 个依赖该清单的用例连坐失败。
+    降级必须真降级，不能静默空集。
+    """
+    out: set[str] = set()
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in _SKIP_DIRS]
+        rel = os.path.relpath(dirpath, root).replace("\\", "/")
+        base = "" if rel == "." else rel
+        for fn in filenames:
+            out.add(("%s/%s" % (base, fn)) if base else fn)
+    return out
+
+
 def tracked_files(repo_root: str | None = None) -> set[str]:
     """全仓已跟踪文件集合（相对路径·POSIX 分隔）。"""
     root = repo_root or ROOT
     key = "all::" + root
     if key not in _CACHE:
         got = _run_ls_files(root)
-        _CACHE[key] = got if got is not None else set()
+        if got is None:
+            got = _disk_fallback(root)  # 已 warn 过；降级不是空集
+        _CACHE[key] = got
     return _CACHE[key]
 
 

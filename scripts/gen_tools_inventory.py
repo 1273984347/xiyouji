@@ -152,6 +152,12 @@ def regen() -> int:
     ⇒ 内容未变（除时间戳）时**不重写**：时间戳只在清单内容真的变化时才前进，文件稳定。
     """
     entries = collect_entries()
+    # W1401 fail-closed：`scripts/` 顶层必有工具，取数得 0 件只可能是取数面失效
+    # （tracked_files 在 git 失败时曾静默返回空集 ⇒ 清单被改写成「共 0 件」⇒ 160 用例连坐）。
+    # 宁可炸也不写空清单：空清单看起来「生成成功」，下游却全线失真。
+    if not entries and os.path.isdir(HERE) and any(
+            f.endswith((".py", ".js", ".mjs")) for f in os.listdir(HERE)):
+        raise SystemExit("FAIL gen_tools_inventory：取数为 0 件而磁盘有工具 ⇒ 取数面失效（禁写空清单）")
     text = build_inventory(entries)
     text = text.replace("{GENERATED_AT}", datetime.datetime.now().strftime("%Y-%m-%d %H:%M"))
     if os.path.exists(OUT):

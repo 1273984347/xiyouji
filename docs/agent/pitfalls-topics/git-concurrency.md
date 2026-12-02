@@ -3,9 +3,9 @@
 > **📖 阅读契约**：查表型——git / 提交 / 并发类踩坑排查时按本表查；每条含根因、判据与可执行纪律（纪律块留本层，叙事全文在归档层）。
 > **何时读**：涉及提交 / 暂存 / 推送 / 并行会话工作树时（代提、冲突、行尾翻动、提交节奏）
 > **叙事全文**：`archive/docs/pitfalls-detail-ARCHIVE.md` 的 `#### E-NN` 段（只追加不修改）。
-> **同族**：总 431<!--stats:pitfalls_total--> 条 · CSS 91<!--stats:pitfalls_css--> / JS 14<!--stats:pitfalls_js--> / git 41<!--stats:pitfalls_git--> / 级联 30<!--stats:pitfalls_cascade--> / 数据 28<!--stats:pitfalls_data--> / 流程 227<!--stats:pitfalls_flow-->
+> **同族**：总 433<!--stats:pitfalls_total--> 条 · CSS 91<!--stats:pitfalls_css--> / JS 14<!--stats:pitfalls_js--> / git 42<!--stats:pitfalls_git--> / 级联 30<!--stats:pitfalls_cascade--> / 数据 28<!--stats:pitfalls_data--> / 流程 228<!--stats:pitfalls_flow-->
 
-### git / 提交 / 并发（41<!--stats:pitfalls_git--> 条）
+### git / 提交 / 并发（42<!--stats:pitfalls_git--> 条）
 
 - **批量暂存：git add 带不存在的路径会整批放弃（包装层不查退出码 ⇒ 末位产物漏进提交且无任何红灯）**（W1118 实证·E-145·跨项目通用）：只要 pathspec 里有任一不存在的路径，git add 报「pathspec did not match any files」并**整批不做部分暂存**（rc≠0）。；**同族清偿（W1391）**：`check_lfs_text_purity._git_bytes` 曾 `check=False` 且不核 rc，git 本体故障（rc=129）时返回空 bytes ⇒ 判据「0 违例」假 PASS（判据自己瞎了仍亮绿）；已改 rc≠0 抛 RuntimeError、由门禁判红 rc=2，并加两道机器锁（真仓非空不变量 + rc=129 语义锁）⇒ scripts/ 面同族站点归零。【全文详见归档 E-145】
 - **已推分支遇到新 main 用 merge 而非 rebase（保已推历史）；且「我方未合并 PR」不阻塞对方合并 ⇒ 冲突成本归后落地者**（W1118 实证·E-146·跨项目通用）：跨会话并行下 main 持续前进（对方 PR 先合），我方分支已推过若干笔。⇒ 要点与纪律详见归档 E-146
@@ -58,3 +58,4 @@
 
 - **用 git ls-files 展开目录清单时必须加 core.quotepath=false 且必须用 --exclude-standard 排除 .gitignore 面——否则要么漏 add·要么整链中止**（W1308 实证·E-320·跨项目通用）：收官链 add 步把登记面里的「目录分组行」展开为待 add 路径 ⇒ 两个坑同时命中：① git ls-files 默认对非 ASCII 路径**转义**（八进制）⇒ 展开出的路径在磁盘上不存在 ⇒ 被判「尚不存在」跳过 ⇒ 中文路径文件**静默漏 add**；② 若用 os.walk 递归磁盘来展开 ⇒ 把 .gitignore 忽略目录（实测 docs/S2-外部分享、视觉重设计样板/*/_verify_shots）也纳入 ⇒ git add 报「paths are ignored by one of your .gitignore files」⇒ **add 步整链中止**。⇒ 纪律：展开一律走 git 口径（ls-files 加 ls-files --others --exclude-standard）并加 -c core.quotepath=false；分组登记行的展开面必须与「本批实际变更面」对账（展开会把同目录的未改动件也纳入·幂等但需知情）。
 - **两轮推送未等首轮 CI 完成 ⇒ 并发取消首轮 + 回填笔 CI 红无法 rerun 转绿**（W1326 实证·E-321·跨项目通用·git 域）：内容笔 push 后立即推回填笔 ⇒ GitHub 并发组取消首轮 CI/Security；回填笔若早于修复，其 CI checkout 旧树 ⇒ rerun 仍红。⇒ 纪律：① **内容笔 push 后等其 CI（含 Security）全绿再推回填笔**；② 回填笔已红只能 forward-fix（新增修复提交），禁 force-push 改写已推历史；③ `gh run rerun` 需 actions:write，集成 token 不可依赖，重跑只能由仓库 UI/管理员操作。；【全文详见归档 E-321】
+- **「推不上去」先分辨是网络层还是仓库层：代理隧道 502 只影响 git 的 CONNECT，而同刻 curl / gh api 都 200——直连一次即可，别反复重试代理**（W1400 实证·E-326·跨项目通用·与 E-321「两轮推送」同族的「链路归因」族）：本批两次推送失败的形态不同——① `git lfs pre-push` 报 LFS `locks/verify` **Bad Gateway**（远端不支持 locking API 时仍会发校验，502 即**误伤**，与「对象是否上传成功」无关）⇒ 钩子改 `git -c "lfs.<url>.locksverify=false" lfs pre-push "$@"`，只保留对象上传的成败判定；② `CONNECT tunnel failed, response 502`（环境 `HTTPS_PROXY` 指向本地代理），同刻 `curl` 直连 200、`gh api` 200、唯 git 走代理失败 ⇒ `git -c http.proxy= -c https.proxy= push` 直连一次即成功。⇒ 纪律：① 推送失败先做**三路鉴别**（直连 `curl --ssl-no-revoke` / 走代理 `curl` / `gh api`），**全绿而 git 失败 = 代理 CONNECT 路径问题**，直接 `-c http.proxy= -c https.proxy=` 绕过代理；② LFS 类失败必须读**具体端点**——锁校验失败 ≠ 对象上传失败，前者关锁校验（GitHub 官方提示原文就给了开关），后者才该拒绝推送；③ 禁用 `--no-verify` 当兜底（会连带丢掉推前闸门），先分清哪一层再动。

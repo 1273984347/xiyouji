@@ -2208,3 +2208,8 @@
 ```text
 2026-12-02（W1395）：判定口径订正与恢复方案入库；pytest 二千零九十五 passed
 ```
+以下为 AGENTS.md 版本脚注早期条目（W1396-W1396）段的原文（单行沿革链·W1401 起级联自动滚动迁入·grep 查勿通读）：
+
+```text
+2026-12-02（W1396）：Validation Harness phase-1 落地 doc-sync 适配器；pytest 二千一百一十五 passed
+```

@@ -1,3 +1,30 @@
+## W1401 推送链路坑位补录批（2026-12-03）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .agent/skills/（1 件） | W1401 | 本批 touched |
+| .githooks/（1 件） | W1401 | 本批 touched |
+| .github/workflows/（1 件） | W1401 | 本批 touched |
+| archive/docs/（6 件） | W1401 | 本批 touched |
+| docs/00-导读/（3 件） | W1401 | 本批 touched |
+| docs/11-方案报告/（1 件） | W1401 | 本批 touched |
+| docs/agent/（8 件） | W1401 | 本批 touched |
+| docs/agent-guardrails/（2 件） | W1401 | 本批 touched |
+| scripts/（5 件） | W1401 | 本批 touched |
+| scripts/output/（17 件） | W1401 | 本批 touched |
+| site/（4 件） | W1401 | 本批 touched |
+| site/data/（3 件） | W1401 | 本批 touched |
+| tests/unit/（5 件） | W1401 | 本批 touched |
+| .pre-commit-config.yaml | W1401 | 本批 touched |
+| AGENTS.md | W1401 | 本批 touched |
+| CHANGELOG.md | W1401 | 本批 touched |
+| CITATION.cff | W1401 | 本批 touched |
+| HANDOVER.md | W1401 | 本批 touched |
+| pitfalls.md | W1401 | 本批 touched |
+| pytest.ini | W1401 | 本批 touched |
+| README.md | W1401 | 本批 touched |
+| STRUCTURE.md | W1401 | 本批 touched |
+
 ## W1400 对抗审查与 Backlog 对账批（2026-12-03）
 
 | 文件 | W | 说明 |
@@ -1006,15 +1033,5 @@
 | README.md | W1338 | 当前批次行升版 |
 | STRUCTURE.md | W1338 | 当前批次行升版 |
 | CITATION.cff | W1338 | 版本字段升版 |
-
-## W1337 归档分卷维护手册（方法论第 30 篇）（2026-11-27）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| docs/10-方法论沉淀/归档分卷维护手册.md | W1337 | 新增：三层容器 / 单一写入者表 / 六场景 / 反面清单 / 可证伪演练 |
-| docs/10-方法论沉淀/README.md | W1337 | 索引登记第 30 篇 |
-| CHANGELOG.md / HANDOVER.md | W1337 | 批次面同步（HANDOVER「三」同步方法论条目） |
-| README.md / STRUCTURE.md / docs/00-导读/项目说明.md / CITATION.cff | W1337 | 版本面同步 |
-| docs/00-导读/W批次编号对账表.md | W1337 | 追加认领行 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

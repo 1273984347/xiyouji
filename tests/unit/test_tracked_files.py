@@ -63,3 +63,18 @@ def test_clear_cache_forces_re_read():
     tf.clear_cache()
     second = tf.tracked_files()
     assert first == second
+
+
+def test_git_failure_degrades_to_disk_scan_not_empty(monkeypatch):
+    """W1401 根修锁：git 失败时**不得**返回空集（原实现静默折成 set() ⇒ 全仓零文件）。
+
+    实证：`gen_tools_inventory` 据此写出「共 0 件」清单 ⇒ 160 个用例连坐失败。
+    降级必须是 docstring 承诺的「回退磁盘扫描」。
+    """
+    monkeypatch.setattr(tf, "_run_ls_files", lambda root=None: None)
+    tf.clear_cache()
+    files = tf.tracked_files()
+    assert len(files) > 100, "git 失败后降级仍应为非空磁盘扫描：%d" % len(files)
+    assert "README.md" in files
+    assert all(not p.startswith(".git/") for p in files), "降级扫描不应包含 .git 内部文件"
+

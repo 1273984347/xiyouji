@@ -1,3 +1,16 @@
+### W1401（2026-12-03）：推送链路坑位补录批
+
+**本批要点**（W1401 推送链路坑位补录批）：
+
+> **来源**：W1400 首次推送连撞两道拦截（LFS 锁校验 502 / 代理 CONNECT 502），并顺带暴露「周期触发器载体错位」；用户令「开 W1401，把这两条都落进坑表；手动跑一遍 CSP 和 Unit Tests」。范围限于坑表补录与台账 token 订正，不改工具行为。
+> - **E-326（git 域）**：「推不上去」先分辨网络层还是仓库层——① LFS `locks/verify` **502 属误伤**（远端的 locking API 与「对象是否上传成功」无关）⇒ `-c "lfs.<url>.locksverify=false"` 关锁校验、保留上传成败判定；② `CONNECT tunnel failed 502` 只需对代理链路做**三路鉴别**（curl 直连 / curl 走代理 / `gh api`），全绿而 git 失败 ⇒ `git -c http.proxy= -c https.proxy= push` 直连一次即成。两者都禁 `--no-verify` 兜底。
+> - **E-327（流程域）**：周期触发器的「已执行」**只认台账状态列 token**——W1400 已把「Backlog 对账已执行」写进 HANDOVER 注记，但 `check_backlog_review` 扫的是台账行状态列 ⇒ 下一批仍报「距上次 W1373 已 27 批」；本批把 token 补进 W1400 行状态列，触发器归零（距上次 W1400 / 0 批）。
+> - **计数**：坑位 431→**433**（git 41→42、流程 227→228），stats 标记面 32 处跟随；`check_pitfalls_split` C1–C7 全 PASS（C4 本体 288 条 / 反查表 288 条·零遗漏零多余零重复）。
+> - **手动验证（用户指定）**：`generate_csp.py --check` → **874 页 / 916 内联哈希 / 漂移 0**；`pytest tests` → **2133 passed / 1 failed → 0 failed**（失败项为 `test_check_search_index_fresh`，属批中产物陈旧：文档一改搜索索引即过期；`_gen_search_index.py` 重建后 5 passed，全量复跑 2134 passed / 4 skipped）。
+> - **连带根修（本批实测暴露）**：收官链 pytest 一度 160 失败，根因是 `tracked_files.tracked_files()` 在 git 取数失败时**静默折成空集**（docstring 承诺的「回退磁盘扫描」从未实现）⇒ `gen_tools_inventory` 写出「共 0 件」清单 ⇒ 依赖该清单的用例连坐。修：① `_disk_fallback` 真实现（跳过 .git/node_modules 等）；② `gen_tools_inventory.regen` 加 fail-closed——取数 0 件而磁盘有工具即 `SystemExit`，禁写空清单；③ 回归锁 1 例（monkeypatch git 失败 ⇒ 降级仍非空）。重跑后清单 251 件、`--check` 零差异、全量 pytest 2135 passed / 4 skipped。
+> - **状态**：已落地（认领登记 W1401·待提交）。
+> - **文件**：.agent/skills/puti-shouye/SKILL.md、.githooks/pre-push、.github/workflows/README.md、.pre-commit-config.yaml、AGENTS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/遗留总账.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent-guardrails/merge-patch.md、docs/agent-guardrails/README.md、docs/agent/gates.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、HANDOVER.md、pitfalls.md、pytest.ini、README.md、scripts/agent_validate.py、scripts/check_pitfalls_split.py、scripts/check_script_coverage.py、scripts/install_hooks.sh、scripts/mutation_lab.py、scripts/output/_cascade_files_W1399.txt、scripts/output/_cascade_files_W1400.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1401_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/INDEX.md、scripts/output/mutation-specs.json、scripts/output/README.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、STRUCTURE.md、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_hook_wiring.py、tests/unit/test_mutation_specs.py、tests/unit/test_pitfalls_split.py、scripts/tracked_files.py、scripts/gen_tools_inventory.py、tests/unit/test_tracked_files.py、scripts/output/_cascade_files_W1401.txt
+
 ### W1400（2026-12-03）：对抗审查与 Backlog 对账批
 
 **本批要点**（W1400 对抗审查与 Backlog 对账批）：
@@ -823,16 +836,6 @@
 > - **文件**：见 file-index W1338 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1337（2026-11-27）：归档分卷维护手册（方法论沉淀第 30 篇）
-
-> **来源**：用户 2026-11-27 指令「请生成归档分卷的后续维护文档」。
-> - **落位判据**：面向「以后同类事怎么做」⇒ 按文档规范 §11 分流规则入 `docs/10-方法论沉淀/`（可复利方法论深度篇），并在该目录 README 登记为第 **30** 篇 + HANDOVER「三、方法论沉淀」同步。
-> - **内容**：① 一句话定位（三层容器 + 一份清单 + 六判据）；② 三层容器与冻结边界表（两个无范围名旧卷冻结、archive 只增不改）；③ **单一写入者表**（六个文件各自的唯一写入方，其余禁写）；④ **六场景操作手册**（正本超窗 / 一级破 1MB / 盘面变更刷清单 / 第 84 槽转红的三种成因与处置 / 查 W### 在哪 / 台账行窗）；⑤ 守恒断言与**可证伪演练**（移出豁免 ⇒ exit 1 ⇒ 恢复 ⇒ 0）；⑥ **反面清单**七条（手工剪贴 / 手改清单 / 向冻结卷追加 / 为变绿加豁免 / 改宽度不刷清单 / 只分卷不刷清单 / 工具分工错位）；⑦ 复算命令附录 + 体量基线；⑧ 变更沿革（W960→W994/W995→W1119/W1308→W1335→W1336）。
-> - **机器判据**：新文档经 `verify_delivery` 第 84 槽（T5 覆盖）随批全量校验；链接引用经 `lint_links` 目录级校验。
-> - **验证**：`--scope full` 绿；文档索引与「10 目录 README 第 30 篇」登记一致。
-> - **文件**：见 file-index W1337 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -840,7 +843,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1400），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1401），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
