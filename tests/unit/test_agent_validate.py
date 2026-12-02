@@ -1,0 +1,119 @@
+"""W1396 单元测试·agent_validate.py（Validation Harness phase-1 单门禁适配器）。
+
+覆盖契约（不是覆盖判据本身）：
+- 混合流取末行 JSON / 失败即 InfraError（fail-closed）
+- C8 行号取第二个、无位置信息不猜
+- 未知判据 code 走 fallback（T7·无 KeyError）
+- 信封 schema 齐全、退出码镜像底层（0/1/2）
+- 默认零写盘；--json 的 stdout 是纯 JSON；--out 才落盘
+
+运行：py -3 -m pytest tests/unit/test_agent_validate.py -q
+"""
+# ruff: noqa: E402 — sys.path 注入后才能导入仓内脚本；第 42 槽 E3 判据要求裸 import 行
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+SCRIPTS_DIR = Path(__file__).resolve().parent.parent.parent / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import agent_validate
+import agent_validate as av
+
+FAKE_ONE = 'NOTE  x\n---- 第 31 门禁 ----\n{"issues": ["C8: HANDOVER.md 同段重复（L42 与 L48 相隔 6 行）"], "notes": ["C1: 豁免"]}'
+
+
+def _fake_runner(rc=1, stdout=FAKE_ONE):
+    def run(cmd, timeout):
+        return rc, stdout, ""
+    return run
+
+
+def test_last_json_line_mixed_stream():
+    assert av.last_json_line(FAKE_ONE)["issues"]
+
+
+def test_last_json_line_fail_closed():
+    with pytest.raises(av.InfraError):
+        av.last_json_line("NOTE only, no json")
+
+
+def test_c8_line_takes_second():
+    assert av.locate("C8", "C8: HANDOVER.md 同段重复（L42 与 L48 相隔 6 行）") == ("HANDOVER.md", 48, "exact")
+
+
+def test_no_location_is_null():
+    assert av.locate("C1", "C1: README 未解析出抬头句") == (None, None, "none")
+
+
+def test_unknown_code_falls_back():
+    rec = av.to_record("doc-sync", av.CHECKS["doc-sync"], "C9: 未来新增判据")
+    assert rec["check"] == "doc-sync/C9"
+    assert rec["fix_hint"] == av.FALLBACK_HINT
+
+
+def test_variant_code_c5d():
+    assert av.code_of("C5d: stats.json 漂移") == "C5d"
+    assert av.fix_hint("C5d") == av.FIX_HINTS["C5"]
+
+
+def test_remedy_path_not_attributed():
+    assert av.locate("C5d", "C5d: stats.json 漂移——重跑 python scripts/stats.py --w W1396")[0] is None
+
+
+def test_record_precision_partial():
+    rec = av.to_record("doc-sync", av.CHECKS["doc-sync"], "C4-b: HANDOVER.md 未含 W1396")
+    assert rec["file"] == "HANDOVER.md"
+    assert rec["line"] is None
+    assert rec["precision"] == "partial"
+
+
+def test_envelope_schema_and_exit():
+    env = av.envelope("doc-sync", av.run_gate("doc-sync", runner=_fake_runner()))
+    assert env["schema"] == "harness.v1"
+    assert env["verdict"] == "FAIL" and env["exit"] == 1
+    assert env["count"] == 1
+    assert env["records"][0]["line"] == 48
+    assert set(env) >= {"gate", "slot", "head", "dirty", "ran_at", "count",
+                        "records", "unattributed", "notes", "summary"}
+
+
+def test_envelope_green():
+    env = av.envelope("doc-sync", av.run_gate("doc-sync", runner=_fake_runner(0, '{"issues": [], "notes": []}')))
+    assert env["verdict"] == "PASS" and env["exit"] == 0 and env["count"] == 0
+
+
+def test_json_stdout_is_pure(monkeypatch, capsys):
+    monkeypatch.setattr(av, "run_gate", lambda name: {"rc": 0, "records": [], "notes": []})
+    rc = av.main(["--gate", "doc-sync", "--json"])
+    assert rc == 0
+    out = capsys.readouterr().out
+    assert json.loads(out)["schema"] == "harness.v1"
+
+
+def test_default_no_out(monkeypatch):
+    called = []
+    monkeypatch.setattr(av, "write_out", lambda path, data: called.append(path))
+    monkeypatch.setattr(av, "run_gate", lambda name: {"rc": 0, "records": [], "notes": []})
+    av.main(["--gate", "doc-sync", "--json"])
+    assert called == []
+
+
+def test_explicit_out_writes_valid_json(tmp_path, monkeypatch):
+    target = tmp_path / "harness.json"
+    monkeypatch.setattr(av, "run_gate", lambda name: {"rc": 0, "records": [], "notes": []})
+    av.main(["--gate", "doc-sync", "--json", "--out", str(target)])
+    data = json.loads(target.read_text(encoding="utf-8"))
+    assert data["schema"] == "harness.v1" and data["gate"] == "doc-sync"
+
+
+def test_error_envelope_is_exit2():
+    env = av.error_envelope("doc-sync", av.InfraError("boom"))
+    assert env["verdict"] == "ERROR" and env["exit"] == 2
+
+
+def test_self_test_passes():
+    assert av._self_test() == 0

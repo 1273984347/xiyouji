@@ -5,7 +5,7 @@
 >
 > 数据源：`verify_delivery.py` 的 `Gate(script=…)` 注册 · `.github/workflows/*.yml` · `.githooks/*` · `Makefile` 目标 · `scripts/` 内其他脚本正文中的文件名引用 · `tests/` 单测引用 · `docs/` 与根级治理文档中的 `scripts/<name>`（排除 `archive/`、`CHANGELOG.md`、`scripts/output/`）。
 >
-> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **249** 个。
+> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **250** 个。
 
 ## 摘要
 
@@ -16,7 +16,7 @@
 | 钩子 | 0 | 由 git 钩子调用、且未挂门禁 |
 | Makefile 目标 | 12 | 无门禁/CI/钩子入口，由 Makefile 目标触发（人工 `make <目标>`） |
 | 脚本互调 | 59 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
-| 单测覆盖 | 41 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
+| 单测覆盖 | 42 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
 | 文档指令 | 4 | 只在文档里出现，靠文档中的命令人工触发 |
 | 无入口 | 29 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
 
@@ -217,7 +217,7 @@
 | `scripts/rebuild_section.py` | `batch_cascade.py`、`batch_closeout.py` |
 | `scripts/relink_public_css.py` | `check_token_coverage.py` |
 | `scripts/scan_targets.py` | `check_emoji_icons.py` |
-| `scripts/stats.py` | `agent_start.py`、`batch_closeout.py`（另 5 处） |
+| `scripts/stats.py` | `agent_start.py`、`agent_validate.py`（另 6 处） |
 | `scripts/subject_band.py` | `check_crop.py` |
 | `scripts/sync_search_corpus.py` | `ci_sim.py` |
 | `scripts/tmpe_tidy.py` | `batch_cascade.py` |
@@ -227,12 +227,13 @@
 | `scripts/w1167_badge_inject.py` | `agent_start.py`、`check_data_badge_coverage.py`（另 1 处） |
 | `scripts/w1167_nav_inject.py` | `agent_start.py`、`check_nav_parity.py`（另 2 处） |
 
-## 单测覆盖（41）
+## 单测覆盖（42）
 
 | 脚本 | 入口来源 |
 |---|---|
 | `scripts/acceptance_snapshot.py` | `tests/unit/test_w1230_execution_faces.py` |
 | `scripts/agent_start.py` | `tests/unit/test_w1104_agent_start_freshness.py` |
+| `scripts/agent_validate.py` | `tests/unit/test_agent_validate.py` |
 | `scripts/audit_oneoff.py` | `tests/unit/test_audit_oneoff.py` |
 | `scripts/audit_repo.py` | `tests/unit/test_w1149_reader_dataset.py`、`tests/unit/test_w1230_execution_faces.py` |
 | `scripts/check_capacity_budget.py` | `tests/unit/test_w1205_batch_scripts.py` |

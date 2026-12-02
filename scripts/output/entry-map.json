@@ -1,13 +1,13 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 249,
+ "total_scripts": 250,
  "by_category": {
   "gate": 77,
   "ci": 27,
   "hook": 0,
   "make": 12,
   "script": 59,
-  "test": 41,
+  "test": 42,
   "doc": 4,
   "none": 29
  },
@@ -198,6 +198,24 @@
     "CLAUDE.md",
     "docs/10-方法论沉淀/治理文档分层与按需查表.md",
     "docs/superpowers/plans/2026-10-11-agents-layered-restructure.md"
+   ]
+  },
+  {
+   "script": "scripts/agent_validate.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_agent_validate.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "AGENTS.md",
+    "HANDOVER.md",
+    "docs/00-导读/W批次编号对账表.md"
    ]
   },
   {
@@ -729,7 +747,6 @@
     "verify_delivery.py"
    ],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/10-方法论沉淀/归档分卷维护手册.md"
    ]
   },
@@ -1508,6 +1525,7 @@
    "hook": [],
    "by_script": [
     "agent_start.py",
+    "agent_validate.py",
     "check_pitfalls_split.py",
     "ci_sim.py",
     "mutation_lab.py",
@@ -1528,6 +1546,7 @@
     "tests/unit/test_w1215_count_markers.py"
    ],
    "weak_refs": [
+    "agent_validate.py",
     "ledger_close_check.py",
     "release.py",
     "stats.py",
@@ -3293,7 +3312,6 @@
    "tests": [],
    "weak_refs": [],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/10-方法论沉淀/归档分卷维护手册.md"
    ]
   },
@@ -4316,6 +4334,7 @@
    "hook": [],
    "by_script": [
     "agent_start.py",
+    "agent_validate.py",
     "batch_closeout.py",
     "check_dashboard_kpi.py",
     "check_doc_sync.py",
@@ -4325,6 +4344,7 @@
    ],
    "make": [],
    "tests": [
+    "tests/unit/test_agent_validate.py",
     "tests/unit/test_stats_sync.py",
     "tests/unit/test_tracked_files.py",
     "tests/unit/test_w1215_count_markers.py"

@@ -51,7 +51,7 @@
 - `rag/`
 - `utils/`
 
-## 文件（260）
+## 文件（261）
 
 ### Markdown 文档
 
@@ -67,6 +67,7 @@
 - `a11y_audit.py`
 - `acceptance_snapshot.py`
 - `agent_start.py`
+- `agent_validate.py`
 - `agg_entities.py`
 - `archive_file.py`
 - `archive_ledger_rows.py`

@@ -1,3 +1,16 @@
+### W1396（2026-12-02）：Validation Harness phase-1 单门禁适配器批
+
+**本批要点**（W1396 Validation Harness phase-1 单门禁适配器批）：
+
+> **来源**：用户 2026-12-02 令「往 Lv.3 Harness 驾驭工程走，本轮只做最小一步」。上轮审计确认：84 槽交付门禁均可调用，但缺「统一入口 / 机器可读结果 / 失败到处置映射」三件契约；最强的一道提交门禁当前因 `core.hooksPath` 与钩子目录冲突而旁路（另立独立批次，不混入本批）。
+> - **实现**：新增 `scripts/agent_validate.py`（phase-1 单门禁适配器，注册表当前只有 doc-sync）——调用 `check_doc_sync.py --check --json`，把 issues 转为 `{check, slot, file, line, precision, message, fix_hint, anchor}`；位置提取不到即 null 不猜；未知 code（C9 / C5d / C4-b 变体）走通用 fallback 或族归一，不抛 KeyError；机器通道失效即 exit 2，绝不静默绿。
+> - **只读契约**：`--json` 只写 stdout，默认零写盘；仅显式 `--out` 落盘（原子写）；`--list` / `--self-test` 恒不写盘，`--no-out` 与默认等价。
+> - **定位**：聚合器原型，不是门禁；退出码镜像底层（0 绿 / 1 红 / 2 基础设施缺失）。不改判定、不改 CI、不改钩子、不 commit、不 push。
+> - **判据**：`--self-test` 10/10（含混合流取末行 JSON、C8 行号取第二、未知 code fallback、处置命令路径不误归因）；本文件单测 15 passed。`--gate doc-sync --json | python -m json.tool` 合法；显式 `--out tmpe/harness_last.json` 后工作树零新增产物。
+> - **登记**：第 42 槽由测试面覆盖；第 45 槽 `scripts/INDEX.md` 与入口索引 `scripts/ENTRY-MAP.md` + `scripts/output/entry-map.json` 已重生成；`scripts/README.md` / `AGENTS.md` 为发现面（非门禁强制）。
+> - **状态**：已落地（认领登记 W1396·待提交）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、archive/docs/workflows-readme-history.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/rss.xml、site/dukou-engine.html、site/index.html、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、TODOS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/INDEX.md、scripts/README.md、scripts/agent_validate.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1396.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1396_spec.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_agent_validate.py
+
 ### W1395（2026-12-02）：判定口径订正与数据源恢复方案批
 
 **本批要点**（W1395 判定口径订正与数据源恢复方案批）：
@@ -816,19 +829,6 @@
 > - **文件**：见 file-index W1333 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1332（2026-11-26）：暗色对比度专项与公共层补丁
-
-
-> **来源**：用户 2026-11-26 指令「开始 W1332 并处理遗留总账中的 L-13 至 L-15 项」；L-13 深度与 --accent-soft 处置经 AskUserQuestion 裁决（判据自动化+违例即修 / 保留声明例外）。
-> - **L-13 判据自动化**：新建 `scripts/_w1332_dark_contrast_probe.py`——夜读态（localStorage 预置 dark）逐页量「HTML 文字 vs 逐层 alpha 合成背景」与「SVG 形状可见性」，243 页（根页+data+en+reader 抽样）。判据自纠三项：C 项（SVG 文字覆盖图形）简化几何实测误报 2/2 页（截图证伪）⇒ 删除并声明由第 80 槽 graphic 口径承担；背景基色改 body 优先 + 支持 `color(srgb …)`（修顶栏半透明背景误报）；无 class 形状与 fill alpha ≤0.2 判装饰层豁免。
-> - **L-13 修复**：基线 FAIL 46 页（HTML 文字 194 条 + 不可见形状 32 条）→ **FAIL 0**（四轮·OK 240 / WARN 3）。真缺陷五族：深底浅字令牌误用 **110 块 / 83 页**（`background: var(--dark); color: var(--paper-warm)`——`--paper-warm` 暗色重定向到深色 ⇒ 深底深字，cave-estate 表头实测 1.11）→ `--dark-text`；浅米硬编码表头底 6 页 → `--surface-sunken`；footer 用 `--ink` 当深底 2 页 → `--dark`；danmaku-stage 硬编码亮底 2 页 → `--paper`；`--rebel` 暗色补 `#D96C5C`。① 标签越出 svg 边界裁决设计容差；③ 半透明底由第 80 槽覆盖（168 页 0 违例）。
-> - **L-14 公共层**：`system.css` 全局屏蔽原生 details marker（reader 635 页双三角根修·自定义 ▸ 不受影响）；`tokens.css` 补 `--shadow-2` 亮（`rgba(35,32,26,.12)`）/暗（`rgba(0,0,0,.45)`）两态；`inline_css.py --force` 重分发 637 页。
-> - **L-15 视觉零散**：index `.ask-form button` 衬线 → `--font-sans`；index `nav-brand` 补 `aria-current="page"`；rum-viewer / visit-viewer 接入 `system.css`；`--accent-soft` 用户裁决保留并声明例外（3,286 处消费面不收敛）。
-> - **机器判据**：单测 8 例（summary 屏蔽 / 阴影两态 / aria-current / 公共壳 / 深底块令牌 / 修复器幂等与 INLINED 副本跳过 / 探针判据负样本 / CLI）；修复器幂等（重跑零变化）。
-> - **验证**：夜读态探针五轮（46→15→10→0→0）；第 80 槽 SVG 对比度 168 页 0 违例；单测 8 通过。
-> - **文件**：见 file-index W1332 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -836,7 +836,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1395），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1396），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
