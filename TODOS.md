@@ -3,11 +3,10 @@
 > 轨标：任务清单（运维面）
 > **维护契约**：① 本文件只列**未完成**项——每完成一项先跑该行的「判据」，再**从本文件删除**，结论写入 CHANGELOG（批次面）与 HANDOVER（状态面）；② 新增项必须带**判据**（可执行、可复算），无判据不进表；③ 「进行中」同时最多 1 项，跨会话接手先读本文件与 [HANDOVER.md](HANDOVER.md)。
 > 录入规则细则见 [docs/00-导读/文档规范.md](docs/00-导读/文档规范.md)；批次流程见 [docs/10-方法论沉淀/批次交付流水线.md](docs/10-方法论沉淀/批次交付流水线.md)。
-> 最后更新：2026-12-03（W1398 在途：Harness phase-2 a11y 单门禁接入）
+> 最后更新：2026-12-03（W1398 已提交 d3c7dd9eb：a11y 单门禁接入完成即删）
 
 ## 一、进行中
 
-- **W1398 · Validation Harness phase-2（a11y 单门禁接入）**：在途。范围严格限定「注册表加一项 + adapter + 单测」，不改门禁语义 / CI / 钩子。已完成占号 / 预检 / 认领行；判据=`agent_validate --self-test` 全绿 + `pytest tests/unit/test_agent_validate.py` 全绿 + `verify_delivery --scope full` 0 FAIL + `pre_push_gate` PASS + `safe_commit`（**不 push**）+ 台账回填。续做见 HANDOVER「在途批 W1398」。
 
 
 ## 一之二、挂起交付（下一批首笔提交带走）

@@ -27,10 +27,10 @@
 ## 一、当前进度（W1398 Harness 扩面至 a11y 单门禁 - 注册表与归一适配；更早批次详见 CHANGELOG.md）
 
 > **在途批 W1398（2026-12-03·接手必读）——Harness 扩面到第二个原生 JSON 门禁**
-> - **已完成**：占号 W1398；`preflight_check --touches scripts/agent_validate.py,tests/unit/test_agent_validate.py,scripts/README.md,AGENTS.md --self W1398` PASS；台账认领行。
+> - **已完成（2026-12-03）**：主提交 `d3c7dd9eb` 已落本地；注册表新增 a11y（第 14 槽）、`a11y_result` 归一（按第 14 槽语义复算 P0+P1 / 全规则 P1）、`last_json_line` 支持多行 JSON、非阻断项按规则聚合。自测 14/14、单测 28 passed、真跑 `--gate a11y --json` PASS；台账 hash/状态已回填（指纹 `dcf283cc4349`）。**未 push**。
 > - **范围（严格限定）**：只做注册表加一项 a11y + 对应 adapter + 单测；不改 `verify_delivery.py`、不改门禁语义、不改 CI / 钩子、不 push。
 > - **判据来源**：第 14 槽 `verify_delivery._gate_a11y`（`a11y_audit.py --dir site --format json --quiet`，`summary.E2-2` 的 P0+P1=0 且全规则 P1=0）；a11y 自身退出码只看 P0，故 Harness 必须按门禁语义判 P0+P1，不能只看脚本 rc。
-> - **续做**：实现 → 单测 → 生成物/spec/级联 → `verify_delivery --scope full` + `pre_push_gate` → `safe_commit`（**不 push**）→ 台账回填。
+> - **验收**：`verify_delivery --scope full` 0 FAIL；`pre_push_gate` 四步 PASS（pytest 2130 passed / 4 skipped，collected 2134）；`release_prep --check-spec` PASS（spec 44 行）。收尾提交后工作树干净。
 
 > **在途批 W1397（2026-12-02·接手必读）——pre-commit P0 根修**
 > - **已完成（2026-12-02）**：主提交 `329236b9e` 已落本地；占号 / 预检 / 认领行 / 对抗审查重派 / 版本化 `.githooks/pre-commit` / `install_hooks.sh` 目标根修 / `test_hook_wiring.py` 机器判据 / 对抗审查 2 个 P1 与 4 项风险全部修复。台账 hash 与状态已回填（指纹 `4ea5e7f37a4b` 复核一致）。**未 push**。
