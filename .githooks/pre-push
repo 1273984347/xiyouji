@@ -8,8 +8,19 @@ cd "$ROOT"
 # W1400：core.hooksPath=.githooks 会让 .git/hooks/pre-push（git-lfs 安装时写入的上传钩子）
 # 被整体旁路 ⇒ LFS 对象（assets/promo/** filter=lfs）推前不上传、远端缺对象。
 # 这里显式链一次；本机无 git-lfs 时静默跳过（缺 lfs 的仓库本来也没有 LFS 对象）。
+# W1400-2（首次真推实证）：GitHub 的 LFS **locking API** 会间歇 502（`locks/verify` Bad Gateway），
+# 而本仓不用文件锁 ⇒ 锁校验一挂就把整次推送拦死（与「对象是否上传成功」无关，属误伤）。
+# 故按 GitHub 官方提示关掉锁校验，只保留**对象上传**的成败判定。
 if command -v git-lfs >/dev/null 2>&1; then
-  git lfs pre-push "$@" || { echo "[pre-push] git lfs pre-push 失败 ⇒ 拒绝推送（LFS 对象未上传）" >&2; exit 1; }
+  LFS_REMOTE="${1:-origin}"
+  LFS_URL="$(git remote get-url "$LFS_REMOTE" 2>/dev/null || true)"
+  if [ -n "$LFS_URL" ]; then
+    git -c "lfs.${LFS_URL}.locksverify=false" lfs pre-push "$@" \
+      || { echo "[pre-push] git lfs pre-push 失败 ⇒ 拒绝推送（LFS 对象未上传）" >&2; exit 1; }
+  else
+    git lfs pre-push "$@" \
+      || { echo "[pre-push] git lfs pre-push 失败 ⇒ 拒绝推送（LFS 对象未上传）" >&2; exit 1; }
+  fi
 fi
 # W1366 根修：仓内提交标题的批次号主体是**小写** `w####`（`fix(w1365): …`），
 # 旧写法 `grep -oE 'W[0-9]{4}'` 只认大写 ⇒ batch 恒为空 ⇒ ci_sim 的「本批已推笔数」
