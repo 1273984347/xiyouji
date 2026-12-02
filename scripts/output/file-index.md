@@ -1,3 +1,23 @@
+## W1399 CI 观测面坑位补录批（2026-12-03）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .agent/skills/（1 件） | W1399 | 本批 touched |
+| archive/docs/（5 件） | W1399 | 本批 touched |
+| docs/00-导读/（2 件） | W1399 | 本批 touched |
+| docs/11-方案报告/（1 件） | W1399 | 本批 touched |
+| docs/agent/（7 件） | W1399 | 本批 touched |
+| scripts/output/（12 件） | W1399 | 本批 touched |
+| tests/unit/（2 件） | W1399 | 本批 touched |
+| AGENTS.md | W1399 | 本批 touched |
+| CHANGELOG.md | W1399 | 本批 touched |
+| CITATION.cff | W1399 | 本批 touched |
+| HANDOVER.md | W1399 | 本批 touched |
+| README.md | W1399 | 本批 touched |
+| STRUCTURE.md | W1399 | 本批 touched |
+| pitfalls.md | W1399 | 本批 touched |
+| pytest.ini | W1399 | 本批 touched |
+
 ## W1398 Validation Harness phase-2 a11y 单门禁接入批（2026-12-03）
 
 | 文件 | W | 说明 |
@@ -984,20 +1004,5 @@
 | README.md / STRUCTURE.md / docs/00-导读/项目说明.md | W1336 | 当前批次行升版 |
 | CHANGELOG.md / HANDOVER.md / CITATION.cff / .github/workflows/README.md | W1336 | 版本面同步 |
 | tests/unit/test_w1335_archive_sharding.py | W1336 | 清单单测隔离加固（MANIFEST_MD patch） |
-
-## W1335 归档分卷收口（C 先行·B 终态）（2026-11-27）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| scripts/gen_archive_manifest.py | W1335 | 新增：归档清单生成/校验（--refresh/--check/--self-test） |
-| scripts/check_archive_health.py | W1335 | 增 T5 覆盖完备性 + T6 archive/docs 总量 ≤12MB |
-| scripts/archive_tier2.py | W1335 | 增 --range-width 250 / --rounds；新卷范围命名；冻结卷拒绝追加 |
-| tests/unit/test_w1335_archive_sharding.py | W1335 | 新增 6 例（卷界/上界截断/冻结与多卷/T5 三档/清单过期/T6） |
-| archive/docs/ARCHIVE-MANIFEST.md | W1335 | 新增（生成物·卷谱系清单） |
-| archive/docs/ARCHIVE-T5-EXEMPTIONS.md | W1335 | 新增：T5 显式豁免簿（2 条·含核实动作） |
-| scripts/output/archive-manifest.json | W1335 | 新增（机读清单） |
-| docs/00-导读/文档规范.md | W1335 | §11.2 增「二级归档分卷」条款 |
-| README.md / STRUCTURE.md / docs/00-导读/项目说明.md | W1335 | 当前批次行升版 |
-| CHANGELOG.md / HANDOVER.md / docs/00-导读/W批次编号对账表.md | W1335 | 批次面同步 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

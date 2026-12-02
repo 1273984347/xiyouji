@@ -1,3 +1,15 @@
+### W1399（2026-12-03）：CI 观测面坑位补录批
+
+**本批要点**（W1399 CI 观测面坑位补录批）：
+
+> **来源**：W1397 / W1398 推送后复核 CI 时暴露两处观测面失真，用户令「把这条坑补进 pitfalls.md；查下 Delivery Gate 耗时涨了多少，逐批看有没有累积」。范围限定坑表补录与取证结论入库，不改门禁 / 脚本 / CI 语义。
+> - **补录**：坑表新增 `E-325`（流程 / 协作 / 取证主题）——① `gh run list --commit` 与 `actions/runs?head_sha` 的索引延迟会伪装成「CI 未触发」（实测约 50 分钟返回空而 check-runs 已 30 项全绿）⇒ 复核以 `commits/<sha>/check-runs` 为准，run 记录由 check-run 的 `details_url` 反查；② job 聚合时长会把依赖安装波动读成判据变慢，归因必须下钻 step 级。
+> - **取证（Delivery Gate 近 19 批实算）**：成功批 11m01s–16m17s、中位 14m53s；W1397 11m01s 处下限、W1398 15m05s 处中位 ⇒ **无逐批累积**。W1398 的 +4m04s 全在 deps install 步（35s→3m55s），SVG 探针 6m57s→7m25s，`Run verify_delivery.py` 本体 2m35s→2m36s。
+> - **计数**：坑位 430→431（流程主题 226→227），stats 标记面 23 处跟随；`check_pitfalls_split.py` C1–C7 全 PASS（C4 本体 286 条 / 反查表零遗漏零多余）。
+> - **连带**：`scripts/output/mutation-specs.json` 的 MUT-014 把坑位计数字面量（430）钉进 find 片段，计数一变更即 `find_not_matched` ⇒ 本批同步为 431/430；该规格每增一条坑位即需同步一次，属已知维护税（自校准改造列入候选，未在本批动）。
+> - **状态**：已落地（认领登记 W1399·待提交）。
+> - **文件**：.agent/skills/puti-shouye/SKILL.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、pitfalls.md、pytest.ini、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1399.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1399_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、tests/unit/INDEX.md、tests/unit/README.md、.github/workflows/README.md、archive/docs/workflows-readme-history.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml
+
 ### W1398（2026-12-03）：Validation Harness phase-2 a11y 单门禁接入批
 
 **本批要点**（W1398 Validation Harness phase-2 a11y 单门禁接入批）：
@@ -814,19 +826,6 @@
 > - **文件**：见 file-index W1336 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1335（2026-11-27）：归档分卷收口（C 先行 · B 终态）
-
-> **来源**：用户 2026-11-27 指令「按 C 先行、B 终态方案执行，新卷宽度设为 250，旧卷冻结为只读」；方案出自当批只读评估（实测 6+4 个归档卷、两家族零重复、区间缺号 114/99 无人知晓、一级归档 4.7 倍于正本）。
-> - **清单面（C）**：新建 `scripts/gen_archive_manifest.py`——扫卷谱系产出 `archive/docs/ARCHIVE-MANIFEST.md`（人读）+ `scripts/output/archive-manifest.json`（机读）；`--check` 判据面 = **卷谱系 / 冻结清单 / 卷宽**（其他归档件体积仅信息面，不受「每批必刷」自锁）。实测登记 2 家族 10 卷。
-> - **判据面**：`check_archive_health.py` 增 **T5 覆盖完备性**（台账声明已收官的号必须在正本或某卷找到段）与 **T6 archive/docs 总量 ≤12MB**。T5 首跑抓出 12 号疑点，逐条核实：10 号属台账自述（作废 / 合并段 / 追记 / 在途 / 占位空号），2 号属历史缺口（W934 全仓无段承载、W1088 僵尸行随 W1086 落地）⇒ 建显式豁免簿 `archive/docs/ARCHIVE-T5-EXEMPTIONS.md`（逐条写核实动作），**不放宽判据、不悄悄加白名单**。现势台账 671 号全覆盖（自述豁免 29 + 显式豁免 2）。
-> - **分卷面（B）**：`archive_tier2.py` 增 `--range-width 250`（卷界由 `align_boundary` 对齐）+ `--rounds`（单卷宽度受限时连迁多卷）；新卷一律范围命名，命中冻结卷即断言拒绝；两件无范围名 `-tier2.md` 冻结只读。干跑实测：CHANGELOG 一级 991KB ⇒ 迁 W951-W983 入 `CHANGELOG-ARCHIVE-tier2-W951-W983.md`、一级留存 896KB（未落盘·1MB 线尚未触发）。
-> - **规范**：文档规范 §11.2 增「二级归档分卷」条款（宽度 / 命名 / manifest / T5·T6 / 豁免簿纪律），W513 原条款逐字保留。
-> - **机器判据**：新增 `tests/unit/test_w1335_archive_sharding.py` 7 例（卷界对齐 / 迁出上界截断 / 冻结标注与同号多卷 / T5 三档判定 / 清单过期识别 / 非滚动件体积变化不判过期 / T6 累计）；存量归档域 9 例零回归；ruff 0。
-> - **验证**：归档域单测 16 例全过；`gen_archive_manifest --check` 与磁盘一致；`check_archive_health` T5/T6 绿（余 1 项 T2 段目录组行属存量债务）。
-> - **处置收尾（自捕缺陷·根修）**：收尾核验发现正本 `ARCHIVE-MANIFEST.md` 被单测污染成「1 段 W5」——根因是两例 manifest 单测只 monkeypatch 了 `ARCH`/`MANIFEST_JSON`，`refresh()` 仍把 tmp 数据写进真实清单。修法：单测同时 patch `MANIFEST_MD` + 增「单测不得污染真实清单」断言（7 例全过）；正本已重建（10 卷 · 冻结 2 卷 · 重复 0）。
-> - **文件**：见 file-index W1335 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -834,7 +833,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1398），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1399），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

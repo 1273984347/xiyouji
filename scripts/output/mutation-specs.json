@@ -252,8 +252,8 @@
         {
           "type": "replace_text",
           "target": "HANDOVER.md",
-          "find": "430<!--stats:pitfalls_total-->",
-          "replace": "429<!--stats:pitfalls_total-->"
+          "find": "431<!--stats:pitfalls_total-->",
+          "replace": "430<!--stats:pitfalls_total-->"
         }
       ],
       "expect": "FAIL",

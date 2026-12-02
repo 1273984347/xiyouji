@@ -206,3 +206,4 @@
 + W1396 doc-sync 单门禁结构化验证适配器 - 只读与默认零写盘落地·无 workflow 结构改动）。
 + W1397 pre-commit 失效 P0 根修 - 钩子单一目录与版本化·无 workflow 结构改动）。
 + W1398 Harness 扩面至 a11y 单门禁 - 注册表与归一适配·无 workflow 结构改动）。
++ W1399 补录 E-325 CI 复核口径与耗时归因纪律 - Delivery Gate 近 19 批耗时实算·无 workflow 结构改动）。
