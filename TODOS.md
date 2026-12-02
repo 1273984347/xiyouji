@@ -3,11 +3,10 @@
 > 轨标：任务清单（运维面）
 > **维护契约**：① 本文件只列**未完成**项——每完成一项先跑该行的「判据」，再**从本文件删除**，结论写入 CHANGELOG（批次面）与 HANDOVER（状态面）；② 新增项必须带**判据**（可执行、可复算），无判据不进表；③ 「进行中」同时最多 1 项，跨会话接手先读本文件与 [HANDOVER.md](HANDOVER.md)。
 > 录入规则细则见 [docs/00-导读/文档规范.md](docs/00-导读/文档规范.md)；批次流程见 [docs/10-方法论沉淀/批次交付流水线.md](docs/10-方法论沉淀/批次交付流水线.md)。
-> 最后更新：2026-12-02（W1396 在途批登记：进行中新增 Validation Harness phase-1·待办新增 T7 pre-commit P0 独立批次）
+> 最后更新：2026-12-02（W1396 已提交 658ec2973·进行中项完成即删·T7 pre-commit P0 独立批次仍待办）
 
 ## 一、进行中
 
-- **W1396 · Validation Harness phase-1（doc-sync 单门禁适配器）**：在途·**6 项红灯已修复，待提交**。已完成占号 / 预检 / 认领行 / 脚本与单测 / 台账行归档 / spec（46 行）/ 级联落段 / stats（2115）/ 两口径探针与渲染复核重跑 / 精确暂存；`release_prep` PASS、`ci_sim --push-gate --fast` 8/8、`verify_delivery --scope full` 核心全绿、`pre_push_gate` 四步 PASS（pytest 2111 passed / 4 skipped）。**剩余**：`safe_commit --expect-spec`（**不 push**）+ 台账 hash/状态回填。**判据**：提交成功且 `git status` 干净、台账 W1396 行状态翻已收官。续做见 HANDOVER「在途批 W1396」。
 
 ## 一之二、挂起交付（下一批首笔提交带走）
 

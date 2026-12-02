@@ -235,4 +235,4 @@
 | W1393 | CI 债 forward-fix：lighthouse 锁按 CI npm 版本重生成 + agent-web ws 升版 + Playwright 作业固定 24.04 | ea08eb021 | —（待回填） | **已收官**（ea08eb021·git 反填·共 3 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1393） | — |
 | W1394 | tar 跨 major 升 8.0.4（overrides 双树）+ 打包与单测验证 | c4410486c | —（待回填） | **已收官**（c4410486c·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1394） | — |
 | W1395 | 判定口径订正与数据源恢复方案：冻结条款三档同源 + 判定记录 + 恢复候选矩阵 | 3a13f640d | —（待回填） | **已收官**（3a13f640d·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1395） | — |
-| W1396 | Validation Harness phase-1：doc-sync 单门禁适配器（只读·结构化错误·不改门禁语义·对抗审查已派发） | —（待回填） | —（待回填） | 在途（认领·未收官） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1396） | scripts/agent_validate.py · tests/unit/test_agent_validate.py · scripts/README.md · AGENTS.md |
+| W1396 | Validation Harness phase-1：doc-sync 单门禁适配器（只读·结构化错误·不改门禁语义·对抗审查已派发） | 658ec2973 | —（待回填） | **已收官**（658ec2973·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1396） | scripts/agent_validate.py · tests/unit/test_agent_validate.py · scripts/README.md · AGENTS.md |

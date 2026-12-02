@@ -28,10 +28,10 @@
 
 > **在途批 W1396（2026-12-02·中断可续接手必读）——Validation Harness phase-1 单门禁适配器**
 > - **已完成**：`reserve_w` 占号 W1396；`preflight_check --touches … --self W1396` PASS；台账认领行已追加；`scripts/agent_validate.py`（doc-sync 单门禁适配器）与 `tests/unit/test_agent_validate.py` 已落盘；`--self-test` 10/10、单测 15 passed；`--json | python -m json.tool` 合法；显式 `--out tmpe/harness_last.json` 后工作树无多余产物；`scripts/README.md` / `AGENTS.md` 各加一行；入口索引（`gen_entry_map`）与目录清单（`gen_folder_docs --refresh`）已生成。
-> - **当前状态（2026-12-02 21:53 修复完成·待提交）**：6 项红灯已逐项处理——① 测试补裸 `import agent_validate`（第 42 槽 E3）且 ruff 通过；② add 后重跑 `gen_folder_docs --refresh` 与 `gen_entry_map.py`（第 45 槽 / 入口索引 0 FAIL）；③ 重跑两口径探针 + 两态渲染复核（第 80/82 槽 0 FAIL）；④ 全面 re-add 消除 `_vermilion_solid_cache.json` 残留（第 31 槽 C4-f）。spec 由 40→46 行（补登记探针/渲染/rss 产物），CHANGELOG 与 file-index 已用 `rebuild_section` 就地重建。
-> - **门禁结论**：`release_prep --check-spec --pytest-count 2115` PASS；`ci_sim --push-gate --fast` 8/8 PASS；`verify_delivery --scope full` **核心全部通过**；`pre_push_gate` 四步 PASS（ci_sim 因工作树含本批暂存件按设计 SKIP），pytest 2111 passed / 4 skipped。**未提交、未 push**。
+> - **当前状态（2026-12-02·W1396 已提交·未 push）**：主提交 `658ec2973`（45 文件）已落本地；6 项红灯全部修复——① 测试补裸 `import agent_validate`（第 42 槽 E3）且 ruff 通过；② add 后重跑 `gen_folder_docs --refresh` 与 `gen_entry_map.py`；③ 重跑两口径探针 + 两态渲染复核；④ 全面 re-add 消除 `_vermilion_solid_cache.json` 残留。spec 40→46 行（补登记探针/渲染/rss 产物），CHANGELOG 与 file-index 用 `rebuild_section` 就地重建。
+> - **门禁结论**：`release_prep --check-spec --pytest-count 2115` PASS；`ci_sim --push-gate --fast` 8/8 PASS；`verify_delivery --scope full` 核心全部通过；`pre_push_gate` 四步 PASS（ci_sim 因工作树含本批暂存件按设计 SKIP），pytest 2111 passed / 4 skipped。
 > - **中断损伤已恢复**：`stats.json` / `pytest.ini` / 系统架构方案v2 曾被写入中断打成 NUL，三件已从 Git 恢复并重跑 stats。
-> - **续做**：`safe_commit --expect-spec scripts/output/_w1396_spec.json`（**不 push**）→ 回填台账 hash/状态。
+> - **收尾**：台账 W1396 行已回填 hash/状态（指纹 `2be718928745` 复核一致）；本笔 chore 提交后工作树干净。**推送待用户单独指令**。
 > - **对抗审查**：台账 token 已登记且已派发 subagent，但中断后任务记录不可查（TaskOutput 报 no task found），结论未回收；提交后如需要须重派或把 token 改为事实描述。
 > - **范围外**：pre-commit 失效 P0 另立批次，不混入 W1396（见 TODOS T7）。
 
