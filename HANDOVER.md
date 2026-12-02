@@ -27,11 +27,11 @@
 ## 一、当前进度（W1397 pre-commit 失效 P0 根修 - 钩子单一目录与版本化；更早批次详见 CHANGELOG.md）
 
 > **在途批 W1397（2026-12-02·接手必读）——pre-commit P0 根修**
-> - **已完成**：占号 W1397、`preflight_check` PASS、台账认领行、对抗审查 subagent 已重派。
+> - **已完成（2026-12-02）**：主提交 `329236b9e` 已落本地；占号 / 预检 / 认领行 / 对抗审查重派 / 版本化 `.githooks/pre-commit` / `install_hooks.sh` 目标根修 / `test_hook_wiring.py` 机器判据 / 对抗审查 2 个 P1 与 4 项风险全部修复。台账 hash 与状态已回填（指纹 `4ea5e7f37a4b` 复核一致）。**未 push**。
 > - **根因（审计取证）**：`core.hooksPath=.githooks`（来自 `.git/config`）而仓库 `.githooks/` 只有 `pre-push` ⇒ `.git/hooks/pre-commit`（gitleaks + verify `--scope auto` + guardrails，6099B）被旁路；`git hook run pre-commit` rc=1。另存在用户级 `~/.githooks/pre-commit`（791B·gitleaks 单件），同样未被选用。`scripts/install_hooks.sh` 仍写入 `.git/hooks/pre-commit`，故即使补版本化钩子也会被下一次安装写到错误位置。
 > - **修法（从根因）**：三处钩子位置收敛为仓库 `.githooks/` 单一权威目录——版本化 `.githooks/pre-commit`（含 gitleaks / verify / guardrails 全链、去掉机器绝对路径），改 `install_hooks.sh` 目标到 `.githooks/pre-commit`；加 `tests/unit/test_hook_wiring.py` 机器判据防复发。不改门禁语义、不改 CI。
-> - **续做**：实现 → `git hook run pre-commit` 实跑 → 生成物/spec/级联 → `verify_delivery --scope full` + `pre_push_gate` → `safe_commit`（**不 push**）→ 台账回填。
-> - **T7 状态**：本批即 TODOS T7，完成后删除该行。
+> - **验收**：`git hook run pre-commit` **rc=0**（真跑 verify_delivery + guardrails）；`verify_delivery --scope full` 0 FAIL；`pre_push_gate` 四步 PASS（pytest 2121 passed / 4 skipped）；自测 14/14、相关单测 25 passed。
+> - **T7 状态**：已完成，TODOS 对应行与本段在途标记在收尾提交中清除。
 
 > **在途批 W1396（2026-12-02·中断可续接手必读）——Validation Harness phase-1 单门禁适配器**
 > - **已完成**：`reserve_w` 占号 W1396；`preflight_check --touches … --self W1396` PASS；台账认领行已追加；`scripts/agent_validate.py`（doc-sync 单门禁适配器）与 `tests/unit/test_agent_validate.py` 已落盘；`--self-test` 10/10、单测 15 passed；`--json | python -m json.tool` 合法；显式 `--out tmpe/harness_last.json` 后工作树无多余产物；`scripts/README.md` / `AGENTS.md` 各加一行；入口索引（`gen_entry_map`）与目录清单（`gen_folder_docs --refresh`）已生成。
