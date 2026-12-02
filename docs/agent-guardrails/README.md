@@ -26,11 +26,11 @@
 ## 2. 怎么启用（按顺序做，全部是真实命令）
 
 1. 按 `merge-patch.md` §2-§4 合并三处：根 `CLAUDE.md` 规则 17、根 `CLAUDE.md` 常用命令 2 行、`AGENTS.md` §6 规则 20。**不要**直接复制本目录的说明性段落。
-2. 可选：按 `merge-patch.md` §7 在现役手写钩子 `.git/hooks/pre-commit` 里追加**暂存区 .py** 的结构检查（**不要** `pre-commit install`，会覆盖手写钩子）。
+2. 可选：按 `merge-patch.md` §7 在现役版本化钩子 `.githooks/pre-commit` 里追加**暂存区 .py** 的结构检查（**不要** `pre-commit install`，它写 `.git/hooks/` 会被 `core.hooksPath` 旁路）。
 3. 可选：按 `merge-patch.md` §7 在 CI 加一步 `check_changed.sh --all`。
 4. 日常：agent 收尾时按 `self-check.md` 逐条作答，答案必须带命令输出或行号。
 
-> **部署注意（W1077）**：`pre-commit` 框架已装（实测 4.6.0）但现役执行路径是手写钩子；若有人误跑 `pre-commit install`，手写钩子会被框架重写。此时 guardrails 检查仍由 `.pre-commit-config.yaml` 的 `agent-guardrails` 本地 hook 提供；恢复手写钩子请重跑 `bash scripts/install_hooks.sh`（检测到框架接管会给出 WARN）。两条路径用 `git write-tree` 做同索引去重，同一次提交不会跑两遍。
+> **部署注意（W1077·W1400 订正）**：`pre-commit` 框架已装（实测 4.6.0）但现役执行路径是版本化钩子 `.githooks/pre-commit`（`core.hooksPath` 生效）；若有人误跑 `pre-commit install`，手写钩子会被框架重写。此时 guardrails 检查仍由 `.pre-commit-config.yaml` 的 `agent-guardrails` 本地 hook 提供；恢复手写钩子请重跑 `bash scripts/install_hooks.sh`（检测到框架接管会给出 WARN）。两条路径用 `git write-tree` 做同索引去重，同一次提交不会跑两遍。
 
 常驻规则里出现的三条验证命令都是本仓库真实可执行的：
 

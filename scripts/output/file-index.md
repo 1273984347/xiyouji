@@ -1,3 +1,30 @@
+## W1400 对抗审查与 Backlog 对账批（2026-12-03）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .agent/skills/（1 件） | W1400 | 本批 touched |
+| .githooks/（1 件） | W1400 | 本批 touched |
+| .github/workflows/（1 件） | W1400 | 本批 touched |
+| archive/docs/（6 件） | W1400 | 本批 touched |
+| docs/00-导读/（3 件） | W1400 | 本批 touched |
+| docs/11-方案报告/（1 件） | W1400 | 本批 touched |
+| docs/agent/（8 件） | W1400 | 本批 touched |
+| docs/agent-guardrails/（2 件） | W1400 | 本批 touched |
+| scripts/（5 件） | W1400 | 本批 touched |
+| scripts/output/（16 件） | W1400 | 本批 touched |
+| site/（4 件） | W1400 | 本批 touched |
+| site/data/（3 件） | W1400 | 本批 touched |
+| tests/unit/（5 件） | W1400 | 本批 touched |
+| .pre-commit-config.yaml | W1400 | 本批 touched |
+| AGENTS.md | W1400 | 本批 touched |
+| CHANGELOG.md | W1400 | 本批 touched |
+| CITATION.cff | W1400 | 本批 touched |
+| HANDOVER.md | W1400 | 本批 touched |
+| pitfalls.md | W1400 | 本批 touched |
+| pytest.ini | W1400 | 本批 touched |
+| README.md | W1400 | 本批 touched |
+| STRUCTURE.md | W1400 | 本批 touched |
+
 ## W1399 CI 观测面坑位补录批（2026-12-03）
 
 | 文件 | W | 说明 |
@@ -989,20 +1016,5 @@
 | CHANGELOG.md / HANDOVER.md | W1337 | 批次面同步（HANDOVER「三」同步方法论条目） |
 | README.md / STRUCTURE.md / docs/00-导读/项目说明.md / CITATION.cff | W1337 | 版本面同步 |
 | docs/00-导读/W批次编号对账表.md | W1337 | 追加认领行 |
-
-## W1336 页脚版本生成化 + 归档覆盖门禁（2026-11-27）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| scripts/gen_version_footer.py | W1336 | 新增：dukou 页脚链生成/校验（复用 cascade 单一写入逻辑） |
-| Makefile | W1336 | 新增 dukou-footer 目标（页脚 + 第 80/82 槽探针一条命令） |
-| scripts/check_archive_health.py | W1336 | 增 --gate 阻断档（只拦 T5/T6） |
-| scripts/verify_delivery.py | W1336 | 挂第 84 槽「归档覆盖」（铁律 8 面·用户批准） |
-| docs/agent/gates.md | W1336 | 补第 84 条 + 槽数 83→84 |
-| site/dukou-engine.html | W1336 | 页脚链前插 W1336/W1335（脚本生成） |
-| scripts/output/svg_text_contrast_report.json · svg_text_contrast_graphic_report.json · chart-legend-render-audit.json | W1336 | 探针与渲染档案重跑（页面改动后必需） |
-| README.md / STRUCTURE.md / docs/00-导读/项目说明.md | W1336 | 当前批次行升版 |
-| CHANGELOG.md / HANDOVER.md / CITATION.cff / .github/workflows/README.md | W1336 | 版本面同步 |
-| tests/unit/test_w1335_archive_sharding.py | W1336 | 清单单测隔离加固（MANIFEST_MD patch） |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

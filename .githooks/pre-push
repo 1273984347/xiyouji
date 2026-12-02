@@ -5,6 +5,12 @@
 set -uo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
+# W1400：core.hooksPath=.githooks 会让 .git/hooks/pre-push（git-lfs 安装时写入的上传钩子）
+# 被整体旁路 ⇒ LFS 对象（assets/promo/** filter=lfs）推前不上传、远端缺对象。
+# 这里显式链一次；本机无 git-lfs 时静默跳过（缺 lfs 的仓库本来也没有 LFS 对象）。
+if command -v git-lfs >/dev/null 2>&1; then
+  git lfs pre-push "$@" || { echo "[pre-push] git lfs pre-push 失败 ⇒ 拒绝推送（LFS 对象未上传）" >&2; exit 1; }
+fi
 # W1366 根修：仓内提交标题的批次号主体是**小写** `w####`（`fix(w1365): …`），
 # 旧写法 `grep -oE 'W[0-9]{4}'` 只认大写 ⇒ batch 恒为空 ⇒ ci_sim 的「本批已推笔数」
 # 判据恒静默恒绿（声明≠落地·铁律 E1）。改为大小写不敏感 + 规范大写。

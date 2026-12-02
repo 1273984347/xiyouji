@@ -450,7 +450,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default="", help="显式落盘路径（如 tmpe/harness_last.json）；缺省不写")
     ap.add_argument("--no-out", action="store_true", help="显式声明不写盘（与默认等价）")
     ap.add_argument("--list", action="store_true", help="列出注册表（不写盘）")
-    ap.add_argument("--self-test", action="store_true", help="契约自测 T1-T8（不写盘、不跑真门禁）")
+    ap.add_argument("--self-test", action="store_true", help="契约自测 T1-T14（不写盘、不跑真门禁）")
     a = ap.parse_args(argv)
 
     if a.list:

@@ -51,7 +51,15 @@ def test_spec_schema_and_unique_ids():
 
 
 def test_every_spec_target_and_find_still_match():
-    """防腐烂：script 存在、target 存在、find 片段仍在文件里。"""
+    """防腐烂：script 存在、target 存在、find 片段仍在文件里。
+
+    W1400：find / replace 支持 `{{stats:KEY}}` 自校准 Token——判定前按 stats.json 现值解析，
+    与 `mutation_lab._apply_one_mutation` 同一解析器（口径同源，禁止测试与执行器各写一套）。
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import mutation_lab as ml
+
+    stats = ml.load_stats()
     bad = []
     for s in load()["specs"]:
         if not (ROOT / s["script"]).is_file():
@@ -68,10 +76,38 @@ def test_every_spec_target_and_find_still_match():
                 bad.append("%s: 目标不存在 %s" % (s["id"], m["target"]))
                 continue
             text = tp.read_text(encoding="utf-8", errors="surrogateescape")
-            if m["find"] not in text:
+            try:
+                find = ml.resolve_tokens(m["find"], stats=stats)
+            except (KeyError, TypeError) as exc:
+                bad.append("%s: Token 不可解析（%s）——%s" % (s["id"], m["target"], exc))
+                continue
+            if find not in text:
                 bad.append("%s: find 片段已失效（%s）——改判据或被改文件后须同步更新规格"
                            % (s["id"], m["target"]))
     assert not bad, "规格与仓库实况脱钩：\n  " + "\n  ".join(bad)
+
+
+def test_stats_token_resolver_and_mut014_self_calibration():
+    """W1400 根修锁：Token 三态（取值 / 减法 / 未知键 fail-closed）+ MUT-014 不得退回字面量。"""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import mutation_lab as ml
+
+    assert ml.resolve_tokens("{{stats:pitfalls_total}}", stats={"pitfalls_total": 431}) == "431"
+    assert ml.resolve_tokens("{{stats:pitfalls_total-1}}", stats={"pitfalls_total": 431}) == "430"
+    assert ml.resolve_tokens("plain", stats={}) == "plain"
+    for bad_stats, token in (({}, "{{stats:pitfalls_total}}"),
+                             ({"pitfalls_total": "x"}, "{{stats:pitfalls_total-1}}")):
+        try:
+            ml.resolve_tokens(token, stats=bad_stats)
+        except (KeyError, TypeError):
+            pass
+        else:
+            raise AssertionError("Token 未 fail-closed：%s / %r" % (token, bad_stats))
+
+    mut014 = next(s for s in load()["specs"] if s["id"] == "MUT-014")
+    find = mut014["mutations"][0]["find"]
+    assert "{{stats:pitfalls_total}}" in find, "MUT-014 find 退回计数字面量（每增一条坑位即失效）"
+    assert not any(ch.isdigit() for ch in find), "MUT-014 find 仍含硬编码数字：%s" % find
 
 
 def test_has_negative_controls():

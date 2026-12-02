@@ -91,7 +91,7 @@ ruff 0.16.9 的**自动发现文件名只有三个**：`ruff.toml` / `.ruff.toml
 
 ## 7. 提交钩子 / CI 片段
 
-**钩子**（现役是手写 `.git/hooks/pre-commit`，**不要** `pre-commit install`，会覆盖它）。
+**钩子**（现役是版本化 `.githooks/pre-commit`，**不要** `pre-commit install`——它写 `.git/hooks/` 会被 `core.hooksPath` 旁路）。
 在 `verify_delivery` 调用之后整块追加（`$ROOT` 是钩子里已有的仓库根变量）。
 注意：实际挂载版只检查**暂存区**的 .py（`git diff --cached --diff-filter=ACM`），并豁免 `tmpe/` 与 `_` 前缀；`--strict-api` = 宽档阈值 + api_diff 阻断（once_call 仍只提示）：
 

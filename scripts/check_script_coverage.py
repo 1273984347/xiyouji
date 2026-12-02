@@ -111,9 +111,11 @@ def reference_corpus():
     for p in [GATE_FILE, MAKEFILE]:
         if os.path.exists(p):
             parts.append(rd(p))
-    # W1155（深度审计 #9）：.git/hooks/pre-commit 是真实执行面（现役唯一钩子）——
-    # 原语料不含 ⇒ 钩子调用的脚本不算已覆盖。
-    _hook = os.path.join(ROOT, ".git", "hooks", "pre-commit")
+    # W1155（深度审计 #9）：提交钩子调用的脚本也算已覆盖。
+    # W1400（对抗审查 P1-2）：语料改为**版本化钩子** `.githooks/pre-commit`（W1397 起唯一权威执行面）——
+    # 原读 `.git/hooks/pre-commit`（本机态、CI fresh clone 不存在）⇒ 本地与 CI 语料分叉、
+    # 覆盖率数字随机器不同。tracked 钩子才是可重放的同一事实源。
+    _hook = os.path.join(ROOT, ".githooks", "pre-commit")
     if os.path.isfile(_hook):
         parts.append(rd(_hook))
     if os.path.isdir(CI_DIR):

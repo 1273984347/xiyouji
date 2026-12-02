@@ -217,7 +217,6 @@
    "weak_refs": [],
    "docs": [
     "AGENTS.md",
-    "HANDOVER.md",
     "docs/00-导读/W批次编号对账表.md"
    ]
   },
@@ -306,7 +305,6 @@
     "verify_delivery.py"
    ],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/文档规范.md",
     "docs/10-方法论沉淀/归档分卷维护手册.md"
    ]
@@ -1515,7 +1513,6 @@
     "verify_delivery.py"
    ],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/10-方法论沉淀/批次交付流水线.md",
     "docs/agent/closeout-agent-prompt.md"
    ]
@@ -3375,7 +3372,6 @@
    ],
    "weak_refs": [],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/10-方法论沉淀/归档分卷维护手册.md"
    ]
   },

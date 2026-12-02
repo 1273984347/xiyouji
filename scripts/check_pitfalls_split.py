@@ -297,6 +297,37 @@ def _check_c3(shell, theme_names, actual_total, bad, facts):
                    "shell_entry_lines": shell_entry_count}
 
 
+def shell_reverse_groups(shell_text):
+    """解析反查表分组：[(组名, 声明条数, [E 号...])]。
+
+    W1400（对抗审查 P2-1）：整表解析只有集合视角 ⇒ **同一分组内整块重复贴两遍仍 PASS**
+    （实测 CSS 组 58 条声明 / 118 个 token，仅打 NOTE）。分组视角才能把「组内重复」与
+    「组头声明数 ≠ 实列数」变成硬判据。
+    """
+    lines = (shell_text or "").splitlines()
+    start = None
+    for i, ln in enumerate(lines):
+        if "反查表" in ln:
+            start = i
+            break
+    if start is None:
+        return []
+    groups = []
+    cur = None
+    for ln in lines[start + 1:]:
+        if ln.startswith("## "):
+            break
+        m = re.match(r"^\*\*(?P<name>.+?)\*\*（(?P<n>\d+) 条）\s*$", ln.strip())
+        if m:
+            cur = (m.group("name"), int(m.group("n")), [])
+            groups.append(cur)
+            continue
+        if cur is None:
+            continue
+        cur[2].extend(norm_eid(x.group(0)) for x in RE_E_ID.finditer(ln))
+    return groups
+
+
 def _check_c4(topics, theme_names, shell, bad, facts):
     """C4 反查表覆盖全部本体 E 号；返回本体 E 号集合（C6 唯一性用）。"""
     theme_ids = []
@@ -327,9 +358,25 @@ def _check_c4(topics, theme_names, shell, bad, facts):
         r_cnt = rev_ids.count(eid)
         if t_cnt != r_cnt:
             multi.append((eid, t_cnt, r_cnt))
+    # W1400 新判据：反查表分组结构自检（组内重复 / 组头声明数 ≠ 实列数）
+    group_dups, group_count_bad = [], []
+    for name, declared, ids in shell_reverse_groups(shell):
+        seen, dup = set(), []
+        for eid in ids:
+            if eid in seen and eid not in dup:
+                dup.append(eid)
+            seen.add(eid)
+        if dup:
+            group_dups.append((name, dup))
+            bad("C4", "反查表分组「%s」内 E 号重复 %d 项：%s（整块重复粘贴·集合判定看不见）"
+                % (name, len(dup), "、".join(dup[:8]) + ("…" if len(dup) > 8 else "")))
+        if declared != len(ids):
+            group_count_bad.append((name, declared, len(ids)))
+            bad("C4", "反查表分组「%s」声明 %d 条 ≠ 实列 %d 条" % (name, declared, len(ids)))
     facts["C4"] = {"theme_eids": len(theme_ids), "theme_unique": len(theme_id_set),
                    "reverse_entries": len(rev_ids), "reverse_unique": len(rev_set),
-                   "missing": missing, "extra": extra, "multiplicity_diff": multi}
+                   "missing": missing, "extra": extra, "multiplicity_diff": multi,
+                   "group_dups": group_dups, "group_count_mismatch": group_count_bad}
     return theme_ids, theme_id_files, theme_id_set
 
 

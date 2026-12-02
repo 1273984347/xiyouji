@@ -252,13 +252,13 @@
         {
           "type": "replace_text",
           "target": "HANDOVER.md",
-          "find": "431<!--stats:pitfalls_total-->",
-          "replace": "430<!--stats:pitfalls_total-->"
+          "find": "{{stats:pitfalls_total}}<!--stats:pitfalls_total-->",
+          "replace": "{{stats:pitfalls_total-1}}<!--stats:pitfalls_total-->"
         }
       ],
       "expect": "FAIL",
       "expect_marker": "C5b:",
-      "note": "把治理文档里的坑表计数改小 1（标记数字与 stats.json、坑表实测三方不一致）。风险：计数链是「文档说多少」与「实际多少」的唯一对拍面。"
+      "note": "把治理文档里的坑表计数改小 1（标记数字与 stats.json、坑表实测三方不一致）。风险：计数链是「文档说多少」与「实际多少」的唯一对拍面。W1400：find/replace 改用 {{stats:pitfalls_total}} 自校准 Token——原字面量每增一条坑位即失效（维护税）。"
     },
     {
       "id": "MUT-015",

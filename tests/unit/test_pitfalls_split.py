@@ -41,7 +41,7 @@ def materialize(tmp_path, inputs):
     (repo / "archive" / "docs").mkdir(parents=True, exist_ok=True)
     (repo / "pitfalls.md").write_text(inputs["shell"]["text"] or "",
                                       encoding="utf-8", newline="\n")
-    for name, item in inputs["topics"].items():
+    for _name, item in inputs["topics"].items():
         rel = os.path.join("docs", "agent", "pitfalls-topics",
                            os.path.basename(item["path"]))
         (repo / rel).write_text(item["text"] or "", encoding="utf-8", newline="\n")
@@ -160,6 +160,36 @@ def test_c4_reverse_table_missing_eid_is_red():
     result = cps.evaluate(inputs)
     assert "C4" in checks_of(result)
     assert any("漏掉本体 E 号" in m for m in messages_of(result, "C4"))
+
+
+def test_c4_reverse_group_duplicate_is_red():
+    """负例（W1400）：反查表同一分组内整块重复 ⇒ 判红（旧集合判定只看 unique，重复被掩盖成 NOTE）。"""
+    inputs = real_inputs()
+    shell = inputs["shell"]["text"]
+    groups = cps.shell_reverse_groups(shell)
+    assert groups, "反查表应能解析出分组"
+    first_ids = groups[0][2]
+    victim = first_ids[0]
+    line = next((ln for ln in shell.splitlines() if victim in ln), None)
+    assert line, "应能找到该 E 号所在行"
+    inputs["shell"]["text"] = shell.replace(line + "\n", line + "\n" + line + "\n", 1)
+    result = cps.evaluate(inputs)
+    assert any("内 E 号重复" in m for m in messages_of(result, "C4")), \
+        "组内重复未判红：%s" % (messages_of(result, "C4"),)
+
+
+def test_c4_reverse_group_declared_count_mismatch_is_red():
+    """负例（W1400）：分组头声明条数 ≠ 实列数 ⇒ 判红（旧实现只打 NOTE）。"""
+    inputs = real_inputs()
+    shell = inputs["shell"]["text"]
+    groups = cps.shell_reverse_groups(shell)
+    name, declared, ids = groups[0]
+    head = "**%s**（%d 条）" % (name, declared)
+    assert head in shell, "分组头形态应可定位：%s" % head
+    inputs["shell"]["text"] = shell.replace(head, "**%s**（%d 条）" % (name, declared - 1), 1)
+    result = cps.evaluate(inputs)
+    assert any("声明 %d 条 ≠ 实列" % (declared - 1) in m for m in messages_of(result, "C4")), \
+        "组头计数不符未判红：%s" % (messages_of(result, "C4"),)
 
 
 def test_c5_missing_archive_segment_is_red(tmp_path):

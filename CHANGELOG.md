@@ -1,3 +1,20 @@
+### W1400（2026-12-03）：对抗审查与 Backlog 对账批
+
+**本批要点**（W1400 对抗审查与 Backlog 对账批）：
+
+> **来源**：W1399 收官后 preflight 两条周期触发器同时点名（对抗审查距上次 W1368 已 31 批 / Backlog 对账距上次 W1373 已 26 批），用户令「合并处理 ▸ 顺带做 MUT-014 自校准」。
+> - **对抗审查（模板派发 subagent·只读不改）**：盘查 W1396–W1399 四批声明。判定 **无 P0**；P1 两处、P2 五处、P3 四处。审查期工作树被本批在途写入 10 件，其 `verify full` 的 1 FAIL 完整归因于本批未提交残留，非 W1399 缺陷。
+> - **P1-1 钩子可执行位与 LFS（根修）**：`.githooks/pre-push` 在 Git 索引里是 `100644`（Windows 掩盖了工作树的 `-rwxr-xr-x`）⇒ POSIX/CI fresh clone 上 git 忽略该钩子、W1287「推前必跑」静默失效；且 `core.hooksPath` 会旁路 `.git/hooks/pre-push`（git-lfs 写入的上传钩子）⇒ LFS 对象漏传。修：`git update-index --chmod=+x`（索引转 100755）+ 钩子内显式 `git lfs pre-push "$@"`（无 git-lfs 则跳过）+ `test_hook_wiring.py` 新增索引模式与 LFS 链双断言。
+> - **P1-2「单一权威目录」未真收敛**：`.pre-commit-config.yaml` 双门禁说明与等价注释、`docs/agent-guardrails/README.md`、`merge-patch.md`、`scripts/check_script_coverage.py` 仍指 `.git/hooks/pre-commit` ⇒ 照文档执行 `pre-commit install` 会写到被旁路的目录、框架钩子静默不跑；覆盖率判据读本机态导致本地/CI 语料分叉。修：四处统一改指 `.githooks/pre-commit`（覆盖率语料改读版本化钩子·实测第 42 槽仍 0 FAIL）。
+> - **P2（5 项全部当批结清·登记 L-16~L-20）**：① 反查表 CSS 分组整块重复 + C4 集合判定看不见（仅 NOTE）⇒ 删重复块（独有 E-291 并入）、C4 增「组内重复」「组头声明数 ≠ 实列数」双硬判据、六组声明数按实列重算（60/6/19/17/12/172）、负样本 2 例；② MUT-014 计数字面量 ⇒ `{{stats:KEY}}` 自校准 Token（见下）；③ HANDOVER 三块在途表述陈旧（实为已推送）⇒ 合并为一行实况；④ 台账表头 7 列 vs 行 9 格 ⇒ 表头补齐；⑤ `install_hooks.sh` 缺钩子时凭空生成「漏主门禁」的 fail-open 钩子 + `-d "$TARGET/.git"` 卡死 worktree ⇒ 改 `exit 3` 拒生成、判据改 `-e`。
+> - **MUT-014 根修（P2-2）**：`mutation_lab.py` 新增 `{{stats:KEY}}` / `{{stats:KEY-N}}` Token 解析（`stats.json` 摊平取值·未知名或非整数 fail-closed·replace_text/delete_line/create_file 三路径同解析）；规格改 Token 后零硬编码数字 ⇒ 今后每增一条坑位无需手改。实跑 `--only MUT-014` → `ok / turned_red=true / marker=C5b:`；回归锁 1 例。
+> - **P3 甄别（4 项·不改）**：① `agent_validate.last_json_line` 只吃「末尾/整体」JSON，后置 NOTE 会 InfraError（现两判据无后置输出·潜在限制）；② `.git/hooks/pre-commit` 本机残留含绝对路径（被 hooksPath 旁路·属本机态不入库）；③ 历史件写小写 `scripts/output/index.md`（Windows 不报·Linux 重放会失效·存量）；④ W1399「stats 标记面 23 处」为 `stats.py` 自身输出计数、非复算口径。**P3-2 顺手订正**：`--self-test` help 由 T1-T8 改为 T1-T14（实测 14/14）。
+> - **声明与实况不符（审查单列·已逐条处置）**：「三处钩子位置收敛」实为仅 pre-commit 收敛（pre-push 100644 且缺 LFS）⇒ P1-1 修；「单一权威目录」的文档/配置/覆盖率判据仍指旧目录 ⇒ P1-2 修；「verify full 0 FAIL」在 HEAD 成立、审查期因本批在途而 1 FAIL（可完整归因）；「C1–C7 全 PASS」属实但 C4 掩盖反查表 59 处重复 ⇒ P2-1 修；「MUT-014 同步 431/430」spec 属实而 gates.md 描述仍 429→428 ⇒ 已订正。
+> - **Backlog 对账（W1021 触发器 26 批点名）**：未决待办 **0 条**；台账在窗行状态列全为已收官（登记滞后 0）；计数链三源一致（gates 84 槽 = stats 84 = verify 90 段自洽锁）；坑表写窗余量 131,129 B；形态锚 W1048 留存。台账超窗（61 行 > 60）由 `archive_ledger_rows.py --apply` 迁出 W1340/W1341 两行。
+> - **判据**：`verify_delivery --scope full` 核心全绿（见验证栏）；`pytest tests` 2134 passed / 4 skipped（collected 2138）；`check_pitfalls_split` C1–C7 0 FAIL 且反查表 286 条/去重 286（零重复）；`test_hook_wiring` 7 passed、`test_pitfalls_split` 17 passed、`test_mutation_specs` 10 passed；`ruff check scripts/` 全绿。
+> - **状态**：已落地（认领登记 W1400·待提交）。
+> - **文件**：.agent/skills/puti-shouye/SKILL.md、.githooks/pre-push、.github/workflows/README.md、.pre-commit-config.yaml、AGENTS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/遗留总账.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent-guardrails/merge-patch.md、docs/agent-guardrails/README.md、docs/agent/gates.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、HANDOVER.md、pitfalls.md、pytest.ini、README.md、scripts/agent_validate.py、scripts/check_pitfalls_split.py、scripts/check_script_coverage.py、scripts/install_hooks.sh、scripts/mutation_lab.py、scripts/output/_cascade_files_W1399.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1399_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/INDEX.md、scripts/output/mutation-specs.json、scripts/output/README.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、STRUCTURE.md、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_hook_wiring.py、tests/unit/test_mutation_specs.py、tests/unit/test_pitfalls_split.py、scripts/output/_w1400_spec.json、scripts/output/_cascade_files_W1400.txt
+
 ### W1399（2026-12-03）：CI 观测面坑位补录批
 
 **本批要点**（W1399 CI 观测面坑位补录批）：
@@ -815,17 +832,6 @@
 > - **文件**：见 file-index W1337 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1336（2026-11-27）：页脚版本生成化 + 归档覆盖门禁（第 84 槽）
-
-> **来源**：用户 2026-11-27 指令「按建议 1 把 dukou 页脚版本号改成脚本生成；批准将 T5 升级为阻断性门禁」。
-> - **页脚生成化**：新建 `scripts/gen_version_footer.py`——`--apply` 按 CHANGELOG 现役段前插/替换本批 token（**复用 `batch_cascade._foot_upsert` 单一写入逻辑**，不自建第二套插链实现，避免重演 W724 同号双 token 与 W1122 链长失控两族缺陷）、`--check` 滞后即 exit 1、`--self-test` 3 例（链头解析 / 幂等 / 尾注在位）。`make dukou-footer` 把「改页脚 + 重跑第 80/82 槽探针与渲染档案」收成一条命令——页面一改，探针报告页 sha 必失配（fail-closed），此前靠人记得手工补跑。
-> - **归档覆盖门禁**：`check_archive_health.py` 增 `--gate` 阻断档（**只拦 T5/T6**；T1b/T2/T3 留在报告面，避免门禁长期常红）；`verify_delivery.py` 挂**第 84 槽「归档覆盖」**（`_SCOPE_CORE` 恒跑 + `EXPECTED_SECTION_NAMES` 声明双登记），`gates.md` 补第 84 条并订正槽数 83→84。verify_delivery.py 属铁律 8 禁擅改清单，**改动已获用户当日明确批准**。
-> - **判据可证伪（当场演练）**：临时移出豁免簿 W934 行 ⇒ `--gate` 报 `T5 … 1 号（W934…）` 且 exit 1；恢复后归 0。证明该槽不是常绿装饰。
-> - **机器判据**：`gen_version_footer.py --self-test` 3/3；`--gate` 实跑 0 FAIL；门禁段自洽锁 89 段 == 声明 51 段。
-> - **验证**：页脚链前插 W1336 后第 80 槽双口径 0 违例、第 82 槽 0 FAIL（探针与渲染档案同批重跑）；`--scope full` 绿。
-> - **文件**：见 file-index W1336 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -833,7 +839,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1399），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1400），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

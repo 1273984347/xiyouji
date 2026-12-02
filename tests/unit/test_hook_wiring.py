@@ -52,3 +52,19 @@ def test_installer_warns_when_hookspath_not_set():
 
 def test_push_hook_still_present():
     assert (ROOT / ".githooks" / "pre-push").is_file()
+
+
+def test_push_hook_executable_in_index_and_chains_lfs():
+    """W1400（对抗审查 P1-1）：pre-push 也必须 100755 且显式链 git lfs。
+
+    根因：Windows 的 exec 位不被文件系统保留 ⇒ 只在工作树 `ls -l` 看是 -rwxr-xr-x，
+    但索引里仍是 100644 ⇒ POSIX/CI fresh clone 上 git 直接忽略该钩子（静默失效，E-312 同族）；
+    core.hooksPath 又会旁路 .git/hooks/pre-push（git-lfs 写入的上传钩子）⇒ LFS 对象推前漏传。
+    """
+    out = subprocess.run(
+        ["git", "ls-files", "-s", "--", ".githooks/pre-push"],
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+    ).stdout
+    assert out.startswith("100755 "), "版本化 pre-push 在 Git 索引中不可执行（%r）" % out[:40]
+    body = (ROOT / ".githooks" / "pre-push").read_text(encoding="utf-8")
+    assert 'git lfs pre-push "$@"' in body, "pre-push 未链 LFS 上传钩子（hooksPath 已旁路 .git/hooks/pre-push）"

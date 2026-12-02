@@ -52,6 +52,58 @@ def load_specs(path=None):
         return json.load(fh).get("specs", [])
 
 
+# W1400 自校准通道：规格里禁写「会随批次漂移的计数字面量」（MUT-014 实证——坑位每增一条
+# 就要手改 find 片段一次，忘改则 find_not_matched，改错方向则规格恒绿但实际没注入缺陷）。
+# 写法 `{{stats:KEY}}` / `{{stats:KEY-N}}`，执行期按 stats.json 现值解析。
+RE_STATS_TOKEN = re.compile(r"\{\{stats:([A-Za-z0-9_]+)(?:-(\d+))?\}\}")
+STATS_REL = os.path.join("scripts", "output", "stats.json")
+
+
+def load_stats(base=None):
+    """读 stats.json → 扁平 {键: 数值}。
+
+    stats.json 的值是元数据对象（`{"value": N, "domain": ...}`），不是裸数字——
+    不摊平会让 Token 解析出整个 dict 的字符串（W1400 实证）。
+    """
+    p = os.path.join(base or ROOT, STATS_REL)
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8") as fh:
+        try:
+            raw = json.load(fh)
+        except ValueError:
+            return {}
+    out = {}
+    for k, v in (raw or {}).items():
+        out[k] = v.get("value") if isinstance(v, dict) and "value" in v else v
+    return out
+
+
+def resolve_tokens(text, stats=None):
+    """解析规格文本里的 `{{stats:KEY}}` / `{{stats:KEY-N}}`。
+
+    fail-closed：键不存在或对非整数做减法一律抛错——Token 写错必须炸，
+    绝不能留下字面量让 find 静默失配（那与「规格永绿」是同一类假绿）。
+    """
+    s = str(text)
+    if "{{stats:" not in s:
+        return s
+    st = load_stats() if stats is None else stats
+
+    def _sub(mo):
+        key, dec = mo.group(1), mo.group(2)
+        if key not in st:
+            raise KeyError("规格 Token 引用了 stats.json 不存在的键：%s" % key)
+        val = st[key]
+        if dec:
+            if not isinstance(val, int):
+                raise TypeError("Token 减法要求整数键：%s=%r" % (key, val))
+            val -= int(dec)
+        return str(val)
+
+    return RE_STATS_TOKEN.sub(_sub, s)
+
+
 def all_gates():
     py = sorted(glob.glob(os.path.join(ROOT, "scripts", "check_*.py")))
     js = sorted(glob.glob(os.path.join(ROOT, "scripts", "check_*.js")))
@@ -233,11 +285,29 @@ def _apply_one_mutation(wt, wt_real, spec_id, m, backups, results):
             results.append({"id": spec_id, "status": "target_exists", "target": m["target"]})
             return False
         backups.setdefault(target, None)  # None ⇒ 收尾时删除
+        try:
+            content = resolve_tokens(m.get("content") or "", stats=load_stats(wt))
+        except (KeyError, TypeError) as exc:
+            results.append({"id": spec_id, "status": "token_unresolved", "target": m["target"],
+                            "detail": str(exc)[:160]})
+            return False
         with open(target, "w", encoding="utf-8", newline="") as fh:
-            fh.write(m.get("content") or "")
+            fh.write(content)
         return True
     with open(target, encoding="utf-8", errors="surrogateescape", newline="") as fh:
         text = fh.read()
+    # W1400：find / replace 先过自校准 Token（stats 取值以副本为准，与目标文件同源）
+    try:
+        st = load_stats(wt)
+        if isinstance(m, dict):
+            m = dict(m)
+            for k in ("find", "replace", "content"):
+                if isinstance(m.get(k), str):
+                    m[k] = resolve_tokens(m[k], stats=st)
+    except (KeyError, TypeError) as exc:
+        results.append({"id": spec_id, "status": "token_unresolved", "target": m.get("target"),
+                        "detail": str(exc)[:160]})
+        return False
     if m["type"] == "replace_text":
         if m["find"] not in text:
             results.append({"id": spec_id, "status": "find_not_matched", "target": m["target"]})

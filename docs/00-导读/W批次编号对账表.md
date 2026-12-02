@@ -7,7 +7,7 @@
 
 > **【停用块·W737 碑化】原「现势：下一自由号」快照块**最后维护于 W720（值 W721·已严重陈旧），曾致 W736 preflight「双现势源冲突」修复（parse_ledger 改为表格 max+1 权威 + 末条 bullet 交叉核验）。该块自 W737 起停止维护并碑化——**取号唯一依据 = 本表 max(W#)+1**；人类读者勿再引用本块取值。
 
-| W# | 主题 | 关联 commit | CHANGELOG 版段 | 状态 | 认领会话 | touches |
+| W# | 主题 | 关联 commit | CHANGELOG 版段 | 状态 | 认领会话 | touches | 附注（本会话） | 文件清单 |
 |----|------|------------|---------------|------|---------|---------|
 
 
@@ -177,8 +177,6 @@
 
 
 
-| W1340 | 腾窗工具链六项：默认体积档+水位+跨面事务+迁移台账+history_grep+段数窗由字节窗推导（P0-1/P0-2/P1-1/P1-2/P1-3/P2） | eb9fa4462 | W1340（2026-11-27） | **已收官**（eb9fa4462·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-27（W1340） | — | 本会话（W1340） | scripts/archive_segments.py,scripts/check_doc_size_budget.py,scripts/history_grep.py,tests/unit/test_archive_segments_transaction.py,tests/unit/test_history_grep.py,docs/00-导读/文档规范.md,docs/10-方法论沉淀/归档分卷维护手册.md,CHANGELOG.md,HANDOVER.md,docs/00-导读/W批次编号对账表.md |
-| W1341 | 图表选型审查报告落盘（90 页雷达/3D/双轴/画廊化体检） | 1985b657d | —（待回填） | **已收官**（1985b657d·git 反填·共 1 笔·P-43-01） | trae-build-web-data-visualization | — | 本会话（W1341） | docs/11-方案报告/审查与评审/图表选型审查报告-2026-11-28.md,docs/11-方案报告/README.md,docs/00-导读/W批次编号对账表.md,CHANGELOG.md,HANDOVER.md,scripts/output/file-index.md,.github/workflows/README.md,CITATION.cff,site/data/search-index-docs.js 
 | W1342 | 雷达族入 DESIGN 4B 选型表 + check_chart_data 族注册判据 + 存量基线冻结 + 辅助文档页脚同步 | e591a3f6a | —（待回填） | **已收官**（e591a3f6a·git 反填·共 1 笔·P-43-01） | trae-build-web-data-visualization | — | 本会话（W1342） | DESIGN.md,scripts/check_chart_data.py,scripts/output/radar-family-baseline.txt,tests/unit/test_check_chart_data.py,scripts/output/file-index.md,scripts/output/_w1342_spec.json,README.md,STRUCTURE.md,docs/00-导读/项目说明.md,site/dukou-engine.html,site/index.html,site/data/cross-time-danmaku.html,site/data/tag-cloud.html,CHANGELOG.md,HANDOVER.md,docs/00-导读/W批次编号对账表.md,CITATION.cff,archive/docs/W批次编号对账表-ARCHIVE.md,docs/INDEX.md |
 | W1343 | 雷达 P0 四页改造为单选实体雷达加全量排序点图（系列 17/16/15/14 降为 1） | 440704252 | —（待回填） | **已收官**（440704252·git 反填·共 1 笔·P-43-01） | trae-build-web-data-visualization | — | 本会话（W1343） | site/data/monster-female-network.html,site/data/underworld-power-network.html,site/data/monster-capability-radar.html,site/data/monster-hierarchy-network.html,scripts/output/radar-family-baseline.txt,scripts/output/file-index.md,scripts/output/_w1343_spec.json,CHANGELOG.md,HANDOVER.md,docs/00-导读/W批次编号对账表.md,README.md,STRUCTURE.md,docs/00-导读/项目说明.md,CITATION.cff,.github/workflows/README.md |
 | W1344 | narratology 12d/16d 雷达改热力矩阵 + 三简单页脚链前插 W1344 | 91d98eb45 | —（待回填） | **已收官**（91d98eb45·git 反填·共 1 笔·P-43-01） | trae-build-web-data-visualization | — | 本会话（W1344） | site/data/narratology-12d-network.html,site/data/narratology-16d-network.html,scripts/output/radar-family-baseline.txt,site/index.html,site/data/cross-time-danmaku.html,site/data/tag-cloud.html,site/dukou-engine.html,scripts/output/file-index.md,scripts/output/_w1344_spec.json,CHANGELOG.md,HANDOVER.md,docs/00-导读/W批次编号对账表.md,README.md,STRUCTURE.md,docs/00-导读/项目说明.md,CITATION.cff,.github/workflows/README.md |
@@ -237,3 +235,4 @@
 | W1397 | pre-commit 失效 P0 根修：钩子单一目录 + 版本化 pre-commit（对抗审查已派发） | 329236b9e | —（待回填） | **已收官**（329236b9e·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1397） | .githooks/pre-commit · scripts/install_hooks.sh · AGENTS.md · docs/agent/MAINTAINING.md · tests/unit/test_hook_wiring.py |
 | W1398 | Validation Harness phase-2：a11y 单门禁接入（原生 JSON 通道·对抗审查已派发） | d3c7dd9eb | —（待回填） | **已收官**（d3c7dd9eb·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1398） | scripts/agent_validate.py · tests/unit/test_agent_validate.py · scripts/README.md · AGENTS.md |
 | W1399 | CI 观测面坑位补录：E-325（check-runs 取证 / step 级归因）+ Delivery Gate 近 19 批耗时实算 | 64d7c9c9e | —（待回填） | **已收官**（64d7c9c9e·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | pitfalls.md · docs/agent/pitfalls-topics/flow-collab.md | 本会话（W1399） | pitfalls.md · docs/agent/pitfalls-topics/flow-collab.md · scripts/output/mutation-specs.json |
+| W1400 | 对抗审查（W1396-W1399）+ Backlog 对账 + MUT-014 计数字面量自校准（对抗审查已派发） | —（待回填） | —（待回填） | **进行中** | ROGSTRIX@xiyouji-9b5369 | scripts/mutation_lab.py · tests/unit/test_mutation_specs.py · docs/agent/gates.md · HANDOVER.md | 本会话（W1400） | scripts/mutation_lab.py · tests/unit/test_mutation_specs.py · scripts/output/mutation-specs.json · docs/agent/gates.md · HANDOVER.md |
