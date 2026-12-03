@@ -78,6 +78,10 @@ GATES = [
 ]
 
 # CI 前置步骤序列（W1287·复现 CI workflow 的真实动作顺序）
+# W1409：真实 CI 的探针缓存走 actions/cache 增量键（`svg-probe-v2-<probe_sha>-<run_id>`
+#   + restore-keys 前缀取最近一份）——本仿真不模拟 cache 服务，而是直接把主树热缓存
+#   拷进 worktree（`_inject_probe_caches`），等价于「restore 命中」这一分支；
+#   探针侧的页级 sha 校验不变，故仿真仍能验证「命中即跳过、未命中即全采」的正确性链。
 CI_STEPS = [
     ("CI: 重生成输出数据", "{py} scripts/run_all.py"),
     # W1295：真实 CI 已把两口径合并为**单 step 内 bash 并行**（`&` + `wait`）⇒ 墙钟省 ≈5m43s；

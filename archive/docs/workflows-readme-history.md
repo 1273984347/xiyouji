@@ -216,3 +216,4 @@
 + W1406 archive_segments 默认档改双窗：段数窗与字节窗先到者为准，SEG_WINDOW 下沉 gate_common，消除手工 --keep 绕过·无 workflow 结构改动）。
 + W1407 计划方案存量硬不符合清零：判据等价形式与适用范围两处根修 + 结构件与记录实体补写·无 workflow 结构改动）。
 + W1408 宿主点号目录改由工具层识别：去 .gitignore 与代码内品牌字面量，Security 作业恢复绿·无 workflow 结构改动）。
++ W1409 探针跨 run 缓存改增量键：run_id 唯一键 + restore-keys 前缀，治每批近全量重采·无 workflow 结构改动）。

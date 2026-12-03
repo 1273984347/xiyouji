@@ -1296,3 +1296,5 @@
 | W1347 | P3 标题结论化：82 个分析页 title/og:title/h1 改结论式 + 页脚标签回取专题名·对抗审查已派发 | 031124f96 | —（待回填） | **已收官**（031124f96·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1347） | site/data/*.html |
 - 2026-12-04（修剪迁入 1 行·W1348-W1348·号序切分）
 | W1348 | 对抗审查 P0 修复：注释内 title 污染页脚标签 + title 消费者收口 | 9ffd6a0ec | —（待回填） | **已收官**（9ffd6a0ec·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1348） | scripts/w1327_related_links.py,site/static/js/recent.js,site/static/js/chart-a11y.js,scripts/gen_sitemap.py |
+- 2026-12-04（修剪迁入 1 行·W1349-W1349·号序切分）
+| W1349 | h1 唯一性修复：两页正文重复 h1 删除 + 全站 h1 单例判据 | 6cbfaed98 | —（待回填） | **已收官**（6cbfaed98·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1349） | site/data/character-semantic-network.html,site/data/theological-intervention-network.html,tests/unit/test_page_h1_unique.py |

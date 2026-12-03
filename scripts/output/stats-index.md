@@ -30,7 +30,7 @@
 | pitfalls_git | 42 | pitfalls.md 主题「git / 提交 / 并发」实测条目数 | W1215 | W1401 |
 | pitfalls_js | 14 | pitfalls.md 主题「JS / CSP / 运行时」实测条目数 | W1215 | W1333 |
 | pitfalls_total | 434 | pitfalls.md 六主题实测条目之和（E-NN 本体口径） | W1215 | W1402 |
-| pytest_collected | 2162 | pytest --collect-only -q 收集数（tests/e2e 浏览器套件按 pytest.ini addopts 排除·W401 决议） | W830 | 1408 |
+| pytest_collected | 2165 | pytest --collect-only -q 收集数（tests/e2e 浏览器套件按 pytest.ini addopts 排除·W401 决议） | W830 | 1409 |
 | report_docs | 265 | docs/11-方案报告/**/*.md（含索引 README·W757 目录改名与子目录化） | W737 | 1360 |
 | scan_files | 873 | html_total − _template.html − _shell.html（check_js_syntax/check_structure） | W459 | W1302 |
 | script_classes | 34 | scripts/[A-Z]_* 类目录数 | W528 | W528 |
@@ -44,6 +44,9 @@
 | w864_entries | 0 | scripts/output/_w864_accent_exemptions.json batches[].exemptions 条目合计 | W1053 | 1291 |
 
 ## 反向：W → stats key 变更（新→旧）
+
+### 1409（2026-12-04 04:36:01）
+- pytest_collected: 2162 → 2165
 
 ### 1408（2026-12-04 03:41:37）
 - pytest_collected: 2161 → 2162

@@ -177,7 +177,6 @@
 
 
 
-| W1349 | h1 唯一性修复：两页正文重复 h1 删除 + 全站 h1 单例判据 | 6cbfaed98 | —（待回填） | **已收官**（6cbfaed98·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1349） | site/data/character-semantic-network.html,site/data/theological-intervention-network.html,tests/unit/test_page_h1_unique.py |
 | W1350 | EN 雷达族收口：27 页对齐 ZH 形态 + R5 判据扩面至 EN | 784eb155d | —（待回填） | **已收官**（784eb155d·git 反填·共 3 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1350） | site/en/*.html,scripts/check_chart_data.py |
 | W1351 | EN 四人物页补五轴雷达（静态预渲染）+ 文案指向图 + 内容完备度四项 | 138818337 | —（待回填） | **已收官**（138818337·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1351） | site/en/character-*.html |
 | W1352 | H1 单例判据全站化：site 全量扫描 + 补漏 | 4a4457f23 | —（待回填） | **已收官**（4a4457f23·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1352） | tests/unit/test_page_h1_unique.py,site/**/*.html |
@@ -237,3 +236,4 @@
 | W1406 | 归档工具与第 74 槽段数窗同源：archive_segments 默认档改双窗（段数+字节），消除手工 --keep 绕过 | 9f077e3cd | —（待回填） | **已收官**（9f077e3cd·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1406） | scripts/archive_segments.py · scripts/check_doc_size_budget.py · scripts/utils/gate_common.py · tests/unit/test_archive_segments_migration_plan.py · scripts/README.md · docs/00-导读/文档规范.md |
 | W1407 | 计划方案存量债清偿：判据等价形式补全 + 缺失结构件补写（目录/摘要/附录/自评章） | 4455d36b2 | —（待回填） | **已收官**（4455d36b2·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1407） | — |
 | W1408 | Security 品牌守卫复红根修：宿主点号目录改由工具层识别（去 .gitignore 与代码内字面量） | c6e62a2e6 | —（待回填） | **已收官**（c6e62a2e6·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1408） | .gitignore · scripts/chain_sync.py · scripts/tracked_files.py · tests/unit/test_chain_sync.py · scripts/output/_w1406_spec.json |
+| W1409 | CI 探针缓存增量键根修：固定键导致 save 永不生效（每批近全量重采 631s） | —（待回填） | —（待回填） | 在途（认领·未收官） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1409） | .github/workflows/ci.yml · scripts/ci_sim.py · tests/unit/test_w1409_probe_cache_key.py · docs/10-方法论沉淀/批次交付流水线.md |

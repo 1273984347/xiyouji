@@ -1,3 +1,24 @@
+## W1409 CI 探针缓存增量键根修批（2026-12-04）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（2 件） | W1409 | 探针缓存 restore/save 改增量键（run_id + 前缀） |
+| archive/docs/（6 件） | W1409 | 回窗（台账迁出） |
+| docs/00-导读/（2 件） | W1409 | 认领登记 + 回窗 |
+| docs/11-方案报告/（1 件） | W1409 | stats 纪元面 |
+| scripts/（2 件） | W1409 | CI_STEPS 注释同步缓存策略（仿真注入等价 restore 命中） |
+| scripts/output/（16 件） | W1409 | 本批新增 |
+| site/（3 件） | W1409 | 页脚版本面 |
+| site/data/（2 件） | W1409 | 页脚版本面 |
+| tests/unit/（3 件） | W1409 | 新增 3 例键形态守卫 |
+| CHANGELOG.md | W1409 | 级联·现役段 |
+| HANDOVER.md | W1409 | 级联 + 进度面 |
+| pytest.ini | W1409 | stats 纪元面 |
+| README.md | W1409 | 版本面级联 |
+| STRUCTURE.md | W1409 | 版本面级联 |
+| AGENTS.md | W1409 | 版本面级联（脚注轮换） |
+| CITATION.cff | W1409 | 版本面级联 |
+
 ## W1408 Security 品牌守卫复红根修批（2026-12-04）
 
 | 文件 | W | 说明 |
@@ -1057,17 +1078,5 @@
 | CHANGELOG.md / HANDOVER.md | W1346 | 段 + HEAD/进度/最后更新（概要块滚动：W1340 块淘汰） |
 | README.md / STRUCTURE.md / docs-00-导读/ | W1346 | 当前批次行升版 + 台账认领行 |
 | CITATION.cff / .github/workflows/README.md | W1346 | 版本与里程碑区间行升版 |
-
-## W1345 雷达 A 组 16 页降级 + C 组 3 页取证（2026-11-28）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| site/data/（17 件） | W1345 | A 组 16 页改单选雷达 + 点图 + C 组 ecology 改造 |
-| site/data/（2 件） | W1345 | C 组 theological / ming 仅补 chart-radar-meta 声明 |
-| scripts/output/radar-family-baseline.txt | W1345 | 出基线 19 页（21 → 2·仅余 9 轴的 relationships / pilgrim-team-dynamic） |
-| scripts/output/（1 件） | W1345 | 本批 spec + 探针报告刷新 |
-| CHANGELOG.md / HANDOVER.md | W1345 | 段 + HEAD/进度/最后更新（概要块滚动：W1339 块淘汰） |
-| README.md / STRUCTURE.md / docs-00-导读/ | W1345 | 当前批次行升版 + 台账认领行 |
-| CITATION.cff / .github/workflows/README.md | W1345 | 版本与里程碑区间行升版 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

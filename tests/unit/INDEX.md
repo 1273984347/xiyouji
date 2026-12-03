@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（178）
+## 文件（179）
 
 ### Python 脚本
 
@@ -190,6 +190,7 @@
 - `test_w1388_entry_map_determinism.py`
 - `test_w1391_tool_batch.py`
 - `test_w1392_dep_security.py`
+- `test_w1409_probe_cache_key.py`
 - `test_w851_j1_name_audit.py`
 - `test_w851_visual_regression_probe.py`
 

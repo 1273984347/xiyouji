@@ -2248,3 +2248,8 @@
 ```text
 2026-12-03（W1403）：chain_sync 机械化链后补位；pytest 二千一百四十四 passed（4 skipped）
 ```
+以下为 AGENTS.md 版本脚注早期条目（W1404-W1404）段的原文（单行沿革链·W1409 起级联自动滚动迁入·grep 查勿通读）：
+
+```text
+2026-12-03（W1404）：链后补位入链（sync 步）与脚注订正；pytest 二千一百四十四 passed（4 skipped）
+```

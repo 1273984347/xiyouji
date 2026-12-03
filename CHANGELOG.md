@@ -1,3 +1,16 @@
+### W1409（2026-12-04）：CI 探针缓存增量键根修批
+
+**本批要点**（W1409 CI 探针缓存增量键根修批）：
+
+> **来源**：用户点名「先跑 verify_delivery.py --profile 出耗时排行」后追查 CI 时长。实测：CI 16 分钟里 verify 只占 4 分钟，**631 秒在「Refresh SVG contrast probe reports」**；本地 `--profile` 复算 verify 为 239.3s，与 CI 240s 一致 ⇒ 探针那 10.5 分钟才是主战场。
+> - **根因**：探针跨 run 缓存的 restore 与 save 共用**固定键** `svg-probe-v1-<probe_sha>`，而 GitHub `actions/cache` 对已存在键**永不覆盖** ⇒ save 静默失败 ⇒ 缓存冻结在首次那份快照。每批页脚版本号一变，全站 page_sha 全变 ⇒ 缓存全面失效 ⇒ 探针近全量重采（实测 430s→569s→631s 的波动即「能命中的只剩少数页」）。
+> - **修法**：改标准增量模式——save 用 `svg-probe-v2-<probe_sha>-<run_id>`（本次 run 唯一），restore 用同键 + `restore-keys: svg-probe-v2-<probe_sha>-` 取最近一份；版本段 v1→v2 避开已冻结的旧键。探针侧的页级 sha 校验与口径判定**一字未动**（判定强度不变，只让缓存真的能落盘与命中）。
+> - **判据（防回退·机器化）**：新增 3 例单测——save 键必须含 `github.run_id` 且与 restore 同源；restore 必须声明以 `-` 结尾的 `restore-keys` 前缀且键以该前缀开头；旧固定键形态不得再出现。YAML 合法性实校（12 jobs）。
+> - **预期**：探针步从 631s 降到 1–2 分钟（仅重采改动页），CI 总时长有望从 16 分钟压到 7 分钟左右；实测结果见下一次推送的 CI 耗时。
+> - **未动的面**：探针扫描面/阈值/双口径判定、verify 90 段、第 80 槽「报告陈旧」fail-closed 全部不动。
+> - **状态**：已落地（认领 W1409·待提交）。
+> - **文件**：.github/workflows/ci.yml、scripts/ci_sim.py、tests/unit/test_w1409_probe_cache_key.py
+
 ### W1408（2026-12-04）：Security 品牌守卫复红根修批
 
 **本批要点**（W1408 Security 品牌守卫复红根修批）：
@@ -820,19 +833,6 @@
 > - **文件**：见 file-index W1346 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1345（2026-11-28）：雷达族 A 组 16 页降级 + C 组 3 页取证（基线 21 → 2）
-
-> **来源**：用户 2026-11-28「继续处理剩余的 21 页雷达族图表」——W1341 报告 §九第 2 档的剩余面。
-> - **A 组 16 页改造**（单选实体雷达 + 均值降序点图，各页 axes 实读 4–8、series 一律 1）：heaven-power(12 系列) / monster-sociology(10) / linguistics(8) / social-media(8) / risk-project(8) / language-style-radar(7) / intertextuality(7) / six-senses(7) / guanyin(6) / cognitive-psychology(5) / four-dimensional-research(5) / mbti-evolution(5·阶段切换) / pilgrim-team-psychology(5) / character-sentiment-arc(4) / monster-victims(4) / four-heavenly-kings(4)。
-> - **C 组取证后分流**（先取证再处置）：monster-ecology（5 轴 × **12** 系列）改造，顺带订正图注「15 代表妖怪」→ 数据实为 12；theological-intervention（5 × 3）与 ming-political（3 × 3）**本就合规**，只补 `chart-radar-meta` 声明、渲染零改动——基线此前把合规页一并冻结属口径粗。
-> - **归一化基准根修（本批最重要的把关）**：单选化会让「按传入数组取 max」的归一化退化成「每维最大值=自身」⇒ 多边形恒满格。six-senses 由子代理自查发现并改为全量基准；**intertextuality 同型缺陷由主会话复核发现**（panel 把筛选后的 1 条传给 renderRadar，后者按它取 max），改为模块级 `radarMaxes` 取自全量。其余 17 页扫过 `d3.max` 用法，无此形态。
-> - **偏差与发现（如实登记）**：① social-media 八轴取值恒 0/1 ⇒ 轴均值恒 0.5、点图不可排序，改用页面既有的 `workplace_fit` 并在点图上方明示排序键；② monster-sociology 的 `json/mount_deserters.json` 缺 `harm_severity`/`owner_influence` 两字段（http 模式该两轴 undefined），属改造前既存数据漂移，本批未修；③ `site/en/mbti-evolution.html` 英文镜像仍为 5 人叠加（EN 站不在 R5 辖区，留后续 EN 批）；④ 基线注释把 four-dimensional 记为「4 轴 × 5 系列」，实读为 5 轴 × 4 系列。
-> - **验证**：`check_chart_data.py` 239 页 · 基线 **2** 页 · **FAIL 0**；`check_js_syntax.js` 873 文件通过；`generate_csp.py` 17 页注入后 `--check` 0 漂移；对比度探针两口径（body / graphic）均 **0 处违例**；`verify_delivery --scope full` 见本批收官记录。
-> - **过程记录（第三次撞同一判据）**：辅助三文档的批次行写了「16 页 / 3 页」，被第 31 槽 C5c 判为裸聚合数字（W1342 写「27 页」、W1345 写「16 页 / 3 页」都是同一形态）⇒ 改为不带数字的「多页 / 取证分流」，数字交给 `radar-family-baseline.txt` 与 CHANGELOG 段承载。**规律**：批次行只写结论词，不写会随清理漂移的计数。
-> - **边界**：无浏览器运行期取证（仓库无 node_modules/Playwright），19 页的下拉/点图联动建议巡检手点；relationships 与 pilgrim-team-dynamic 两页 **9 轴 > 8**（Belbin），属图型改造，留 W1346 热力矩阵。
-> - **文件**：见 file-index W1345 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -840,7 +840,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1408），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1409），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

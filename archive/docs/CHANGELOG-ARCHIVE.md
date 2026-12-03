@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1345（2026-11-28）：雷达族 A 组 16 页降级 + C 组 3 页取证（基线 21 → 2）
+
+> **来源**：用户 2026-11-28「继续处理剩余的 21 页雷达族图表」——W1341 报告 §九第 2 档的剩余面。
+> - **A 组 16 页改造**（单选实体雷达 + 均值降序点图，各页 axes 实读 4–8、series 一律 1）：heaven-power(12 系列) / monster-sociology(10) / linguistics(8) / social-media(8) / risk-project(8) / language-style-radar(7) / intertextuality(7) / six-senses(7) / guanyin(6) / cognitive-psychology(5) / four-dimensional-research(5) / mbti-evolution(5·阶段切换) / pilgrim-team-psychology(5) / character-sentiment-arc(4) / monster-victims(4) / four-heavenly-kings(4)。
+> - **C 组取证后分流**（先取证再处置）：monster-ecology（5 轴 × **12** 系列）改造，顺带订正图注「15 代表妖怪」→ 数据实为 12；theological-intervention（5 × 3）与 ming-political（3 × 3）**本就合规**，只补 `chart-radar-meta` 声明、渲染零改动——基线此前把合规页一并冻结属口径粗。
+> - **归一化基准根修（本批最重要的把关）**：单选化会让「按传入数组取 max」的归一化退化成「每维最大值=自身」⇒ 多边形恒满格。six-senses 由子代理自查发现并改为全量基准；**intertextuality 同型缺陷由主会话复核发现**（panel 把筛选后的 1 条传给 renderRadar，后者按它取 max），改为模块级 `radarMaxes` 取自全量。其余 17 页扫过 `d3.max` 用法，无此形态。
+> - **偏差与发现（如实登记）**：① social-media 八轴取值恒 0/1 ⇒ 轴均值恒 0.5、点图不可排序，改用页面既有的 `workplace_fit` 并在点图上方明示排序键；② monster-sociology 的 `json/mount_deserters.json` 缺 `harm_severity`/`owner_influence` 两字段（http 模式该两轴 undefined），属改造前既存数据漂移，本批未修；③ `site/en/mbti-evolution.html` 英文镜像仍为 5 人叠加（EN 站不在 R5 辖区，留后续 EN 批）；④ 基线注释把 four-dimensional 记为「4 轴 × 5 系列」，实读为 5 轴 × 4 系列。
+> - **验证**：`check_chart_data.py` 239 页 · 基线 **2** 页 · **FAIL 0**；`check_js_syntax.js` 873 文件通过；`generate_csp.py` 17 页注入后 `--check` 0 漂移；对比度探针两口径（body / graphic）均 **0 处违例**；`verify_delivery --scope full` 见本批收官记录。
+> - **过程记录（第三次撞同一判据）**：辅助三文档的批次行写了「16 页 / 3 页」，被第 31 槽 C5c 判为裸聚合数字（W1342 写「27 页」、W1345 写「16 页 / 3 页」都是同一形态）⇒ 改为不带数字的「多页 / 取证分流」，数字交给 `radar-family-baseline.txt` 与 CHANGELOG 段承载。**规律**：批次行只写结论词，不写会随清理漂移的计数。
+> - **边界**：无浏览器运行期取证（仓库无 node_modules/Playwright），19 页的下拉/点图联动建议巡检手点；relationships 与 pilgrim-team-dynamic 两页 **9 轴 > 8**（Belbin），属图型改造，留 W1346 热力矩阵。
+> - **文件**：见 file-index W1345 段。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+
 ### W1344（2026-11-28）：narratology 12/16 轴雷达改热力矩阵 + 三简单页脚前插
 
 > **来源**：用户 2026-11-28「做」——W1343 遗留项（W1341 报告 §九第 2 档最后两页 + 页脚链滞后）。
