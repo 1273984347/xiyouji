@@ -7,7 +7,7 @@
 > - **修法**：① 默认 workers 5→8；② CI 的 `verify_delivery.py` 调用加 `--profile`，把 90 段**段级耗时排行**打进 CI 日志（E-325 纪律：耗时归因必须 step 级，此前只有本地能看）。判定强度、扫描面、基线一字未动。
 > - **判据**：新增 3 例静态守卫单测（默认值必须 8 / `--workers` 钳制须允许 8 / CI 须带 `--profile`）；全量 verify **222.5s**（原 239.3s），第 43 段 **59.48s → 46.04s**，0 FAIL。
 > - **风险与观察点**：CI runner 为 2 核，8 并发是否同样划算需真实推送验证；若 CI 段耗时反而变长，回退默认值即可（判据已钉住当前值，回退须同批改测试）。
-> - **状态**：已落地（认领 W1410·待提交）。
+> - **状态**：已收官（40c16b31a·2026-12-04；pre-commit 全量门禁绿：verify 222.5s 段级排行在手 / pytest 2164 passed 4 skipped / guardrails PASS；台账已回填）。
 > - **文件**：scripts/check_chart_values.js、.github/workflows/ci.yml、tests/unit/test_w1410_chart_workers.py
 
 ### W1409（2026-12-04）：CI 探针缓存增量键根修批
