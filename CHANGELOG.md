@@ -6,7 +6,7 @@
 > - **根因**：探针跨 run 缓存的 restore 与 save 共用**固定键** `svg-probe-v1-<probe_sha>`，而 GitHub `actions/cache` 对已存在键**永不覆盖** ⇒ save 静默失败 ⇒ 缓存冻结在首次那份快照。每批页脚版本号一变，全站 page_sha 全变 ⇒ 缓存全面失效 ⇒ 探针近全量重采（实测 430s→569s→631s 的波动即「能命中的只剩少数页」）。
 > - **修法**：改标准增量模式——save 用 `svg-probe-v2-<probe_sha>-<run_id>`（本次 run 唯一），restore 用同键 + `restore-keys: svg-probe-v2-<probe_sha>-` 取最近一份；版本段 v1→v2 避开已冻结的旧键。探针侧的页级 sha 校验与口径判定**一字未动**（判定强度不变，只让缓存真的能落盘与命中）。
 > - **判据（防回退·机器化）**：新增 3 例单测——save 键必须含 `github.run_id` 且与 restore 同源；restore 必须声明以 `-` 结尾的 `restore-keys` 前缀且键以该前缀开头；旧固定键形态不得再出现。YAML 合法性实校（12 jobs）。
-> - **预期**：探针步从 631s 降到 1–2 分钟（仅重采改动页），CI 总时长有望从 16 分钟压到 7 分钟左右；实测结果见下一次推送的 CI 耗时。
+> - **实测（同提交两轮·第二轮起命中）**：探针步 631s/470s → **0s**（日志「缓存命中 664 行 · 待采 0 行」「缓存命中 688 行 · 待采 0 行」，两口径 1352 行全命中）；CI 总时长 **960s → 258s / 263s**（16 分 00 秒 → 4 分 18 秒），`Run verify_delivery.py` 本体 240s → 152/160s（未降判据，波动属 runner 差异）。
 > - **未动的面**：探针扫描面/阈值/双口径判定、verify 90 段、第 80 槽「报告陈旧」fail-closed 全部不动。
 > - **状态**：已收官（8f8647274·2026-12-04；pre-commit 全量门禁绿：verify 90 段自洽 / pytest 2161 passed 4 skipped / guardrails PASS；台账已回填）。
 > - **文件**：.github/workflows/ci.yml、scripts/ci_sim.py、tests/unit/test_w1409_probe_cache_key.py

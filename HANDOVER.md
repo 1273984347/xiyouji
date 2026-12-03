@@ -35,6 +35,7 @@
   - 根因＝restore/save 共用固定键，actions/cache 不覆盖已存在键 ⇒ save 静默失败、缓存冻结
   - 修法＝run_id 唯一键 + restore-keys 前缀（v1→v2 避开旧键），探针判据零改动
   - 判据＝3 例单测钉键形态（含 run_id / 前缀一致 / 旧键不得回归）
+  - **实测**：探针步 631s → 0s（缓存命中 1352 行·待采 0 行）；CI 960s → 258s/263s
 - **W1408 Security 品牌守卫复红根修**：
   - 根因＝宿主目录名写进仓库内容（tracked_files 跳过表 W1401 引入 + W1406 的 .gitignore 两行）
   - 修法＝点号目录通用规则（tracked_files 白名单 / chain_sync 脏件面排除），回退 .gitignore
