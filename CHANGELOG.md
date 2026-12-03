@@ -8,7 +8,7 @@
 > - **判据**：新增 6 例单测（段数单独触窗必迁 1 段 / 双窗皆未触线零迁移 / 字节窗仍生效且与 `plan_by_size` 同源 / 默认分派即双窗 / 门禁与工具常量同一 / 迁出后用门禁计数器复核 ≤ 窗）；`check_doc_size_budget.py --self-test` 通过；仓内实测三路径（默认 / --max-bytes / 门禁）在 63 段时一致报 SKIP。
 > - **行为影响**：段数先触线时归档工具从「无动作」变为「自动腾窗」（含两面同 W 号下界对齐）；字节先触线路径逐字不变。
 > - **口径同步**：`docs/00-导读/文档规范.md` §8 与 `scripts/README.md` 的修法指引由「默认体积档」改为「默认双窗档」。
-> - **状态**：已落地（认领 W1406·待提交）。
+> - **状态**：已收官（9f077e3cd·2026-12-04；pre-commit 全量门禁绿：verify 90 段自洽 / pytest 2150 passed 4 skipped / guardrails PASS；台账已回填）。
 > - **文件**：scripts/archive_segments.py、scripts/utils/gate_common.py、scripts/check_doc_size_budget.py、tests/unit/test_archive_segments_migration_plan.py、scripts/README.md、docs/00-导读/文档规范.md
 
 ### W1405（2026-12-03）：计划方案探针口径根修批
