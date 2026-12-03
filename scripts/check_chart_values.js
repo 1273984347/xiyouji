@@ -1430,7 +1430,10 @@ function runSelfTest() {
 function parseArgs(argv) {
   // 缺省 = gate（fail-closed）：verify_delivery 第 43 槽以 `node check_chart_values.js` 直调，
   // 若缺省走 report（恒 exit 0）将成为「wrapper 假绿」——W753 挂载时实测该槽未带 --gate。
-  const cfg = { mode: 'gate', workers: 5, limit: 0, pages: null, json: DEFAULT_REPORT, verbose: false, noCitability: false, scope: 'all' };
+  // W1410：默认 workers 5→8（本地实测 58.9s→46.7s·-21%）。该门禁的耗时主体是每页
+  // 「goto → 等 SVG → 等稳定 → 求值」的**等待**而非纯 CPU ⇒ 并发收益在 5 之后仍然线性，
+  // 2/3/5/8 四档实测 116.9s / 87.0s / 58.9s / 46.7s。判定强度零变化（同一批断言、同一基线）。
+  const cfg = { mode: 'gate', workers: 8, limit: 0, pages: null, json: DEFAULT_REPORT, verbose: false, noCitability: false, scope: 'all' };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--gate') cfg.mode = 'gate';

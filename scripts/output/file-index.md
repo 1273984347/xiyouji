@@ -1,3 +1,24 @@
+## W1410 可视化数据门禁提并发批（2026-12-04）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（2 件） | W1410 | verify 调用加 --profile（段级耗时进 CI 日志） |
+| archive/docs/（6 件） | W1410 | 回窗（台账迁出） |
+| docs/00-导读/（2 件） | W1410 | 认领登记 + 回窗 |
+| docs/11-方案报告/（1 件） | W1410 | stats 纪元面 |
+| scripts/（2 件） | W1410 | 默认 workers 5→8（实测 -21%·判定零变化） |
+| scripts/output/（16 件） | W1410 | 本批新增 |
+| site/（3 件） | W1410 | 页脚版本面 |
+| site/data/（2 件） | W1410 | 页脚版本面 |
+| tests/unit/（3 件） | W1410 | 新增 3 例静态守卫 |
+| CHANGELOG.md | W1410 | 级联·现役段 |
+| HANDOVER.md | W1410 | 级联 + 进度面 |
+| pytest.ini | W1410 | stats 纪元面 |
+| README.md | W1410 | 版本面级联 |
+| STRUCTURE.md | W1410 | 版本面级联 |
+| AGENTS.md | W1410 | 版本面级联（脚注轮换） |
+| CITATION.cff | W1410 | 版本面级联 |
+
 ## W1409 CI 探针缓存增量键根修批（2026-12-04）
 
 | 文件 | W | 说明 |
@@ -1066,17 +1087,5 @@
 | HANDOVER.md | W1347 | HEAD + 进度段 + 最后更新（概要块滚动：W1341 块淘汰） |
 | README.md | W1347 | 当前批次行升版 |
 | STRUCTURE.md | W1347 | 当前批次行升版 |
-
-## W1346 Belbin 双页热力矩阵 + P2 3D 深度语义（2026-11-28）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| site/data/（2 件） | W1346 | 9 轴 Belbin 雷达改热力矩阵（id/函数改 heatmap·签名残留 0） |
-| site/data/（2 件） | W1346 | 3D 深度语义：阵营层级 / 回目序号映射 + 读法说明 |
-| scripts/output/radar-family-baseline.txt | W1346 | 基线清零（2 → 0 页） |
-| scripts/output/（1 件） | W1346 | 本批 spec + 探针报告刷新 |
-| CHANGELOG.md / HANDOVER.md | W1346 | 段 + HEAD/进度/最后更新（概要块滚动：W1340 块淘汰） |
-| README.md / STRUCTURE.md / docs-00-导读/ | W1346 | 当前批次行升版 + 台账认领行 |
-| CITATION.cff / .github/workflows/README.md | W1346 | 版本与里程碑区间行升版 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

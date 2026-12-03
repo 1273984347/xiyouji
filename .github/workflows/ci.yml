@@ -559,7 +559,10 @@ jobs:
           echo "入库文件内容无改动 OK"
 
       - name: Run verify_delivery.py
-        run: python scripts/verify_delivery.py
+        # W1410：加 --profile —— 把 90 段的**段级耗时排行**打进 CI 日志。E-325 的纪律是
+        #   「耗时归因必须下钻 step 级」，但此前 CI 只有 job 总时长，段级排行只能在本地跑；
+        #   加此开关后每次 CI 都留一份可对比的排行榜（只多打印一张表，不改判定与退出码）。
+        run: python scripts/verify_delivery.py --profile
 
       # W806：GoatCounter 统计链退役防回退守卫（全站零 goatcounter 引用）
       - name: "Guard: no GoatCounter references (W806)"

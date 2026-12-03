@@ -4583,7 +4583,8 @@
     "tests/unit/test_tool_scripts_cli.py",
     "tests/unit/test_verify_failclosed.py",
     "tests/unit/test_verify_registry.py",
-    "tests/unit/test_verify_scope_fallback.py"
+    "tests/unit/test_verify_scope_fallback.py",
+    "tests/unit/test_w1410_chart_workers.py"
    ],
    "weak_refs": [
     "agent_start.py",

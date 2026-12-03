@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（179）
+## 文件（180）
 
 ### Python 脚本
 
@@ -191,6 +191,7 @@
 - `test_w1391_tool_batch.py`
 - `test_w1392_dep_security.py`
 - `test_w1409_probe_cache_key.py`
+- `test_w1410_chart_workers.py`
 - `test_w851_j1_name_audit.py`
 - `test_w851_visual_regression_probe.py`
 

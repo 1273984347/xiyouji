@@ -177,7 +177,6 @@
 
 
 
-| W1350 | EN 雷达族收口：27 页对齐 ZH 形态 + R5 判据扩面至 EN | 784eb155d | —（待回填） | **已收官**（784eb155d·git 反填·共 3 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1350） | site/en/*.html,scripts/check_chart_data.py |
 | W1351 | EN 四人物页补五轴雷达（静态预渲染）+ 文案指向图 + 内容完备度四项 | 138818337 | —（待回填） | **已收官**（138818337·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1351） | site/en/character-*.html |
 | W1352 | H1 单例判据全站化：site 全量扫描 + 补漏 | 4a4457f23 | —（待回填） | **已收官**（4a4457f23·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1352） | tests/unit/test_page_h1_unique.py,site/**/*.html |
 | W1353 | 可视化插件三批（A/B/C）执行前计划落库 | 3fd01cb56 | —（待回填） | **已收官**（3fd01cb56·与 W1354 合并一笔提交·执行前计划落库） | 主会话 2026-11-28 | — | 本会话（W1353） | docs/11-方案报告/计划方案/执行前计划-T141-可视化插件三批落地方案.md · docs/11-方案报告/README.md · docs/00-导读/W批次编号对账表.md · scripts/output/_w1353_spec.json · CHANGELOG.md · HANDOVER.md |
@@ -237,3 +236,4 @@
 | W1407 | 计划方案存量债清偿：判据等价形式补全 + 缺失结构件补写（目录/摘要/附录/自评章） | 4455d36b2 | —（待回填） | **已收官**（4455d36b2·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1407） | — |
 | W1408 | Security 品牌守卫复红根修：宿主点号目录改由工具层识别（去 .gitignore 与代码内字面量） | c6e62a2e6 | —（待回填） | **已收官**（c6e62a2e6·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1408） | .gitignore · scripts/chain_sync.py · scripts/tracked_files.py · tests/unit/test_chain_sync.py · scripts/output/_w1406_spec.json |
 | W1409 | CI 探针缓存增量键根修：固定键导致 save 永不生效（每批近全量重采 631s） | 8f8647274 | —（待回填） | **已收官**（8f8647274·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1409） | .github/workflows/ci.yml · scripts/ci_sim.py · tests/unit/test_w1409_probe_cache_key.py · docs/10-方法论沉淀/批次交付流水线.md |
+| W1410 | 可视化数据门禁提并发：worker 默认 5→8 + CI 侧 verify 加 --profile 出段级耗时 | —（待回填） | —（待回填） | 在途（认领·未收官） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1410） | scripts/check_chart_values.js · .github/workflows/ci.yml · tests/unit/test_chart_values_workers.py |
