@@ -4214,7 +4214,6 @@
    ],
    "docs": [
     "AGENTS.md",
-    "HANDOVER.md",
     "docs/10-方法论沉淀/多Agent干扰治理与touches纪律.md",
     "docs/10-方法论沉淀/批次交付流水线.md",
     "docs/agent/pitfalls-topics/git-concurrency.md"

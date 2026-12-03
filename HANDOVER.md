@@ -6,7 +6,7 @@
 > 轨标：教学讲解
 > 本文件用于跨 session 交接，记录当前进度、下一步可推进方向、方法论沉淀与待办事项。
 > 创建于 2026-07-25（v2.0.41 W068 后）
-> 最后更新：2026-12-03（W1405 计划方案探针口径根修）·2026-12-03（W1404 补位接链与脚注订正批）·（W1260 及更早批次详见 CHANGELOG.md）
+> 最后更新：2026-12-04（W1405 计划方案探针口径根修·已提交 391259f17）·2026-12-03（W1404 补位接链与脚注订正批）·（W1260 及更早批次详见 CHANGELOG.md）
 > 与 [CHANGELOG.md](CHANGELOG.md)（变更日志）/ [STRUCTURE.md](STRUCTURE.md)（目录结构）/ [README.md](README.md)（项目说明）/ [docs/00-导读/项目说明.md](docs/00-导读/项目说明.md)（项目状态）配套使用。
 > **维护契约（防乱写）**：本文件是项目进度中枢，只允许结构性编辑——① 保持「零 / 一 / 二 / 三」四段骨架不变；②「最后更新」行只写最新 1–3 批摘要（每批 ≤ 1 行），**禁止把历史批次堆进该行**（历史已归档 / 在 CHANGELOG）；③ 每批详细记录只写 CHANGELOG + 归档（历史段禁改）；④ 任何「当前 HEAD / 当前版本」表述必须与 `git rev-parse --short HEAD` 核对后更新；⑤ 本文件是状态快照，与 CHANGELOG（时间线）冲突时以 CHANGELOG 为准。
 > **历史归档**：v2.0.39-v2.2.49（W066-W280）段的详细进度记录已迁移至 [archive/docs/HANDOVER-ARCHIVE.md](archive/docs/HANDOVER-ARCHIVE.md)。本文件仅保留 v2.2.50+（W277）现役记录与全局概要。
@@ -27,7 +27,7 @@
 ## 一、当前进度（W1405 计划方案探针 plan_template_review 两处口径缺陷根修：缺口表混入 N/A、配对表硬编码；更早批次详见 CHANGELOG.md）
 
 > **近四批已收官并推送（W1396–W1399·2026-12-03）**：W1396 Harness phase-1（doc-sync 适配器）/ W1397 pre-commit P0 根修 / W1398 Harness phase-2（a11y 单门禁）/ W1399 坑表 E-325 + Delivery Gate 近 19 批耗时实算——四批均已入 `origin/main`（区间 `553a7ad8b`..`6cb9feafd`），CI 全绿，细节见各批 CHANGELOG 段；此前「未 push / 在途」表述已由本批按 git 实况订正。
-> **当前在途 = W1400**（对抗审查 W1396–W1399 + Backlog 对账 + MUT-014 计数字面量自校准），见下批段与 CHANGELOG。
+> **当前在途 = 无**（W1400–W1405 均已提交入库，W1405 主干提交 `391259f17`；下一批待用户点名）。
 > - **范围外**：pre-commit 失效 P0 另立批次，不混入 W1396（见 TODOS T7）。
 
 > **待办单一入口（2026-11-27 用户令）**：未完成项、进行中项与其可复算判据集中在 [TODOS.md](TODOS.md)（只列未完成·完成即删）；本区只记已完成批次的结论。
@@ -36,7 +36,7 @@
   - 缺口表 N/A 混入根修（C12 虚增 103 次的成因），新增 verdict 列与汇总块
   - 配对表硬编码改动态 derive_pairs（覆盖 3/158 → 27 组全配对·缺件聚合一行）
   - 门禁行为不变：judge/fail_set 未改动，self-test 9/9 PASS
-  - **中断点（2026-12-03 10:38）**：收官链已全绿（verify 核心通过 / pytest 2144 passed 4 skipped / guardrails PASS / CSP 0 漂移），**35 件全部已暂存、未提交**。跨会话接手先读 [TODOS.md](TODOS.md)「一、进行中」W1405 条；获用户明确授权后执行 `py -3 scripts/safe_commit.py -m "W1405 计划方案探针口径根修" --expect-spec scripts/output/_w1405_spec.json`，提交后回填 CHANGELOG 段状态与台账 commit 列并删除该进行中项。
+  - **收官（2026-12-04）**：主干提交 `391259f17`（fix(w1405)），pre-commit 全量门禁绿（verify 核心通过 / pytest 2144 passed 4 skipped / guardrails PASS / CSP 0 漂移）；台账已回填已收官，TODOS 进行中项已删除。遗留 T7（归档体积档与第 74 槽段数窗口径冲突）、T8（计划方案存量 29 项硬不符合·须用户裁决）挂在 [TODOS.md](TODOS.md) §二。
 - **W1404 接链批**：chain_sync 成为收官链 sync 步（gate 前）；W1403 脚注计数订正。
 - **W1403 补位机械化批**：chain_sync.py（补登记/补暂存/越界拒绝）入流水线第 6 步。
 - **W1402 降级路径补录批**：E-328（承诺≠落地·静默归零）入坑表并完成同族承诺排查。

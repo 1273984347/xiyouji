@@ -9,8 +9,8 @@
 > - **判据**：`check_plan_template.py --self-test` **9/9 PASS**（门禁仅依赖 `judge()`/`fail_set()`，两者未改动 ⇒ 门禁行为不变）；探针重跑 158 份，N/A 1611 项不再入缺口表，输出 2760 行→1281 行。
 > - **口径修正后的实测事实**：158 份＝报告件 131 + 计划件 27；符合 3076 / 部分符合 340 / 不符合 29 / N/A 1611；含硬不符合的文件 12 份；章末结论标记为 0 者 98 份；配对 27 组（双件齐备 14 / 缺报告件 13）。
 > - **存量债分类（本批不动）**：29 项硬不符合分两类——真缺结构节 14 项（目录 1 / 附录 5 / 执行摘要 8）、需表格化或措辞等效 15 项。后者若批量补写即属「为迎合判据补数据」，按铁律 15 禁止；两类均待用户裁决后另批处理。
-> - **状态**：已落地（认领登记 W1405·待提交）。
-> - **文件**：CHANGELOG.md、HANDOVER.md、archive/docs/CHANGELOG-ARCHIVE.md、scripts/plan_template_review.py
+> - **状态**：已收官（391259f17·2026-12-04；pre-commit 全量门禁绿：verify 核心通过 / pytest 2144 passed 4 skipped / guardrails PASS；台账已回填）。
+> - **文件**：CHANGELOG.md、HANDOVER.md、archive/docs/CHANGELOG-ARCHIVE.md、scripts/plan_template_review.py、scripts/output/_cascade_files_W1405.txt
 
 ### W1404（2026-12-03）：补位接链与脚注订正批
 
