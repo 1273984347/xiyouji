@@ -8,7 +8,7 @@
 > - **判据（防回退·机器化）**：新增 3 例单测——save 键必须含 `github.run_id` 且与 restore 同源；restore 必须声明以 `-` 结尾的 `restore-keys` 前缀且键以该前缀开头；旧固定键形态不得再出现。YAML 合法性实校（12 jobs）。
 > - **预期**：探针步从 631s 降到 1–2 分钟（仅重采改动页），CI 总时长有望从 16 分钟压到 7 分钟左右；实测结果见下一次推送的 CI 耗时。
 > - **未动的面**：探针扫描面/阈值/双口径判定、verify 90 段、第 80 槽「报告陈旧」fail-closed 全部不动。
-> - **状态**：已落地（认领 W1409·待提交）。
+> - **状态**：已收官（8f8647274·2026-12-04；pre-commit 全量门禁绿：verify 90 段自洽 / pytest 2161 passed 4 skipped / guardrails PASS；台账已回填）。
 > - **文件**：.github/workflows/ci.yml、scripts/ci_sim.py、tests/unit/test_w1409_probe_cache_key.py
 
 ### W1408（2026-12-04）：Security 品牌守卫复红根修批
