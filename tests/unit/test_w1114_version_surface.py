@@ -130,8 +130,10 @@ def test_closeout_steps_put_versions_between_stats_and_csp():
     # 它们要读**版本面推进后的最终产物面** ⇒ versions 不再紧邻 csp，但仍在 stats 之后、csp 之前；
     # W1215：csp/cspcheck 仍末两个改文件步，只读 pre_push_gate 步挂链尾。
     assert order.index('versions') < order.index('csp')
-    assert order[-3:-1] == ['csp', 'cspcheck']
-    assert order[-1] == 'gate'
+    # W1404：sync（链后补位·只读）插在 cspcheck 与 gate 之间 ⇒ 改文件步末端仍是 cspcheck，
+    #   只读末两步 = sync + gate。
+    assert order[-4:-2] == ['csp', 'cspcheck']
+    assert order[-2:] == ['sync', 'gate']
     assert 'docnums' in order and 'regsurface' in order
     assert order.index('versions') < order.index('docnums') < order.index('csp')
     # W1119 跨批留痕：改的是「STEPS 首步必须是 precheck」这一条断言。

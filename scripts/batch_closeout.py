@@ -46,6 +46,7 @@ STEPS = [
     ('mutation',   '判据变异规格自证（自建临时 worktree → mutation_lab --apply 全量 → 解析 ran/bad → finally 清理副本·W1383；不写主树文件·--skip-gate 时也跑）'),
     ('csp',        'generate_csp（**csp/cspcheck 仍为末两步**：前面步骤会改内联脚本）'),
     ('cspcheck',   'generate_csp --check（零漂移校验）'),
+    ('sync',       '链后补位（chain_sync：级联清单补登记 + 已登记产物补暂存 + 越界脏件 fail-closed·W1404 接链；**须在 gate 之前**：verify 的 C4-f 判「已登记但未暂存」）'),
     ('gate',       '真全量门禁（pre_push_gate：guardrails→verify→pytest→ci_sim·W1215·--skip-gate 可跳）'),
 ]
 
@@ -141,6 +142,44 @@ def _run_mutation():
                 print("[mutation] 副本清理失败（需手动 git worktree remove --force %s）：%s"
                       % (wt, out2.strip()[-200:]))
         run(["git", "worktree", "prune"])
+
+
+def _run_sync(spec_path, dry=False):
+    """sync 步（W1404）：链后产物补位——把 `chain_sync` 的三件事接进收官链。
+
+    病根（W1400–W1402 三批连续实证）：`add` 步在 refresh/stats/versions/refreshartifacts
+    **之前**，这些步每批都会改写产物 ⇒ 链尾必留「已登记但未暂存」⇒ 第 31 槽 C4-f（漏 add）
+    与第 51 槽（级联清单未登记 ⇒ extra）各红一次，每批靠人工补三下。
+    本步在 gate 之前补齐；越界脏件 fail-closed（不在 spec 登记面内 ⇒ 真·代提风险或漏登记）。
+    """
+    import chain_sync as cs
+
+    if not spec_path or not os.path.isfile(os.path.join(ROOT, spec_path)):
+        print('[sync] 无 spec ⇒ 跳过（非阻断·同 cascade/rebuild 语义）')
+        return True
+    spec = cs.load_spec(spec_path)
+    dirty = cs.dirty_paths()
+    plan = cs.plan(spec, dirty, spec_path)
+    print('[sync] 脏件=%d 待补暂存=%d 待补登记=%s 越界=%d'
+          % (len(dirty), len(plan['to_stage']), '是' if plan['row_gap'] else '否', len(plan['strays'])))
+    for x in plan['strays']:
+        print('[sync] ! 越界脏件 %s（不在 spec 登记面内·禁自动 add）' % x)
+    if dry:
+        return not plan['strays']
+    if plan['row_gap']:
+        cs.ensure_manifest_row(spec, plan['manifest'])
+        cs.dump_spec(spec_path, spec)
+        print('[sync] 已补登记 %s' % plan['manifest'])
+    stage = list(plan['to_stage'])
+    if plan['row_gap'] and plan['manifest'] not in stage:
+        stage.append(plan['manifest'])
+    if stage:
+        r = subprocess.run(['git', 'add', '--'] + stage, cwd=ROOT)
+        print('[sync] 已暂存 %d 件（rc=%d）' % (len(stage), r.returncode))
+    if plan['strays']:
+        print('[sync] 越界脏件未处置 ⇒ 中止（补登记或还原后 --resume-from sync 续跑）')
+        return False
+    return True
 
 
 def _run_gate(skip=False):
@@ -1065,6 +1104,10 @@ def _step_cspcheck(a, batch):
     return _run_cspcheck()
 
 
+def _step_sync(a, batch):
+    return _run_sync(a.spec, dry=getattr(a, 'dry_run', False))
+
+
 def _step_gate(a, batch):
     return _run_gate(getattr(a, 'skip_gate', False))
 
@@ -1089,6 +1132,7 @@ STEP_RUNNERS = {
     'mutation': _step_mutation,
     'csp': _step_csp,
     'cspcheck': _step_cspcheck,
+    'sync': _step_sync,
     'gate': _step_gate,
 }
 

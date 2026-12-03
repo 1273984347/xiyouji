@@ -6,8 +6,8 @@
   "ci": 27,
   "hook": 0,
   "make": 12,
-  "script": 59,
-  "test": 43,
+  "script": 60,
+  "test": 42,
   "doc": 4,
   "none": 29
  },
@@ -647,11 +647,13 @@
   },
   {
    "script": "scripts/chain_sync.py",
-   "cat": "test",
+   "cat": "script",
    "gate_slots": 0,
    "ci": [],
    "hook": [],
-   "by_script": [],
+   "by_script": [
+    "batch_closeout.py"
+   ],
    "make": [],
    "tests": [
     "tests/unit/test_chain_sync.py"

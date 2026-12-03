@@ -15,8 +15,8 @@
 | CI 独立 | 27 | 由 .github/workflows 调用、未挂门禁，push 时在 CI 执行 |
 | 钩子 | 0 | 由 git 钩子调用、且未挂门禁 |
 | Makefile 目标 | 12 | 无门禁/CI/钩子入口，由 Makefile 目标触发（人工 `make <目标>`） |
-| 脚本互调 | 59 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
-| 单测覆盖 | 43 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
+| 脚本互调 | 60 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
+| 单测覆盖 | 42 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
 | 文档指令 | 4 | 只在文档里出现，靠文档中的命令人工触发 |
 | 无入口 | 29 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
 
@@ -163,7 +163,7 @@
 | `scripts/pre_push_gate.py` | make `gate` |
 | `scripts/release.py` | make `release` |
 
-## 脚本互调（59）
+## 脚本互调（60）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -183,6 +183,7 @@
 | `scripts/bump_version.py` | `verify_delivery.py` |
 | `scripts/cascade_idempotence.py` | `batch_cascade.py` |
 | `scripts/cascade_lock.py` | `batch_cascade.py`、`preflight_check.py` |
+| `scripts/chain_sync.py` | `batch_closeout.py` |
 | `scripts/chart_label_clipping_probe.js` | `check_chart_label_clipping.py` |
 | `scripts/check_audit_trigger.py` | `preflight_check.py` |
 | `scripts/check_backlog_review.py` | `preflight_check.py` |
@@ -227,7 +228,7 @@
 | `scripts/w1167_badge_inject.py` | `agent_start.py`、`check_data_badge_coverage.py`（另 1 处） |
 | `scripts/w1167_nav_inject.py` | `agent_start.py`、`check_nav_parity.py`（另 2 处） |
 
-## 单测覆盖（43）
+## 单测覆盖（42）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -236,7 +237,6 @@
 | `scripts/agent_validate.py` | `tests/unit/test_agent_validate.py` |
 | `scripts/audit_oneoff.py` | `tests/unit/test_audit_oneoff.py` |
 | `scripts/audit_repo.py` | `tests/unit/test_w1149_reader_dataset.py`、`tests/unit/test_w1230_execution_faces.py` |
-| `scripts/chain_sync.py` | `tests/unit/test_chain_sync.py` |
 | `scripts/check_capacity_budget.py` | `tests/unit/test_w1205_batch_scripts.py` |
 | `scripts/check_crop.py` | `tests/unit/test_w1230_wire_archive.py` |
 | `scripts/check_css_inline_residue.py` | `tests/unit/test_css_inline_residue.py` |

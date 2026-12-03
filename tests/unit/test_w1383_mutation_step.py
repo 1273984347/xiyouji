@@ -17,8 +17,8 @@ import batch_closeout as bc  # noqa: E402
 def test_declaration_order():
     order = bc.step_order()
     assert order.index("regsurface") < order.index("mutation") < order.index("csp")
-    # 既有末两个改文件步的顺序锁仍成立
-    assert order[-3:-1] == ["csp", "cspcheck"]
+    # 既有末两个改文件步的顺序锁仍成立（W1404：sync 只读步插在 cspcheck 之后）
+    assert order[-4:-2] == ["csp", "cspcheck"]
 
 
 def test_mutation_step_calls_prepare_then_apply(monkeypatch):

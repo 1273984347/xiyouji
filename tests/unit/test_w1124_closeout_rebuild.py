@@ -75,8 +75,9 @@ def test_closeout_rebuild_step_precedes_archive_only_by_design():
 def test_closeout_steps_keep_csp_last_two():
     """W1112 承诺演进（W1215）：csp/cspcheck 仍为末两个**改文件步**，只读 gate 步挂其尾。"""
     order = bcl.step_order()
-    assert order[-3:-1] == ["csp", "cspcheck"]
-    assert order[-1] == "gate"
+    # W1404：sync 步（链后补位·只读）插在 cspcheck 之后 ⇒ csp/cspcheck 仍是末两个改文件步。
+    assert order[-4:-2] == ["csp", "cspcheck"]
+    assert order[-2:] == ["sync", "gate"]
 
 
 # ---------------- 幂等段重建（纯函数层） ----------------

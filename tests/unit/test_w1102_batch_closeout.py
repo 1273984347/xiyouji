@@ -15,8 +15,10 @@ def test_step_order_puts_csp_last():
     order = bc.step_order()
     assert order[0] == 'cascade', order  # W1215：级联落段链首（含滚动补滚）
     assert order[1] == 'archive', order
-    assert order[-3:-1] == ['csp', 'cspcheck']
-    assert order[-1] == 'gate'
+    # W1404：sync（链后补位）插在 cspcheck 与 gate 之间 ⇒ 「改文件步」末端是 cspcheck，
+    #   只读步为 sync + gate；csp 仍是最后两个**重算**步之一。
+    assert order[-4:-2] == ['csp', 'cspcheck'], order
+    assert order[-2:] == ['sync', 'gate'], order
     assert order.index('csp') > order.index('stats')
     assert order.index('csp') > order.index('index')
     assert order.index('csp') > order.index('refresh')
@@ -201,8 +203,8 @@ def test_main_executes_steps_in_declared_order(monkeypatch):
     order = bc.step_order()
     assert order.index('index') > order.index('versions')
     assert order.index('versions') == order.index('stats') + 1
-    assert order[-3:-1] == ['csp', 'cspcheck']
-    assert order[-1] == 'gate'
+    assert order[-4:-2] == ['csp', 'cspcheck']
+    assert order[-2:] == ['sync', 'gate']
 
 
 def test_pycompile_step_runs_after_add(monkeypatch):

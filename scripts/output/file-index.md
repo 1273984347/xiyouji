@@ -1,3 +1,31 @@
+## W1404 补位接链与脚注订正批（2026-12-03）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .agent/skills/（1 件） | W1404 | 本批 touched |
+| .githooks/（1 件） | W1404 | 本批 touched |
+| .github/workflows/（1 件） | W1404 | 本批 touched |
+| archive/docs/（6 件） | W1404 | 本批 touched |
+| docs/00-导读/（3 件） | W1404 | 本批 touched |
+| docs/10-方法论沉淀/（1 件） | W1404 | 本批 touched |
+| docs/11-方案报告/（1 件） | W1404 | 本批 touched |
+| docs/agent/（8 件） | W1404 | 本批 touched |
+| docs/agent-guardrails/（2 件） | W1404 | 本批 touched |
+| scripts/（12 件） | W1404 | 本批 touched |
+| scripts/output/（20 件） | W1404 | 本批 touched |
+| site/（4 件） | W1404 | 本批 touched |
+| site/data/（3 件） | W1404 | 本批 touched |
+| tests/unit/（8 件） | W1404 | 本批 touched |
+| .pre-commit-config.yaml | W1404 | 本批 touched |
+| AGENTS.md | W1404 | 本批 touched |
+| CHANGELOG.md | W1404 | 本批 touched |
+| CITATION.cff | W1404 | 本批 touched |
+| HANDOVER.md | W1404 | 本批 touched |
+| pitfalls.md | W1404 | 本批 touched |
+| pytest.ini | W1404 | 本批 touched |
+| README.md | W1404 | 本批 touched |
+| STRUCTURE.md | W1404 | 本批 touched |
+
 ## W1403 收官链补位机械化批（2026-12-03）
 
 | 文件 | W | 说明 |
@@ -1031,23 +1059,5 @@
 | .github/workflows/README.md | W1341 | 头部版本与里程碑区间行升版 |
 | CITATION.cff | W1341 | 版本字段升版 |
 | site/data/search-index-docs.js | W1341 | 站内搜索索引刷新（docs 998→999·生成器产出） |
-
-## W1340 腾窗工具链六项收口：体积档默认与跨面事务（2026-11-27）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1340 | 头部版本与里程碑区间行升版 |
-| archive/docs/（2 件） | W1340 | 新增：迁移台账（init 记录） |
-| docs/00-导读/（3 件） | W1340 | §8 段数窗 110→64（由字节窗推导）与水位口径 |
-| docs/10-方法论沉淀/（1 件） | W1340 | 三层容器/写入者表/场景 A/E/断言节/沿革同步 |
-| scripts/（4 件） | W1340 | 默认体积档 + --headroom 水位 + 跨面事务写 + 迁移台账追加 |
-| scripts/output/（3 件） | W1340 | 本批 spec |
-| site/（1 件） | W1340 | 页脚链前插 W1340（脚本生成） |
-| tests/unit/（4 件） | W1340 | 新增：归档检索 5 例 |
-| CHANGELOG.md | W1340 | 新增 W1340 段 + 编号规则上限同步 |
-| HANDOVER.md | W1340 | HEAD + 进度段 + 最后更新行（概要块滚动） |
-| README.md | W1340 | 当前批次行升版 |
-| STRUCTURE.md | W1340 | 当前批次行升版 |
-| CITATION.cff | W1340 | 版本字段升版 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。
