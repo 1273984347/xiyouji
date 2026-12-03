@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""_w857_plan_template_review.py — 计划方案对《任务计划、执行与经验沉淀系统提示词》模板的符合性复核探针
+"""plan_template_review.py — 计划方案对《任务计划、执行与经验沉淀系统提示词》模板的符合性复核探针
 
-用途：对 docs/11-方案报告/计划方案/ 下的 8 份文档，按模板（用户 2026-10-21 23:44 提供）
-逐项判定 32 项结构判据 + 「计划件 + 报告件」配对并集的 §12 十项覆盖，输出结构化矩阵。
+用途：对 docs/11-方案报告/计划方案/ 下**全部**文档（W1405 实测 158 份＝报告件 131 + 计划件 27；
+W857 建探针时存量 8 份，此后语料增长约 20 倍，本文件的口径说明与配对表已同步改为动态），
+按模板（用户 2026-10-21 23:44 提供）逐项判定 32 项结构判据 + 「计划件 + 报告件」配对并集的
+§12 十项覆盖，输出结构化矩阵。
 
 用法：
-    py -3 scripts/_w857_plan_template_review.py                          # 打印矩阵
-    py -3 scripts/_w857_plan_template_review.py --json <out.json>        # 落盘 JSON
+    py -3 scripts/plan_template_review.py                                # 打印矩阵
+    py -3 scripts/plan_template_review.py --json <out.json>              # 落盘 JSON
 
 判据口径（机械判定，可复算）：
   · 字段类判据：把该章要求的表头字段拆成 token，逐 token 在全文做命中检查。
@@ -76,11 +78,11 @@ PLAN_ONLY = {'C04', 'C05', 'C06', 'C07', 'C08', 'C09', 'C10', 'C11',
 REPORT_ONLY = {'C23', 'C24', 'C25', 'C26', 'C27', 'C28', 'C29', 'C30', 'C31'}
 
 # 配对并集需覆盖的 §12 十项（用于 pair_check）
-PAIRS = [
-    ('T01', '执行前计划-T01.md', 'T01-任务计划执行与经验沉淀报告-2026-10-14.md'),
-    ('T03', '执行前计划-T03-全项目审查第一批修复.md', 'T03-任务计划执行与经验沉淀报告-2026-10-20.md'),
-    ('T04', '执行前计划-T04-站内阅读入口打通与阅读页体验封装.md', 'T04-任务计划执行与经验沉淀报告-2026-10-21.md'),
-]
+# 配对口径（W1405 根修）：按标签动态配对，不硬编码。
+# 原实现硬编码 3 对（W857 时存量 8 份）；语料增至 158 份后覆盖 3/158，配对并集形同虚设——
+# 「十项全符合」的分母只代表这 3 组，不能代表语料整体，却极易被读作全局结论。
+TAG_RE_PLAN = re.compile(r'^执行前计划-((?:T|W)\d+)(?:-|\.)')
+TAG_RE_REPORT = re.compile(r'^((?:T|W)\d+)-任务计划执行与经验沉淀报告-')
 # §12 十项 → 判据映射（用于并集覆盖判定）
 PAIRS_UNION = [
     ('执行摘要', ['C02']),
@@ -252,6 +254,53 @@ def review(path):
     return res
 
 
+def print_summary(results):
+    """汇总块（W1405 独立成函数——main 复杂度受 guardrails 结构档约束）。"""
+    print('\n=== 汇总 ===')
+    # W1405：显式循环代替嵌套推导式（W1385 同族纪律·guardrails 嵌套深度判据）。
+    ok_t = part_t = bad_t = na_t = bad_files = zero_concl = 0
+    for r in results:
+        has_bad = False
+        for v in r['criteria'].values():
+            if v['verdict'] == '符合':
+                ok_t += 1
+            elif v['verdict'] == '部分符合':
+                part_t += 1
+            elif v['verdict'] == '不符合':
+                bad_t += 1
+                has_bad = True
+            elif v['verdict'] == 'N/A':
+                na_t += 1
+        if has_bad:
+            bad_files += 1
+        if r['chapters']['conclusion_marks'] == 0:
+            zero_concl += 1
+    print('| 口径 | 数值 |')
+    print('|---|---|')
+    print('| 文档数（报告件 / 计划件） | %d（%d / %d） |' % (
+        len(results),
+        sum(1 for r in results if r['kind'] in ('REPORT', 'BOTH')),
+        sum(1 for r in results if r['kind'] == 'PLAN')))
+    print('| 判据判定：符合 / 部分符合 / 不符合 / N/A | %d / %d / %d / %d |' % (ok_t, part_t, bad_t, na_t))
+    print('| 含硬不符合（整项缺失）的文件 | %d |' % bad_files)
+    print('| 章末结论标记为 0 的文件（C32 判据） | %d |' % zero_concl)
+    print('| 模糊词命中合计（含引用误报·需人工判定真伪） | %d |' % sum(r['banned_total'] for r in results))
+
+
+def print_gaps(results):
+    """逐判据缺口（W1405：N/A 不入表·口径注释随函数保留）。"""
+    print('\n=== 逐判据缺口（仅列部分符合/不符合·N/A 不入表）===')
+    # W1405 根修：原条件 `!= '符合'` 把 N/A 一并入表，与表头「仅列部分符合/不符合」矛盾。
+    # 后果：报告件的 §5 判据（C04~C22 共 19 项）全被当作缺口列出，任何按判据聚合都会得到虚高频次
+    # （W1405 实测：C12「目标与完成标准」被虚增到 103 次，据此补文档方向完全错误）。
+    for r in results:
+        for cid, v in sorted(r['criteria'].items()):
+            if v['verdict'] not in ('部分符合', '不符合'):
+                continue
+            print('| %s | %s | %s | %s | 缺: %s |' % (
+                r['file'], cid, v['desc'], v['verdict'], '、'.join(v['missing'])))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--json', default=None, help='落盘 JSON 路径')
@@ -275,11 +324,8 @@ def main():
             r['file'], r['lines'], r['bytes'], ok, part, bad, kinds, r['banned_total'],
             cc['conclusion_marks'], cc['h2']))
 
-    print('\n=== 逐判据缺口（仅列部分符合/不符合）===')
-    for r in results:
-        for cid, v in sorted(r['criteria'].items()):
-            if v['verdict'] != '符合':
-                print('| %s | %s | %s | 缺: %s |' % (r['file'], cid, v['desc'], '、'.join(v['missing'])))
+    print_summary(results)
+    print_gaps(results)
 
     print('\n=== 编号覆盖（去重编号个数）===')
     for r in results:
@@ -300,11 +346,15 @@ def main():
         v = r['criteria']['C32']
         print('| %s | %s | %s |' % (r['file'], v['verdict'], v.get('note', '')))
 
+    pairs = pair_check(results)
+    ok_pairs = [p for p in pairs if 'error' not in p]
+    miss_pairs = [p for p in pairs if 'error' in p]
     print('\n=== 配对并集（模板 §12 十项 · 计划件 + 报告件 合并判定）===')
-    for p in pair_check(results):
-        if 'error' in p:
-            print('| %s | %s |' % (p['tag'], p['error']))
-            continue
+    print('| 配对总览 | 共 %d 组 · 双件齐备 %d 组 · 缺报告件 %d 组 |' % (
+        len(pairs), len(ok_pairs), len(miss_pairs)))
+    if miss_pairs:
+        print('| 缺报告件标签 | %s |' % '、'.join(p['tag'] for p in miss_pairs))
+    for p in ok_pairs:
         print('| %s | %s + %s | 十项全符合 %d/%d |' % (p['tag'], p['plan'], p['report'], p['full'], p['need']))
         for it in p['items']:
             print('   | %-16s | %-6s | %d/%d 判据全符合（部分符合 %d） |' % (
@@ -317,11 +367,37 @@ def main():
     return 0
 
 
-def pair_check(results):
+def derive_pairs(files):
+    """按标签自动配对：计划件 `执行前计划-<TAG>-*` ↔ 报告件 `<TAG>-任务计划执行与经验沉淀报告-*`。
+
+    TAG ∈ T\\d+ | W\\d+（W 批次计划件多数无对应报告件 ⇒ 记 None，由 pair_check 判「件缺失」）。
+    同一 TAG 有多份计划件时逐一配对，均取该 TAG 的首个报告件（同日多报告件属仓内惯例，不做多对多）。
+    """
+    plans = {}
+    for f in files:
+        m = TAG_RE_PLAN.match(f)
+        if m:
+            plans.setdefault(m.group(1), []).append(f)
+    reps = {}
+    for f in files:
+        m = TAG_RE_REPORT.match(f)
+        if m:
+            reps.setdefault(m.group(1), []).append(f)
+    out = []
+    for tag in sorted(plans, key=lambda t: (t[0], int(t[1:]))):
+        first_rep = sorted(reps.get(tag, []))
+        for p in sorted(plans[tag]):
+            out.append((tag, p, first_rep[0] if first_rep else None))
+    return out
+
+
+def pair_check(results, pairs=None):
     """配对并集：模板 §12 十项在「计划件 + 报告件」两件合并后的覆盖情况"""
+    if pairs is None:
+        pairs = derive_pairs([r['file'] for r in results])
     by_file = {r['file']: r for r in results}
     out = []
-    for tag, plan_f, rep_f in PAIRS:
+    for tag, plan_f, rep_f in pairs:
         plan = by_file.get(plan_f)
         rep = by_file.get(rep_f)
         if not plan or not rep:

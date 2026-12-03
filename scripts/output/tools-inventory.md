@@ -4,7 +4,7 @@
 > 范围=git 跟踪态顶层 `*.py|*.js|*.mjs`（子目录与 gitignore 本地件不在内）；用途=模块 docstring 首行。
 > 场景化路由（要做什么→用哪个）见 [../README.md](../README.md) 场景速查表。
 
-生成时间：2026-12-03 07:31
+生成时间：2026-12-03 09:44
 
 共 **252** 件（门禁与校验 118 · 批次与登记 12 · 统计与对账 3 · 生成与索引 11 · 运维与临时区 1 · 工具 100 · 一次性（下划线前缀） 7）
 
@@ -245,7 +245,7 @@
 | `patch_ratio.py` | patch_ratio.py — 补丁比影子度量（W1053 M-01·W1046 方案 M-01·不挂槽不拦提交）。 |
 | `perf_monitor.py` | W267 E6 性能监控深化·Core Web Vitals 持续监控 + RUM + 警报 + 趋势 + 预算 |
 | `perf_optimize.py` | perf_optimize.py - 全站性能优化脚本 |
-| `plan_template_review.py` | _w857_plan_template_review.py — 计划方案对《任务计划、执行与经验沉淀系统提示词》模板的符合性复核探针 |
+| `plan_template_review.py` | plan_template_review.py — 计划方案对《任务计划、执行与经验沉淀系统提示词》模板的符合性复核探针 |
 | `plates_verify.py` | plates_verify.py — 内页专题题图成套的机器判据（尺寸 / 顶部留白 / 墨量 / 朱砂 / 实心块 / 边框 / 纸色） |
 | `pre-commit-validate.py` | pre-commit-validate.py — E3 收尾文档同步铁律·自动化校验门禁 |
 | `pre_push_gate.py` | pre_push_gate.py —— 推送前一命令真全量（W1215）。 |
