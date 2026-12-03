@@ -1,3 +1,26 @@
+## W1406 归档工具与段数窗同源批（2026-12-04）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1406 | 版本面级联 |
+| archive/docs/（6 件） | W1406 | 回窗 |
+| docs/00-导读/（3 件） | W1406 | §8 修法指引改默认双窗档 |
+| docs/11-方案报告/（1 件） | W1406 | stats 纪元面 |
+| scripts/（4 件） | W1406 | 默认档改双窗（plan_to_windows 段数+字节取严） |
+| scripts/output/（9 件） | W1406 | 本批新增 |
+| scripts/utils/（1 件） | W1406 | SEG_WINDOW/SEG_WINDOW_BYTES_FLOOR 下沉（单一事 |
+| site/（3 件） | W1406 | 页脚版本面 |
+| site/data/（2 件） | W1406 | 页脚版本面 |
+| tests/unit/（3 件） | W1406 | 新增 6 例双窗判据 |
+| CHANGELOG.md | W1406 | 级联·现役段 |
+| HANDOVER.md | W1406 | 级联 + 进度面 |
+| TODOS.md | W1406 | 删 T7（判据满足） |
+| pytest.ini | W1406 | stats 纪元面 |
+| README.md | W1406 | 版本面级联 |
+| STRUCTURE.md | W1406 | 版本面级联 |
+| AGENTS.md | W1406 | 版本面级联（脚注轮换） |
+| CITATION.cff | W1406 | 版本面级联 |
+
 ## W1405 计划方案探针口径根修批（2026-12-03）
 
 | 文件 | W | 说明 |

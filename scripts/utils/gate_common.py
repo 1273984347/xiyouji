@@ -90,6 +90,14 @@ INLINED_STYLE_RE = re.compile(
 MAX_DOC_BYTES = 262144
 #: 台账正本数据行窗口（W1119 立·W1315 自 batch_closeout 下沉）
 LEDGER_WINDOW = 60
+#: 段数窗推导粒度：每段设计上限 4KB（W1340 立·W1406 自 check_doc_size_budget 下沉）
+#: 成因：段数窗只在门禁侧持有 ⇒ archive_segments 默认走体积档，段数先于字节触窗时
+#: 归档工具仍报「体积未超阈值·无段可迁」⇒ 只能手工 `--keep` 绕过（W1405 实证）。
+#: 下沉后门禁与归档工具同源：任一窗触线，归档侧都能自动腾窗。
+SEG_WINDOW_BYTES_FLOOR = 4096
+#: 正本段数窗 = 体积窗 ÷ 每段设计上限（W1340 立·W1406 下沉；64 段 < 体积窗可容段数，
+#: 故段数窗先于字节窗生效，恢复「条数爆炸」维度的保护）
+SEG_WINDOW = MAX_DOC_BYTES // SEG_WINDOW_BYTES_FLOOR
 #: 台账正本相对路径（W1315 自 preflight_check 下沉）
 LEDGER_REL = os.path.join("docs", "00-导读", "W批次编号对账表.md")
 #: 台账滚动归档相对路径（窗口迁出行的容器·W968 建·W1315 下沉）
@@ -468,6 +476,8 @@ __all__ = [
     "MAX_DOC_BYTES",
     "ROOT",
     "SCRIPTS_DIR",
+    "SEG_WINDOW",
+    "SEG_WINDOW_BYTES_FLOOR",
     "STYLE_BLOCK_RE",
     "UTILS_DIR",
     "SelfTestTally",

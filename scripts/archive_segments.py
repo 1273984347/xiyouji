@@ -21,9 +21,14 @@ W921 的搬段脚本（三道守恒断言）跑完即弃 ⇒ 同样的搬家每�
 行尾：经 batch_cascade.load 读入（混行尾 fail-closed），按原文件行尾写回。
 
 用法：
-  py -3 scripts/archive_segments.py --dry-run                 # 两面都演练
+  py -3 scripts/archive_segments.py --dry-run                 # 两面都演练（默认双窗档）
   py -3 scripts/archive_segments.py --apply                   # 两面都落盘
-  py -3 scripts/archive_segments.py --target changelog --keep 109 --apply
+  py -3 scripts/archive_segments.py --target changelog --keep 64 --apply   # 纯段数档（显式覆盖）
+
+默认档（W1406 起）= **双窗**：段数窗 `utils/gate_common.SEG_WINDOW`（= 字节窗 ÷ 4KB = 64 段）
+与字节窗 `MAX_DOC_BYTES`（--headroom 留水位）**先到者为准**。原默认只认字节窗 ⇒ 段数先触线时
+本工具报「体积未超阈值·无段可迁」而第 74 槽门禁判红 ⇒ 只能手工 `--keep` 绕过（W1405 实证）。
+显式 `--keep` 仍是纯段数档（不改调用方语义，batch_cascade 回窗走此路）。
 退出码：0 成功；1 断言失败（零落盘）。
 """
 from __future__ import annotations
@@ -229,6 +234,25 @@ def plan_by_size(src_text, re_seg, max_bytes, chunk):
     return cut, moved_ws
 
 
+def plan_to_windows(src_text, re_seg, keep_window, budget, chunk=50):
+    """双窗规划（W1406）：段数窗与字节窗「**先到者为准**」——取两者中更严的迁出点。
+
+    成因：门禁侧是双阈值（段数 ≤ SEG_WINDOW 且 字节 ≤ MAX_DOC_BYTES），而本工具原默认只走
+    字节档 ⇒ 段数先触线时这里报「无段可迁」、门禁判红 ⇒ 只能靠人记得手工 `--keep`
+    （W1405 实证：CHANGELOG 65 段 / 207KB，字节远未超线）。判据同源后，「超窗即被点名 +
+    点名即有工具」的闭环才真正成立。
+
+    返回 (cut, moved_ws)；cut=None 表示两窗皆未触线。迁出块取两者中更靠前者（迁得更多），
+    moved_ws 直接复用各自规划的列表 ⇒ 与 move() 的 A1/A4 断言同源。
+    """
+    cut_seg, moved_seg = plan(src_text, re_seg, keep_window)
+    cut_vol, moved_vol = plan_by_size(src_text, re_seg, budget, chunk)
+    cands = [(c, m) for c, m in ((cut_seg, moved_seg), (cut_vol, moved_vol)) if c is not None]
+    if not cands:
+        return None, []
+    return min(cands, key=lambda cm: cm[0])
+
+
 def plan_to_boundary(src_text, re_seg, boundary):
     """迁出所有 W 号 <= boundary 的段（两面按同一 W 号边界对齐用·W1119）。"""
     hits = [(_wnum(m), m.start()) for m in re_seg.finditer(src_text)]
@@ -322,17 +346,19 @@ def _a3_ok(new_src, src_text, cut, tail):
 
 
 def _plan_for_face(s, re_seg, keep, max_bytes, chunk, boundary, align_min):
-    """单面迁出计划的**唯一分流点**（优先级：对齐 > 边界 > 体积 > 段数）。
+    """单面迁出计划的**唯一分流点**（优先级：对齐 > 边界 > 双窗 > 段数）。
 
     W1308：move() 原内联四路 if/elif ⇒ 分支数 17 > 16（ruff 结构档）⇒ 抽出本函数
     （分流单一事实源·move() 只负责落盘与守恒断言）。
+    W1406：字节档不再单打一——同时按段数窗取更严者（keep=None 时 = gate_common.SEG_WINDOW）。
     """
     if align_min is not None:
         return plan_align_below(s, re_seg, align_min)
     if boundary is not None:
         return plan_to_boundary(s, re_seg, boundary)
     if max_bytes is not None:
-        return plan_by_size(s, re_seg, max_bytes, chunk)
+        keep_window = gc.SEG_WINDOW if keep is None else keep
+        return plan_to_windows(s, re_seg, keep_window, max_bytes, chunk)
     return plan(s, re_seg, keep)
 
 
@@ -392,7 +418,8 @@ def move(target, keep, apply, batch_tag, max_bytes=None, chunk=50, boundary=None
         # W1014：未超窗 → 无段可迁（正常状态·非失败）——原实现断言失败致级联回窗误报 FAIL
         n_seg = len(re_seg.findall(s))
         if keep is None:
-            print("[SKIP] %s 段数 %d·体积未超阈值·无段可迁" % (src_rel, n_seg))
+            print("[SKIP] %s 段数 %d ≤ 段数窗 %d·体积未超阈值·无段可迁"
+                  % (src_rel, n_seg, gc.SEG_WINDOW))
         else:
             print("[SKIP] %s 段数 %d ≤ keep %d——未超窗·无段可迁" % (src_rel, n_seg, keep))
         return {"moved_ws": [], "writes": [], "record": None}
@@ -496,10 +523,10 @@ def move(target, keep, apply, batch_tag, max_bytes=None, chunk=50, boundary=None
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="治理文档版段滚动归档（W960·W1340 起默认体积档）")
+    ap = argparse.ArgumentParser(description="治理文档版段滚动归档（W960·默认双窗档：段数窗 + 字节窗先到者为准）")
     ap.add_argument("--target", choices=["changelog", "file-index", "both"], default="both")
     ap.add_argument("--keep", type=int, default=None,
-                    help="段数档：正本保留段数（仅显式指定时生效；不给则默认体积档）")
+                    help="段数档：正本保留段数（显式给定时为纯段数档；不给则默认双窗档）")
     ap.add_argument("--max-bytes", type=int, default=None,
                     help="正本体积硬上限（字节）·默认 %d（utils/gate_common.MAX_DOC_BYTES）" % gc.MAX_DOC_BYTES)
     ap.add_argument("--headroom", type=int, default=8192,
@@ -512,7 +539,9 @@ def main() -> int:
     args = ap.parse_args()
     if not (args.apply or args.dry_run):
         ap.error("必须指定 --dry-run 或 --apply")
-    # W1340（P0-1）：默认走**体积档**——原默认 --keep 109 是段数档，与真实约束（字节窗）错位。
+    # W1340（P0-1）：原默认 --keep 109 是段数档，与真实约束（字节窗）错位 ⇒ 改默认字节档。
+    # W1406（P0 根修）：默认档再升为**双窗**——字节档分支内由 plan_to_windows 同时受
+    # 段数窗（gate_common.SEG_WINDOW）约束，段数先触线也能自动腾窗（不再靠手工 --keep）。
     if args.keep is None and args.max_bytes is None:
         args.max_bytes = gc.MAX_DOC_BYTES
     budget = None
@@ -525,13 +554,16 @@ def main() -> int:
     results = {}
     if budget is not None:
         ws_all = {t: _face_ws(t) for t in faces}
-        vol_plans = {}
+        keep_window = gc.SEG_WINDOW if args.keep is None else args.keep
+        plans = {}
         for t in faces:
             s, _nl = bc.load(TARGETS[t]["src"])
-            vol_plans[t] = plan_by_size(s, TARGETS[t]["re_seg"], budget, args.chunk)
+            # W1406：双窗规划（段数窗 + 字节窗取更严者）——原只按字节 ⇒ 段数先触线时
+            # 本步判定「无段可迁」而门禁判红（W1405 手工 --keep 绕过实证）
+            plans[t] = plan_to_windows(s, TARGETS[t]["re_seg"], keep_window, budget, args.chunk)
         after = {}
         for t in faces:
-            mv = vol_plans[t][1]
+            mv = plans[t][1]
             after[t] = _min_after(ws_all[t], mv) if mv else min(ws_all[t])
         target = max(after.values())
         for t in faces:
@@ -547,6 +579,10 @@ def main() -> int:
                 "%s 按 target=W%d 迁出后体积 %d 仍超水位 %d（硬上限 %d - 水位 %d）——"
                 "须提高对齐下界或压缩登记面"
                 % (t, target, size, budget, args.max_bytes, args.headroom))
+            segs_kept = len(TARGETS[t]["re_seg"].findall(s[:cut] if cut is not None else s))
+            assert segs_kept <= keep_window, (
+                "%s 按 target=W%d 迁出后仍有 %d 段 > 段数窗 %d——双窗未同时达标"
+                "（对齐下界不足·先修规划）" % (t, target, segs_kept, keep_window))
         print("[ALIGN] 两面同下界 W%d（正本均保留 W 号 >= %d）" % (final[faces[0]], final[faces[0]]))
     else:
         for t in faces:

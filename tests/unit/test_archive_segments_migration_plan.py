@@ -111,3 +111,61 @@ def test_repo_faces_align_and_keep_floor():
         assert len(A.TARGETS[t]["re_seg"].findall(kept)) >= 20
         assert len(kept.encode("utf-8")) <= MAX_DOC_BYTES
     assert len(set(finals.values())) == 1
+
+
+# ---- W1406：归档工具默认档与第 74 槽段数窗同源（双窗「先到者为准」）----
+# 病根：门禁是双阈值（段数 ≤ SEG_WINDOW 且 字节 ≤ MAX_DOC_BYTES），而归档工具默认只认字节
+# ⇒ 段数先触线时工具报「无段可迁」、门禁判红 ⇒ 只能手工 --keep 绕过（W1405 实证）。
+# 下列用例钉住「未手工传 --keep 时，工具判定与门禁判定一致」。
+
+
+def _fi_text(n, body="x" * 200):
+    """合成 file-index 正本：n 段降序（W 号 1400+n … 1401）。"""
+    return "".join("## W%d 标题\n\n%s\n\n" % (w, body) for w in range(1400 + n, 1400, -1))
+
+
+def test_dual_window_migrates_on_segment_window_only():
+    """65 段 / 字节远未超线 ⇒ 仍须迁 1 段（原体积档在此报「无段可迁」）。"""
+    text = _fi_text(65)
+    assert len(text.encode("utf-8")) < MAX_DOC_BYTES
+    cut, moved = A.plan_to_windows(text, A.RE_FI_SEG, A.gc.SEG_WINDOW, MAX_DOC_BYTES)
+    assert cut is not None and len(moved) == 1
+
+
+def test_dual_window_quiet_within_both_windows():
+    """两窗皆未触线 ⇒ 无段可迁（不得因双窗改造而过度归档）。"""
+    text = _fi_text(A.gc.SEG_WINDOW - 1)
+    assert A.plan_to_windows(text, A.RE_FI_SEG, A.gc.SEG_WINDOW, MAX_DOC_BYTES) == (None, [])
+
+
+def test_dual_window_byte_window_still_binds():
+    """段数未超窗但单段巨胖 ⇒ 字节窗仍生效，且迁出量与 plan_by_size 完全一致。"""
+    text = _fi_text(63, body="x" * 5000)
+    budget = len(text.encode("utf-8")) - 12000
+    cut, moved = A.plan_to_windows(text, A.RE_FI_SEG, A.gc.SEG_WINDOW, budget)
+    cut_vol, moved_vol = A.plan_by_size(text, A.RE_FI_SEG, budget, 50)
+    assert moved and (cut, moved) == (cut_vol, moved_vol)
+
+
+def test_plan_for_face_default_is_dual_window():
+    """_plan_for_face(keep=None, max_bytes=MAX) = 工具默认档 ⇒ 段数超窗即迁。"""
+    text = _fi_text(65)
+    cut, moved = A._plan_for_face(text, A.RE_FI_SEG, None, MAX_DOC_BYTES, 50, None, None)
+    assert cut is not None and len(moved) == 1
+
+
+def test_gate_and_tool_share_segment_window():
+    """口径同源：第 74 槽段数窗 == 归档工具引用值 == gate_common 单一常量。"""
+    import check_doc_size_budget as D
+
+    assert D.SEG_WINDOW == A.gc.SEG_WINDOW
+    assert D.SEG_WINDOW_BYTES_FLOOR == A.gc.SEG_WINDOW_BYTES_FLOOR
+
+
+def test_dual_window_result_passes_gate_segment_count():
+    """工具迁出后，用门禁自己的计数器复核 ⇒ 段数必 ≤ 窗（闭环判据，非自说自话）。"""
+    import check_doc_size_budget as D
+
+    text = _fi_text(65)
+    cut, _moved = A.plan_to_windows(text, A.RE_FI_SEG, A.gc.SEG_WINDOW, MAX_DOC_BYTES)
+    assert D.count_segments(text[:cut], "file-index") <= D.SEG_WINDOW

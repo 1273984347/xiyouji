@@ -60,8 +60,12 @@ RE_HANDOVER_BLOCK = re.compile(r"^- \*\*(?:v[\d.]+ )?W\d+[^*]*\*+：", re.M)
 #   SEG_WINDOW = 262144 ÷ 4096 = 64 段
 # 该值 < 体积窗可容纳的段数（按当前段均 ≈69 段）⇒ 段数窗**先于**体积窗生效，
 # 恢复「条数爆炸」维度的保护；同时给体积窗留出约 25KB 水位。
-SEG_WINDOW_BYTES_FLOOR = 4096
-SEG_WINDOW = MAX_DOC_BYTES // SEG_WINDOW_BYTES_FLOOR
+#
+# W1406（P2 根修）：推导式下沉到 utils/gate_common（与 archive_segments 同源）——
+# 原实现只在本门禁持有 ⇒ 归档工具默认体积档看不到段数窗 ⇒ 段数先触线时「无段可迁」
+# 而门禁判红（W1405 手工 --keep 绕过实证）。此处保留同名再导出（单测按本模块取用）。
+SEG_WINDOW_BYTES_FLOOR = _gc.SEG_WINDOW_BYTES_FLOOR
+SEG_WINDOW = _gc.SEG_WINDOW
 assert SEG_WINDOW * SEG_WINDOW_BYTES_FLOOR <= MAX_DOC_BYTES, "段数窗与体积窗推导关系被破坏"
 
 WINDOWS = {

@@ -15,7 +15,7 @@
 | 台账认领 / 收官回填 | `ledger_backfill.py` | `--append-claim --w N --desc … --session …` / `--w N --from-git`（git 反填 hash） |
 | 收官级联（版本面十面统一落盘） | `batch_cascade.py` | `--spec output/_wNNN_spec.json --apply`（spec 由各批 tmpe 构建器生成；**禁手写版本面**——C7 契约门禁会拦） |
 | 收官自检（段状态 vs git 事实） | `ledger_close_check.py` | 现役段 0 未收官 = 收官干净 |
-| CHANGELOG / file-index 超窗回窗 | `archive_segments.py --apply` | 判据=体积窗 C1/C2（110 段）；级联收官 [SIZE] 提示位会点名 |
+| CHANGELOG / file-index 超窗回窗 | `archive_segments.py --apply` | 判据=双窗 C1/C2（64 段）+ C8（262144 B）·先到者为准（W1406 归档侧与门禁同源）；级联收官 [SIZE] 提示位会点名 |
 | 台账对账表超窗修剪 | `archive_ledger_rows.py --apply` | 判据=C3（60 行）；号序切分·守恒五道 |
 | **归档件超 1MB 二级归档** | `archive_tier2.py --file changelog\|file-index --apply` | 判据=§11.2 1MB 线（check_archive_health T1·W994 实测双破线首跑回线）；守恒五道 |
 | 归档区健康体检（体积/台账对账/冷存储警告） | `check_archive_health.py` | 报告型（`--strict` 门禁候选）；级联收官 [ARCHIVE] 提示位 |
