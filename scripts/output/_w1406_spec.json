@@ -13,6 +13,8 @@
     "| scripts/utils/gate_common.py | W1406 | SEG_WINDOW/SEG_WINDOW_BYTES_FLOOR 下沉（单一事实源） |",
     "| scripts/check_doc_size_budget.py | W1406 | 段数窗改同名再导出（不再本地推导） |",
     "| tests/unit/test_archive_segments_migration_plan.py | W1406 | 新增 6 例双窗判据 |",
+    "| scripts/ledger_backfill.py | W1406 | touches 回填写穿边界根修（剥边界再定位） |",
+    "| tests/unit/test_ledger_first_hash.py | W1406 | 新增「回填后格数不变」回归例 |",
     "| scripts/README.md | W1406 | 回窗修法口径改双窗 |",
     "| docs/00-导读/文档规范.md | W1406 | §8 修法指引改默认双窗档 |",
     "| CHANGELOG.md | W1406 | 级联·现役段 |",

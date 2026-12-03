@@ -93,6 +93,11 @@ def fingerprint(text: str) -> str:
 def locate_cells(cells: list[str]) -> dict[str, int]:
     """按**内容锚点**定位各列下标（标准 7 列行与 8 列行皆成立·W1121）。
 
+    **入参契约（W1406 补明）**：cells 必须是**去首尾边界**的实格表
+    （即 `[c.strip() for c in line.strip().strip("|").split("|")]`），与
+    `gate_common.parse_ledger` 同口径；若传 `line.split("|")`（含首尾空串），
+    末格下标会落在尾部空串上，回填 touches 时静默把行写多一格（W1406 实证）。
+
     病根（2026-11-04 实测）：原实现按「从右起固定偏移」定位（touches=n-2 ·
     session=n-3 · status=n-4 · cascade=n-5 · hash=n-6），并用「右起首个状态形态格」
     修正 status——但该修正循环的左边界写死为 5（range(n-2, 5, -1) **不含 5**）
@@ -206,7 +211,15 @@ def cmd_backfill(args, path: str, commit_index=None) -> int:
         return 1
     line = lines[idx]
     old_fp = fingerprint(line)
-    cells = line.split("|")
+    # W1406 根修：locate_cells 的契约是**去边界**的单元格表（单测与 gate_common.parse_ledger
+    # 同口径），而本处原传 `line.split("|")`（含首尾边界空串）⇒ n-1 落在**尾部空串**上，
+    # 写 touches 时把值追加成「第 10 格」（W1406 实证：W1406 行 9 格 → 11 个 split 段，
+    # touches 写到下标 10 的边界位 ⇒ 行多出一格）。修法：先剥边界再定位，回写统一单空格形态。
+    parts = line.split("|")
+    if not parts or parts[0].strip() or parts[-1].strip():
+        print("FAIL  台账行首尾缺「|」边界（结构异常）·W%03d" % args.w)
+        return 1
+    cells = [c.strip() for c in parts[1:-1]]
     try:
         loc = locate_cells(cells)
     except ValueError as exc:
@@ -254,10 +267,12 @@ def cmd_backfill(args, path: str, commit_index=None) -> int:
 
     new_cells = list(cells)
     for name, i, val in changes:
-        old_val = new_cells[i].strip()
-        new_cells[i] = " %s " % val.strip()
-        print("  · %-8s : 「%s」→「%s」" % (name, old_val, val.strip()))
-    new_line = "|".join(new_cells)
+        old_val = new_cells[i]
+        new_cells[i] = val.strip()
+        print("  · %-8s : 「%s」→「%s」" % (name, old_val, new_cells[i]))
+    # W1406：回写统一「| a | b |」单空格形态（cells 已去边界）——原实现保留 split 的空串
+    # 边界再 "|".join，任何越界下标都会静默多出一格。
+    new_line = "| " + " | ".join(new_cells) + " |"
     new_fp = fingerprint(new_line)
 
     if args.dry_run:

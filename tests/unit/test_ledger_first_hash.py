@@ -117,6 +117,30 @@ def test_append_claim_row_is_parseable(tmp_path):
     assert cells[loc["touches"]] == "f1.py · f2.md"
 
 
+def test_backfill_touches_keeps_cell_count(tmp_path):
+    """W1406 回归：cmd_backfill 回填 touches 不得把行写多一格。
+
+    病根：cmd_backfill 原把 `line.split("|")`（含首尾边界空串）传给 locate_cells
+    ⇒ 「touches=末格」落在尾部空串上 ⇒ 写入时把值追加成第 10 格（W1406 实证：
+    W1406 认领行被写成 10 格，touches 列位整体漂移）。
+    """
+    p = tmp_path / "ledger.md"
+    p.write_text(
+        "| W# | 主题 | 关联 commit | CHANGELOG 版段 | 状态 | 认领会话 | touches | 本会话 | 文件 |\n"
+        "| W900 | x | aaa1111 | bbb2222 | **在途**（认领） | s | — | 本会话（W900） | — |\n",
+        encoding="utf-8")
+    ns = argparse.Namespace(w=900, hash=None, cascade=None, status=None,
+                            touches="f1.py · f2.md", from_git=False,
+                            expect=None, verify=None, dry_run=False)
+    assert ledger_backfill.cmd_backfill(ns, str(p)) == 0
+    row = [ln for ln in ledger_backfill.read_ledger(str(p)) if ln.startswith("| W900 ")][0]
+    cells = [c.strip() for c in row.strip().strip("|").split("|")]
+    assert len(cells) == 9, "回填后格数不得变化（实得 %d 格）" % len(cells)
+    loc = ledger_backfill.locate_cells(cells)
+    assert cells[loc["touches"]] == "f1.py · f2.md"
+    assert cells[loc["status"]].replace("*", "").startswith("在途")
+
+
 def test_append_claim_rejects_bare_pipe(tmp_path):
     """D3 防线：单元格内裸竖线会致列错位（E-253 同族）⇒ 写入前必须 fail-closed。"""
     p = tmp_path / "ledger.md"
