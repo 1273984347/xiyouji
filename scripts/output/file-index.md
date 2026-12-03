@@ -1,3 +1,26 @@
+## W1407 计划方案存量债清偿批（2026-12-04）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1407 | 版本面级联 |
+| archive/docs/（6 件） | W1407 | 回窗（台账迁出） |
+| docs/00-导读/（2 件） | W1407 | 认领登记 + 回窗 |
+| docs/11-方案报告/（12 件） | W1407 | 补执行摘要 |
+| docs/agent/（1 件） | W1407 | 第 48 槽补记两处口径根修 |
+| scripts/（2 件） | W1407 | C28 等价写法 + §12 记录类判据适用范围（C28 哨兵） |
+| scripts/output/（16 件） | W1407 | 本批新增 |
+| site/（3 件） | W1407 | 页脚版本面 |
+| site/data/（2 件） | W1407 | 页脚版本面 |
+| tests/unit/（3 件） | W1407 | 新增 3 例判据机器判据 |
+| CHANGELOG.md | W1407 | 级联·现役段 |
+| HANDOVER.md | W1407 | 级联 + 进度面 |
+| TODOS.md | W1407 | 删 T8（判据满足） |
+| pytest.ini | W1407 | stats 纪元面 |
+| README.md | W1407 | 版本面级联 |
+| STRUCTURE.md | W1407 | 版本面级联 |
+| AGENTS.md | W1407 | 版本面级联（脚注轮换） |
+| CITATION.cff | W1407 | 版本面级联 |
+
 ## W1406 归档工具与段数窗同源批（2026-12-04）
 
 | 文件 | W | 说明 |
@@ -1038,23 +1061,5 @@
 | archive/docs/（1 件） | W1344 | 台账行窗归档（迁出 W1284-W1285） |
 | README.md / STRUCTURE.md / docs-00-导读/ | W1344 | 当前批次行升版 + 台账认领行 |
 | CITATION.cff / .github/workflows/README.md | W1344 | 版本与里程碑区间行升版 |
-
-## W1343 雷达 P0 四页改造：单选实体雷达 + 全量排序点图（2026-11-28）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| site/data/（4 件） | W1343 | 雷达改单选实体 + 均值降序点图联动（monster-female 17 / underworld 16 / capability 15 / hierarchy 14 系列 ⇒ 1） |
-| scripts/output/radar-family-baseline.txt | W1343 | 四页出基线（27 → 23 页·改造后受 R5 约束） |
-| scripts/output/（1 件） | W1343 | 本批 spec |
-| CHANGELOG.md | W1343 | 新增 W1343 段 + 编号规则上限同步 + 段窗归档（迁出 W1279-W1283） |
-| HANDOVER.md | W1343 | HEAD + 进度段 + 最后更新行（概要块滚动：W1337 块淘汰） |
-| archive/docs/（3 件） | W1343 | 段窗归档目标（CHANGELOG 5 段 / file-index 4 段）+ 迁移台账 |
-| scripts/output/（4 件） | W1343 | 第 80/82 槽探针报告与缓存刷新 + 图例渲染档案 |
-| site/（1 件） | W1343 | dukou 页脚链前插 W1343（生成器产出） |
-| README.md | W1343 | 当前批次行升版 |
-| STRUCTURE.md | W1343 | 当前批次行升版 |
-| docs/00-导读/（2 件） | W1343 | 项目说明批次行升版 + 台账认领行 |
-| CITATION.cff | W1343 | 版本字段升版 |
-| .github/workflows/README.md | W1343 | 头部版本与里程碑区间行升版 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

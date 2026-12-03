@@ -104,6 +104,17 @@ PENDING_EQUIV = ['待确认事项', '待验证', '待用户', '待批准', '待�
 # 「执行摘要」的等效形式（计划件多用「0. 任务背景（读者无需回看会话即可理解）」承担同一职能）
 SUMMARY_EQUIV = ['执行摘要', '任务背景', '本批针对', '一页速览', '速览', '摘要', '核心判定']
 
+# W1407（存量债清偿·判据侧）：
+# ① §12「风险与偏差记录」是**双要素内容**，仓内合规写法多样（偏差留档 / 风险与备选 /
+#    风险与回退 + 偏差登记）——原判据只认字面「风险与偏差」⇒ 实质合规被判硬缺（实测 3 项）。
+RISK_DEV_EQUIV = ['风险与偏差', '偏差留档', '风险与备选', '风险与回退', '偏差登记', '偏差记录']
+# ② §7/§12 的记录实体系「已结批报告」的追溯要求：历史报告未设 §12 交付物章时，逐项判硬缺
+#    既不可补写（事后编造记录）也不反映真实缺口 ⇒ 这些判据**收窄为「声明了交付物章才适用」**，
+#    而**章存在性由 C28 单独哨兵**（缺章仍判 1 项不符合，缺口不会被 N/A 吞掉）。
+SECTION12_MARKERS = ['最终交付物', '交付清单', '风险与偏差', '偏差记录', '偏差留档',
+                     '风险与回退', '风险与备选']
+SECTION12_SCOPED = {'C24', 'C25', 'C26', 'C29', 'C31'}
+
 NUM_PREFIXES = ['G-', 'AC-', 'ASM-', 'ST-', 'D-', 'R-', 'V-', 'E-', 'P-', 'A-', 'WF-', 'SC-', 'PRE-']
 
 BANNED = ['大概', '可能', '较好', '差不多', '尽快', '尽量', '合理', '适当', '优化一下', '详细', '及时']
@@ -150,6 +161,17 @@ def banned_hits(lines):
                 out[w] += ln.count(w)
                 ctx.append((i, w, ln.strip()[:110]))
     return ({w: n for w, n in out.items() if n}, ctx)
+
+
+def has_section12(lines):
+    """§12 交付物章是否存在（W1407）：标题或正文命中任一交付物标记即为「已声明」。
+
+    只作 SECTION12_SCOPED 的适用范围闸；章缺失的硬失格由 C28 哨兵判据负责。
+    """
+    for ln in lines:
+        if any(m in ln for m in SECTION12_MARKERS):
+            return True
+    return False
 
 
 def detect_kind(text, name):
@@ -220,6 +242,23 @@ def judge(text, name='<text>'):
                 'verdict': '符合' if not miss else '部分符合',
                 'note': '等价形式命中：%s / %s' % ('、'.join(concl) or '无', '、'.join(pend) or '无'),
             }
+            continue
+        if cid == 'C28':
+            # W1407：等价形式（偏差留档/风险与备选/风险与回退/偏差登记 皆为同一交付物的合规写法）；
+            # 同时作为 §12 章存在性的**哨兵判据**——缺章时这里必判不符合，缺口不被 N/A 吞掉。
+            hit = [t for t in RISK_DEV_EQUIV if hit_any(lines, t)]
+            out[cid] = {
+                'src': src, 'desc': desc,
+                'present': 1 if hit else 0, 'need': 1,
+                'missing': [] if hit else ['风险与偏差'],
+                'verdict': '符合' if hit else '不符合',
+                'note': '等价形式命中：%s' % ('、'.join(hit) or '无'),
+            }
+            continue
+        if cid in SECTION12_SCOPED and kind != 'PLAN' and not has_section12(lines):
+            out[cid] = {'src': src, 'desc': desc, 'present': None, 'need': len(tokens),
+                        'missing': [], 'verdict': 'N/A',
+                        'note': '未声明 §12 交付物章（历史报告·范围收窄 W1407·章存在性由 C28 哨兵）'}
             continue
         missing = [t for t in tokens if not hit_any(lines, t)]
         out[cid] = {

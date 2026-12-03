@@ -214,3 +214,4 @@
 + W1404 batch_closeout 新增 sync 步：链后补位接链 gate 之前 + AGENTS W1403 脚注计数订正·无 workflow 结构改动）。
 + W1405 计划方案探针 plan_template_review 两处口径缺陷根修：缺口表混入 N/A、配对表硬编码·无 workflow 结构改动）。
 + W1406 archive_segments 默认档改双窗：段数窗与字节窗先到者为准，SEG_WINDOW 下沉 gate_common，消除手工 --keep 绕过·无 workflow 结构改动）。
++ W1407 计划方案存量硬不符合清零：判据等价形式与适用范围两处根修 + 结构件与记录实体补写·无 workflow 结构改动）。

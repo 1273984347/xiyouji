@@ -177,7 +177,6 @@
 
 
 
-| W1347 | P3 标题结论化：82 个分析页 title/og:title/h1 改结论式 + 页脚标签回取专题名·对抗审查已派发 | 031124f96 | —（待回填） | **已收官**（031124f96·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1347） | site/data/*.html |
 | W1348 | 对抗审查 P0 修复：注释内 title 污染页脚标签 + title 消费者收口 | 9ffd6a0ec | —（待回填） | **已收官**（9ffd6a0ec·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1348） | scripts/w1327_related_links.py,site/static/js/recent.js,site/static/js/chart-a11y.js,scripts/gen_sitemap.py |
 | W1349 | h1 唯一性修复：两页正文重复 h1 删除 + 全站 h1 单例判据 | 6cbfaed98 | —（待回填） | **已收官**（6cbfaed98·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1349） | site/data/character-semantic-network.html,site/data/theological-intervention-network.html,tests/unit/test_page_h1_unique.py |
 | W1350 | EN 雷达族收口：27 页对齐 ZH 形态 + R5 判据扩面至 EN | 784eb155d | —（待回填） | **已收官**（784eb155d·git 反填·共 3 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1350） | site/en/*.html,scripts/check_chart_data.py |
@@ -237,3 +236,4 @@
 | W1404 | 补位接链与脚注订正：batch_closeout 新增 sync 步（chain_sync 进链·gate 前）+ AGENTS W1403 脚注计数订正 | 18854674a | —（待回填） | **已收官**（18854674a·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | scripts/batch_closeout.py · AGENTS.md | 本会话（W1404） | scripts/batch_closeout.py · tests/unit/test_w1102_batch_closeout.py · AGENTS.md · docs/10-方法论沉淀/批次交付流水线.md |
 | W1405 | 计划方案探针口径根修：缺口表滤 N/A（C12 虚增 103 次成因）+ 配对表硬编码改动态 derive_pairs + 汇总块 | 391259f17 | —（待回填） | **已收官**（391259f17·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | scripts/plan_template_review.py · CHANGELOG.md · HANDOVER.md | 本会话（W1405） | scripts/plan_template_review.py · scripts/output/_w1405_spec.json · CHANGELOG.md · HANDOVER.md · archive/docs/CHANGELOG-ARCHIVE.md |
 | W1406 | 归档工具与第 74 槽段数窗同源：archive_segments 默认档改双窗（段数+字节），消除手工 --keep 绕过 | 9f077e3cd | —（待回填） | **已收官**（9f077e3cd·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1406） | scripts/archive_segments.py · scripts/check_doc_size_budget.py · scripts/utils/gate_common.py · tests/unit/test_archive_segments_migration_plan.py · scripts/README.md · docs/00-导读/文档规范.md |
+| W1407 | 计划方案存量债清偿：判据等价形式补全 + 缺失结构件补写（目录/摘要/附录/自评章） | —（待回填） | —（待回填） | 在途（认领·未收官） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1407） | — |
