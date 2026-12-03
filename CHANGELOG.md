@@ -7,7 +7,7 @@
 > - **修法（判据通用化，非豁免）**：① `scripts/tracked_files.py`：跳过表拆为「固定跳过」+「仓库自用点号目录白名单」，其余点号目录一律跳过——换宿主导无需改代码，且不再出现品牌字面量；② `scripts/chain_sync.py`：新增 `_is_host_state()`，脏件判定面排除顶层点号目录（与 `check_no_brand_refs.py` 的 W1235 收窄同一 doctrine：判据只看仓库内容面）；③ **回退** W1406 的 `.gitignore` 两行（改由工具层识别，不再需要忽略项）；④ W1406 spec 对应行改写为不含字面量的形态并注明回退。
 > - **判据**：`check_no_brand_refs.py` 全仓扫描 **0 命中**（扫描 6805 个已跟踪文件·含 archive/）、`--self-test` **63/63**；新增 3 例单测（`_is_host_state` 语义 / `dirty_paths` 过滤宿主目录 / `_skip_dir` 通用点号规则），两文件 17 passed；ruff 0 error。
 > - **影响面**：Security 作业恢复绿；`chain_sync` 不再把宿主会话目录报成「越界脏件」（W1407 期间需手工规避的那一类噪声）；仓库内容面零品牌字面量。
-> - **状态**：已落地（认领 W1408·待提交）。
+> - **状态**：已收官（c6e62a2e6·2026-12-04；pre-commit 全量门禁绿：verify 90 段自洽 / pytest 2157 passed 4 skipped / guardrails PASS；品牌守卫 0 命中·self-test 63/63；台账已回填）。
 > - **文件**：scripts/tracked_files.py、scripts/chain_sync.py、.gitignore、tests/unit/test_chain_sync.py、tests/unit/test_tracked_files.py、scripts/output/_w1406_spec.json
 
 ### W1407（2026-12-04）：计划方案存量债清偿批
