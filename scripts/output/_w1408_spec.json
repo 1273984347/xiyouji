@@ -10,6 +10,9 @@
   "agents_note": "2026-12-04（W1408）Security 品牌守卫复红根修：宿主点号目录改由工具层通用规则识别，仓库内容面回零命中。",
   "file_index_rows": [
     "| scripts/tracked_files.py | W1408 | 跳过表改「固定 + 点号白名单」通用规则（去品牌字面量） |",
+    "| tests/unit/test_ci_sim.py | W1408 | 新增 1 例清洁判据（宿主目录不判红） |",
+    "| scripts/ci_sim.py | W1408 | 清洁树判据排除宿主运行态目录 |",
+    "| scripts/utils/gate_common.py | W1408 | 新增 is_host_state_path 单一事实源 |",
     "| scripts/chain_sync.py | W1408 | 脏件面排除宿主点号目录（_is_host_state） |",
     "| .gitignore | W1408 | 回退 W1406 的宿主目录忽略行 |",
     "| tests/unit/test_chain_sync.py | W1408 | 新增 2 例宿主目录判据 |",

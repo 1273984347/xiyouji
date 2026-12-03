@@ -103,6 +103,23 @@ LEDGER_REL = os.path.join("docs", "00-导读", "W批次编号对账表.md")
 #: 台账滚动归档相对路径（窗口迁出行的容器·W968 建·W1315 下沉）
 ARCHIVE_LEDGER_REL = os.path.join("archive", "docs", "W批次编号对账表-ARCHIVE.md")
 
+#: 仓库真实使用的**点号前缀**目录（必须参与扫描/判定；其余点号目录＝宿主/工具运行态）
+#: W1408（Security 品牌守卫复红根修）：宿主运行态目录名不得写进仓库内容（品牌字面量守卫
+#: 会判红），且换宿主就要改代码 ⇒ 判据改为通用规则：点号前缀 + 白名单。
+#: 消费方：chain_sync（越界脏件面）、ci_sim（主工作树干净判据）、tracked_files（磁盘降级扫描）。
+HOST_DOT_DIRS_KEEP = {".github", ".githooks"}
+
+
+def is_host_state_path(path):
+    """该相对路径是否落在「宿主/工具运行态」的顶层点号目录内（W1408·单一事实源）。
+
+    用于把宿主会话目录（含本地记忆缓存）从「本批脏件 / 越界件 / 清洁树判据」中排除：
+    这类目录名字由宿主产品决定、不入仓、删了下次会话即重建，纳入判定只会产出
+    「告警了也做不了」的噪声，并迫使仓库内容写出被禁品牌字面量（W1408 实证）。
+    """
+    first = str(path).replace("\\", "/").split("/")[0]
+    return first.startswith(".") and first not in HOST_DOT_DIRS_KEEP
+
 # touches 占位符（历史「作废」行以「—」占位·原实现被当成一个路径条目 ⇒ 该行永久出现在
 # 在途列表·W825 修）
 _TOUCHES_PLACEHOLDERS = {"—", "-", "－", "无", "n/a", "N/A", "(空)", "（空）"}
@@ -469,6 +486,7 @@ def cli_main(run_check: Callable[[], int], run_self_test: Callable[[], int]) -> 
 
 
 __all__ = [
+    "HOST_DOT_DIRS_KEEP",
     "ARCHIVE_LEDGER_REL",
     "INLINED_STYLE_RE",
     "LEDGER_REL",
@@ -484,6 +502,7 @@ __all__ = [
     "check_footnote_shape",
     "cli_main",
     "footnote_tail_shape_ok",
+    "is_host_state_path",
     "iter_private_style_blocks",
     "iter_style_blocks",
     "parse_ledger",

@@ -81,17 +81,13 @@ def ensure_manifest_row(spec, manifest):
 
 
 # W1408：**宿主/工具运行态目录**（点号前缀的顶层目录）不属本批脏件——名字由宿主产品决定、
-# 不入仓、删了下次会话即重建（多数承载项目记忆）。判定与 check_no_brand_refs.py 的
-# W1235 收窄同源（那里也是「点号前缀 ⇒ 宿主运行态」），两侧同一 doctrine：
-# 判据只看**仓库内容面**，不把宿主状态算成「他方在途件/越界脏件」。
-# 白名单 = 仓库真实使用的点号目录（.github/.githooks 是入库内容，必须照常参与判定）。
-_HOST_DOT_DIRS_KEEP = {".github", ".githooks"}
+# 不入仓、删了下次会话即重建（多数承载项目记忆）。判据单一事实源在 utils/gate_common
+# （chain_sync / ci_sim / tracked_files 三处同一 doctrine：只看仓库内容面）。
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from utils import gate_common as _gc  # noqa: E402
 
-
-def _is_host_state(path):
-    """顶层点号前缀目录（或其下路径）= 宿主运行态 ⇒ 不进脏件判定面。"""
-    first = path.replace("\\", "/").split("/")[0]
-    return first.startswith(".") and first not in _HOST_DOT_DIRS_KEEP
+# 兼容既有调用/单测名：语义委托共享层，不在本文件重复实现。
+_is_host_state = _gc.is_host_state_path
 
 
 def dirty_paths(root=ROOT):

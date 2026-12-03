@@ -2091,7 +2091,6 @@
    "make": [],
    "tests": [],
    "weak_refs": [
-    "chain_sync.py",
     "check_script_coverage.py",
     "tracked_files.py"
    ],

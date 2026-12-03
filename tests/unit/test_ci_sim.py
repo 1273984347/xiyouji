@@ -41,3 +41,19 @@ def test_worktree_path_is_outside_repo():
     assert "tempfile.mkdtemp" in src, "worktree 应用系统临时目录而非仓库内"
     assert "worktree" in src and "remove" in src, "须有 worktree 清理动作"
     assert "shutil.rmtree" in src, "须清理临时目录"
+
+
+# ---- W1408：清洁树判据排除宿主运行态目录（品牌守卫复红根修的连带面）----
+
+def test_clean_worktree_excludes_host_state(tmp_path):
+    """顶层点号目录（宿主运行态）不得使清洁判据判红；真残留照旧判红。"""
+    import subprocess as sp
+
+    sp.run(["git", "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / ".host-state").mkdir()
+    (tmp_path / ".host-state" / "note.md").write_text("x", encoding="utf-8")
+    rc, msg = ci_sim._assert_clean_worktree(str(tmp_path))
+    assert rc == 0, msg
+    (tmp_path / "leftover.txt").write_text("y", encoding="utf-8")
+    rc, msg = ci_sim._assert_clean_worktree(str(tmp_path))
+    assert rc == 1 and "leftover.txt" in msg, msg

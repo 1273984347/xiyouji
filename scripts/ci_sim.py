@@ -54,6 +54,9 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
+sys.path.insert(0, HERE)
+from utils import gate_common as _gc  # noqa: E402 — 宿主运行态判据单一事实源（W1408）
+
 # (标签, 命令模板) —— {py} = 解释器前缀，{root} = worktree 根
 GATES = [
     ("stats 对账", "{py} scripts/stats.py --check"),
@@ -147,13 +150,17 @@ def _assert_clean_worktree(wt: str) -> tuple[int, str]:
     # 而「入库文件内容真被改动且未还原」判红（W1287·E-308 机器化）。
     # 内容级判定（git diff 已按 .gitattributes 做 EOL 归一）⇒ 行尾差异不误伤；
     # 并上未跟踪文件（git diff 不覆盖 untracked ⇒ 否则 CI 步骤新建的产物会漏检）。
+    # W1408：未跟踪面**排除宿主/工具运行态目录**（顶层点号目录·删了下次会话即重建）——
+    # 否则每次推送都被「宿主会话目录存在」判红（实证：W1408 推送首轮被此项拦下）。
     d = subprocess.run(["git", "-C", wt, "diff", "--name-only"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     u = subprocess.run(["git", "-C", wt, "ls-files", "--others", "--exclude-standard"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
-    dirty = [ln for ln in ((d.stdout or "") + chr(10) + (u.stdout or "")).splitlines() if ln.strip()]
+    untracked = [ln for ln in (u.stdout or "").splitlines()
+                 if ln.strip() and not _gc.is_host_state_path(ln.strip())]
+    dirty = [ln for ln in (d.stdout or "").splitlines() if ln.strip()] + untracked
     if not dirty:
-        return 0, "入库文件与未跟踪文件均无改动"
+        return 0, "入库文件与未跟踪文件均无改动（宿主运行态目录不计）"
     return 1, "入库/未跟踪文件被改动且未还原：%s" % " | ".join(dirty[:6])
 
 
