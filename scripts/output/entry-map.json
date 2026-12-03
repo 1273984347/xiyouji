@@ -1,13 +1,13 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 250,
+ "total_scripts": 251,
  "by_category": {
   "gate": 77,
   "ci": 27,
   "hook": 0,
   "make": 12,
   "script": 59,
-  "test": 42,
+  "test": 43,
   "doc": 4,
   "none": 29
  },
@@ -644,6 +644,23 @@
     "check_script_coverage.py"
    ],
    "docs": []
+  },
+  {
+   "script": "scripts/chain_sync.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_chain_sync.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/10-方法论沉淀/批次交付流水线.md"
+   ]
   },
   {
    "script": "scripts/chart_label_clipping_probe.js",

@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（177）
+## 文件（178）
 
 ### Python 脚本
 
@@ -34,6 +34,7 @@
 - `test_cascade_handover_rotate.py`
 - `test_cascade_line_anchor.py`
 - `test_cascade_precheck.py`
+- `test_chain_sync.py`
 - `test_chart_content_completeness.py`
 - `test_chart_label_clipping.py`
 - `test_chart_render_probe.py`

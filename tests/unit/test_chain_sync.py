@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""test_chain_sync.py — 收官链补位脚本的单测（W1403）。
+
+判据（纯函数面，不依赖当前工作树状态）：
+  · row_paths 解析 spec 登记面
+  · ensure_manifest_row 补 row + 补 CHANGELOG 文件行，且幂等
+  · plan：清单缺口识别 / 稳定件与越界件分流 / spec 自身不算越界
+"""
+from __future__ import annotations
+
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts"))
+
+import chain_sync as cs  # noqa: E402
+from chain_sync import ensure_manifest_row, plan, row_paths  # noqa: E402
+
+
+def _spec(**kw):
+    base = {
+        "batch": "W9999",
+        "file_index_rows": ["| a.md | W9999 | 本批 touched |", "| b.md | W9999 | 本批 touched |"],
+        "changelog_body": "**本批要点**：\n> - **文件**：a.md、b.md\n",
+    }
+    base.update(kw)
+    return base
+
+
+def test_row_paths_parses_first_column():
+    assert cs.row_paths(_spec()) == ["a.md", "b.md"]
+    assert cs.row_paths({}) == []
+
+
+def test_row_paths_keeps_dotfile_prefix_and_strips_single_dot_slash():
+    """W1403 实证：`lstrip("./")` 是字符集剥离 ⇒ `.github/...` 被剥成 `github/...` ⇒ 登记行永远匹配不上。"""
+    spec = _spec(file_index_rows=["| .github/workflows/README.md | W9999 | x |", "| ./a.md | W9999 | x |"])
+    assert cs.row_paths(spec) == [".github/workflows/README.md", "a.md"]
+
+
+def test_ensure_manifest_row_adds_row_and_body_path():
+    spec = _spec()
+    manifest = "scripts/output/_cascade_files_W9999.txt"
+    assert cs.ensure_manifest_row(spec, manifest) is True
+    assert manifest in cs.row_paths(spec)
+    assert manifest in spec["changelog_body"]
+    # 幂等：第二次不应再改
+    assert cs.ensure_manifest_row(spec, manifest) is False
+
+
+def test_ensure_manifest_row_no_file_line_is_tolerated():
+    """无「文件」行时不硬造（四件套由 C4-f 另判），只补 row。"""
+    spec = _spec(changelog_body="只有正文\n")
+    manifest = "scripts/output/_cascade_files_W9999.txt"
+    assert cs.ensure_manifest_row(spec, manifest) is True
+    assert manifest in cs.row_paths(spec)
+    assert "**文件**" not in spec["changelog_body"]
+
+
+def test_plan_detects_row_gap_and_splits_stable_vs_stray():
+    spec = _spec()
+    dirty = ["a.md", "b.md", "c.md", "scripts/output/_cascade_files_W9999.txt"]
+    p = cs.plan(spec, dirty, spec_path="scripts/output/_w9999_spec.json", manifest_exists=True)
+    assert p["row_gap"] is True
+    assert p["to_stage"] == ["a.md", "b.md"]
+    assert p["strays"] == ["c.md"], "清单文件应被 handle 掉，不列越界"
+
+
+def test_plan_marks_spec_itself_stable_not_stray():
+    spec = _spec()
+    p = cs.plan(spec, ["scripts/output/_w9999_spec.json"], spec_path="scripts/output/_w9999_spec.json")
+    assert p["to_stage"] == ["scripts/output/_w9999_spec.json"]
+    assert p["strays"] == []
+
+
+def test_plan_without_manifest_on_disk_has_no_gap():
+    p = cs.plan(_spec(), ["a.md"], manifest_exists=False)
+    assert p["row_gap"] is False
+    assert p["to_stage"] == ["a.md"]
+
+
+def test_main_dry_run_exit_zero_when_tree_clean(monkeypatch, tmp_path):
+    """CLI 冒烟（第 42 槽 E3 要求的实质执行面）：干净树上干跑应 rc=0 且不落盘。"""
+    spec = _spec()
+    spec_path = tmp_path / "_w9999_spec.json"
+    spec_path.write_text(__import__("json").dumps(spec, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(cs, "dirty_paths", lambda root=None: [])
+    rc = cs.main(["--spec", str(spec_path)])
+    assert rc == 0
+    assert "W9999" in spec_path.read_text(encoding="utf-8"), "干跑不应改写 spec"

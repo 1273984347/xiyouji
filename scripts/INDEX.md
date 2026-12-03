@@ -51,7 +51,7 @@
 - `rag/`
 - `utils/`
 
-## 文件（261）
+## 文件（262）
 
 ### Markdown 文档
 
@@ -86,6 +86,7 @@
 - `bump_version.py`
 - `cascade_idempotence.py`
 - `cascade_lock.py`
+- `chain_sync.py`
 - `chart_render_probe.py`
 - `check_action_refs.py`
 - `check_agents_layers.py`

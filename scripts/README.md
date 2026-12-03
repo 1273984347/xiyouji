@@ -55,6 +55,7 @@
 | `archive_file.py` | 文件归档工具（git mv 归位 + 活引用扫描提示 + archive/README.md 台账登记；前置校验 + --dry-run） | `python scripts/archive_file.py <path> --batch W736 --dry-run` |
 | `preflight_check.py` | 批次开工前置核验（fetch/远端顶部/对账表取号/touches 在途盘点与交集拒绝/工作树/环境六检；fetch 故障降级 GitHub API 通道） | `python scripts/preflight_check.py [--touches "<逗号分隔的共享文件清单>"] [--self W###]` |
 | `release_prep.py` | 批次发布预检（spec 三检 + 消息 W### 形态登记核验 + --init spec 模板生成） | `python scripts/release_prep.py --check-spec output/_w736_spec.json` / `--init W736` |
+| `chain_sync.py` | 收官链补位：补登记 `_cascade_files_W####.txt` + 补暂存「已登记但链后又被改写」的产物 + 越界脏件 fail-closed（W1403） | `python scripts/chain_sync.py --spec output/_w####_spec.json [--apply]` |
 
 ### Node.js 工具
 

@@ -4,9 +4,9 @@
 > 范围=git 跟踪态顶层 `*.py|*.js|*.mjs`（子目录与 gitignore 本地件不在内）；用途=模块 docstring 首行。
 > 场景化路由（要做什么→用哪个）见 [../README.md](../README.md) 场景速查表。
 
-生成时间：2026-12-03 06:15
+生成时间：2026-12-03 07:31
 
-共 **251** 件（门禁与校验 118 · 批次与登记 12 · 统计与对账 3 · 生成与索引 11 · 运维与临时区 1 · 工具 99 · 一次性（下划线前缀） 7）
+共 **252** 件（门禁与校验 118 · 批次与登记 12 · 统计与对账 3 · 生成与索引 11 · 运维与临时区 1 · 工具 100 · 一次性（下划线前缀） 7）
 
 ## 门禁与校验（118）
 
@@ -178,7 +178,7 @@
 |:---|:---|
 | `tmpe_tidy.py` | tmpe_tidy.py — tmpe 本地临时区策略化治理工具（W738 起·策略源=tmpe/policy.yml）。 |
 
-## 工具（99）
+## 工具（100）
 
 | 脚本 | 用途 |
 |:---|:---|
@@ -200,6 +200,7 @@
 | `bump_version.py` | bump_version.py — 降级六文档同步（W393）的辅助同步工具 |
 | `cascade_idempotence.py` | cascade_idempotence.py — 级联**插入型面**的幂等写入原语（W1122）。 |
 | `cascade_lock.py` | cascade_lock.py — 级联运行锁（W991 建·W982 缓建①层的重启设计）。 |
+| `chain_sync.py` | chain_sync.py — 收官链「链后产物」与「级联清单登记」的机械化补位（W1403）。 |
 | `chart_label_clipping_probe.js` | S3 移动视口（375x812）——**不参与基线冻结**（基线态 = S1）：窄屏下图表多为横向滚动 |
 | `chart_render_probe.py` | 逐段渲染探针：定位图表色改动下 DOM 塌缩的真实成因（W1084）。 |
 | `ci_repair_apt_mirror.py` | ci_repair_apt_mirror.py — CI runner apt 源回退修复（W1211） |

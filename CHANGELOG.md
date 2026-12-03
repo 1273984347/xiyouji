@@ -1,3 +1,15 @@
+### W1403（2026-12-03）：收官链补位机械化批
+
+**本批要点**（W1403 收官链补位机械化批）：
+
+> **来源**：W1400–W1402 三批连续在同一处红——`batch_closeout` 的 `add` 步排在 `refresh/stats/versions/refreshartifacts` 之前，链后产物（朱砂缓存 / rss / tools-inventory / SVG 探针报告）与级联清单 `_cascade_files_W####.txt` 必然「已登记但未暂存」，每次都要人工补 row、补 CHANGELOG 文件行、再 `git add`。用户令「两件手工的事先机械化，先出个自动化脚本」。
+> - **新工具** `scripts/chain_sync.py`：① **补登记**——级联清单存在而 spec.file_index_rows / CHANGELOG 文件行缺它即补（幂等）；② **补暂存**——spec 已登记且确实脏的件 `git add`；③ **越界 fail-closed**——脏了但不在登记面内的件一律列出并退出 1（禁自动 add，真·代提风险必须让人看见）。`--apply` 才落盘/暂存，缺省干跑。
+> - **接线**：`scripts/README.md` 场景速查加行；`批次交付流水线` 第 6 步补「链后产物补位」条（含三批实证与调用式）。
+> - **判据**：`tests/unit/test_chain_sync.py` 6 passed（清单缺口识别 / 补 row 与文件行 / 幂等 / 稳定件与越界件分流 / spec 自身不算越界 / 无清单不误报）；`ruff check scripts/` 全绿；`verify --scope full` 核心全绿；`pytest tests` 二千一百四十一 passed（4 skipped）。
+> - **连带根修（mutation 副本同步）**：变异台副本基线是 HEAD，而本批新增件已 `git add` ⇒ 副本缺该件、登记型文档（INDEX/README）却被同步成「含该行」的现势版 ⇒ 负对照 MUT-020 报「清单有·树无」误判红。修：`_sync_untracked_from_main` 同步面扩为 `ls-files --others` ∪ `diff --cached --diff-filter=A`；二分实证 [MUT-013+MUT-020] 复现、修后 38/38 全过。
+> - **状态**：已落地（认领登记 W1403·待提交）。
+> - **文件**：.agent/skills/puti-shouye/SKILL.md、.githooks/pre-push、.github/workflows/README.md、.pre-commit-config.yaml、AGENTS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/遗留总账.md、docs/00-导读/项目说明.md、docs/10-方法论沉淀/批次交付流水线.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent-guardrails/merge-patch.md、docs/agent-guardrails/README.md、docs/agent/gates.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、HANDOVER.md、pitfalls.md、pytest.ini、README.md、scripts/agent_validate.py、scripts/chain_sync.py、scripts/check_pitfalls_split.py、scripts/check_script_coverage.py、scripts/gen_tools_inventory.py、scripts/install_hooks.sh、scripts/mutation_lab.py、scripts/output/_cascade_files_W1399.txt、scripts/output/_cascade_files_W1400.txt、scripts/output/_cascade_files_W1401.txt、scripts/output/_cascade_files_W1402.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1403_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/INDEX.md、scripts/output/mutation-specs.json、scripts/output/README.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/README.md、scripts/tracked_files.py、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、STRUCTURE.md、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_chain_sync.py、tests/unit/test_hook_wiring.py、tests/unit/test_mutation_specs.py、tests/unit/test_pitfalls_split.py、tests/unit/test_tracked_files.py、scripts/ENTRY-MAP.md、scripts/INDEX.md
+
 ### W1402（2026-12-03）：降级路径坑位补录批
 
 **本批要点**（W1402 降级路径坑位补录批）：
@@ -50,7 +62,7 @@
 > - **计数**：坑位 430→431（流程主题 226→227），stats 标记面 23 处跟随；`check_pitfalls_split.py` C1–C7 全 PASS（C4 本体 286 条 / 反查表零遗漏零多余）。
 > - **连带**：`scripts/output/mutation-specs.json` 的 MUT-014 把坑位计数字面量（430）钉进 find 片段，计数一变更即 `find_not_matched` ⇒ 本批同步为 431/430；该规格每增一条坑位即需同步一次，属已知维护税（自校准改造列入候选，未在本批动）。
 > - **状态**：已落地（认领登记 W1399·待提交）。
-> - **文件**：.agent/skills/puti-shouye/SKILL.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、pitfalls.md、pytest.ini、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1399.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1399_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、tests/unit/INDEX.md、tests/unit/README.md、.github/workflows/README.md、archive/docs/workflows-readme-history.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml
+> - **文件**：.agent/skills/puti-shouye/SKILL.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、pitfalls.md、pytest.ini、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1399.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1399_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、tests/unit/INDEX.md、tests/unit/README.md、.github/workflows/README.md、archive/docs/workflows-readme-history.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、scripts/mutation_lab.py
 
 ### W1398（2026-12-03）：Validation Harness phase-2 a11y 单门禁接入批
 
@@ -821,20 +833,6 @@
 > - **文件**：见 file-index W1340 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1339（2026-11-27）：方案 D 主体：本地问答 trace 与 OBS-19
-
-> **来源**：用户 2026-11-27 指令「先执行 P0 推送，再 P1 之后再 P2 P3 P4」——P2 = 可观测性决策方案 D 主体（D-1~D-5）。
-> - **D-1 本地 trace 写入器**：新建 `server/trace.ts`——`data/trace.jsonl` 只追加（`AGENT_WEB_TRACE_LOG` 可覆盖），与 `audit.ts` **分表**（audit=合规留证 L4 / trace=高频观测元数据），留存期复用 audit 的 180 天硬下限（`purgeExpiredTrace`），写入 fail-open 但 `traceDegradation()` 可见（计数 + 最后错误，不静默）。
-> - **D-2 引擎落 trace**：`AgentTurnResult.turnTrace` 逐轮记录轮次/耗时/正文字符数/工具名/该轮 usage（缺 usage 记 null 不记 0）；`chat.ts` 成功与失败路径各落一条 trace（只记元数据，不落 prompt/回答正文；错误消息脱敏 sk-* 并截断 300 字符）。
-> - **D-3 读取面**：`GET /api/trace?limit=100&session=<id>` 返回 `{ok,limit,total,skipped,degraded,failures,entries}`（与 /api/audit 同受 token 与限流保护）。
-> - **D-4 聚合脚本**：`xiyouji-agent-web/scripts/trace-report.mjs` + `npm run trace:report`——按模型/会话/工具聚合，token 缺样本不计入均值，成本仅在配置 `AGENT_WEB_TOKEN_PRICE_INPUT_PER_1K`/`_OUTPUT_PER_1K` 时估算（未配不估算）。
-> - **D-5 OBS 挂钩**：架构方案 v1 表与 v2 目标态表各增 **OBS-19 问答 token 用量与成本**（告警级·W1339 起可算）。
-> - **同批根治 P-11（W1338 复盘 A-02）**：`preflight_check.py` 终态前缀表补「占位空号」——W1262 空号行曾被判在途 ⇒ touches 假交集拒绝新批开工（W1339 开工实证）；单测 +2 断言。
-> - **验证**：agent-web `npm run test:server` 167 例（163 pass / 4 skip PG 不可达 / 0 fail）· `npx tsc -b` exit 0 · `trace:report` 冒烟两态（有/无数据）· pytest `test_preflight_check.py` 41 例全过。
-> - **过程记录（如实）**：① 收官链 gate 步第 43 槽在长链压力下偶发 probe_error（单跑 2 次均 0 FAIL·228 页 / 47s）⇒ 判为探针环境性抖动，未放宽判据；② 第 45 槽在新件未入 Git 索引时 refresh 必漏（E-269 类）⇒ 按门禁自带处方「先 add 再 refresh」复跑 0 FAIL。
-> - **文件**：见 file-index W1339 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -842,7 +840,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1402），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1403），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

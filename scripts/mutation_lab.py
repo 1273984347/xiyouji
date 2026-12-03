@@ -264,6 +264,40 @@ def _sync_targets_from_main(wt, wt_real, specs):
     return synced
 
 
+def _sync_untracked_from_main(wt, wt_real):
+    """把主树**新增文件**（未跟踪 + 已暂存未提交）补进副本（W1403 实证）。
+
+    负对照类规格的目标是「登记型文档」（如 scripts/README.md 列出目录下工具），其判据要
+    对照**树里是否存在被登记的文件**。副本基于 HEAD ⇒ 本批新增的未跟踪件在副本里不存在，
+    而目标文档已被同步成「含该行」的现势版 ⇒ 判据报「清单有·树无」⇒ 负对照被误判红
+    （MUT-020 实测 MISMATCH，手工复现却绿——差异就在这一层）。
+    同步面 = `ls-files --others --exclude-standard` ∪ `diff --cached --diff-filter=A`
+    ——后者是 W1403 二次实证补的：本批新件已 `git add`（不在 others 里），而副本基线 HEAD 没有它，
+    同时登记型文档（INDEX/README）被同步成含该行 ⇒ 判据「清单有·树无」⇒ 负对照 MUT-020 被误判红。
+    """
+    paths = set()
+    for argv in (["ls-files", "--others", "--exclude-standard"],
+                 ["diff", "--cached", "--name-only", "--diff-filter=A"]):
+        out = subprocess.run(
+            ["git", "-c", "core.quotepath=false"] + argv,
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=False,
+        )
+        if out.returncode == 0:
+            paths.update(x.strip() for x in out.stdout.splitlines() if x.strip())
+    synced = []
+    for rel in sorted(paths):
+        src = os.path.join(ROOT, rel)
+        dst = os.path.join(wt, rel)
+        if not os.path.isfile(src) or not _inside(dst, wt_real):
+            continue
+        parent = os.path.dirname(dst)
+        if parent and not os.path.isdir(parent):
+            os.makedirs(parent, exist_ok=True)
+        shutil.copyfile(src, dst)
+        synced.append(rel)
+    return synced
+
+
 def _apply_one_mutation(wt, wt_real, spec_id, m, backups, results):
     """应用单条变异（原 cmd_apply 内层循环体·W1385 拆出·行为不变）。
 
@@ -436,6 +470,7 @@ def cmd_apply(wt, only, spec_path):
 
     specs = [x for x in load_specs(spec_path) if not only or x["id"] == only]
     synced = _sync_targets_from_main(wt, wt_real, specs)
+    synced += _sync_untracked_from_main(wt, wt_real)
     if synced:
         print("[apply] 目标面对齐主树现势 %d 件（锚点纪元对齐·W1385）" % len(synced))
 
