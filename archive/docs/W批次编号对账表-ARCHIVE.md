@@ -1294,3 +1294,5 @@
 | W1346 | Belbin 两页 9 轴雷达改热力矩阵 + P2 两页 3D 深度语义收口 | 38bf7eeb9 | —（待回填） | **已收官**（38bf7eeb9·git 反填·共 1 笔·P-43-01） | trae-build-web-data-visualization | — | 本会话（W1346） | site/data/relationships.html,site/data/pilgrim-team-dynamic-network.html,site/data/character-relationship-3d.html,site/data/journey-geo-3d.html,scripts/output/radar-family-baseline.txt,scripts/output/file-index.md,scripts/output/_w1346_spec.json,CHANGELOG.md,HANDOVER.md,README.md,STRUCTURE.md,docs/00-导读/项目说明.md,docs/00-导读/W批次编号对账表.md,CITATION.cff,.github/workflows/README.md |
 - 2026-12-04（修剪迁入 1 行·W1347-W1347·号序切分）
 | W1347 | P3 标题结论化：82 个分析页 title/og:title/h1 改结论式 + 页脚标签回取专题名·对抗审查已派发 | 031124f96 | —（待回填） | **已收官**（031124f96·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1347） | site/data/*.html |
+- 2026-12-04（修剪迁入 1 行·W1348-W1348·号序切分）
+| W1348 | 对抗审查 P0 修复：注释内 title 污染页脚标签 + title 消费者收口 | 9ffd6a0ec | —（待回填） | **已收官**（9ffd6a0ec·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1348） | scripts/w1327_related_links.py,site/static/js/recent.js,site/static/js/chart-a11y.js,scripts/gen_sitemap.py |

@@ -242,6 +242,3 @@ scripts/output/_verify_replay_state.json
 
 # W1301（L-02）跨 run 增量缓存（探针中间产物·不入库·由 CI actions/cache 跨 run 携带）
 scripts/output/_svg_probe_cache_*.json
-
-# W1406：WorkBuddy Agent 会话态目录（工具产物·含本地记忆缓存·不入仓）
-.workbuddy-ai/

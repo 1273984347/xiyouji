@@ -61,7 +61,18 @@ def _run_ls_files(repo_root: str | None = None) -> set[str] | None:
     return {p for p in raw.split("\0") if p}
 
 
-_SKIP_DIRS = {".git", "node_modules", "__pycache__", ".workbuddy", "tmpe", ".mypy_cache", ".pytest_cache"}
+# 固定跳过（与是否点号无关）：版本库元数据 / 依赖与缓存目录 / 本地工地目录
+_SKIP_DIRS = {".git", "node_modules", "__pycache__", "tmpe", ".mypy_cache", ".pytest_cache"}
+# W1408：仓库真实使用的点号前缀目录必须扫描；其余点号目录＝宿主/工具运行态（名字由宿主决定、
+# 不入仓、删了下次会话即重建）⇒ 磁盘降级扫描不得进入。原实现把某个宿主目录名写死在
+# `_SKIP_DIRS` 里 ⇒ 品牌字面量守卫（check_no_brand_refs.py）判红，且换一个宿主就漏配。
+# 判据通用化：点号前缀 + 白名单，与 check_no_brand_refs.py / chain_sync.py 同一 doctrine。
+_DOT_DIRS_KEEP = {".github", ".githooks"}
+
+
+def _skip_dir(name: str) -> bool:
+    """磁盘降级扫描是否跳过该目录（点号前缀的宿主运行态一律跳过，仓库自用的点号目录除外）。"""
+    return name in _SKIP_DIRS or (name.startswith(".") and name not in _DOT_DIRS_KEEP)
 
 
 def _disk_fallback(root: str) -> set[str]:
@@ -73,7 +84,7 @@ def _disk_fallback(root: str) -> set[str]:
     """
     out: set[str] = set()
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d not in _SKIP_DIRS]
+        dirnames[:] = [d for d in dirnames if not _skip_dir(d)]
         rel = os.path.relpath(dirpath, root).replace("\\", "/")
         base = "" if rel == "." else rel
         for fn in filenames:

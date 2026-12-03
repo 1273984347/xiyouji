@@ -88,3 +88,27 @@ def test_main_dry_run_exit_zero_when_tree_clean(monkeypatch, tmp_path):
     rc = cs.main(["--spec", str(spec_path)])
     assert rc == 0
     assert "W9999" in spec_path.read_text(encoding="utf-8"), "干跑不应改写 spec"
+
+
+# ---- W1408：宿主运行态点号目录不进脏件判定面（品牌守卫复红根修的同批判据）----
+
+def test_host_state_dot_dir_is_not_dirty_residue():
+    """点号前缀顶层目录（宿主/工具运行态）不算本批脏件；仓库自用点号目录照常参与判定。"""
+    assert cs._is_host_state(".some-host-state/memory/x.md") is True
+    assert cs._is_host_state(".some-host-state") is True
+    assert cs._is_host_state(".github/workflows/ci.yml") is False
+    assert cs._is_host_state(".githooks/pre-commit") is False
+    assert cs._is_host_state("scripts/chain_sync.py") is False
+
+
+def test_dirty_paths_filters_host_state(monkeypatch):
+    """dirty_paths 必须滤掉宿主点号目录行，同时保留正常脏件。"""
+    fake = " M scripts/chain_sync.py\n?? .some-host-state/\n"
+
+    class _R:
+        returncode = 0
+        stdout = fake
+        stderr = ""
+
+    monkeypatch.setattr(cs.subprocess, "run", lambda *a, **k: _R())
+    assert cs.dirty_paths() == ["scripts/chain_sync.py"]

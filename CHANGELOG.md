@@ -1,3 +1,15 @@
+### W1408（2026-12-04）：Security 品牌守卫复红根修批
+
+**本批要点**（W1408 Security 品牌守卫复红根修批）：
+
+> **来源**：W1407 推送后核对 CI，发现 Security 作业连续三推红（W1403 `2e9c51d7f` / W1404 `1e31e712e` / W1407 `1541e670e`），失败步骤 = 品牌字面量零命中守卫（`scripts/check_no_brand_refs.py`）。本地复现：4 处命中——`.gitignore` 两行（W1406 加入）、W1406 spec 一行、`scripts/tracked_files.py` 一行（W1401 引入）。
+> - **根因**：两处都把**宿主运行态目录名写进仓库内容**。`tracked_files.py` 的磁盘降级扫描跳过表硬编码了一个宿主目录名（W1401 加入）⇒ 该守卫自 W1401 起即红，只是直到 W1403 推送才被看到；W1406 又用 `.gitignore` 追加同名目录与含品牌名的注释 ⇒ 命中翻倍。
+> - **修法（判据通用化，非豁免）**：① `scripts/tracked_files.py`：跳过表拆为「固定跳过」+「仓库自用点号目录白名单」，其余点号目录一律跳过——换宿主导无需改代码，且不再出现品牌字面量；② `scripts/chain_sync.py`：新增 `_is_host_state()`，脏件判定面排除顶层点号目录（与 `check_no_brand_refs.py` 的 W1235 收窄同一 doctrine：判据只看仓库内容面）；③ **回退** W1406 的 `.gitignore` 两行（改由工具层识别，不再需要忽略项）；④ W1406 spec 对应行改写为不含字面量的形态并注明回退。
+> - **判据**：`check_no_brand_refs.py` 全仓扫描 **0 命中**（扫描 6805 个已跟踪文件·含 archive/）、`--self-test` **63/63**；新增 3 例单测（`_is_host_state` 语义 / `dirty_paths` 过滤宿主目录 / `_skip_dir` 通用点号规则），两文件 17 passed；ruff 0 error。
+> - **影响面**：Security 作业恢复绿；`chain_sync` 不再把宿主会话目录报成「越界脏件」（W1407 期间需手工规避的那一类噪声）；仓库内容面零品牌字面量。
+> - **状态**：已落地（认领 W1408·待提交）。
+> - **文件**：scripts/tracked_files.py、scripts/chain_sync.py、.gitignore、tests/unit/test_chain_sync.py、tests/unit/test_tracked_files.py、scripts/output/_w1406_spec.json
+
 ### W1407（2026-12-04）：计划方案存量债清偿批
 
 **本批要点**（W1407 计划方案存量债清偿批）：
@@ -820,18 +832,6 @@
 > - **文件**：见 file-index W1345 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1344（2026-11-28）：narratology 12/16 轴雷达改热力矩阵 + 三简单页脚前插
-
-> **来源**：用户 2026-11-28「做」——W1343 遗留项（W1341 报告 §九第 2 档最后两页 + 页脚链滞后）。
-> - **双页图型改造**：narratology-12d（12 轴）/ narratology-16d（16 轴）→ **行=维度、列=4 指标的热力矩阵**（`scaleBand` 双轴 + `d3.interpolateBlues` 单色顺序色阶 + 色阶条图例 + 行标挂全名 `<title>`）。数值字色按底色相对亮度自动切墨/白，抽样对比度 5.82–17.91:1。数据零改动，原「雷达面积越大…」解释句改为「颜色越深表示得分越高」。
-> - **族签名迁移（关键）**：`svg id="chart-radar"` → `chart-heatmap`、`renderRadar` → `renderHeatmap`，全页残留计数 0 —— 否则 R5 仍按 `id="*radar"` 认作雷达族，改造等于没改。两页同步从基线删行（23 → **21** 页）。
-> - **页脚链收口**：`site/index.html` / `cross-time-danmaku` / `tag-cloud` 三简单页脚前插 W1344（复用 `batch_cascade._foot_upsert` 单一写入逻辑，不自建第二套插链实现），`dukou-engine.html` 由 `gen_version_footer.py --apply` 同批升到 W1344 —— 四页脚链头自此一致。
-> - **验证**：`check_chart_data` 239 页 · 基线 21 · **FAIL 0**；`check_js_syntax` 873 文件通过；`generate_csp` 注入 2 页后 `--check` **0 漂移**；`check_structure` 2047 style 块平衡；第 80/82 槽探针重跑后 `verify_delivery --scope full` 见本批收官记录。
-> - **过程记录（对比度探针抓出的真缺陷·三态收敛）**：首轮对比度探针（graphic 底色口径）报 **12 处 < 3:1 · 1 页**（narratology-16d 暗色态单元格数字继承页面 `--ink-soft`，根因是渲染用 `.attr('fill')` 表现属性、被样式表规则盖掉）⇒ 改 `.style('fill')` 内联样式后降到 **2 处**（仍是暗色态最高值格：暗色把蓝色阶整体提亮，浅色字对白底亮蓝仅 2.95）⇒ 最终给数值加**固定白底浅衬片**（20×14·opacity .86）+ 字色恒墨，两口径均 **0 处违例**。教训：热力矩阵的数值字色不能靠"按亮色阶算一次"决定，暗色态会整体改色阶。
-> - **边界（如实）**：本批仍无浏览器运行期取证（仓库无 node_modules/Playwright）；热力矩阵的行列标签在 320px 窄屏下的换行表现建议巡检时看一眼（`chart-degrade: scroll-x` 已声明）。
-> - **文件**：见 file-index W1344 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -839,7 +839,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1407），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1408），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

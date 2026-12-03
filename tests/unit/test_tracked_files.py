@@ -78,3 +78,16 @@ def test_git_failure_degrades_to_disk_scan_not_empty(monkeypatch):
     assert "README.md" in files
     assert all(not p.startswith(".git/") for p in files), "降级扫描不应包含 .git 内部文件"
 
+
+
+# ---- W1408：磁盘降级扫描的目录跳过判据（品牌守卫复红根修）----
+
+def test_skip_dir_generic_host_state_rule():
+    """点号前缀宿主目录一律跳过；仓库自用点号目录与固定跳过表照常处理。"""
+    assert tf._skip_dir(".some-host-state") is True
+    assert tf._skip_dir(".github") is False
+    assert tf._skip_dir(".githooks") is False
+    assert tf._skip_dir("node_modules") is True
+    assert tf._skip_dir("scripts") is False
+    # 白名单外的任何点号目录都不进入降级扫描（换宿主/换工具无需改代码）
+    assert tf._skip_dir(".any-new-host-dir") is True

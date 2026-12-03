@@ -2243,3 +2243,8 @@
 ```text
 2026-12-03（W1402）：坑表补 E-328（降级路径须同测）；pytest 二千一百三十五 passed（4 skipped）
 ```
+以下为 AGENTS.md 版本脚注早期条目（W1403-W1403）段的原文（单行沿革链·W1408 起级联自动滚动迁入·grep 查勿通读）：
+
+```text
+2026-12-03（W1403）：chain_sync 机械化链后补位；pytest 二千一百四十四 passed（4 skipped）
+```

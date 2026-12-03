@@ -43,7 +43,7 @@
     "| scripts/output/chart-legend-render-audit.md | W1406 | refresh-artifacts 产物 |",
     "| scripts/output/svg_text_contrast_graphic_report.json | W1406 | refresh-artifacts 产物 |",
     "| scripts/output/svg_text_contrast_report.json | W1406 | refresh-artifacts 产物 |",
-    "| .gitignore | W1406 | 忽略 .workbuddy-ai 会话态目录 |",
+    "| .gitignore | W1406 | 宿主会话态目录忽略行（W1408 已回退·改由 chain_sync 工具层识别） |",
     "| pytest.ini | W1406 | stats 纪元面 |",
     "| docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md | W1406 | stats 纪元面 |",
     "| scripts/output/_vermilion_solid_cache.json | W1406 | stats 纪元面 |",

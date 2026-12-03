@@ -1,3 +1,25 @@
+## W1408 Security 品牌守卫复红根修批（2026-12-04）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1408 | 版本面级联 |
+| archive/docs/（6 件） | W1408 | 回窗（台账迁出） |
+| docs/00-导读/（2 件） | W1408 | 认领登记 + 回窗 |
+| docs/11-方案报告/（1 件） | W1408 | stats 纪元面 |
+| scripts/（3 件） | W1408 | 跳过表改「固定 + 点号白名单」通用规则（去品牌字面量） |
+| scripts/output/（17 件） | W1408 | 对应行改写（去字面量·注明回退） |
+| site/（3 件） | W1408 | 页脚版本面 |
+| site/data/（2 件） | W1408 | 页脚版本面 |
+| tests/unit/（4 件） | W1408 | 新增 2 例宿主目录判据 |
+| .gitignore | W1408 | 回退 W1406 的宿主目录忽略行 |
+| CHANGELOG.md | W1408 | 级联·现役段 |
+| HANDOVER.md | W1408 | 级联 + 进度面 |
+| pytest.ini | W1408 | stats 纪元面 |
+| README.md | W1408 | 版本面级联 |
+| STRUCTURE.md | W1408 | 版本面级联 |
+| AGENTS.md | W1408 | 版本面级联（脚注轮换） |
+| CITATION.cff | W1408 | 版本面级联 |
+
 ## W1407 计划方案存量债清偿批（2026-12-04）
 
 | 文件 | W | 说明 |
@@ -1047,19 +1069,5 @@
 | CHANGELOG.md / HANDOVER.md | W1345 | 段 + HEAD/进度/最后更新（概要块滚动：W1339 块淘汰） |
 | README.md / STRUCTURE.md / docs-00-导读/ | W1345 | 当前批次行升版 + 台账认领行 |
 | CITATION.cff / .github/workflows/README.md | W1345 | 版本与里程碑区间行升版 |
-
-## W1344 narratology 12/16 轴雷达改热力矩阵 + 三简单页脚前插（2026-11-28）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| site/data/（2 件） | W1344 | 雷达改热力矩阵 + 族签名迁移（chart-radar→chart-heatmap / renderRadar→renderHeatmap） |
-| scripts/output/radar-family-baseline.txt | W1344 | 两页出基线（23 → 21 页） |
-| site/（4 件） | W1344 | 四页脚链头齐平 W1344（index / cross-time-danmaku / tag-cloud / dukou-engine） |
-| scripts/output/（1 件） | W1344 | 本批 spec + 探针报告刷新 |
-| CHANGELOG.md | W1344 | 新增 W1344 段 + 编号规则上限同步 |
-| HANDOVER.md | W1344 | HEAD + 进度段 + 最后更新行（概要块滚动：W1338 块淘汰） |
-| archive/docs/（1 件） | W1344 | 台账行窗归档（迁出 W1284-W1285） |
-| README.md / STRUCTURE.md / docs-00-导读/ | W1344 | 当前批次行升版 + 台账认领行 |
-| CITATION.cff / .github/workflows/README.md | W1344 | 版本与里程碑区间行升版 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

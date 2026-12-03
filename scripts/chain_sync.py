@@ -80,8 +80,22 @@ def ensure_manifest_row(spec, manifest):
     return changed
 
 
+# W1408：**宿主/工具运行态目录**（点号前缀的顶层目录）不属本批脏件——名字由宿主产品决定、
+# 不入仓、删了下次会话即重建（多数承载项目记忆）。判定与 check_no_brand_refs.py 的
+# W1235 收窄同源（那里也是「点号前缀 ⇒ 宿主运行态」），两侧同一 doctrine：
+# 判据只看**仓库内容面**，不把宿主状态算成「他方在途件/越界脏件」。
+# 白名单 = 仓库真实使用的点号目录（.github/.githooks 是入库内容，必须照常参与判定）。
+_HOST_DOT_DIRS_KEEP = {".github", ".githooks"}
+
+
+def _is_host_state(path):
+    """顶层点号前缀目录（或其下路径）= 宿主运行态 ⇒ 不进脏件判定面。"""
+    first = path.replace("\\", "/").split("/")[0]
+    return first.startswith(".") and first not in _HOST_DOT_DIRS_KEEP
+
+
 def dirty_paths(root=ROOT):
-    """工作树 + 索引里的脏件（含未跟踪·排除 tmpe/ 等由 .gitignore 处理的面）。"""
+    """工作树 + 索引里的脏件（含未跟踪·排除 tmpe/ 等由 .gitignore 处理的面与宿主运行态点号目录）。"""
     out = subprocess.run(
         ["git", "-c", "core.quotepath=false", "status", "--porcelain"],
         cwd=root, capture_output=True, text=True, encoding="utf-8", check=False,
@@ -96,7 +110,8 @@ def dirty_paths(root=ROOT):
         if " -> " in p:  # rename：两侧都算脏
             paths.extend(x.strip() for x in p.split(" -> "))
         elif p:
-            paths.append(p)
+            if not _is_host_state(p):
+                paths.append(p)
     return sorted(set(paths))
 
 
