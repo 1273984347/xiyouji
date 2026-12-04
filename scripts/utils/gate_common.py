@@ -34,6 +34,9 @@
     MAX_DOC_BYTES / LEDGER_WINDOW    治理文档体积窗 / 台账行窗（W1315 下沉）
     LEDGER_REL / ARCHIVE_LEDGER_REL  台账正本 / 滚动归档相对路径（W1315 下沉）
     parse_ledger(text)               台账取号与行解析（status/hash/touches·W1315 下沉）
+    is_inflight_status(status)       台账状态格「在途」判定（W1411 下沉·单一词表）
+    parse_todos_active(text)         TODOS §一「进行中」批次号集合（W1411）
+    parse_handover_inflight(text)    HANDOVER「当前在途 = 无|W####」锚点集合（W1411）
     check_footnote_shape(line)       AGENTS 版本脚注定形判据（W1315 下沉）
 
 ## 使用形态
@@ -254,6 +257,58 @@ def parse_ledger(text):
     return {"max_w": max(rows_table) if rows_table else None,
             "bullet_w": int(bullets[-1]) if bullets else None,
             "rows": rows}
+
+
+# ---------------------------------------------------------------------------
+# 续接可见性三面解析（W1411·用户 2026-12-04 令）
+# 「进行中/后续任务随时写入文档」的机器判据共用面：台账状态词表 + TODOS §一 +
+# HANDOVER「当前在途」锚点。preflight（开工）与第 22 槽（提交）共用同一口径，
+# 禁在两处各写一套解析（同族教训：判据单源·W927 式双写必漂移）。
+# ---------------------------------------------------------------------------
+# 台账状态列的收官词表（W1160 补「已合并」·W1339 补「占位空号」）——单一来源。
+DONE_PREFIXES = ("已收官", "已闭环", "已合并", "已让号", "已撤销", "占位空号")
+
+# TODOS §一「进行中」段（到下一个二级标题为止）
+_TODOS_ACTIVE_SEC_RE = re.compile(r"^##\s*一、进行中\s*$(.*?)(?=^##\s|\Z)", re.M | re.S)
+# HANDOVER「当前在途 = 无|W####[、W####]」锚点：只认**行首加粗锚点行**（维护契约正文里的
+# 「当前在途 = 无|W####」形态说明不算）；只吃等号后的 token 段，行尾说明里的历史 W 号
+# （如「（W1400–W1410 均已提交）」）不计。
+_HANDOVER_INFLIGHT_RE = re.compile(
+    r"^\s*>\s*\*\*当前在途\s*=\s*(无|W\d{3,4}(?:\s*[、,，/]\s*W\d{3,4})*)", re.M)
+_WNUM_ANY_RE = re.compile(r"W(\d{3,4})")
+
+
+def is_inflight_status(status):
+    """台账状态格是否「在途」：剥空白/星号后不以 DONE_PREFIXES 开头（W908 口径·W1411 下沉）。"""
+    return not re.sub(r"[\s*]+", "", status or "").startswith(DONE_PREFIXES)
+
+
+def parse_todos_active(text):
+    """TODOS.md §一「进行中」的活动批次号集合；段缺失返回 None（由调用方 fail-closed）。
+
+    只认**行首条目行**（``-``/``*`` 列表或 ``|`` 表格·列 0 起）里的 W 号——缩进的说明子行
+    （如 `  - 判据：…W####…`）与「（无——W#### 已于…）」这类叙述行刻意不计，
+    否则「无进行中」的说明文字或判据里的他批号会把已收官批次误判成在途。
+    """
+    m = _TODOS_ACTIVE_SEC_RE.search(text or "")
+    if not m:
+        return None
+    active = set()
+    for ln in m.group(1).splitlines():
+        if re.match(r"^(?:[-*]|\|)", ln):
+            active |= {int(w) for w in _WNUM_ANY_RE.findall(ln)}
+    return active
+
+
+def parse_handover_inflight(text):
+    """HANDOVER.md「当前在途 = 无|W####」锚点 → 批次号集合；无锚点返回 None。"""
+    m = _HANDOVER_INFLIGHT_RE.search(text or "")
+    if not m:
+        return None
+    tok = m.group(1).strip()
+    if tok == "无":
+        return set()
+    return {int(w) for w in _WNUM_ANY_RE.findall(tok)}
 
 
 # W1014：AGENTS 脚注固定尾句家具（写入侧 batch_cascade.py 的 tail 逐字对齐）——C4 逐条

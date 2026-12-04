@@ -10,15 +10,28 @@
   6. 文档规范 §11.5 登记的 10 份治理文档均含「维护契约」
   7. 交接文档全部「最后更新」行（头部滚动链 + 尾页脚历史链）链首条目均与
      CHANGELOG 现役版段一致（W518 新增·防连续漏更）
+  8. 续接可见性（W1411·用户 2026-12-04 令）：TODOS.md §一「进行中」↔ HANDOVER.md
+     「当前在途」↔ 台账在途行三方一致——进行中/后续任务随时可查，中断可按文档接手
 退出码：0 全过；1 任一检查失败。
 """
 
 import os
 import re
+import subprocess
 import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(_HERE)
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+
+from utils.gate_common import (  # noqa: E402
+    LEDGER_REL,
+    is_inflight_status,
+    parse_handover_inflight,
+    parse_ledger,
+    parse_todos_active,
+)
 
 
 def read_rel(rel):
@@ -46,6 +59,69 @@ def footer_freshness_issues(handoff_text, newest_wnum):
                 % (i, got, exp)
             )
     return issues
+
+
+def resume_visibility_issues(todos_text, handover_text, ledger_rows, committed_wnums=None):
+    """检查 8（W1411·用户 2026-12-04 令）：续接可见性三面一致 → 问题清单。
+
+    用户原令：「进行中的任务和后续要进行的任务，都必须随时写进文档并同步更新
+    HANDOVER 和 TODOS，避免突然中断任务后，不能随时接手中断任务。」
+    判据三条：
+      ① TODOS §一「进行中」条目集合 == HANDOVER「当前在途」集合（两处必须同步）；
+      ② 每个活动项在台账有登记行且状态确为在途（收官未删 = 残留，必红）；
+      ③ 台账真在途（无批次标签提交）的批次必须已写入文档——`committed_wnums=None`
+         表示 git 不可用（浅克隆/异常），本向跳过（与 preflight W956 的登记滞后口径一致：
+         已有提交的旧行属「登记滞后」，告警不在此硬判，避免历史欠账卡死提交）。
+    """
+    issues = []
+    active = parse_todos_active(todos_text)
+    if active is None:
+        issues.append("TODOS.md 未解析出「## 一、进行中」段（进行中任务不可见）")
+        active = set()
+    inflight = parse_handover_inflight(handover_text)
+    if inflight is None:
+        issues.append("HANDOVER.md 未解析出「当前在途 = 无|W####」锚点行（在途状态不可见）")
+        inflight = set()
+    if active != inflight:
+        issues.append(
+            "TODOS §一 进行中 %s ≠ HANDOVER「当前在途」%s（两处须同步更新）"
+            % (sorted(active), sorted(inflight))
+        )
+    ledger = {}
+    for r in ledger_rows or []:
+        if isinstance(r.get("w"), int):
+            ledger[r["w"]] = r.get("status", "")
+    for w in sorted(active):
+        if w not in ledger:
+            issues.append("TODOS §一 进行中 W%d 在台账无登记行（先认领再施工）" % w)
+        elif not is_inflight_status(ledger[w]):
+            issues.append(
+                "TODOS §一 进行中 W%d 的台账状态已收官（%s）——收官须同批删除该项"
+                % (w, (ledger[w] or "").strip()[:24])
+            )
+    if committed_wnums is not None:
+        for w in sorted(w for w, st in ledger.items() if is_inflight_status(st)):
+            if w not in committed_wnums and w not in active:
+                issues.append(
+                    "台账在途 W%d 未登记到 TODOS §一 / HANDOVER「当前在途」——中断即无法接手" % w
+                )
+    return issues
+
+
+def _committed_wnums_or_none():
+    """git 已提交批次号集合（批次标签口径·与 preflight 同源）；浅克隆/异常返回 None。"""
+    try:
+        from preflight_check import git_bin, git_log_subjects, wnum_commit_index
+
+        r = subprocess.run(
+            [git_bin(), "rev-parse", "--is-shallow-repository"],
+            cwd=ROOT, capture_output=True, text=True, timeout=30,
+        )
+        if (r.stdout or "").strip() == "true":
+            return None
+        return set(wnum_commit_index(git_log_subjects(git_bin(), cwd=ROOT)))
+    except Exception:  # noqa: BLE001 — git 面不可用 ⇒ 跳过该方向（其余判据仍生效）
+        return None
 
 
 def _numbering_rule_issues(changelog, cm):
@@ -124,30 +200,67 @@ def main():
     if cm:
         issues.extend(footer_freshness_issues(handoff, cm.group(2) or cm.group(3)))
 
+    # 8. 续接可见性（W1411·用户 2026-12-04 令）：TODOS §一 ↔ HANDOVER 在途 ↔ 台账
+    try:
+        todos = read_rel("TODOS.md")
+        ledger_rows = parse_ledger(read_rel(LEDGER_REL))["rows"]
+        issues.extend(resume_visibility_issues(todos, handoff, ledger_rows,
+                                               _committed_wnums_or_none()))
+    except OSError as exc:
+        issues.append("续接面不可读（TODOS.md / 台账）：%s" % exc)
+
     if issues:
         for it in issues:
             print("FAIL  " + it)
         print("治理文档维护契约检查失败：%d 项" % len(issues))
         return 1
-    print("治理文档维护契约通过（骨架/黑名单/重复/HEAD/编号/契约覆盖/最后更新新鲜度 7 项全过）")
+    print("治理文档维护契约通过（骨架/黑名单/重复/HEAD/编号/契约覆盖/最后更新新鲜度/续接可见性 8 项全过）")
     return 0
 
 
+_TODOS_OK = (
+    "## 一、进行中\n\n"
+    "- **W1411 续接可见性铁律**（2026-12-04）\n"
+    "  - 当前步骤：落地判据\n"
+    "  - 下一步：收官\n"
+    "\n## 二、待办\n\n| # | 方向 | 事项 | 判据 |\n|---|---|---|---|\n"
+)
+_HANDOVER_OK = "> **当前在途 = W1411（续接可见性铁律）**（W1400–W1410 均已提交入库）\n"
+_TODOS_IDLE = "## 一、进行中\n\n（无——W1407 已于 2026-12-04 收官）\n\n## 二、待办\n"
+_HANDOVER_IDLE = "> **当前在途 = 无**（W1400–W1410 均已提交入库）\n"
+
+
 def _self_test():
-    """W1053 G-06：footer_freshness_issues 注入式三例（链首一致绿/不一致红/无条目红）。"""
-    ok_all = True
+    """W1053 G-06 三例（最后更新新鲜度）+ W1411 五例（续接可见性三面一致）。"""
+    cases = []
+
+    # T1-T3：最后更新新鲜度（W1053 G-06）
     good = "最后更新：2026-10-31（W1052 标题）·2026-10-30（W1051 旧）\n"
-    r = footer_freshness_issues(good, "1052")
-    print("%s  T1 链首一致放行（G-06）" % ("PASS" if not r else "FAIL"))
-    ok_all &= not r
-    bad = good.replace("（W1052 标题）", "（W1050 标题）")
-    r = footer_freshness_issues(bad, "1052")
-    print("%s  T2 链首滞后必红（G-06）" % ("PASS" if r else "FAIL"))
-    ok_all &= bool(r)
-    r = footer_freshness_issues("无更新行文本", "1052")
-    print("%s  T3 无条目必红（G-06）" % ("PASS" if r else "FAIL"))
-    ok_all &= bool(r)
-    print("---- governance-docs self-test：%d/3 通过 ----" % (3 if ok_all else 0))
+    cases.append(("T1 链首一致放行（G-06）", not footer_freshness_issues(good, "1052")))
+    cases.append(("T2 链首滞后必红（G-06）",
+                  bool(footer_freshness_issues(good.replace("（W1052 标题）", "（W1050 标题）"), "1052"))))
+    cases.append(("T3 无条目必红（G-06）", bool(footer_freshness_issues("无更新行文本", "1052"))))
+
+    # T4-T8：续接可见性（W1411）
+    led = [{"w": 1411, "status": "进行中"}, {"w": 1410, "status": "**已收官**（40c16b31a）"}]
+    cases.append(("T4 三方一致放行", not resume_visibility_issues(
+        _TODOS_OK, _HANDOVER_OK, led, committed_wnums=set())))
+    cases.append(("T5 HANDOVER 未同步必红", bool(resume_visibility_issues(
+        _TODOS_OK, _HANDOVER_IDLE, led, committed_wnums=set()))))
+    cases.append(("T6 台账已收官但 TODOS 未清必红", bool(resume_visibility_issues(
+        _TODOS_OK, _HANDOVER_OK,
+        [{"w": 1411, "status": "**已收官**（abc1234）"}], committed_wnums={1411}))))
+    cases.append(("T7 台账真在途但文档未登记必红", bool(resume_visibility_issues(
+        _TODOS_IDLE, _HANDOVER_IDLE, led, committed_wnums=set()))))
+    cases.append(("T8 登记滞后行放行（git 已有提交）", not resume_visibility_issues(
+        _TODOS_IDLE, _HANDOVER_IDLE, led, committed_wnums={1411})))
+
+    ok_all = True
+    for name, ok in cases:
+        print("%s  %s" % ("PASS" if ok else "FAIL", name))
+        ok_all &= ok
+    print("---- governance-docs self-test：%d/%d 通过 ----"
+          % (sum(1 for _, ok in cases if ok), len(cases)))
     return 0 if ok_all else 1
 
 

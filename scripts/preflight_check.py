@@ -2,7 +2,7 @@
 """preflight_check.py — 批次开工前置核验器（S-33 落地 · W736 建 · 复盘第 38 篇 §3）。
 
 并发场景动工前跑一次，把「取号并发族」事故（W659/W660 → W726 两代）拦在开工之前。
-六项核验：
+八项核验：
   1. fetch origin —— 远端可达（Windows 走系统 Git；fetch 失败自动降级 GitHub API 通道·W732 实证备路）
   2. origin/main 顶部 —— 提交哈希 + 标题（供撞号判定）
   3. 对账表取号 —— 已认领最大 W 号 + 现势下一自由号（二者不衔接时告警）
@@ -14,6 +14,9 @@
   6. 环境 —— 仓库根校验 + python/pytest/ruff 可用性
   7. 台账 hash 空缺 —— 状态列已收官但 hash 列空/占位、且 git 已有该 W 提交
      ⇒ WARN（W1289·告警不拒绝·不改退出码·不参与 touches 交集拒绝）
+  8. 续接可见性 —— 声明 --self W#### 时，TODOS.md §一 与 HANDOVER.md「当前在途」
+     必须同步登记该号（W1411·用户 2026-12-04 令：进行中/后续任务随时写进文档，
+     中断后可按文档接手）⇒ 缺登记/两处不同步 = FAIL 拒绝开工
 
 用法：
     python scripts/preflight_check.py [--no-fetch] [--touches <逗号分隔的共享文件清单>] [--self W###]
@@ -21,7 +24,7 @@
 典型动工流（认领 W739 后）：
     python scripts/preflight_check.py --touches "AGENTS.md, docs/agent/pitfalls.md" --self W739
 
-退出码：0=无风险项；1=有风险（fetch 双通道失败 / 取号异常 / touches 交集冲突 / 不在仓库根）。
+退出码：0=无风险项；1=有风险（fetch 双通道失败 / 取号异常 / touches 交集冲突 / 续接面未登记或未同步 / 不在仓库根）。
 """
 import argparse
 import json
@@ -62,7 +65,10 @@ def run(args, timeout=60):
 # 已写「**已合并（PR #142·8f724d1f）**」而 is_inflight 不识别 ⇒ preflight 每批误报「登记滞后」WARN）。
 # W1339（P-11 根修）：补「占位空号」——W1228 起引入的**空号终态**登记形态（W1262 实证：
 # 状态列写「占位空号（成果已并入 W1263 收官）」被误判在途 ⇒ touches 假交集拒绝新批开工）。
-DONE_PREFIXES = ("已收官", "已闭环", "已合并", "已让号", "已撤销", "占位空号")
+# W1411：状态词表与在途判定下沉 gate_common（单一来源·第 22 槽共用同一口径）；
+# 本文件保留 DONE_PREFIXES 与 is_inflight 公开面（测试与旧消费方按
+# preflight_check.is_inflight / DONE_PREFIXES 取用），判定本体只在 gate_common 一份。
+DONE_PREFIXES = _gc.DONE_PREFIXES
 
 # W1315：状态列 / touches 列的内容定位与台账解析已下沉 `utils/gate_common.py`
 # （`_locate_status_idx` / `_locate_status` / `_locate_touches` / `_split_touches` /
@@ -129,20 +135,14 @@ def interference_log_hint(reason):
 
 
 def is_inflight(status):
-    """在途判定：状态列剥离全部星号与空白后，非「已收官/已闭环」开头即在途。
+    """在途判定（W1411 起判定本体下沉 `utils.gate_common.is_inflight_status`·单一词表）。
 
-    加固史（W739→W741）：对账表状态列是 Markdown 自由文本——加粗（**已收官**）、
-    单星（*已收官*）、多星、空白前缀都可能由排版引入。首版 startswith 被加粗击穿
-    （狗粮实证）；二版 replace("**") 剥不到单星；本版 re.sub(r"[\\s*]+","") 全量剥离，
-    任何强调/空白变体都不影响判定（回归形态见 test_inflight_with_bold_status 族）。
-    W681 式「进行中（剩余=真端点联调待用户三键）」判在途——但其 touches 为空（历史行），
-    空集与任何清单交集为空，天然不挡路（旧在途批次无害化）。
-
-    W956 起（P-43-01）本函数只答「登记面语义」；**是否参与 touches 交集拒绝**由
-    main() 里的 git 条件二分（split_inflight_lagged）裁定——登记面说在途而 git 已有
-    该 W 提交的行是「登记滞后」，告警不拒绝（W954 实证：8 个陈旧在途行曾把开工恒红卡死）。
+    状态列剥空白/星号后不以「已收官/已闭环/已合并/已让号/已撤销/占位空号」开头即在途
+    （W739→W741→W1160→W1339 沿革；回归形态见 test_inflight_* 族）。
+    W956 起本判定只答「登记面语义」；是否参与 touches 交集拒绝由 main() 的 git 条件二分裁定
+    （台账标在途而 git 已有该 W 提交 = 登记滞后·告警不拒绝）。
     """
-    return not re.sub(r"[\s*]+", "", status).startswith(DONE_PREFIXES)
+    return _gc.is_inflight_status(status)
 
 
 # W956（P-43-01·WF-08-a）：登记面自愈——「在途」判定加 git 条件。
@@ -618,6 +618,46 @@ _HANDOFF_FACES = ("CHANGELOG.md", "HANDOVER.md", "README.md", "STRUCTURE.md",
                   "AGENTS.md", "CITATION.cff", "scripts/output/file-index.md")
 
 
+def _step_resume_visibility(self_num, problems):
+    """3.45) 续接可见性（W1411·用户 2026-12-04 令）：开工即登记·两处同步。
+
+    用户原令：「进行中的任务和后续要进行的任务，都必须随时写进文档并同步更新
+    HANDOVER 和 TODOS，避免突然中断任务后不能随时接手中断任务。」
+    判据（声明 --self W#### 时硬判）：TODOS.md §一 有该号条目 AND HANDOVER.md
+    「当前在途」锚点含该号 AND 两处集合相等——缺一即 FAIL（未登记不得开工：
+    开工后中断则文档无断点，接手方无从恢复）。
+    """
+    if self_num is None:
+        print("NOTE  续接可见性：未声明 --self，跳过开工登记核对（建议始终带 --self）")
+        return
+    try:
+        todos = open(os.path.join(ROOT, "TODOS.md"), encoding="utf-8").read()
+        hand = open(os.path.join(ROOT, "HANDOVER.md"), encoding="utf-8").read()
+    except OSError as exc:
+        print(f"FAIL  续接可见性：TODOS/HANDOVER 不可读（{exc}）")
+        problems.append("续接面不可读（TODOS.md / HANDOVER.md）")
+        return
+    active = _gc.parse_todos_active(todos)
+    inflight = _gc.parse_handover_inflight(hand)
+    issues = []
+    if active is None:
+        issues.append("TODOS.md 缺「## 一、进行中」段")
+    elif self_num not in active:
+        issues.append(f"TODOS.md §一 未登记 W{self_num}（须含 当前步骤/下一步/判据/关键文件）")
+    if inflight is None:
+        issues.append("HANDOVER.md 缺「当前在途 = 无|W####」锚点行")
+    elif self_num not in inflight:
+        issues.append(f"HANDOVER.md「当前在途」未含 W{self_num}")
+    if active is not None and inflight is not None and active != inflight:
+        issues.append(f"TODOS §一 {sorted(active)} ≠ HANDOVER 当前在途 {sorted(inflight)}（两处须同步）")
+    if issues:
+        for ln in issues:
+            print("FAIL  续接可见性：" + ln)
+        problems.append("续接面未登记/未同步（第 22 槽 C8 同口径）")
+    else:
+        print(f"OK    续接可见性：W{self_num} 已在 TODOS §一 与 HANDOVER「当前在途」同步登记")
+
+
 def _step_worktree(git):
     """4) 工作树态 + W982 手搓前置劝导（只提示不拦截）。W1158 自 main 拆出。"""
     r = run([git, "status", "--porcelain", "-z"])
@@ -750,6 +790,9 @@ def main():
     _sn = args.self_w.strip().lstrip("Ww")
     self_num = int(_sn) if _sn.isdigit() else None
     _step_collision_and_selfnum(git, ledger, self_num, problems)
+
+    # 3.45) 续接可见性（W1411·用户 2026-12-04 令）：开工即登记 TODOS §一 + HANDOVER 在途
+    _step_resume_visibility(self_num, problems)
 
     # 3.5) touches 在途盘点 + 交集拒绝（W739）+ git 条件二分（W956·P-43-01）
     _committed = _step_touches(git, ledger, args, self_num, problems)

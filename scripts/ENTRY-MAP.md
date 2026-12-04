@@ -214,7 +214,7 @@
 | `scripts/mutation_lab.py` | `batch_closeout.py` |
 | `scripts/package_analysis_sync.py` | `ci_sim.py` |
 | `scripts/plan_template_review.py` | `check_plan_template.py` |
-| `scripts/preflight_check.py` | `archive_ledger_rows.py`、`check_doc_size_budget.py`（另 1 处） |
+| `scripts/preflight_check.py` | `archive_ledger_rows.py`、`check_doc_size_budget.py`（另 2 处） |
 | `scripts/rebuild_section.py` | `batch_cascade.py`、`batch_closeout.py` |
 | `scripts/relink_public_css.py` | `check_token_coverage.py` |
 | `scripts/scan_targets.py` | `check_emoji_icons.py` |

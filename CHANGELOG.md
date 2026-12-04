@@ -1,3 +1,15 @@
+### W1411（2026-12-04）：续接可见性铁律批
+
+**本批要点**（W1411 续接可见性铁律批）：
+
+> **来源**：用户 2026-12-04 补充令——「进行中的任务和后续要进行的任务，都必须随时写进文档并同步更新 HANDOVER 和 TODOS，避免突然中断任务后不能随时接手中断任务」。
+> - **规则面（三处落规则）**：① AGENTS 铁律 25（开工即写 TODOS §一 + HANDOVER「当前在途 = W####」，每完成一步即更新，收官即清；文档是唯一断点）；② TODOS 维护契约第 ③ 条与条目形态（批次号 + 已完成/当前步骤/下一步/判据/关键文件）、HANDOVER 维护契约第 ⑥ 条与锚点行；③ 批次交付流水线第 1 步加「续接面登记」、第 7 步加「续接面清理」，新 Agent 启动 Prompt 接手先读 TODOS 断点。
+> - **机器判据（两处同源）**：① 第 22 槽检查 8（`check_governance_docs.py`）——TODOS §一 ↔ HANDOVER「当前在途」↔ 台账在途行**三方集合一致**，收官未删 / 在途未登记 / 两处不同步 = FAIL；② preflight 第 8 检——开工面按 `--self` 硬判同两处已登记；解析与状态词表下沉 `utils/gate_common.py`（`parse_todos_active` / `parse_handover_inflight` / `is_inflight_status`），与 W956「登记滞后」口径同源（git 已有批次标签提交的旧行不卡提交，浅克隆跳过该向）。
+> - **判据**：`check_governance_docs.py --self-test` **8/8**（新增 T4-T8：一致放行 / HANDOVER 未同步必红 / 收官未清必红 / 在途未登记必红 / 登记滞后放行）；preflight 对未登记号的负例判 FAIL、对本批正例判 OK；全量 verify **90/90 段 0 FAIL**；ruff 0 问题。
+> - **本批自身即样本**：开工先登记（TODOS §一 W1411 + HANDOVER 在途），中途按步骤更新，收官回填时清回「无」——规则生效当批可验证。
+> - **状态**：已落地（认领 W1411·本地提交待推送）。
+> - **文件**：scripts/utils/gate_common.py、scripts/check_governance_docs.py、scripts/preflight_check.py、docs/agent/gates.md、docs/10-方法论沉淀/批次交付流水线.md、docs/00-导读/新Agent启动Prompt.md、AGENTS.md、TODOS.md、HANDOVER.md
+
 ### W1410（2026-12-04）：可视化数据门禁提并发批
 
 **本批要点**（W1410 可视化数据门禁提并发批）：
@@ -820,21 +832,6 @@
 > - **文件**：见 file-index W1348 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1347（2026-11-28）：P3 标题结论化：分析页改专题名加结论双段式
-
-> **来源**：用户 2026-11-28「P3 的标题主题化」→ 追问格式后裁决「专题名：结论（推荐）」+「全量改完」。W1341 报告 §七.1：90 页 `<title>` 全是主题名（如「语言风格雷达图」），读者需读完图才知道要点。
-> - **格式裁决（含一条实测理由）**：`<title>` = `og:title` = 「专题名：结论 · 详解西游记」；`<h1>` = 结论句。主题词必须留在 `<title>` 里——`scripts/_gen_search_index.py` 用 `<title>` 经 jieba 切词写入搜索索引 `kw`（前端 +4 加权），结论前置会把「雷达图 / 关系图谱」等图型词挤出标题 ⇒ 站内搜这类词搜不到该页。故取「主题在前、结论在后」，结论通过 `<h1>` 与首屏直接送到读者眼前。
-> - **结论规则**：≤18 字（去空格计）· 必须是判断而非主题名 · 优先量化（排名/占比/极差/首最）· 数字须出自本页正文或图注 · 不加句末标点 · 不重复图型词。
-> - **范围**：82 个分析页改三处（`<title>` / `og:title` / `<h1>`）。8 个工具与参考页（全站搜索 / 原著全文检索 / 数据浏览器 / 知识图谱探索器 / 全站标签云 / 术语表 / 八十一难可交互视图 / 人物关系可交互视图）**保留原样**——它们是功能入口，没有可陈述的结论，硬造结论即为失真。
-> - **作业方式**：代理分 5 组逐页读 tagline / KPI / 图注 / 洞察块提炼结论，回传 `{file, topic, conclusion, basis}`（basis = 支撑结论的页面原文，便于复核）；主会话用一次性脚本做 4 道机器校验后统一写盘：① ≤18 字 ② 全局唯一 ③ 专题名须命中现标题 ④ 结论里的数字 token 至少一个在该页出现过。
-> - **事故与根修（本批最该记的一条）**：首轮替换用 `<title>(.*?)</title>` 直接匹配，在 `poetry-density.html` 命中**顶部模板注释**里的 `<title>` 字样（注释里写着「2. 修改 <title>、.hero 内标题…」），跨 22 行吃掉注释后半与 `<html>/<head>/<meta charset>/CSP/viewport` 整段 head 结构。发现方式=`git diff --numstat` 出现 3/25 的异常行数（其余页一律 3/3）。处置：`git checkout --` 回滚该页，把替换改成**注释掩码 + 位移替换**（`<!--…-->` 逐字符掩为空格后定位 span，再按偏移改原文），复跑后该页收敛为 3/3。教训：批量改 head 的正则必须先屏蔽注释，且批量写盘后必须看增删行数的分布，不能只看「改了几页」。
-> - **级联根修**：`<h1>` 换成结论句后，页脚「同类可视化推荐」的链接名会跟着变成句子（`scripts/w1327_related_links.py::_page_title` 原取 h1 首段）。导航标签不该是结论句 ⇒ 该函数改为**优先取 `<title>` 的专题名**（剥「 · 详解西游记」后缀与「：结论」段），h1 仅作兜底；重放后 39 页标签回到专题名，`--check` 0 失败。
-> - **搜索索引**：`python scripts/_gen_search_index.py` 重生成（docs 999 / zh 100 / en 138，与门禁实算一致）。
-> - **验证**：`verify_delivery.py --scope full` 核心全部通过（第 46 槽索引新鲜度、第 80 槽对比度、第 82 槽内容完备度均绿）；两个对比度探针（body / graphic 两口径）各 0 处违例；`_w1266_render_legend.py` 图例渲染档案刷新；`w1327_related_links.py --check` PASS；机器校验 82 页全过，另人工逐页核对 8 页 basis 原文（81-hardships / cave-estate / monster-background / narrative-rhythm-curve / philosophy / four-dimensional / wukong-tangseng-benchmark / dialogue-sentiment）与结论一致。
-> - **偏差与边界（如实）**：① `character-semantic-network` 与 `theological-intervention-network` 两页 HTML 内**各有两个 `<h1>`**（hero 与正文 header 各一），本批同步改为同一结论句，重复 h1 的既有结构缺陷未动；② `tag-cloud.html` 的条目 `title/desc` 未同步——导航标签按设计保持专题名，不随结论漂移；③ `site/en/` 138 页标题不在本批（EN 站另排）；④ 结论属编辑判断，机器只保证了长度/唯一/数字回查，语义是否成立建议人工再过一遍。
-> - **文件**：见 file-index W1347 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -842,7 +839,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1410），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1411），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

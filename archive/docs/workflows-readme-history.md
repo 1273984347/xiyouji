@@ -218,3 +218,4 @@
 + W1408 宿主点号目录改由工具层识别：去 .gitignore 与代码内品牌字面量，Security 作业恢复绿·无 workflow 结构改动）。
 + W1409 探针跨 run 缓存改增量键：run_id 唯一键 + restore-keys 前缀，治每批近全量重采·无 workflow 结构改动）。
 + W1410 第 43 槽 worker 默认 5 升 8，CI 侧 verify 加 --profile 留段级耗时排行·无 workflow 结构改动）。
++ W1411 进行中与后续任务实时写入 TODOS 与 HANDOVER，第 22 槽 C8 与 preflight 第 8 检双机检·无 workflow 结构改动）。
