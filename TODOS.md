@@ -9,12 +9,7 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-- **W1411 续接可见性铁律**（2026-12-04·用户令）
-  - 已完成：占号/认领/规则三面落地（AGENTS 铁律 25 · TODOS/HANDOVER 契约 · 流水线第 1/7 步）· 第 22 槽 C8 + preflight 第 8 检（self-test 8/8）· 全量 verify 90/90 · pytest 2164 passed 4 skipped · guardrails 0 FAIL
-  - 当前步骤：收官链 gate 复跑（cascade/rebuild/stats/versions/csp/sync 已完成；sitemap 越界已补登记；E-199 已修）
-  - 下一步：本地提交（内容笔）→ 台账回填与续接面清理（回填笔）→ 按用户裁决不推送
-  - 判据：`check_governance_docs.py --self-test` 8/8；`verify_delivery.py` 绿；preflight 第 8 检对 W1411 判 OK
-  - 关键文件：AGENTS.md · TODOS.md · HANDOVER.md · scripts/utils/gate_common.py · scripts/check_governance_docs.py · scripts/preflight_check.py
+（无——W1411 已于 2026-12-04 本地提交 `e1dc2fe05` 并收官回填；下一批待用户点名）
 
 ## 一之二、挂起交付（下一批首笔提交带走）
 
