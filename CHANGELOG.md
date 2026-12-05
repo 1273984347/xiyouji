@@ -1,3 +1,15 @@
+### W1412（2026-12-05）：审计欠账复核与 MCP 真装批
+
+**本批要点**（W1412 审计欠账复核与 MCP 真装批）：
+
+> **来源**：用户点名「审计欠账复核」＋两项裁决——fastmcp 现在装、.workbuddy 直接删除。
+> - **复核面（十项全清偿确认）**：2026-11-06 两份审计报告的登记专批逐项实读核销——48 件未接线脚本（W1230）/单侧键 1702 条（W1231·判据入第 53 槽）/复杂度棘轮（W1233 C901 清零＋W1237 PLR1702 十九条清零）/E2E 接线（W1234·提交 6da364945）/emoji 挂槽·reader-rss 新鲜度·packaging 同步 CI·brand-runtime·#51（W1232·第 72/73/74 槽见 gates.md 头注）；唯一未完项 MCP 注册＝本批真装清偿。
+> - **fastmcp 根因与修法**：原钉版 fastmcp>=0.1.0,<1.0 在今日 PyPI 不可满足——0.x 版本号已被项目方重发为 4 代 slim 构建物（server 面 import `mcp.server.request_state`，mcp SDK 1.2.0→1.30.0 共 9 版 wheel 探针全无此模块）；改锁 `fastmcp[server]>=4,<5`（实装 fastmcp 4.2.7 + fastmcp-slim 4.2.7 + mcp 2.3.0）。服务端 API 面（FastMCP(name, instructions=)＋@mcp.tool(annotations=)＋mcp.run()）零改动兼容，仅 pyproject 钉版与 docstring/README 安装行随契约更新。
+> - **判据**：in-memory Client 真挂载自测——5 工具全列、readOnlyHint 全 True（MOUNT SMOKE PASS）；mock 面 test_xiyouji_mcp.py＋test_xiyouji_mcp_extra.py **101 passed**；`from fastmcp import FastMCP, Context` server 面导入 OK。
+> - **.workbuddy 处置**：复核发现其非死残留——仍每日写入（最新 2026-12-04·W1405-W1408 真实收官日志·commit hash 与官方史一致）；经用户知情裁决删除（3.7MB·写入者下次会话可重建·gitignore 隔离不涉仓内面）；`.workbuddy-ai/` 已不存在。
+> - **状态**：已收官（本地提交待推送·hash 待台账回填）。
+> - **文件**：mcp-server/pyproject.toml、mcp-server/xiyouji_mcp.py、mcp-server/README.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1412_spec.json
+
 ### W1411（2026-12-04）：续接可见性铁律批
 
 **本批要点**（W1411 续接可见性铁律批）：
@@ -817,21 +829,6 @@
 > - **文件**：见 file-index W1349 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1348（2026-11-28）：对抗审查 P0 修复：页脚标签去注释污染 + title 消费者收口
-
-> **来源**：W1347 派出的对抗式审查判定**不通过**——6 个页面的页脚「同类可视化推荐」链接文字变成模板注释残句（如「、.hero 内标题 / 副标题 / tagline 3. 在 EMBEDDED_DATA…」），用户可见面已污染。
-> - **根因（同一错误修了一半）**：W1347 把页脚标签源从 h1 改为 `<title>`，但 `scripts/w1327_related_links.py::_page_title` 用 `<title>(.*?)</title>` 直接扫原文、**未屏蔽注释**。`poetry-density.html` 与 `glossary.html` 顶部模板注释里写着「2. 修改 `<title>`、.hero 内标题…」，正则跨行吃到注释尾部 ⇒ 引用这两页的 6 条链接被写坏。W1347 的临时批处理脚本已用「注释掩码」修过同一形态，**却只修了临时脚本、没修生产生成器**——这是本批最该记的教训：同根因多载体，修一处等于没修。
-> - **修法**：新增 `_title_from_html()`——先 `re.sub` 剥 `<!--…-->` 再取 `<title>`；标签含 `、 < > & "` 或超 28 字判非法，依次回退 h1、文件名，绝不把残句写进页面。`_page_title` 改为其薄封装。
-> - **判据补洞（假绿根因）**：`--check` 原来只核对 href 数量/自页/分组，**不看链接文字** ⇒ 垃圾标签照样 `CHECK PASS`，W1347 还把它当验收证据写进了 CHANGELOG。现新增「链接文本 == 本组标签源」（看板类别取卡片 `.label`·文件名族取页面专题名）比对：修复前精确报出 6 条，`--apply` 实际改动 6 页，再跑 `CHECK PASS 问题 0 条`。
-> - **title 消费者收口（同族未收口项）**：`site/static/js/recent.js`（最近浏览）按 ` · ` 切标题、`site/static/js/chart-a11y.js`（图表 aria-label）按 `· | —` 切，标题改「专题名：结论」后会带出结论句 ⇒ 两处补 `：` 切分，标签回到专题名。
-> - **行尾契约**：`scripts/gen_sitemap.py` 的 `write_text` 缺 `newline="\n"` ⇒ 每次重跑工作树留 CRLF（`git ls-files --eol` = `i/lf w/crlf`）⇒ 显式 LF 后重生成，现为 `i/lf w/lf`。
-> - **判据去自指**：`tests/unit/test_check_chart_data.py` 的基线期望原由 `ccd.load_baseline()` 给出（加载器坏 ⇒ 期望也变 0，自己比自己）⇒ 改为直接数基线文件非注释行；`tests/unit/test_w1327_related_links.py` 新增 3 例（注释内 `<title>` 不被误取 / 「：结论」段剥离 / 垃圾标签回退 h1）。
-> - **审查订正（如实回写）**：① W1347 段写的「check_chart_data 嵌套推导式根修」实为 guardrails 风格档判据（`next(...)` 在 Python 3 合法，非语法缺陷），属等价重构；② W1347「8 个工具页不动」指标题不动，`tag-cloud.html` 的页脚版本行由级联维护属正常。
-> - **遗留未修**：`character-semantic-network.html` 与 `theological-intervention-network.html` 各含 2 个 `<h1>`（现为同一结论句，页内重复），属页面结构改造，另批处理。
-> - **验证**：`w1327_related_links.py --check` PASS（修复前 6 条·修复后 0 条）；两测 19 passed；两个对比度探针（body / graphic）各 0 处违例；图例渲染档案刷新；`verify_delivery --scope full` 与提交后 `pre_push_gate` 结果见收官记录。
-> - **文件**：见 file-index W1348 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -839,7 +836,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1411），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1412），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

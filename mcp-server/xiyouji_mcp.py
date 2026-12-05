@@ -13,7 +13,7 @@
     5. xiyouji_a11y_audit     — HTML 可访问性审查
 
 Transport: stdio（本地 server）
-依赖：fastmcp（pip install fastmcp）
+依赖：fastmcp[server]>=4,<5（W1412 起·钉版发现与根因见 pyproject.toml 注）
 
 启动：
     python mcp-server/xiyouji_mcp.py
@@ -33,7 +33,7 @@ try:
     from fastmcp import FastMCP
 except ImportError:
     sys.stderr.write(
-        "[xiyouji_mcp] 缺少依赖 fastmcp。请运行: pip install fastmcp\n"
+        "[xiyouji_mcp] 缺少依赖 fastmcp。请运行: pip install \"fastmcp[server]>=4,<5\"\n"
     )
     sys.exit(1)
 

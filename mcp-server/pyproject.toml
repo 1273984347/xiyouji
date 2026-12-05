@@ -4,8 +4,12 @@ version = "0.1.0"
 description = "《详解西游记》项目工程化工具 MCP Server"
 requires-python = ">=3.10"
 dependencies = [
-    # P2-7：主版本范围锁（FastMCP 0.x API：FastMCP() + mcp.run()），防浮动到 3.x 大改版
-    "fastmcp>=0.1.0,<1.0",
+    # W1412：主版本范围锁改 4.x。实测（2026-12-05）PyPI 的 fastmcp 0.x 已被项目方重发为
+    # 4 代 slim 构建物：server 面 import `mcp.server.request_state`，仅 mcp SDK 2.x 有该模块，
+    # 钉 0.x 不可满足。4.x 下本服务端 API 面（FastMCP(name) + @mcp.tool(annotations=) +
+    # mcp.run()）经 in-memory Client 真挂载自测零改动兼容；server 面由 fastmcp[server] extras 提供。
+    # 锁 <5 防 5.x 大改版（与原 P2-7 意图同型）。
+    "fastmcp[server]>=4,<5",
 ]
 
 [project.scripts]

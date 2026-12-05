@@ -3,7 +3,7 @@
 > **轨标**：工程化工具
 > **版本**：v0.1.0（W201 v2.2.24 mcp-builder skill 落地）
 > **Transport**：stdio（本地 server）
-> **依赖**：Python ≥3.10 + fastmcp
+> **依赖**：Python ≥3.10 + fastmcp[server]>=4,<5（W1412 起·PyPI 的 0.x 已重发为无 server 面的 slim 构建·详见 pyproject.toml 注）
 
 将项目内 5 个高价值只读工具封装为 MCP（Model Context Protocol）工具，让 LLM 能直接调用项目工程化能力，辅助跨 session 接续、DRL spot-check、数据校验、链接校验、可访问性审查。
 
@@ -24,14 +24,14 @@
 ### 方式 1：直接运行
 
 ```bash
-pip install fastmcp
+pip install "fastmcp[server]>=4,<5"
 python mcp-server/xiyouji_mcp.py
 ```
 
 ### 方式 2：通过 fastmcp run
 
 ```bash
-pip install fastmcp
+pip install "fastmcp[server]>=4,<5"
 fastmcp run mcp-server/xiyouji_mcp.py
 ```
 
