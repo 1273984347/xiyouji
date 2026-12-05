@@ -9,12 +9,7 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-- **W1412 审计欠账复核与 MCP 真装**
-  - 已完成：占号；十项 2026-11-06 审计欠账复核全清偿确认（抽查落地形态全核实）；fastmcp 真装 4.2.7（钉版改 fastmcp[server]>=4,<5·PyPI 0.x 已重发为 slim 构建不可满足）真挂载自测 5 工具全列 PASS；mock 面 101 passed；.workbuddy 本地目录已删（用户知情裁决）；契约面（pyproject/docstring/README）随钉版更新；spec 登记面 34 行齐；sync 步已过
-  - 当前步骤：gate 段续跑（--resume-from gate）——首轮 verify 红于 C8（台账 W1412 在途 vs TODOS/HANDOVER 已清面·清面时序错误），已按 W1411 先例恢复在途面后重跑
-  - 下一步：gate 绿 → safe_commit 主干提交 → 台账 hash 回填＋TODOS/HANDOVER 清面回「无」→ chore 提交（推送等用户口令）
-  - 判据：pre_push_gate 全绿（ci_sim SKIP 属未提交态正常）；提交后 C8 三方一致；CHANGELOG W1412 段由 cascade 落段
-  - 关键文件：TODOS.md · HANDOVER.md · mcp-server/pyproject.toml · mcp-server/xiyouji_mcp.py · mcp-server/README.md · docs/00-导读/W批次编号对账表.md · scripts/output/_w1412_spec.json
+（无——W1412 已于 2026-12-05 本地提交 `5af5ba30d` 并收官回填；下一批待用户点名）
 
 ## 一之二、挂起交付（下一批首笔提交带走）
 
