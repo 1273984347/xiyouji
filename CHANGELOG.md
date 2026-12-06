@@ -1,3 +1,18 @@
+### W1421（2026-12-07）：Security 收尾批
+
+**本批要点**（W1421 Security 收尾批）：
+
+> **来源**：W1420 推送后 `Security` 仍红，查明除已修的 pip 面外还有两项：npm 侧 `dompurify` 高危、品牌字面量守卫 10 处存量命中；另查出**该守卫从未接入本地提交面**（只在 CI 跑）。
+> - **① npm 高危修复**：`xiyouji-agent-web` 直依赖 `dompurify` 由 `^3.4.17`（锁 3.4.17）升至 `^3.5.1`（锁 3.5.1）。advisory 覆盖 `<=3.4.18`（GHSA-qm7q-q8h9-jg8q / GHSA-hrxw-jjj6-2g2j）；升版后 `npm audit --omit=dev --audit-level=high` = **0 vulnerabilities**。package.json 范围同步上调，防后续安装回退到高危版。
+> - **② 品牌守卫改判据（用户批准的基线豁免）**：原判据要求「全仓明文零命中（含 archive）」，而 10 处存量全在**禁改面**（CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec）——零命中与禁改不可同时成立。改为「**存量基线 + 零新增**」：按「文件 + 归一化整行」sha1 指纹放行存量（10 条），基线外任何命中照旧判红；**换一句话写同一个词会判红**（基线不是文件白名单，自测有专门一例守这点）。
+> - **③ 守卫上提进提交面（结构性根因）**：此前该守卫**只在 CI security.yml 跑**⇒ W1412 写下那批文本时本地全绿，攒 18 笔才在推送时红。`.githooks/pre-commit` 增设第 3 步（fail-closed：退出码 1=有新增命中 / 2=判据未执行，两者皆拦），后续步骤重编号 4/5/6。
+> - **实测三连**：`--self-test` **67/67**（新增 4 例基线分流与指纹敏感性）；全仓扫描「零新增 + 存量 10」退出码 0；**注入一行新命中后退出码 1**（钩子拦截有效性反证）；`sh -n .githooks/pre-commit` 语法通过。
+> - **自指违规留痕**：改守卫时我在自测里直接写了明文字面量，被守卫自己判红——违反其纪律①「字面量不得在本文件明文出现」。改为从解码结果运行时派生后归零。**守卫抓到自己的作者，说明这道防线是活的。**
+> - **未做**：未为守卫新开 verify 槽（改钩子面避免 84→85 槽数级联）；未动禁改面 10 处文本（基线登记而非改写）。
+
+> - **文件**：xiyouji-agent-web/package.json、xiyouji-agent-web/package-lock.json、scripts/check_no_brand_refs.py、scripts/output/_brand_refs_baseline.json、.githooks/pre-commit、docs/agent/gates.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1421_spec.json
+
+
 ### W1420（2026-12-07）：Security 依赖漏洞修复批
 
 **本批要点**（W1420 Security 依赖漏洞修复批）：
@@ -825,19 +840,6 @@
 > - **文件**：`scripts/check_chart_degrade.py`（族↔降级耦合 + 自测 5 例）、`DESIGN.md`（§4B 三族声明位注）、`site/data/` 19 页与 `site/en/` 19 页（chart-force-meta）、`scripts/output/_w1358_spec.json`。
 
 
-### W1357（2026-11-28）：地图族口径声明与三维语义取证批
-
-**本批要点**（W1357 地图族口径声明与三维语义取证批）：
-
-> - **C-1 投影归属（5 页 + EN 镜像）**：实读取证——`journey-map-interactive` 含 `d3.geoMercator` + `projection()` ⇒ **geo**；`journey-geo-semiotics` / `journey-route` / `customs-pass-route` / `journey-spacetime` 无 geo 签名 ⇒ **schematic（自绘示意底图）**。五页在数据源块后补机器声明与读者可见「地图口径」一句，并写明**底图与路径全部自绘、无外部瓦片服务**（file:// 零外域）。EN 镜像 `site/en/journey-map-interactive.html` 同批补英文 Map caliber 行——R9 上线即由门禁抓出该 EN 漏网（W1352 同族）。
-> - **R9 判据**：[check_chart_data.py](scripts/check_chart_data.py) 新增地图族口径判据——① 含 `d3.geo*` 的页面必须声明 `chart-map-meta`；② 已声明者形态须合法（`projection=geo|schematic` 且 `basemap=self`）；③ 全站任何页面出现外部瓦片/地图服务域（openstreetmap / mapbox / 高德 / arcgis / cesium）即 FAIL；自测 14→16 例。
-> - **C-2 受控出口落档**：[DESIGN.md](DESIGN.md) §4B 力导向实测注补「若未来出现 >200 节点，出口为 Canvas 2D + 分页/聚合（先例 `perf-canvas-rendering`），不得砍数据；不预立判据」——与 W1355「不立 R6」互补：条文留出口，判据等首批实际出现再定。
-> - **C-3 三维语义订正（W1341 P2 前提证伪）**：① `character-relationship-3d` 的 z 自 **W1343** 起改为 `depthOf(groupIdx)`（原 `clusterRadius * sin(angle)` 确不承载数据）⇒ 现 z 承载**分组深度**；② `journey-geo-3d` 为 `x = lon` / `z = lat` / `y = heightOf(node)` ⇒ 平面是地理底、高度轴承载数据。**两页都不是「深度装饰」**，P2 的处置前提不成立；真实缺口是**语义未对读者声明** ⇒ 各补 `<!-- chart-3d-meta: … -->`（该页无数据源块，故只落 head 机器声明；`journey-geo-3d` 另补可见口径行）。
-> - **验证（全绿）**：`check_chart_data.py --self-test` 16 例 PASS · 全站 239 页 0 FAIL · `--spec-check` 表体行 10 空格 0 · `verify_delivery.py --scope full` exit 0。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-> - **文件**：`DESIGN.md`（§4B 力导向注补 Canvas 出口）、`scripts/check_chart_data.py`（R9 + 自测 2 例）、`site/data/` 5 个地图页与 2 个 3D 页、`site/en/journey-map-interactive.html`、`scripts/output/_w1357_spec.json`。
-
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -845,7 +847,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1420），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1421），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

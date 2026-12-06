@@ -1,3 +1,16 @@
+## W1421 Security 收尾批（2026-12-07）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .githooks/（1 件） | W1421 | 第 3 步接入品牌守卫（fail-closed·后续步骤重编号） |
+| docs/00-导读/（1 件） | W1421 | 认领登记 + 回窗 |
+| docs/agent/（1 件） | W1421 | §4.2 补钩子链与上提理由、存量基线条 |
+| scripts/（1 件） | W1421 | 改「存量基线 + 零新增」分流 + 4 例基线自测 + 指纹函数 |
+| scripts/output/（1 件） | W1421 | 新增·存量基线 10 条（禁改面历史文献·按行指纹放行） |
+| xiyouji-agent-web/（2 件） | W1421 | 锁定 dompurify 3.4.17 → 3.5.1（audit 归零） |
+| HANDOVER.md | W1421 | 续接面与级联 |
+| TODOS.md | W1421 | 续接面与级联 |
+
 ## W1420 Security 依赖漏洞修复批（2026-12-07）
 
 | 文件 | W | 说明 |
@@ -1055,19 +1068,5 @@
 | CHANGELOG.md | W1358 | 三族声明位与窄屏降级耦合判据批 |
 | HANDOVER.md | W1358 | 里程碑块（cascade 写入） |
 | AGENTS.md | W1358 | 版本脚注滚动（cascade 写入） |
-
-## W1357 地图族口径声明与三维语义取证批（2026-11-28）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| archive/docs/（1 件） | W1357 | AGENTS 脚注滚动归档（cascade 写入） |
-| scripts/（1 件） | W1357 | R9 地图族口径判据（geo 须声明 / 形态合法 / 禁外部瓦片）+ 自测 2 |
-| scripts/output/（4 件） | W1357 | 本批 spec |
-| site/data/（7 件） | W1357 | chart-map-meta projection=geo + 可见地图口径行 |
-| site/en/（1 件） | W1357 | 英文 Map caliber 行 + chart-map-meta（R9 抓出的 |
-| DESIGN.md | W1357 | §4B 力导向注补 >200 节点 Canvas 受控出口（不砍数据·不预立判据） |
-| CHANGELOG.md | W1357 | 地图族口径声明与三维语义取证批 |
-| HANDOVER.md | W1357 | 里程碑块（cascade 写入） |
-| AGENTS.md | W1357 | 版本脚注滚动（cascade 写入） |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

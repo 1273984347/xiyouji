@@ -19,6 +19,10 @@
 
 ### 4.2 交付门禁体系（verify_delivery.py，pre-commit 强制）
 
+> **pre-commit 钩子链（`.githooks/pre-commit`·W1397 根修后为唯一权威提交门禁）**：① gitleaks 敏感信息拦截（不可用则显式 WARN）→ ② `verify_delivery.py --scope auto`（下列 1–84 槽）→ **③ `check_no_brand_refs.py` 品牌字面量守卫（W1421 上提·fail-closed：退出码 1=有新增命中 / 2=判据未执行，两者皆拦）** → ④ 提交前三问提醒 → ⑤ 领先未推送提醒 → ⑥ 残留件计数。
+> **为什么 ③ 要上提（W1421 实证）**：该守卫此前**只在 CI `security.yml` 跑**，本地提交面不跑 ⇒ W1412 在 CHANGELOG/归档/台账/spec 写下宿主机品牌字面量时本地全绿，攒 18 笔后才在推送时判红。「判据存在但不在提交面」等于拦不住，与「把纪律变成提交前判据」的取向相悖。
+> **存量基线**：`scripts/output/_brand_refs_baseline.json`（10 条·禁改面历史文献：CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec）。判据仍是**零新增**——按「文件 + 归一化整行」指纹放行，换一句话写同一个词照样判红（基线不是文件白名单）。
+
 ### 内容与同步类（1-5）
 
 1. **六文档同步**（核心 2 硬门禁：CHANGELOG.md + HANDOVER.md 必须含当前 v/W——期望版本由 verify_delivery 动态取自 CHANGELOG 现役版段，dukou-engine.html 页脚降级为新鲜度 WARN（W518 起）；辅助 4 仅 WARN：README / STRUCTURE / 项目说明 / file-index）

@@ -2087,7 +2087,9 @@
    "ci": [
     "security.yml"
    ],
-   "hook": [],
+   "hook": [
+    "hook:pre-commit"
+   ],
    "by_script": [
     "gen_folder_docs.py"
    ],
@@ -2097,7 +2099,9 @@
     "check_script_coverage.py",
     "tracked_files.py"
    ],
-   "docs": []
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
   },
   {
    "script": "scripts/check_no_goatcounter.py",

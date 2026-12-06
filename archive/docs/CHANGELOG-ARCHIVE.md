@@ -25,6 +25,18 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1357（2026-11-28）：地图族口径声明与三维语义取证批
+
+**本批要点**（W1357 地图族口径声明与三维语义取证批）：
+
+> - **C-1 投影归属（5 页 + EN 镜像）**：实读取证——`journey-map-interactive` 含 `d3.geoMercator` + `projection()` ⇒ **geo**；`journey-geo-semiotics` / `journey-route` / `customs-pass-route` / `journey-spacetime` 无 geo 签名 ⇒ **schematic（自绘示意底图）**。五页在数据源块后补机器声明与读者可见「地图口径」一句，并写明**底图与路径全部自绘、无外部瓦片服务**（file:// 零外域）。EN 镜像 `site/en/journey-map-interactive.html` 同批补英文 Map caliber 行——R9 上线即由门禁抓出该 EN 漏网（W1352 同族）。
+> - **R9 判据**：[check_chart_data.py](scripts/check_chart_data.py) 新增地图族口径判据——① 含 `d3.geo*` 的页面必须声明 `chart-map-meta`；② 已声明者形态须合法（`projection=geo|schematic` 且 `basemap=self`）；③ 全站任何页面出现外部瓦片/地图服务域（openstreetmap / mapbox / 高德 / arcgis / cesium）即 FAIL；自测 14→16 例。
+> - **C-2 受控出口落档**：[DESIGN.md](DESIGN.md) §4B 力导向实测注补「若未来出现 >200 节点，出口为 Canvas 2D + 分页/聚合（先例 `perf-canvas-rendering`），不得砍数据；不预立判据」——与 W1355「不立 R6」互补：条文留出口，判据等首批实际出现再定。
+> - **C-3 三维语义订正（W1341 P2 前提证伪）**：① `character-relationship-3d` 的 z 自 **W1343** 起改为 `depthOf(groupIdx)`（原 `clusterRadius * sin(angle)` 确不承载数据）⇒ 现 z 承载**分组深度**；② `journey-geo-3d` 为 `x = lon` / `z = lat` / `y = heightOf(node)` ⇒ 平面是地理底、高度轴承载数据。**两页都不是「深度装饰」**，P2 的处置前提不成立；真实缺口是**语义未对读者声明** ⇒ 各补 `<!-- chart-3d-meta: … -->`（该页无数据源块，故只落 head 机器声明；`journey-geo-3d` 另补可见口径行）。
+> - **验证（全绿）**：`check_chart_data.py --self-test` 16 例 PASS · 全站 239 页 0 FAIL · `--spec-check` 表体行 10 空格 0 · `verify_delivery.py --scope full` exit 0。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：`DESIGN.md`（§4B 力导向注补 Canvas 出口）、`scripts/check_chart_data.py`（R9 + 自测 2 例）、`site/data/` 5 个地图页与 2 个 3D 页、`site/en/journey-map-interactive.html`、`scripts/output/_w1357_spec.json`。
+
 ### W1356（2026-11-28）：图表无障碍键盘路径与数据表回退批
 
 **本批要点**（W1356 图表无障碍键盘路径与数据表回退批）：

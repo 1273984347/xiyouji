@@ -39,6 +39,8 @@
           移除该段的模式串（见该文件内的移除说明），故不再需要路径豁免。
 """
 import base64
+import hashlib
+import json
 import os
 import subprocess
 import sys
@@ -53,6 +55,13 @@ _B64_BRANDS = [
     "d29ya2J1ZGR5",          # 枚 2
     "Y29tYXRl",               # 枚 3
 ]
+
+# 存量基线（W1421·用户批准的「历史文献面」基线豁免）——
+# 判据仍是「零新增」：基线外的任何命中照旧判红，只把**禁改面**里已经写下的历史提及
+# 登记为存量（CHANGELOG 历史段 / archive 归档件 / 台账历史行 / 历史批 spec）。
+# 指纹按「文件 + 归一化整行」计算 ⇒ 行位置漂移不影响识别，但**换一句话写同一个词会判红**
+# （防止把基线当文件白名单用）。
+BASELINE_REL = "scripts/output/_brand_refs_baseline.json"
 
 # 扫描面排除的目录名（相对仓库根·顶层）与扩展名
 _SKIP_DIRS = {
@@ -99,6 +108,31 @@ _DECLARE_MARKERS = (
 _HISTORICAL_POINTER_PATTERNS = (
     ".workbuddy/reports/mutation-backlog",
 )
+
+
+def line_fingerprint(rel, line):
+    """行指纹：文件 + 归一化整行（空白折叠）的 sha1 前 12 位。"""
+    norm = " ".join(line.split())
+    return hashlib.sha1(("%s|%s" % (rel, norm)).encode("utf-8")).hexdigest()[:12]
+
+
+def load_baseline(root=ROOT):
+    """读存量基线 → 指纹集合。文件缺失/损坏一律视为空集（更严：全部判新增）。"""
+    try:
+        with open(os.path.join(root, BASELINE_REL), encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return set()
+    entries = data.get("entries") or []
+    return {e.get("fp") for e in entries if isinstance(e, dict) and e.get("fp")}
+
+
+def classify_hits(hits, baseline):
+    """命中分流 → (新增, 存量)。基线只按行指纹放行，不按文件放行。"""
+    new, legacy = [], []
+    for h in hits:
+        (legacy if h[3] in baseline else new).append(h)
+    return new, legacy
 
 
 def is_declaration_line(text):
@@ -255,7 +289,7 @@ def scan_repo(root=ROOT):
             for pat, snippet in scan_text(line, patterns):
                 if is_declaration_line(line):
                     continue
-                hits.append((rel, pat, snippet))
+                hits.append((rel, pat, snippet, line_fingerprint(rel, line)))
     if skipped:
         # 读不到任何文件 = 扫描面失效 ⇒ fail-closed（退出码 2），不得当作零命中。
         raise RuntimeError("扫描面失效：%d 个已跟踪文件读取失败（首例 %s）"
@@ -292,6 +326,16 @@ def _self_test():
                   "codebud", "buddy", "workbud", "comat", "mate", "", "c0debuddy"]:
         hit = scan_text("prefix %s suffix" % probe, patterns)
         check(not hit, "反例不应命中：%r" % probe)
+
+    # W1421 基线分流：指纹对空白不敏感、对文件敏感；登记过的算存量，未登记的算新增
+    probe = patterns[0]  # 运行时派生：本文件不得出现明文字面量（纪律①·自指违规实测过一次）
+    a = line_fingerprint("f.md", "  提到 %s  的  一行 " % probe)
+    b = line_fingerprint("f.md", "提到 %s 的 一行" % probe)
+    check(a == b, "指纹对空白差异不敏感（换缩进不失效）")
+    check(a != line_fingerprint("g.md", "提到 %s 的 一行" % probe), "指纹对文件敏感（同句移库不冒认）")
+    new, legacy = classify_hits([("f.md", "p", "s", a), ("h.md", "p", "s", "deadbeef0000")], {a})
+    check(len(legacy) == 1 and len(new) == 1, "基线分流：登记项入存量、未登记项入新增")
+    check(bool(new), "未登记命中必须留在新增面（基线不得变成文件白名单）")
 
     # 退出码分流：判定为红=1；判据未执行=2
     check(_exit_code_for_hits(3) == 1, "有命中 → 退出码 1")
@@ -353,15 +397,22 @@ def main(argv):
     except Exception as exc:  # noqa: BLE001 — 判据未执行统一转退出码 2
         print("ERROR 判据未执行：%s" % exc)
         return _exit_code_for_error()
-    if hits:
-        print("FAIL 品牌字面量命中 %d 处（扫描 %d 个已跟踪文件）：" % (len(hits), scanned))
-        for rel, _pat, snippet in hits[:40]:
+    baseline = load_baseline(root)
+    new, legacy = classify_hits(hits, baseline)
+    if legacy:
+        print("NOTE 存量登记 %d 处（基线 %s·禁改面历史文献·不影响退出码）"
+              % (len(legacy), BASELINE_REL))
+    if new:
+        print("FAIL 品牌字面量新增命中 %d 处（扫描 %d 个已跟踪文件·存量 %d 处已登记）："
+              % (len(new), scanned, len(legacy)))
+        for rel, _pat, snippet, _fp in new[:40]:
             print("  %s :: %s" % (rel, snippet))
-        if len(hits) > 40:
-            print("  ……另有 %d 处未列" % (len(hits) - 40))
+        if len(new) > 40:
+            print("  ……另有 %d 处未列" % (len(new) - 40))
         _warn_local_dirs(root)
-        return _exit_code_for_hits(len(hits))
-    print("OK 品牌字面量零命中（扫描 %d 个已跟踪文件·含 archive/）" % scanned)
+        return _exit_code_for_hits(len(new))
+    print("OK 品牌字面量零新增命中（扫描 %d 个已跟踪文件·含 archive/·存量登记 %d 处）"
+          % (scanned, len(legacy)))
     return _warn_local_dirs(root)
 
 

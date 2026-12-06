@@ -41,7 +41,28 @@ if [ "$RC" -ne 0 ]; then
   exit 1
 fi
 
-# 3) 提交前三问（提醒不阻断·结论须落 CHANGELOG 验证栏或台账备注）
+# 3) 品牌字面量守卫（W1421 上提到本地——此前只在 CI security.yml 跑，本地攒了 18 笔
+#    才在推送时红：判据存在但不在提交面 = 拦不住。3.5s·fail-closed（判据未执行也拦））
+BRAND="$ROOT/scripts/check_no_brand_refs.py"
+if py -3 -c "import sys" >/dev/null 2>&1; then PY=py; PYARG=-3
+elif python3 -c "import sys" >/dev/null 2>&1; then PY=python3; PYARG=
+else PY=python; PYARG=
+fi
+if [ -f "$BRAND" ]; then
+  "$PY" $PYARG "$BRAND"
+  BRC=$?
+  if [ "$BRC" -ne 0 ]; then
+    echo "" >&2
+    echo "品牌字面量守卫未通过（退出码 $BRC：1=有新增命中 / 2=判据未执行），提交被阻止。" >&2
+    echo "  新增命中须改写为中性表述；历史文献面存量见 scripts/output/_brand_refs_baseline.json。" >&2
+    exit 1
+  fi
+else
+  echo "ERR 品牌字面量守卫缺失：$BRAND" >&2
+  exit 1
+fi
+
+# 4) 提交前三问（提醒不阻断·结论须落 CHANGELOG 验证栏或台账备注）
 echo ""
 echo "提交前三问自检（铁律 18·结论落 CHANGELOG 验证栏或台账备注）："
 echo "  ① 本批过程中遇到的问题是否全部在本批内解决或登记去向（无顺手跳过）？"
@@ -49,7 +70,7 @@ echo "  ② 同类问题是否会再犯——防复发机器判据/坑表条目�
 echo "  ③ 其他 Agent 能否从项目内文件（AGENTS/CHANGELOG/pitfalls/台账）了解本批全部决策与遗留？"
 echo "     凡写入私有记忆的教训必须同步落仓（铁律 16-⑥ 载体铁则）。"
 
-# 4) 运行时可见性提醒（领先未推送笔数）
+# 5) 运行时可见性提醒（领先未推送笔数）
 UPSTREAM=$(git rev-parse --abbrev-ref --symbolic-full-name "@{u}" 2>/dev/null || echo origin/main)
 AHEAD=$(git rev-list --count "${UPSTREAM}..HEAD" 2>/dev/null || echo 0)
 if [ "$AHEAD" -ge 1 ]; then
@@ -60,7 +81,7 @@ if [ "$AHEAD" -ge 1 ]; then
   fi
 fi
 
-# 5) 残留计数（排除 staged-only 行）
+# 6) 残留计数（排除 staged-only 行）
 RESIDUE=$(git status --porcelain | grep -vc '^.[ ]' || true)
 if [ "$RESIDUE" -ge 1 ]; then
   echo "· 工作树尚有 $RESIDUE 件未提交残留（不含本笔）——若属他批在途件，下次提交请按 spec 清单精确 add 勿用 add -u。"

@@ -9,7 +9,12 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-（无——W1420 已于 2026-12-07 提交 `f932c2a31` 并收官回填；下一批待点名。D4 第三步（手写页 5,390 处归并）未启动）
+- **W1421 Security 收尾·依赖升版 + 品牌守卫基线 + 钩子上提**
+  - 已完成：占号 W1421 · npm dompurify 3.4.17→3.5.1（audit 归零）· 守卫改造为「存量基线 + 零新增」并生成 10 条基线 · 反证新增命中退出码 1 · 自测 67/67 · 钩子第 3 步接线并 sh -n 通过
+  - 当前步骤：gates.md 口径同步（已完成）→ 收官链
+  - 下一步：提交（提交本身即钩子端到端验证）→ 推送确认 Security 转绿
+  - 判据：`npm audit --omit=dev --audit-level=high` 0 漏洞；`check_no_brand_refs` 零新增退出码 0、注入一行后退出码 1；`check_no_brand_refs --self-test` 67/67
+  - 关键文件：xiyouji-agent-web/package.json · package-lock.json · scripts/check_no_brand_refs.py · scripts/output/_brand_refs_baseline.json · .githooks/pre-commit · docs/agent/gates.md
 ## 一之二、挂起交付（下一批首笔提交带走）
 
 > 用户 2026-11-27 裁决：不单独占一次推送，并入**下一批 W 批次的首笔提交**。
