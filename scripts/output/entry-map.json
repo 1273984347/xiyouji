@@ -8,8 +8,8 @@
   "make": 12,
   "script": 60,
   "test": 42,
-  "doc": 4,
-  "none": 30
+  "doc": 5,
+  "none": 29
  },
  "rows": [
   {
@@ -139,7 +139,7 @@
   },
   {
    "script": "scripts/_w1413_dim_probe.py",
-   "cat": "none",
+   "cat": "doc",
    "gate_slots": 0,
    "ci": [],
    "hook": [],
@@ -147,7 +147,9 @@
    "make": [],
    "tests": [],
    "weak_refs": [],
-   "docs": []
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
   },
   {
    "script": "scripts/a11y_audit.py",
