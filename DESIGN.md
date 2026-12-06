@@ -602,8 +602,8 @@ font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
 
 ### 4A.5 圆角与边框令牌
 
-- `--radius-sm 2px / --radius-md 4px / --radius-lg 6px / --radius-pill 999px`；卡片默认 md，弹层 lg，pill 仅 tab/搜索/徽章。
-- **真值口径（W1414 订正）**：圆角数值以 `site/tokens.css` 为唯一真值，本节与 `docs/00-导读/design.md`（导出脚本生成的令牌总表，勿手改）同步维持。旧文本曾写「md 6px / lg 10px」，与令牌差 2px / 4px，而全站 815 页按令牌渲染 ⇒ 文档是错方；该漂移长期静默存在，因第 5 槽 `check_design_doc_drift.py` 只判「覆盖 / 虚构 / 令牌名存在性」，不比对数值。新增或改动圆角档位须令牌、本节两处同改。
+- `--radius-sm 2px / --radius-md 4px / --radius-lg 6px / --radius-xl 8px / --radius-pill 999px`；卡片默认 md，弹层 lg，pill 仅 tab/搜索/徽章，xl 为用户卡与内容块的次级档（W1415 依实测补登：全站 118 处 8px 属事实标准）。
+- **真值口径（W1414 订正）**：圆角数值以 `site/tokens.css` 为唯一真值，本节与 `docs/00-导读/design.md`（导出脚本生成的令牌总表，勿手改）同步维持。旧文本曾写「md 6px / lg 10px」，与令牌差 2px / 4px，而全站 815 页按令牌渲染 ⇒ 文档是错方；该漂移长期静默存在，因第 5 槽 `check_design_doc_drift.py` 只判「覆盖 / 虚构 / 令牌名存在性」，不比对数值。新增或改动圆角档位须令牌、本节两处同改并重跑 `export_design_tokens.py`。
 - `--border-hairline: 1px solid var(--line)`；`--border-accent: 1px solid var(--accent)`。
 
 ### 4A.6 断点系统

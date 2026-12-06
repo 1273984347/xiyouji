@@ -217,7 +217,7 @@
         .kpi-card {
             background: var(--paper);
             border: 1px solid var(--line);
-            border-radius: 2px;
+            border-radius: var(--radius-sm);
             padding: 20px;
         }
         .kpi-card .label {
@@ -242,7 +242,7 @@
         .section {
             background: var(--paper);
             border: 1px solid var(--line);
-            border-radius: 2px;
+            border-radius: var(--radius-sm);
             padding: 28px;
             margin-bottom: 24px;
         }
@@ -261,7 +261,7 @@
         .chart-block {
             background: var(--paper);
             border: 1px solid var(--line);
-            border-radius: 2px;
+            border-radius: var(--radius-sm);
             padding: 20px;
             margin-bottom: 20px;
             text-align: center;
@@ -285,7 +285,7 @@
             font-size: 13px;
         }
         .legend-item { display: flex; align-items: center; gap: 8px; }
-        .legend-swatch { width: 10px; height: 10px; border-radius: 2px; }
+        .legend-swatch { width: 10px; height: 10px; border-radius: var(--radius-sm); }
 
         /* —— 洞察盒：纸面 + 朱砂左边框（W334 去渐变） —— */
         .insight-box {
@@ -293,7 +293,7 @@
             border: 1px solid var(--line);
             border-left: 3px solid var(--accent);
             padding: 20px 24px;
-            border-radius: 2px;
+            border-radius: var(--radius-sm);
             margin-top: 16px;
         }
         .insight-box h4 { font-family: var(--font-serif); color: var(--accent); font-size: 1rem; margin-bottom: 8px; }
@@ -312,10 +312,10 @@
             max-height: 640px;
             overflow-y: auto;
             border: 1px solid var(--line);
-            border-radius: 2px;
+            border-radius: var(--radius-sm);
         }
         .table-wrap::-webkit-scrollbar { width: 8px; height: 8px; }
-        .table-wrap::-webkit-scrollbar-thumb { background: var(--accent-soft); border-radius: 4px; }
+        .table-wrap::-webkit-scrollbar-thumb { background: var(--accent-soft); border-radius: var(--radius-md); }
         .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
         .data-table thead th {
             background: var(--dark);

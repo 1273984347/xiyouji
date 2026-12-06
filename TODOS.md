@@ -9,7 +9,12 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-（无——W1414 已于 2026-12-06 提交 `c54e3fe29` 并收官回填；下一批待用户点名。B 档建议首项见体检报告 §六 B 档与 §四 D1 修订说明）
+- **W1415 B 档·圆角与断点收敛 + 第 35 槽判据补洞**
+  - 已完成：占号 W1415 · 圆角 485 处分桶（14 种取值）· 断点 18 处逐处上下文取证 · 用户两项裁决（新增 `--radius-xl 8px`、断点只归并近似档）
+  - 当前步骤：令牌加法与传播链（tokens.css 加 `--radius-xl` → export_design_tokens → inline_css --force → generate_csp）
+  - 下一步：零视觉映射换令牌（2/4/6/8/999px 共 345 处）→ 断点近似档归并（639→640 / 760→768 / 720→768）→ 修 2 处失效声明 → 第 35 槽补洞 + 负样本自测 → 收官
+  - 判据：复测 `archive/scripts/batches/w14xx/_w1413_dim_probe.py` 显示 U3 仅余 10/14/16/20/22/3px 与 0（逐条登记待裁）；`check_css_decl_separators --self-test` 含新负样本并通过且全站 0 违例；`verify_delivery --scope full` 核心全绿
+  - 关键文件：`site/tokens.css` · `DESIGN.md` · `docs/00-导读/design.md` · `scripts/check_css_decl_separators.py` · `docs/agent/gates.md` · 52 页圆角 / 8 页断点 / 2 页失效声明
 
 ## 一之二、挂起交付（下一批首笔提交带走）
 

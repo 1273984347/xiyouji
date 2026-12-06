@@ -166,7 +166,7 @@
         /* W1165（V4 移动端 375px 回归）：5 列等分在 375px 下每列仅约 60px、减去 padding 后内容区 36px，
            卡片文字（形成期 Forming / 第 8-22 回 · 15 回）撑爆容器实测溢出至 103px 且被裁剪不可达。
            窄屏降为 2 列，卡片保留可读宽度；≥760px 仍为原 5 列不改变桌面版式。 */
-        @media (max-width: 639px) { .phase-timeline { grid-template-columns: repeat(2, 1fr); } }
+        @media (max: 640px) { .phase-timeline { grid-template-columns: repeat(2, 1fr); } }
         .phase-card { background: var(--paper-warm); border: 1px solid var(--line); border-radius: var(--radius-md) ; padding: var(--space-4); text-align: center; cursor: pointer; transition: all var(--dur-base); }
         .phase-card:hover { border-color: var(--accent-soft); }
         .phase-card.active { background: var(--accent); color: var(--paper); border-color: var(--accent); }
@@ -179,7 +179,7 @@
         .alignment-table .align-mid { color: var(--text-secondary); }
         .alignment-table .align-low { color: var(--rebel); font-weight: 600; }
         .footer-idx { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: var(--space-4); text-align: left; }
-        @media (min-width: 760px) { .footer-idx { grid-template-columns: 1fr 1fr; } }
+        @media (min: 768px) { .footer-idx { grid-template-columns: 1fr 1fr; } }
         .footer-idx .idx-block { background: color-mix(in srgb, var(--dark-text) 6%, transparent); border: 1px solid rgba(233,184,133,0.2); border-radius: var(--radius-md) ; padding: 10px 14px; }
         .footer-idx .idx-block h4 { color: var(--paper-warm); font-size: 0.82em; margin-bottom: 6px; font-weight: 700; }
         .footer-idx .idx-block p { color: var(--text-primary); font-size: 0.78em; line-height: 1.6; margin: 0; }

@@ -1,16 +1,16 @@
 {
  "meta": {
   "generator": "scripts/export_design_tokens.py",
-  "generated": "2026-11-26",
+  "generated": "2026-12-06",
   "source": [
    "site/tokens.css"
   ],
   "spec": "W3C Design Tokens 风格（DTCG 简化：$value/$type/$description + group/line 元数据）",
   "counts": {
-   "declarations": 195,
-   "tokens": 195,
+   "declarations": 196,
+   "tokens": 196,
    "themes": {
-    "light": 140,
+    "light": 141,
     "dark": 55
    },
    "sections": 7
@@ -1391,6 +1391,14 @@
    "$type": "dimension",
    "$description": "",
    "name": "--radius-lg",
+   "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
+   "line": 548
+  },
+  "light/radius-xl": {
+   "$value": "8px",
+   "$type": "dimension",
+   "$description": "",
+   "name": "--radius-xl",
    "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
    "line": 548
   },

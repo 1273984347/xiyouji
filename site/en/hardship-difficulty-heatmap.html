@@ -159,12 +159,12 @@
         @media (min-width: 900px) { .stat-grid { grid-template-columns: 1fr 1fr; } }
         /* Five-stage difficulty terrain (W1323·reuse stat-card·no new class names for gate 76) */
         #stage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
-        @media (min-width: 760px) { #stage-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+        @media (min: 768px) { #stage-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
         #stage-grid .stat-card { padding: 12px 14px; }
         #stage-grid .stat-card[data-peak] { border-color: var(--accent); }
         #stage-grid header { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
         #stage-grid header b { color: var(--ink); font-weight: 600; }
-        #stage-grid em[data-badge] { font-style: normal; font-size: 0.7em; color: var(--accent-text); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
+        #stage-grid em[data-badge] { font-style: normal; font-size: 0.7em; color: var(--accent-text); border: 1px solid var(--accent); border-radius: var(--radius-pill); padding: 1px 6px; white-space: nowrap; }
         #stage-grid strong { display: block; font-family: "JetBrains Mono", monospace; font-size: 1.5em; font-weight: 600; color: var(--ink); margin-top: 6px; }
         #stage-grid span[data-bar] { display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin: 8px 0 6px; }
         #stage-grid span[data-fill] { display: block; height: 100%; background: var(--ink-soft); }

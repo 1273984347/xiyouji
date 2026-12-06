@@ -1205,7 +1205,9 @@
     "check_script_coverage.py",
     "verify_delivery.py"
    ],
-   "docs": []
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
   },
   {
    "script": "scripts/check_css_inline_residue.py",

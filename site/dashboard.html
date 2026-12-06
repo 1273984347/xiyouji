@@ -66,7 +66,7 @@
         a:focus-visible, button:focus-visible {
             outline: 2px solid var(--accent);
             outline-offset: 3px;
-            border-radius: 2px;
+            border-radius: var(--radius-sm);
         }
         .skip-link {
             position: absolute; left: -9999px; top: 0;
@@ -112,7 +112,7 @@
         .notice {
             background: var(--paper-warm);
             border: none;
-            border-radius: 2px;
+            border-radius: var(--radius-sm);
             padding: 10px 16px;
             font-size: 12px;
             color: var(--text-secondary);
@@ -168,7 +168,7 @@
             display: inline-block;
             font-size: 10px;
             padding: 1px 7px;
-            border-radius: 2px;
+            border-radius: var(--radius-sm);
             margin-left: var(--space-3);
             letter-spacing: 0.05em;
             font-family: var(--font-mono);
@@ -244,7 +244,7 @@
             font-size: 13px;
         }
         .legend-item { display: flex; align-items: center; gap: var(--gap-tight); }
-        .legend-swatch { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+        .legend-swatch { width: 10px; height: 10px; border-radius: var(--radius-sm); flex-shrink: 0; }
         .legend-total { font-weight: 500; color: var(--ink); font-size: 14px; margin-bottom: var(--space-1); }
 
         .cross-title { margin-top: 36px; font-family: var(--font-serif); font-size: 20px; font-weight: 500; color: var(--ink); }
@@ -252,7 +252,7 @@
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
             border: 1px solid var(--line);
-            border-radius: 2px;
+            border-radius: var(--radius-sm);
             margin-top: var(--space-4);
         }
         .cross-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 480px; }
@@ -267,7 +267,7 @@
             border: 1px solid var(--line);
             border-left: 3px solid var(--accent);
             padding: 22px 26px;
-            border-radius: 2px;
+            border-radius: var(--radius-sm);
             margin-top: var(--space-5);
         }
         .insight-box h4 { font-family: var(--font-serif); color: var(--accent); font-size: 16px; font-weight: 600; margin-bottom: 10px; }
@@ -281,14 +281,14 @@
         .route-inner {
             background: var(--paper);
             border: 1px solid var(--line);
-            border-radius: 2px;
+            border-radius: var(--radius-sm);
             padding: 22px 26px;
         }
         .route-inner h2 { font-family: var(--font-serif); font-size: 20px; font-weight: 500; margin-bottom: 6px; }
         .route-inner .sub { font-size: 13px; color: var(--ink-soft); }
         #route-summary .rtype {
             display: inline-flex; align-items: baseline; gap: 6px;
-            background: var(--paper-warm); padding: 6px var(--space-4); border-radius: 2px;
+            background: var(--paper-warm); padding: 6px var(--space-4); border-radius: var(--radius-sm);
             font-size: 13px; margin: var(--space-4) var(--space-3) 0 0;
         }
         #route-summary .rtype strong { color: var(--accent); font-family: var(--font-mono); }
@@ -349,7 +349,7 @@
         .search-box input::-webkit-search-results-button, .search-box input::-webkit-search-results-decoration { display: none; }
         .search-results {
             position: absolute; top: calc(100% + 6px); left: 0; right: 0;
-            background: var(--paper); border: 1px solid var(--line); border-radius: 2px;
+            background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm);
             box-shadow: var(--elev-4);
             max-height: 380px; overflow-y: auto; z-index: 100; display: none;
         }
@@ -365,16 +365,16 @@
             display: flex; align-items: center; gap: var(--gap-tight); flex-wrap: wrap; min-width: 0;
         }
         .search-result-item .result-desc { font-size: 12px; color: var(--ink-soft); overflow-wrap: anywhere; }
-        .search-result-item mark { background: var(--accent-soft); color: var(--ink); padding: 0 var(--space-1); border-radius: 2px; }
+        .search-result-item mark { background: var(--accent-soft); color: var(--ink); padding: 0 var(--space-1); border-radius: var(--radius-sm); }
         .result-badge {
-            display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 2px;
+            display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: var(--radius-sm);
             font-family: var(--font-mono); vertical-align: middle;
         }
         .search-result-empty { padding: 16px; text-align: center; color: var(--ink-soft); font-size: 13px; }
         .empty-state {
             grid-column: 1 / -1; text-align: center; padding: 44px var(--space-6);
             color: var(--ink-soft); font-size: 14px;
-            border: 1px dashed var(--line); border-radius: 2px; background: var(--paper);
+            border: 1px dashed var(--line); border-radius: var(--radius-sm); background: var(--paper);
         }
         .empty-state.hidden { display: none; }
         .empty-state .empty-query { color: var(--accent); font-weight: 600; }
@@ -391,7 +391,7 @@
         .banner-wrap { padding: var(--space-3) var(--space-12) 56px; }
         .banner {
             display: flex; align-items: center; justify-content: space-between; gap: var(--gap-loose);
-            background: var(--paper); border: 1px solid var(--line); border-radius: 2px;
+            background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm);
             padding: 26px 30px; text-decoration: none; color: inherit;
             transition: border-color 0.2s ease;
         }
@@ -407,7 +407,7 @@
         }
         .three-layer-card {
             display: block; padding: 22px; background: var(--paper);
-            border: 1px solid var(--line); border-radius: 2px;
+            border: 1px solid var(--line); border-radius: var(--radius-sm);
             text-decoration: none; color: var(--ink);
             transition: border-color 0.2s ease, transform 0.2s ease;
         }

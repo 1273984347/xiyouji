@@ -10,7 +10,7 @@
    "counts": {}
   },
   "data/_shell.html": {
-   "sha1": "da4c965be4d70f3ef33bee797ade06097f74d90b",
+   "sha1": "b6e4602e0dc6fb923ea07c6c059effa3795c6790",
    "counts": {}
   },
   "data/aesthetics.html": {
@@ -90,7 +90,7 @@
    "counts": {}
   },
   "data/cross-time-danmaku.html": {
-   "sha1": "c7e7984b8587ff27ed564c3a7b1f56a58930e0ef",
+   "sha1": "fa6964296441339ab25e32bd49b5f78936157621",
    "counts": {}
   },
   "data/cultural-misreading.html": {
@@ -146,7 +146,7 @@
    "counts": {}
   },
   "data/glossary.html": {
-   "sha1": "cceea025f5ec3598fe47e1e6492933c36acc6c28",
+   "sha1": "2d0451a1a49d570120141a4396ca1ff312abcf11",
    "counts": {}
   },
   "data/graph-explorer.html": {
@@ -158,7 +158,7 @@
    "counts": {}
   },
   "data/hardship-difficulty-heatmap.html": {
-   "sha1": "20477e75b22ff0b2139ef5334ac0e65717e0b926",
+   "sha1": "f8c8809e2d1f4d36c6d735cec7032178e84a9cb5",
    "counts": {}
   },
   "data/hardship-heatmap.html": {
@@ -226,7 +226,7 @@
    "counts": {}
   },
   "data/ming-political-thought-comparison.html": {
-   "sha1": "a362e5287670037d5fa0e988a74c6f78e74eeade",
+   "sha1": "856870bfea74b57b48d05a5c4688d5d040dd2d81",
    "counts": {}
   },
   "data/monster-background.html": {
@@ -286,15 +286,15 @@
    "counts": {}
   },
   "data/pilgrim-team-dynamic-network.html": {
-   "sha1": "b9f588fb3c9b099864375a6f74886a432e194cac",
+   "sha1": "694d3a7cf9cbc03c8f17a7b8096256f87b066643",
    "counts": {}
   },
   "data/pilgrim-team-psychology-arc.html": {
-   "sha1": "4afef55cd83083cff72bfa4e007cc480d18b97bd",
+   "sha1": "fda12a85cbd5ca30c49af9904f4422ad4be85f16",
    "counts": {}
   },
   "data/poetry-density.html": {
-   "sha1": "2550e5f46390cf7ada032c126ee722b345a38e2b",
+   "sha1": "b87a475cd4d7a06c996b67b07b36de79019124b6",
    "counts": {}
   },
   "data/poetry-rhythm-analysis.html": {
@@ -326,11 +326,11 @@
    "counts": {}
   },
   "data/story-timeline.html": {
-   "sha1": "9c32a7c3600f64e0d28e554d589a74ab5d5a168f",
+   "sha1": "cba496a9b08e0244e52b623070220ed92b98e11e",
    "counts": {}
   },
   "data/tag-cloud.html": {
-   "sha1": "8afc5604172b9c65275d732c48964e8d176edea2",
+   "sha1": "9ffc6681d3c4c7932c8bc28cac5d1275a6e0dc5b",
    "counts": {}
   },
   "data/text-evolution.html": {
@@ -370,35 +370,35 @@
    "counts": {}
   },
   "about.html": {
-   "sha1": "ca929991e5fe77cd3c5459f649cf12466b2d3bfa",
+   "sha1": "aa08d4ae1a822b34ffa62ece533b5ba769ec4268",
    "counts": {}
   },
   "curated.html": {
-   "sha1": "8db3bbd9632ddb314d0fac1d86b58ccd8198243f",
+   "sha1": "e24d7638d8a4c5433980f7b7797db856b7148c63",
    "counts": {}
   },
   "dashboard.html": {
-   "sha1": "b0bee39c4e371779c156da95222301138797617a",
+   "sha1": "17b39574a492b59c86274a4f93e6037ca5c7ce92",
    "counts": {}
   },
   "dukou-engine.html": {
-   "sha1": "60d9feb58b93fae4f03cb494cf73f2ac6e5f6608",
+   "sha1": "675348df282ba892c607ff971f99689175d58a0c",
    "counts": {}
   },
   "guide.html": {
-   "sha1": "33e88f22d56e3b549cec464259ac2aba82933ed5",
+   "sha1": "603a7f0d6187e0e90638c12ead7959e92e0c5b69",
    "counts": {}
   },
   "index.html": {
-   "sha1": "6d50bcf43f660a21ff48c1d9f56cb127f3cfa485",
+   "sha1": "356424dae36a8f03ae1c88f6abe6a9ae97502d2a",
    "counts": {}
   },
   "rum-viewer.html": {
-   "sha1": "a12af475fadea04f9d0bcaa1e66d2d07ef288e9a",
+   "sha1": "79326aefa02b197cd20fa387adf97b8eb6332cc3",
    "counts": {}
   },
   "visit-viewer.html": {
-   "sha1": "7f6f6b8d8c632dc7ad041861ae3d8fda5f8b207c",
+   "sha1": "aaaddf4ed392a66749eefac8aad6e0943ae56cd4",
    "counts": {}
   },
   "en/81-hardships-view.html": {
@@ -410,7 +410,7 @@
    "counts": {}
   },
   "en/academic-papers.html": {
-   "sha1": "ce722ac8b882f8ecafea8fb58751e26aa7c30827",
+   "sha1": "be302f4260efe00739082337236f438e992b94d9",
    "counts": {}
   },
   "en/aesthetics.html": {
@@ -422,7 +422,7 @@
    "counts": {}
   },
   "en/bestiary.html": {
-   "sha1": "255e97375d08dcbbdc7bc69c78af713c5f00013a",
+   "sha1": "011104a1f2089b161466d6f601e17416b4e16dd9",
    "counts": {}
   },
   "en/business-model.html": {
@@ -446,7 +446,7 @@
    "counts": {}
   },
   "en/chapters-map.html": {
-   "sha1": "39a3847418b62ec83f81a304a00db3230be99e1d",
+   "sha1": "d15229ac5c9803b34576cb07d01baba28963332d",
    "counts": {}
   },
   "en/character-appearance.html": {
@@ -454,11 +454,11 @@
    "counts": {}
   },
   "en/character-bailongma.html": {
-   "sha1": "0a96a994076849025b12bb455d751e5df66433a3",
+   "sha1": "e1973d09c69d0abefbe676dd8ad99c3a6488f97a",
    "counts": {}
   },
   "en/character-bajie.html": {
-   "sha1": "ce60eb1e7266ca9ffde59baf5ab5cf2a08a86cd4",
+   "sha1": "3751907047c4cd9afb949ec3167cac6f56a8c76b",
    "counts": {}
   },
   "en/character-dynamic-network.html": {
@@ -486,19 +486,19 @@
    "counts": {}
   },
   "en/character-shaseng.html": {
-   "sha1": "32085abd8413f8bc75a1db002239b500aa484bf5",
+   "sha1": "be06ce43225971df56250bcb1ef16482e374820c",
    "counts": {}
   },
   "en/character-tangseng.html": {
-   "sha1": "edc4ec8037bb0c4a4af8ae86fc628825a90842fe",
+   "sha1": "75df3d54089c192811882fd5680e1de1c64aa286",
    "counts": {}
   },
   "en/character-wukong.html": {
-   "sha1": "057a5ce3fe2cd5201f56c014e2947b5de9a7deb2",
+   "sha1": "0bdf49fc102472c6e022bf1308dec65080398cd3",
    "counts": {}
   },
   "en/characters.html": {
-   "sha1": "6bc01d5a5727116db829b1218d6ee4e595963a9e",
+   "sha1": "e83becbbcd5b10efe4974aded6ad38a5940d2d78",
    "counts": {}
   },
   "en/chart-design.html": {
@@ -522,7 +522,7 @@
    "counts": {}
   },
   "en/cross-time-danmaku.html": {
-   "sha1": "cd8585c5471111637a4933779cbd14c6e572b000",
+   "sha1": "c2c72a786d35b31f6953dd5a3a1f65c381dbbc90",
    "counts": {}
   },
   "en/cultural-misreading.html": {
@@ -534,7 +534,7 @@
    "counts": {}
   },
   "en/dashboard.html": {
-   "sha1": "9776c20cbfd12abb8ce49994e95f98f070b89235",
+   "sha1": "b75e664809c44162269fd5eadd4b95f515f58a4d",
    "counts": {}
   },
   "en/data-explorer.html": {
@@ -550,7 +550,7 @@
    "counts": {}
   },
   "en/dukou-engine.html": {
-   "sha1": "33f5aa6e13057fedd34cebff8618d9a941459c1c",
+   "sha1": "5af793189dada4c16941d0aef54cb06e0b6b6120",
    "counts": {}
   },
   "en/ecology.html": {
@@ -562,147 +562,147 @@
    "counts": {}
   },
   "en/essay-ai-era.html": {
-   "sha1": "11a582dd3528d4124e9182d534ae6a86ae06789a",
+   "sha1": "0136df6210b23ddd26a864cca9356dfdef252e0e",
    "counts": {}
   },
   "en/essay-buddhist-chan.html": {
-   "sha1": "335007781e8a15fc1f688d4850305f142f15e539",
+   "sha1": "663261c7d598386211f0f19448df1ac532774ae7",
    "counts": {}
   },
   "en/essay-chapter-couplets.html": {
-   "sha1": "dcb23ab51a7774d40c664669791c68b6a432b4de",
+   "sha1": "6cfb407304bd9aba8b7bd7a0bd20851d60b217a0",
    "counts": {}
   },
   "en/essay-character-fu.html": {
-   "sha1": "1e16a58c025eee5f3a7a7e760d12454cd1974348",
+   "sha1": "3716182a33b01a4aac2861932dd7acff81333ebc",
    "counts": {}
   },
   "en/essay-cipai-linjiangxian.html": {
-   "sha1": "a1145d45f673e2aa988042c0317cf6459c7c1733",
+   "sha1": "0fe2c0b8146b1c4d69bb4c216a9d6626da84cec2",
    "counts": {}
   },
   "en/essay-cipai-mantingfang.html": {
-   "sha1": "099d923dc53d20994c74901fa63eadd90dfc28a4",
+   "sha1": "a670670c3b36b79c9642c9dd39093987c00afdf3",
    "counts": {}
   },
   "en/essay-cipai-shuidiaogetou.html": {
-   "sha1": "08f85fc5c17785e1843c8fc2340009a289edf20f",
+   "sha1": "0a681153b6e14c48601ec715ce406e06c973f931",
    "counts": {}
   },
   "en/essay-cipai-xijiangyue.html": {
-   "sha1": "79cd8018f4119885bab6c4fb235f030f735175c8",
+   "sha1": "765d02894806e16e33054c1302504b5fdc6fda1f",
    "counts": {}
   },
   "en/essay-composition-origins.html": {
-   "sha1": "e8b0e539c6d77d25b727cc7b02d8b842c06f9b11",
+   "sha1": "92311f69b392a0e44f2ddd9da8d02c20644d5293",
    "counts": {}
   },
   "en/essay-divine-bureaucracy.html": {
-   "sha1": "d6f434580691b94077426ff193157ccbd7043e16",
+   "sha1": "1156e275054c4c1db20735727d7bcf158a7f2448",
    "counts": {}
   },
   "en/essay-folk-belief.html": {
-   "sha1": "396d9fb4259f48059ed921b83d9cb02012cc0cac",
+   "sha1": "4b38895c1f5fcaf437440c7d8db47d5475129a8e",
    "counts": {}
   },
   "en/essay-historical-xuanzang.html": {
-   "sha1": "d55803784d8fa7ef61c9d9d5793bf06258819f96",
+   "sha1": "a8a9dd1a5e4b7a6b9277d55cdc642fa33d4de02e",
    "counts": {}
   },
   "en/essay-information-cocoon.html": {
-   "sha1": "ec41693da1b55313c2f11742e1e8748aa5ccc880",
+   "sha1": "2037b52075e0a665309e607e77f2ddcbc4bcc83a",
    "counts": {}
   },
   "en/essay-ming-economy.html": {
-   "sha1": "7ddfab98dff3659c602ee0916ff09267479a93e6",
+   "sha1": "0bc746950836f3fa556d2f16d6ca28a727690dc0",
    "counts": {}
   },
   "en/essay-ming-examination.html": {
-   "sha1": "5e177157ea8dd3590ce053804b9f20f01028e324",
+   "sha1": "b66e24a76c21f52e140bae572f2296182bc64d7f",
    "counts": {}
   },
   "en/essay-ming-garrison.html": {
-   "sha1": "5f1a008c130ed68ab075561e17da9e1f02f14ca1",
+   "sha1": "469120b24d6d39b66138d11c9fc21466b88afbaf",
    "counts": {}
   },
   "en/essay-ming-intellectual-history.html": {
-   "sha1": "f9fcc18e4830e149ffb7210c45c39654fe952fa8",
+   "sha1": "3c1a83f1fbe416d4b31a4a0e68de66700ccb1f4c",
    "counts": {}
   },
   "en/essay-ming-judiciary.html": {
-   "sha1": "70017f57943a424bb3f0ffd29959c3982d18580c",
+   "sha1": "2b95eca099560c35540b2571de06dc4a249a167f",
    "counts": {}
   },
   "en/essay-ming-literary-thought.html": {
-   "sha1": "a66e0ebffea1b38ac0c3eb9b42347a03bfb5b13d",
+   "sha1": "e0fb271fe19e90d93c4193d00d16d4de1e2a80ea",
    "counts": {}
   },
   "en/essay-ming-maritime-ban.html": {
-   "sha1": "92412eab8ea4744f8eeaaa9bce80c9df1b4be569",
+   "sha1": "b317eeb8de16d04315b9f01eb1ed4af6f8c54c40",
    "counts": {}
   },
   "en/essay-ming-metaphor.html": {
-   "sha1": "bb32be4db7f8d1340a4945b7428cfb4d22262e4c",
+   "sha1": "f5ca4119bb5c22608c267409d70bf79417967ea1",
    "counts": {}
   },
   "en/essay-ming-military.html": {
-   "sha1": "bb1bd48dc241d92dcdbe7b36262a512cbc95fd8b",
+   "sha1": "173209383e80811cf843cf113beef307f1229afb",
    "counts": {}
   },
   "en/essay-ming-politics.html": {
-   "sha1": "541612f2eeb9ef157cae29937ba5db3e36455e4f",
+   "sha1": "e273e0106c08eee69546f741f6612851971a0ee8",
    "counts": {}
   },
   "en/essay-ming-religion.html": {
-   "sha1": "f5e0d1339f69a1ef3e5e93b50bfd64dc1ea343f5",
+   "sha1": "83e633df9dc766c2d37dd6b0d96eb915394ada8d",
    "counts": {}
   },
   "en/essay-ming-social-customs.html": {
-   "sha1": "5bd822412b2ba720ddf8f595c18ab03d5bfdab4a",
+   "sha1": "d2103af7ece8659ff67b8d80e1154ceb677de9c4",
    "counts": {}
   },
   "en/essay-modern-management.html": {
-   "sha1": "44eab020d29a31475b2c762c5535e16864691dc5",
+   "sha1": "64891641fa253b9b4865070f08cf2cbfe88ab6e2",
    "counts": {}
   },
   "en/essay-original-poetry.html": {
-   "sha1": "1bb9aa95869e6d683a87765243f504ec44aeb1b5",
+   "sha1": "e7329d0c4c2ab2f8384d5d94dfff203767b87c1f",
    "counts": {}
   },
   "en/essay-poetry-imagery.html": {
-   "sha1": "dc1efe4ec290a2c81ddfb740176a3c4a64d88da0",
+   "sha1": "51d676cd8ca42fa34ec5520bedc2d9849d50bdc7",
    "counts": {}
   },
   "en/essay-poetry-opening.html": {
-   "sha1": "0040fdceb7be3268978cab0a31b54845211221b5",
+   "sha1": "9a2900664399db1f56c899f24951d08ec2b06922",
    "counts": {}
   },
   "en/essay-quanzhen-daoism.html": {
-   "sha1": "8b54f640e6196de616f371ef7954440e7704a695",
+   "sha1": "e4c3b0b7118ecd4dc8dbf5e962b061ff1e5bc102",
    "counts": {}
   },
   "en/essay-rhythm-analysis.html": {
-   "sha1": "860fc3b03f6798f16e536f874a4352dd9535c852",
+   "sha1": "57d4d198a10980c03891b497b822efb702f7d4f3",
    "counts": {}
   },
   "en/essay-scenery-poems.html": {
-   "sha1": "f0b32983c6042d5f1c4d7de45929195006eb95b0",
+   "sha1": "bbdf8129ec3db14691da598947a4b612f550e1d1",
    "counts": {}
   },
   "en/essay-thematic-poetry.html": {
-   "sha1": "b7d4af97fa842c0e9a01d8ee235deafc02b233be",
+   "sha1": "50f8143f6221cadee4e4ff08ee9c9856651ee022",
    "counts": {}
   },
   "en/essay-three-teachings.html": {
-   "sha1": "4d2691d3a7cea7313e696a5a4760616acad63691",
+   "sha1": "a42ac35f30f9441048bf37885576ed3bcd52e567",
    "counts": {}
   },
   "en/essay-version-evolution.html": {
-   "sha1": "9c4ba180e4ca1a4463fe062ff339c131a8b39be9",
+   "sha1": "fa332ff420da5678bf82cc415e5e7cfac48e6426",
    "counts": {}
   },
   "en/essay-zen-koan-vs-neidan.html": {
-   "sha1": "43003b8c8272eb8d4249610fae89430083117db3",
+   "sha1": "29bf05e8b64b105df9cb09bcf92c5cd28ab4e0ba",
    "counts": {}
   },
   "en/ethics-consumption.html": {
@@ -738,11 +738,11 @@
    "counts": {}
   },
   "en/guide.html": {
-   "sha1": "bc67d1a62a9316862590dd6d63712f679986ce64",
+   "sha1": "2ef1fdb6004680dfaf6f974cf0b0c3d79ff9cdd1",
    "counts": {}
   },
   "en/hardship-difficulty-heatmap.html": {
-   "sha1": "09d565b08d95aaf7517ac5aeaaaafe1439831f72",
+   "sha1": "10f7539999ebebc13c5064a802fc87b98548b7f1",
    "counts": {}
   },
   "en/hardship-heatmap.html": {
@@ -754,7 +754,7 @@
    "counts": {}
   },
   "en/index.html": {
-   "sha1": "3879993654dcaeb95fa8499d5754e05bfa8ab461",
+   "sha1": "4d6820e06f13cf8ffa3ae3dc61b2cd3af1a26dd9",
    "counts": {}
   },
   "en/intertextuality-network.html": {
@@ -810,11 +810,11 @@
    "counts": {}
   },
   "en/methodology.html": {
-   "sha1": "0b3e3299746e76ad0423a924a05bc8f22a31d2b6",
+   "sha1": "76a7ee363176d0b8ad0466724636753f7c5ace84",
    "counts": {}
   },
   "en/ming-political-thought-comparison.html": {
-   "sha1": "0a827cdd0bfb12ac523c27536651fff05c8cc65d",
+   "sha1": "94b494336bb1c58f88a265a7a438e4903ff9e223",
    "counts": {}
   },
   "en/monster-background.html": {
@@ -874,11 +874,11 @@
    "counts": {}
   },
   "en/pilgrim-team-dynamic-network.html": {
-   "sha1": "457f0fd723581872346b389f329de0dad2bbd3de",
+   "sha1": "e11a6bb34dd1fdd6aa83026a599d1fac78fdd301",
    "counts": {}
   },
   "en/pilgrim-team-psychology-arc.html": {
-   "sha1": "c851e6495ba893ff8c05cc7e0b9b9747c96f9e25",
+   "sha1": "f4a92fb61cce68a5cd958712d295d9cd50844c9a",
    "counts": {}
   },
   "en/poetry-rhythm-analysis.html": {
@@ -902,7 +902,7 @@
    "counts": {}
   },
   "en/site-map.html": {
-   "sha1": "738b952266b9d6d324312cdc510b5cc9b5d81e6a",
+   "sha1": "d079e6024814476ea662d03ad5e4e04903bda662",
    "counts": {}
   },
   "en/six-senses-narratology-network.html": {
@@ -934,7 +934,7 @@
    "counts": {}
   },
   "en/tribulations.html": {
-   "sha1": "e697be63839df6a3247b2afdae8d2de551b5de59",
+   "sha1": "33350feebc041dc173e008a71ec4bd1508d2f35d",
    "counts": {}
   },
   "en/underworld-power-network.html": {
@@ -946,7 +946,7 @@
    "counts": {}
   },
   "en/visualizations.html": {
-   "sha1": "693157459158aacb815e481d8d2399660a269a30",
+   "sha1": "33448bf1a51d3e8acef571863bf3ea038378dc36",
    "counts": {}
   },
   "en/workplace.html": {
@@ -954,5 +954,5 @@
    "counts": {}
   }
  },
- "generated_at": "2026-12-06T13:01:55.797Z"
+ "generated_at": "2026-12-06T14:26:19.015Z"
 }

@@ -1,3 +1,18 @@
+### W1415（2026-12-06）：B 档圆角与断点收敛批
+
+**本批要点**（W1415 B 档圆角与断点收敛批）：
+
+> **来源**：W1413 体检报告 §六 B 档，用户裁决「新增 `--radius-xl 8px`」与「断点只归并近似档」。
+> - **令牌加法**：`site/tokens.css` 新增 `--radius-xl: 8px`（第五档），按设计传播链四连跑——`export_design_tokens` 重生成 `docs/00-导读/design.md`（196 键，第 5 槽 0 问题）→ `inline_css --force` 重灌 638 页内联副本 → `generate_csp --check` 874 页 0 漂移。令牌纯加法，现役渲染零变化。
+> - **圆角零视觉映射**：单值精确等值 345 处换令牌（4px→md 169 · 8px→xl 118 · 2px→sm 33 · 6px→lg 21 · 999px→pill 4），75 页。多值、`50%`、`10/14/16/20/22/3px` 一律不动——多值改写会变视觉意图。
+> - **断点近似档归并**：639→640（笔误 +1px）1 处 · 760→768 6 处 · 720→768 2 处，共 9 处；900（5）/960（1）/420（1）共 7 处按裁决保留待实测。
+> - **第 35 槽判据补洞（附带根治）**：D5 取证时抓出 `cross-time-danmaku.html` ZH/EN 镜像 2 处真实失效声明——`border-radius: 16px` 后缺分号直接接 `padding`，两条声明被并成一条非法声明整体丢弃。门禁未拦的根因是可复现判据洞：两条通道只在「开规则行 `{` 后片段」内查两 prop 间缺分隔，不查片段末尾。补第三通道 `_open_tail_defect`（豁免口径同换行形态）+ 正负样本各一例，`--self-test` 4 例升 6 例全通过，反证原始形态判 `open-tail`，全站复扫 0 违例。
+> - **我引入并自查回退的回归（留痕）**：批量替换曾误改 `site/404.html`——该页是自含页（不参与 inline_css 分发，仅自建间距/强调色副本，无圆角令牌定义），换成 `var(--radius-lg)` 会让圆角 computed value invalid ⇒ 回退 0。已回退该页并把「令牌可达性守卫」写进变换器（无本页定义且无 tokens/system 外链则跳过），复跑确认跳过 `404.html` 与 `reader/themes/index.html`、全站 radius var 不可达页 0。
+> - **未立判据（明示）**：残留 40 处（`10px`×17 / `14px`×8 / `16px`×6 / `3px`×4 / `20px`×2 / `22px`×2 / `0`×1）与 100 处 `50%` 并存；此刻立「裸圆角=0」会立即判红 40 处并要求长期豁免 `50%`，属铁律 15 明禁的豁免压红。判据须等残留逐页定档 + `50%` 形态豁免报批后再立。
+
+> - **文件**：site/tokens.css、DESIGN.md、docs/00-导读/design.md、scripts/output/design-tokens.json、scripts/check_css_decl_separators.py、docs/agent/gates.md、archive/scripts/batches/w14xx/_w1415_radius_bp.py、docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1415_spec.json；另 site/ 侧 720 页（令牌重灌与 B 档页面侧改动，逐件见本 spec 登记面）、scripts/output/_cascade_files_W1415.txt
+
+
 ### W1414（2026-12-06）：A 档设计契约文档订正批
 
 **本批要点**（W1414 A 档设计契约文档订正批）：
@@ -818,20 +833,6 @@
 > - **文件**：见 file-index W1352 段。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 
-### W1351（2026-11-28）：EN 人物画像四页补五轴雷达（静态预渲染）+ 文案指向图
-
-> **来源**：用户 2026-11-28「按方案 ① 修复那 4 个页面的文案；按方案 ② 给那 4 个页面补上雷达图」。两方案本是替代关系（①去掉 radar 指涉 / ②让指涉成真），本批按「②补图 + ①改文案指向图」合流——只做①会把读者引向一张永不存在图，只做②则句子仍是「radar reads」式无图指涉。
-> - **补图（方案②·静态预渲染）**：四个英文人物页（bajie / tangseng / shaseng / bailongma）各在 Psychology Profile 段后插入一个 `.chart-block`，内含**预渲染 SVG**（4 圈网格 + 5 轴 + 5 轴标 + 数据多边形 + 5 个顶点 + 5 个数值），每个顶点带原生 `<title>`（如「Fear: 8 / 10」）；`id="chart-radar"` + `<!-- chart-radar-meta: axes=5 series=1 -->`（W1350 起 R5 辖区含 EN）。另有 `.legend` 一行注明「Five-dimension profile, score 0–10 · one entity」。
-> - **第一版走错并已回退（过程记录）**：初版写成共享渲染器 `site/static/js/psych-radar.js`（外部 JS 按 data-* 契约绘制）。第 82 槽（图表内容完备度）C3 判红——该判据只认**页内静态 `<title>`** 或**页内联脚本**绑定的 tooltip，外部 js 渲染的图在门禁眼里是空壳（静态 SVG 无图元）。⇒ 改为静态预渲染并删除该 js：既过判据，也换来 file:// 无脚本可读、零 JS 依赖。教训：**图表内容类判据读的是页面静态文本，不是运行期 DOM**。
-> - **补齐第 82 槽四项（新图表页必须自证内容完备）**：C1 来源注补 `dataset/pilgrim-team-psychology-arc.json` 路径（原注只有数据集代号）；C2 每页新增一段 `class="takeaway"` 结论（如八戒「team's warmth rather than its brake」）；C3 由顶点静态 `<title>` 满足；C4/C5 由 `.legend` 单系列图例行满足（**不登记豁免**，不靠白名单放过）。修后第 82 槽：违例 32 = 存量基线 32 · 基线外新增 0 · OK。
-> - **数据不出新值**：五维分值逐条取自 `dataset/pilgrim-team-psychology-arc.json` 的 `radar` 数组——八戒 8/4/6/4/5、唐僧 7/8/3/8/9、沙僧 4/7/2/6/9、白龙马 3/8/4/7/8，与四页原文所列数值逐项一致。
-> - **改文案（方案①）**：四页「His five-axis radar reads …」「His five-axis profile is …」统一改为「The radar below plots his five-axis profile…」，让句子指向页内真实存在的图；并删去八戒页与数据矛盾的「He is not especially afraid」（该页 Fear=8 属高值，原句与自身数据相反，属本次一并纠正的存量错误）。
-> - **降级声明**：四页原 `<!-- chart-degrade: n/a -->`（按无图页声明）改为 `simplified`；第 30 槽 `--scope en` 实测 138 页 · 违例 0。
-> - **验证**：第 82 槽 0 FAIL（修前 14 条新增）；`check_chart_data` 239 页 FAIL 0（并已用负样本证明四页进 R5 视野）；`check_chart_degrade --scope en` 0 违例；`validate_en` 四页 OK（零中日韩字符）；`check_js_syntax` 873 文件通过；`verify_delivery --scope full` 与提交后 `pre_push_gate` 见收官记录。
-> - **边界（如实）**：本仓无 Playwright 运行期档案，四页未做浏览器截图实测；图为静态 SVG，数值直接标在顶点旁并以 `<title>` 提供悬停细节，`chart-a11y.js` 仍在页内承载读屏替代。
-> - **文件**：见 file-index W1351 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -839,7 +840,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1414），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1415），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

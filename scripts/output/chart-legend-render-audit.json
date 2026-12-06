@@ -3,7 +3,7 @@
   "rows": [
     {
       "page": "site/about.html",
-      "sha": "f917041c34ea",
+      "sha": "078fdb45c694",
       "static": {
         "svg": true,
         "cls": false,
@@ -33,7 +33,7 @@
     },
     {
       "page": "site/curated.html",
-      "sha": "317e50128e64",
+      "sha": "5cc788400088",
       "static": {
         "svg": true,
         "cls": false,
@@ -63,7 +63,7 @@
     },
     {
       "page": "site/dashboard.html",
-      "sha": "c3648b85df06",
+      "sha": "a0bc54293e25",
       "static": {
         "svg": true,
         "cls": true,
@@ -383,7 +383,7 @@
     },
     {
       "page": "site/dukou-engine.html",
-      "sha": "032ac2390741",
+      "sha": "13d4ed6c501c",
       "static": {
         "svg": true,
         "cls": false,
@@ -532,7 +532,7 @@
     },
     {
       "page": "site/en/guide.html",
-      "sha": "01a001f02468",
+      "sha": "76b4660875e7",
       "static": {
         "svg": true,
         "cls": false,
@@ -682,7 +682,7 @@
     },
     {
       "page": "site/guide.html",
-      "sha": "9324bb32ec2b",
+      "sha": "601eabbf49aa",
       "static": {
         "svg": true,
         "cls": false,
@@ -782,7 +782,7 @@
     },
     {
       "page": "site/index.html",
-      "sha": "7be2933d0b70",
+      "sha": "7e6c7ed6e109",
       "static": {
         "svg": true,
         "cls": false,

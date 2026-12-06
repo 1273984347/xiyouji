@@ -67,7 +67,7 @@
 32. **CLAUDE.md 速查层完整性**（check_claude_md.py，W667 挂载：C1 指针文件存在性 / C2 章节锚点对拍（§N 节标题 + §N-M 节内条目）/ C3 行数 ≤60 / C4 正文禁漂移字面量（现役版本/W###/W 区间·元信息块血缘行豁免）——防速查层断链与数字腐烂；--self-test 7 例）
 33. **head 内容合法性**（check_html_head_content.py，W672 挂载·WP-1.3：head 区间按序剥离 script/style/noscript 内容与注释后只允许 head 合法开标签（title/meta/link/style/script/base/noscript/template）——防 W657 式注入器把 body 内容写进 </head> 之前（foster parenting 视觉侥幸·源码畸形·50 页实证，W672 WP-1.1 移位根治）；--self-test 2 例）
 34. **CSS 变量引用**（check_css_var_refs.py，W672 挂载·WP-1.4：style 块内无 fallback var(--x) 必须命中已知定义集——tokens ∪ 同文件 style 块 ∪ 内联 style 属性 ∪ JS 文本（扫描器 3 宽口径·--chain-color 运行时定义豁免）——防未定义变量 computed-value invalid 静默失效（616 处/62 种/62 文件，W672 WP-1.2 映射根治）；--self-test 2 例）
-35. **声明分隔**（check_css_decl_separators.py，W673 挂载·WP-2.6：CSS 缺分号=整条声明静默丢弃（442 处实证）——剥注释后换行形态+同行双通道判定·规则末条豁免（W673 WP-2.3 机械修复归零）；--self-test 3 例）
+35. **声明分隔**（check_css_decl_separators.py，W673 挂载·WP-2.6：CSS 缺分号=整条声明静默丢弃（442 处实证）——剥注释后换行形态+同行双通道判定·规则末条豁免（W673 WP-2.3 机械修复归零）；**W1415 补第三通道「开规则行末缺分号」**：`{ ... prop: value` 同行起手且末缺分号、下一非空行仍是声明者此前整类漏判（实测 2 页 ZH/EN 镜像真实失效：圆角与 padding 同时被丢弃），判定函数 `_open_tail_defect` 与换行形态同豁免口径；--self-test 6 例）
 36. **孤立选择器**（check_css_orphan_selectors.py，W673 挂载·WP-2.6：残缀行与后继规则拼成错误后代选择器致规则静默死亡（84 命中+130 连带=214 行删除实证）——逗号结尾合法列表豁免（W673 WP-2.4 修复归零·.detail- 族考古无果删除）；--self-test 2 例）
 37. **kpi-card 基类**（check_kpi_card_base.py，W673 挂载·WP-2.6：W557 基类被 W563 洗掉 122 页裸奔的双保险复发防线——C1 system.css 含全局 .kpi-card 别名基类 + C2 使用页 INLINED 块含该规则（link 直引 system.css 豁免·模板壳排除）；--self-test 2 例）
 38. **页面内嵌残留标记**（check_embedded_stale_markers.py，W693 挂载·W692 报告 A-01 用户裁决：json 副本修复批的 EMBEDDED 双路径回归防线——修复前旧值即标记（万圣公主遗物/白虎洞/中将级/STD：/六耳/芭蕉扇钉耙旧措辞/佛位/流沙河/稀柿同/geo3d 旧章值/13d/词牌分布/21 位说话者/708441 共 17 组·新增双路径修复随批登记标记），任一标记在作用域页面命中即 FAIL；--self-test 注入式负样本 2 例）
