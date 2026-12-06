@@ -5,7 +5,7 @@
 >
 > 数据源：`verify_delivery.py` 的 `Gate(script=…)` 注册 · `.github/workflows/*.yml` · `.githooks/*` · `Makefile` 目标 · `scripts/` 内其他脚本正文中的文件名引用 · `tests/` 单测引用 · `docs/` 与根级治理文档中的 `scripts/<name>`（排除 `archive/`、`CHANGELOG.md`、`scripts/output/`）。
 >
-> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **251** 个。
+> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **252** 个。
 
 ## 摘要
 
@@ -18,7 +18,7 @@
 | 脚本互调 | 60 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
 | 单测覆盖 | 42 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
 | 文档指令 | 4 | 只在文档里出现，靠文档中的命令人工触发 |
-| 无入口 | 29 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
+| 无入口 | 30 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
 
 ### 口径与局限（读表前必看）
 
@@ -284,13 +284,13 @@
 | `scripts/reserve_w.py` | `AGENTS.md`、`docs/10-方法论沉淀/批次交付流水线.md`（另 3 处） |
 | `scripts/spot_check_nlp.py` | `docs/agent-guardrails/merge-patch.md`、`docs/superpowers/plans/2026-09-30-maintenance-backlog-registry.md` |
 
-## 无入口（29）
+## 无入口（30）
 
 > 五类入口均未命中。多数是一次性/取证脚本，也可能是漏登记的入口——**不要按本表直接删**，先用 `git log -1 -- <路径>` 看它最近被谁改。
 
-**完全无引用（3）**——各入口面与 `scripts/`、`tests/` 内均无痕迹：
+**完全无引用（4）**——各入口面与 `scripts/`、`tests/` 内均无痕迹：
 
-`scripts/_check_pipeline_consistency.py`、`scripts/patch_ratio.py`、`scripts/render_classify_probe.js`
+`scripts/_check_pipeline_consistency.py`、`scripts/_w1413_dim_probe.py`、`scripts/patch_ratio.py`、`scripts/render_classify_probe.js`
 
 **仅被提及、无调用语义（26）**——只在其他脚本的注释/说明里出现，按 STRONG_CTX 判据不算调用：
 

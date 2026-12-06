@@ -220,3 +220,4 @@
 + W1410 第 43 槽 worker 默认 5 升 8，CI 侧 verify 加 --profile 留段级耗时排行·无 workflow 结构改动）。
 + W1411 进行中与后续任务实时写入 TODOS 与 HANDOVER，第 22 槽 C8 与 preflight 第 8 检双机检·无 workflow 结构改动）。
 + W1412 十项审计欠账复核确认全清偿，fastmcp 真装真挂载自测过，workbuddy 本地残留删除·无 workflow 结构改动）。
++ W1413 门禁覆盖矩阵测绘与盲区全量实测：七条设计一致性盲区 + 四条自证伪初判，site 与 DESIGN.md 零改动·无 workflow 结构改动）。

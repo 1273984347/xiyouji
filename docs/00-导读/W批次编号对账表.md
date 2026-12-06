@@ -177,7 +177,6 @@
 
 
 
-| W1353 | 可视化插件三批（A/B/C）执行前计划落库 | 3fd01cb56 | —（待回填） | **已收官**（3fd01cb56·与 W1354 合并一笔提交·执行前计划落库） | 主会话 2026-11-28 | — | 本会话（W1353） | docs/11-方案报告/计划方案/执行前计划-T141-可视化插件三批落地方案.md · docs/11-方案报告/README.md · docs/00-导读/W批次编号对账表.md · scripts/output/_w1353_spec.json · CHANGELOG.md · HANDOVER.md |
 | W1354 | DESIGN §4B 力导向行轻量登记（形态 + 实测基线 + 判定口径） | 3fd01cb56 | —（待回填） | **已收官**（3fd01cb56·与 W1353 合并一笔提交·口径行+R7+取证登记） | 主会话 2026-11-28 | — | 本会话（W1354） | DESIGN.md |
 | W1355 | 雷达族口径英文补齐与等分盘措辞整改 | e7fcf68b4 | —（待回填） | **已收官**（e7fcf68b4·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1355） | DESIGN.md · scripts/check_chart_data.py · site/data/karma-reincarnation.html · site/en |
 | W1356 | 图表无障碍键盘路径与数据表回退 | 3d8ba5c13 | —（待回填） | **已收官**（3d8ba5c13·与 W1357 合并一笔提交·键盘路径+数据表回退） | 主会话 2026-11-28 | — | 本会话（W1356） | site/static/js/chart-a11y.js |
@@ -237,3 +236,4 @@
 | W1410 | 可视化数据门禁提并发：worker 默认 5→8 + CI 侧 verify 加 --profile 出段级耗时 | 40c16b31a | —（待回填） | **已收官**（40c16b31a·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1410） | scripts/check_chart_values.js · .github/workflows/ci.yml · tests/unit/test_chart_values_workers.py |
 | W1411 | 续接可见性铁律：进行中/后续任务实时写入 TODOS 与 HANDOVER（第 22 槽 C8 + preflight 第 8 检） | e1dc2fe05 | —（待回填） | **已收官**（e1dc2fe05·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1411） | AGENTS.md · TODOS.md · HANDOVER.md · docs/agent/gates.md · docs/10-方法论沉淀/批次交付流水线.md · scripts/utils/gate_common.py · scripts/check_governance_docs.py · scripts/preflight_check.py |
 | W1412 | 审计欠账复核与 MCP 真装：十项欠账复核全清偿确认 + fastmcp 钉版改 4.x 真挂载自测 + workbuddy 本地残留删除 | 5af5ba30d | —（待回填） | **已收官**（5af5ba30d·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1412） | mcp-server/pyproject.toml · mcp-server/xiyouji_mcp.py · mcp-server/README.md · TODOS.md · HANDOVER.md · CHANGELOG.md · docs/00-导读/W批次编号对账表.md · scripts/output/_w1412_spec.json |
+| W1413 | 全站设计一致性体检：设计维度 × 既有判据覆盖矩阵 + 无判据盲区全量实测 + 抽样视觉审查 | —（在途） | —（待回填） | 在途（认领·未收官） | ROGSTRIX@xiyouji-9b5369 | TODOS.md · HANDOVER.md · CHANGELOG.md · docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md · docs/00-导读/W批次编号对账表.md · scripts/output/file-index.md | 本会话（W1413） | 收官回填 |

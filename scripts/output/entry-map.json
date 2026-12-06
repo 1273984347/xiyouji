@@ -1,6 +1,6 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 251,
+ "total_scripts": 252,
  "by_category": {
   "gate": 77,
   "ci": 27,
@@ -9,7 +9,7 @@
   "script": 60,
   "test": 42,
   "doc": 4,
-  "none": 29
+  "none": 30
  },
  "rows": [
   {
@@ -135,6 +135,18 @@
     "_audit_render_states.js",
     "check_dark_state_gate.js"
    ],
+   "docs": []
+  },
+  {
+   "script": "scripts/_w1413_dim_probe.py",
+   "cat": "none",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [],
    "docs": []
   },
   {
