@@ -1,3 +1,17 @@
+### W1420（2026-12-07）：Security 依赖漏洞修复批
+
+**本批要点**（W1420 Security 依赖漏洞修复批）：
+
+> **来源**：W1413–W1419 十八笔推送后 GitHub `Security` 工作流转红，`pip-audit` 命中 **filelock 4.2.10** 的 `CVE-2026-1443xx` 系列（CI 实测 fix 自 4.3.0 起）。
+> - **定位**：filelock 为**传递依赖**（不在 `scripts/requirements.txt` 直声明面），由 W1195 钉进 `scripts/requirements-hashed.txt`；CI 以 `pip-audit -r` 扫该清单，故红点落在锁定清单而非直依赖。
+> - **修法（按 W412/W890 先例）**：钉版 `4.2.10 → 4.3.3`（取该大版本最新补丁，避免刚升到 4.3.0 又踩下一版 advisory），双哈希取自 PyPI 官方 JSON API 的 `sha256`（whl + tar.gz 各一），并在块前写明 CVE 族、同型复发背景与定点复核结论。
+> - **实测三连**：① 定点审计 `pip_audit -r "filelock==4.3.3"` → **No known vulnerabilities found**；② 真实哈希清单下载 `pip download --require-hashes --no-deps` → **Successfully downloaded filelock**（证明哈希与产物对应）；③ 全量审计 `pip_audit -r scripts/requirements-hashed.txt` → **No known vulnerabilities found**（确认无第二个漏网）。
+> - **同型复发留痕**：这是第三次「上游发布新版本 ⇒ 旧钉版暴露新 advisory」（W412 Pillow / W890 Pillow / W1420 filelock）。共性结论：钉版清单是**时间敏感资产**，上游发版即可能变红，须靠 CI pip-audit 兜住而不是靠人记得。
+> - **未做**：未动其他依赖、未改直依赖清单、未改 SECURITY-AUDIT 档（禁改面）。
+
+> - **文件**：scripts/requirements-hashed.txt、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1420_spec.json
+
+
 ### W1419（2026-12-07）：D4 第二步 reader 生成器令牌化批
 
 **本批要点**（W1419 D4 第二步·reader 生成器令牌化批）：
@@ -824,21 +838,6 @@
 > - **文件**：`DESIGN.md`（§4B 力导向注补 Canvas 出口）、`scripts/check_chart_data.py`（R9 + 自测 2 例）、`site/data/` 5 个地图页与 2 个 3D 页、`site/en/journey-map-interactive.html`、`scripts/output/_w1357_spec.json`。
 
 
-### W1356（2026-11-28）：图表无障碍键盘路径与数据表回退批
-
-**本批要点**（W1356 图表无障碍键盘路径与数据表回退批）：
-
-> - **B-1 键盘可达路径**：[chart-a11y.js](site/static/js/chart-a11y.js) 为每个已标注图表绑 keydown——`ArrowLeft/ArrowUp` 与 `ArrowRight/ArrowDown` 在页内 a11y 图表间**循环聚焦**，`Enter`/空格打开本页数据表并把焦点移到 `summary`，`Esc` 关闭并焦点回图；`:focus-visible` 描边用 `--accent-primary` 令牌。W701 既有行为（tabindex/role/aria-label/aria-describedby/摘要块/i18n）逐字未改。
-> - **B-2 数据表回退**：运行时生成 `<details class="chart-a11y-data">`——从 `window.__lastData` 或 `EMBEDDED_DATA` 深度 ≤3 搜索首个「对象数组」，表头取首行标量键（≤6 列）、正文 ≤50 行，`figcaption` 明写**数据路径**（如 `EMBEDDED_DATA.timeline`）与截断说明；插入位置优先 `#dataSource` 之前，缺该块则落 `body` 末尾。
-> - **取值陷阱（本批实测）**：页面多以 `const EMBEDDED_DATA = {...}` 在经典脚本顶层声明——那是**全局词法环境绑定，不是 window 属性**，故 `window.EMBEDDED_DATA` 恒 `undefined`（首版探针数据表覆盖 1/5 页即此因）；改为裸标识符 + `typeof` 守卫后覆盖升至 8/11。此坑已写入模块注释。
-> - **零页面改动**：外部本地脚本（CSP `script-src 'self'` 放行）⇒ 无内联哈希、无页面 sha 变化、无需重跑 CSP 与渲染探针；`node --check` 通过、12 页 Playwright 抽样 0 JS 错误。
-> - **覆盖率与边界**：键盘巡图 5/5 页 `moved`（含 EN 镜像）；数据表覆盖 **8/11** 个有图页——未覆盖两页为 `character-dynamic-network`（数据在裸 `const NODES` 绑定，非对象属性）与 `hardship-difficulty-heatmap`（无可达对象数组），`poetry-density` 无图表故不适用。**不做伪造**：宁可无表也不把无关数组当作该图数据。
-> - **B-3 视觉回归口径订正**：本批**无静态页面改动**（DOM 全部运行时注入）⇒ 全站 computed-style 对拍预期零差异，未另建矩阵基线；表块为新增节点，若日后建基线应把 `.chart-a11y-data` 排除在差异判据外。
-> - **验证（全绿）**：`node --check` 过 · 12 页抽样 0 错误 · `verify_delivery.py --scope full` exit 0。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-> - **文件**：`site/static/js/chart-a11y.js`（键盘路径 + 数据表 + 取值陷阱注释）、`scripts/output/_w1356_spec.json`。
-
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -846,7 +845,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1419），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1420），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
