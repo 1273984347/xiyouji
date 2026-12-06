@@ -45,9 +45,16 @@ SUB = {src: sub for src, sub, _ in SECTIONS}
 BOARD_DIRS = {src for src, _, _ in SECTIONS}
 
 STYLE = """
-  .reader-wrap { max-width: var(--container-read); margin: 0 auto; padding: 0 16px 72px; }
-  .reader-topnav { display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
-    padding: 14px 0; border-bottom: 1px solid var(--line); margin-bottom: 28px;
+  /* —— 间距口径（W1419 固化·改样式前先读）——
+     · 组件间距一律取令牌：小值区 6/10/14/16/18 → --sp-6…--sp-18（值命名·W1418）；
+       网格档 2/4/8/12/20/24/32/40/48/64/80/96 → --space-1…12（序号命名·**序号即契约·勿重排**）。
+     · 下列 6 类是本阅读器的**版式呼吸**特值，不属间距刻度、**有意保留**（勿顺手归并）：
+       28px 导航下距 / 34px 标题上距 / 26px 小节下距 / 36px 页脚上距 / 44px 分块上距与空态 / 72px 版尾底距。
+       依据：这些值随正文 17px × 行高 1.9 ≈ 32px 的呼吸节奏派生，按 4px 栅格归并会破坏阅读版面的垂直韵律。
+     · 徽标类微调（3px / 5px / 9px）为标签内垂直配平，随字号变化，同样保留。
+     · 新增样式**禁写裸 px 间距**；确需新特值，须在本段登记并写明版式理由。 */  .reader-wrap { max-width: var(--container-read); margin: 0 auto; padding: 0 var(--sp-16) 72px; }
+  .reader-topnav { display: flex; flex-wrap: wrap; gap: var(--sp-14); align-items: center;
+    padding: var(--sp-14) 0; border-bottom: 1px solid var(--line); margin-bottom: 28px;
     font-size: 14px; }
   .reader-topnav a { color: var(--accent-text); text-decoration: none; }
   .reader-topnav a:hover { text-decoration: underline; }
@@ -55,56 +62,56 @@ STYLE = """
   .reader-body { font-family: var(--font-serif, serif); color: var(--ink);
     line-height: 1.9; font-size: 17px; }
   .reader-body h1 { font-size: 28px; line-height: var(--leading-tight); margin: var(--space-4) 0 var(--space-5); }
-  .reader-body h2 { font-size: 21px; margin: 34px 0 var(--space-4); padding-left: 10px;
+  .reader-body h2 { font-size: 21px; margin: 34px 0 var(--space-4); padding-left: var(--sp-10);
     border-left: 3px solid var(--accent); }
-  .reader-body h3 { font-size: 18px; margin: var(--space-6) 0 10px; }
-  .reader-body blockquote { margin: 14px 0; padding: var(--space-3) 14px; color: var(--ink-soft);
+  .reader-body h3 { font-size: 18px; margin: var(--space-6) 0 var(--sp-10); }
+  .reader-body blockquote { margin: var(--sp-14) 0; padding: var(--space-3) var(--sp-14); color: var(--ink-soft);
     background: var(--paper-warm, var(--paper)); border-left: 3px solid var(--ink-faint); }
   .reader-body a { color: var(--accent-text); }
   .reader-body hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-7) 0; }
   .reader-meta { color: var(--ink-soft); font-size: 13px; margin: 0 0 26px; }
-  .reader-pn { display: flex; justify-content: space-between; gap: 12px; margin-top: 44px;
-    padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; }
+  .reader-pn { display: flex; justify-content: space-between; gap: var(--space-4); margin-top: 44px;
+    padding-top: var(--sp-18); border-top: 1px solid var(--line); font-size: 15px; }
   .reader-pn a { color: var(--accent-text); text-decoration: none; }
   .reader-pn a:hover { text-decoration: underline; }
   .reader-pn .off { color: var(--ink-faint); }
   .reader-idx { list-style: none; padding: 0; margin: var(--space-6) 0 0;
-    display: grid; grid-template-columns: 1fr; gap: 2px; }
+    display: grid; grid-template-columns: 1fr; gap: var(--space-1); }
   @media (min-width: 640px) { .reader-idx { grid-template-columns: 1fr 1fr; } }
   .reader-idx a { display: block; padding: 9px var(--space-4); color: var(--ink); text-decoration: none;
     border: 1px solid var(--line); border-radius: var(--radius-sm, 4px); font-size: 14px; }
   .reader-idx a:hover { border-color: var(--accent); color: var(--accent-text); }
-  .reader-idx .no { color: var(--ink-faint); font-family: var(--font-mono, monospace); margin-right: 8px; }
+  .reader-idx .no { color: var(--ink-faint); font-family: var(--font-mono, monospace); margin-right: var(--space-3); }
   .reader-group { margin: 34px 0 var(--space-3); font-size: 19px; font-weight: 700; color: var(--ink);
-    border-bottom: 2px solid var(--accent); padding-bottom: 6px; }
+    border-bottom: 2px solid var(--accent); padding-bottom: var(--sp-6); }
   /* W847 阅读页体验封装：工具条 / 进度条 / 折叠段 / 每页反馈 */
-  .reader-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-    justify-content: space-between; margin: 0 0 var(--space-5); padding: var(--space-3) 10px;
+  .reader-toolbar { display: flex; flex-wrap: wrap; gap: var(--sp-10); align-items: center;
+    justify-content: space-between; margin: 0 0 var(--space-5); padding: var(--space-3) var(--sp-10);
     border: 1px solid var(--line); border-radius: var(--radius-sm, 4px);
     font-size: 13px; color: var(--ink-soft); }
-  .reader-toolbar .grp { display: flex; align-items: center; gap: 6px; }
+  .reader-toolbar .grp { display: flex; align-items: center; gap: var(--sp-6); }
   .reader-toolbar button { font: inherit; color: var(--ink); background: transparent;
     border: 1px solid var(--line); border-radius: var(--radius-sm, 4px);
-    padding: 3px 10px; cursor: pointer; }
+    padding: 3px var(--sp-10); cursor: pointer; }
   .reader-toolbar button:hover { border-color: var(--accent); color: var(--accent-text); }
   .reader-toolbar button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-text); }
   .reader-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0;
     background: var(--accent); z-index: 50; }
-  .reader-body details.reader-fold { margin: 18px 0; border: 1px solid var(--line);
+  .reader-body details.reader-fold { margin: var(--sp-18) 0; border: 1px solid var(--line);
     border-left: 3px solid var(--accent); border-radius: var(--radius-sm, 4px);
     background: var(--paper-warm, var(--paper)); }
-  .reader-body details.reader-fold > summary { cursor: pointer; padding: 10px 14px;
+  .reader-body details.reader-fold > summary { cursor: pointer; padding: var(--sp-10) var(--sp-14);
     font-size: 21px; font-weight: 700; color: var(--ink); }
   .reader-body details.reader-fold > summary::before { content: "▸ "; color: var(--accent); }
   .reader-body details.reader-fold[open] > summary::before { content: "▾ "; }
   .reader-body details.reader-fold[open] > summary { border-bottom: 1px solid var(--line); }
-  .reader-fold-body { padding: 6px 14px 10px; }
-  .reader-feedback { margin-top: 44px; padding: 18px 0 var(--space-3); border-top: 1px solid var(--line);
+  .reader-fold-body { padding: var(--sp-6) var(--sp-14) var(--sp-10); }
+  .reader-feedback { margin-top: 44px; padding: var(--sp-18) 0 var(--space-3); border-top: 1px solid var(--line);
     font-size: 14px; color: var(--ink-soft); }
-  .reader-feedback .fb-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-    margin-top: 10px; }
+  .reader-feedback .fb-row { display: flex; flex-wrap: wrap; gap: var(--sp-10); align-items: center;
+    margin-top: var(--sp-10); }
   .reader-feedback a { color: var(--ink); text-decoration: none; border: 1px solid var(--line);
-    border-radius: var(--radius-sm, 4px); padding: 5px 14px; }
+    border-radius: var(--radius-sm, 4px); padding: 5px var(--sp-14); }
   .reader-feedback a:hover { border-color: var(--accent); color: var(--accent-text); }
   /* W888：百回母版插画（浅底宣纸版·暗色模式下隐藏——浅底图贴深底会成亮斑） */
   .chapter-plate { margin: 28px auto 36px; max-width: 420px; }

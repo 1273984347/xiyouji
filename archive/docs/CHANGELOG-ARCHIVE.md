@@ -25,6 +25,20 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1355（2026-11-28）：雷达族口径英文补齐与等分盘措辞整改批
+
+**本批要点**（W1355 雷达族口径英文补齐与等分盘措辞整改批）：
+
+> - **口径英文补齐（EN 27 页）**：`site/en/` 27 个雷达页在 `<!-- chart-radar-meta -->` 后各补一段 `<p>Caliber: axis values are read from the dataset described in this page's data-source note (not from the chart itself); chart scale N axes × M series.</p>`——EN 页 data-source note 有 annotated / embedded snapshot / 派生自原文三种自述形态，故只声明「取自数据源自述的数据集」不复制中文页的「可复算」主张（EN 侧无 run_all 自述）。
+> - **R7 扩面**：[check_chart_data.py](scripts/check_chart_data.py) 的 R7 标记扩为「口径：」或「Caliber:」，**辖区由 site/data 扩至 site/data + site/en**（与 R5 一致）——W1354 登记的「EN 辖区留白」本批清零。
+> - **R8 新判据**：**等分索引盘 × 占比措辞错配**——`d3.pie()...value(1)` 的等分只承载排布语义，若同页以「占比 N%」形式主张占比即 FAIL（否定式「非占比 / 不代表占比」不命中）；自测由 12 例扩至 14 例。
+> - **A-4 两条误判订正（自我修正 · W1341 §八 同族纪律）**：① `karma-reincarnation` 的 10 类与 `chart-design` 的 12 类同为 `d3.pie().value(1)` **等分索引盘**（每类恰 1 例）⇒ 不适用「类别 ≤8」；真实缺陷是**文案**以「占比 10%」描述等分排布 ⇒ 本批订正该页 4 处文案（chart-title / chart-caption / 段注释 / 圆心文字）。② `four-dimensional-research-network` 的 `timeline-svg` 用 `d3.stack()` + `stackOffsetNone` ⇒ **真堆叠**（分段互不重叠），不适用「多序列重叠 >3 层」（该条禁用理由是半透明重叠不可辨）。
+> - **判定口径入档**：[DESIGN.md](DESIGN.md) §4B 弧形行与面积行各补一句形态分辨（等分盘／占比构成；stack 堆叠／overlay 重叠），并在实测注里写明「未先分形态、直接按页级计数判红」是本批两条误判的共同根因。
+> - **R6 决策落档**：力导向「>200」判定须渲染态且现役 0 页超限（22 页最大 35 节点）⇒ **不立 R6 门禁**——无超限页时新增恒不触发的红线只增维护面与误判风险，阈值余量已在 §4B 注留证。
+> - **验证（全绿）**：`check_chart_data.py --self-test` 14 例 PASS · 全站 239 页 0 FAIL · `--spec-check` 表体行 10 空格 0 · `verify_delivery.py --scope full` exit 0 · CSP 重算 1 页（karma 内联脚本改动）。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：`DESIGN.md`（§4B 弧形/面积两行 + 三条注订正）、`scripts/check_chart_data.py`（R8 + R7 扩面 + 自测 2 例）、`site/data/karma-reincarnation.html`（文案 4 处）、`site/en/` 27 个雷达页（Caliber 行）、`scripts/output/_w1355_spec.json`。
+
 ### W1354（2026-11-28）：雷达族口径行补齐与族规模实测取证批
 
 **本批要点**（W1354 雷达族口径行补齐与族规模实测取证批）：
