@@ -1,3 +1,18 @@
+### W1416（2026-12-06）：残留圆角定档批
+
+**本批要点**（W1416 残留圆角定档批）：
+
+> **来源**：W1415 收官后用户在「40 处残留逐页定档 + 50% 先报批」上点名。
+> - **定档原则**：按**元素语义**定，不按数值就近。胶囊类元素（`.pill` / `.data-badge` / `.evo-step` / `.cat-pill` / `.topic-btn` / `.adaptation-chip` / `.danmaku-fly` / `#banner` / `#search-input`）一律走 `--radius-pill`——`999px` 会被 clamp 到元素半高，与 14/16/20/22px 视觉等同，而语义可读；卡片面板族（`.panel` / `.stat` / `table` / `.kpi-card`）统一 `--radius-xl` 8px；小方块图例与印章走 `--radius-sm`；6px 高进度条走 `--radius-md`。合计 41 处。
+> - **中英不一致修正**：`en/guide.html` 的 `.path-card` 写 10px 而中文版已是 `--radius-lg`，取中文版现值对齐——这是镜像站漂移，不是档位争议。
+> - **自含页不留例外**：`site/404.html` 上批被令牌可达性守卫跳过（无半径令牌定义）。本批按其既有「页内令牌副本」先例（W1273 补 `--accent-primary`）补 `--radius-md/lg/pill` 三档后归并 2 处——用「补定义」消掉「留例外」。
+> - **视觉位移留痕**：41 处中仅 2 项位移 >2px——`.radio-box` 拟物收音机面板 14→8（−6px）、`#banner` 横幅 20→pill(clamp 12.5)（−7.5px），已在报告 D5 定档表标注「建议人眼复核」，其余 ≤2px。
+> - **报批项 R-1（未获批前不落判据）**：`border-radius: 50%`（100 处 / 71 页）申请**形态豁免**——圆形是几何形态非圆角档位，令牌化会让意图失真；同批申请 `0`（1 处虚线图例显式直角）。材料含豁免类型 / 度量 / 复核期 180 天 / 退出条件 / owner，见体检报告 §六 R-1。
+> - **残留归零进度**：全站私有块裸圆角由 485 处 → **101 处**，且 101 全是上述两形态，无第三种裸值。
+
+> - **文件**：site/404.html、docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1416_spec.json；另 site 侧 39 页（残留圆角定档所在页，逐件见本 spec 登记面）
+
+
 ### W1415（2026-12-06）：B 档圆角与断点收敛批
 
 **本批要点**（W1415 B 档圆角与断点收敛批）：
@@ -821,18 +836,6 @@
 > - **文件**：`docs/11-方案报告/计划方案/执行前计划-T141-可视化插件三批落地方案.md`（新增）、`docs/11-方案报告/README.md`（§六 登记 + 件数订正）、`docs/00-导读/W批次编号对账表.md`（认领行）、`scripts/output/_w1353_spec.json`（本批 spec）。
 
 
-### W1352（2026-11-28）：H1 单例判据全站化：EN 两页去重 + 判据扩至 site 全量
-
-> **来源**：用户 2026-11-28「执行吧」→ 选定「H1 判据全站化」——把 W1349 的「每页恰 1 个 `<h1>`」从 `site/data` 扩到 `site/**`（含 `site/en`、`site/reader`、站根页）。
-> - **先取证再补漏**：全站 873 页（排除模板壳 `site/_template.html` 与 `site/data/_shell.html`）逐页剥注释后计数——872 页恰 1 个、**2 页双 h1**、**1 页 0 个**。
-> - **补漏（2 页）**：`site/en/character-semantic-network.html` 与 `site/en/theological-intervention-network.html` 各含 hero 与正文 `<header>` 两份同句 `<h1>`——与 W1349 修掉的两张中文页是**同一镜像缺陷**，W1349 只覆盖 `site/data` 故漏网。修法同前：删正文那份，hero 标题保留为唯一 h1（副标题、元信息行、tagline 均留存）。
-> - **0-h1 那页不改页面（判据侧吸收）**：`site/reader/themes/index.html` 是 `build_reader.py` 生成的**重定向存根**（`<meta http-equiv="refresh">` 跳 themes-hub），无正文。按「内容页才判标题」的既有口径，判据对重定向存根豁免——与第 62 槽 `check_reader_integrity` C3 完全同口径（该槽同时内置 `REDIRECT_RE` 豁免）。这样既不逼生成器给跳转壳加标题，也不让判定口径在两条门禁间分叉。
-> - **判据全站化**：`tests/unit/test_page_h1_unique.py` 扫描面由 `site/data/*.html` 改为 `site/**/*.html`，排除两模板壳、豁免重定向存根、先剥 HTML 注释再计数（防 W1348 那类「模板注释里写 `<h1>`」的假红），断言每页恰 1 个非空 `<h1>`；两例现过。
-> - **验证**：全站复扫 873 页 → `h1>1` **0 页**、`h1=0` 仅剩存根 1 页（豁免）；`pytest tests/unit/test_page_h1_unique.py` 2 passed；`check_reader_integrity` 636 页 0 FAIL；`validate_en` 两页 OK；`verify_delivery --scope full` 与提交后 `pre_push_gate` 见收官记录。
-> - **边界**：豁免面仅「重定向存根」一类且与第 62 槽同判据，未新增其它白名单；若后续出现新的跳转壳页，自动落入同一豁免，无需改判据。
-> - **文件**：见 file-index W1352 段。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -840,7 +843,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1415），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1416），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

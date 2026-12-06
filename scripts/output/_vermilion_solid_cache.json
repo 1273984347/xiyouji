@@ -18,7 +18,7 @@
    "counts": {}
   },
   "data/ai-dialogue.html": {
-   "sha1": "209aa19824b4717df97ac32675f433c6d2b7a6ea",
+   "sha1": "fe429828cbbe30e3866e503221ed01a4c73f8658",
    "counts": {}
   },
   "data/business-model.html": {
@@ -66,7 +66,7 @@
    "counts": {}
   },
   "data/character-sentiment-arc.html": {
-   "sha1": "db6abd58b1f3823a7941ab0d18af379801492166",
+   "sha1": "1f9fbf796d4d3947902027fe3420b01d23baf073",
    "counts": {}
   },
   "data/chart-design.html": {
@@ -78,7 +78,7 @@
    "counts": {}
   },
   "data/concept-device.html": {
-   "sha1": "d514a53beaf4908b3072b96554a20f4b7f9a93ad",
+   "sha1": "33cd90bd69a4341f6c3768d5f7b7b9ae07c6ddc8",
    "counts": {}
   },
   "data/counterfactual.html": {
@@ -90,7 +90,7 @@
    "counts": {}
   },
   "data/cross-time-danmaku.html": {
-   "sha1": "fa6964296441339ab25e32bd49b5f78936157621",
+   "sha1": "251d89267204a45ebd04e2856bf2e5840a72dc18",
    "counts": {}
   },
   "data/cultural-misreading.html": {
@@ -126,7 +126,7 @@
    "counts": {}
   },
   "data/famous-time-travel.html": {
-   "sha1": "945d816d213d95ebb9170e0ab513c470d49e6ede",
+   "sha1": "20843020d0b9aadcdefb37748694b7d6c14f1de2",
    "counts": {}
   },
   "data/four-dimensional-research-network.html": {
@@ -150,7 +150,7 @@
    "counts": {}
   },
   "data/graph-explorer.html": {
-   "sha1": "9a0bb85b4d9086472872ff5481bffe9eddc0d9da",
+   "sha1": "ed388bd228e54a742f77cdc1e407d6494f9a65c5",
    "counts": {}
   },
   "data/guanyin-six-roles-network.html": {
@@ -158,7 +158,7 @@
    "counts": {}
   },
   "data/hardship-difficulty-heatmap.html": {
-   "sha1": "f8c8809e2d1f4d36c6d735cec7032178e84a9cb5",
+   "sha1": "5e2edf3725cbe7d4761e9b1f91a527e1a92a56d2",
    "counts": {}
   },
   "data/hardship-heatmap.html": {
@@ -166,7 +166,7 @@
    "counts": {}
   },
   "data/heaven-power-network.html": {
-   "sha1": "6d056b6b06222af7bafe2653542eb2d9ef21017e",
+   "sha1": "9642787d6914335e3fad5b5b2706269cfe7680c9",
    "counts": {}
   },
   "data/intertextuality-network.html": {
@@ -246,7 +246,7 @@
    "counts": {}
   },
   "data/monster-hierarchy-network.html": {
-   "sha1": "920e398738af6054271d6358850d750ac0ab9d28",
+   "sha1": "f43a695594325ee4bb75bb8051339991bbe44147",
    "counts": {}
   },
   "data/monster-sociology.html": {
@@ -278,7 +278,7 @@
    "counts": {}
   },
   "data/perf-canvas-rendering.html": {
-   "sha1": "c9f0e744f78ba5059801c6f7035082d47a02f767",
+   "sha1": "6265d7d528b152c644a7deab16ea67c22af6c712",
    "counts": {}
   },
   "data/philosophy.html": {
@@ -330,15 +330,15 @@
    "counts": {}
   },
   "data/tag-cloud.html": {
-   "sha1": "9ffc6681d3c4c7932c8bc28cac5d1275a6e0dc5b",
+   "sha1": "984319373904538cbf3571499a312343dcc3eeac",
    "counts": {}
   },
   "data/text-evolution.html": {
-   "sha1": "6af7794a1c74e0fd0f4b01236d5b131fd84fa072",
+   "sha1": "aee725ea11178d34e9082bef68b65149ddbfd9c0",
    "counts": {}
   },
   "data/text-search.html": {
-   "sha1": "cbc17e3dac2d56f927e8cbbfcce00f158a0c8e18",
+   "sha1": "43d82fd42116c930e4b16b96e3c45c68c96ce90a",
    "counts": {}
   },
   "data/theological-intervention-network.html": {
@@ -350,11 +350,11 @@
    "counts": {}
   },
   "data/underworld-power-network.html": {
-   "sha1": "3b2d76dd7c34dc831fd7a922d0320f4fc5d2c992",
+   "sha1": "f6e9b96adcb856eac28b065754d40d02679a2cc1",
    "counts": {}
   },
   "data/visual-art.html": {
-   "sha1": "80d3bf0330d46496f0b2981f4f712876a2bd6bbb",
+   "sha1": "eb76f187c17ca61d8e43ec4adc10ce6a337b6b0c",
    "counts": {}
   },
   "data/workplace.html": {
@@ -366,7 +366,7 @@
    "counts": {}
   },
   "404.html": {
-   "sha1": "b08a13c4363e70e5d2e3639bcd70ef9fc43e2d15",
+   "sha1": "e15cdf16d043379392ed87b08da4221bfaa196f3",
    "counts": {}
   },
   "about.html": {
@@ -378,11 +378,11 @@
    "counts": {}
   },
   "dashboard.html": {
-   "sha1": "17b39574a492b59c86274a4f93e6037ca5c7ce92",
+   "sha1": "cefe789745b695c0fe9c4433e3129d9600bd04b9",
    "counts": {}
   },
   "dukou-engine.html": {
-   "sha1": "675348df282ba892c607ff971f99689175d58a0c",
+   "sha1": "188bf9ff48ba3d99a81bbf36f985ac747409087d",
    "counts": {}
   },
   "guide.html": {
@@ -390,11 +390,11 @@
    "counts": {}
   },
   "index.html": {
-   "sha1": "356424dae36a8f03ae1c88f6abe6a9ae97502d2a",
+   "sha1": "2625b0a3031d8fdbcf48fd203a412a233829aacb",
    "counts": {}
   },
   "rum-viewer.html": {
-   "sha1": "79326aefa02b197cd20fa387adf97b8eb6332cc3",
+   "sha1": "e5fda6d9833f893e4a0e612cc21fcf734a816c4a",
    "counts": {}
   },
   "visit-viewer.html": {
@@ -418,11 +418,11 @@
    "counts": {}
   },
   "en/ai-dialogue.html": {
-   "sha1": "d54b1bd3705d44d0cb09887280cc95f2963cb092",
+   "sha1": "a512c4abf21ead14af01bc118daa81d244521ac3",
    "counts": {}
   },
   "en/bestiary.html": {
-   "sha1": "011104a1f2089b161466d6f601e17416b4e16dd9",
+   "sha1": "ffe730574a9d6ea8409578aef5e19c8d67e72d99",
    "counts": {}
   },
   "en/business-model.html": {
@@ -446,7 +446,7 @@
    "counts": {}
   },
   "en/chapters-map.html": {
-   "sha1": "d15229ac5c9803b34576cb07d01baba28963332d",
+   "sha1": "a70d4966e90e44b4f7219ebc42697024da270525",
    "counts": {}
   },
   "en/character-appearance.html": {
@@ -482,7 +482,7 @@
    "counts": {}
   },
   "en/character-sentiment-arc.html": {
-   "sha1": "dfafe703a108a66a71434417351d426f72951312",
+   "sha1": "323c16b4066a345801dcfca8c690fe9d36fcb9c9",
    "counts": {}
   },
   "en/character-shaseng.html": {
@@ -498,7 +498,7 @@
    "counts": {}
   },
   "en/characters.html": {
-   "sha1": "e83becbbcd5b10efe4974aded6ad38a5940d2d78",
+   "sha1": "4d515c091acd4742c8ec51bc48ba35793149a0c3",
    "counts": {}
   },
   "en/chart-design.html": {
@@ -510,7 +510,7 @@
    "counts": {}
   },
   "en/concept-device.html": {
-   "sha1": "31c3947ad2dc7ef8e4161ae6ea958e4958bd3e60",
+   "sha1": "d179809cb8037992e5bd8da1866129f6e40b2ba4",
    "counts": {}
   },
   "en/counterfactual.html": {
@@ -522,7 +522,7 @@
    "counts": {}
   },
   "en/cross-time-danmaku.html": {
-   "sha1": "c2c72a786d35b31f6953dd5a3a1f65c381dbbc90",
+   "sha1": "20b7847d22176b13b59793cbe9bb329417e50926",
    "counts": {}
   },
   "en/cultural-misreading.html": {
@@ -550,7 +550,7 @@
    "counts": {}
   },
   "en/dukou-engine.html": {
-   "sha1": "5af793189dada4c16941d0aef54cb06e0b6b6120",
+   "sha1": "61f44b19de9e9a131d8c11dc94defbe3cee3c939",
    "counts": {}
   },
   "en/ecology.html": {
@@ -730,7 +730,7 @@
    "counts": {}
   },
   "en/graph-explorer.html": {
-   "sha1": "115faace474a50c7d48b599965f077d9ca642036",
+   "sha1": "fcf332a8cdf68bf6acfc922c083f261b1f12d287",
    "counts": {}
   },
   "en/guanyin-six-roles-network.html": {
@@ -738,11 +738,11 @@
    "counts": {}
   },
   "en/guide.html": {
-   "sha1": "2ef1fdb6004680dfaf6f974cf0b0c3d79ff9cdd1",
+   "sha1": "e66c11ee1d27a4ad1b134bdf764930aeb2788589",
    "counts": {}
   },
   "en/hardship-difficulty-heatmap.html": {
-   "sha1": "10f7539999ebebc13c5064a802fc87b98548b7f1",
+   "sha1": "fe3d87870a1a1b19bfc3cd0b7dfb2df12b4d1897",
    "counts": {}
   },
   "en/hardship-heatmap.html": {
@@ -750,7 +750,7 @@
    "counts": {}
   },
   "en/heaven-power-network.html": {
-   "sha1": "e86bc6c9b4303a2a59649c6aae0b09c7917c81c4",
+   "sha1": "9737629a8a092ca1247e64f342968e6c192c68d6",
    "counts": {}
   },
   "en/index.html": {
@@ -834,7 +834,7 @@
    "counts": {}
   },
   "en/monster-hierarchy-network.html": {
-   "sha1": "d20b0880aad9e653b8ec3ca9b2402c50c258749e",
+   "sha1": "08a82cb89c53d6b11c26c7144755fb9ca71ae7ce",
    "counts": {}
   },
   "en/monster-sociology.html": {
@@ -866,7 +866,7 @@
    "counts": {}
   },
   "en/perf-canvas-rendering.html": {
-   "sha1": "111df81fde14fd0c4df590f0b27ea67dd5bf6cdc",
+   "sha1": "37b6285cb46c17f29385a1c600c73a5eaba39a35",
    "counts": {}
   },
   "en/philosophy.html": {
@@ -918,11 +918,11 @@
    "counts": {}
   },
   "en/text-evolution.html": {
-   "sha1": "b288f0c0a01362982f59e1b3f0d116df7275f8a8",
+   "sha1": "b076faf0901a863ada0331e2b902a7a08ef8dea3",
    "counts": {}
   },
   "en/text-search.html": {
-   "sha1": "d415e051989e36af7461b9cfebbc1efa2d17db12",
+   "sha1": "3e831481a86343453350f90e8dec965c96daee04",
    "counts": {}
   },
   "en/theological-intervention-network.html": {
@@ -934,15 +934,15 @@
    "counts": {}
   },
   "en/tribulations.html": {
-   "sha1": "33350feebc041dc173e008a71ec4bd1508d2f35d",
+   "sha1": "f1f7cbaee90be92e41353654a6f9cefb296eca93",
    "counts": {}
   },
   "en/underworld-power-network.html": {
-   "sha1": "6c1368ead96c790dd09ddea839c5ce420bc30458",
+   "sha1": "a36512ccfaf6b59303f7d01233cdd581334c8f13",
    "counts": {}
   },
   "en/visual-art.html": {
-   "sha1": "172c125dbf772ffb44fbd04f686cef5e4d095e62",
+   "sha1": "912973e931db66e453bde6067495094df302a37f",
    "counts": {}
   },
   "en/visualizations.html": {
@@ -954,5 +954,5 @@
    "counts": {}
   }
  },
- "generated_at": "2026-12-06T14:26:19.015Z"
+ "generated_at": "2026-12-06T15:23:18.192Z"
 }

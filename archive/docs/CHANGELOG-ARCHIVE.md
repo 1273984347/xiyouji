@@ -25,6 +25,18 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1352（2026-11-28）：H1 单例判据全站化：EN 两页去重 + 判据扩至 site 全量
+
+> **来源**：用户 2026-11-28「执行吧」→ 选定「H1 判据全站化」——把 W1349 的「每页恰 1 个 `<h1>`」从 `site/data` 扩到 `site/**`（含 `site/en`、`site/reader`、站根页）。
+> - **先取证再补漏**：全站 873 页（排除模板壳 `site/_template.html` 与 `site/data/_shell.html`）逐页剥注释后计数——872 页恰 1 个、**2 页双 h1**、**1 页 0 个**。
+> - **补漏（2 页）**：`site/en/character-semantic-network.html` 与 `site/en/theological-intervention-network.html` 各含 hero 与正文 `<header>` 两份同句 `<h1>`——与 W1349 修掉的两张中文页是**同一镜像缺陷**，W1349 只覆盖 `site/data` 故漏网。修法同前：删正文那份，hero 标题保留为唯一 h1（副标题、元信息行、tagline 均留存）。
+> - **0-h1 那页不改页面（判据侧吸收）**：`site/reader/themes/index.html` 是 `build_reader.py` 生成的**重定向存根**（`<meta http-equiv="refresh">` 跳 themes-hub），无正文。按「内容页才判标题」的既有口径，判据对重定向存根豁免——与第 62 槽 `check_reader_integrity` C3 完全同口径（该槽同时内置 `REDIRECT_RE` 豁免）。这样既不逼生成器给跳转壳加标题，也不让判定口径在两条门禁间分叉。
+> - **判据全站化**：`tests/unit/test_page_h1_unique.py` 扫描面由 `site/data/*.html` 改为 `site/**/*.html`，排除两模板壳、豁免重定向存根、先剥 HTML 注释再计数（防 W1348 那类「模板注释里写 `<h1>`」的假红），断言每页恰 1 个非空 `<h1>`；两例现过。
+> - **验证**：全站复扫 873 页 → `h1>1` **0 页**、`h1=0` 仅剩存根 1 页（豁免）；`pytest tests/unit/test_page_h1_unique.py` 2 passed；`check_reader_integrity` 636 页 0 FAIL；`validate_en` 两页 OK；`verify_delivery --scope full` 与提交后 `pre_push_gate` 见收官记录。
+> - **边界**：豁免面仅「重定向存根」一类且与第 62 槽同判据，未新增其它白名单；若后续出现新的跳转壳页，自动落入同一豁免，无需改判据。
+> - **文件**：见 file-index W1352 段。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+
 ### W1351（2026-11-28）：EN 人物画像四页补五轴雷达（静态预渲染）+ 文案指向图
 
 > **来源**：用户 2026-11-28「按方案 ① 修复那 4 个页面的文案；按方案 ② 给那 4 个页面补上雷达图」。两方案本是替代关系（①去掉 radar 指涉 / ②让指涉成真），本批按「②补图 + ①改文案指向图」合流——只做①会把读者引向一张永不存在图，只做②则句子仍是「radar reads」式无图指涉。
