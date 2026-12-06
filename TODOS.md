@@ -9,12 +9,7 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-- **W1420 Security 依赖漏洞修复·filelock 钉版**
-  - 已完成：占号 W1420 · 定位 CI 失败面（pip-audit 命中 filelock 4.2.10 的 CVE-2026-1443xx 系列）· 取 PyPI 4.3.3 双哈希 · 定点审计新版干净 · 哈希清单下载实测通过 · 全量审计 0 漏洞
-  - 当前步骤：收官链 → 提交 → 推送解 CI 红
-  - 下一步：推送后确认 Security 工作流转绿；D4 第三步待点名
-  - 判据：`pip_audit -r scripts/requirements-hashed.txt` 输出 No known vulnerabilities；`pip download --require-hashes` 通过；GitHub Security 工作流转 success
-  - 关键文件：scripts/requirements-hashed.txt
+（无——W1420 已于 2026-12-07 提交 `f932c2a31` 并收官回填；下一批待点名。D4 第三步（手写页 5,390 处归并）未启动）
 ## 一之二、挂起交付（下一批首笔提交带走）
 
 > 用户 2026-11-27 裁决：不单独占一次推送，并入**下一批 W 批次的首笔提交**。
