@@ -23,6 +23,9 @@
 //
 // 用法：
 //   node scripts/check_dark_state_gate.js                    # 审计输出 vs 基线，FAIL 即 exit 1
+// W1424：**基线外页不再静默**——零缺陷的基线外页会列入 NOTE 输出（受 new-page 判据保护：
+//   一旦出现任何缺陷即 FAIL）。此前这类页既不冻结基线、也不出现在任何输出里 ⇒
+//   「未纳入断言的确切范围」不可见，容易被误读成「无人管」（W1424 实证：4 个 EN 独有页）。
 //   node scripts/check_dark_state_gate.js --update-baseline  # 修复批刷新基线（拷贝当前审计输出）
 //   node scripts/check_dark_state_gate.js --self-test        # 9 负样本自测
 const fs = require('fs');
@@ -111,11 +114,16 @@ function compare(base, cur, opts) {
     }
   }
   // ④ 逐页缺陷比较（新页有缺陷 / 缺陷数增加 / 暗色未应用）
+  // W1424：基线外且**零缺陷**的页不判红（新页现状不冻结），但必须**出声**——
+  //   此前这类页完全静默（W1424 实证：4 个 en 人物页长期既不冻结也不列名，
+  //   被误读成「无人管」）。静默不等于安全：它让「未纳入断言的确切范围」不可见。
+  const unfrozen = [];
   for (const [page, c] of cur) {
     const b = base.get(page);
     if (!b) {
       const withDefect = TYPES.filter(t => c[t] > 0);
       if (withDefect.length) fails.push({ page, kind: 'new-page', detail: `基线外新页且有缺陷：${withDefect.join('/')}` });
+      else unfrozen.push(page);
       continue;
     }
     if (b.isDarkBg && !c.isDarkBg) fails.push({ page, kind: 'dark-not-applied', detail: '基线暗色已应用，当前未应用（dataTheme 退化）' });
@@ -123,7 +131,7 @@ function compare(base, cur, opts) {
       if (c[t] > b[t]) fails.push({ page, kind: t, detail: `${b[t]} → ${c[t]}（新增 ${c[t] - b[t]}）` });
     }
   }
-  return { fails, expected: expected.size, retired, legacy };
+  return { fails, expected: expected.size, retired, legacy, unfrozen };
 }
 
 function selfTest() {
@@ -190,8 +198,13 @@ function main() {
   const onDisk = new Set(listPages(SITE));
   const retiredOk = new Set(RETIRED_PAGES);
   console.log(`暗色门禁：基线 ${base.size} 页 / 当前 ${cur.size} 页（${STATE}·charts 面 ${scope.size} 页·磁盘候选 ${onDisk.size} 页）`);
-  const { fails, expected, retired, legacy } = compare(base, cur, { scope, onDisk, retiredOk });
+  const { fails, expected, retired, legacy, unfrozen } = compare(base, cur, { scope, onDisk, retiredOk });
   console.log(`  断言域 = 基线 ∩ charts 面：${expected} 页｜已下线页 ${retired.length} 个（白名单内 ${retired.filter(p => retiredOk.has(p)).length}）｜reader 面遗留基线行 ${legacy.length} 行（不参与比对·计数可见）`);
+  if (unfrozen && unfrozen.length) {
+    console.log(`  NOTE 基线外零缺陷页 ${unfrozen.length} 个（受 new-page 判据保护·出现任何缺陷即 FAIL·现状未冻结）：${unfrozen.slice(0, 8).join('、')}${unfrozen.length > 8 ? ' …' : ''}`);
+  } else {
+    console.log('  NOTE 基线外零缺陷页 0 个（断言域已全覆盖 charts 面）');
+  }
   if (fails.length) {
     console.log(`FAIL ${fails.length} 项新增暗色缺陷/回归：`);
     for (const f of fails) console.log(`  - [${f.kind}] ${f.page}: ${f.detail}`);

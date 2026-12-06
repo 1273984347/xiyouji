@@ -35,6 +35,12 @@ function listPages(siteDir) {
   return out.sort();
 }
 
+// W1424 口径钉死（防再按文件名/语言推断）：
+//   ① 选面只按**文件内容是否含 <svg**，与语言、目录、命名一律无关——中英页各自独立入选；
+//   ② 因此「中英不对称」只可能来自**内容不对称**（EN 站有独有页·无 1:1 中文孪生页），
+//      不可能是「判定口径排除了中文」。W1424 初判曾按文件名假设中文对应，
+//      复核发现对应页是 data/pilgrim-team-*.html 且在基线内 ⇒ 该初判不成立（已留痕 CHANGELOG）；
+//   ③ 基线外页不静默：check_dark_state_gate.js 会列出「基线外零缺陷页」清单。
 /** charts 面页集合：候选页中**文件内容含 <svg** 者（缺文件按不含处理·读失败不抛）。 */
 function chartsPages(siteDir) {
   return listPages(siteDir).filter((rel) => {

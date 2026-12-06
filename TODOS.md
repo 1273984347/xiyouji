@@ -9,7 +9,12 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-（无——W1423 已于 2026-12-07 提交 `81ab424d6` 并收官回填；D4 四步全部完成。下一批待点名）
+- **W1424 暗色基线补 4 页 + 未冻结页可见性口径**
+  - 已完成：占号 W1424 · 取 CI 分片实测行（免本地装 Playwright）· 4 页补入基线（168→172）· 门禁加「基线外零缺陷页」NOTE · 反证摘页会列名不判红 · self-test 9/9 · 口径写入 _render_scope/workflow/gate 三处正本
+  - 当前步骤：收官链 → 提交 → 推送
+  - 下一步：确认 CI 暗色门禁输出 NOTE 为 0
+  - 判据：`check_dark_state_gate --current <CI 合并产物>` 基线 172 = 当前 172 · 断言域 172 · NOTE 0；甩页反证会列名且 rc=0
+  - 关键文件：scripts/output/render-state-audit-baseline.jsonl · scripts/check_dark_state_gate.js · scripts/_render_scope.js · .github/workflows/screenshot-review.yml
 ## 一之二、挂起交付（下一批首笔提交带走）
 
 > 用户 2026-11-27 裁决：不单独占一次推送，并入**下一批 W 批次的首笔提交**。

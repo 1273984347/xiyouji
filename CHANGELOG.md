@@ -1,3 +1,19 @@
+### W1424（2026-12-07）：暗色门禁覆盖补强批
+
+**本批要点**（W1424 暗色门禁覆盖补强批）：
+
+> **来源**：W1423 推送后复查截图审查，发现暗色门禁「基线 168 页 / 当前 172 页」，用户点名「把 4 页纳入基线；中英不对称口径一起补上」。
+> - **取证方式（省掉本地装 Playwright）**：直接下载该次 CI 的 4 个暗色审计分片产物（172 行实测），从中取那 4 页的行原样补入基线——**基线行必须是实测值而非手填**，否则冻结的就是我以为的现状。
+> - **补基线**：`en/character-{bailongma,bajie,shaseng,tangseng}.html` 四行（errors/低对比/隐藏图形/hOverflow 全零）⇒ 基线 168 → **172**，断言域由 168 提到 **172**（基线 ∩ charts 面 = 全量）。
+> - **可见性口径（本批真正修的东西）**：`check_dark_state_gate.js` 此前对「基线外且零缺陷」的页**完全静默**——既不冻结、也不出现在任何输出。现改为在门禁输出里列名（`NOTE 基线外零缺陷页 N 个…`），且**判据强度不降**：这类页仍受 `new-page` 判据保护，一旦出现任何缺陷立即 FAIL。反证：临时从基线摘掉一页 ⇒ 输出列名、退出码仍 0。
+> - **⚠ 两处自我更正（留痕）**：
+>   ① 我上一轮说这 4 页「没人管」——**说过头了**。读 `compare()` 后发现 `if (!b) { withDefect ⇒ FAIL('new-page') }`：它们一直受缺陷保护，缺的只是「零缺陷时不出声」。
+>   ② 我上一轮说「中文版也没有字面 svg、中英不对称」——**初判不成立**。当时按 `data/character-*.html` 猜文件名，grep 报的是「文件不存在」而非「无 svg」。真正的对应页是 `data/pilgrim-team-*.html`，二者**都在基线内**。即：charts 面按「文件内容含 <svg」选，**与语言无关**；4 页是 EN 站独有页（无 1:1 中文孪生），属历史基线遗漏而非口径排除。
+> - **口径落点**：写进三处正本——`scripts/_render_scope.js`（面定义·附初判不成立留痕）、`scripts/check_dark_state_gate.js`（判定语义）、`.github/workflows/screenshot-review.yml`（编排），避免后人再按文件名/语言推断。
+
+> - **文件**：scripts/output/render-state-audit-baseline.jsonl、scripts/check_dark_state_gate.js、scripts/_render_scope.js、.github/workflows/screenshot-review.yml、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1424_spec.json
+
+
 ### W1423（2026-12-07）：D4 判据落地批
 
 **本批要点**（W1423 D4 判据落地批）：
@@ -829,20 +845,6 @@
 > - **文件**：`docs/11-方案报告/审查与评审/面积族形态分类清单-2026-11-28.md`（V1.0→V1.1）、`docs/11-方案报告/README.md`（第 157 行描述同步）、`scripts/output/_w1361_spec.json`。
 
 
-### W1360（2026-11-28）：面积族形态分类清单批
-
-**本批要点**（W1360 面积族形态分类清单批）：
-
-> - **背景**：W1359 复盘 P1 要求「立 R10 前先出 overlay／stack 形态分类清单」——本批落地该清单，回答 DESIGN §4B 面积行「多序列重叠 >3 层禁用」**到底管到谁**。
-> - **分类口径（E-A1 形态先行）**：`d3.stack(` 存在 ⇒ **stack**（分段不重叠·不受约束）；无 stack 且仅 1 条面积路径 ⇒ **overlay-single**（不受约束）；无 stack 且 ≥2 条带 `fill-opacity<1` 的面积路径 ⇒ **overlay-multi**（受约束）。
-> - **结果**：26 页（13 组中英镜像）＝ **stack 12**（dialogue-sentiment / four-dimensional / hardship-heatmap / linguistics / poetry-rhythm-analysis / text-evolution）+ **overlay-single 14**（character-sentiment-arc / cognitive-psychology / ecology / guanyin-six-roles / karma / narrative-rhythm-curve / visual-art）+ **overlay-multi 0**。
-> - **结论**：**0 页触发 ⇒ 不立 R10**——与 W1355 对 R6 的决策同口径（无违规对象时新增红线只增维护面与误判风险）；§4B 的形态分辨口径保留不动，它就是未来判据的前置条件。若将来首次出现 overlay-multi 实际页，唯一可靠判据形态是声明位 `<!-- chart-area-meta: form=stack|overlay series=N -->`，本清单的 26 页形态基线可直接用于生成该声明位。
-> - **证据三重**：静态签名扫描 → 逐页 `d3.area(` 前后代码行摘录 → 渲染态半透明面积路径计数（7 页抽样：6 页为 1 条，karma 页第 2 个 svg 的 6 条属其它图）。
-> - **验证（全绿）**：`verify_delivery.py --scope full` exit 0 · `check_chart_data.py` 239 页 0 FAIL · `check_chart_degrade.py` 237 页 0 违规 · 搜索索引与生成器一致。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-> - **文件**：`docs/11-方案报告/审查与评审/面积族形态分类清单-2026-11-28.md`（新增）、`docs/11-方案报告/README.md`（一节登记 + 件数 28→29）、`scripts/output/_w1360_spec.json`。
-
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -850,7 +852,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1423），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1424），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

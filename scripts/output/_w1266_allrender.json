@@ -162,6 +162,36 @@
       "basis": "渲染后可见图例 17 项（≥2 ⇒ 多系列且图例齐备）"
     },
     {
+      "page": "site/data/ai-dialogue.html",
+      "sha": "d79de5832a09",
+      "static": {
+        "svg": false,
+        "cls": true,
+        "lib": true
+      },
+      "pageVerdict": "env_blocked",
+      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
+      "svgKinds": [
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 7,
+      "verdict": "unknown",
+      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
+    },
+    {
       "page": "site/data/business-model.html",
       "sha": "f119da7221f5",
       "static": {
@@ -1182,6 +1212,66 @@
       "basis": "渲染后可见图例 20 项（≥2 ⇒ 多系列且图例齐备）"
     },
     {
+      "page": "site/data/concept-device.html",
+      "sha": "a9ab157a66ba",
+      "static": {
+        "svg": true,
+        "cls": true,
+        "lib": true
+      },
+      "pageVerdict": "has_chart",
+      "pageBasis": "渲染后有图表 svg 3 个（最大者：998x310·图元 6·文本 7）",
+      "svgKinds": [
+        {
+          "cls": "prism-svg",
+          "id": "prismSvg",
+          "w": 998,
+          "h": 310,
+          "marks": 6,
+          "texts": 7,
+          "kind": "chart",
+          "basis": "998x310·图元 6·文本 7"
+        },
+        {
+          "cls": "mobius-svg",
+          "id": "mobiusSvg",
+          "w": 1004,
+          "h": 357,
+          "marks": 10,
+          "texts": 12,
+          "kind": "chart",
+          "basis": "1004x357·图元 10·文本 12"
+        },
+        {
+          "cls": "string-svg",
+          "id": "stringSvg",
+          "w": 1022,
+          "h": 1023,
+          "marks": 9,
+          "texts": 0,
+          "kind": "chart",
+          "basis": "1022x1023·图元 9·文本 0"
+        },
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 4,
+      "seriesDesc": "填充色组 4·描边色组 3·同 x 堆叠段 1",
+      "consoleErrors": 17,
+      "verdict": "multi_nolegend",
+      "basis": "渲染后无可见图例·但系列证据 4 ⇒ 多系列却无图例"
+    },
+    {
       "page": "site/data/counterfactual.html",
       "sha": "c83a0d6133df",
       "static": {
@@ -1990,6 +2080,86 @@
       "consoleErrors": 5,
       "verdict": "multi_legend",
       "basis": "渲染后可见图例 20 项（≥2 ⇒ 多系列且图例齐备）"
+    },
+    {
+      "page": "site/data/game-webnovel.html",
+      "sha": "99eeea10d97e",
+      "static": {
+        "svg": true,
+        "cls": true,
+        "lib": true
+      },
+      "pageVerdict": "has_chart",
+      "pageBasis": "渲染后有图表 svg 5 个（最大者：796x360·图元 5·文本 5）",
+      "svgKinds": [
+        {
+          "cls": "",
+          "id": "rarity-treemap-svg",
+          "w": 796,
+          "h": 360,
+          "marks": 5,
+          "texts": 5,
+          "kind": "chart",
+          "basis": "796x360·图元 5·文本 5"
+        },
+        {
+          "cls": "",
+          "id": "power-bar-svg",
+          "w": 1100,
+          "h": 480,
+          "marks": 25,
+          "texts": 34,
+          "kind": "chart",
+          "basis": "1100x480·图元 25·文本 34"
+        },
+        {
+          "cls": "",
+          "id": "element-treemap-svg",
+          "w": 796,
+          "h": 360,
+          "marks": 8,
+          "texts": 8,
+          "kind": "chart",
+          "basis": "796x360·图元 8·文本 8"
+        },
+        {
+          "cls": "",
+          "id": "artifact-scatter-svg",
+          "w": 1100,
+          "h": 440,
+          "marks": 12,
+          "texts": 22,
+          "kind": "chart",
+          "basis": "1100x440·图元 12·文本 22"
+        },
+        {
+          "cls": "",
+          "id": "webnovel-bar-svg",
+          "w": 1100,
+          "h": 420,
+          "marks": 19,
+          "texts": 39,
+          "kind": "chart",
+          "basis": "1100x420·图元 19·文本 39"
+        },
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 13,
+      "visibleLegend": true,
+      "seriesEvidence": 24,
+      "seriesDesc": "填充色组 6·描边色组 3·同 x 堆叠段 24",
+      "consoleErrors": 12,
+      "verdict": "multi_legend",
+      "basis": "渲染后可见图例 13 项（≥2 ⇒ 多系列且图例齐备）"
     },
     {
       "page": "site/data/global-pattern.html",
@@ -5182,6 +5352,56 @@
       "basis": "渲染后可见图例 34 项（≥2 ⇒ 多系列且图例齐备）"
     },
     {
+      "page": "site/data/text-search.html",
+      "sha": "bc6a5296a74d",
+      "static": {
+        "svg": true,
+        "cls": true,
+        "lib": false
+      },
+      "pageVerdict": "env_blocked",
+      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
+      "svgKinds": [
+        {
+          "cls": "si-icon",
+          "id": "",
+          "w": 16,
+          "h": 16,
+          "marks": 2,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "16x16·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "ico",
+          "id": "",
+          "w": 32,
+          "h": 32,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "32x32·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 4,
+      "verdict": "unknown",
+      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
+    },
+    {
       "page": "site/data/theological-intervention-network.html",
       "sha": "3c7e74171491",
       "static": {
@@ -5822,6 +6042,76 @@
       "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
     },
     {
+      "page": "site/dashboard.html",
+      "sha": "e3467cffdc59",
+      "static": {
+        "svg": true,
+        "cls": true,
+        "lib": true
+      },
+      "pageVerdict": "has_chart",
+      "pageBasis": "渲染后有图表 svg 3 个（最大者：297x297·图元 4·文本 2·命中图表词表）",
+      "svgKinds": [
+        {
+          "cls": "icon-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "",
+          "id": "chart-cause",
+          "w": 297,
+          "h": 297,
+          "marks": 4,
+          "texts": 2,
+          "kind": "chart",
+          "basis": "297x297·图元 4·文本 2·命中图表词表"
+        },
+        {
+          "cls": "",
+          "id": "chart-ending",
+          "w": 273,
+          "h": 273,
+          "marks": 3,
+          "texts": 2,
+          "kind": "chart",
+          "basis": "273x273·图元 3·文本 2·命中图表词表"
+        },
+        {
+          "cls": "",
+          "id": "chart-difficulty",
+          "w": 273,
+          "h": 273,
+          "marks": 2,
+          "texts": 2,
+          "kind": "chart",
+          "basis": "273x273·图元 2·文本 2·命中图表词表"
+        },
+        {
+          "cls": "search-icon",
+          "id": "",
+          "w": 14,
+          "h": 14,
+          "marks": 2,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "14x14·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 18,
+      "visibleLegend": true,
+      "seriesEvidence": 4,
+      "seriesDesc": "填充色组 4·描边色组 1·同 x 堆叠段 0",
+      "consoleErrors": 6,
+      "verdict": "multi_legend",
+      "basis": "渲染后可见图例 18 项（≥2 ⇒ 多系列且图例齐备）"
+    },
+    {
       "page": "site/guide.html",
       "sha": "390e5f94b0cc",
       "static": {
@@ -6040,6 +6330,36 @@
       "consoleErrors": 9,
       "verdict": "multi_legend",
       "basis": "渲染后可见图例 17 项（≥2 ⇒ 多系列且图例齐备）"
+    },
+    {
+      "page": "site/en/ai-dialogue.html",
+      "sha": "386e503eb6f8",
+      "static": {
+        "svg": false,
+        "cls": false,
+        "lib": true
+      },
+      "pageVerdict": "env_blocked",
+      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
+      "svgKinds": [
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 7,
+      "verdict": "unknown",
+      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
     },
     {
       "page": "site/en/business-model.html",
@@ -7192,6 +7512,66 @@
       "basis": "渲染后可见图例 20 项（≥2 ⇒ 多系列且图例齐备）"
     },
     {
+      "page": "site/en/concept-device.html",
+      "sha": "65cf4dcccff6",
+      "static": {
+        "svg": true,
+        "cls": false,
+        "lib": true
+      },
+      "pageVerdict": "has_chart",
+      "pageBasis": "渲染后有图表 svg 3 个（最大者：998x310·图元 6·文本 7）",
+      "svgKinds": [
+        {
+          "cls": "prism-svg",
+          "id": "prismSvg",
+          "w": 998,
+          "h": 310,
+          "marks": 6,
+          "texts": 7,
+          "kind": "chart",
+          "basis": "998x310·图元 6·文本 7"
+        },
+        {
+          "cls": "mobius-svg",
+          "id": "mobiusSvg",
+          "w": 1004,
+          "h": 357,
+          "marks": 10,
+          "texts": 12,
+          "kind": "chart",
+          "basis": "1004x357·图元 10·文本 12"
+        },
+        {
+          "cls": "string-svg",
+          "id": "stringSvg",
+          "w": 1022,
+          "h": 1272,
+          "marks": 9,
+          "texts": 0,
+          "kind": "chart",
+          "basis": "1022x1272·图元 9·文本 0"
+        },
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 4,
+      "seriesDesc": "填充色组 4·描边色组 3·同 x 堆叠段 1",
+      "consoleErrors": 17,
+      "verdict": "multi_nolegend",
+      "basis": "渲染后无可见图例·但系列证据 4 ⇒ 多系列却无图例"
+    },
+    {
       "page": "site/en/counterfactual.html",
       "sha": "82b3bc501ce0",
       "static": {
@@ -8050,6 +8430,86 @@
       "consoleErrors": 5,
       "verdict": "multi_legend",
       "basis": "渲染后可见图例 20 项（≥2 ⇒ 多系列且图例齐备）"
+    },
+    {
+      "page": "site/en/game-webnovel.html",
+      "sha": "4978fa5e0fd0",
+      "static": {
+        "svg": true,
+        "cls": true,
+        "lib": true
+      },
+      "pageVerdict": "has_chart",
+      "pageBasis": "渲染后有图表 svg 5 个（最大者：796x360·图元 5·文本 5）",
+      "svgKinds": [
+        {
+          "cls": "",
+          "id": "rarity-treemap-svg",
+          "w": 796,
+          "h": 360,
+          "marks": 5,
+          "texts": 5,
+          "kind": "chart",
+          "basis": "796x360·图元 5·文本 5"
+        },
+        {
+          "cls": "",
+          "id": "power-bar-svg",
+          "w": 1100,
+          "h": 480,
+          "marks": 25,
+          "texts": 34,
+          "kind": "chart",
+          "basis": "1100x480·图元 25·文本 34"
+        },
+        {
+          "cls": "",
+          "id": "element-treemap-svg",
+          "w": 796,
+          "h": 360,
+          "marks": 8,
+          "texts": 8,
+          "kind": "chart",
+          "basis": "796x360·图元 8·文本 8"
+        },
+        {
+          "cls": "",
+          "id": "artifact-scatter-svg",
+          "w": 1100,
+          "h": 440,
+          "marks": 12,
+          "texts": 22,
+          "kind": "chart",
+          "basis": "1100x440·图元 12·文本 22"
+        },
+        {
+          "cls": "",
+          "id": "webnovel-bar-svg",
+          "w": 1100,
+          "h": 420,
+          "marks": 19,
+          "texts": 39,
+          "kind": "chart",
+          "basis": "1100x420·图元 19·文本 39"
+        },
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 13,
+      "visibleLegend": true,
+      "seriesEvidence": 24,
+      "seriesDesc": "填充色组 6·描边色组 3·同 x 堆叠段 24",
+      "consoleErrors": 12,
+      "verdict": "multi_legend",
+      "basis": "渲染后可见图例 13 项（≥2 ⇒ 多系列且图例齐备）"
     },
     {
       "page": "site/en/global-pattern.html",
@@ -11142,6 +11602,36 @@
       "basis": "渲染后可见图例仅 1 项 ⇒ 单系列"
     },
     {
+      "page": "site/en/tag-cloud.html",
+      "sha": "b079fbb82f91",
+      "static": {
+        "svg": false,
+        "cls": true,
+        "lib": true
+      },
+      "pageVerdict": "env_blocked",
+      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
+      "svgKinds": [
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 6,
+      "visibleLegend": true,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 6,
+      "verdict": "unknown",
+      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
+    },
+    {
       "page": "site/en/text-evolution.html",
       "sha": "8dbe59e85c53",
       "static": {
@@ -11210,6 +11700,56 @@
       "consoleErrors": 9,
       "verdict": "multi_legend",
       "basis": "渲染后可见图例 34 项（≥2 ⇒ 多系列且图例齐备）"
+    },
+    {
+      "page": "site/en/text-search.html",
+      "sha": "b968b39bd508",
+      "static": {
+        "svg": true,
+        "cls": false,
+        "lib": false
+      },
+      "pageVerdict": "no_chart",
+      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
+      "svgKinds": [
+        {
+          "cls": "si-icon",
+          "id": "",
+          "w": 16,
+          "h": 16,
+          "marks": 2,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "16x16·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "ico",
+          "id": "",
+          "w": 32,
+          "h": 32,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "32x32·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 4,
+      "verdict": "nochart",
+      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
     },
     {
       "page": "site/en/theological-intervention-network.html",
@@ -11752,98 +12292,8 @@
       "basis": "渲染后无可见图例·但系列证据 10 ⇒ 多系列却无图例"
     },
     {
-      "page": "site/data/ai-dialogue.html",
-      "sha": "d79de5832a09",
-      "static": {
-        "svg": false,
-        "cls": true,
-        "lib": true
-      },
-      "pageVerdict": "env_blocked",
-      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
-      "svgKinds": [
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 7,
-      "verdict": "unknown",
-      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
-    },
-    {
-      "page": "site/data/concept-device.html",
-      "sha": "a9ab157a66ba",
-      "static": {
-        "svg": true,
-        "cls": true,
-        "lib": true
-      },
-      "pageVerdict": "has_chart",
-      "pageBasis": "渲染后有图表 svg 3 个（最大者：998x310·图元 6·文本 7）",
-      "svgKinds": [
-        {
-          "cls": "prism-svg",
-          "id": "prismSvg",
-          "w": 998,
-          "h": 310,
-          "marks": 6,
-          "texts": 7,
-          "kind": "chart",
-          "basis": "998x310·图元 6·文本 7"
-        },
-        {
-          "cls": "mobius-svg",
-          "id": "mobiusSvg",
-          "w": 1004,
-          "h": 357,
-          "marks": 10,
-          "texts": 12,
-          "kind": "chart",
-          "basis": "1004x357·图元 10·文本 12"
-        },
-        {
-          "cls": "string-svg",
-          "id": "stringSvg",
-          "w": 1022,
-          "h": 1023,
-          "marks": 9,
-          "texts": 0,
-          "kind": "chart",
-          "basis": "1022x1023·图元 9·文本 0"
-        },
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 4,
-      "seriesDesc": "填充色组 4·描边色组 3·同 x 堆叠段 1",
-      "consoleErrors": 17,
-      "verdict": "multi_nolegend",
-      "basis": "渲染后无可见图例·但系列证据 4 ⇒ 多系列却无图例"
-    },
-    {
       "page": "site/data/cross-time-danmaku.html",
-      "sha": "6f35165b8b2d",
+      "sha": "8d29b41e3f63",
       "static": {
         "svg": true,
         "cls": true,
@@ -11932,88 +12382,8 @@
       "basis": "渲染后可见图例 6 项（≥2 ⇒ 多系列且图例齐备）"
     },
     {
-      "page": "site/data/game-webnovel.html",
-      "sha": "99eeea10d97e",
-      "static": {
-        "svg": true,
-        "cls": true,
-        "lib": true
-      },
-      "pageVerdict": "has_chart",
-      "pageBasis": "渲染后有图表 svg 5 个（最大者：796x360·图元 5·文本 5）",
-      "svgKinds": [
-        {
-          "cls": "",
-          "id": "rarity-treemap-svg",
-          "w": 796,
-          "h": 360,
-          "marks": 5,
-          "texts": 5,
-          "kind": "chart",
-          "basis": "796x360·图元 5·文本 5"
-        },
-        {
-          "cls": "",
-          "id": "power-bar-svg",
-          "w": 1100,
-          "h": 480,
-          "marks": 25,
-          "texts": 34,
-          "kind": "chart",
-          "basis": "1100x480·图元 25·文本 34"
-        },
-        {
-          "cls": "",
-          "id": "element-treemap-svg",
-          "w": 796,
-          "h": 360,
-          "marks": 8,
-          "texts": 8,
-          "kind": "chart",
-          "basis": "796x360·图元 8·文本 8"
-        },
-        {
-          "cls": "",
-          "id": "artifact-scatter-svg",
-          "w": 1100,
-          "h": 440,
-          "marks": 12,
-          "texts": 22,
-          "kind": "chart",
-          "basis": "1100x440·图元 12·文本 22"
-        },
-        {
-          "cls": "",
-          "id": "webnovel-bar-svg",
-          "w": 1100,
-          "h": 420,
-          "marks": 19,
-          "texts": 39,
-          "kind": "chart",
-          "basis": "1100x420·图元 19·文本 39"
-        },
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 13,
-      "visibleLegend": true,
-      "seriesEvidence": 24,
-      "seriesDesc": "填充色组 6·描边色组 3·同 x 堆叠段 24",
-      "consoleErrors": 12,
-      "verdict": "multi_legend",
-      "basis": "渲染后可见图例 13 项（≥2 ⇒ 多系列且图例齐备）"
-    },
-    {
       "page": "site/data/tag-cloud.html",
-      "sha": "2ba2b4210c14",
+      "sha": "bf97650df31b",
       "static": {
         "svg": false,
         "cls": true,
@@ -12042,128 +12412,8 @@
       "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
     },
     {
-      "page": "site/data/text-search.html",
-      "sha": "bc6a5296a74d",
-      "static": {
-        "svg": true,
-        "cls": true,
-        "lib": false
-      },
-      "pageVerdict": "env_blocked",
-      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
-      "svgKinds": [
-        {
-          "cls": "si-icon",
-          "id": "",
-          "w": 16,
-          "h": 16,
-          "marks": 2,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "16x16·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "ico",
-          "id": "",
-          "w": 32,
-          "h": 32,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "32x32·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 4,
-      "verdict": "unknown",
-      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
-    },
-    {
-      "page": "site/dashboard.html",
-      "sha": "e3467cffdc59",
-      "static": {
-        "svg": true,
-        "cls": true,
-        "lib": true
-      },
-      "pageVerdict": "has_chart",
-      "pageBasis": "渲染后有图表 svg 3 个（最大者：297x297·图元 4·文本 2·命中图表词表）",
-      "svgKinds": [
-        {
-          "cls": "icon-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "",
-          "id": "chart-cause",
-          "w": 297,
-          "h": 297,
-          "marks": 4,
-          "texts": 2,
-          "kind": "chart",
-          "basis": "297x297·图元 4·文本 2·命中图表词表"
-        },
-        {
-          "cls": "",
-          "id": "chart-ending",
-          "w": 273,
-          "h": 273,
-          "marks": 3,
-          "texts": 2,
-          "kind": "chart",
-          "basis": "273x273·图元 3·文本 2·命中图表词表"
-        },
-        {
-          "cls": "",
-          "id": "chart-difficulty",
-          "w": 273,
-          "h": 273,
-          "marks": 2,
-          "texts": 2,
-          "kind": "chart",
-          "basis": "273x273·图元 2·文本 2·命中图表词表"
-        },
-        {
-          "cls": "search-icon",
-          "id": "",
-          "w": 14,
-          "h": 14,
-          "marks": 2,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "14x14·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 18,
-      "visibleLegend": true,
-      "seriesEvidence": 4,
-      "seriesDesc": "填充色组 4·描边色组 1·同 x 堆叠段 0",
-      "consoleErrors": 6,
-      "verdict": "multi_legend",
-      "basis": "渲染后可见图例 18 项（≥2 ⇒ 多系列且图例齐备）"
-    },
-    {
       "page": "site/dukou-engine.html",
-      "sha": "ba2ea461cfe6",
+      "sha": "a7e94360550b",
       "static": {
         "svg": true,
         "cls": false,
@@ -12182,7 +12432,7 @@
     },
     {
       "page": "site/index.html",
-      "sha": "1f40ff7f50aa",
+      "sha": "c7c7b284b213",
       "static": {
         "svg": true,
         "cls": false,
@@ -12217,256 +12467,6 @@
       "seriesEvidence": 0,
       "seriesDesc": "",
       "consoleErrors": 5,
-      "verdict": "nochart",
-      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
-    },
-    {
-      "page": "site/en/ai-dialogue.html",
-      "sha": "386e503eb6f8",
-      "static": {
-        "svg": false,
-        "cls": false,
-        "lib": true
-      },
-      "pageVerdict": "env_blocked",
-      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
-      "svgKinds": [
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 7,
-      "verdict": "unknown",
-      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
-    },
-    {
-      "page": "site/en/concept-device.html",
-      "sha": "65cf4dcccff6",
-      "static": {
-        "svg": true,
-        "cls": false,
-        "lib": true
-      },
-      "pageVerdict": "has_chart",
-      "pageBasis": "渲染后有图表 svg 3 个（最大者：998x310·图元 6·文本 7）",
-      "svgKinds": [
-        {
-          "cls": "prism-svg",
-          "id": "prismSvg",
-          "w": 998,
-          "h": 310,
-          "marks": 6,
-          "texts": 7,
-          "kind": "chart",
-          "basis": "998x310·图元 6·文本 7"
-        },
-        {
-          "cls": "mobius-svg",
-          "id": "mobiusSvg",
-          "w": 1004,
-          "h": 357,
-          "marks": 10,
-          "texts": 12,
-          "kind": "chart",
-          "basis": "1004x357·图元 10·文本 12"
-        },
-        {
-          "cls": "string-svg",
-          "id": "stringSvg",
-          "w": 1022,
-          "h": 1272,
-          "marks": 9,
-          "texts": 0,
-          "kind": "chart",
-          "basis": "1022x1272·图元 9·文本 0"
-        },
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 4,
-      "seriesDesc": "填充色组 4·描边色组 3·同 x 堆叠段 1",
-      "consoleErrors": 17,
-      "verdict": "multi_nolegend",
-      "basis": "渲染后无可见图例·但系列证据 4 ⇒ 多系列却无图例"
-    },
-    {
-      "page": "site/en/game-webnovel.html",
-      "sha": "4978fa5e0fd0",
-      "static": {
-        "svg": true,
-        "cls": true,
-        "lib": true
-      },
-      "pageVerdict": "has_chart",
-      "pageBasis": "渲染后有图表 svg 5 个（最大者：796x360·图元 5·文本 5）",
-      "svgKinds": [
-        {
-          "cls": "",
-          "id": "rarity-treemap-svg",
-          "w": 796,
-          "h": 360,
-          "marks": 5,
-          "texts": 5,
-          "kind": "chart",
-          "basis": "796x360·图元 5·文本 5"
-        },
-        {
-          "cls": "",
-          "id": "power-bar-svg",
-          "w": 1100,
-          "h": 480,
-          "marks": 25,
-          "texts": 34,
-          "kind": "chart",
-          "basis": "1100x480·图元 25·文本 34"
-        },
-        {
-          "cls": "",
-          "id": "element-treemap-svg",
-          "w": 796,
-          "h": 360,
-          "marks": 8,
-          "texts": 8,
-          "kind": "chart",
-          "basis": "796x360·图元 8·文本 8"
-        },
-        {
-          "cls": "",
-          "id": "artifact-scatter-svg",
-          "w": 1100,
-          "h": 440,
-          "marks": 12,
-          "texts": 22,
-          "kind": "chart",
-          "basis": "1100x440·图元 12·文本 22"
-        },
-        {
-          "cls": "",
-          "id": "webnovel-bar-svg",
-          "w": 1100,
-          "h": 420,
-          "marks": 19,
-          "texts": 39,
-          "kind": "chart",
-          "basis": "1100x420·图元 19·文本 39"
-        },
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 13,
-      "visibleLegend": true,
-      "seriesEvidence": 24,
-      "seriesDesc": "填充色组 6·描边色组 3·同 x 堆叠段 24",
-      "consoleErrors": 12,
-      "verdict": "multi_legend",
-      "basis": "渲染后可见图例 13 项（≥2 ⇒ 多系列且图例齐备）"
-    },
-    {
-      "page": "site/en/tag-cloud.html",
-      "sha": "b079fbb82f91",
-      "static": {
-        "svg": false,
-        "cls": true,
-        "lib": true
-      },
-      "pageVerdict": "env_blocked",
-      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
-      "svgKinds": [
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 6,
-      "visibleLegend": true,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 6,
-      "verdict": "unknown",
-      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
-    },
-    {
-      "page": "site/en/text-search.html",
-      "sha": "b968b39bd508",
-      "static": {
-        "svg": true,
-        "cls": false,
-        "lib": false
-      },
-      "pageVerdict": "no_chart",
-      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
-      "svgKinds": [
-        {
-          "cls": "si-icon",
-          "id": "",
-          "w": 16,
-          "h": 16,
-          "marks": 2,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "16x16·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "ico",
-          "id": "",
-          "w": 32,
-          "h": 32,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "32x32·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 4,
       "verdict": "nochart",
       "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
     }

@@ -33,6 +33,9 @@ name: Screenshot Review
 #
 # W579 暗色态门禁（O2 常驻化）：独立 job dark-state-gate（与主截图 job 并行，不延长墙钟）——
 #   S2-desktop-dark × 图表页（全站含 svg 约 163 页）审计，对比 render-state-audit-baseline.jsonl
+#   W1424 口径：charts 面按「文件内容含 <svg」选取，与语言/目录无关（中英各自独立入选）；
+#     基线外零缺陷页不判红、但会在门禁输出中列名（此前完全静默）；本批已把 4 个 EN 独有
+#     人物页补入基线（168 → 172 页），未纳入断言的范围此后可见。
 #   基线，「同页同类型缺陷数只增即 FAIL」（新增暗色缺陷拦截·存量不追溯）；页脚-only push 跳过。
 
 on:

@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1360（2026-11-28）：面积族形态分类清单批
+
+**本批要点**（W1360 面积族形态分类清单批）：
+
+> - **背景**：W1359 复盘 P1 要求「立 R10 前先出 overlay／stack 形态分类清单」——本批落地该清单，回答 DESIGN §4B 面积行「多序列重叠 >3 层禁用」**到底管到谁**。
+> - **分类口径（E-A1 形态先行）**：`d3.stack(` 存在 ⇒ **stack**（分段不重叠·不受约束）；无 stack 且仅 1 条面积路径 ⇒ **overlay-single**（不受约束）；无 stack 且 ≥2 条带 `fill-opacity<1` 的面积路径 ⇒ **overlay-multi**（受约束）。
+> - **结果**：26 页（13 组中英镜像）＝ **stack 12**（dialogue-sentiment / four-dimensional / hardship-heatmap / linguistics / poetry-rhythm-analysis / text-evolution）+ **overlay-single 14**（character-sentiment-arc / cognitive-psychology / ecology / guanyin-six-roles / karma / narrative-rhythm-curve / visual-art）+ **overlay-multi 0**。
+> - **结论**：**0 页触发 ⇒ 不立 R10**——与 W1355 对 R6 的决策同口径（无违规对象时新增红线只增维护面与误判风险）；§4B 的形态分辨口径保留不动，它就是未来判据的前置条件。若将来首次出现 overlay-multi 实际页，唯一可靠判据形态是声明位 `<!-- chart-area-meta: form=stack|overlay series=N -->`，本清单的 26 页形态基线可直接用于生成该声明位。
+> - **证据三重**：静态签名扫描 → 逐页 `d3.area(` 前后代码行摘录 → 渲染态半透明面积路径计数（7 页抽样：6 页为 1 条，karma 页第 2 个 svg 的 6 条属其它图）。
+> - **验证（全绿）**：`verify_delivery.py --scope full` exit 0 · `check_chart_data.py` 239 页 0 FAIL · `check_chart_degrade.py` 237 页 0 违规 · 搜索索引与生成器一致。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：`docs/11-方案报告/审查与评审/面积族形态分类清单-2026-11-28.md`（新增）、`docs/11-方案报告/README.md`（一节登记 + 件数 28→29）、`scripts/output/_w1360_spec.json`。
+
 ### W1359（2026-11-28）：区间复盘批（W1353-W1358 六批）
 
 **本批要点**（W1359 区间复盘批）：
