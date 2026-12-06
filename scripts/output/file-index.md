@@ -1,3 +1,14 @@
+## W1417 R-1 落地批（2026-12-06）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1417 | 认领登记 + 回窗 |
+| docs/11-方案报告/（1 件） | W1417 | R-1 落地状态回写（已批准·不新开槽） |
+| docs/agent/（1 件） | W1417 | 第 12 槽描述同步（含 W1022 私有块识别口径订正） |
+| scripts/（1 件） | W1417 | 第 12 槽扩圆角裸值判据（_radius_fails + 按声明计数 + se |
+| HANDOVER.md | W1417 | 续接面与级联 |
+| TODOS.md | W1417 | 续接面与级联 |
+
 ## W1416 残留圆角定档批（2026-12-06）
 
 | 文件 | W | 说明 |
@@ -1062,21 +1073,5 @@
 | CHANGELOG.md | W1354 | 雷达族口径行补齐与族规模实测取证批 |
 | HANDOVER.md | W1354 | 里程碑块（cascade 写入） |
 | AGENTS.md | W1354 | 版本脚注滚动（cascade 写入） |
-
-## W1353 可视化插件三批（2026-11-28）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1353 | 版本面推进（version_surface） |
-| archive/docs/（2 件） | W1353 | AGENTS 脚注滚动归档（cascade 写入） |
-| docs/00-导读/（2 件） | W1353 | W1353 认领行 |
-| docs/11-方案报告/（2 件） | W1353 | 三批判据级执行前计划（site/ 零改动·施工另占号） |
-| scripts/output/（4 件） | W1353 | 本批 spec |
-| CHANGELOG.md | W1353 | 可视化插件三批执行前计划落库批 |
-| HANDOVER.md | W1353 | 里程碑块（cascade 写入） |
-| AGENTS.md | W1353 | 版本脚注滚动（cascade 写入） |
-| README.md | W1353 | 版本面推进（version_surface） |
-| STRUCTURE.md | W1353 | 版本面推进（version_surface） |
-| CITATION.cff | W1353 | 版本面推进（version_surface） |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

@@ -1311,3 +1311,5 @@
 | W1355 | 雷达族口径英文补齐与等分盘措辞整改 | e7fcf68b4 | —（待回填） | **已收官**（e7fcf68b4·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1355） | DESIGN.md · scripts/check_chart_data.py · site/data/karma-reincarnation.html · site/en |
 - 2026-12-06（修剪迁入 1 行·W1356-W1356·号序切分）
 | W1356 | 图表无障碍键盘路径与数据表回退 | 3d8ba5c13 | —（待回填） | **已收官**（3d8ba5c13·与 W1357 合并一笔提交·键盘路径+数据表回退） | 主会话 2026-11-28 | — | 本会话（W1356） | site/static/js/chart-a11y.js |
+- 2026-12-06（修剪迁入 1 行·W1357-W1357·号序切分）
+| W1357 | 地图族口径声明与三维语义取证 | 3d8ba5c13 | —（待回填） | **已收官**（3d8ba5c13·与 W1356 合并一笔提交·地图口径+R9+3D 语义） | 主会话 2026-11-28 | — | 本会话（W1357） | DESIGN.md · scripts/check_chart_data.py · site/data · site/en |

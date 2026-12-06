@@ -36,19 +36,44 @@ def _page(tmp_path, name, css, exempt=None):
 def test_r1_public_scope_rule_not_counted(tmp_path):
     """公共层管辖规则（.hero 的 background 属性）⇒ 不计入页私有裸色。"""
     p = _page(tmp_path, "a.html", ".hero{background:#221D16}")
-    ui, allowed, _sh, has_ex = ctc.check_page(p)
+    ui, allowed, _sh, has_ex, _rb, _h, _z = ctc.check_page(p)
     assert ui == 0, "公共层管辖规则的裸色不应计入（口径随外链形态修订）"
 
 
 def test_r2_private_bare_color_still_counted(tmp_path):
     """真私有裸色（.brand 不在公共层）⇒ 照旧计入（判定强度不降）。"""
     p = _page(tmp_path, "b.html", ".brand{background:#221D16}")
-    ui, _allowed, _sh, _has = ctc.check_page(p)
+    ui, _allowed, _sh, _has, _rb, _h, _z = ctc.check_page(p)
     assert ui == 1, "真私有裸色必须照旧计入"
 
 
 def test_r3_no_exemption_with_private_color_fails(tmp_path, capsys):
     """负向：无豁免注释但有私有裸色 ⇒ 仍判红（口径修订不得把门槛放宽成真空）。"""
     p = _page(tmp_path, "c.html", ".brand{background:#221D16}")
-    ui, allowed, _sh, has_ex = ctc.check_page(p)
+    ui, allowed, _sh, has_ex, _rb, _h, _z = ctc.check_page(p)
     assert ui == 1 and allowed == 0 and not has_ex, "该页应落在「无豁免但有裸色」分支"
+
+
+# --------------------------- W1417：圆角裸值判据（配套验证） ---------------------------
+
+def test_r4_bare_radius_fails(tmp_path):
+    """W1417：私有块裸圆角（6px）⇒ 判红。R-1 只放行 var(--radius-*) / 50% / 0。"""
+    p = _page(tmp_path, "d.html", ".x{border-radius:6px}")
+    *_rest, rb, _h, _z = ctc.check_page(p)
+    assert len(rb) == 1 and rb[0][1] == "6px", "裸圆角必须判红"
+
+
+def test_r5_radius_form_exemptions_pass(tmp_path):
+    """W1417：50%（正圆）与 0（直角）是已批准的形态豁免 ⇒ 放行且计入度量。"""
+    p = _page(tmp_path, "e.html", ".a{border-radius:50%}.b{border-radius:0}")
+    *_rest, rb, half, zero = ctc.check_page(p)
+    assert not rb, "50% 与 0 不得判红"
+    assert half == 1 and zero == 1, "形态豁免须按声明计数（度量口径与报批数一致）"
+
+
+def test_r6_radius_multi_value_with_zero_not_counted(tmp_path):
+    """W1417：var() 多值中的 0 分量属合规，且**不计入** 0 的豁免度量（防度量虚增）。"""
+    p = _page(tmp_path, "f.html", ".c{border-radius:var(--radius-md) var(--radius-md) 0 0}")
+    *_rest, rb, _h, zero = ctc.check_page(p)
+    assert not rb, "全令牌多值应放行"
+    assert zero == 0, "var 多值里的 0 分量不得计入豁免度量"

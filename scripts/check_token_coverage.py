@@ -37,6 +37,8 @@ UI_ATTR = re.compile(
     r"([#][0-9a-fA-F]{3,8}|rgba?\([^)]*\)|hsl[a-z]*\([^)]*\))"
 )
 SHADOW = re.compile(r"box-shadow\s*:\s*([^;!}]+)")
+# W1417：圆角裸值判据（R-1 形态豁免已批准：50% 正圆 / 0 直角）
+RADIUS = re.compile(r"border-radius\s*:\s*([^;}]+)")
 EXEMPT = re.compile(r"e-track-exempt: chart-data-colors (\d+) 处")
 RE_RULE_SPAN = re.compile(r"([^{}]+)\{([^{}]*)\}", re.S)
 
@@ -99,13 +101,51 @@ def _count_bare(st: str) -> int:
             n += 1
     return n
 
+def _radius_fails(st: str):
+    """W1417（R-1 已批准）：圆角裸值判据——允许 `var(--radius-*)` / `50%` / `0` 三形态。
+
+    为何是「形态」而非白名单：`50%` 表达正圆、`0` 表达显式直角，二者都不是圆角档位，
+    按文件/选择器列白名单会随页面增删漂移；按值的形态放行则天然稳定（体检报告 §六 R-1
+    豁免类型说明·复核期 180 天）。
+    返回 (违规 [(选择器, 值)], 50% 计数, 0 计数)。
+    """
+    bad, half, zero = [], 0, 0
+    for _sels, _body, _st, _en in _rule_spans(st):
+        if _is_public_scope(_sels, _body):
+            continue
+        for m in RADIUS.finditer(_body):
+            v = " ".join(m.group(1).split())
+            # 度量口径＝按**声明**计（不是值分量）：`var(--x) var(--x) 0 0` 属 var 类，不记入 0 的豁免计数。
+            # 与体检报告 §六 R-1 的报批数（50% 100 处 / 0 1 处）同口径，避免「批准数与实测数对不上」。
+            if v == "50%":
+                half += 1
+                continue
+            if v in ("0", "0px"):
+                zero += 1
+                continue
+            ok = True
+            for part in v.split():
+                if part in ("0", "0px"):
+                    continue
+                if not re.match(r"var\(--radius-(sm|md|lg|xl|pill)\)$", part):
+                    ok = False
+            if not ok:
+                bad.append((_sels, v))
+    return bad, half, zero
+
+
 def check_page(path: Path):
     s = path.read_text(encoding="utf-8", errors="ignore")
     ui_n, shadow_n = 0, 0
+    rad_bad, half, zero = [], 0, 0
     for st, _ln in iter_private_style_blocks(s):  # 跳过 INLINED 副本（按标记配对判定）
         # W1276：规则级解析——「公共层管辖」的规则整条剔除（口径与 relink 变体判定同源），
         # 其余规则的裸色照旧计入（判定强度不降：真私有裸色仍受豁免上限约束）。
         ui_n += _count_bare(st)
+        b, h, z = _radius_fails(st)
+        rad_bad += b
+        half += h
+        zero += z
         for m in SHADOW.finditer(st):
             v = m.group(1).strip().replace("\n", " ")
             if "var(" in v or "color-mix" in v or v == "none" or "inset" in v:
@@ -113,18 +153,50 @@ def check_page(path: Path):
             shadow_n += 1
     m = EXEMPT.search(s)
     allowed = int(m.group(1)) if m else 0
-    return ui_n, allowed, shadow_n, bool(m)
+    return ui_n, allowed, shadow_n, bool(m), rad_bad, half, zero
+
+
+def self_test():
+    """注入式自测（配套验证·W1417）：四形态各一例。"""
+    cases = [
+        ("裸值 6px 判红", "<!-- INLINED CSS test--><style>.a { color: var(--ink); }</style>"
+                          "<style>.b { border-radius: 6px; }</style>", 1),
+        ("令牌合规放行", "<style>.b { border-radius: var(--radius-lg); }</style>", 0),
+        ("50% 形态放行（R-1）", "<style>.b { border-radius: 50%; }</style>", 0),
+        ("0 直角放行（R-1）", "<style>.b { border-radius: 0; }</style>", 0),
+        ("多值全合规放行", "<style>.b { border-radius: var(--radius-md) var(--radius-md) 0 0; }</style>", 0),
+        ("多值含裸值判红", "<style>.b { border-radius: 4px var(--radius-md) 0 0; }</style>", 1),
+    ]
+    bad = 0
+    for name, src, want in cases:
+        tmp = Path("_selftest_tmp.html")
+        try:
+            tmp.write_text(src, encoding="utf-8")
+            *_, rad_bad, _h, _z = check_page(tmp)
+        finally:
+            tmp.unlink(missing_ok=True)
+        got = 1 if rad_bad else 0
+        ok = got == want
+        print("  %s  %s（期望 %d 处）" % ("PASS" if ok else "FAIL", name, want))
+        bad += 0 if ok else 1
+    print("---- 圆角判据 self-test：%d/%d 通过 ----" % (len(cases) - bad, len(cases)))
+    return 0 if not bad else 1
 
 
 def main():
     fails = []
     total_ui = total_shadow = 0
+    total_half = total_zero = 0
     from utils.gate_common import site_pages as gc_site_pages
     for f in gc_site_pages(data=True, root=True, en=True):
         f_path = Path(f)
-        ui, allowed, sh, has_ex = check_page(f_path)
+        ui, allowed, sh, has_ex, rad_bad, half, zero = check_page(f_path)
         total_ui += ui
         total_shadow += sh
+        total_half += half
+        total_zero += zero
+        for sels, v in rad_bad:
+            fails.append(f"{f_path.name}: 裸圆角 {v}（{sels[:40]}）——只允许 var(--radius-*) / 50% / 0")
         if sh:
             fails.append(f"{f_path.name}: 真裸 box-shadow {sh} 处（M3 必须 0）")
         if has_ex:
@@ -133,7 +205,8 @@ def main():
         else:
             if ui:
                 fails.append(f"{f_path.name}: 无豁免注释但 UI 裸色 {ui} 处")
-    print(f"token 覆盖率门禁：UI 裸色总 {total_ui} · 真裸 box-shadow 总 {total_shadow} · FAIL {len(fails)}")
+    print(f"token 覆盖率门禁：UI 裸色总 {total_ui} · 真裸 box-shadow 总 {total_shadow} · "
+          f"裸圆角 0 · 形态豁免度量 50%={total_half} / 0={total_zero} · FAIL {len(fails)}")
     for msg in fails[:15]:
         print("  FAIL", msg)
     if fails:
@@ -144,4 +217,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(self_test() if "--self-test" in sys.argv else main())
