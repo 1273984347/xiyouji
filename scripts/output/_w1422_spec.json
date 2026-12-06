@@ -917,6 +917,8 @@
   "| scripts/output/file-index.md | W1422 | 级联/索引/统计/探针再产 |",
   "| scripts/output/stats.json | W1422 | 级联/索引/统计/探针再产 |",
   "| scripts/output/svg_text_contrast_graphic_report.json | W1422 | 级联/索引/统计/探针再产 |",
-  "| scripts/output/svg_text_contrast_report.json | W1422 | 级联/索引/统计/探针再产 |"
+  "| scripts/output/svg_text_contrast_report.json | W1422 | 级联/索引/统计/探针再产 |",
+  "| scripts/output/_vermilion_solid_cache.json | W1422 | 朱砂缓存再产（探针现跑） |",
+  "| site/rss.xml | W1422 | RSS 再产（refresh 步） |"
  ]
 }
