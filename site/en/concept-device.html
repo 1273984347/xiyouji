@@ -112,7 +112,7 @@
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.82rem;
             color: var(--text-secondary);
             margin-bottom: var(--space-5);
@@ -121,8 +121,8 @@
         .nav-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin-bottom: 28px;
+            gap: var(--sp-14);
+            margin-bottom: var(--sp-28);
         }
         @media (max-width: 768px) { .nav-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 480px) { .nav-grid { grid-template-columns: 1fr; } }
@@ -130,13 +130,13 @@
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 16px 18px;
+            padding: var(--sp-16) var(--sp-18);
             box-shadow: var(--shadow);
             cursor: pointer;
             transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
             display: flex;
             align-items: flex-start;
-            gap: 12px;
+            gap: var(--space-4);
         }
         .nav-card:hover {
             transform: translateY(-3px);
@@ -174,16 +174,16 @@
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-lg);
-            padding: var(--space-7) 30px;
+            padding: var(--space-7) var(--sp-30);
             box-shadow: var(--shadow);
-            margin-bottom: 28px;
+            margin-bottom: var(--sp-28);
             scroll-margin-top: var(--space-5);
         }
         .device-head {
             display: flex;
             align-items: baseline;
-            gap: 14px;
-            margin-bottom: 6px;
+            gap: var(--sp-14);
+            margin-bottom: var(--sp-6);
             flex-wrap: wrap;
         }
         .device-num {
@@ -209,15 +209,15 @@
         .device-sub {
             font-size: 0.9rem;
             color: var(--ink-soft);
-            margin-bottom: 22px;
-            padding-bottom: 14px;
+            margin-bottom: var(--sp-22);
+            padding-bottom: var(--sp-14);
             border-bottom: 1px dashed var(--line);
         }
         /* ===== 装置1 三棱镜 ===== */
         .prism-stage {
             background: linear-gradient(180deg, var(--dark) 0%, #2a2018 100%);
             border-radius: var(--radius-md);
-            padding: 30px var(--space-5) var(--space-6);
+            padding: var(--sp-30) var(--space-5) var(--space-6);
             position: relative;
             overflow: visible;
         }
@@ -225,8 +225,8 @@
         .prism-spectrums {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-top: 22px;
+            gap: var(--sp-16);
+            margin-top: var(--sp-22);
         }
         @media (max-width: 768px) { .prism-spectrums { grid-template-columns: 1fr; } }
         .spectrum-card {
@@ -234,7 +234,7 @@
             border: 1px solid rgba(255,255,255,0.12);
             border-top: 3px solid var(--sp-color, var(--accent));
             border-radius: var(--radius-md);
-            padding: 14px 16px;
+            padding: var(--sp-14) var(--sp-16);
             cursor: pointer;
             transition: background var(--dur-base) ease;
         }
@@ -257,11 +257,11 @@
             line-height: 1.6;
         }
         .prism-tooltip {
-            margin-top: 16px;
+            margin-top: var(--sp-16);
             background: var(--surface-sunken);
             border-left: 3px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: var(--space-4) 16px;
+            padding: var(--space-4) var(--sp-16);
             font-size: 0.85rem;
             color: var(--paper-warm);
             min-height: 48px;
@@ -278,14 +278,14 @@
         .radio-wrap {
             display: grid;
             grid-template-columns: 1.1fr 1fr;
-            gap: 28px;
+            gap: var(--sp-28);
             align-items: center;
         }
         @media (max-width: 768px) { .radio-wrap { grid-template-columns: 1fr; } }
         .radio-box {
             background: linear-gradient(160deg, #8b5a3a 0%, #6b4226 100%);
             border-radius: var(--radius-xl);
-            padding: var(--space-6) 26px;
+            padding: var(--space-6) var(--sp-26);
             box-shadow: inset 0 2px 6px rgba(255,255,255,0.12), 0 8px 20px rgba(60,30,15,0.3);
             border: 2px solid #5a3820;
             position: relative;
@@ -295,15 +295,15 @@
             font-size: 0.7rem;
             letter-spacing: 0.3em;
             text-align: center;
-            margin-bottom: 10px;
+            margin-bottom: var(--sp-10);
             font-style: italic;
         }
         .radio-scale {
             background: var(--dark);
             border-radius: var(--radius-md);
-            padding: 14px 18px var(--space-3);
+            padding: var(--sp-14) var(--sp-18) var(--space-3);
             position: relative;
-            margin-bottom: 16px;
+            margin-bottom: var(--sp-16);
             border: 1px solid #4a2a18;
         }
         .scale-track {
@@ -333,7 +333,7 @@
         .radio-knobs {
             display: flex;
             justify-content: space-around;
-            margin-bottom: 14px;
+            margin-bottom: var(--sp-14);
         }
         .knob {
             width: 52px; height: 52px;
@@ -355,14 +355,14 @@
         .era-buttons {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
+            gap: var(--space-3);
         }
         .era-btn {
             background: #3a2418;
             color: var(--text-primary);
             border: 1px solid #6a4a2a;
             border-radius: var(--radius-md);
-            padding: 10px var(--space-2);
+            padding: var(--sp-10) var(--space-2);
             font-family: inherit;
             font-size: 0.82rem;
             cursor: pointer;
@@ -381,7 +381,7 @@
             border: 1px solid var(--line);
             border-left: 4px solid var(--accent-3);
             border-radius: var(--radius-md);
-            padding: 22px var(--space-6);
+            padding: var(--sp-22) var(--space-6);
             min-height: 200px;
         }
         .radio-out .on-air {
@@ -389,10 +389,10 @@
             color: var(--accent);
             letter-spacing: 0.25em;
             font-family: "Courier New", monospace;
-            margin-bottom: 10px;
+            margin-bottom: var(--sp-10);
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: var(--sp-6);
         }
         .on-air .dot {
             width: 8px; height: 8px; border-radius: 50%;
@@ -419,14 +419,14 @@
             font-size: 0.85rem;
             color: var(--ink-soft);
             border-top: 1px dashed var(--line);
-            padding-top: 10px;
+            padding-top: var(--sp-10);
         }
         .radio-out .caption::before { content: ""; display: inline-block; width: 1em; height: 1em; vertical-align: -0.14em; margin-right: 0.3em; background-color: currentColor; -webkit-mask: url("../static/icons/ui/radio.svg") center / contain no-repeat; mask: url("../static/icons/ui/radio.svg") center / contain no-repeat; }
         /* ===== 装置3 莫比乌斯环 ===== */
         .mobius-stage {
             background: linear-gradient(180deg, var(--paper-warm) 0%, #ece3d2 100%);
             border-radius: var(--radius-md);
-            padding: var(--space-6) 16px;
+            padding: var(--space-6) var(--sp-16);
             border: 1px solid var(--line);
         }
         .mobius-svg { display: block; width: 100%; max-width: var(--container-content); margin: 0 auto; height: auto; }
@@ -436,21 +436,21 @@
         .mobius-node text { pointer-events: none; }
         .mobius-legend {
             display: flex;
-            gap: 24px;
+            gap: var(--space-6);
             justify-content: center;
             margin-top: var(--space-4);
             font-size: 0.82rem;
             flex-wrap: wrap;
         }
-        .mobius-legend span { display: flex; align-items: center; gap: 6px; }
+        .mobius-legend span { display: flex; align-items: center; gap: var(--sp-6); }
         .mobius-legend .swatch { width: 14px; height: 14px; border-radius: var(--radius-sm) }
         .mobius-detail {
-            margin-top: 18px;
+            margin-top: var(--sp-18);
             background: var(--paper);
             border: 1px solid var(--line);
             border-left: 4px solid var(--accent-2);
             border-radius: var(--radius-md);
-            padding: 16px var(--space-5);
+            padding: var(--sp-16) var(--space-5);
             min-height: 70px;
         }
         .mobius-detail .who {
@@ -475,13 +475,13 @@
             font-size: 0.8rem;
             color: var(--ink-soft);
             font-style: italic;
-            margin-top: 10px;
+            margin-top: var(--sp-10);
         }
         /* ===== 装置4 密码卡 ===== */
         .cipher-row {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 16px;
+            gap: var(--sp-16);
             perspective: 1200px;
         }
         @media (max-width: 1024px) { .cipher-row { grid-template-columns: repeat(3, 1fr); } }
@@ -499,7 +499,7 @@
             inset: 0;
             backface-visibility: hidden;
             border-radius: var(--radius-lg);
-            padding: var(--space-5) 16px;
+            padding: var(--space-5) var(--sp-16);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -535,7 +535,7 @@
             color: var(--text-secondary);
             letter-spacing: 0.2em;
             font-family: "Courier New", monospace;
-            margin-bottom: 10px;
+            margin-bottom: var(--sp-10);
         }
         .cipher-front .title {
             font-size: 1.1rem;
@@ -554,7 +554,7 @@
             color: var(--text-primary);
             letter-spacing: 0.2em;
             font-family: "Courier New", monospace;
-            margin-bottom: 10px;
+            margin-bottom: var(--sp-10);
         }
         .cipher-back .title {
             font-size: 1rem;
@@ -570,7 +570,7 @@
             text-align: center;
             font-size: 0.8rem;
             color: var(--ink-soft);
-            margin-top: 16px;
+            margin-top: var(--sp-16);
             font-style: italic;
             padding-top: var(--space-4);
             border-top: 1px dashed var(--line);
@@ -580,7 +580,7 @@
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: var(--space-6) 26px;
+            padding: var(--space-6) var(--sp-26);
             position: relative;
             overflow: hidden;
         }
@@ -588,9 +588,9 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 14px;
+            margin-bottom: var(--sp-14);
             flex-wrap: wrap;
-            gap: 10px;
+            gap: var(--sp-10);
         }
         .danmaku-ctrl .label {
             font-size: 0.82rem;
@@ -601,7 +601,7 @@
             color: var(--paper-warm);
             border: none;
             border-radius: var(--radius-md);
-            padding: 7px 16px;
+            padding: 7px var(--sp-16);
             font-family: inherit;
             font-size: 0.82rem;
             cursor: pointer;
@@ -614,7 +614,7 @@
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 30px 34px;
+            padding: var(--sp-30) 34px;
             min-height: 220px;
         }
         .danmaku-source {
@@ -628,7 +628,7 @@
         .danmaku-meta {
             font-size: 0.76rem;
             color: var(--ink-soft);
-            margin-top: 14px;
+            margin-top: var(--sp-14);
             font-style: italic;
             text-align: right;
         }
@@ -644,7 +644,7 @@
             white-space: nowrap;
             font-size: 1rem;
             font-weight: 600;
-            padding: var(--space-1) 10px;
+            padding: var(--space-1) var(--sp-10);
             border-radius: var(--radius-lg);
             background: rgba(255,255,255,0.7);
             border: 1px solid currentColor;
@@ -668,7 +668,7 @@
             color: var(--text-primary);
             font-size: 0.9rem;
             letter-spacing: 0.2em;
-            padding: 10px;
+            padding: var(--sp-10);
             border-radius: var(--radius-md) var(--radius-md) 0 0;
             font-family: "Courier New", monospace;
         }
@@ -680,7 +680,7 @@
                 #c9a87a;
             border: 8px solid #6b4226;
             border-radius: 0 0 var(--radius-md) var(--radius-md);
-            padding: 28px var(--space-6);
+            padding: var(--sp-28) var(--space-6);
             position: relative;
             min-height: 440px;
         }
@@ -688,20 +688,20 @@
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
             grid-template-rows: auto auto auto;
-            gap: 18px;
+            gap: var(--sp-18);
             position: relative;
             z-index: 2;
         }
         @media (max-width: 768px) { .cork-grid { grid-template-columns: 1fr 1fr; } }
         @media (max-width: 480px) {
-            .cork-grid { display: flex; flex-direction: column; gap: 14px; }
+            .cork-grid { display: flex; flex-direction: column; gap: var(--sp-14); }
             .cork-grid .suspect-card, .cork-grid .detective-center { grid-column: auto !important; grid-row: auto !important; }
         }
         .suspect-card {
             background: #fffaf0;
             border: 1px solid var(--line);
             box-shadow: var(--elev-1);
-            padding: 14px 16px;
+            padding: var(--sp-14) var(--sp-16);
             position: relative;
             transform: rotate(var(--rot, 0deg));
             transition: transform var(--dur-base) ease;
@@ -722,7 +722,7 @@
             color: var(--ink);
             border-bottom: 2px solid var(--accent-3);
             padding-bottom: var(--space-2);
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
         }
         .suspect-card .smeta {
             font-size: 0.72rem;
@@ -740,8 +740,8 @@
             font-size: 0.78rem;
             color: var(--text-secondary);
             font-style: italic;
-            margin-top: 6px;
-            padding-top: 6px;
+            margin-top: var(--sp-6);
+            padding-top: var(--sp-6);
             border-top: 1px dashed var(--line);
         }
         .detective-center {
@@ -755,7 +755,7 @@
             background: linear-gradient(160deg, var(--paper-warm), var(--paper-warm));
             border: 2px solid var(--accent);
             border-radius: var(--radius-md);
-            padding: 16px var(--space-5);
+            padding: var(--sp-16) var(--space-5);
             text-align: center;
             box-shadow: var(--elev-1);
             position: relative;
@@ -779,7 +779,7 @@
             font-size: 0.78rem;
             color: var(--ink-soft);
             letter-spacing: 0.1em;
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
         }
         .hu-card .hwork {
             font-size: 0.82rem;
@@ -791,7 +791,7 @@
             color: var(--text-secondary);
             font-style: italic;
             border-top: 1px dashed var(--line);
-            padding-top: 6px;
+            padding-top: var(--sp-6);
         }
         .string-svg {
             position: absolute;
@@ -803,7 +803,7 @@
         .insight-box {
             background: linear-gradient(135deg, var(--paper-warm) 0%, var(--paper-warm) 100%);
             border-left: 4px solid var(--accent);
-            padding: 22px 26px;
+            padding: var(--sp-22) var(--sp-26);
             border-radius: var(--radius-md)
         }
         .insight-box h4 {
@@ -834,7 +834,7 @@
         
         
         
-        footer .ver { margin-top: 6px; font-size: 0.76rem; opacity: 0.7; }
+        footer .ver { margin-top: var(--sp-6); font-size: 0.76rem; opacity: 0.7; }
         
         
     

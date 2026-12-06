@@ -92,7 +92,7 @@
 header.hero .meta {
   color: var(--ink-soft);
   font-size: 0.85em;
-  margin-top: 10px;
+  margin-top: var(--sp-10);
 }
 
 /* Section */
@@ -102,8 +102,8 @@ header.hero .meta {
 
 .definition {
   background: var(--paper-warm);
-  padding: 14px 16px;
-  margin-bottom: 18px;
+  padding: var(--sp-14) var(--sp-16);
+  margin-bottom: var(--sp-18);
   border-left: 3px solid var(--accent-3);
   font-size: 0.94em;
   border-radius: var(--radius-sm)
@@ -118,14 +118,14 @@ header.hero .meta {
 .roles-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 16px;
+  gap: var(--sp-16);
+  margin-top: var(--sp-16);
 }
 .role-card {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  padding: 18px 16px;
+  padding: var(--sp-18) var(--sp-16);
   text-align: center;
   transition: transform var(--dur-base), box-shadow var(--dur-base);
   cursor: pointer;
@@ -138,17 +138,17 @@ header.hero .meta {
 .role-card .role-name {
   font-size: 1.2em;
   font-weight: 600;
-  margin-bottom: 6px;
+  margin-bottom: var(--sp-6);
 }
 .role-card .role-chapter {
   font-size: 0.82em;
   color: var(--accent-primary);
-  margin-bottom: 6px;
+  margin-bottom: var(--sp-6);
 }
 .role-card .role-target {
   font-size: 0.88em;
   color: var(--ink-soft);
-  margin-bottom: 6px;
+  margin-bottom: var(--sp-6);
 }
 .role-card .role-action {
   font-size: 0.84em;
@@ -161,7 +161,7 @@ header.hero .meta {
   font-size: 0.76em;
   color: var(--text-secondary);
   font-style: italic;
-  margin-top: 6px;
+  margin-top: var(--sp-6);
 }
 .swatch-bar {
   height: 4px;
@@ -171,8 +171,8 @@ header.hero .meta {
 }
 
 /* Chart */
-.chart-block { margin: 18px 0; }
-.chart-title { font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.chart-block { margin: var(--sp-18) 0; }
+.chart-title { font-weight: 600; color: var(--ink); margin-bottom: var(--sp-6); }
 .chart-caption { color: var(--ink-soft); font-size: 0.84em; margin-bottom: var(--space-4); }
 .chart-svg {
   background: var(--paper);
@@ -184,12 +184,12 @@ header.hero .meta {
 .legend-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--space-4);
   margin-top: var(--space-4);
   justify-content: center;
   font-size: 0.84em;
 }
-.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-item { display: flex; align-items: center; gap: var(--sp-6); }
 .legend-swatch { width: 14px; height: 14px; border-radius: var(--radius-sm) }
 
 /* Tooltip */
@@ -208,7 +208,7 @@ header.hero .meta {
 /* Empty state */
 .empty-state {
   text-align: center;
-  padding: 30px;
+  padding: var(--sp-30);
   color: var(--ink-soft);
   font-style: italic;
 }

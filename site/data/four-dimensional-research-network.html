@@ -65,8 +65,8 @@
 }
 
 .data-status-badge {
-    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    margin: 12px 0 6px; padding: 8px 14px;
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-3);
+    margin: var(--space-4) 0 var(--sp-6); padding: var(--space-3) var(--sp-14);
     border: 1px solid var(--line); border-radius: var(--radius-pill);
     background: var(--paper); font-size: 13px;
 }
@@ -107,12 +107,12 @@
     
     
     
-    .breadcrumb .sep { margin: 0 6px; color: var(--line); }
+    .breadcrumb .sep { margin: 0 var(--sp-6); color: var(--line); }
     .cross-page-nav {
         background: var(--paper-warm); border: 1px solid var(--line); border-left: 4px solid var(--accent);
-        padding: var(--space-4) 16px; margin-bottom: var(--space-6); font-size: 0.9em; border-radius: var(--radius-md)
+        padding: var(--space-4) var(--sp-16); margin-bottom: var(--space-6); font-size: 0.9em; border-radius: var(--radius-md)
     }
-    .cross-page-nav a { color: var(--accent-primary); margin-right: 16px; text-decoration: none; }
+    .cross-page-nav a { color: var(--accent-primary); margin-right: var(--sp-16); text-decoration: none; }
     .cross-page-nav a:hover { text-decoration: underline; }
     
     
@@ -125,7 +125,7 @@
     .kpi-card .kpi-note { font-size: 0.75em; color: var(--ink-soft); margin-top: var(--space-2); }
     
     .section h2 {
-        font-size: 1.4em; color: var(--ink); margin-bottom: 6px;
+        font-size: 1.4em; color: var(--ink); margin-bottom: var(--sp-6);
         border-bottom: 2px solid var(--line); padding-bottom: var(--space-3);
     }
     .section h2 .badge {
@@ -136,8 +136,8 @@
     .section h2 .badge.indigo { background: var(--accent-2); }
     .section h2 .badge.gold { background: var(--chart-3); }
     .section h2 .badge.jade { background: var(--accent-4); }
-    .section h2 .en { font-size: 0.6em; color: var(--ink-soft); font-family: "JetBrains Mono", monospace; margin-left: 10px; }
-    .section .lead { color: var(--ink-soft); font-size: 0.92em; margin-bottom: 14px; }
+    .section h2 .en { font-size: 0.6em; color: var(--ink-soft); font-family: "JetBrains Mono", monospace; margin-left: var(--sp-10); }
+    .section .lead { color: var(--ink-soft); font-size: 0.92em; margin-bottom: var(--sp-14); }
     .chart-box { width: 100%; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-md) ; padding: var(--space-3); }
     /* W1286（82 槽 C2）：结论/洞察段样式·照抄 character-presence-timeline.html 既有定义 */
     .insight-list { background: var(--paper); padding: 15px; border-radius: var(--radius-md) }
@@ -145,14 +145,14 @@
     .insight-item::before { content: "◆"; color: var(--accent); position: absolute; left: 0; }
     .insight-item strong { color: var(--accent); }
     .chart-box svg { display: block; margin: 0 auto; }
-    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 0.85em; justify-content: center; color: var(--ink-soft); }
-    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend { display: flex; flex-wrap: wrap; gap: var(--sp-14); margin-top: var(--sp-10); font-size: 0.85em; justify-content: center; color: var(--ink-soft); }
+    .legend-item { display: flex; align-items: center; gap: var(--sp-6); }
     .legend-swatch { width: 14px; height: 14px; border-radius: var(--radius-sm) }
     
     
     
     footer .footer-index { margin-top: var(--space-3); font-family: "JetBrains Mono", monospace; font-size: 0.78em; color: var(--ink-faint); }
-    footer .footer-cross { margin-top: 6px; font-size: 0.82em; }
+    footer .footer-cross { margin-top: var(--sp-6); font-size: 0.82em; }
     @media (max-width: 768px) {
         
         

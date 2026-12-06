@@ -88,20 +88,20 @@
   :root{--bg:var(--surface-canvas);--accent:var(--accent-primary);--accent-2:var(--series-2);--line:var(--border-subtle)}
   *{box-sizing:border-box}
   body{margin:0;font-family:var(--font-text);color: var(--ink);background: var(--bg);line-height:1.6}
-  header.top{padding:22px var(--space-5) 14px;background: linear-gradient(135deg,var(--dark),#3a2820);color: var(--paper-warm)}
+  header.top{padding:var(--sp-22) var(--space-5) var(--sp-14);background: linear-gradient(135deg,var(--dark),#3a2820);color: var(--paper-warm)}
   header.top h1{margin:0;font-size:22px;color:inherit}
   header.top .site-mainnav .nav-brand,header.top .site-mainnav .nav-item{color:var(--dark-text)}
   header.top .site-mainnav .nav-item.is-active{color:var(--dark-text);font-weight:600}
-  header.top p{margin:6px 0 0;font-size:13px;opacity:.85}
-  .banner{margin:var(--space-4) 16px;padding:10px 14px;border-radius: var(--radius-md); font-size:13px;border: 1px solid var(--line);background: var(--paper-warm)}
+  header.top p{margin:var(--sp-6) 0 0;font-size:13px;opacity:.85}
+  .banner{margin:var(--space-4) var(--sp-16);padding:var(--sp-10) var(--sp-14);border-radius: var(--radius-md); font-size:13px;border: 1px solid var(--line);background: var(--paper-warm)}
   .banner.offline{border-color: var(--accent-3);background: var(--paper-warm)}
-  .main{padding:0 16px var(--space-8)}
-  .meta{color: var(--ink-soft);font-size:13px;margin:10px 0 var(--space-3)}
-  .keytabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 var(--space-4)}
-  .keytab{padding:6px var(--space-4);border: 1px solid var(--line);border-radius: var(--radius-pill); cursor:pointer;font-size:13px;background: var(--paper)}
+  .main{padding:0 var(--sp-16) var(--space-8)}
+  .meta{color: var(--ink-soft);font-size:13px;margin:var(--sp-10) 0 var(--space-3)}
+  .keytabs{display:flex;flex-wrap:wrap;gap:var(--sp-6);margin:var(--sp-6) 0 var(--space-4)}
+  .keytab{padding:var(--sp-6) var(--space-4);border: 1px solid var(--line);border-radius: var(--radius-pill); cursor:pointer;font-size:13px;background: var(--paper)}
   .keytab.active{background: var(--accent);color: var(--paper);border-color: var(--accent)}
-  .chartbox{margin:var(--space-3) 0 14px;border: 1px solid var(--line);border-radius: var(--radius-lg); background:var(--paper);padding:10px;display:none}
-  .chartbox h3{margin:var(--space-2) 6px var(--space-3);font-size:14px;color: var(--accent-primary)}
+  .chartbox{margin:var(--space-3) 0 var(--sp-14);border: 1px solid var(--line);border-radius: var(--radius-lg); background:var(--paper);padding:var(--sp-10);display:none}
+  .chartbox h3{margin:var(--space-2) var(--sp-6) var(--space-3);font-size:14px;color: var(--accent-primary)}
   .hint{color: var(--ink-soft);font-size:12px;margin-top:var(--space-3)}
   @media(max-width: 768px){header.top h1{font-size:18px}}
 </style>

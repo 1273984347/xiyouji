@@ -91,7 +91,7 @@
 header.hero .meta {
   color: var(--ink-faint);
   font-size: 0.85em;
-  margin-top: 10px;
+  margin-top: var(--sp-10);
   position: relative;
 }
 
@@ -102,8 +102,8 @@ header.hero .meta {
 
 .definition {
   background: var(--paper);
-  padding: 14px 16px;
-  margin-bottom: 18px;
+  padding: var(--sp-14) var(--sp-16);
+  margin-bottom: var(--sp-18);
   border-left: 3px solid var(--accent-3);
   font-size: 0.94em;
   border-radius: var(--radius-sm)
@@ -118,14 +118,14 @@ header.hero .meta {
 .texts-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-top: 16px;
+  gap: var(--sp-14);
+  margin-top: var(--sp-16);
 }
 .text-card {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  padding: 16px 14px;
+  padding: var(--sp-16) var(--sp-14);
   text-align: center;
   transition: transform var(--dur-base), box-shadow var(--dur-base);
   cursor: pointer;
@@ -143,25 +143,25 @@ header.hero .meta {
 .text-card .text-tag {
   font-size: 0.8em;
   color: var(--accent-primary);
-  margin-bottom: 6px;
+  margin-bottom: var(--sp-6);
 }
 .text-card .text-stats {
   font-size: 0.82em;
   color: var(--ink-soft);
-  margin-top: 6px;
-  padding-top: 6px;
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-6);
   border-top: 1px dashed var(--line);
 }
 .swatch-bar {
   height: 4px;
   border-radius: var(--radius-sm);
-  margin: 6px auto;
+  margin: var(--sp-6) auto;
   width: 60%;
 }
 
 /* Chart */
-.chart-block { margin: 18px 0; }
-.chart-title { font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.chart-block { margin: var(--sp-18) 0; }
+.chart-title { font-weight: 600; color: var(--ink); margin-bottom: var(--sp-6); }
 .chart-caption { color: var(--ink-soft); font-size: 0.84em; margin-bottom: var(--space-4); }
 .chart-svg {
   background: var(--paper);
@@ -173,12 +173,12 @@ header.hero .meta {
 .legend-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--space-4);
   margin-top: var(--space-4);
   justify-content: center;
   font-size: 0.84em;
 }
-.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-item { display: flex; align-items: center; gap: var(--sp-6); }
 .legend-swatch { width: 14px; height: 14px; border-radius: var(--radius-sm) }
 
 /* Tooltip */
@@ -186,7 +186,7 @@ header.hero .meta {
 /* Empty state */
 .empty-state {
   text-align: center;
-  padding: 30px;
+  padding: var(--sp-30);
   color: var(--ink-soft);
   font-style: italic;
 }
@@ -207,7 +207,7 @@ header.hero .meta {
 .summary-table th {
   background: var(--paper-warm);
   color: var(--ink);
-  padding: 10px var(--space-4);
+  padding: var(--sp-10) var(--space-4);
   text-align: left;
   font-weight: 600;
   border-bottom: 2px solid var(--accent-3);
@@ -226,11 +226,11 @@ header.hero .meta {
   display: inline-block;
   width: 10px; height: 10px;
   border-radius: 50%;
-  margin-right: 6px;
+  margin-right: var(--sp-6);
   vertical-align: middle;
 }
 .theorist-block {
-  margin-top: 18px;
+  margin-top: var(--sp-18);
 }
 .theorist-block h3 {
   font-size: 1.1em;
@@ -242,12 +242,12 @@ header.hero .meta {
 .theorist-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 10px;
+  gap: var(--sp-10);
   margin-top: var(--space-3);
 }
 .theorist-item {
   background: var(--paper);
-  padding: 10px var(--space-4);
+  padding: var(--sp-10) var(--space-4);
   border-radius: var(--radius-md);
   border-left: 3px solid var(--line);
   font-size: 0.86em;

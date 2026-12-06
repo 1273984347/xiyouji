@@ -65,8 +65,8 @@
 }
 
 .data-status-badge {
-    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    margin: 12px 0 6px; padding: 8px 14px;
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-3);
+    margin: var(--space-4) 0 var(--sp-6); padding: var(--space-3) var(--sp-14);
     border: 1px solid var(--line); border-radius: var(--radius-pill);
     background: var(--paper); font-size: 13px;
 }
@@ -100,7 +100,7 @@
         .chart-row {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-            gap: 24px;
+            gap: var(--space-6);
             align-items: start;
         }
         .chart-block {
@@ -120,14 +120,14 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px 16px;
+            gap: var(--space-3) var(--sp-16);
             margin-top: var(--space-4);
             font-size: 0.82rem;
         }
         .legend-item {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: var(--sp-6);
         }
         .legend-swatch {
             width: 12px;
@@ -139,7 +139,7 @@
             border-left: 4px solid var(--accent);
             padding: var(--space-5) var(--space-6);
             border-radius: var(--radius-md);
-            margin-top: 16px;
+            margin-top: var(--sp-16);
         }
         .insight-box h4 {
             color: var(--accent);
@@ -165,7 +165,7 @@
         .pilgrim-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-            gap: 18px;
+            gap: var(--sp-18);
             margin-top: var(--space-3);
         }
         .pilgrim-card {
@@ -173,12 +173,12 @@
             border: 1px solid var(--line);
             border-left: 4px solid var(--accent);
             border-radius: var(--radius-md);
-            padding: 16px 18px;
+            padding: var(--sp-16) var(--sp-18);
             box-shadow: var(--shadow);
             transition: transform var(--dur-base), box-shadow var(--dur-base);
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: var(--space-2);
         }
         .pilgrim-card:hover {
             transform: translateY(-2px);
@@ -194,7 +194,7 @@
             font-size: 0.88rem;
             color: var(--text-secondary);
             font-style: italic;
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
         }
         .pilgrim-card .p-row {
             font-size: 0.82rem;
@@ -211,12 +211,12 @@
             border-radius: var(--radius-lg);
             font-size: 0.74rem;
             color: var(--paper);
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
             align-self: flex-start;
         }
         .pilgrim-card .p-symbol {
-            margin-top: 6px;
-            padding-top: 6px;
+            margin-top: var(--sp-6);
+            padding-top: var(--sp-6);
             border-top: 1px dashed var(--line);
             font-size: 0.82rem;
             color: var(--text-secondary);
@@ -244,7 +244,7 @@
         }
         .journey-table th, .journey-table td {
             border: 1px solid var(--line);
-            padding: 10px var(--space-4);
+            padding: var(--sp-10) var(--space-4);
             vertical-align: top;
             line-height: 1.5;
         }
@@ -295,7 +295,7 @@
         }
         .dest-table th, .dest-table td {
             border: 1px solid var(--line);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             text-align: left;
         }
         .dest-table thead th {
@@ -336,10 +336,10 @@
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.82rem;
             color: var(--text-secondary);
-            margin-bottom: 16px;
+            margin-bottom: var(--sp-16);
         }
         .notice code {
             background: var(--accent-tint);
@@ -352,7 +352,7 @@
         
         @media (max-width: 640px) {
             
-            .pilgrim-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .pilgrim-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
             .pilgrim-card { padding: var(--space-4); }
             .pilgrim-card .p-name { font-size: 1rem; }
             

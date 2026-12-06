@@ -65,8 +65,8 @@
 }
 
 .data-status-badge {
-    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    margin: 12px 0 6px; padding: 8px 14px;
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-3);
+    margin: var(--space-4) 0 var(--sp-6); padding: var(--space-3) var(--sp-14);
     border: 1px solid var(--line); border-radius: var(--radius-pill);
     background: var(--paper); font-size: 13px;
 }
@@ -110,7 +110,7 @@
             font-size: 0.78rem;
             color: var(--accent-primary);
             border-top: 1px dashed var(--line);
-            padding-top: 6px;
+            padding-top: var(--sp-6);
         }
         
         
@@ -134,7 +134,7 @@
             flex-wrap: wrap;
             justify-content: center;
             align-items: center;
-            gap: 8px 16px;
+            gap: var(--space-3) var(--sp-16);
             margin-top: var(--space-4);
             font-size: 0.82rem;
             color: var(--ink-soft);
@@ -142,7 +142,7 @@
         .legend-item {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: var(--sp-6);
         }
         .legend-swatch {
             width: 12px;
@@ -154,7 +154,7 @@
             border-left: 4px solid var(--accent);
             padding: var(--space-5) var(--space-6);
             border-radius: var(--radius-md);
-            margin-top: 16px;
+            margin-top: var(--sp-16);
         }
         .insight-box h4 {
             color: var(--accent);
@@ -166,7 +166,7 @@
             padding-left: 0;
         }
         .insight-box li {
-            padding: 6px 0;
+            padding: var(--sp-6) 0;
             border-bottom: 1px dashed var(--line);
             font-size: 0.92rem;
         }
@@ -179,15 +179,15 @@
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.82rem;
             color: var(--text-secondary);
-            margin-bottom: 16px;
+            margin-bottom: var(--sp-16);
             line-height: 1.6;
         }
         .notice code {
             background: var(--accent-tint);
-            padding: var(--space-1) 6px;
+            padding: var(--space-1) var(--sp-6);
             border-radius: var(--radius-sm);
             font-family: "JetBrains Mono", monospace;
             font-size: 0.85em;
@@ -200,7 +200,7 @@
         /* 墨韵（W460）：tooltip 统一采用 system.css .chart-tooltip（页面私有暗色样式已移除） */
         .back-link {
             display: inline-block;
-            margin-bottom: 16px;
+            margin-bottom: var(--sp-16);
             font-size: 0.85rem;
             color: var(--accent-primary);
             text-decoration: none;

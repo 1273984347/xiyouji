@@ -65,8 +65,8 @@
 }
 
 .data-status-badge {
-    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    margin: 12px 0 6px; padding: 8px 14px;
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-3);
+    margin: var(--space-4) 0 var(--sp-6); padding: var(--space-3) var(--sp-14);
     border: 1px solid var(--line); border-radius: var(--radius-pill);
     background: var(--paper); font-size: 13px;
 }
@@ -99,7 +99,7 @@
         /* === 仅本页特有样式（通用组件由 system.css 提供） === */
         .breadcrumb .sep {
             color: var(--ink-soft);
-            margin: 0 6px;
+            margin: 0 var(--sp-6);
         }
         .breadcrumb .current {
             color: var(--ink-soft);
@@ -108,10 +108,10 @@
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.82rem;
             color: var(--text-secondary);
-            margin-bottom: 16px;
+            margin-bottom: var(--sp-16);
         }
         
         
@@ -133,7 +133,7 @@
         .definition {
             background: var(--paper);
             border-left: 4px solid var(--accent-soft);
-            padding: var(--space-4) 16px;
+            padding: var(--space-4) var(--sp-16);
             margin-bottom: var(--space-5);
             border-radius: 0 var(--radius-md) var(--radius-md) 0;
             font-size: 0.92rem;
@@ -166,15 +166,15 @@
         .legend-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 10px;
+            gap: var(--sp-14);
+            margin-top: var(--sp-10);
             font-size: 0.84rem;
             justify-content: center;
         }
         .legend-item {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: var(--sp-6);
             color: var(--ink-soft);
         }
         .legend-swatch {
@@ -197,7 +197,7 @@
         }
         table.data-table th,
         table.data-table td {
-            padding: 10px var(--space-4);
+            padding: var(--sp-10) var(--space-4);
             text-align: left;
             border-bottom: 1px solid var(--line);
             vertical-align: top;
@@ -228,7 +228,7 @@
         }
         .insights-list li {
             counter-increment: insight;
-            padding: var(--space-4) 16px var(--space-4) var(--space-9);
+            padding: var(--space-4) var(--sp-16) var(--space-4) var(--space-9);
             position: relative;
             border-bottom: 1px dashed var(--line);
             font-size: 0.92rem;
@@ -249,14 +249,14 @@
         .signal-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-            gap: 14px;
-            margin-top: 14px;
+            gap: var(--sp-14);
+            margin-top: var(--sp-14);
         }
         .signal-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 14px 16px;
+            padding: var(--sp-14) var(--sp-16);
             border-top: 3px solid var(--accent-2);
         }
         .signal-card.s-active { border-top-color: var(--accent); }
@@ -293,14 +293,14 @@
         .mount-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-            gap: 14px;
-            margin-top: 14px;
+            gap: var(--sp-14);
+            margin-top: var(--sp-14);
         }
         .mount-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 14px 16px;
+            padding: var(--sp-14) var(--sp-16);
             border-top: 3px solid var(--accent-4);
         }
         .mount-card .mount-name {
@@ -333,14 +333,14 @@
         .map-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-            gap: 16px;
+            gap: var(--sp-16);
             margin-bottom: var(--space-5);
         }
         .map-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 16px;
+            padding: var(--sp-16);
             border-left: 4px solid var(--accent-2);
         }
         .map-card.alt { border-left-color: var(--accent-4); }
@@ -372,7 +372,7 @@
             background: linear-gradient(135deg, var(--paper-warm) 0%, var(--paper-warm) 100%);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 16px;
+            padding: var(--sp-16);
             grid-column: 1 / -1;
         }
         .summary-card .map-label {
@@ -385,7 +385,7 @@
         .summary-card .map-title {
             font-size: 1.05rem;
             font-weight: 600;
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
             color: var(--ink);
         }
         .summary-card .map-row {
@@ -426,7 +426,7 @@
             font-family: "JetBrains Mono", "Consolas", monospace;
             background: var(--paper-warm);
             color: var(--text-secondary);
-            padding: 1px 6px;
+            padding: 1px var(--sp-6);
             border-radius: var(--radius-sm);
             font-size: 0.85em;
         }
@@ -435,7 +435,7 @@
             font-size: 0.92rem;
             line-height: 1.85;
             color: var(--ink);
-            margin-bottom: 18px;
+            margin-bottom: var(--sp-18);
         }
         .narrative strong { color: var(--ink); font-weight: 600; }
         /* 数据来源徽章 */
@@ -459,7 +459,7 @@
             .mount-grid { grid-template-columns: 1fr; }
             .signal-grid { grid-template-columns: 1fr; }
             table.data-table { font-size: 0.78rem; }
-            table.data-table th, table.data-table td { padding: 6px var(--space-3); }
+            table.data-table th, table.data-table td { padding: var(--sp-6) var(--space-3); }
         }
         @media (max-width: 480px) {
             

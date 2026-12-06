@@ -88,7 +88,7 @@
 <style>
         /* e-track-exempt: chart-data-colors 2 处 */
         /* === 仅本页特有样式（通用组件由 system.css 提供） === */
-        .breadcrumb .sep { margin: 0 6px; color: var(--line); }
+        .breadcrumb .sep { margin: 0 var(--sp-6); color: var(--line); }
         
         @media (max-width: 1024px) {
             
@@ -119,17 +119,17 @@
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.82rem;
             color: var(--text-secondary);
-            margin-bottom: 16px;
+            margin-bottom: var(--sp-16);
         }
         /* 项目介绍卡 */
         .project-intro {
             background: linear-gradient(135deg, var(--paper-warm) 0%, var(--paper-warm) 100%);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 22px 26px;
+            padding: var(--sp-22) var(--sp-26);
             margin-bottom: var(--space-5);
         }
         .project-intro h3 {
@@ -148,9 +148,9 @@
         .project-intro .intro-row {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-            gap: 10px 20px;
+            gap: var(--sp-10) var(--space-5);
             font-size: 0.88rem;
-            margin-top: 10px;
+            margin-top: var(--sp-10);
         }
         .project-intro .intro-field .k {
             color: var(--text-secondary);
@@ -165,15 +165,15 @@
         }
         .project-intro .intro-block {
             grid-column: 1 / -1;
-            margin-top: 6px;
+            margin-top: var(--sp-6);
         }
         /* 艺术宣言引用块 */
         .artistic-statement {
             background: linear-gradient(135deg, var(--dark) 0%, #3a2820 100%);
             color: var(--paper-warm);
             border-radius: var(--radius-md);
-            padding: var(--space-6) 28px;
-            margin: 18px 0;
+            padding: var(--space-6) var(--sp-28);
+            margin: var(--sp-18) 0;
             border-left: 4px solid var(--chart-3);
             position: relative;
         }
@@ -195,28 +195,28 @@
             font-family: "JetBrains Mono", monospace;
             margin-bottom: var(--space-3);
             position: relative;
-            padding-left: 36px;
+            padding-left: var(--sp-36);
         }
         .artistic-statement .text {
             font-size: 1.05rem;
             line-height: 1.8;
             font-style: italic;
-            padding-left: 36px;
+            padding-left: var(--sp-36);
             color: var(--paper-warm);
         }
         /* 设计规格表 */
         .spec-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-            gap: 12px;
-            margin: 18px 0;
+            gap: var(--space-4);
+            margin: var(--sp-18) 0;
         }
         .spec-item {
             background: var(--bg);
             border: 1px solid var(--line);
             border-left: 3px solid var(--accent-3);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
         }
         .spec-item .k {
             font-size: 0.72rem;
@@ -241,7 +241,7 @@
                补一层与渐变首色同值的实体底色：视觉零变化（渐变不透明·完全覆盖），量测基准回到真实深底。 */
             background-color: var(--dark);
             border-radius: var(--radius-md);
-            margin: 14px 0;
+            margin: var(--sp-14) 0;
         }
         .wave-tip {
             position: absolute;
@@ -250,7 +250,7 @@
             color: var(--ink);
             border: 1px solid var(--chart-3);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.82rem;
             max-width: 375px;
             box-shadow: var(--elev-3);
@@ -279,8 +279,8 @@
         .card-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 14px;
-            margin-top: 16px;
+            gap: var(--sp-14);
+            margin-top: var(--sp-16);
         }
         @media (max-width: 1024px) {
             .card-grid { grid-template-columns: repeat(3, 1fr); }
@@ -296,7 +296,7 @@
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 14px;
+            padding: var(--sp-14);
             transition: transform var(--dur-fast), box-shadow var(--dur-fast);
             border-top: 3px solid var(--accent-2);
             position: relative;
@@ -329,7 +329,7 @@
             font-size: 1rem;
             font-weight: 600;
             color: var(--ink);
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
         }
         .chant-card .ch-context {
             font-size: 0.78rem;
@@ -341,10 +341,10 @@
             font-family: "JetBrains Mono", monospace;
             font-size: 0.82rem;
             font-weight: 600;
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: var(--sp-6);
         }
         .chant-card .ch-amp-bar {
             display: inline-block;
@@ -355,7 +355,7 @@
         .chant-card .ch-emotion {
             font-size: 0.78rem;
             color: var(--accent-primary);
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
             font-style: italic;
         }
         .chant-card .ch-emotion .arrow {
@@ -367,7 +367,7 @@
             color: var(--text-secondary);
             font-style: italic;
             border-top: 1px dashed var(--line);
-            padding-top: 6px;
+            padding-top: var(--sp-6);
             line-height: 1.5;
         }
         /* 气味地点卡片 */
@@ -375,7 +375,7 @@
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 14px;
+            padding: var(--sp-14);
             transition: transform var(--dur-fast), box-shadow var(--dur-fast);
             border-left: 4px solid var(--accent);
             position: relative;
@@ -391,7 +391,7 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            gap: 6px;
+            gap: var(--sp-6);
             margin-bottom: var(--space-2);
         }
         .scent-card .sc-n {
@@ -431,12 +431,12 @@
             line-height: 1.5;
             background: var(--paper-warm);
             border-radius: var(--radius-md);
-            padding: 6px var(--space-3);
+            padding: var(--sp-6) var(--space-3);
         }
         .scent-card .sc-notes {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px;
+            gap: var(--space-2);
             margin-bottom: var(--space-3);
         }
         .scent-card .sc-notes .chip {
@@ -449,7 +449,7 @@
         }
         .scent-card .sc-intensity {
             font-size: 0.74rem;
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
             color: var(--text-secondary);
             font-family: "JetBrains Mono", monospace;
         }
@@ -461,7 +461,7 @@
             font-size: 0.76rem;
             color: var(--ink-soft);
             font-style: italic;
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
         }
         .scent-card .sc-desc {
             font-size: 0.78rem;
@@ -479,13 +479,13 @@
             font-size: 0.72rem;
             background: var(--bg);
             border-radius: var(--radius-md);
-            padding: 6px var(--space-3);
+            padding: var(--sp-6) var(--space-3);
             border: 1px dashed var(--line);
         }
         .scent-card .sc-formula .note-row {
             display: flex;
             justify-content: space-between;
-            gap: 6px;
+            gap: var(--sp-6);
         }
         .scent-card .sc-formula .note-label {
             color: var(--text-secondary);
@@ -500,14 +500,14 @@
         .category-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            margin: 16px 0 6px;
+            gap: var(--sp-10);
+            margin: var(--sp-16) 0 var(--sp-6);
             font-size: 0.84rem;
         }
         .category-row .cat-pill {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: var(--sp-6);
             padding: var(--space-2) var(--space-4);
             border-radius: var(--radius-pill);
             background: var(--bg);
@@ -528,7 +528,7 @@
             display: block;
             background: linear-gradient(180deg, var(--paper) 0%, var(--paper-warm) 100%);
             border-radius: var(--radius-md);
-            margin-top: 14px;
+            margin-top: var(--sp-14);
         }
         .scent-tip {
             position: absolute;
@@ -536,7 +536,7 @@
             background: var(--dark);
             color: var(--dark-text);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.82rem;
             max-width: 375px;
             box-shadow: var(--elev-3);
@@ -551,7 +551,7 @@
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 14px;
+            padding: var(--sp-14);
             transition: transform var(--dur-fast), box-shadow var(--dur-fast);
             border-top: 3px solid var(--accent-3);
             position: relative;
@@ -599,7 +599,7 @@
             color: var(--accent);
             background: var(--paper-warm);
             border-left: 2px solid var(--accent);
-            padding: 6px var(--space-3);
+            padding: var(--sp-6) var(--space-3);
             border-radius: 0 var(--radius-md) var(--radius-md) 0;
             line-height: 1.55;
             font-style: italic;
@@ -624,7 +624,7 @@
         .insight-box h4 {
             color: var(--accent-text);
             font-size: 1rem;
-            margin-bottom: 10px;
+            margin-bottom: var(--sp-10);
         }
         .insight-box ul {
             list-style: none;
@@ -645,17 +645,17 @@
         .sub-h {
             font-size: 1rem;
             color: var(--accent-primary);
-            margin: 18px 0 var(--space-3);
+            margin: var(--sp-18) 0 var(--space-3);
             letter-spacing: 0.05em;
             border-left: 3px solid var(--accent-2);
-            padding-left: 10px;
+            padding-left: var(--sp-10);
         }
         
         
         
         footer .gen-time {
             display: block;
-            margin-top: 6px;
+            margin-top: var(--sp-6);
             font-size: 0.78rem;
             color: var(--line);
             font-family: "JetBrains Mono", monospace;
@@ -665,15 +665,15 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px 18px;
-            margin-top: 14px;
+            gap: var(--space-3) var(--sp-18);
+            margin-top: var(--sp-14);
             font-size: 0.82rem;
             color: var(--ink-soft);
         }
         .legend .lg-item {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: var(--sp-6);
         }
         .legend .lg-dot {
             width: 12px; height: 12px; border-radius: 50%;

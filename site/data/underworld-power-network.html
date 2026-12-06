@@ -65,8 +65,8 @@
 }
 
 .data-status-badge {
-    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    margin: 12px 0 6px; padding: 8px 14px;
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-3);
+    margin: var(--space-4) 0 var(--sp-6); padding: var(--space-3) var(--sp-14);
     border: 1px solid var(--line); border-radius: var(--radius-pill);
     background: var(--paper); font-size: 13px;
 }
@@ -101,7 +101,7 @@
 header.hero .meta {
   color: var(--ink-soft);
   font-size: 0.85em;
-  margin-top: 10px;
+  margin-top: var(--sp-10);
   position: relative; z-index: 1;
 }
 
@@ -112,8 +112,8 @@ header.hero .meta {
 
 .definition {
   background: var(--paper);
-  padding: 14px 16px;
-  margin-bottom: 18px;
+  padding: var(--sp-14) var(--sp-16);
+  margin-bottom: var(--sp-18);
   border-left: 3px solid var(--accent-3);
   font-size: 0.92em;
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
@@ -125,8 +125,8 @@ header.hero .meta {
 /* KPI */
 
         /* W557: kpi-row 基类补齐（标记存在但基类规则缺失致统计条纵向裸排） */
-        .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 18px 0; }
-        .kpi-row .kpi-card { background: var(--paper-warm); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius-xl); padding: 14px 16px; }
+        .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--sp-14); margin: var(--sp-18) 0; }
+        .kpi-row .kpi-card { background: var(--paper-warm); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius-xl); padding: var(--sp-14) var(--sp-16); }
         .kpi-row .kpi-card .label { font-size: 0.78rem; color: var(--ink-soft); letter-spacing: 0.04em; }
         .kpi-row .kpi-card .value { font-size: 1.9rem; font-weight: 700; color: var(--accent); font-family: var(--font-mono, monospace); line-height: 1.15; }
         .kpi-row .kpi-card .desc { font-size: 0.8rem; color: var(--ink-soft); margin-top: var(--space-2); }
@@ -152,14 +152,14 @@ header.hero .meta {
 .role-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-top: 14px;
+  gap: var(--sp-14);
+  margin-top: var(--sp-14);
 }
 .role-card {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  padding: 16px 14px;
+  padding: var(--sp-16) var(--sp-14);
   border-top: 4px solid var(--accent);
   transition: transform var(--dur-base), box-shadow var(--dur-base);
   cursor: pointer;
@@ -191,7 +191,7 @@ header.hero .meta {
 .role-card .r-desc {
   font-size: 0.86em;
   color: var(--ink-soft);
-  margin-bottom: 6px;
+  margin-bottom: var(--sp-6);
 }
 .role-card .r-ex {
   font-size: 0.82em;
@@ -202,7 +202,7 @@ header.hero .meta {
 }
 
 /* Chart */
-.chart-block { margin: 18px 0; }
+.chart-block { margin: var(--sp-18) 0; }
 .chart-title {
   font-weight: 600;
   color: var(--ink);
@@ -225,12 +225,12 @@ header.hero .meta {
 .legend-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: var(--sp-14);
   margin-top: var(--space-4);
   justify-content: center;
   font-size: 0.84em;
 }
-.legend-item { display: flex; align-items: center; gap: 6px; color: var(--ink-soft); }
+.legend-item { display: flex; align-items: center; gap: var(--sp-6); color: var(--ink-soft); }
 .legend-swatch {
   width: 14px; height: 14px; border-radius: var(--radius-sm) ; display: inline-block;
 }
@@ -245,8 +245,8 @@ header.hero .meta {
 .insight-list li {
   counter-increment: insight;
   background: var(--paper);
-  margin: 10px 0;
-  padding: var(--space-4) 16px var(--space-4) var(--space-9);
+  margin: var(--sp-10) 0;
+  padding: var(--space-4) var(--sp-16) var(--space-4) var(--space-9);
   border-left: 3px solid var(--accent-2);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   position: relative;
@@ -268,7 +268,7 @@ header.hero .meta {
 /* Empty state */
 .empty-state {
   text-align: center;
-  padding: 30px;
+  padding: var(--sp-30);
   color: var(--ink-soft);
   font-style: italic;
 }
@@ -282,21 +282,21 @@ header.hero .meta {
 .dash-grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 18px;
-  margin-top: 14px;
+  gap: var(--sp-18);
+  margin-top: var(--sp-14);
 }
 .dash-panel {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  padding: 18px;
+  padding: var(--sp-18);
 }
 .dash-panel h4 {
   font-size: 1em;
   color: var(--accent-primary);
-  margin-bottom: 10px;
+  margin-bottom: var(--sp-10);
   border-bottom: 1px dashed var(--line);
-  padding-bottom: 6px;
+  padding-bottom: var(--sp-6);
 }
 
 /* Responsive */
@@ -314,7 +314,7 @@ header.hero .meta {
 
 footer code {
   background: var(--paper);
-  padding: 1px 6px;
+  padding: 1px var(--sp-6);
   border-radius: var(--radius-sm);
   font-family: "JetBrains Mono", "Consolas", monospace;
   color: var(--accent);

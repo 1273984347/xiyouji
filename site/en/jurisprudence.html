@@ -88,16 +88,16 @@
 <style>
         /* e-track-exempt: chart-data-colors 2 处 */
         /* === 仅本页特有样式（通用组件由 system.css 提供） === */
-        .breadcrumb .sep { color: var(--ink-soft); margin: 0 6px; }
+        .breadcrumb .sep { color: var(--ink-soft); margin: 0 var(--sp-6); }
         .breadcrumb .current { color: var(--ink-soft); }
         .notice {
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.82rem;
             color: var(--text-secondary);
-            margin-bottom: 16px;
+            margin-bottom: var(--sp-16);
         }
         
         
@@ -119,7 +119,7 @@
         .definition {
             background: var(--paper);
             border-left: 4px solid var(--accent-soft);
-            padding: var(--space-4) 16px;
+            padding: var(--space-4) var(--sp-16);
             margin-bottom: var(--space-5);
             border-radius: 0 var(--radius-md) var(--radius-md) 0;
             font-size: 0.92rem;
@@ -152,15 +152,15 @@
         .legend-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 10px;
+            gap: var(--sp-14);
+            margin-top: var(--sp-10);
             font-size: 0.84rem;
             justify-content: center;
         }
         .legend-item {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: var(--sp-6);
             color: var(--ink-soft);
         }
         .legend-swatch {
@@ -178,8 +178,8 @@
         h3.sub-h {
             font-size: 1.05rem;
             color: var(--ink);
-            margin: 18px 0 var(--space-3);
-            padding-left: 10px;
+            margin: var(--sp-18) 0 var(--space-3);
+            padding-left: var(--sp-10);
             border-left: 3px solid var(--accent);
         }
         h3.sub-h.alt-2 { border-left-color: var(--accent-2); }
@@ -194,7 +194,7 @@
         }
         table.data-table th,
         table.data-table td {
-            padding: 9px 10px;
+            padding: 9px var(--sp-10);
             text-align: left;
             border-bottom: 1px solid var(--line);
             vertical-align: top;
@@ -246,7 +246,7 @@
         }
         .insights-list li {
             counter-increment: insight;
-            padding: var(--space-4) 16px var(--space-4) var(--space-9);
+            padding: var(--space-4) var(--sp-16) var(--space-4) var(--space-9);
             position: relative;
             border-bottom: 1px dashed var(--line);
             font-size: 0.92rem;
@@ -267,15 +267,15 @@
         .disparity-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-            gap: 14px;
-            margin-top: 14px;
-            margin-bottom: 16px;
+            gap: var(--sp-14);
+            margin-top: var(--sp-14);
+            margin-bottom: var(--sp-16);
         }
         .disparity-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 14px 16px;
+            padding: var(--sp-14) var(--sp-16);
             border-left: 4px solid var(--accent);
         }
         .disparity-card.alt-2 { border-left-color: var(--accent-2); }
@@ -303,15 +303,15 @@
         .artifact-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
-            gap: 14px;
-            margin-top: 14px;
-            margin-bottom: 16px;
+            gap: var(--sp-14);
+            margin-top: var(--sp-14);
+            margin-bottom: var(--sp-16);
         }
         .artifact-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 14px 16px;
+            padding: var(--sp-14) var(--sp-16);
             border-top: 3px solid var(--accent);
         }
         .artifact-card.c-low { border-top-color: var(--accent); }
@@ -326,7 +326,7 @@
             font-size: 0.74rem;
             color: var(--ink-soft);
             font-family: "JetBrains Mono", "Consolas", monospace;
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
         }
         .artifact-card .ar-row {
             font-size: 0.82rem;
@@ -341,15 +341,15 @@
         .ptypes-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-            gap: 14px;
-            margin-top: 14px;
-            margin-bottom: 16px;
+            gap: var(--sp-14);
+            margin-top: var(--sp-14);
+            margin-bottom: var(--sp-16);
         }
         .ptype-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: var(--space-4) 14px;
+            padding: var(--space-4) var(--sp-14);
             border-left: 4px solid var(--accent-2);
         }
         .ptype-card.t1 { border-left-color: var(--accent); }
@@ -377,15 +377,15 @@
         .vuln-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-            gap: 14px;
-            margin-top: 14px;
-            margin-bottom: 16px;
+            gap: var(--sp-14);
+            margin-top: var(--sp-14);
+            margin-bottom: var(--sp-16);
         }
         .vuln-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: var(--space-4) 14px;
+            padding: var(--space-4) var(--sp-14);
             border-left: 4px solid var(--accent);
         }
         .vuln-card.v2 { border-left-color: var(--accent-3); }
@@ -415,15 +415,15 @@
         .map-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-            gap: 14px;
-            margin-top: 14px;
-            margin-bottom: 16px;
+            gap: var(--sp-14);
+            margin-top: var(--sp-14);
+            margin-bottom: var(--sp-16);
         }
         .map-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 14px 16px;
+            padding: var(--sp-14) var(--sp-16);
             border-left: 4px solid var(--accent-2);
         }
         .map-card.alt { border-left-color: var(--accent-4); }
@@ -444,7 +444,7 @@
         .map-card .map-title {
             font-size: 1rem;
             font-weight: 600;
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
         }
         .map-card .map-row {
             font-size: 0.85rem;
@@ -493,7 +493,7 @@
             font-family: "JetBrains Mono", "Consolas", monospace;
             background: var(--paper-warm);
             color: var(--text-secondary);
-            padding: 1px 6px;
+            padding: 1px var(--sp-6);
             border-radius: var(--radius-sm);
             font-size: 0.85em;
         }
@@ -501,7 +501,7 @@
             font-size: 0.92rem;
             line-height: 1.85;
             color: var(--ink);
-            margin-bottom: 18px;
+            margin-bottom: var(--sp-18);
         }
         .narrative strong { color: var(--ink); font-weight: 600; }
         @media (max-width: 768px) {
@@ -510,7 +510,7 @@
             
             
             table.data-table { font-size: 0.76rem; }
-            table.data-table th, table.data-table td { padding: 6px var(--space-3); }
+            table.data-table th, table.data-table td { padding: var(--sp-6) var(--space-3); }
         }
         @media (max-width: 480px) {
             

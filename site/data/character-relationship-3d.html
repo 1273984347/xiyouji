@@ -67,8 +67,8 @@
 }
 
 .data-status-badge {
-    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    margin: 12px 0 6px; padding: 8px 14px;
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-3);
+    margin: var(--space-4) 0 var(--sp-6); padding: var(--space-3) var(--sp-14);
     border: 1px solid var(--line); border-radius: var(--radius-pill);
     background: var(--paper); font-size: 13px;
 }
@@ -119,12 +119,12 @@
         #three-container { width: 100%; height: 600px; background: radial-gradient(circle at center, var(--accent-2) 0%, #1a2530 100%); border-radius: var(--radius-md) ; position: relative; overflow: hidden; cursor: grab; }
         #three-container:active { cursor: grabbing; }
         .controls-hint { position: absolute; top: 12px; left: 12px; background: rgba(0, 0, 0, 0.6); color: var(--paper-warm); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md) ; font-size: 0.78rem; line-height: 1.6; pointer-events: none; }
-        .info-panel { position: absolute; top: 12px; right: 12px; background: rgba(255, 255, 255, 0.95); color: var(--accent-primary); padding: 16px var(--space-5); border-radius: var(--radius-md) ; font-size: 0.85rem; line-height: 1.7; box-shadow: var(--elev-3); max-width: 375px; display: none; }
+        .info-panel { position: absolute; top: 12px; right: 12px; background: rgba(255, 255, 255, 0.95); color: var(--accent-primary); padding: var(--sp-16) var(--space-5); border-radius: var(--radius-md) ; font-size: 0.85rem; line-height: 1.7; box-shadow: var(--elev-3); max-width: 375px; display: none; }
         .info-panel h3 { color: var(--text-secondary); margin-bottom: var(--space-3); font-size: 1.0rem; }
         .info-panel .meta { color: var(--ink-soft); font-size: 0.78rem; margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); }
         .info-panel .close { position: absolute; top: 6px; right: 10px; cursor: pointer; color: var(--ink-soft); font-size: 1.1rem; }
-        .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: var(--space-4); font-size: 0.82rem; justify-content: center; }
-        .legend-item { display: flex; align-items: center; gap: 6px; color: var(--accent-primary); }
+        .legend { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--sp-18); margin-top: var(--space-4); font-size: 0.82rem; justify-content: center; }
+        .legend-item { display: flex; align-items: center; gap: var(--sp-6); color: var(--accent-primary); }
         .legend-swatch { width: 14px; height: 14px; border-radius: 50% ; display: inline-block; }
         /* 深度读法说明（W1343：z 轴承载阵营层级·非几何副产品） */
         .depth-hint { margin-top: var(--space-3); font-size: 0.8rem; line-height: 1.8; color: var(--ink-soft); text-align: center; }

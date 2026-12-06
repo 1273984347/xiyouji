@@ -65,8 +65,8 @@
 }
 
 .data-status-badge {
-    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    margin: 12px 0 6px; padding: 8px 14px;
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-3);
+    margin: var(--space-4) 0 var(--sp-6); padding: var(--space-3) var(--sp-14);
     border: 1px solid var(--line); border-radius: var(--radius-pill);
     background: var(--paper); font-size: 13px;
 }
@@ -122,7 +122,7 @@
         .chart-row {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-            gap: 24px;
+            gap: var(--space-6);
             align-items: start;
         }
         .chart-block {
@@ -142,14 +142,14 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px 16px;
+            gap: var(--space-3) var(--sp-16);
             margin-top: var(--space-4);
             font-size: 0.82rem;
         }
         .legend-item {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: var(--sp-6);
         }
         .legend-swatch {
             width: 12px;
@@ -161,7 +161,7 @@
             border-left: 4px solid var(--accent);
             padding: var(--space-5) var(--space-6);
             border-radius: var(--radius-md);
-            margin-top: 16px;
+            margin-top: var(--sp-16);
         }
         .insight-box h4 {
             color: var(--accent);
@@ -173,7 +173,7 @@
             padding-left: 0;
         }
         .insight-box li {
-            padding: 6px 0;
+            padding: var(--sp-6) 0;
             border-bottom: 1px dashed var(--line);
             font-size: 0.92rem;
         }
@@ -186,10 +186,10 @@
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.82rem;
             color: var(--text-secondary);
-            margin-bottom: 16px;
+            margin-bottom: var(--sp-16);
         }
         .notice code {
             font-family: "JetBrains Mono", monospace;
@@ -250,13 +250,13 @@
         .evo-path-row {
             display: grid;
             grid-template-columns: 180px 1fr;
-            gap: 20px;
-            padding: 14px 0;
+            gap: var(--space-5);
+            padding: var(--sp-14) 0;
             border-bottom: 1px dashed var(--line);
             align-items: start;
         }
         @media (max-width: 640px) {
-            .evo-path-row { grid-template-columns: 1fr; gap: 8px; }
+            .evo-path-row { grid-template-columns: 1fr; gap: var(--space-3); }
             .evo-key { grid-column: 1; }
         }
         .evo-path-row:last-child { border-bottom: none; }
@@ -277,7 +277,7 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 6px 8px;
+            gap: var(--sp-6) var(--space-3);
             min-width: 0;
         }
         .evo-step {
@@ -313,10 +313,10 @@
         }
         .evo-key {
             grid-column: 2;
-            margin-top: 6px;
+            margin-top: var(--sp-6);
             font-size: 0.82rem;
             color: var(--ink-soft);
-            padding: 6px 10px;
+            padding: var(--sp-6) var(--sp-10);
             background: var(--bg);
             border-left: 3px solid var(--accent-2);
             border-radius: 0 var(--radius-md) var(--radius-md) 0;
@@ -334,7 +334,7 @@
         }
         .author-table th, .author-table td {
             border: 1px solid var(--line);
-            padding: var(--space-4) 14px;
+            padding: var(--space-4) var(--sp-14);
             vertical-align: top;
             text-align: left;
         }
@@ -402,7 +402,7 @@
             margin: 0;
         }
         .author-table td.evidence li {
-            padding: var(--space-1) 0 var(--space-1) 14px;
+            padding: var(--space-1) 0 var(--space-1) var(--sp-14);
             position: relative;
         }
         .author-table td.evidence.for li::before {
@@ -427,13 +427,13 @@
         .quotes-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-            gap: 16px;
-            margin-top: 28px;
+            gap: var(--sp-16);
+            margin-top: var(--sp-28);
         }
         .quote-card {
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 16px 18px;
+            padding: var(--sp-16) var(--sp-18);
             background: linear-gradient(180deg, var(--paper-warm) 0%, var(--paper) 100%);
             border-top: 3px solid var(--accent);
         }
@@ -441,7 +441,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 10px;
+            margin-bottom: var(--sp-10);
             padding-bottom: var(--space-3);
             border-bottom: 1px dashed var(--line);
         }
@@ -458,7 +458,7 @@
         .quote-card .qc-feature {
             font-size: 0.78rem;
             color: var(--text-secondary);
-            margin-bottom: 10px;
+            margin-bottom: var(--sp-10);
             font-style: italic;
         }
         .quote-card ul {
@@ -467,7 +467,7 @@
             margin: 0;
         }
         .quote-card li {
-            padding: var(--space-2) 0 var(--space-2) 18px;
+            padding: var(--space-2) 0 var(--space-2) var(--sp-18);
             position: relative;
             font-size: 0.88rem;
             color: var(--ink);

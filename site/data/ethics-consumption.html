@@ -65,8 +65,8 @@
 }
 
 .data-status-badge {
-    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    margin: 12px 0 6px; padding: 8px 14px;
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-3);
+    margin: var(--space-4) 0 var(--sp-6); padding: var(--space-3) var(--sp-14);
     border: 1px solid var(--line); border-radius: var(--radius-pill);
     background: var(--paper); font-size: 13px;
 }
@@ -97,15 +97,15 @@
 <style>
         /* e-track-exempt: chart-data-colors 4 处 */
         /* === 仅本页特有样式（通用组件由 system.css 提供） === */
-        .breadcrumb .sep { margin: 0 6px; color: var(--line); }
+        .breadcrumb .sep { margin: 0 var(--sp-6); color: var(--line); }
         .notice {
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.82rem;
             color: var(--text-secondary);
-            margin-bottom: 16px;
+            margin-bottom: var(--sp-16);
         }
         .notice code { font-family: "JetBrains Mono", monospace; color: var(--accent); }
         
@@ -125,7 +125,7 @@
         .sub-h {
             font-size: 1rem;
             color: var(--accent-primary);
-            margin: 18px 0 10px;
+            margin: var(--sp-18) 0 var(--sp-10);
             letter-spacing: 0.05em;
             padding-left: var(--space-3);
             border-left: 3px solid var(--accent-2);
@@ -135,21 +135,21 @@
             background: linear-gradient(135deg, var(--paper-warm) 0%, var(--paper-warm) 100%);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 18px 22px;
-            margin-bottom: 16px;
+            padding: var(--sp-18) var(--sp-22);
+            margin-bottom: var(--sp-16);
         }
-        .org-card h3 { color: var(--accent-text); font-size: 1.15rem; margin-bottom: 6px; }
+        .org-card h3 { color: var(--accent-text); font-size: 1.15rem; margin-bottom: var(--sp-6); }
         .org-card .org-meta {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-            gap: 6px 24px;
+            gap: var(--sp-6) var(--space-6);
             font-size: 0.88rem;
             margin-top: var(--space-3);
         }
         .org-card .field { color: var(--ink-soft); }
         .org-card .field strong { color: var(--ink); }
         .org-card .mission {
-            margin-top: 10px;
+            margin-top: var(--sp-10);
             padding: var(--space-3) var(--space-4);
             background: var(--paper);
             border-left: 3px solid var(--accent);
@@ -161,14 +161,14 @@
         .stat-row {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-            gap: 12px;
+            gap: var(--space-4);
             margin-bottom: var(--space-5);
         }
         .stat-card {
             background: var(--bg);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: var(--space-4) 14px;
+            padding: var(--space-4) var(--sp-14);
             text-align: center;
         }
         .stat-card .k {
@@ -193,7 +193,7 @@
         .finding-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 14px;
+            gap: var(--sp-14);
             margin-bottom: var(--space-6);
         }
         .finding-card {
@@ -201,7 +201,7 @@
             border: 1px solid var(--line);
             border-left: 4px solid var(--accent);
             border-radius: var(--radius-md);
-            padding: 14px 18px;
+            padding: var(--sp-14) var(--sp-18);
             transition: transform var(--dur-fast), box-shadow var(--dur-fast);
         }
         .finding-card:hover {
@@ -212,8 +212,8 @@
             display: flex;
             align-items: baseline;
             justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 6px;
+            gap: var(--space-4);
+            margin-bottom: var(--sp-6);
             flex-wrap: wrap;
         }
         .finding-head .fid {
@@ -230,7 +230,7 @@
         }
         .sev-badge {
             display: inline-block;
-            padding: var(--space-1) 10px;
+            padding: var(--space-1) var(--sp-10);
             border-radius: var(--radius-lg);
             font-size: 0.72rem;
             font-weight: 600;
@@ -246,7 +246,7 @@
             line-height: 1.65;
             margin-bottom: var(--space-3);
         }
-        .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+        .chips { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-bottom: var(--sp-6); }
         .chip {
             display: inline-block;
             padding: var(--space-1) var(--space-3);
@@ -265,14 +265,14 @@
         .case-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-            gap: 14px;
+            gap: var(--sp-14);
             margin-bottom: var(--space-6);
         }
         .case-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 14px 16px;
+            padding: var(--sp-14) var(--sp-16);
             border-top: 3px solid var(--accent-2);
             transition: transform var(--dur-fast), box-shadow var(--dur-fast);
         }
@@ -285,7 +285,7 @@
             justify-content: space-between;
             align-items: baseline;
             margin-bottom: var(--space-2);
-            gap: 8px;
+            gap: var(--space-3);
         }
         .case-id {
             font-family: "JetBrains Mono", monospace;
@@ -305,7 +305,7 @@
         }
         .case-row {
             font-size: 0.84rem;
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
             line-height: 1.6;
         }
         .case-row .lbl {
@@ -316,9 +316,9 @@
         .case-resolution {
             background: var(--bg);
             border-left: 2px solid var(--accent-soft);
-            padding: 6px 10px;
+            padding: var(--sp-6) var(--sp-10);
             font-size: 0.82rem;
-            margin: 6px 0;
+            margin: var(--sp-6) 0;
             border-radius: 0 var(--radius-md) var(--radius-md) 0
         }
         .case-outcome {
@@ -326,8 +326,8 @@
             color: var(--accent);
             font-style: italic;
             border-top: 1px dashed var(--line);
-            padding-top: 6px;
-            margin-top: 6px;
+            padding-top: var(--sp-6);
+            margin-top: var(--sp-6);
         }
         /* recommendations */
         .rec-list {
@@ -338,7 +338,7 @@
         .rec-list li {
             counter-increment: rec;
             position: relative;
-            padding: 10px var(--space-4) 10px 44px;
+            padding: var(--sp-10) var(--space-4) var(--sp-10) var(--sp-44);
             margin-bottom: var(--space-3);
             background: var(--bg);
             border-left: 3px solid var(--accent-4);
@@ -361,13 +361,13 @@
         .food-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-            gap: 14px;
+            gap: var(--sp-14);
         }
         .food-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 14px 16px;
+            padding: var(--sp-14) var(--sp-16);
             position: relative;
             transition: transform var(--dur-fast), box-shadow var(--dur-fast);
         }
@@ -385,8 +385,8 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 6px;
-            gap: 8px;
+            margin-bottom: var(--sp-6);
+            gap: var(--space-3);
         }
         .food-loc {
             font-size: 1.02rem;
@@ -433,7 +433,7 @@
             font-style: italic;
             background: var(--bg);
             border-left: 3px solid var(--accent-soft);
-            padding: var(--space-3) 10px;
+            padding: var(--space-3) var(--sp-10);
             border-radius: 0 var(--radius-md) var(--radius-md) 0;
             line-height: 1.6;
             margin-bottom: var(--space-3);
@@ -441,7 +441,7 @@
         .food-meta {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: var(--space-3);
             font-size: 0.76rem;
             color: var(--ink-soft);
             align-items: center;
@@ -463,7 +463,7 @@
             border-radius: var(--radius-lg);
             font-size: 0.72rem;
             font-weight: 600;
-            margin-left: 6px;
+            margin-left: var(--sp-6);
         }
         .best-tag {
             display: inline-block;
@@ -473,7 +473,7 @@
             border-radius: var(--radius-lg);
             font-size: 0.72rem;
             font-weight: 600;
-            margin-left: 6px;
+            margin-left: var(--sp-6);
         }
         /* D3 图表 */
         .chart-wrap {
@@ -506,8 +506,8 @@
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-lg);
-            padding: var(--space-5) 22px;
-            margin-bottom: 18px;
+            padding: var(--space-5) var(--sp-22);
+            margin-bottom: var(--sp-18);
             box-shadow: var(--shadow);
             transition: transform var(--dur-fast), box-shadow var(--dur-fast);
             position: relative;
@@ -529,7 +529,7 @@
             background: var(--accent-3);
             color: var(--paper);
             font-size: 0.7rem;
-            padding: 3px 36px;
+            padding: 3px var(--sp-36);
             transform: rotate(35deg);
             font-family: "JetBrains Mono", monospace;
             letter-spacing: 0.05em;
@@ -538,8 +538,8 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            gap: 12px;
-            padding-bottom: 10px;
+            gap: var(--space-4);
+            padding-bottom: var(--sp-10);
             border-bottom: 2px solid var(--accent);
             margin-bottom: var(--space-4);
             flex-wrap: wrap;
@@ -561,14 +561,14 @@
         .ipo-mgmt {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-            gap: 8px;
+            gap: var(--space-3);
             margin-bottom: var(--space-4);
         }
         .ipo-mgmt .mi {
             background: var(--bg);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 6px 10px;
+            padding: var(--sp-6) var(--sp-10);
             font-size: 0.82rem;
         }
         .ipo-mgmt .mi .role {
@@ -578,7 +578,7 @@
             letter-spacing: 0.05em;
         }
         .ipo-mgmt .mi .name { color: var(--ink); font-weight: 600; }
-        .ipo-biz { font-size: 0.88rem; margin-bottom: 10px; line-height: 1.65; }
+        .ipo-biz { font-size: 0.88rem; margin-bottom: var(--sp-10); line-height: 1.65; }
         .ipo-biz .lbl { color: var(--text-secondary); font-weight: 600; margin-right: var(--space-2); }
         .ipo-market {
             background: var(--dark);
@@ -589,11 +589,11 @@
             margin-bottom: var(--space-4);
             font-family: "JetBrains Mono", monospace;
         }
-        .ipo-market .lbl { color: var(--text-primary); margin-right: 6px; }
+        .ipo-market .lbl { color: var(--text-primary); margin-right: var(--sp-6); }
         .fin-row {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
+            gap: var(--space-3);
             margin-bottom: var(--space-4);
         }
         @media (max-width: 640px) { .fin-row { grid-template-columns: repeat(2, 1fr); } }
@@ -601,7 +601,7 @@
             background: var(--bg);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: var(--space-3) 10px;
+            padding: var(--space-3) var(--sp-10);
             text-align: center;
         }
         .fin-cell .k {
@@ -621,20 +621,20 @@
         .ipo-sub-h {
             font-size: 0.82rem;
             color: var(--accent-primary);
-            margin: 10px 0 6px;
+            margin: var(--sp-10) 0 var(--sp-6);
             font-weight: 600;
             letter-spacing: 0.05em;
         }
         .ipo-outcome {
             background: linear-gradient(135deg, #C0392B 0%, #8c2820 100%);
             color: var(--paper);
-            padding: var(--space-4) 16px;
+            padding: var(--space-4) var(--sp-16);
             border-radius: var(--radius-md);
-            margin: 14px 0 10px;
+            margin: var(--sp-14) 0 var(--sp-10);
             border: 2px solid var(--accent);
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: var(--space-4);
         }
         .ipo-outcome .failed-stamp {
             font-family: "JetBrains Mono", monospace;
@@ -672,7 +672,7 @@
         .warn-item {
             font-size: 0.84rem;
             color: var(--ink);
-            padding: 3px 0 3px 22px;
+            padding: 3px 0 3px var(--sp-22);
             position: relative;
             line-height: 1.55;
         }
@@ -690,7 +690,7 @@
         }
         .use-list li {
             counter-increment: use;
-            padding: var(--space-2) 0 var(--space-2) 28px;
+            padding: var(--space-2) 0 var(--space-2) var(--sp-28);
             position: relative;
             font-size: 0.84rem;
             line-height: 1.55;
@@ -720,7 +720,7 @@
             border-radius: var(--radius-md);
             margin-top: var(--space-3);
         }
-        .insight-box h4 { color: var(--accent-text); font-size: 1rem; margin-bottom: 10px; }
+        .insight-box h4 { color: var(--accent-text); font-size: 1rem; margin-bottom: var(--sp-10); }
         .insight-box ul { list-style: none; padding-left: 0; }
         .insight-box li {
             padding: var(--space-3) 0;
@@ -733,14 +733,14 @@
 
         /* W1286：图表内容完备度 C4——评分等级图例（色值与脚本 ratingColor() 的五档一一对应） */
         .chart-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-3); font-size: 0.8rem; color: var(--ink-soft); }
-        .legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .legend-item { display: inline-flex; align-items: center; gap: var(--sp-6); white-space: nowrap; }
         .legend-swatch { width: 12px; height: 12px; border-radius: var(--radius-sm); border: 1px solid var(--line); flex: none; }
         
         
         
         footer .gen-time {
             display: block;
-            margin-top: 6px;
+            margin-top: var(--sp-6);
             font-size: 0.78rem;
             color: var(--line);
             font-family: "JetBrains Mono", monospace;

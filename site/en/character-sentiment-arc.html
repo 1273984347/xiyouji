@@ -88,16 +88,16 @@
 <style>
         /* e-track-exempt: chart-data-colors 2 处 */
         /* === 仅本页特有样式（通用组件由 system.css 提供） === */
-        .breadcrumb .sep { color: var(--ink-soft); margin: 0 6px; }
+        .breadcrumb .sep { color: var(--ink-soft); margin: 0 var(--sp-6); }
         .breadcrumb .current { color: var(--ink-soft); }
         .notice {
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.82rem;
             color: var(--text-secondary);
-            margin-bottom: 16px;
+            margin-bottom: var(--sp-16);
         }
         
         
@@ -117,13 +117,13 @@
         .definition {
             background: #fbf6ed;
             border-left: 3px solid var(--accent-soft);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.88rem;
             color: var(--ink);
-            margin-bottom: 18px;
+            margin-bottom: var(--sp-18);
             border-radius: 0 var(--radius-md) var(--radius-md) 0
         }
-        .chart-block { margin-top: 14px; }
+        .chart-block { margin-top: var(--sp-14); }
         .chart-title {
             font-size: 1rem;
             font-weight: 600;
@@ -144,7 +144,7 @@
         .legend-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 16px;
+            gap: var(--sp-16);
             justify-content: center;
             margin-top: var(--space-4);
             font-size: 0.82rem;
@@ -153,7 +153,7 @@
         .legend-item {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: var(--sp-6);
         }
         .legend-swatch {
             display: inline-block;
@@ -166,7 +166,7 @@
             line-height: 1.9;
         }
         .insights-list li {
-            margin-bottom: 10px;
+            margin-bottom: var(--sp-10);
             font-size: 0.92rem;
         }
         .insights-list li strong { color: var(--accent-text); }
@@ -179,7 +179,7 @@
             font-size: 0.78rem;
             color: var(--ink-soft);
             margin-right: var(--space-3);
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
         }
         .footer .source-list { margin-top: var(--space-3); font-size: 0.78rem; }
         .arc-tooltip {

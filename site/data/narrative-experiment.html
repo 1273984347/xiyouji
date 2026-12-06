@@ -66,8 +66,8 @@
   html[data-theme="dark"] svg [fill="#3A473A"], html[data-theme="dark"] svg [fill="#3A473A"] {  fill: #bb9070; }
 
 .data-status-badge {
-    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    margin: 12px 0 6px; padding: 8px 14px;
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-3);
+    margin: var(--space-4) 0 var(--sp-6); padding: var(--space-3) var(--sp-14);
     border: 1px solid var(--line); border-radius: var(--radius-pill);
     background: var(--paper); font-size: 13px;
 }
@@ -98,19 +98,19 @@
 <style>
         /* e-track-exempt: chart-data-colors 8 处 */
         /* === 仅本页特有样式（通用组件由 system.css 提供） === */
-        .breadcrumb .sep { margin: 0 6px; color: var(--line); }
+        .breadcrumb .sep { margin: 0 var(--sp-6); color: var(--line); }
         .notice {
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.82rem;
             color: var(--text-secondary);
-            margin-bottom: 16px;
+            margin-bottom: var(--sp-16);
         }
         .notice code {
             background: var(--paper-warm);
-            padding: 1px 6px;
+            padding: 1px var(--sp-6);
             border-radius: var(--radius-sm);
             font-family: "JetBrains Mono", monospace;
             font-size: 0.78rem;
@@ -134,21 +134,21 @@
         .section-h3 {
             font-size: 1rem;
             color: var(--accent-primary);
-            margin: 18px 0 10px;
+            margin: var(--sp-18) 0 var(--sp-10);
             letter-spacing: 0.05em;
         }
         /* meta grid */
         .meta-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-            gap: 12px;
+            gap: var(--space-4);
             margin-bottom: var(--space-5);
         }
         .meta-item {
             background: var(--bg);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
         }
         .meta-item .k {
             font-size: 0.74rem;
@@ -166,9 +166,9 @@
         .highlight-block {
             background: linear-gradient(135deg, var(--paper-warm) 0%, var(--paper-warm) 100%);
             border-left: 4px solid var(--accent);
-            padding: 14px 18px;
+            padding: var(--sp-14) var(--sp-18);
             border-radius: var(--radius-md);
-            margin-bottom: 14px;
+            margin-bottom: var(--sp-14);
             font-size: 0.94rem;
             line-height: 1.75;
             color: var(--ink);
@@ -185,25 +185,25 @@
         .quote-block {
             background: var(--bg);
             border-left: 4px solid var(--accent-2);
-            padding: var(--space-4) 18px;
+            padding: var(--space-4) var(--sp-18);
             border-radius: 0 var(--radius-md) var(--radius-md) 0;
             font-size: 0.92rem;
             color: var(--ink-soft);
             font-style: italic;
-            margin-bottom: 14px;
+            margin-bottom: var(--sp-14);
         }
         /* player cards */
         .player-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-            gap: 16px;
+            gap: var(--sp-16);
             margin-top: var(--space-4);
         }
         .player-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 18px;
+            padding: var(--sp-18);
             position: relative;
             overflow: hidden;
             transition: transform var(--dur-base), box-shadow var(--dur-base);
@@ -216,8 +216,8 @@
         .player-card .pc-head {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 10px;
+            gap: var(--space-4);
+            margin-bottom: var(--sp-10);
         }
         .player-card .pc-avatar {
             font-size: 2.4rem;
@@ -248,7 +248,7 @@
         }
         .player-card .pc-row {
             font-size: 0.84rem;
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
             line-height: 1.65;
         }
         .player-card .pc-row .pk {
@@ -271,13 +271,13 @@
         .hardship-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
-            gap: 14px;
+            gap: var(--sp-14);
         }
         .hardship-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 14px;
+            padding: var(--sp-14);
             position: relative;
             transition: transform var(--dur-base), box-shadow var(--dur-base);
             border-left: 4px solid var(--accent);
@@ -308,8 +308,8 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            margin-bottom: 6px;
-            gap: 6px;
+            margin-bottom: var(--sp-6);
+            gap: var(--sp-6);
         }
         .hardship-card .hc-name {
             font-size: 1rem;
@@ -327,13 +327,13 @@
         .hardship-card .hc-stats {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 6px;
+            gap: var(--sp-6);
             margin: var(--space-3) 0;
         }
         .hardship-card .hc-stat {
             background: var(--bg);
             border-radius: var(--radius-md);
-            padding: 6px var(--space-3);
+            padding: var(--sp-6) var(--space-3);
         }
         .hardship-card .hc-stat .sk {
             font-size: 0.7rem;
@@ -372,7 +372,7 @@
         .egg-item {
             background: var(--bg);
             border-left: 4px solid var(--accent-3);
-            padding: var(--space-4) 16px var(--space-4) var(--space-9);
+            padding: var(--space-4) var(--sp-16) var(--space-4) var(--space-9);
             border-radius: 0 var(--radius-md) var(--radius-md) 0;
             margin-bottom: var(--space-4);
             position: relative;
@@ -393,24 +393,24 @@
         .egg-item .egg-title {
             font-weight: 600;
             color: var(--text-secondary);
-            margin-right: 6px;
+            margin-right: var(--sp-6);
         }
         /* scoring cards */
         .scoring-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-            gap: 14px;
+            gap: var(--sp-14);
         }
         .score-card {
             background: linear-gradient(135deg, var(--paper-warm) 0%, var(--paper) 100%);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 16px;
+            padding: var(--sp-16);
             text-align: center;
             transition: transform var(--dur-base);
         }
         .score-card:hover { transform: translateY(-3px); }
-        .score-card .sc-icon { font-size: 1.8rem; margin-bottom: 6px; }
+        .score-card .sc-icon { font-size: 1.8rem; margin-bottom: var(--sp-6); }
         .score-card .sc-name {
             font-size: 1rem;
             font-weight: 600;
@@ -429,14 +429,14 @@
         .group-header {
             display: flex;
             align-items: baseline;
-            gap: 12px;
+            gap: var(--space-4);
             padding-bottom: var(--space-3);
             border-bottom: 2px solid var(--line);
-            margin-bottom: 14px;
+            margin-bottom: var(--sp-14);
         }
         .group-header .gh-tag {
             display: inline-block;
-            padding: 3px 10px;
+            padding: 3px var(--sp-10);
             border-radius: var(--radius-lg);
             color: var(--paper);
             font-size: 0.74rem;
@@ -455,7 +455,7 @@
         }
         .narrative-grid {
             display: grid;
-            gap: 12px;
+            gap: var(--space-4);
         }
         .narrative-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
         .narrative-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
@@ -493,7 +493,7 @@
             font-size: 1rem;
             font-weight: 600;
             color: var(--ink);
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
             line-height: 1.3;
         }
         .narr-card .nc-desc {
@@ -513,13 +513,13 @@
         .story-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
-            gap: 16px;
+            gap: var(--sp-16);
         }
         .story-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 16px;
+            padding: var(--sp-16);
             border-left: 5px solid var(--accent);
             transition: transform var(--dur-base), box-shadow var(--dur-base);
         }
@@ -530,8 +530,8 @@
         .story-card .sc-cards {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 10px;
+            gap: var(--sp-6);
+            margin-bottom: var(--sp-10);
         }
         .story-card .sc-chip {
             font-size: 0.74rem;
@@ -545,18 +545,18 @@
         .story-card .sc-opening {
             background: var(--bg);
             border-left: 3px solid var(--accent);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.95rem;
             font-style: italic;
             color: var(--ink);
             border-radius: 0 var(--radius-md) var(--radius-md) 0;
-            margin-bottom: 10px;
+            margin-bottom: var(--sp-10);
             line-height: 1.7;
         }
         .story-card .sc-row {
             font-size: 0.84rem;
             color: var(--ink-soft);
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
             line-height: 1.65;
         }
         .story-card .sc-row .lab {
@@ -571,11 +571,11 @@
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 6px 10px;
+            padding: var(--sp-6) var(--sp-10);
             font-size: 0.84rem;
             color: var(--accent);
             font-weight: 600;
-            margin: 6px 0;
+            margin: var(--sp-6) 0;
         }
         .story-card .sc-resonance {
             background: var(--bg);
@@ -594,7 +594,7 @@
             font-size: 0.72rem;
             font-weight: 600;
             color: var(--paper);
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
             letter-spacing: 0.05em;
         }
         /* generator */
@@ -602,15 +602,15 @@
             background: linear-gradient(135deg, var(--dark) 0%, #3a2820 50%, #5a3828 100%);
             color: var(--paper-warm);
             border-radius: var(--radius-md);
-            padding: 22px;
+            padding: var(--sp-22);
             text-align: center;
-            margin-bottom: 18px;
+            margin-bottom: var(--sp-18);
         }
         .gen-hero .gen-name {
             font-size: 1.1rem;
             color: var(--accent-soft);
             letter-spacing: 0.1em;
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
         }
         .gen-hero .gen-total {
             font-family: "JetBrains Mono", monospace;
@@ -631,15 +631,15 @@
         .gen-categories {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-            gap: 12px;
-            margin-bottom: 18px;
+            gap: var(--space-4);
+            margin-bottom: var(--sp-18);
         }
         .gen-cat {
             background: var(--bg);
             border: 1px solid var(--line);
             border-left: 4px solid var(--accent);
             border-radius: var(--radius-md);
-            padding: var(--space-4) 14px;
+            padding: var(--space-4) var(--sp-14);
         }
         .gen-cat .gc-name {
             font-size: 0.95rem;
@@ -660,7 +660,7 @@
         }
         .gen-rules li {
             counter-increment: rule;
-            padding: var(--space-3) 0 var(--space-3) 36px;
+            padding: var(--space-3) 0 var(--space-3) var(--sp-36);
             position: relative;
             border-bottom: 1px dashed var(--line);
             font-size: 0.88rem;
@@ -677,27 +677,27 @@
             color: var(--accent);
             font-weight: 700;
             background: var(--paper-warm);
-            padding: var(--space-1) 6px;
+            padding: var(--space-1) var(--sp-6);
             border-radius: var(--radius-md)
         }
         .gen-features {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-            gap: 12px;
+            gap: var(--space-4);
             margin-top: var(--space-4);
         }
         .gen-feat {
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.86rem;
         }
         .gen-feat .gf-num {
             font-family: "JetBrains Mono", monospace;
             color: var(--accent);
             font-weight: 700;
-            margin-right: 6px;
+            margin-right: var(--sp-6);
         }
         /* combo viz */
         #combo-svg {
@@ -723,14 +723,14 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px 18px;
-            margin-top: 14px;
+            gap: var(--space-3) var(--sp-18);
+            margin-top: var(--sp-14);
             font-size: 0.82rem;
         }
         .combo-legend .lg-item {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: var(--sp-6);
         }
         .combo-legend .lg-dot {
             width: 12px; height: 12px; border-radius: 50%;
@@ -747,7 +747,7 @@
         .insight-box h4 {
             color: var(--accent-text);
             font-size: 1rem;
-            margin-bottom: 10px;
+            margin-bottom: var(--sp-10);
         }
         .insight-box ul {
             list-style: none;
@@ -769,7 +769,7 @@
         
         footer .gen-time {
             display: block;
-            margin-top: 6px;
+            margin-top: var(--sp-6);
             font-size: 0.78rem;
             color: var(--line);
             font-family: "JetBrains Mono", monospace;

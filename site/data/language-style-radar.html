@@ -65,8 +65,8 @@
 }
 
 .data-status-badge {
-    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    margin: 12px 0 6px; padding: 8px 14px;
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-3);
+    margin: var(--space-4) 0 var(--sp-6); padding: var(--space-3) var(--sp-14);
     border: 1px solid var(--line); border-radius: var(--radius-pill);
     background: var(--paper); font-size: 13px;
 }
@@ -117,19 +117,19 @@
         .chart-block h3 {
             font-size: 0.95rem;
             color: var(--accent);
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
             letter-spacing: 0.08em;
         }
         .chart-block svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
         .legend {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px 18px;
+            gap: var(--space-3) var(--sp-18);
             margin-top: var(--space-4);
             font-size: 0.82rem;
             justify-content: center;
         }
-        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-item { display: flex; align-items: center; gap: var(--sp-6); }
         .legend-swatch {
             width: 14px; height: 14px; border-radius: 50% ; display: inline-block;
         }

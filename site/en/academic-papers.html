@@ -129,7 +129,7 @@
         .lang-switch a {
             color: var(--text-primary);
             text-decoration: none;
-            padding: var(--space-2) 10px;
+            padding: var(--space-2) var(--sp-10);
             border: 1px solid color-mix(in srgb, var(--dark-text) 35%, transparent);
             border-radius: var(--radius-md);
         }
@@ -160,7 +160,7 @@
         .breadcrumb {
             font-size: 0.82rem;
             color: var(--ink-soft);
-            padding: 10px var(--space-6);
+            padding: var(--sp-10) var(--space-6);
             background: var(--bg);
             border-bottom: 1px solid var(--line);
         }
@@ -168,7 +168,7 @@
         .breadcrumb a:hover { text-decoration: underline; }
         .container {
             max-width: var(--container-content);
-            margin: -30px auto 60px;
+            margin: -30px auto var(--sp-60);
             padding: 0 var(--space-6);
             position: relative;
             z-index: 2;
@@ -202,7 +202,7 @@
         }
         table.papers th, table.papers td {
             border: 1px solid var(--line);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             text-align: left;
             vertical-align: top;
         }
@@ -233,7 +233,7 @@
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-lg);
-            padding: var(--space-4) 16px;
+            padding: var(--space-4) var(--sp-16);
             font-size: 0.88rem;
             color: var(--text-secondary);
             margin-bottom: var(--space-6);
@@ -242,7 +242,7 @@
         .nav-back {
             display: inline-block;
             margin-top: var(--space-6);
-            padding: var(--space-3) 16px;
+            padding: var(--space-3) var(--sp-16);
             background: transparent;
             color: var(--accent-text);
             border-radius: var(--radius-md);
@@ -261,7 +261,7 @@
         }
         footer a { color: var(--accent-primary); text-decoration: none; margin: 0 var(--space-3); }
         footer a:hover { text-decoration: underline; }
-        .footer-index { margin-top: 6px; font-size: 0.78rem; color: var(--ink-soft); }
+        .footer-index { margin-top: var(--sp-6); font-size: 0.78rem; color: var(--ink-soft); }
     
 /* W885：页头装饰插画定位（与 site/system.css 同源·内联副本因 file:// 下 CSP 拦外链而必须自带） */
     .hero-ornament {

@@ -112,11 +112,11 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px 18px;
-            margin-top: 14px;
+            gap: var(--space-3) var(--sp-18);
+            margin-top: var(--sp-14);
             font-size: 0.84rem;
         }
-        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-item { display: flex; align-items: center; gap: var(--sp-6); }
         .legend-swatch { width: 14px; height: 14px; border-radius: var(--radius-sm) }
 
         /* ===== Chart 1: 解读河流图 ===== */
@@ -164,7 +164,7 @@
             position: absolute;
             background: var(--dark);
             color: var(--dark-text);
-            padding: var(--space-4) 14px;
+            padding: var(--space-4) var(--sp-14);
             border-radius: var(--radius-md);
             font-size: 0.84rem;
             line-height: 1.55;
@@ -177,8 +177,8 @@
             z-index: 10;
         }
         .river-tooltip .rt-name { color: var(--accent-soft); font-weight: 600; font-size: 0.95rem; }
-        .river-tooltip .rt-meta { color: color-mix(in srgb, var(--dark-text) 70%, transparent); font-size: 0.76rem; margin-bottom: 6px; font-family: "JetBrains Mono", monospace; }
-        .river-tooltip .rt-quote { color: var(--accent-soft); font-style: italic; margin: var(--space-2) 0 6px; }
+        .river-tooltip .rt-meta { color: color-mix(in srgb, var(--dark-text) 70%, transparent); font-size: 0.76rem; margin-bottom: var(--sp-6); font-family: "JetBrains Mono", monospace; }
+        .river-tooltip .rt-quote { color: var(--accent-soft); font-style: italic; margin: var(--space-2) 0 var(--sp-6); }
 
         /* ===== Chart 2: 三教争辩三角形 ===== */
         #triangle-chart {
@@ -218,29 +218,29 @@
         /* ===== Chart 3: 作者悬疑推理图 ===== */
         .detective-wall {
             position: relative;
-            padding: 10px 0;
+            padding: var(--sp-10) 0;
         }
         .detective-header {
             background: var(--dark);
             color: var(--dark-text);
-            padding: var(--space-4) 16px;
+            padding: var(--space-4) var(--sp-16);
             border-radius: var(--radius-md);
             font-size: 0.9rem;
-            margin-bottom: 22px;
+            margin-bottom: var(--sp-22);
             border-left: 4px solid var(--accent);
         }
         .detective-header strong { color: var(--text-primary); }
         .candidate-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
+            gap: var(--sp-18);
         }
         @media (max-width: 768px) { .candidate-grid { grid-template-columns: 1fr; } }
         .candidate-card {
             background: linear-gradient(180deg, var(--paper-warm) 0%, var(--paper) 100%);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 16px 18px;
+            padding: var(--sp-16) var(--sp-18);
             border-top: 3px solid var(--accent-3);
             position: relative;
         }
@@ -269,7 +269,7 @@
             font-size: 0.82rem;
             color: var(--ink-soft);
             font-style: italic;
-            margin-bottom: 10px;
+            margin-bottom: var(--sp-10);
         }
         .candidate-card .cc-status {
             display: inline-block;
@@ -278,20 +278,20 @@
             border-radius: var(--radius-lg);
             background: var(--accent-soft);
             color: var(--text-secondary);
-            margin-bottom: 10px;
+            margin-bottom: var(--sp-10);
         }
         .candidate-card.main .cc-status { background: var(--accent); color: var(--paper); }
         .candidate-card.rejected .cc-status { background: var(--ink-soft); color: var(--paper); }
         .evidence-block {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: var(--sp-10);
             font-size: 0.8rem;
         }
         .evidence-col h5 {
             font-size: 0.76rem;
             letter-spacing: 0.08em;
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
             padding-bottom: 3px;
             border-bottom: 1px solid var(--line);
         }
@@ -299,7 +299,7 @@
         .evidence-col.against h5 { color: var(--accent-text); }
         .evidence-col ul { list-style: none; padding: 0; margin: 0; }
         .evidence-col li {
-            padding: 3px 0 3px 14px;
+            padding: 3px 0 3px var(--sp-14);
             position: relative;
             line-height: 1.5;
             font-size: 0.78rem;
@@ -332,7 +332,7 @@
         }
         .alchemy-table th, .alchemy-table td {
             border: 1px solid var(--line);
-            padding: var(--space-4) 14px;
+            padding: var(--space-4) var(--sp-14);
             vertical-align: top;
             text-align: left;
         }
@@ -382,7 +382,7 @@
             background: linear-gradient(180deg, var(--paper-warm) 0%, var(--paper-warm) 100%);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 30px var(--space-5);
+            padding: var(--sp-30) var(--space-5);
             min-height: 420px;
             overflow: hidden;
         }
@@ -392,10 +392,10 @@
             display: block;
         }
         .scalpel-note {
-            margin-top: 18px;
+            margin-top: var(--sp-18);
             background: var(--paper);
             border-left: 4px solid var(--accent);
-            padding: 14px 18px;
+            padding: var(--sp-14) var(--sp-18);
             font-size: 0.88rem;
             color: var(--ink);
             line-height: 1.7;
@@ -405,7 +405,7 @@
         .scalpel-replay {
             font-family: var(--font-sans); font-size: 0.85rem; color: var(--ink-soft);
             background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm);
-            padding: 6px 14px; cursor: pointer;
+            padding: var(--sp-6) var(--sp-14); cursor: pointer;
         }
         .scalpel-replay:hover { border-color: var(--accent); color: var(--accent); }
         .scalpel-note strong { color: var(--accent-text); }
@@ -444,13 +444,13 @@
         .insight-box {
             background: linear-gradient(135deg, var(--paper-warm) 0%, var(--paper-warm) 100%);
             border-left: 4px solid var(--accent);
-            padding: 22px 26px;
+            padding: var(--sp-22) var(--sp-26);
             border-radius: var(--radius-md)
         }
         .insight-box h4 {
             color: var(--accent-text);
             font-size: 1rem;
-            margin-bottom: 10px;
+            margin-bottom: var(--sp-10);
             letter-spacing: 0.05em;
         }
         .insight-box ul { list-style: none; padding-left: 0; }
@@ -468,10 +468,10 @@
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.82rem;
             color: var(--text-secondary);
-            margin-bottom: 16px;
+            margin-bottom: var(--sp-16);
         }
         .notice code {
             font-family: "JetBrains Mono", monospace;

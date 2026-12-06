@@ -65,8 +65,8 @@
 }
 
 .data-status-badge {
-    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    margin: 12px 0 6px; padding: 8px 14px;
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-3);
+    margin: var(--space-4) 0 var(--sp-6); padding: var(--space-3) var(--sp-14);
     border: 1px solid var(--line); border-radius: var(--radius-pill);
     background: var(--paper); font-size: 13px;
 }
@@ -103,10 +103,10 @@
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.82rem;
             color: var(--text-secondary);
-            margin-bottom: 16px;
+            margin-bottom: var(--sp-16);
         }
         .notice code {
             font-family: "JetBrains Mono", monospace;
@@ -120,23 +120,23 @@
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-lg);
-            padding: var(--space-7) 30px;
+            padding: var(--space-7) var(--sp-30);
             box-shadow: var(--shadow);
-            margin-bottom: 28px;
+            margin-bottom: var(--sp-28);
             scroll-margin-top: var(--space-5);
         }
         .device-title {
             font-size: 1.45rem;
             font-weight: 600;
             color: var(--ink);
-            margin-bottom: 16px;
+            margin-bottom: var(--sp-16);
         }
 
         /* 三方会谈舞台 */
         .triangle-stage { position: relative; height: 480px; background: linear-gradient(160deg, var(--dark), #3a2820);
-                          border-radius: var(--radius-lg) ; padding: 30px; overflow: hidden; }
+                          border-radius: var(--radius-lg) ; padding: var(--sp-30); overflow: hidden; }
         .speech-bubble { position: absolute; background: var(--paper); border: 2px solid var(--accent);
-                         border-radius: var(--radius-lg) ; padding: 16px; max-width: 375px; box-shadow: var(--shadow);
+                         border-radius: var(--radius-lg) ; padding: var(--sp-16); max-width: 375px; box-shadow: var(--shadow);
                          opacity: 0; animation: fadeInUp 0.8s ease forwards; }
         .speech-bubble:nth-child(1) { animation-delay: var(--dur-base); }
         .speech-bubble:nth-child(2) { animation-delay: 1.2s; }
@@ -149,7 +149,7 @@
 
         /* 角色圆桌 */
         .roundtable { position: relative; height: 500px; background: var(--paper); border: 1px solid var(--line);
-                      border-radius: var(--radius-lg) ; padding: 30px; }
+                      border-radius: var(--radius-lg) ; padding: var(--sp-30); }
         .bajie-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
                         width: 120px; height: 120px; border-radius: 50% ; background: var(--accent-soft);
                         display: flex; align-items: center; justify-content: center; font-size: 3rem; }
@@ -162,7 +162,7 @@
         @media (max-width: 768px) {
             .triangle-stage { height: auto; min-height: 600px; }
             .speech-bubble { position: relative; top: auto !important; left: auto !important; right: auto !important;
-                             max-width: 100%; margin-bottom: 16px; }
+                             max-width: 100%; margin-bottom: var(--sp-16); }
             .roundtable { height: auto; min-height: 700px; }
             .bajie-center { position: relative; top: auto; left: auto; transform: none; margin: 0 auto var(--space-5); }
             .roundtable-view { position: relative; left: auto !important; top: auto !important; margin: var(--space-4) auto; }

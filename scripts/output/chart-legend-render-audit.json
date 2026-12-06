@@ -3,7 +3,7 @@
   "rows": [
     {
       "page": "site/about.html",
-      "sha": "078fdb45c694",
+      "sha": "84b4ce2e3b40",
       "static": {
         "svg": true,
         "cls": false,
@@ -33,7 +33,7 @@
     },
     {
       "page": "site/curated.html",
-      "sha": "5cc788400088",
+      "sha": "5925d7ff6241",
       "static": {
         "svg": true,
         "cls": false,
@@ -63,7 +63,7 @@
     },
     {
       "page": "site/dashboard.html",
-      "sha": "2d8cdef63462",
+      "sha": "cabbe1201bcd",
       "static": {
         "svg": true,
         "cls": true,
@@ -133,7 +133,7 @@
     },
     {
       "page": "site/data/81-hardships.html",
-      "sha": "1fc0a52cd708",
+      "sha": "530c402efb84",
       "static": {
         "svg": true,
         "cls": true,
@@ -203,7 +203,7 @@
     },
     {
       "page": "site/data/ai-dialogue.html",
-      "sha": "b54c02dab692",
+      "sha": "b7277a939cf1",
       "static": {
         "svg": false,
         "cls": true,
@@ -233,7 +233,7 @@
     },
     {
       "page": "site/data/century-dialogue.html",
-      "sha": "228b26d35964",
+      "sha": "ac576d9c6968",
       "static": {
         "svg": false,
         "cls": true,
@@ -263,7 +263,7 @@
     },
     {
       "page": "site/data/character-relationship-3d-view.html",
-      "sha": "ce43dba2dc9c",
+      "sha": "ac38a810d741",
       "static": {
         "svg": false,
         "cls": true,
@@ -293,7 +293,7 @@
     },
     {
       "page": "site/data/data-explorer.html",
-      "sha": "49fbbd5e971d",
+      "sha": "39c8bf5a35a4",
       "static": {
         "svg": false,
         "cls": true,
@@ -333,7 +333,7 @@
     },
     {
       "page": "site/data/text-search.html",
-      "sha": "b87ae30b4d0a",
+      "sha": "a09a36d68976",
       "static": {
         "svg": true,
         "cls": true,
@@ -382,8 +382,27 @@
       "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
     },
     {
+      "page": "site/dukou-engine.html",
+      "sha": "e32aad7ca84f",
+      "static": {
+        "svg": true,
+        "cls": false,
+        "lib": false
+      },
+      "pageVerdict": "no_chart",
+      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
+      "svgKinds": [],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 4,
+      "verdict": "nochart",
+      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
+    },
+    {
       "page": "site/en/81-hardships.html",
-      "sha": "25c2b71f751a",
+      "sha": "e3b87437f408",
       "static": {
         "svg": true,
         "cls": true,
@@ -453,7 +472,7 @@
     },
     {
       "page": "site/en/ai-dialogue.html",
-      "sha": "1d6020cbc352",
+      "sha": "b5cca2a3b35c",
       "static": {
         "svg": false,
         "cls": false,
@@ -483,7 +502,7 @@
     },
     {
       "page": "site/en/century-dialogue.html",
-      "sha": "7d7dbe77d841",
+      "sha": "41d8bd4347e9",
       "static": {
         "svg": false,
         "cls": false,
@@ -513,7 +532,7 @@
     },
     {
       "page": "site/en/guide.html",
-      "sha": "6ba372a5de52",
+      "sha": "ffd3b011a6d7",
       "static": {
         "svg": true,
         "cls": false,
@@ -613,7 +632,7 @@
     },
     {
       "page": "site/en/text-search.html",
-      "sha": "885091a1f9ea",
+      "sha": "41f978bbb3df",
       "static": {
         "svg": true,
         "cls": false,
@@ -663,7 +682,7 @@
     },
     {
       "page": "site/guide.html",
-      "sha": "601eabbf49aa",
+      "sha": "390e5f94b0cc",
       "static": {
         "svg": true,
         "cls": false,
@@ -762,27 +781,8 @@
       "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
     },
     {
-      "page": "site/dukou-engine.html",
-      "sha": "4a28287dd7bd",
-      "static": {
-        "svg": true,
-        "cls": false,
-        "lib": false
-      },
-      "pageVerdict": "no_chart",
-      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
-      "svgKinds": [],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 4,
-      "verdict": "nochart",
-      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
-    },
-    {
       "page": "site/index.html",
-      "sha": "050a0139fc31",
+      "sha": "bb0197801d6e",
       "static": {
         "svg": true,
         "cls": false,

@@ -25,6 +25,18 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1358（2026-11-28）：三族声明位与窄屏降级耦合判据批
+
+**本批要点**（W1358 三族声明位与窄屏降级耦合判据批）：
+
+> - **三族声明位齐备**：38 个力导向页补 `<!-- chart-force-meta: family=force -->`；地图族 6 页（`chart-map-meta`）与 3D 族 3 页（`chart-3d-meta`）已在 W1357 齐备 ⇒ **力导向 / 地图 / 3D 三类图元现在都有页级声明位**，与 `chart-degrade`、`chart-radar-meta` 同一形态。
+> - **判据（第 30 门禁扩面）**：[check_chart_degrade.py](scripts/check_chart_degrade.py) 增「**族 ↔ 降级档耦合**」——凡力导向（`d3.forceSimulation` 或声明位）/ 地图（`d3.geo*` 或声明位）/ 3D（`THREE.` 或声明位）页面，`chart-degrade` **不得为 `n/a`**（n/a＝「本页无需降级」，对这三族即**假声明**）；`stacked` / `scroll-x` / `simplified` 均为真降级方案，放行。自测由 9 例扩至 **13 例**（含力导向 n/a 必红、地图 stacked 放行、3D n/a 必红、非族页面 n/a 放行）。
+> - **判据口径的一次自我收敛**：首版把地图族限定为 `simplified|scroll-x`，首轮扫出 `journey-route` 的 `stacked` —— 复核后判定 `stacked`（地图与文字上下堆叠）对该页是**合法降级**，故判据收敛为「只拦 n/a」而不限定字面量。**判据宁窄勿假**：能零误报拦住的只有「n/a」这一种真缺口。
+> - **力导向声明位不写节点数（铁律 15）**：本批先按静态形状扫描写了 38 页 `nodes=N edges=M`，随后交叉复核发现**同一页出现三个互斥值**（`heaven-power` 静态 27 / 渲染 27 / 另一次静态 23，而页面 `source:` 对象实为 41）——静态解析受多数组与正则字面量干扰、渲染态受可筛选视图影响（`character-dynamic-network` 静态 35 / 渲染 14）。⇒ **改写为不写数字的族标记**，把「数字字段」留到口径稳定后再补，不做迎合判据的假数据。
+> - **验证（全绿）**：`check_chart_degrade.py --self-test` 13/13 · 全站 **237 页 0 违规** · `check_chart_data.py` 239 页 0 FAIL · `--spec-check` 表体行 10 空格 0 · `verify_delivery.py --scope full` exit 0。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：`scripts/check_chart_degrade.py`（族↔降级耦合 + 自测 5 例）、`DESIGN.md`（§4B 三族声明位注）、`site/data/` 19 页与 `site/en/` 19 页（chart-force-meta）、`scripts/output/_w1358_spec.json`。
+
 ### W1357（2026-11-28）：地图族口径声明与三维语义取证批
 
 **本批要点**（W1357 地图族口径声明与三维语义取证批）：

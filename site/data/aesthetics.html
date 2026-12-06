@@ -65,8 +65,8 @@
 }
 
 .data-status-badge {
-    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    margin: 12px 0 6px; padding: 8px 14px;
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-3);
+    margin: var(--space-4) 0 var(--sp-6); padding: var(--space-3) var(--sp-14);
     border: 1px solid var(--line); border-radius: var(--radius-pill);
     background: var(--paper); font-size: 13px;
 }
@@ -99,7 +99,7 @@
         /* === 仅本页特有样式（通用组件由 system.css 提供） === */
         .breadcrumb .sep {
             color: var(--ink-soft);
-            margin: 0 6px;
+            margin: 0 var(--sp-6);
         }
         
         @media (max-width: 768px) {
@@ -143,14 +143,14 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px 16px;
+            gap: var(--space-3) var(--sp-16);
             margin-top: var(--space-4);
             font-size: 0.82rem;
         }
         .legend-item {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: var(--sp-6);
         }
         .legend-swatch {
             width: 12px;
@@ -162,7 +162,7 @@
             border-left: 4px solid var(--accent);
             padding: var(--space-5) var(--space-6);
             border-radius: var(--radius-md);
-            margin-top: 16px;
+            margin-top: var(--sp-16);
         }
         .insight-box h4 {
             color: var(--accent-text);
@@ -187,10 +187,10 @@
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.82rem;
             color: var(--text-secondary);
-            margin-bottom: 16px;
+            margin-bottom: var(--sp-16);
         }
         .notice code {
             background: var(--accent-tint);
@@ -213,7 +213,7 @@
         .color-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-            gap: 14px;
+            gap: var(--sp-14);
             text-align: left;
         }
         .color-card {
@@ -231,14 +231,14 @@
             height: 60px;
             display: flex;
             align-items: flex-end;
-            padding: 6px 10px;
+            padding: var(--sp-6) var(--sp-10);
         }
         .color-swatch .hex {
             font-family: "JetBrains Mono", monospace;
             font-size: 0.72rem;
             color: var(--paper);
             background: var(--surface-sunken);
-            padding: var(--space-1) 6px;
+            padding: var(--space-1) var(--sp-6);
             border-radius: var(--radius-sm);
             letter-spacing: 0.05em;
         }
@@ -259,13 +259,13 @@
             border-radius: var(--radius-md);
             background: var(--accent-soft);
             color: var(--text-secondary);
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
         }
         .color-body .meaning {
             font-size: 0.82rem;
             color: var(--ink-soft);
             font-style: italic;
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
         }
         .color-body .reps {
             font-size: 0.78rem;
@@ -279,7 +279,7 @@
         /* Heatmap */
         .heatmap-wrap {
             overflow-x: auto;
-            padding-bottom: 6px;
+            padding-bottom: var(--sp-6);
         }
         /* Pie center label */
         .pie-center {
@@ -297,7 +297,7 @@
         .char-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-            gap: 18px;
+            gap: var(--sp-18);
             text-align: left;
         }
         .char-card {
@@ -307,7 +307,7 @@
             background: var(--bg);
         }
         .char-head {
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             background: linear-gradient(135deg, var(--dark) 0%, #3a2820 100%);
             color: var(--paper-warm);
             display: flex;
@@ -328,14 +328,14 @@
             padding: var(--space-3);
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: var(--sp-6);
         }
         .stage-item {
             display: grid;
             grid-template-columns: 6px 1fr auto;
-            gap: 10px;
+            gap: var(--sp-10);
             align-items: center;
-            padding: var(--space-3) 10px;
+            padding: var(--space-3) var(--sp-10);
             background: var(--paper);
             border-radius: var(--radius-md);
             border-left: 4px solid var(--accent-soft);
@@ -390,7 +390,7 @@
         .heatmap-row {
             display: grid;
             grid-template-columns: 30px 1fr 60px 60px;
-            gap: 8px;
+            gap: var(--space-3);
             align-items: center;
             padding: 5px var(--space-3);
             border-bottom: 1px solid var(--line);
@@ -409,7 +409,7 @@
             border-radius: var(--radius-sm);
             display: flex;
             align-items: center;
-            padding: 0 10px;
+            padding: 0 var(--sp-10);
             color: var(--paper);
             font-weight: 600;
             font-size: 0.85rem;

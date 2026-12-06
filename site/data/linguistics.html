@@ -65,8 +65,8 @@
 }
 
 .data-status-badge {
-    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    margin: 12px 0 6px; padding: 8px 14px;
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-3);
+    margin: var(--space-4) 0 var(--sp-6); padding: var(--space-3) var(--sp-14);
     border: 1px solid var(--line); border-radius: var(--radius-pill);
     background: var(--paper); font-size: 13px;
 }
@@ -99,17 +99,17 @@
         /* === 仅本页特有样式（通用组件由 system.css 提供） === */
         .breadcrumb .sep {
             color: var(--ink-soft);
-            margin: 0 6px;
+            margin: 0 var(--sp-6);
         }
         .breadcrumb .current { color: var(--ink-soft); }
         .notice {
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-md);
-            padding: 10px 14px;
+            padding: var(--sp-10) var(--sp-14);
             font-size: 0.82rem;
             color: var(--text-secondary);
-            margin-bottom: 16px;
+            margin-bottom: var(--sp-16);
         }
         
         
@@ -130,7 +130,7 @@
         .definition {
             background: var(--paper);
             border-left: 4px solid var(--accent-soft);
-            padding: var(--space-4) 16px;
+            padding: var(--space-4) var(--sp-16);
             margin-bottom: var(--space-5);
             border-radius: 0 var(--radius-md) var(--radius-md) 0;
             font-size: 0.92rem;
@@ -163,15 +163,15 @@
         .legend-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 10px;
+            gap: var(--sp-14);
+            margin-top: var(--sp-10);
             font-size: 0.84rem;
             justify-content: center;
         }
         .legend-item {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: var(--sp-6);
             color: var(--ink-soft);
         }
         .legend-swatch {
@@ -193,7 +193,7 @@
         }
         table.data-table th,
         table.data-table td {
-            padding: 10px var(--space-4);
+            padding: var(--sp-10) var(--space-4);
             text-align: left;
             border-bottom: 1px solid var(--line);
             vertical-align: top;
@@ -215,7 +215,7 @@
         }
         .insights-list li {
             counter-increment: insight;
-            padding: var(--space-4) 16px var(--space-4) var(--space-9);
+            padding: var(--space-4) var(--sp-16) var(--space-4) var(--space-9);
             position: relative;
             border-bottom: 1px dashed var(--line);
             font-size: 0.92rem;
@@ -236,14 +236,14 @@
         .incantation-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-            gap: 14px;
-            margin-top: 14px;
+            gap: var(--sp-14);
+            margin-top: var(--sp-14);
         }
         .inc-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 14px 16px;
+            padding: var(--sp-14) var(--sp-16);
             border-top: 3px solid var(--accent);
         }
         .inc-card.dom-taoist { border-top-color: var(--accent-soft); }
@@ -269,15 +269,15 @@
             font-size: 0.78rem;
             color: var(--ink-soft);
             font-style: italic;
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
         }
         .inc-card .inc-raw {
             background: var(--paper);
             border-left: 3px solid var(--accent-soft);
-            padding: 6px 10px;
+            padding: var(--sp-6) var(--sp-10);
             font-size: 0.9rem;
             color: var(--ink);
-            margin: 6px 0;
+            margin: var(--sp-6) 0;
             font-style: italic;
         }
         .inc-card .inc-row {
@@ -293,14 +293,14 @@
             font-size: 0.82rem;
             color: var(--ink-soft);
             margin-top: var(--space-2);
-            padding-left: 14px;
+            padding-left: var(--sp-14);
         }
         .inc-card .inc-feats li {
             list-style: disc;
             margin-bottom: var(--space-1);
         }
         .inc-card .inc-prop {
-            margin-top: 6px;
+            margin-top: var(--sp-6);
             display: flex;
             height: 10px;
             border-radius: var(--radius-sm);
@@ -315,14 +315,14 @@
         .pair-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-            gap: 14px;
-            margin-top: 14px;
+            gap: var(--sp-14);
+            margin-top: var(--sp-14);
         }
         .pair-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 14px 16px;
+            padding: var(--sp-14) var(--sp-16);
             border-left: 4px solid var(--accent);
         }
         .pair-card.pd-mid { border-left-color: var(--accent-soft); }
@@ -359,7 +359,7 @@
             font-weight: 600;
         }
         .pair-card .pair-evo {
-            margin-top: 6px;
+            margin-top: var(--sp-6);
             font-size: 0.82rem;
             padding: var(--space-2) var(--space-3);
             background: var(--paper);
@@ -369,7 +369,7 @@
         }
         .pair-card .pair-dlg {
             margin-top: var(--space-3);
-            padding: 6px var(--space-3);
+            padding: var(--sp-6) var(--space-3);
             background: var(--paper);
             border-left: 2px solid var(--accent-soft);
             font-size: 0.82rem;
@@ -393,14 +393,14 @@
         .mbti-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-            gap: 14px;
-            margin-top: 14px;
+            gap: var(--sp-14);
+            margin-top: var(--sp-14);
         }
         .mbti-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 14px 16px;
+            padding: var(--sp-14) var(--sp-16);
             border-top: 3px solid var(--accent);
         }
         .mbti-card.m-entp { border-top-color: var(--accent); }
@@ -431,14 +431,14 @@
         .char-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-            gap: 14px;
-            margin-top: 14px;
+            gap: var(--sp-14);
+            margin-top: var(--sp-14);
         }
         .char-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 14px 16px;
+            padding: var(--sp-14) var(--sp-16);
             border-top: 3px solid var(--accent);
         }
         .char-card.c-buddhist { border-top-color: var(--accent); }
@@ -468,8 +468,8 @@
         .char-card .char-scores {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 4px;
-            margin-top: 6px;
+            gap: var(--space-2);
+            margin-top: var(--sp-6);
         }
         .char-card .char-scores .score-cell {
             text-align: center;
@@ -546,7 +546,7 @@
             font-family: "JetBrains Mono", "Consolas", monospace;
             background: var(--paper-warm);
             color: var(--text-secondary);
-            padding: 1px 6px;
+            padding: 1px var(--sp-6);
             border-radius: var(--radius-sm);
             font-size: 0.85em;
         }
@@ -564,14 +564,14 @@
         .map-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-            gap: 16px;
+            gap: var(--sp-16);
             margin-bottom: var(--space-5);
         }
         .map-card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 16px;
+            padding: var(--sp-16);
             border-left: 4px solid var(--accent-2);
         }
         .map-card.alt { border-left-color: var(--accent-4); }
@@ -606,7 +606,7 @@
             
             .map-grid, .incantation-grid, .pair-grid, .char-grid, .mbti-grid { grid-template-columns: 1fr; }
             table.data-table { font-size: 0.78rem; }
-            table.data-table th, table.data-table td { padding: 6px var(--space-3); }
+            table.data-table th, table.data-table td { padding: var(--sp-6) var(--space-3); }
         }
         @media (max-width: 480px) {
             

@@ -64,8 +64,8 @@
 }
 
 .data-status-badge {
-    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    margin: 12px 0 6px; padding: 8px 14px;
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-3);
+    margin: var(--space-4) 0 var(--sp-6); padding: var(--space-3) var(--sp-14);
     border: 1px solid var(--line); border-radius: var(--radius-pill);
     background: var(--paper); font-size: 13px;
 }
@@ -99,7 +99,7 @@
         .kpi-row {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
+            gap: var(--sp-16);
             margin-bottom: var(--space-7);
         }
         @media (max-width: 768px) {
@@ -107,7 +107,7 @@
         }
         .chart-scroll { overflow-x: auto; }
         .chart-scroll svg { min-width: 920px; }
-        .stage-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .stage-tabs { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--sp-16); }
         .stage-tab {
             border: 1px solid var(--line);
             background: var(--paper);
@@ -131,7 +131,7 @@
         #story-detail { min-height: 88px; }
         /* 五阶段图例：色块与图中阶段色板 --chart-1..5 一致 */
         .legend { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); margin-top: var(--space-4); font-size: 0.85em; color: var(--ink-soft); }
-        .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+        .legend-item { display: inline-flex; align-items: center; gap: var(--sp-6); }
         .legend-swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
     </style>
   <script src="../js/theme-init.js"></script>

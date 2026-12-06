@@ -116,7 +116,7 @@
         .lang-switch a {
             color: var(--text-primary);
             text-decoration: none;
-            padding: var(--space-2) 10px;
+            padding: var(--space-2) var(--sp-10);
             border: 1px solid color-mix(in srgb, var(--dark-text) 35%, transparent);
             border-radius: var(--radius-md);
             transition: background 0.15s, color 0.15s;
@@ -125,7 +125,7 @@
         .hero {
             background: var(--dark);
             color: var(--dark-text);
-            padding: var(--space-11) var(--space-6) 60px;
+            padding: var(--space-11) var(--space-6) var(--sp-60);
             text-align: center;
             position: relative;
             overflow: hidden;
@@ -154,7 +154,7 @@
             z-index: 1;
         }
         .hero .tagline {
-            margin-top: 18px;
+            margin-top: var(--sp-18);
             font-size: 0.95rem;
             color: color-mix(in srgb, var(--dark-text) 70%, transparent);
             font-style: italic;
@@ -163,14 +163,14 @@
         }
         .container {
             max-width: var(--container-content);
-            margin: -40px auto 60px;
+            margin: -40px auto var(--sp-60);
             padding: 0 var(--space-6);
             position: relative;
             z-index: 2;
         }
         .section-title {
             font-size: 1.5rem;
-            margin: var(--space-7) 0 16px;
+            margin: var(--space-7) 0 var(--sp-16);
             padding-bottom: var(--space-3);
             border-bottom: 2px solid var(--accent);
             display: inline-block;
@@ -178,20 +178,20 @@
         }
         .section-sub {
             color: var(--ink-soft);
-            margin-bottom: 18px;
+            margin-bottom: var(--sp-18);
             font-size: 0.95rem;
         }
         .nav-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
+            gap: var(--space-5);
             margin-bottom: var(--space-8);
         }
         .card {
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: var(--radius-xl);
-            padding: 28px var(--space-6);
+            padding: var(--sp-28) var(--space-6);
             box-shadow: var(--shadow);
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
             text-decoration: none;
@@ -207,7 +207,7 @@
             font-size: 0.8rem;
             color: var(--accent);
             letter-spacing: 0.2em;
-            margin-bottom: 6px;
+            margin-bottom: var(--sp-6);
             font-family: "JetBrains Mono", monospace;
         }
         .card h2 {
@@ -225,14 +225,14 @@
             font-size: 0.78rem;
             color: var(--ink-soft);
             border-top: 1px dashed var(--line);
-            padding-top: 10px;
+            padding-top: var(--sp-10);
             margin-top: var(--space-3);
         }
         .notice {
             background: var(--paper-warm);
             border: 1px solid var(--accent-soft);
             border-radius: var(--radius-lg);
-            padding: var(--space-4) 16px;
+            padding: var(--space-4) var(--sp-16);
             font-size: 0.88rem;
             color: var(--text-secondary);
             margin-bottom: var(--space-6);
@@ -243,7 +243,7 @@
             color: var(--ink-soft);
             font-size: 0.85rem;
             border-top: 1px solid var(--line);
-            margin-top: 60px;
+            margin-top: var(--sp-60);
         }
         footer a {
             color: var(--accent-primary);
@@ -252,7 +252,7 @@
         }
         footer a:hover { text-decoration: underline; }
         .footer-index {
-            margin-top: 6px;
+            margin-top: var(--sp-6);
             font-size: 0.78rem;
             color: var(--ink-soft);
         }
