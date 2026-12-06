@@ -680,6 +680,8 @@
   "| scripts/output/svg_text_contrast_report.json | W1418 | 级联/索引/统计/探针再产 |",
   "| site/data/cross-time-danmaku.html | W1418 | 页脚版本面/CSP 再算（versions 步） |",
   "| site/data/tag-cloud.html | W1418 | 页脚版本面/CSP 再算（versions 步） |",
-  "| site/index.html | W1418 | 页脚版本面/CSP 再算（versions 步） |"
+  "| site/index.html | W1418 | 页脚版本面/CSP 再算（versions 步） |",
+  "| scripts/output/_vermilion_solid_cache.json | W1418 | 朱砂缓存再产（探针现跑） |",
+  "| site/rss.xml | W1418 | RSS 再产（refresh 步） |"
  ]
 }
