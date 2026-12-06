@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1350（2026-11-28）：EN 雷达族收口：27 页对齐 ZH 形态 + R5 判据扩面至 EN
+
+> **来源**：用户 2026-11-28「继续处理剩余的 21 页雷达族图表」——中文站 21 页欠账已在 W1343-W1346 清零（基线 0），实测后确认真正的同类剩余面在英文站：`site/en/` 27 页仍带雷达签名且**全部无规模声明、单图系列 4–17**。
+> - **改前取证（不采信自述）**：脚本对拍 EN 27 页 × ZH 同名页，得三档形态——22 页 ZH 已是「单选实体雷达 + 均值降序点图」、4 页 ZH 已改热力矩阵（narratology-12d/16d、relationships、pilgrim-team-dynamic）、1 页 ZH 为 3 轴 × 3 系列合规（ming-political）。
+> - **改造结果（27 页全部对齐 ZH 形态）**：22 页改单选实体雷达 + 均值降序点图（下拉/点图联动、图注英文化、沿用各页既有 reduced-motion 守卫）；4 页改「行×列热力矩阵」（单色顺序色阶 + 色阶图例 + 格内数值按底色亮度切墨/白·雷达函数与 `chart-radar` 标识清零）；ming 与 theological 维持 ≤3 系列只补声明。合计雷达签名页 27→23（4 页出族），23 页声明实测 axes ≤8、series ≤3。
+> - **判据扩面（W1350·用户批准）**：`check_chart_data.py` 新增 `r5_scope_pages()`——R5 雷达规模辖区由 `site/data` 扩到 `site/data + site/en`（R4 族注册仍限 `site/data`，选型章登记对象是中文数据图表页）；`DESIGN.md` §4B 雷达族下补辖区注，脚本头 R5 说明同步；`test_check_chart_data.py` 增 1 例锁辖区（data/en 在内、根页在外）。扩面后全量实跑 239 页 · FAIL 0。
+> - **顺带修正（代理按实现取证后自述）**：mbti-evolution 点图排序键改「四对极差均值」（八维每对互补和为 10，直接取均值恒 5.0，无信息）；monster-ecology 英文导语「15 demons」与数据（12 条）不符，改 12。
+> - **硬约束遵守**：EN 页零新增中日韩字符（`validate_en` 138 页全 OK）；未改 `<title>`/`<meta>` 与数据数值；`EMBEDDED` 回退块保留；无外域资源；动效 ≤600ms。
+> - **验证**：`check_chart_data` 239 页 · FAIL 0；`check_js_syntax` 873 文件通过；`generate_csp.py --check` 874 页 / 916 哈希 · 0 漂移；`validate_en --all` 138 OK；`pytest tests/unit/test_check_chart_data.py` 8 passed；`verify_delivery --scope full` 与提交后 `pre_push_gate` 见收官记录。
+> - **边界**：EN 页无本仓 Playwright 运行期档案（代理侧用 headless 副本抽查了下拉/点图联动与 tooltip，未入库）；EN 站其余非雷达页（约 111 页）不在本批。
+> - **文件**：见 file-index W1350 段。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+
 ### W1349（2026-11-28）：页面 H1 唯一性：两页删正文重复标题 + 全站单例判据
 
 > **来源**：用户 2026-11-28「先修复那两个 h1 重复问题」——W1347 已披露、W1348 登记为遗留的存量缺陷。

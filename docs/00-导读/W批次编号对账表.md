@@ -177,7 +177,6 @@
 
 
 
-| W1354 | DESIGN §4B 力导向行轻量登记（形态 + 实测基线 + 判定口径） | 3fd01cb56 | —（待回填） | **已收官**（3fd01cb56·与 W1353 合并一笔提交·口径行+R7+取证登记） | 主会话 2026-11-28 | — | 本会话（W1354） | DESIGN.md |
 | W1355 | 雷达族口径英文补齐与等分盘措辞整改 | e7fcf68b4 | —（待回填） | **已收官**（e7fcf68b4·git 反填·共 1 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1355） | DESIGN.md · scripts/check_chart_data.py · site/data/karma-reincarnation.html · site/en |
 | W1356 | 图表无障碍键盘路径与数据表回退 | 3d8ba5c13 | —（待回填） | **已收官**（3d8ba5c13·与 W1357 合并一笔提交·键盘路径+数据表回退） | 主会话 2026-11-28 | — | 本会话（W1356） | site/static/js/chart-a11y.js |
 | W1357 | 地图族口径声明与三维语义取证 | 3d8ba5c13 | —（待回填） | **已收官**（3d8ba5c13·与 W1356 合并一笔提交·地图口径+R9+3D 语义） | 主会话 2026-11-28 | — | 本会话（W1357） | DESIGN.md · scripts/check_chart_data.py · site/data · site/en |
@@ -237,3 +236,4 @@
 | W1411 | 续接可见性铁律：进行中/后续任务实时写入 TODOS 与 HANDOVER（第 22 槽 C8 + preflight 第 8 检） | e1dc2fe05 | —（待回填） | **已收官**（e1dc2fe05·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1411） | AGENTS.md · TODOS.md · HANDOVER.md · docs/agent/gates.md · docs/10-方法论沉淀/批次交付流水线.md · scripts/utils/gate_common.py · scripts/check_governance_docs.py · scripts/preflight_check.py |
 | W1412 | 审计欠账复核与 MCP 真装：十项欠账复核全清偿确认 + fastmcp 钉版改 4.x 真挂载自测 + workbuddy 本地残留删除 | 5af5ba30d | —（待回填） | **已收官**（5af5ba30d·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1412） | mcp-server/pyproject.toml · mcp-server/xiyouji_mcp.py · mcp-server/README.md · TODOS.md · HANDOVER.md · CHANGELOG.md · docs/00-导读/W批次编号对账表.md · scripts/output/_w1412_spec.json |
 | W1413 | 全站设计一致性体检：设计维度 × 既有判据覆盖矩阵 + 无判据盲区全量实测 + 抽样视觉审查 | 20e2aceee | —（待回填） | **已收官**（20e2aceee·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | TODOS.md · HANDOVER.md · CHANGELOG.md · docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md · docs/00-导读/W批次编号对账表.md · scripts/output/file-index.md | 本会话（W1413）·三问：①两处 spec 缺登与报告登记面均在批内闭环，无跳过 ②四条自证伪初判入报告 §五，探针误判判据同批自修 ③决策与四档路线见报告与 CHANGELOG | docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md · scripts/_w1413_dim_probe.py · scripts/output/_w1413_spec.json · TODOS.md · HANDOVER.md · CHANGELOG.md · docs/11-方案报告/README.md |
+| W1414 | A 档·设计契约文档订正：圆角值对齐令牌 + 排版阶梯死令牌标注 + 断点准入档三层化 | —（在途） | —（待回填） | 在途（认领·未收官） | ROGSTRIX@xiyouji-9b5369 | DESIGN.md · docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md · TODOS.md · HANDOVER.md · CHANGELOG.md · docs/00-导读/W批次编号对账表.md · scripts/output/file-index.md | 本会话（W1414） | 收官回填 |

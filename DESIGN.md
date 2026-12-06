@@ -598,16 +598,20 @@ font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
 - hero 用 fluid：`--text-hero: clamp(1.75rem, 1.2rem + 2.5vw, 2.75rem)`。
 - 行高令牌：`--leading-tight 1.3 / --leading-heading 1.4 / --leading-body 1.75`。
 - 字体分工不变（标题宋 / 正文黑 / 数字等宽）；KPI 与表格数字统一 `font-variant-numeric: tabular-nums`。
+- **现役口径（W1414 标注）**：`--text-step-0…5` 为**未启用的一代方案**——六令牌定义在 `site/tokens.css`，但全站消费位为 **0**（`system.css` 0 次、页面私有块 0 页、含 INLINED 副本毛计 0 次）。现役排版角色正本是 §4C 的 `--type-*` 九角色族：已启用 `--type-body`（body 基础正文）与 `--type-number`（kpi 组件）两角色，其余 7 个为预留。**新页排版一律取 `--type-*`，勿再引用 `--text-step-*`**；本节上文六档级数保留为设计意图存档，非现役契约。
 
 ### 4A.5 圆角与边框令牌
 
-- `--radius-sm 2px / --radius-md 6px / --radius-lg 10px / --radius-pill 999px`；卡片默认 md，弹层 lg，pill 仅 tab/搜索/徽章。
+- `--radius-sm 2px / --radius-md 4px / --radius-lg 6px / --radius-pill 999px`；卡片默认 md，弹层 lg，pill 仅 tab/搜索/徽章。
+- **真值口径（W1414 订正）**：圆角数值以 `site/tokens.css` 为唯一真值，本节与 `docs/00-导读/design.md`（导出脚本生成的令牌总表，勿手改）同步维持。旧文本曾写「md 6px / lg 10px」，与令牌差 2px / 4px，而全站 815 页按令牌渲染 ⇒ 文档是错方；该漂移长期静默存在，因第 5 槽 `check_design_doc_drift.py` 只判「覆盖 / 虚构 / 令牌名存在性」，不比对数值。新增或改动圆角档位须令牌、本节两处同改。
 - `--border-hairline: 1px solid var(--line)`；`--border-accent: 1px solid var(--accent)`。
 
 ### 4A.6 断点系统
 
-- sm 640 / md 768 / lg 1024 / xl 1280 / 2xl 1536；最小验收视口 **375px**（对齐 Phase 3 W472）。
-- CSS media query 不能读 var，上述数值即规范常量；页面内媒体查询统一取这五档。
+- **规范五档**：sm 640 / md 768 / lg 1024 / xl 1280 / 2xl 1536；最小验收视口 **375px**（对齐 Phase 3 W472）。xl 1280 与 2xl 1536 当前零页面使用，为预留档。
+- **准入档（W1414 补登）**：`480px` 为手机档——全站 92 页在用，是事实标准，此前长期未登记；`520px` 属 §6.1 组件级历史口径（实测零使用），不再新增引用。
+- CSS media query 不能读 var，上述数值即规范常量；页面内媒体查询统一取**规范五档 + 准入档 480**。
+- **禁新增**：规范与准入档之外的取值不得新写。W1413 体检实测存量 13 处属待归并漂移（900 / 760 / 720 / 960 / 639 / 420），收敛路径见 `docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md` B 档。
 - ≤768px 顶部导航转抽屉（E5 落地）；图表降级策略见 Phase E 方案 E6。
 
 ### 4A.7 微交互清单（时长档取自 §5 契约）

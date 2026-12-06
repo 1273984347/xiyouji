@@ -51,7 +51,7 @@
 - `rag/`
 - `utils/`
 
-## 文件（263）
+## 文件（262）
 
 ### Markdown 文档
 
@@ -64,7 +64,6 @@
 - `_check_pipeline_consistency.py`
 - `_cite_probe.py`
 - `_gen_search_index.py`
-- `_w1413_dim_probe.py`
 - `a11y_audit.py`
 - `acceptance_snapshot.py`
 - `agent_start.py`

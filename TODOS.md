@@ -9,7 +9,12 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-（无——W1413 已于 2026-12-06 提交 `20e2aceee` 并收官回填；下一批待用户点名）
+- **W1414 A 档·设计契约文档订正**
+  - 已完成：占号 W1414 · 三处真值核对（tokens.css / 生成档 design.md / DESIGN.md 三方比对）
+  - 当前步骤：DESIGN.md §4A.4 / §4A.5 / §4A.6 就地订正 + 报告 D6 归因精度修正
+  - 下一步：Grep spot-check 落地 → 收官链 → 提交；随后另批做 B 档
+  - 判据：`grep -n "radius-sm" DESIGN.md` 显示 2px/4px/6px 与 `site/tokens.css` 逐字一致；`python scripts/check_design_doc_drift.py` 退出码 0；`python scripts/verify_delivery.py --scope docs` 退出码 0
+  - 关键文件：`DESIGN.md` · `docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md`
 
 ## 一之二、挂起交付（下一批首笔提交带走）
 
