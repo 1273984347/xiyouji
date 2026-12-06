@@ -7,10 +7,10 @@
   ],
   "spec": "W3C Design Tokens 风格（DTCG 简化：$value/$type/$description + group/line 元数据）",
   "counts": {
-   "declarations": 209,
-   "tokens": 209,
+   "declarations": 215,
+   "tokens": 215,
    "themes": {
-    "light": 154,
+    "light": 160,
     "dark": 55
    },
    "sections": 7
@@ -1442,13 +1442,61 @@
    "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
    "line": 548
   },
+  "light/sp-34": {
+   "$value": "34px",
+   "$type": "dimension",
+   "$description": "",
+   "name": "--sp-34",
+   "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
+   "line": 551
+  },
+  "light/sp-38": {
+   "$value": "38px",
+   "$type": "dimension",
+   "$description": "",
+   "name": "--sp-38",
+   "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
+   "line": 551
+  },
+  "light/sp-42": {
+   "$value": "42px",
+   "$type": "dimension",
+   "$description": "",
+   "name": "--sp-42",
+   "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
+   "line": 551
+  },
+  "light/sp-50": {
+   "$value": "50px",
+   "$type": "dimension",
+   "$description": "",
+   "name": "--sp-50",
+   "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
+   "line": 551
+  },
+  "light/sp-56": {
+   "$value": "56px",
+   "$type": "dimension",
+   "$description": "",
+   "name": "--sp-56",
+   "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
+   "line": 551
+  },
+  "light/sp-90": {
+   "$value": "90px",
+   "$type": "dimension",
+   "$description": "",
+   "name": "--sp-90",
+   "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
+   "line": 551
+  },
   "light/indent-0": {
    "$value": "0",
    "$type": "number",
    "$description": "",
    "name": "--indent-0",
    "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
-   "line": 555
+   "line": 558
   },
   "light/indent-1": {
    "$value": "1rem",
@@ -1456,7 +1504,7 @@
    "$description": "",
    "name": "--indent-1",
    "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
-   "line": 555
+   "line": 558
   },
   "light/indent-2": {
    "$value": "2rem",
@@ -1464,7 +1512,7 @@
    "$description": "",
    "name": "--indent-2",
    "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
-   "line": 555
+   "line": 558
   },
   "light/indent-3": {
    "$value": "3rem",
@@ -1472,7 +1520,7 @@
    "$description": "",
    "name": "--indent-3",
    "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
-   "line": 555
+   "line": 558
   },
   "light/radius-sm": {
    "$value": "2px",
@@ -1480,7 +1528,7 @@
    "$description": "",
    "name": "--radius-sm",
    "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
-   "line": 558
+   "line": 561
   },
   "light/radius-md": {
    "$value": "4px",
@@ -1488,7 +1536,7 @@
    "$description": "",
    "name": "--radius-md",
    "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
-   "line": 558
+   "line": 561
   },
   "light/radius-lg": {
    "$value": "6px",
@@ -1496,7 +1544,7 @@
    "$description": "",
    "name": "--radius-lg",
    "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
-   "line": 558
+   "line": 561
   },
   "light/radius-xl": {
    "$value": "8px",
@@ -1504,7 +1552,7 @@
    "$description": "",
    "name": "--radius-xl",
    "group": "W1260 · 宣纸刻本（Xuan Edition）语义令牌层",
-   "line": 558
+   "line": 561
   },
   "dark/surface-canvas": {
    "$value": "#1A1714",
@@ -1512,7 +1560,7 @@
    "$description": "深墨褐·亮度比 1.0（非信息色）（基准）",
    "name": "--surface-canvas",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 563
+   "line": 566
   },
   "dark/surface-raised": {
    "$value": "#23201C",
@@ -1520,7 +1568,7 @@
    "$description": "卡片面                亮度比 1.1（非信息色）",
    "name": "--surface-raised",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 564
+   "line": 567
   },
   "dark/surface-sunken": {
    "$value": "#16130F",
@@ -1528,7 +1576,7 @@
    "$description": "图表底/槽位            亮度比 1.04（非信息色）",
    "name": "--surface-sunken",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 565
+   "line": 568
   },
   "dark/surface-inset": {
    "$value": "#2E2A25",
@@ -1536,7 +1584,7 @@
    "$description": "内嵌面                亮度比 1.25（非信息色）",
    "name": "--surface-inset",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 566
+   "line": 569
   },
   "dark/text-primary": {
    "$value": "#F2EDE2",
@@ -1544,7 +1592,7 @@
    "$description": "对背景 15.29:1",
    "name": "--text-primary",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 568
+   "line": 571
   },
   "dark/text-secondary": {
    "$value": "#C6BFB0",
@@ -1552,7 +1600,7 @@
    "$description": "对背景 9.76:1",
    "name": "--text-secondary",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 569
+   "line": 572
   },
   "dark/text-tertiary": {
    "$value": "#9A9384",
@@ -1560,7 +1608,7 @@
    "$description": "轴标签·对背景 5.85:1",
    "name": "--text-tertiary",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 570
+   "line": 573
   },
   "dark/border-subtle": {
    "$value": "#332E28",
@@ -1568,7 +1616,7 @@
    "$description": "卡片边·亮度比 1.33（非信息色）",
    "name": "--border-subtle",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 572
+   "line": 575
   },
   "dark/border-strong": {
    "$value": "#4A443B",
@@ -1576,7 +1624,7 @@
    "$description": "输入框边·对背景 1.85:1",
    "name": "--border-strong",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 573
+   "line": 576
   },
   "dark/axis-line": {
    "$value": "#3A352E",
@@ -1584,7 +1632,7 @@
    "$description": "轴线·亮度比 1.47（非信息色）",
    "name": "--axis-line",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 574
+   "line": 577
   },
   "dark/edge-visible": {
    "$value": "#6B665E",
@@ -1592,7 +1640,7 @@
    "$description": "可见描边（暗底提亮·对背景 3.3:1）",
    "name": "--edge-visible",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 575
+   "line": 578
   },
   "dark/grid-line": {
    "$value": "#2E2A25",
@@ -1600,7 +1648,7 @@
    "$description": "网格线·亮度比 1.25（非信息色）",
    "name": "--grid-line",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 576
+   "line": 579
   },
   "dark/accent-primary": {
    "$value": "#E0604F",
@@ -1608,7 +1656,7 @@
    "$description": "朱砂提亮·对背景 5.06:1",
    "name": "--accent-primary",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 578
+   "line": 581
   },
   "dark/status-neg": {
    "$value": "#D9705F",
@@ -1616,7 +1664,7 @@
    "$description": "警示色（暗底提亮）           对背景 5.47:1",
    "name": "--status-neg",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 579
+   "line": 582
   },
   "dark/accent-muted": {
    "$value": "#E98070",
@@ -1624,7 +1672,7 @@
    "$description": "对背景 6.62:1",
    "name": "--accent-muted",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 580
+   "line": 583
   },
   "dark/series-1": {
    "$value": "#E0604F",
@@ -1632,7 +1680,7 @@
    "$description": "对背景 5.06:1",
    "name": "--series-1",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 582
+   "line": 585
   },
   "dark/series-2": {
    "$value": "#669EAA",
@@ -1640,7 +1688,7 @@
    "$description": "对背景 5.98:1",
    "name": "--series-2",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 583
+   "line": 586
   },
   "dark/series-3": {
    "$value": "#C1BE8B",
@@ -1648,7 +1696,7 @@
    "$description": "对背景 9.35:1",
    "name": "--series-3",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 584
+   "line": 587
   },
   "dark/series-4": {
    "$value": "#879B85",
@@ -1656,7 +1704,7 @@
    "$description": "对背景 6.0:1",
    "name": "--series-4",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 585
+   "line": 588
   },
   "dark/series-5": {
    "$value": "#76749E",
@@ -1664,7 +1712,7 @@
    "$description": "对背景 4.05:1",
    "name": "--series-5",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 586
+   "line": 589
   },
   "dark/series-6": {
    "$value": "#AF5B5E",
@@ -1672,7 +1720,7 @@
    "$description": "对背景 3.81:1",
    "name": "--series-6",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 587
+   "line": 590
   },
   "dark/series-7": {
    "$value": "#92B7B0",
@@ -1680,7 +1728,7 @@
    "$description": "对背景 8.18:1",
    "name": "--series-7",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 588
+   "line": 591
   },
   "dark/series-8": {
    "$value": "#8E7782",
@@ -1688,7 +1736,7 @@
    "$description": "对背景 4.34:1",
    "name": "--series-8",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
-   "line": 589
+   "line": 592
   }
  }
 }

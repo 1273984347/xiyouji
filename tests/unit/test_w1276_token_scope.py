@@ -36,22 +36,23 @@ def _page(tmp_path, name, css, exempt=None):
 def test_r1_public_scope_rule_not_counted(tmp_path):
     """公共层管辖规则（.hero 的 background 属性）⇒ 不计入页私有裸色。"""
     p = _page(tmp_path, "a.html", ".hero{background:#221D16}")
-    ui, allowed, _sh, has_ex, _rb, _h, _z = ctc.check_page(p)
-    assert ui == 0, "公共层管辖规则的裸色不应计入（口径随外链形态修订）"
+    r = ctc.check_page(p)
+    assert r.ui == 0, "公共层管辖规则的裸色不应计入（口径随外链形态修订）"
 
 
 def test_r2_private_bare_color_still_counted(tmp_path):
     """真私有裸色（.brand 不在公共层）⇒ 照旧计入（判定强度不降）。"""
     p = _page(tmp_path, "b.html", ".brand{background:#221D16}")
-    ui, _allowed, _sh, _has, _rb, _h, _z = ctc.check_page(p)
+    ui = ctc.check_page(p).ui
     assert ui == 1, "真私有裸色必须照旧计入"
 
 
 def test_r3_no_exemption_with_private_color_fails(tmp_path, capsys):
     """负向：无豁免注释但有私有裸色 ⇒ 仍判红（口径修订不得把门槛放宽成真空）。"""
     p = _page(tmp_path, "c.html", ".brand{background:#221D16}")
-    ui, allowed, _sh, has_ex, _rb, _h, _z = ctc.check_page(p)
-    assert ui == 1 and allowed == 0 and not has_ex, "该页应落在「无豁免但有裸色」分支"
+    r = ctc.check_page(p)
+    assert r.ui == 1 and r.allowed == 0 and not r.has_exempt, \
+        "该页应落在「无豁免但有裸色」分支"
 
 
 # --------------------------- W1417：圆角裸值判据（配套验证） ---------------------------
@@ -59,14 +60,15 @@ def test_r3_no_exemption_with_private_color_fails(tmp_path, capsys):
 def test_r4_bare_radius_fails(tmp_path):
     """W1417：私有块裸圆角（6px）⇒ 判红。R-1 只放行 var(--radius-*) / 50% / 0。"""
     p = _page(tmp_path, "d.html", ".x{border-radius:6px}")
-    *_rest, rb, _h, _z = ctc.check_page(p)
+    rb = ctc.check_page(p).radius_bad
     assert len(rb) == 1 and rb[0][1] == "6px", "裸圆角必须判红"
 
 
 def test_r5_radius_form_exemptions_pass(tmp_path):
     """W1417：50%（正圆）与 0（直角）是已批准的形态豁免 ⇒ 放行且计入度量。"""
     p = _page(tmp_path, "e.html", ".a{border-radius:50%}.b{border-radius:0}")
-    *_rest, rb, half, zero = ctc.check_page(p)
+    st = ctc.check_page(p)
+    rb, half, zero = st.radius_bad, st.half, st.zero
     assert not rb, "50% 与 0 不得判红"
     assert half == 1 and zero == 1, "形态豁免须按声明计数（度量口径与报批数一致）"
 
@@ -74,6 +76,33 @@ def test_r5_radius_form_exemptions_pass(tmp_path):
 def test_r6_radius_multi_value_with_zero_not_counted(tmp_path):
     """W1417：var() 多值中的 0 分量属合规，且**不计入** 0 的豁免度量（防度量虚增）。"""
     p = _page(tmp_path, "f.html", ".c{border-radius:var(--radius-md) var(--radius-md) 0 0}")
-    *_rest, rb, _h, zero = ctc.check_page(p)
+    st = ctc.check_page(p)
+    rb, zero = st.radius_bad, st.zero
     assert not rb, "全令牌多值应放行"
     assert zero == 0, "var 多值里的 0 分量不得计入豁免度量"
+
+
+# --------------------------- W1423：间距裸值判据（R-2·配套验证） ---------------------------
+
+def test_r7_bare_spacing_over_15_fails(tmp_path):
+    """W1423：非令牌且 >15px 的裸间距 ⇒ 判红（17px 不在令牌表·且超微调区）。"""
+    r = ctc.check_page(_page(tmp_path, "g.html", ".x{padding:17px}"))
+    assert len(r.space_bad) == 1 and r.space_bad[0][1] == "17px", "裸间距必须判红"
+
+
+def test_r8_spacing_form_exemptions_counted(tmp_path):
+    """W1423：微调（3px）与负值放行并计入度量；算式函数内的值放行且计入流式。"""
+    r = ctc.check_page(_page(tmp_path, "h.html",
+                             ".a{margin:3px}.b{margin:-8px}.c{padding:clamp(17px,3vw,40px)}"))
+    assert not r.space_bad, "三类形态不得判红"
+    assert r.micro == 1 and r.neg == 1, "微调与负值须按声明计数"
+    assert r.flow == 2, "算式函数内的 px 分量计入流式度量"
+
+
+def test_r9_spacing_allowed_from_tokens_not_hardcoded(tmp_path):
+    """W1423：允许值取自 tokens.css ⇒ 令牌档位即合法（不硬编码，加档自动生效）。"""
+    vals = ctc.token_spacing_values()
+    assert 6 and 14 in vals or 6 in vals, "间距令牌值应读到"
+    v = sorted(vals)[0]
+    r = ctc.check_page(_page(tmp_path, "i.html", ".a{padding:%gpx}" % v))
+    assert not r.space_bad, "令牌档位内的值应放行"

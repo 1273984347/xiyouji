@@ -62,76 +62,6 @@
       "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
     },
     {
-      "page": "site/dashboard.html",
-      "sha": "cabbe1201bcd",
-      "static": {
-        "svg": true,
-        "cls": true,
-        "lib": true
-      },
-      "pageVerdict": "has_chart",
-      "pageBasis": "渲染后有图表 svg 3 个（最大者：297x297·图元 4·文本 2·命中图表词表）",
-      "svgKinds": [
-        {
-          "cls": "icon-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "",
-          "id": "chart-cause",
-          "w": 297,
-          "h": 297,
-          "marks": 4,
-          "texts": 2,
-          "kind": "chart",
-          "basis": "297x297·图元 4·文本 2·命中图表词表"
-        },
-        {
-          "cls": "",
-          "id": "chart-ending",
-          "w": 273,
-          "h": 273,
-          "marks": 3,
-          "texts": 2,
-          "kind": "chart",
-          "basis": "273x273·图元 3·文本 2·命中图表词表"
-        },
-        {
-          "cls": "",
-          "id": "chart-difficulty",
-          "w": 273,
-          "h": 273,
-          "marks": 2,
-          "texts": 2,
-          "kind": "chart",
-          "basis": "273x273·图元 2·文本 2·命中图表词表"
-        },
-        {
-          "cls": "search-icon",
-          "id": "",
-          "w": 14,
-          "h": 14,
-          "marks": 2,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "14x14·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 18,
-      "visibleLegend": true,
-      "seriesEvidence": 4,
-      "seriesDesc": "填充色组 4·描边色组 1·同 x 堆叠段 0",
-      "consoleErrors": 6,
-      "verdict": "multi_legend",
-      "basis": "渲染后可见图例 18 项（≥2 ⇒ 多系列且图例齐备）"
-    },
-    {
       "page": "site/data/81-hardships.html",
       "sha": "530c402efb84",
       "static": {
@@ -200,36 +130,6 @@
       "consoleErrors": 5,
       "verdict": "multi_legend",
       "basis": "渲染后可见图例 9 项（≥2 ⇒ 多系列且图例齐备）"
-    },
-    {
-      "page": "site/data/ai-dialogue.html",
-      "sha": "b7277a939cf1",
-      "static": {
-        "svg": false,
-        "cls": true,
-        "lib": true
-      },
-      "pageVerdict": "env_blocked",
-      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
-      "svgKinds": [
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 7,
-      "verdict": "unknown",
-      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
     },
     {
       "page": "site/data/century-dialogue.html",
@@ -332,75 +232,6 @@
       "basis": "渲染后无可见图例·但系列证据 4 ⇒ 多系列却无图例"
     },
     {
-      "page": "site/data/text-search.html",
-      "sha": "a09a36d68976",
-      "static": {
-        "svg": true,
-        "cls": true,
-        "lib": false
-      },
-      "pageVerdict": "env_blocked",
-      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
-      "svgKinds": [
-        {
-          "cls": "si-icon",
-          "id": "",
-          "w": 16,
-          "h": 16,
-          "marks": 2,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "16x16·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "ico",
-          "id": "",
-          "w": 32,
-          "h": 32,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "32x32·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 4,
-      "verdict": "unknown",
-      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
-    },
-    {
-      "page": "site/dukou-engine.html",
-      "sha": "e32aad7ca84f",
-      "static": {
-        "svg": true,
-        "cls": false,
-        "lib": false
-      },
-      "pageVerdict": "no_chart",
-      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
-      "svgKinds": [],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 4,
-      "verdict": "nochart",
-      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
-    },
-    {
       "page": "site/en/81-hardships.html",
       "sha": "e3b87437f408",
       "static": {
@@ -469,36 +300,6 @@
       "consoleErrors": 4,
       "verdict": "multi_legend",
       "basis": "渲染后可见图例 9 项（≥2 ⇒ 多系列且图例齐备）"
-    },
-    {
-      "page": "site/en/ai-dialogue.html",
-      "sha": "b5cca2a3b35c",
-      "static": {
-        "svg": false,
-        "cls": false,
-        "lib": true
-      },
-      "pageVerdict": "env_blocked",
-      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
-      "svgKinds": [
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 7,
-      "verdict": "unknown",
-      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
     },
     {
       "page": "site/en/century-dialogue.html",
@@ -631,56 +432,6 @@
       "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
     },
     {
-      "page": "site/en/text-search.html",
-      "sha": "41f978bbb3df",
-      "static": {
-        "svg": true,
-        "cls": false,
-        "lib": false
-      },
-      "pageVerdict": "no_chart",
-      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
-      "svgKinds": [
-        {
-          "cls": "si-icon",
-          "id": "",
-          "w": 16,
-          "h": 16,
-          "marks": 2,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "16x16·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "ico",
-          "id": "",
-          "w": 32,
-          "h": 32,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "32x32·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 4,
-      "verdict": "nochart",
-      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
-    },
-    {
       "page": "site/guide.html",
       "sha": "390e5f94b0cc",
       "static": {
@@ -781,8 +532,257 @@
       "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
     },
     {
+      "page": "site/dashboard.html",
+      "sha": "e3467cffdc59",
+      "static": {
+        "svg": true,
+        "cls": true,
+        "lib": true
+      },
+      "pageVerdict": "has_chart",
+      "pageBasis": "渲染后有图表 svg 3 个（最大者：297x297·图元 4·文本 2·命中图表词表）",
+      "svgKinds": [
+        {
+          "cls": "icon-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "",
+          "id": "chart-cause",
+          "w": 297,
+          "h": 297,
+          "marks": 4,
+          "texts": 2,
+          "kind": "chart",
+          "basis": "297x297·图元 4·文本 2·命中图表词表"
+        },
+        {
+          "cls": "",
+          "id": "chart-ending",
+          "w": 273,
+          "h": 273,
+          "marks": 3,
+          "texts": 2,
+          "kind": "chart",
+          "basis": "273x273·图元 3·文本 2·命中图表词表"
+        },
+        {
+          "cls": "",
+          "id": "chart-difficulty",
+          "w": 273,
+          "h": 273,
+          "marks": 2,
+          "texts": 2,
+          "kind": "chart",
+          "basis": "273x273·图元 2·文本 2·命中图表词表"
+        },
+        {
+          "cls": "search-icon",
+          "id": "",
+          "w": 14,
+          "h": 14,
+          "marks": 2,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "14x14·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 18,
+      "visibleLegend": true,
+      "seriesEvidence": 4,
+      "seriesDesc": "填充色组 4·描边色组 1·同 x 堆叠段 0",
+      "consoleErrors": 6,
+      "verdict": "multi_legend",
+      "basis": "渲染后可见图例 18 项（≥2 ⇒ 多系列且图例齐备）"
+    },
+    {
+      "page": "site/data/ai-dialogue.html",
+      "sha": "d79de5832a09",
+      "static": {
+        "svg": false,
+        "cls": true,
+        "lib": true
+      },
+      "pageVerdict": "env_blocked",
+      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
+      "svgKinds": [
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 7,
+      "verdict": "unknown",
+      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
+    },
+    {
+      "page": "site/data/text-search.html",
+      "sha": "bc6a5296a74d",
+      "static": {
+        "svg": true,
+        "cls": true,
+        "lib": false
+      },
+      "pageVerdict": "env_blocked",
+      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
+      "svgKinds": [
+        {
+          "cls": "si-icon",
+          "id": "",
+          "w": 16,
+          "h": 16,
+          "marks": 2,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "16x16·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "ico",
+          "id": "",
+          "w": 32,
+          "h": 32,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "32x32·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 4,
+      "verdict": "unknown",
+      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
+    },
+    {
+      "page": "site/dukou-engine.html",
+      "sha": "ba2ea461cfe6",
+      "static": {
+        "svg": true,
+        "cls": false,
+        "lib": false
+      },
+      "pageVerdict": "no_chart",
+      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
+      "svgKinds": [],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 4,
+      "verdict": "nochart",
+      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
+    },
+    {
+      "page": "site/en/ai-dialogue.html",
+      "sha": "386e503eb6f8",
+      "static": {
+        "svg": false,
+        "cls": false,
+        "lib": true
+      },
+      "pageVerdict": "env_blocked",
+      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
+      "svgKinds": [
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 7,
+      "verdict": "unknown",
+      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
+    },
+    {
+      "page": "site/en/text-search.html",
+      "sha": "b968b39bd508",
+      "static": {
+        "svg": true,
+        "cls": false,
+        "lib": false
+      },
+      "pageVerdict": "no_chart",
+      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
+      "svgKinds": [
+        {
+          "cls": "si-icon",
+          "id": "",
+          "w": 16,
+          "h": 16,
+          "marks": 2,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "16x16·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "ico",
+          "id": "",
+          "w": 32,
+          "h": 32,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "32x32·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 4,
+      "verdict": "nochart",
+      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
+    },
+    {
       "page": "site/index.html",
-      "sha": "bb0197801d6e",
+      "sha": "1f40ff7f50aa",
       "static": {
         "svg": true,
         "cls": false,

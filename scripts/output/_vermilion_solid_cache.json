@@ -10,7 +10,7 @@
    "counts": {}
   },
   "data/_shell.html": {
-   "sha1": "6d42e8e76de38d1e6dea0f17beb5b81a71de6825",
+   "sha1": "d4a0cd5656eee8b2f1672580c7caacbddd5c5fc8",
    "counts": {}
   },
   "data/aesthetics.html": {
@@ -18,7 +18,7 @@
    "counts": {}
   },
   "data/ai-dialogue.html": {
-   "sha1": "e81b960f1839e6add6ee3b87b50c693d9bc7c17a",
+   "sha1": "f82502681a36fadbcc9224f38133308e540da7ae",
    "counts": {}
   },
   "data/business-model.html": {
@@ -78,7 +78,7 @@
    "counts": {}
   },
   "data/concept-device.html": {
-   "sha1": "9c7e48b05cb91f1df38d879760837cb8d893d145",
+   "sha1": "bdee640a3d8f85436663518da3f0c2ee88c23bdd",
    "counts": {}
   },
   "data/counterfactual.html": {
@@ -90,7 +90,7 @@
    "counts": {}
   },
   "data/cross-time-danmaku.html": {
-   "sha1": "8c6682c1dcba6e5970eaac006fa661552416c297",
+   "sha1": "0174259bb275180221dc558b9969bb70abf9c93b",
    "counts": {}
   },
   "data/cultural-misreading.html": {
@@ -138,7 +138,7 @@
    "counts": {}
   },
   "data/game-webnovel.html": {
-   "sha1": "338fca06bfb1876705620836f8d80530ba5d1558",
+   "sha1": "6a9aa699d7439694821e2d9f4d9cea44fe6d3568",
    "counts": {}
   },
   "data/global-pattern.html": {
@@ -330,7 +330,7 @@
    "counts": {}
   },
   "data/tag-cloud.html": {
-   "sha1": "e4df2f4b8aec038073b89dedccf77478f13041b7",
+   "sha1": "89505f25e8289ea27631535058134af640d3cd91",
    "counts": {}
   },
   "data/text-evolution.html": {
@@ -338,7 +338,7 @@
    "counts": {}
   },
   "data/text-search.html": {
-   "sha1": "a3ff7786192f707aae0d91337e4a2f3696711f93",
+   "sha1": "9a5add06fc8a3d200bbe0d45b18921c47fe4588c",
    "counts": {}
   },
   "data/theological-intervention-network.html": {
@@ -378,11 +378,11 @@
    "counts": {}
   },
   "dashboard.html": {
-   "sha1": "408cfff263f6caa5a279fad51a95ab61b01a5a69",
+   "sha1": "b306b669cb10826f204dc2114e2a9049ace9e806",
    "counts": {}
   },
   "dukou-engine.html": {
-   "sha1": "087adc8ca5dc9a4bfdaa34b0793d348a446feb30",
+   "sha1": "53ab2e3b21ee30e2ce49f53710c4ac7d847cc45f",
    "counts": {}
   },
   "guide.html": {
@@ -390,7 +390,7 @@
    "counts": {}
   },
   "index.html": {
-   "sha1": "177901f2e146518c0aee7d4dddce165c44ed82a9",
+   "sha1": "de53e7560815a284e91ab3da70d72f80d680f07c",
    "counts": {}
   },
   "rum-viewer.html": {
@@ -410,7 +410,7 @@
    "counts": {}
   },
   "en/academic-papers.html": {
-   "sha1": "7cff72b3bd9781d8ac1dcbcdbe7d786b9bfbe0fd",
+   "sha1": "e48089bf215b4c14262e74da1e8ed7faddaed546",
    "counts": {}
   },
   "en/aesthetics.html": {
@@ -418,7 +418,7 @@
    "counts": {}
   },
   "en/ai-dialogue.html": {
-   "sha1": "37da80fe44c6c410d3be9548f3e05120f78892c6",
+   "sha1": "7e4a3a4f48b057425d4665a865c5450bd70bcf42",
    "counts": {}
   },
   "en/bestiary.html": {
@@ -510,7 +510,7 @@
    "counts": {}
   },
   "en/concept-device.html": {
-   "sha1": "a1018cd4e9ea63769d8b1484ff80ed32e3a1e70a",
+   "sha1": "cd51d45df259f60235bb94815259fbefe26adfb7",
    "counts": {}
   },
   "en/counterfactual.html": {
@@ -534,7 +534,7 @@
    "counts": {}
   },
   "en/dashboard.html": {
-   "sha1": "8868e8e4845600be1765d10ee89b433fc8f7d8d8",
+   "sha1": "3408b920d41313a2be1aae587429a4983341a3ec",
    "counts": {}
   },
   "en/data-explorer.html": {
@@ -722,7 +722,7 @@
    "counts": {}
   },
   "en/game-webnovel.html": {
-   "sha1": "ce5673dbafe9b753a914c182885a951715ef1d05",
+   "sha1": "dfe431c2dab477eabca7d0ce8480eabb483606e7",
    "counts": {}
   },
   "en/global-pattern.html": {
@@ -914,7 +914,7 @@
    "counts": {}
   },
   "en/tag-cloud.html": {
-   "sha1": "ad5d5096eb1e29a3fe59908e298da9ca4731240d",
+   "sha1": "238d28f3bebf8743ff7ca54171263c7555d63a08",
    "counts": {}
   },
   "en/text-evolution.html": {
@@ -922,7 +922,7 @@
    "counts": {}
   },
   "en/text-search.html": {
-   "sha1": "bd0adee9540493fc8fd121bed635ef213a05763c",
+   "sha1": "da5f941cf0101c9433b107047136c7926640adc4",
    "counts": {}
   },
   "en/theological-intervention-network.html": {
@@ -954,5 +954,5 @@
    "counts": {}
   }
  },
- "generated_at": "2026-12-06T21:23:55.783Z"
+ "generated_at": "2026-12-06T22:12:44.915Z"
 }

@@ -28,7 +28,8 @@ TOK = {2: "--space-1", 4: "--space-2", 8: "--space-3", 12: "--space-4", 20: "--s
        80: "--space-11", 96: "--space-12",
        6: "--sp-6", 10: "--sp-10", 14: "--sp-14", 16: "--sp-16", 18: "--sp-18",
        22: "--sp-22", 26: "--sp-26", 28: "--sp-28", 30: "--sp-30",
-       36: "--sp-36", 44: "--sp-44", 60: "--sp-60", 72: "--sp-72"}
+       36: "--sp-36", 44: "--sp-44", 60: "--sp-60", 72: "--sp-72",
+       34: "--sp-34", 38: "--sp-38", 42: "--sp-42", 50: "--sp-50", 56: "--sp-56", 90: "--sp-90"}
 SP = re.compile(r"(?P<prop>(?:padding|margin|gap|row-gap|column-gap)"
                 r"(?:-(?:top|bottom|left|right))?)\s*:\s*(?P<val>[^;}]+)", re.I)
 FUNC = re.compile(r"calc\(|min\(|max\(|clamp\(")  # 只跳运算符函数；var() 与 px 混写是合法的，不得误伤
