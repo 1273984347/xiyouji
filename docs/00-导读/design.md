@@ -8,7 +8,7 @@
 > 再生成即覆盖。对账门禁 `check_design_doc_drift.py` 校验本文档 ↔ CSS 双向一致（PD-5·AC-2）。
 > 本文件不含生成日期等易变字段——保证「再生成逐字节一致」的反篡改比对（PD-5 检查 1）可长期成立。
 
-覆盖声明总数 **196**（light 141 / dark 55 / 其他 0）·来源节 7 个。修改令牌请改 `site/tokens.css` 后重跑导出。
+覆盖声明总数 **201**（light 146 / dark 55 / 其他 0）·来源节 7 个。修改令牌请改 `site/tokens.css` 后重跑导出。
 
 ## Light 主题（:root）
 
@@ -121,7 +121,7 @@
 | `--type-number` | `500 32px / 1.10 var(--font-mono)` |  |
 | `--accent-text` | `var(--accent-primary)` | W1261：朱砂文字色 = accent-primary（同一朱砂·避免第二种难辨红） |
 
-### W1260 · 宣纸刻本（Xuan Edition）语义令牌层（52）
+### W1260 · 宣纸刻本（Xuan Edition）语义令牌层（57）
 
 | 令牌 | 值 | 说明 |
 |---|---|---|
@@ -169,6 +169,11 @@
 | `--space-10` | `64px` |  |
 | `--space-11` | `80px` |  |
 | `--space-12` | `96px` |  |
+| `--sp-6` | `6px` |  |
+| `--sp-10` | `10px` |  |
+| `--sp-14` | `14px` |  |
+| `--sp-16` | `16px` |  |
+| `--sp-18` | `18px` |  |
 | `--indent-0` | `0` |  |
 | `--indent-1` | `1rem` |  |
 | `--indent-2` | `2rem` |  |

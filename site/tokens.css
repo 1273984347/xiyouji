@@ -536,6 +536,12 @@ html[data-theme="dark"] svg [fill="#6d4e65"] {
     --space-1: 2px; --space-2: 4px; --space-3: 8px;  --space-4: 12px;
     --space-5: 20px;   --space-6: 24px;   --space-7: 32px;   --space-8: 40px;
     --space-9: 48px;   --space-10: 64px;  --space-11: 80px;  --space-12: 96px;
+    /* —— 间距·密集区补充档（2px 步进·值命名命名空间·W1418）——
+       现有 --space-1…12 是**序号命名**的 12 档几何级数；补齐 6/10/14 等中间值必须重排序号
+       ⇒ 直接击穿 871 页既有消费面。故改用**值命名**命名空间 --sp-<px>：名即像素、可读，
+       插入新档永不重排。仅补密集区缺口；2/4/8/12 不重复定义（仍用 --space-1/2/3/4），
+       避免同一数值出现第二个事实源。20px 以上继续用 --space-* 大档（4px 步进）。 */
+    --sp-6: 6px; --sp-10: 10px; --sp-14: 14px; --sp-16: 16px; --sp-18: 18px;
     /* W1261 订正：语义层间距档**沿用既有 px 档字面值**（--space-2 = 4px）——
        语义层原写成 rem 档（--space-2: 0.5rem = 8px）⇒ 第 60 槽判据
        （computed marginTop 字面 vs token 字面）判红 ⇒ 改回 px 字面值，
