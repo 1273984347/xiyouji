@@ -106,6 +106,11 @@ function checkProtected(relPosix: string, mode: "read" | "write"): void {
  *  path-injection 仍 open。收敛为单条件后语义同时收紧：恰好等于根目录本身（目录）一律拒绝。 */
 function guardPath(root: string, rel: string, mode: "read" | "write", mustExist: boolean): string {
   const rootPrefix = root.endsWith(path.sep) ? root : root + path.sep;
+  // 跨平台片段判定：反斜杠一律视作分隔符——Windows 形态的 `..\..\x` 在 POSIX 上只是一个
+  // 文件名（path.resolve 不会归一），但语义上仍属越界尝试 ⇒ 平台无关口径直接拒绝。
+  if (rel.split(/[\\/]+/).includes("..")) {
+    throw new Error("路径越界：仅允许项目工作目录内的相对路径");
+  }
   const target = path.resolve(root, rel);
   if (!target.startsWith(rootPrefix)) {
     throw new Error("路径越界：仅允许项目工作目录内的相对路径");

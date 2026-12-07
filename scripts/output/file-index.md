@@ -2,15 +2,23 @@
 
 | 文件 | W | 说明 |
 |---|---|---|
-| docs/00-导读/（1 件） | W1440 | path-injection 守卫收敛 |
+| .github/workflows/（1 件） | W1440 | 级联/索引/统计/探针再产 |
+| archive/docs/（6 件） | W1440 | 级联/索引/统计/探针再产 |
+| docs/00-导读/（2 件） | W1440 | path-injection 守卫收敛 |
 | docs/11-方案报告/（1 件） | W1440 | 必刷面再产 |
-| scripts/output/（5 件） | W1440 | 本批 spec |
+| scripts/output/（13 件） | W1440 | 本批 spec |
+| site/（3 件） | W1440 | 级联/索引/统计/探针再产 |
+| site/data/（2 件） | W1440 | 级联/索引/统计/探针再产 |
 | tests/unit/（2 件） | W1440 | 必刷面再产 |
 | xiyouji-agent-web/server/（1 件） | W1440 | 守卫收敛：归一 + 单条件 startsWith（根/前缀一次解析复用） |
 | TODOS.md | W1440 | path-injection 守卫收敛 |
 | HANDOVER.md | W1440 | path-injection 守卫收敛 |
 | CHANGELOG.md | W1440 | path-injection 守卫收敛 |
 | pytest.ini | W1440 | 必刷面再产 |
+| AGENTS.md | W1440 | 级联/索引/统计/探针再产 |
+| CITATION.cff | W1440 | 级联/索引/统计/探针再产 |
+| README.md | W1440 | 级联/索引/统计/探针再产 |
+| STRUCTURE.md | W1440 | 级联/索引/统计/探针再产 |
 
 ## W1439 Code scanning 告警清理（2026-12-08）
 
