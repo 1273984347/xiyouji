@@ -28,7 +28,7 @@
 ## 一、当前进度（W1429 tests 族 3 件补 4 位零填充并同步 CI 注释与目录索引，tests 命名违规 3 归零，全仓 202 降 199；更早批次详见 CHANGELOG.md）
 
 > **近四批已收官并推送（W1396–W1399·2026-12-03）**：W1396 Harness phase-1（doc-sync 适配器）/ W1397 pre-commit P0 根修 / W1398 Harness phase-2（a11y 单门禁）/ W1399 坑表 E-325 + Delivery Gate 近 19 批耗时实算——四批均已入 `origin/main`（区间 `553a7ad8b`..`6cb9feafd`），CI 全绿，细节见各批 CHANGELOG 段；此前「未 push / 在途」表述已由本批按 git 实况订正。
-> **当前在途 = W1429**（批次命名 v2 P1：tests 族 3 件改名；断点＝续接面/认领/preflight，步骤见 [TODOS.md](TODOS.md) §一）。
+> **当前在途 = 无**（W1429 已提交 `ca074e55a` 并收官回填；批次命名 v2 存量剩 P2 docs 19 + assets 5、P3 产物 175）。
 
 > **待办单一入口（2026-11-27 用户令）**：未完成项、进行中项与其可复算判据集中在 [TODOS.md](TODOS.md)（只列未完成·完成即删）；本区只记已完成批次的结论。
 
