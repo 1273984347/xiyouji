@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T17:42:33.986Z",
+ "generated_at": "2026-12-07T18:42:38.265Z",
  "threshold": 3,
  "scope": "data,en",
  "bg_mode": "body",
@@ -40,7 +40,6 @@
   "data/concept-device.html": "a9ab157a66ba",
   "data/counterfactual.html": "c83a0d6133df",
   "data/criticism-history.html": "4c96eb38d669",
-  "data/cross-time-danmaku.html": "f72edcce5215",
   "data/cultural-misreading.html": "938059a9c29d",
   "data/customs-pass-route.html": "d664778e5189",
   "data/data-explorer.html": "39c8bf5a35a4",
@@ -187,7 +186,8 @@
   "en/timeline.html": "01ecb818d22e",
   "en/underworld-power-network.html": "4dd7d51127a7",
   "en/visual-art.html": "18991a30300f",
-  "en/workplace.html": "7f1747af4f7b"
+  "en/workplace.html": "7f1747af4f7b",
+  "data/cross-time-danmaku.html": "92674962136a"
  },
  "by_page": {}
 }

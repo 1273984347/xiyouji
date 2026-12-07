@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NyWwPw/tMkg5c+U+gLt+wpj7XbINLhLheO0wNi9edPU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://1273984347.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZRd4iWlMf9fPqcJA9ZwLBHdc4d6J08xeAIIgte4WDQg='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://1273984347.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#FAF7F0">
     <title>人物关系 3D 网络图：妖界6节点零从属零师徒 · 详解西游记</title>
@@ -1472,30 +1472,31 @@ svg text.dark-halo { stroke: rgba(20,20,30,0.85); }
             velocity.push(new THREE.Vector3(0, 0, 0));
         });
 
-        // 创建节点
-        EMBEDDED_DATA.nodes.forEach((node, i) => {
+        // 创建节点（W1435：共享单位几何 + 按阵营共享材质 + 分片构建）
+        // 原实现每节点 new SphereGeometry(radius,32,32)/RingGeometry + 独立材质 ⇒
+        // 22 次几何生成与 22×2 个材质；Lighthouse 4x CPU 节流下整段 init 成为单个
+        // ~700ms 长任务，TBT 中位 970–1378ms 超 900ms 预算。改为单位球/环按 radius 缩放
+        // （顶点数与 SphereGeometry(radius,32,32) 等价·视觉不变）+ 每批 6 节点让帧。
+        const sphereGeo = new THREE.SphereGeometry(1, 32, 32);
+        const ringGeoUnit = new THREE.RingGeometry(1.4, 1.6, 32);
+        const sphereMats = GROUP_COLORS.map(function (c) {
+            return new THREE.MeshPhongMaterial({ color: c, shininess: 80, specular: 0x444444 });
+        });
+        const ringMats = GROUP_COLORS.map(function (c) {
+            return new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.4, side: THREE.DoubleSide });
+        });
+        function buildNode(node, i) {
             const radius = 4 + node.importance * 0.8;
-            const geo = new THREE.SphereGeometry(radius, 32, 32);
-            const mat = new THREE.MeshPhongMaterial({
-                color: GROUP_COLORS[node.group],
-                shininess: 80,
-                specular: 0x444444
-            });
-            const mesh = new THREE.Mesh(geo, mat);
+            const mesh = new THREE.Mesh(sphereGeo, sphereMats[node.group]);
+            mesh.scale.setScalar(radius);
             mesh.position.copy(nodePositions[i]);
             mesh.userData = { nodeIndex: i, node: node };
             scene.add(mesh);
             nodeMeshes.push(mesh);
 
             // 节点光环（外圈）
-            const ringGeo = new THREE.RingGeometry(radius * 1.4, radius * 1.6, 32);
-            const ringMat = new THREE.MeshBasicMaterial({
-                color: GROUP_COLORS[node.group],
-                transparent: true,
-                opacity: 0.4,
-                side: THREE.DoubleSide
-            });
-            const ring = new THREE.Mesh(ringGeo, ringMat);
+            const ring = new THREE.Mesh(ringGeoUnit, ringMats[node.group]);
+            ring.scale.setScalar(radius);
             ring.position.copy(nodePositions[i]);
             ring.lookAt(camera.position);
             mesh.userData.ring = ring;
@@ -1507,29 +1508,28 @@ svg text.dark-halo { stroke: rgba(20,20,30,0.85); }
             sprite.position.y += radius + 8;
             mesh.userData.label = sprite;
             scene.add(sprite);
-        });
+        }
 
         // 创建边
-        const lineMat = new THREE.LineBasicMaterial({
-            color: 0xaab8c8,
-            transparent: true,
-            opacity: 0.4
-        });
-        EMBEDDED_DATA.links.forEach(link => {
-            const geo = new THREE.BufferGeometry();
-            const positions = new Float32Array(6);
-            geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-            const line = new THREE.Line(geo, lineMat);
-            scene.add(line);
-            linkLines.push({ line: line, source: link.source, target: link.target, type: link.type });
-        });
+        function buildEdges() {
+            const lineMat = new THREE.LineBasicMaterial({
+                color: 0xaab8c8,
+                transparent: true,
+                opacity: 0.4
+            });
+            EMBEDDED_DATA.links.forEach(link => {
+                const geo = new THREE.BufferGeometry();
+                const positions = new Float32Array(6);
+                geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+                const line = new THREE.Line(geo, lineMat);
+                scene.add(line);
+                linkLines.push({ line: line, source: link.source, target: link.target, type: link.type });
+            });
+        }
 
         // Raycaster
         raycaster = new THREE.Raycaster();
         mouse = new THREE.Vector2();
-
-        // 鼠标事件（点击看详情·悬停看提示）
-        bindNodeEvents(container);
 
         // 窗口调整
         window.addEventListener("resize", onWindowResize);
@@ -1543,7 +1543,29 @@ svg text.dark-halo { stroke: rgba(20,20,30,0.85); }
             }
         });
 
-        animate();
+        // W1435：分片构建（每批 6 节点·批间让出主线程）——TBT 只计 >50ms 的长任务，
+        // 让帧后单批任务远低于阈值；构建完成后才启动 animate（首帧渲染仍会编译着色器，
+        // 那部分不受分片影响，但已不再是 init 与首帧叠加的单体长任务）。
+        (async function buildScene() {
+            const BATCH = 6;
+            const n = EMBEDDED_DATA.nodes.length;
+            const nextFrame = function () {
+                return new Promise(function (resolve) {
+                    if (window.requestAnimationFrame) requestAnimationFrame(resolve);
+                    else setTimeout(resolve, 0);
+                });
+            };
+            for (let start = 0; start < n; start += BATCH) {
+                const end = Math.min(start + BATCH, n);
+                for (let i = start; i < end; i++) buildNode(EMBEDDED_DATA.nodes[i], i);
+                if (end < n) await nextFrame();
+            }
+            await nextFrame();          // 节点标签收尾与建边分到两帧，避免叠加成长任务
+            buildEdges();
+            bindNodeEvents(container);
+            await nextFrame();          // 首帧渲染（着色器编译）单独成帧
+            animate();
+        })();
     }
 
     // 文字精灵
@@ -1660,6 +1682,12 @@ svg text.dark-halo { stroke: rgba(20,20,30,0.85); }
                 selectedNode.material.emissive.setHex(0x000000);
             }
             selectedNode = mesh;
+            // W1435：球体材质按阵营共享（降初始化长任务）⇒ 选中态必须先克隆一份再改 emissive，
+            // 否则同阵营全部节点会一起高亮。
+            if (!mesh.userData.ownMat) {
+                mesh.material = mesh.material.clone();
+                mesh.userData.ownMat = true;
+            }
             mesh.material.emissive.setHex(0x442200);
 
             // 显示信息面板

@@ -25,6 +25,16 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1371（2026-12-01）：收官链 add 步路径截断守卫
+
+**本批要点**（W1371 收官链 add 步路径截断守卫批）：
+
+> **来源**：W1370 收官时 `[add]` 报「跳过 3 个尚不存在的路径：ocs/…、cripts/…」，追查确认**不是** `batch_closeout` 的缺陷——`collect_paths` 解析 spec 行正确（实测 33 项零截断），截断来自调用方脚本「先 strip 再去 [3:]」（` M path` → `M path` → 切掉 `path` 首字符）。本批修的是**暴露面**：错误路径原本被当「尚未创建」静默跳过，一路带到第 45/31 槽才以「工作树未提交残留」显现。
+> - **改法**：`_add_paths` 对缺失项做反查——用 `git ls-files`（含未跟踪未忽略）建「去前 k 字符」索引，若某缺失路径恰好等于某真实路径去掉前 k 字符（k≤3），判为截断并 **fail-closed**（不做部分暂存），同时打印「错误值 ⇒ 应为值」。
+> - **验证（三向）**：`cripts/verify_delivery.py` ⇒ rc=False 且提示「应为 scripts/verify_delivery.py（去前 1 字符）」；真实路径 ⇒ rc=True 正常 add；真·未落盘报告件 ⇒ 仍按原设计跳过且 rc=True（不误伤 W1114 口径）。
+> - **未改**：`collect_paths` 的解析逻辑与 W1114 的「不存在则跳过」语义保持不变，只在疑似截断时升级为阻断。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、scripts/batch_closeout.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1371.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1371_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html。
+
 ### W1370（2026-12-01）：去猴补丁：显式 ctx.run 与段数去硬编码
 
 **本批要点**（W1370 去除 subprocess 全局猴补丁批）：

@@ -1,3 +1,16 @@
+### W1435（2026-12-08）：3D 页 TBT 稳定化批
+
+**本批要点**（W1435 3D 页 TBT 稳定化批）：
+
+> **来源**：W1434 推送后 Lighthouse CI 红 —— `character-relationship-3d.html` 的 TBT 三次中位 1378.5 / 1197.5 / 970.5ms（预算 900ms，W557 已单独定档）。
+> - **先取证（排除 W1434 关联）**：该页 **0 个 `<text>` 且不引入 `label-contrast.js`**；上一轮 CI 同页 TBT=0ms，属软件渲染路径差异。
+> - **复现（SwiftShader + 4x CPU 节流 = Lighthouse desktop 口径）**：本机 TBT **636–699ms**（单次长任务 ~700–750ms）；CPU 采样无 JS 热点（`(program)` 9.5%、其余全 idle）；两个实验变体（球体分段 32×32→8×6、去掉 22 张标签纹理）**均无稳定改善** ⇒ 主导是「init 同步单体长任务 + 首帧渲染的浏览器内部成本（着色器编译/纹理上传）」而非几何量。
+> - **修法**：① 共享单位几何（`SphereGeometry(1,32,32)` / `RingGeometry(1.4,1.6,32)` 各一份，按 `radius` 缩放——顶点数与逐节点建几何等价）；② 材质按阵营共享（`GROUP_COLORS.map` 球体/光环各 5 份）；③ **分片构建**（每批 6 节点，节点/建边/首帧三处 `await nextFrame()` 让出主线程）；④ 选中态先克隆材质再改 `emissive`（否则同阵营节点会一起高亮）。
+> - **验证**：4x+SwiftShader TBT **636–699ms → 140–340ms**（多轮；个别轮 754ms 归因首帧固定成本）；`node scripts/check_chart_values.js --gate` = 228 页 **0 FAIL**；`tests/unit/test_w1435_rel3d_chunking.py` **6 例**（单位几何单点、材质共享、分片让帧、选中克隆、禁逐节点几何）；CSP 重算 1 页、零漂移。
+> - **预算口径**：**不放宽 900ms**（W557 定档维持），以结构修法换余量；推送后以 Lighthouse 复核为准。
+> - **文件**：site/data/character-relationship-3d.html、tests/unit/test_w1435_rel3d_chunking.py、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1435_spec.json
+
+
 ### W1434（2026-12-08）：第 43 槽 CI 红根修批
 
 **本批要点**（W1434 第 43 槽 CI 红根修批）：
@@ -854,16 +867,6 @@
 > - **第 42 槽**：两工具均由测试面覆盖，0 FAIL（未新增豁免行）。
 > - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/INDEX.md、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1372.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1372_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/risk_precheck.py、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_mutation_lab.py、tests/unit/test_risk_precheck.py。
 
-### W1371（2026-12-01）：收官链 add 步路径截断守卫
-
-**本批要点**（W1371 收官链 add 步路径截断守卫批）：
-
-> **来源**：W1370 收官时 `[add]` 报「跳过 3 个尚不存在的路径：ocs/…、cripts/…」，追查确认**不是** `batch_closeout` 的缺陷——`collect_paths` 解析 spec 行正确（实测 33 项零截断），截断来自调用方脚本「先 strip 再去 [3:]」（` M path` → `M path` → 切掉 `path` 首字符）。本批修的是**暴露面**：错误路径原本被当「尚未创建」静默跳过，一路带到第 45/31 槽才以「工作树未提交残留」显现。
-> - **改法**：`_add_paths` 对缺失项做反查——用 `git ls-files`（含未跟踪未忽略）建「去前 k 字符」索引，若某缺失路径恰好等于某真实路径去掉前 k 字符（k≤3），判为截断并 **fail-closed**（不做部分暂存），同时打印「错误值 ⇒ 应为值」。
-> - **验证（三向）**：`cripts/verify_delivery.py` ⇒ rc=False 且提示「应为 scripts/verify_delivery.py（去前 1 字符）」；真实路径 ⇒ rc=True 正常 add；真·未落盘报告件 ⇒ 仍按原设计跳过且 rc=True（不误伤 W1114 口径）。
-> - **未改**：`collect_paths` 的解析逻辑与 W1114 的「不存在则跳过」语义保持不变，只在疑似截断时升级为阻断。
-> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、scripts/batch_closeout.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1371.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1371_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -871,7 +874,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1434），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1435），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
