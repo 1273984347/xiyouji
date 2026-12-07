@@ -177,8 +177,6 @@
 
 
 
-| W1372 | 备件批 3 落地（变异测试台 / 提交前风险预判）+ 7 例单测 | a6358dcb1 | W1372 | **已收官**（a6358dcb1） | 主会话 2026-12-01（W1372） | scripts/mutation_lab.py · scripts/risk_precheck.py · scripts/output/mutation-specs.json · tests/unit/test_mutation_lab.py · tests/unit/test_risk_precheck.py |
-| W1373 | S-4 方案 B：生成 scripts/ENTRY-MAP.md 入口分类索引（+ build_entry_map 抽 collect_entries/修 ROOT 层数） + Backlog 对账清偿（52 批点名） | df12cd0da | W1373 | **已收官**（df12cd0da·Backlog 对账已执行·S-4 方案 B 入口分类索引落地·W1320 行形态补正） | 主会话 2026-12-01（W1373） | scripts/ tests/unit |
 | W1374 | 入口索引挂载为门禁（gen_entry_map --check 挂第 45 槽旁·无编号段） | 33f871aff | W1374 | **已收官**（33f871aff·入口索引无编号严格段·挂载首跑即自证有效） | 主会话 2026-12-01（W1374） | scripts/ docs/ tests/unit |
 | W1375 | 收官链新增 entrymap 步（入口索引随批自动重生·免「每批必记得重跑」） | 0ebdf9947 | W1375 | **已收官**（0ebdf9947·入口索引随批重生·收官链自证跑通） | 主会话 2026-12-01（W1375） | scripts/ tests/unit |
 | W1376 | 变异测试规格补 10 条（+2 负对照）+ 修测试台两处假阳性（.js 用 node 启动 / expect_marker） | b1fe064ee | W1376 | **已收官**（b1fe064ee·12 条规格双副本实测·覆盖率 1.8%→8.8%） | 主会话 2026-12-01（W1376） | scripts/ tests/unit docs/agent |
@@ -237,3 +235,4 @@
 | W1429 | 批次命名 v2 P1 迁移：tests 族 3 件补 4 位零填充（test_w266 / test_w851 两件） | ca074e55a | W1429 | **已收官**（ca074e55a·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1429） | tests/e2e/test_w0266_e2e_extended.js · tests/unit/test_w0851_j1_name_audit.py · tests/unit/test_w0851_visual_regression_probe.py · .github/workflows/ci.yml · .github/workflows/README.md · scripts/check_batch_naming.py · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1430 | 批次命名 v2 P2 迁移：docs 19 + assets 4 + site 1 统一 w 前缀并去日期 | 13ef9c2e6 | W1430 | **已收官**（13ef9c2e6·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1430） | docs/11-方案报告 · assets/design · assets/promo/plate-set · site/static/images · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1431 | 批次命名 v2 P3 迁移：产物层 175 件零填充 + 级联清单生成器改 _w####_cascade_files | 44c9a3198 | W1431 | **已收官**（44c9a3198·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1431） | scripts/batch_cascade.py · scripts/chain_sync.py · scripts/utils/gate_common.py · scripts/check_icon_fields.py · scripts/j1_name_audit.py · scripts/scan_targets.py · scripts/stats.py · scripts/patch_ratio.py · scripts/README.md · docs/00-导读/文档规范.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+| W1432 | 依赖漏洞处理与推送后自动巡检：两 npm 面 14→0 + dependency-audit 工作流 | —（待回填） | —（待回填） | 在途（认领·未收官） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1432） | scripts/check_dep_vulns.py · tests/unit/test_w1432_dep_vulns.py · .github/workflows/dependency-audit.yml · .github/workflows/README.md · docs/10-方法论沉淀/批次交付流水线.md · xiyouji-desktop/package.json · scripts/lighthouse/package.json · TODOS.md · HANDOVER.md · CHANGELOG.md |

@@ -25,6 +25,18 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1368（2026-11-30）：对抗审查清偿 + 备件批 1 落地
+
+**本批要点**（W1368 对抗审查清偿 + 备件批 1 落地批）：
+
+> **来源**：AIOps 备件批 1 落地前项目五检被 W1164 硬拦（对抗审查距 W1327 已 40 批 ≥ 20×2）⇒ 按 docs/agent/adversarial-audit-prompt.md 派发 A–G 全仓只读审查，得 P1×1/P2×8/P3×10；本批先修完 A 组 9 项再落地批 1。
+> - **A 组 9 项全修（逐项实测）**：① P1 mutation_lab --apply 原只判 isdir ⇒ 传 `.` 即接受主工作树且改写无还原；改 realpath 三重拒绝 + 写前备份 finally 还原；修此条另抓 2 缺陷（门禁路径与 cwd 重复拼接致 Python exit 2 被误记判红成假 ok、_inside 对盘根 D:// 比较恒假）。② 测试根定位由 parents[3] 改向上搜索，定位失败抛错而非 skip（原迁 tests/unit 后 7 条全 skip 仍显示绿）。③ 测试补 scripts/<name> 字面量锚点满足第 42 槽兼容分支。④ check_refresh_order 补 git 返回码分支 + XY 语义（MM 判违规）。⑤ audit_oneoff 空集不再 return 0 绕过守卫。⑥ apply_batch 改三阶段（预检→复制→暂存），冲突批次零复制。⑦ preflight C1 比集合、C7 改 json 解析预约表。⑧ build_entry_map 优先在版 .githooks。⑨ check_path_form 排除表按目录名逐段判断（--scan archive 806→0）。
+> - **落地三工具**：check_path_form.py（502 文件 0 违规；扫描面守卫 ≥300 防「没扫到」伪装「零违规」）、check_refresh_order.py（未暂存/MM 判违规，git 失败不再当无改动）、audit_oneoff.py（1043 文件 → 190 无引用；空集走守卫）。统一契约：低于阈值 ⇒ 退出码 2 + 不落盘 + 逐项诊断。
+> - **自伤修复**：检查器把自己的 docstring 示例判 P1；P3 Set-Content 规则对 .py 天然误报（该串在非 ps 文件里只能是字符串）⇒ 收窄到 .ps1/.psm1，--scan scripts tests 由 3 违规降为 0。
+> - **第 42 槽**：A-1/A-2 走测试面（4+3 例），A-5 补 test_audit_oneoff.py（2 例）⇒ 0 FAIL；未走豁免（--save-baseline 因 3 个历史脚本未分类而拒绝重建）。
+> - **验证**：pytest 三份单测 9 passed；check_script_coverage 0 FAIL；台账体积窗触发后按门禁指引执行 archive_ledger_rows.py --apply（迁出 W1308-W1309，正本 59 行）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/INDEX.md、scripts/audit_oneoff.py、scripts/check_path_form.py、scripts/check_refresh_order.py、scripts/output/_cascade_files_W1368.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1368_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_audit_oneoff.py、tests/unit/test_check_path_form.py、tests/unit/test_check_refresh_order.py。
+
 ### W1367（2026-11-29）：第 43 门禁抗抖动与诊断明细 + release 批次号截断修复
 
 **本批要点**（W1367 第 43 门禁抗抖动与诊断明细 + release 批次号截断修复批）：

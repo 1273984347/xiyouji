@@ -1,3 +1,17 @@
+### W1432（2026-12-07）：依赖漏洞处理与推送后自动巡检批
+
+**本批要点**（W1432 依赖漏洞处理与推送后自动巡检批）：
+
+> **来源**：用户 2026-12-07 令「处理 GitHub 提示的依赖漏洞，以后推送完成之后自动处理」。
+> - **修前取证**：GitHub 默认分支面板 32 条（7 moderate / 25 low）；本地实跑 `npm audit`——lighthouse 面 4 moderate、desktop 面 10 moderate（同源于 glob GHSA-c6wh-w8c3-cv3g 链），scripts / agent-web 0，`pip-audit -r` 0。面板数与本地数不一致的原因：Dependabot 异步重算（W1191/W1193 先例）+ 低危计数口径差异。
+> - **修复（零 --force）**：desktop `electron-builder` 26.15.3→26.18.0 + `overrides.glob ^14.0.8`（双形态模块·CJS require 仍可用）；lighthouse `@lhci/cli` 0.16.0→0.16.1 + 同款 glob 覆盖。复审四面**全部 0 条**；`npx lhci --version` / `npx electron-builder --version` / `npm test`（desktop 22 例）均通过。
+> - **自动化**：新增 `scripts/check_dep_vulns.py`（npm ×4 + pip-audit 单入口，high/critical 判红，`--fix` 只改 lockfile）与 `.github/workflows/dependency-audit.yml`（push main 后自动跑：有安全修复面开 draft PR，无修复面登记/追加 issue，每周一兜底）；流水线补第 8 步。
+> - **口径纪律**：告警面板异步重算 ⇒ 清单已修而告警未消时以脚本实跑为准；修复不跨 major，避免为消告警引入行为变更。
+> - **测试面**：`pytest tests/unit/test_w1432_dep_vulns.py + test_w1392_dep_security.py` = 8 passed；`check_action_refs.py` PASS；desktop `npm test` 通过。
+
+> - **文件**：scripts/check_dep_vulns.py、tests/unit/test_w1432_dep_vulns.py、.github/workflows/dependency-audit.yml、.github/workflows/README.md、docs/10-方法论沉淀/批次交付流水线.md、xiyouji-desktop/package.json、xiyouji-desktop/package-lock.json、xiyouji-desktop/tests/updater-config.test.mjs、scripts/lighthouse/package.json、scripts/lighthouse/package-lock.json、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1432_spec.json
+
+
 ### W1431（2026-12-07）：批次命名 v2 P3 迁移批
 
 **本批要点**（W1431 批次命名 v2 P3 迁移批）：
@@ -845,18 +859,6 @@
 > - **验证**：pytest 5 passed；check_script_coverage 0 FAIL；两工具落地后正样本条目数与源码实测一致。
 > - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/INDEX.md、scripts/build_entry_map.py、scripts/extract_fingerprints.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1369.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1369_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_build_entry_map.py、tests/unit/test_extract_fingerprints.py。
 
-### W1368（2026-11-30）：对抗审查清偿 + 备件批 1 落地
-
-**本批要点**（W1368 对抗审查清偿 + 备件批 1 落地批）：
-
-> **来源**：AIOps 备件批 1 落地前项目五检被 W1164 硬拦（对抗审查距 W1327 已 40 批 ≥ 20×2）⇒ 按 docs/agent/adversarial-audit-prompt.md 派发 A–G 全仓只读审查，得 P1×1/P2×8/P3×10；本批先修完 A 组 9 项再落地批 1。
-> - **A 组 9 项全修（逐项实测）**：① P1 mutation_lab --apply 原只判 isdir ⇒ 传 `.` 即接受主工作树且改写无还原；改 realpath 三重拒绝 + 写前备份 finally 还原；修此条另抓 2 缺陷（门禁路径与 cwd 重复拼接致 Python exit 2 被误记判红成假 ok、_inside 对盘根 D:// 比较恒假）。② 测试根定位由 parents[3] 改向上搜索，定位失败抛错而非 skip（原迁 tests/unit 后 7 条全 skip 仍显示绿）。③ 测试补 scripts/<name> 字面量锚点满足第 42 槽兼容分支。④ check_refresh_order 补 git 返回码分支 + XY 语义（MM 判违规）。⑤ audit_oneoff 空集不再 return 0 绕过守卫。⑥ apply_batch 改三阶段（预检→复制→暂存），冲突批次零复制。⑦ preflight C1 比集合、C7 改 json 解析预约表。⑧ build_entry_map 优先在版 .githooks。⑨ check_path_form 排除表按目录名逐段判断（--scan archive 806→0）。
-> - **落地三工具**：check_path_form.py（502 文件 0 违规；扫描面守卫 ≥300 防「没扫到」伪装「零违规」）、check_refresh_order.py（未暂存/MM 判违规，git 失败不再当无改动）、audit_oneoff.py（1043 文件 → 190 无引用；空集走守卫）。统一契约：低于阈值 ⇒ 退出码 2 + 不落盘 + 逐项诊断。
-> - **自伤修复**：检查器把自己的 docstring 示例判 P1；P3 Set-Content 规则对 .py 天然误报（该串在非 ps 文件里只能是字符串）⇒ 收窄到 .ps1/.psm1，--scan scripts tests 由 3 违规降为 0。
-> - **第 42 槽**：A-1/A-2 走测试面（4+3 例），A-5 补 test_audit_oneoff.py（2 例）⇒ 0 FAIL；未走豁免（--save-baseline 因 3 个历史脚本未分类而拒绝重建）。
-> - **验证**：pytest 三份单测 9 passed；check_script_coverage 0 FAIL；台账体积窗触发后按门禁指引执行 archive_ledger_rows.py --apply（迁出 W1308-W1309，正本 59 行）。
-> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/INDEX.md、scripts/audit_oneoff.py、scripts/check_path_form.py、scripts/check_refresh_order.py、scripts/output/_cascade_files_W1368.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1368_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_audit_oneoff.py、tests/unit/test_check_path_form.py、tests/unit/test_check_refresh_order.py。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -864,7 +866,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1431），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1432），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

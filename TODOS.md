@@ -10,7 +10,12 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-（无——W1431 已于 2026-12-07 提交 `44c9a3198` 并收官回填；批次命名 v2 P0-P3 全部落地，全仓命名违规 0）
+- **W1432 依赖漏洞处理与推送后自动巡检**
+  - 已完成：四面审计取证（lighthouse 4 / desktop 10 / scripts 0 / agent-web 0 / pip 0）· electron-builder 26.18.0 + @lhci/cli 0.16.1 + glob 覆盖 ^14.0.8 → 四面 0 · 新增 check_dep_vulns.py（自检 6 例·单测 5 例）与 dependency-audit.yml · 流水线补第 8 步
+  - 当前步骤：写续接面 → 台账认领 → preflight → spec/级联/门禁
+  - 下一步：提交两笔 → 推送 → 触发新工作流验证自动巡检 → 回填台账
+  - 判据：`python scripts/check_dep_vulns.py --strict` 退出 0 · `verify_delivery.py --scope full` 核心全过 · `check_action_refs.py` PASS
+  - 关键文件：scripts/check_dep_vulns.py、tests/unit/test_w1432_dep_vulns.py、.github/workflows/dependency-audit.yml、xiyouji-desktop/package.json、scripts/lighthouse/package.json
 ## 一之二、挂起交付（下一批首笔提交带走）
 
 > 用户 2026-11-27 裁决：不单独占一次推送，并入**下一批 W 批次的首笔提交**。

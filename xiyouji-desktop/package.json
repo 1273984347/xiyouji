@@ -23,10 +23,11 @@
   },
   "devDependencies": {
     "electron": "44.9.1",
-    "electron-builder": "26.15.3"
+    "electron-builder": "26.18.0"
   },
   "overrides": {
     "minimatch@>=9.0.0 <11.0.1": "^11.0.5",
-    "tar": "^8.0.4"
+    "tar": "^8.0.4",
+    "glob": "^14.0.8"
   }
 }

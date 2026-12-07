@@ -1,0 +1,116 @@
+# W1432：推送后依赖漏洞自动巡检与安全修复（用户 2026-12-07 令「以后推送完成之后自动处理」）
+# 与 dependency-review.yml 分工：那个只审 PR 的依赖**变更**；本件审 main 上的**存量告警**。
+# 判据口径见 scripts/check_dep_vulns.py：high/critical 才阻断，low/moderate 只报告
+#（上游未必有修复版，硬拦会逼出豁免）；修复只用 npm audit fix（不 --force，禁跨 major 破坏）。
+name: Dependency Audit
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 22 * * 0"   # 每周一 06:00（CST）兜底巡检——Dependabot 异步重算，不能只靠推送触发
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dep-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: 依赖巡检与自动修复
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: "3.12"
+
+      - name: 安装 pip-audit
+        run: python -m pip install --quiet pip-audit
+
+      - name: 巡检（--strict：high/critical 判红）
+        id: audit
+        shell: bash
+        run: |
+          set +e
+          python scripts/check_dep_vulns.py --strict --json > dep-audit-before.json
+          RC=$?
+          echo "rc=$RC" >> "$GITHUB_OUTPUT"
+          echo "巡检退出码=$RC"
+
+      - name: 尝试安全修复（仅 lockfile·不 --force）
+        if: steps.audit.outputs.rc != '0'
+        shell: bash
+        run: |
+          set +e
+          for d in scripts scripts/lighthouse xiyouji-agent-web xiyouji-desktop; do
+            if [ -f "$d/package-lock.json" ]; then
+              echo "::group::npm audit fix @ $d"
+              (cd "$d" && npm audit fix --package-lock-only --no-audit --no-fund)
+              echo "::endgroup::"
+            fi
+          done
+          python scripts/check_dep_vulns.py --strict --json > dep-audit-after.json
+          echo "修后退出码=$?"
+
+      - name: 有安全修复面时开 PR（同标题去重）
+        if: steps.audit.outputs.rc != '0'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "无安全修复面（需人工跨 major 升级）"
+            exit 0
+          fi
+          if gh pr list --state open --search "自动修复依赖漏洞 in:title" | grep -q .; then
+            echo "已有 open 修复 PR，跳过（避免重复开单）"
+            exit 0
+          fi
+          BR="chore/dep-audit-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add -A
+          git commit -m "chore(deps): npm audit fix 自动修复依赖漏洞"
+          git push origin "$BR"
+          gh pr create --draft --head "$BR" --base main \
+            --title "chore(deps): 自动修复依赖漏洞（${GITHUB_RUN_ID}）" \
+            --body-file dep-audit-after.json
+
+      - name: 仍有阻断项时登记 issue（同标题去重）
+        if: steps.audit.outputs.rc != '0'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          REPORT="dep-audit-after.json"
+          [ -s "$REPORT" ] || REPORT="dep-audit-before.json"
+          BLOCKING=$(REPORT="$REPORT" python -c "import json,os;d=json.load(open(os.environ['REPORT'],encoding='utf-8'));t=d.get('totals',{});print(t.get('high',0)+t.get('critical',0))")
+          echo "剩余 high/critical = $BLOCKING"
+          if [ "$BLOCKING" != "0" ]; then
+            TITLE="[自动巡检] 依赖漏洞待处理（high/critical）"
+            cp "$REPORT" dep-issue.md
+            N="$(gh issue list --state open --search "\"$TITLE\" in:title" --json number -q '.[0].number' || true)"
+            if [ -n "$N" ] && [ "$N" != "null" ]; then
+              gh issue comment "$N" --body-file dep-issue.md
+            else
+              gh issue create --title "$TITLE" --body-file dep-issue.md
+            fi
+          else
+            echo "无 high/critical 残留（low/moderate 按口径只报告）"
+          fi

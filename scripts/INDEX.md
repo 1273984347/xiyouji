@@ -51,7 +51,7 @@
 - `rag/`
 - `utils/`
 
-## 文件（263）
+## 文件（264）
 
 ### Markdown 文档
 
@@ -125,6 +125,7 @@
 - `check_dataset_manifest.py`
 - `check_dataset_provenance.py`
 - `check_db_schema.py`
+- `check_dep_vulns.py`
 - `check_design_asset_manifest.py`
 - `check_design_doc_drift.py`
 - `check_design_identity.py`

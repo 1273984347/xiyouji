@@ -10,12 +10,13 @@
 
 - （无）
 
-## 文件（12）
+## 文件（13）
 
 ### 数据与配置
 
 - `ci-sim.yml`
 - `ci.yml`
+- `dependency-audit.yml`
 - `dependency-review.yml`
 - `fuzz.yml`
 - `pages.yml`

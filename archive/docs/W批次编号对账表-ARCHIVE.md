@@ -1338,3 +1338,6 @@
 - 2026-12-07（修剪迁入 2 行·W1370-W1371·号序切分）
 | W1370 | S-2 去掉 subprocess.run 全局猴补丁（显式 ctx.run）+ S-1 前提订正（段数去硬编码） | 307728f07 | W1370 | **已收官**（307728f07） | 主会话 2026-12-01（W1370） | scripts/verify_delivery.py |
 | W1371 | batch_closeout 的 add 步加「路径截断」fail-closed 守卫 | 8d4e15ac3 | W1371 | **已收官**（8d4e15ac3） | 主会话 2026-12-01（W1371） | scripts/batch_closeout.py |
+- 2026-12-07（修剪迁入 2 行·W1372-W1373·号序切分）
+| W1372 | 备件批 3 落地（变异测试台 / 提交前风险预判）+ 7 例单测 | a6358dcb1 | W1372 | **已收官**（a6358dcb1） | 主会话 2026-12-01（W1372） | scripts/mutation_lab.py · scripts/risk_precheck.py · scripts/output/mutation-specs.json · tests/unit/test_mutation_lab.py · tests/unit/test_risk_precheck.py |
+| W1373 | S-4 方案 B：生成 scripts/ENTRY-MAP.md 入口分类索引（+ build_entry_map 抽 collect_entries/修 ROOT 层数） + Backlog 对账清偿（52 批点名） | df12cd0da | W1373 | **已收官**（df12cd0da·Backlog 对账已执行·S-4 方案 B 入口分类索引落地·W1320 行形态补正） | 主会话 2026-12-01（W1373） | scripts/ tests/unit |

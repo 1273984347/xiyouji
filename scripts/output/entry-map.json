@@ -1,9 +1,9 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 252,
+ "total_scripts": 253,
  "by_category": {
   "gate": 77,
-  "ci": 27,
+  "ci": 28,
   "hook": 0,
   "make": 12,
   "script": 61,
@@ -1461,6 +1461,25 @@
    ],
    "docs": [
     "docs/agent/agent-web.md"
+   ]
+  },
+  {
+   "script": "scripts/check_dep_vulns.py",
+   "cat": "ci",
+   "gate_slots": 0,
+   "ci": [
+    "dependency-audit.yml"
+   ],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1432_dep_vulns.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/10-方法论沉淀/批次交付流水线.md"
    ]
   },
   {
@@ -4193,9 +4212,7 @@
     "tests/unit/test_risk_precheck.py"
    ],
    "weak_refs": [],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/run_all.py",

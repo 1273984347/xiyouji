@@ -5,14 +5,14 @@
 >
 > 数据源：`verify_delivery.py` 的 `Gate(script=…)` 注册 · `.github/workflows/*.yml` · `.githooks/*` · `Makefile` 目标 · `scripts/` 内其他脚本正文中的文件名引用 · `tests/` 单测引用 · `docs/` 与根级治理文档中的 `scripts/<name>`（排除 `archive/`、`CHANGELOG.md`、`scripts/output/`）。
 >
-> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **252** 个。
+> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **253** 个。
 
 ## 摘要
 
 | 类别 | 脚本数 | 含义 |
 |---|---:|---|
 | 挂门禁 | 77 | 由 verify_delivery.py 注册，跑交付门禁即执行；**改它必须先跑 `--scope docs`** |
-| CI 独立 | 27 | 由 .github/workflows 调用、未挂门禁，push 时在 CI 执行 |
+| CI 独立 | 28 | 由 .github/workflows 调用、未挂门禁，push 时在 CI 执行 |
 | 钩子 | 0 | 由 git 钩子调用、且未挂门禁 |
 | Makefile 目标 | 12 | 无门禁/CI/钩子入口，由 Makefile 目标触发（人工 `make <目标>`） |
 | 脚本互调 | 61 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
@@ -110,7 +110,7 @@
 | `scripts/generate_csp.py` | verify_delivery.py |
 | `scripts/validate_en.py` | verify_delivery.py |
 
-## CI 独立（27）
+## CI 独立（28）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -121,6 +121,7 @@
 | `scripts/check_action_refs.py` | `security.yml`、`workflow-lint.yml` |
 | `scripts/check_contract_smoke.js` | `screenshot-review.yml` |
 | `scripts/check_dark_state_gate.js` | `screenshot-review.yml` |
+| `scripts/check_dep_vulns.py` | `dependency-audit.yml` |
 | `scripts/check_docker_pin.py` | `security.yml` |
 | `scripts/check_external_rule_coverage.py` | `security.yml` |
 | `scripts/check_install_pins.py` | `security.yml` |
