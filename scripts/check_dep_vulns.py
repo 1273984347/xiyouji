@@ -153,7 +153,7 @@ def fix_npm(npm_bin: str) -> list[str]:
     return changed
 
 
-def collect() -> dict:
+def collect(skip_python: bool = False) -> dict:
     npm_bin = shutil.which("npm")
     reports, missing = {}, []
     for rel in NPM_DIRS:
@@ -165,6 +165,8 @@ def collect() -> dict:
             missing.append(rel)
         elif rep:
             reports[rel] = rep
+    if skip_python:
+        return {"reports": reports, "missing": missing}
     py = audit_python()
     if py is None:
         missing.append(REQ_FILE)
@@ -212,7 +214,7 @@ def main() -> int:
         if npm_bin:
             fixed = fix_npm(npm_bin)
             print("已尝试安全修复：%s" % ("、".join(fixed) if fixed else "无可用修复面"))
-    got = collect()
+    got = collect(skip_python="--skip-python" in argv)
     merged = merge_reports(got["reports"])
     if "--json" in argv:
         print(json.dumps({"totals": merged["totals"], "details": merged["details"],

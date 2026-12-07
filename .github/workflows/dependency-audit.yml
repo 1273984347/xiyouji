@@ -37,15 +37,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: 安装 pip-audit
-        run: python -m pip install --quiet pip-audit
-
+      # Python 面不在此处装 pip-audit：CI 的 pip 安装必须 --require-hashes（Scorecard 口径），
+      # 而 Python 升级要人工定版本；该面由 security.yml 的 pip audit job 兜底。
       - name: 巡检（--strict：high/critical 判红）
         id: audit
         shell: bash
         run: |
           set +e
-          python scripts/check_dep_vulns.py --strict --json > dep-audit-before.json
+          python scripts/check_dep_vulns.py --strict --json --skip-python > dep-audit-before.json
           RC=$?
           echo "rc=$RC" >> "$GITHUB_OUTPUT"
           echo "巡检退出码=$RC"
@@ -62,7 +61,7 @@ jobs:
               echo "::endgroup::"
             fi
           done
-          python scripts/check_dep_vulns.py --strict --json > dep-audit-after.json
+          python scripts/check_dep_vulns.py --strict --json --skip-python > dep-audit-after.json
           echo "修后退出码=$?"
 
       - name: 有安全修复面时开 PR（同标题去重）
