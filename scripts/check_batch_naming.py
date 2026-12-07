@@ -258,7 +258,7 @@ def self_test() -> int:
         ("docs/11-方案报告/计划方案/w1040-任务分级协议入库.md", 0),
         ("docs/11-方案报告/计划方案/执行前计划-W1040-任务分级.md", 2),  # N2+N3
         ("tests/unit/test_w1428_batch_naming.py", 0),
-        ("tests/unit/test_w266_e2e_extended.js", 1),      # N1 3 位（位置按归一后形态判）
+        ("tests/unit/test_w266_legacy.js", 1),           # N1 3 位（合成路径·非仓内实文件）
         ("scripts/w1327_related_links.py", 0),
         ("scripts/w1327-related-links.py", 1),            # N3 分隔符
         ("assets/promo/plate-set/w1013-plate-preview.png", 0),

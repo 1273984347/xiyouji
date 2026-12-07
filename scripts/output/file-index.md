@@ -1,3 +1,27 @@
+## W1429 批次命名 v2 P1 迁移批（2026-12-07）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（2 件） | W1429 | 两处注释同步新文件名 |
+| archive/docs/（5 件） | W1429 | 级联/索引/统计/探针再产 |
+| docs/00-导读/（1 件） | W1429 | 认领与收官行 |
+| docs/11-方案报告/（1 件） | W1429 | 级联/索引/统计/探针再产 |
+| docs/agent/（1 件） | W1429 | E-260 证据指针同步新文件名 |
+| scripts/（3 件） | W1429 | 入口索引再生 |
+| scripts/output/（15 件） | W1429 | 入口索引再生 |
+| site/（3 件） | W1429 | 页脚版本面/CSP/产物再产（versions·refresh 步） |
+| site/data/（2 件） | W1429 | 页脚版本面/CSP/产物再产（versions·refresh 步） |
+| tests/e2e/（3 件） | W1429 | 旧名（git mv 迁出） |
+| tests/unit/（6 件） | W1429 | 旧名（git mv 迁出） |
+| HANDOVER.md | W1429 | 续接面与级联 |
+| TODOS.md | W1429 | 续接面与级联 |
+| AGENTS.md | W1429 | 级联/索引/统计/探针再产 |
+| CHANGELOG.md | W1429 | 级联/索引/统计/探针再产 |
+| CITATION.cff | W1429 | 级联/索引/统计/探针再产 |
+| README.md | W1429 | 级联/索引/统计/探针再产 |
+| STRUCTURE.md | W1429 | 级联/索引/统计/探针再产 |
+| pytest.ini | W1429 | 级联/索引/统计/探针再产 |
+
 ## W1428 批次命名 v2 规范 P0 批（2026-12-07）
 
 | 文件 | W | 说明 |
@@ -1051,28 +1075,5 @@
 | STRUCTURE.md | W1366 | 版本脚注滚动（cascade 写入） |
 | CITATION.cff | W1366 | 版本滚动（cascade 写入） |
 | pytest.ini | W1366 | pytest collected 计数实体化刷新（1997→2007·stats 实算） |
-
-## W1365 热力图暗色态色阶不可见修复（2026-11-28）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1365 | 版本滚动（cascade 写入） |
-| archive/docs/（6 件） | W1365 | 对账表段迁移归档（收官链尾） |
-| docs/00-导读/（2 件） | W1365 | 本批认领行（W1365）+ 归档迁移 |
-| docs/11-方案报告/（1 件） | W1365 | 聚合数字对账同步（pytest collected 标记跟随 stats 实算刷 |
-| scripts/（2 件） | W1365 | 全仓热力图暗色态色阶守卫（离线复算第 80 槽判据·256 步采样） |
-| scripts/output/（17 件） | W1365 | 存量未收敛页豁免清单（16 页·登记不计红） |
-| site/（2 件） | W1365 | 页脚批次版本行滚动（cascade 写入） |
-| site/data/（7 件） | W1365 | 贝尔宾热力矩阵 + 权重热力图：暗色态换中明度暖纸色阶（深端 Y 0.076→0 |
-| site/en/（5 件） | W1365 | 同上（EN） |
-| tests/unit/（3 件） | W1365 | 守卫单测（14 项·含 2 项负样本自检·防恒绿） |
-| CHANGELOG.md | W1365 | 热力图暗色态色阶不可见修复批 |
-| HANDOVER.md | W1365 | 里程碑块（cascade 写入） |
-| AGENTS.md | W1365 | 版本脚注滚动（cascade 写入） |
-| README.md | W1365 | 版本脚注滚动（cascade 写入） |
-| STRUCTURE.md | W1365 | 结构文档滚动（cascade 写入） |
-| CITATION.cff | W1365 | 版本滚动（cascade 写入） |
-| pytest.ini | W1365 | pytest collected 计数实体化刷新（stats 实算） |
-
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

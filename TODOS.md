@@ -10,7 +10,12 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-（无——W1428 已于 2026-12-07 提交 `9ced4f9fa` 并收官回填；批次命名 v2 见 文档规范 §4.4.1，存量 P1-P3 迁移待点名）
+- **W1429 批次命名 v2 P1 迁移（tests 族）**
+  - 已完成：3 件改名并同步 5 处引用 · 目录/入口索引再生 · pytest 1938 passed · tests 族违规 3→0 · 收官链与全量门禁全绿 · 顺带根修 chain_sync 重命名假通过（含 batch_closeout 复刻逻辑改单源，补 2 例单测）
+  - 当前步骤：等用户决定是否提交（工作树已全绿，改动已暂存）
+  - 下一步：提交内容笔 → ledger_backfill --from-git 回填 → 不推送，转 P2（docs 19 + assets 5）
+  - 判据：`python scripts/check_batch_naming.py --full` tests 0 违规 · `python scripts/verify_delivery.py --scope full` 核心全过 · `py -3 -m pytest tests/unit -q` 1938 passed
+  - 关键文件：tests/unit/test_w0851_j1_name_audit.py、tests/unit/test_w0851_visual_regression_probe.py、tests/e2e/test_w0266_e2e_extended.js、.github/workflows/ci.yml、scripts/chain_sync.py、scripts/batch_closeout.py
 ## 一之二、挂起交付（下一批首笔提交带走）
 
 > 用户 2026-11-27 裁决：不单独占一次推送，并入**下一批 W 批次的首笔提交**。

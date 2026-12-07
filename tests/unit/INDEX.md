@@ -121,6 +121,8 @@
 - `test_verify_scope_fallback.py`
 - `test_vermilion_solid.py`
 - `test_visualization_data.py`
+- `test_w0851_j1_name_audit.py`
+- `test_w0851_visual_regression_probe.py`
 - `test_w1102_batch_closeout.py`
 - `test_w1103_color_delta_guard.py`
 - `test_w1104_agent_start_freshness.py`
@@ -193,8 +195,6 @@
 - `test_w1409_probe_cache_key.py`
 - `test_w1410_chart_workers.py`
 - `test_w1428_batch_naming.py`
-- `test_w851_j1_name_audit.py`
-- `test_w851_visual_regression_probe.py`
 
 ---
 

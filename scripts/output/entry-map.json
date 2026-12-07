@@ -3625,8 +3625,8 @@
    "by_script": [],
    "make": [],
    "tests": [
-    "tests/unit/test_w1230_execution_faces.py",
-    "tests/unit/test_w851_j1_name_audit.py"
+    "tests/unit/test_w0851_j1_name_audit.py",
+    "tests/unit/test_w1230_execution_faces.py"
    ],
    "weak_refs": [
     "check_script_coverage.py"
@@ -4691,8 +4691,8 @@
    "by_script": [],
    "make": [],
    "tests": [
-    "tests/unit/test_w1230_execution_faces.py",
-    "tests/unit/test_w851_visual_regression_probe.py"
+    "tests/unit/test_w0851_visual_regression_probe.py",
+    "tests/unit/test_w1230_execution_faces.py"
    ],
    "weak_refs": [
     "check_script_coverage.py"

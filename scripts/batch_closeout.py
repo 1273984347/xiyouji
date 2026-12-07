@@ -151,33 +151,19 @@ def _run_sync(spec_path, dry=False):
     **之前**，这些步每批都会改写产物 ⇒ 链尾必留「已登记但未暂存」⇒ 第 31 槽 C4-f（漏 add）
     与第 51 槽（级联清单未登记 ⇒ extra）各红一次，每批靠人工补三下。
     本步在 gate 之前补齐；越界脏件 fail-closed（不在 spec 登记面内 ⇒ 真·代提风险或漏登记）。
+
+    W1429 根修：原实现把 chain_sync 的判定**复刻**了一份（两套并行逻辑）⇒ 修了
+    chain_sync 的 rename 旧名 / rc≠0 判据，收官链这条路径仍然旧行为（实证：sync 打印
+    `rc=128` 后仍继续）。改为**直接委托** chain_sync.main——单源，判据改动自动生效。
     """
     import chain_sync as cs
 
     if not spec_path or not os.path.isfile(os.path.join(ROOT, spec_path)):
         print('[sync] 无 spec ⇒ 跳过（非阻断·同 cascade/rebuild 语义）')
         return True
-    spec = cs.load_spec(spec_path)
-    dirty = cs.dirty_paths()
-    plan = cs.plan(spec, dirty, spec_path)
-    print('[sync] 脏件=%d 待补暂存=%d 待补登记=%s 越界=%d'
-          % (len(dirty), len(plan['to_stage']), '是' if plan['row_gap'] else '否', len(plan['strays'])))
-    for x in plan['strays']:
-        print('[sync] ! 越界脏件 %s（不在 spec 登记面内·禁自动 add）' % x)
-    if dry:
-        return not plan['strays']
-    if plan['row_gap']:
-        cs.ensure_manifest_row(spec, plan['manifest'])
-        cs.dump_spec(spec_path, spec)
-        print('[sync] 已补登记 %s' % plan['manifest'])
-    stage = list(plan['to_stage'])
-    if plan['row_gap'] and plan['manifest'] not in stage:
-        stage.append(plan['manifest'])
-    if stage:
-        r = subprocess.run(['git', 'add', '--'] + stage, cwd=ROOT)
-        print('[sync] 已暂存 %d 件（rc=%d）' % (len(stage), r.returncode))
-    if plan['strays']:
-        print('[sync] 越界脏件未处置 ⇒ 中止（补登记或还原后 --resume-from sync 续跑）')
+    rc = cs.main(['--spec', spec_path] + ([] if dry else ['--apply']))
+    if rc != 0:
+        print('[sync] 中止（chain_sync rc=%d）⇒ 补登记或还原后 --resume-from sync 续跑' % rc)
         return False
     return True
 

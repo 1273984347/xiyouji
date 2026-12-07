@@ -112,3 +112,27 @@ def test_dirty_paths_filters_host_state(monkeypatch):
 
     monkeypatch.setattr(cs.subprocess, "run", lambda *a, **k: _R())
     assert cs.dirty_paths() == ["scripts/chain_sync.py"]
+
+
+# ---- W1429：重命名批的旧名侧（git mv 后工作树不存在）不得拖垮整批暂存 ----
+
+def test_missing_paths_detects_rename_source():
+    """spec 必须登记旧名（第 51 槽按 rename 两侧判），但旧名已不在磁盘 ⇒ 暂存前须剔除。"""
+    got = cs.missing_paths(["tests/unit/test_chain_sync.py", "tests/unit/__mv_away_for_w1429__.py"])
+    assert got == ["tests/unit/__mv_away_for_w1429__.py"]
+
+
+def test_main_fails_when_git_add_returns_nonzero(monkeypatch, tmp_path):
+    """W1429 根修：旧实现打印 rc=128 后仍报 OK ⇒ 暂存静默失败；现须 fail-closed。"""
+    spec = _spec(file_index_rows=["| tests/unit/test_chain_sync.py | W1429 | 现存件 |"])
+    spec_path = tmp_path / "_w1429_spec.json"
+    spec_path.write_text(__import__("json").dumps(spec, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(cs, "dirty_paths", lambda root=None: ["tests/unit/test_chain_sync.py"])
+
+    class _R:
+        returncode = 128
+        stdout = ""
+        stderr = "fatal: pathspec did not match"
+
+    monkeypatch.setattr(cs.subprocess, "run", lambda *a, **k: _R())
+    assert cs.main(["--spec", str(spec_path), "--apply"]) == 1

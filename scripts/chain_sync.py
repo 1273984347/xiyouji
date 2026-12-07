@@ -133,6 +133,16 @@ def stray_paths(spec, dirty, spec_path=""):
     return [p for p in dirty if p not in listed and p != self_rel]
 
 
+def missing_paths(paths):
+    """待暂存面里工作树已不存在的路径（W1429：git mv/rm 的旧侧）。
+
+    重命名批的 spec 必须同时登记旧名（第 51 槽按 rename 两侧判），但旧名已不在磁盘上，
+    对它 `git add` 会整批 pathspec 失败（rc=128）。这里显式列出并跳过——删除/改名
+    由 `git mv` / `git rm` 本身入索引，不靠 add 补。
+    """
+    return [p for p in paths if not os.path.exists(os.path.join(ROOT, p))]
+
+
 def plan(spec, dirty, spec_path="", manifest_exists=None):
     manifest = MANIFEST_TMPL % spec.get("batch", "")
     if manifest_exists is None:
@@ -157,6 +167,9 @@ def main(argv=None):
           % (spec.get("batch"), len(dirty), len(p["to_stage"]), "是" if p["row_gap"] else "否", len(p["strays"])))
     for x in p["to_stage"]:
         print("  + stage  %s" % x)
+    missing = missing_paths(p["to_stage"])
+    for x in missing:
+        print("  - skip   %s（工作树已不存在·改名/删除由 git mv/rm 入索引）" % x)
     for x in p["strays"]:
         print("  ! stray  %s（不在 spec 登记面内·禁自动 add）" % x)
     if not args.apply:
@@ -167,12 +180,16 @@ def main(argv=None):
     if changed:
         dump_spec(path, spec)
         print("  ~ 已补登记 %s" % p["manifest"])
-    stage = list(p["to_stage"])
+    stage = [p for p in p["to_stage"] if p not in missing]
     if changed and p["manifest"] not in stage:
         stage.append(p["manifest"])
     if stage:
         r = subprocess.run(["git", "add", "--"] + stage, cwd=ROOT, check=False)
         print("  ~ 已暂存 %d 件（rc=%d）" % (len(stage), r.returncode))
+        if r.returncode != 0:
+            # W1429 根修：旧实现只打印 rc 不判——rc=128 时仍打印 OK，等于「暂存静默失败」。
+            print("[chain_sync] FAIL：git add 失败（rc=%d）——先处理失败路径再续跑" % r.returncode)
+            return 1
     if p["strays"]:
         print("[chain_sync] FAIL：%d 件越界脏件未处置（补登记或还原后再跑）" % len(p["strays"]))
         return 1

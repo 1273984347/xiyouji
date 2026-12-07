@@ -1,3 +1,19 @@
+### W1429（2026-12-07）：批次命名 v2 P1 迁移批
+
+**本批要点**（W1429 批次命名 v2 P1 迁移批）：
+
+> **来源**：W1428 裁决的分批迁移 P1（tests / scripts 根），用户 2026-12-07 选定「不推送，先开 P1」。
+> - **迁移面（3 件·全部只是 3 位号）**：`test_w851_j1_name_audit.py` → `test_w0851_…`、`test_w851_visual_regression_probe.py` → `test_w0851_…`、`test_w266_e2e_extended.js` → `test_w0266_…`；均 `git mv` 保留历史。
+> - **引用面同步**：`.github/workflows/ci.yml` 两处注释（全仓唯一 @playwright/test 引用点）、`.github/workflows/README.md` 的 D-02 排除说明、`tests/{e2e,unit}/INDEX.md` 与 `scripts/ENTRY-MAP.md` + `entry-map.json`（生成器再生）、`pitfalls-topics/css-visual.md` 的 E-260 证据指针。
+> - **刻意不改**：`docs/11-方案报告` 的历史报告与 `scripts/output/_w*_spec.json` 历史批 spec 里的旧文件名——它们是时点快照（同 CHANGELOG 历史段纪律），改名会让「当时的取证」失真；`archive/**` 依旧永久豁免。
+> - **判据复核**：`check_batch_naming.py --full` 的 tests 族违规 **3 → 0**，全仓 202 → 199；其余族未动。
+> - **测试面**：`pytest tests/unit -q` = pytest 1938 passed（4 skipped）。
+> - **判据脚本自身**：自检里那条合成用例原借用真实旧路径，改为明确合成的 `test_w266_legacy.js`，避免「示例随真文件改名而失效」。
+> - **本批自伤与根修（chain_sync / batch_closeout）**：收官链 sync 步对本批 rename 的旧名跑 `git add` ⇒ rc=128，而旧实现只打印 rc 不判、随后仍打印 OK（**暂存静默失败**）。根修两层：① `chain_sync` 暂存前剔除工作树已不存在的旧名（`missing_paths`）＋ `git add` 非 0 即 FAIL；② **`batch_closeout` 的 sync 步原把判定复刻了一份**（修了 chain_sync 仍走旧行为）⇒ 改为直接委托 `chain_sync.main` 单源。补 2 例单测（旧名跳过 / rc≠0 必红）。
+
+> - **文件**：tests/unit/test_w0851_j1_name_audit.py、tests/unit/test_w0851_visual_regression_probe.py、tests/e2e/test_w0266_e2e_extended.js、.github/workflows/ci.yml、.github/workflows/README.md、tests/e2e/INDEX.md、tests/unit/INDEX.md、scripts/ENTRY-MAP.md、scripts/output/entry-map.json、docs/agent/pitfalls-topics/css-visual.md、scripts/check_batch_naming.py、scripts/chain_sync.py、scripts/batch_closeout.py、tests/unit/test_chain_sync.py、docs/00-导读/项目说明.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1429_spec.json
+
+
 ### W1428（2026-12-07）：批次命名 v2 规范 P0 批
 
 **本批要点**（W1428 批次命名 v2 规范 P0 批）：
@@ -839,20 +855,6 @@
 > - **文件**：`.githooks/pre-push`、`scripts/ci_sim.py`、`tests/unit/test_ci_sim_batch_binding.py`、`docs/00-导读/W批次编号对账表.md`（W1366 认领行 + 收官回填）、`scripts/output/_w1366_spec.json`。
 
 
-### W1365（2026-11-28）：热力图暗色态色阶不可见修复（10 页·ZH/EN 各 5）
-
-**本批要点**（W1365 热力图暗色态色阶不可见修复批）：
-
-> - **根因（CI 实证）**：暗色门禁（`check_dark_state_gate.js`）判「深底上相对亮度 **Y<0.16** 的填充图形为 invisible」。命中 8 页 × 10 处，全部是**热力图色阶的深端**——YlOrRd 深红端 rgb(163,1,38) 的 Y=0.076、Blues 深端 rgb(9,69,137) 的 Y=0.062，在暗底 rgb(26,23,20) 上不可见。**与本批无关的存量页另有 10 页**（未进 charts 面或未渲染）。
-> - **修法（对齐仓内 W993 既有范式）**：暗色态换**中明度同族色阶**——贝尔宾/凝聚度热力图用暖纸色阶 `['#eac4ae','#ddaa90','#d09274','#c07a5c']`、叙事学 12d/16d 用蓝阶 `['#b3d4e8','#8fbfdd','#6ba3c9','#4a83ad']`。两条色阶保持**「浅=低分、深=高分」方向**，故页面文案「颜色越深=越高」不必改。
-> - **数值证明（离线，256 步采样）**：暖纸色阶 minY=0.259、灰字最差对比 5.37；蓝阶 minY=0.207、灰字最差对比 4.46 —— 均过门禁阈值（Y≥0.16）与 WCAG 1.4.11（≥3:1）。**端点不约束相对亮度**，故按 d3.interpolateRgbBasis 的分段线性 RGB 插值逐点采样，不只看端点。
-> - **连带修（根因不是色阶本身）**：ZH 两页的格内数值色原用 `var(--ink)`，而暗色态 `--ink: var(--text-primary)` 已**反转为浅色** ⇒ 高亮格子用浅字压浅底 ⇒ 改为暗色态固定深墨 #1a1410；EN 两页本就硬编码深墨 #23201A ⇒ 天然达标，不动。
-> - **守卫落地（教训转机器判据）**：新增 `scripts/check_dark_heatmap_ramps.py`——离线复算第 80 槽判据，全仓扫 `d3.scaleSequential` 调用点并逐点判定（暗色分支存在性 + 色阶 256 步 minY + 格内灰字对比）；配套 `tests/unit/test_dark_heatmap_ramps.py` **14 项单测**（含 2 项**负样本自检**：无暗色分支的色阶必须被标隐患、暗色分支但深端过暗必须判不达标 ⇒ 守卫不得恒绿）+ 16 页存量豁免清单（登记不计红，后续分批收敛）。
-> - **过程实测踩坑（已固化为单测）**：批量替换时把替换模板里的 \1 当八进制转义 ⇒ 写入 **U+0001 控制字符** ⇒ 内联脚本语法错误。修法：**改完先跑 `node --check` 抽块语法校验 + 控制字符扫描**，再进收官链（本次 8/8 页语法 PASS、控制字符 0 残留）。
-> - **验证**：`verify_delivery.py --scope full` 核心全绿 · `pre_push_gate.py` pytest **1977 + 14 = 1991 passed** · **本地无 playwright ⇒ 暗色态渲染级验证以 CI Screenshot Review 为准**；本地证明是色阶数学与语法级。
-> - **文件**：10 个页面（site/data|en × relationships / pilgrim-team-dynamic-network / pilgrim-team-psychology-arc / narratology-12d-network / narratology-16d-network）、`scripts/check_dark_heatmap_ramps.py`、`scripts/output/dark-heatmap-exemptions.txt`、`tests/unit/test_dark_heatmap_ramps.py`、`scripts/output/_w1365_spec.json`。
-
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -860,7 +862,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1428），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1429），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

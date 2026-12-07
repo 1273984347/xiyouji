@@ -25,7 +25,7 @@
 - `test_smoke.js`
 - `test_visual.js`
 - `test_visualization_assertions.js`
-- `test_w266_e2e_extended.js`
+- `test_w0266_e2e_extended.js`
 
 ---
 

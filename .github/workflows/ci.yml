@@ -127,7 +127,7 @@ jobs:
         # 只有 `npm ci`（lock 内含 integrity hash·ci 会校验）才算 pinned，`npm install pkg@版本`
         # 一律判 unpinned —— 故前批的「钉精确版本」对该规则无效。
         # 本仓 scripts/package-lock.json 已钉 playwright 1.63.0（含 integrity），走 lock 安装等价且更强。
-        # 同时去掉 @playwright/test：全仓仅 tests/e2e/test_w266_e2e_extended.js 引用它，而该文件
+        # 同时去掉 @playwright/test：全仓仅 tests/e2e/test_w0266_e2e_extended.js 引用它，而该文件
         # 按 .github/workflows/README.md 的 D-02 裁决明确排除出 CI 首波（CI 只跑 test_site_quality.js）。
         run: |
           npm ci --prefix scripts
@@ -588,7 +588,7 @@ jobs:
       # 因此潜伏至本批才被首跑暴露。本 job 首波接 test_site_quality.js：
       # 22 项 file:// 断言·无 API_PORT 在线依赖·require 已按 paths 解析 scripts/node_modules。
       # 按计划 R-03/R-04 排除：test_graph/test_newfeatures 需 Express 服务（API_PORT）、
-      # test_w266 依赖未声明的 @playwright/test——留待独立接线任务。
+      # test_w0266 依赖未声明的 @playwright/test——留待独立接线任务。
       - name: Cache Playwright browsers (W773·复用 W421 模式)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:

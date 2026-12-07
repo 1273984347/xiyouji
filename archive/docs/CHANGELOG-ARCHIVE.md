@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1365（2026-11-28）：热力图暗色态色阶不可见修复（10 页·ZH/EN 各 5）
+
+**本批要点**（W1365 热力图暗色态色阶不可见修复批）：
+
+> - **根因（CI 实证）**：暗色门禁（`check_dark_state_gate.js`）判「深底上相对亮度 **Y<0.16** 的填充图形为 invisible」。命中 8 页 × 10 处，全部是**热力图色阶的深端**——YlOrRd 深红端 rgb(163,1,38) 的 Y=0.076、Blues 深端 rgb(9,69,137) 的 Y=0.062，在暗底 rgb(26,23,20) 上不可见。**与本批无关的存量页另有 10 页**（未进 charts 面或未渲染）。
+> - **修法（对齐仓内 W993 既有范式）**：暗色态换**中明度同族色阶**——贝尔宾/凝聚度热力图用暖纸色阶 `['#eac4ae','#ddaa90','#d09274','#c07a5c']`、叙事学 12d/16d 用蓝阶 `['#b3d4e8','#8fbfdd','#6ba3c9','#4a83ad']`。两条色阶保持**「浅=低分、深=高分」方向**，故页面文案「颜色越深=越高」不必改。
+> - **数值证明（离线，256 步采样）**：暖纸色阶 minY=0.259、灰字最差对比 5.37；蓝阶 minY=0.207、灰字最差对比 4.46 —— 均过门禁阈值（Y≥0.16）与 WCAG 1.4.11（≥3:1）。**端点不约束相对亮度**，故按 d3.interpolateRgbBasis 的分段线性 RGB 插值逐点采样，不只看端点。
+> - **连带修（根因不是色阶本身）**：ZH 两页的格内数值色原用 `var(--ink)`，而暗色态 `--ink: var(--text-primary)` 已**反转为浅色** ⇒ 高亮格子用浅字压浅底 ⇒ 改为暗色态固定深墨 #1a1410；EN 两页本就硬编码深墨 #23201A ⇒ 天然达标，不动。
+> - **守卫落地（教训转机器判据）**：新增 `scripts/check_dark_heatmap_ramps.py`——离线复算第 80 槽判据，全仓扫 `d3.scaleSequential` 调用点并逐点判定（暗色分支存在性 + 色阶 256 步 minY + 格内灰字对比）；配套 `tests/unit/test_dark_heatmap_ramps.py` **14 项单测**（含 2 项**负样本自检**：无暗色分支的色阶必须被标隐患、暗色分支但深端过暗必须判不达标 ⇒ 守卫不得恒绿）+ 16 页存量豁免清单（登记不计红，后续分批收敛）。
+> - **过程实测踩坑（已固化为单测）**：批量替换时把替换模板里的 \1 当八进制转义 ⇒ 写入 **U+0001 控制字符** ⇒ 内联脚本语法错误。修法：**改完先跑 `node --check` 抽块语法校验 + 控制字符扫描**，再进收官链（本次 8/8 页语法 PASS、控制字符 0 残留）。
+> - **验证**：`verify_delivery.py --scope full` 核心全绿 · `pre_push_gate.py` pytest **1977 + 14 = 1991 passed** · **本地无 playwright ⇒ 暗色态渲染级验证以 CI Screenshot Review 为准**；本地证明是色阶数学与语法级。
+> - **文件**：10 个页面（site/data|en × relationships / pilgrim-team-dynamic-network / pilgrim-team-psychology-arc / narratology-12d-network / narratology-16d-network）、`scripts/check_dark_heatmap_ramps.py`、`scripts/output/dark-heatmap-exemptions.txt`、`tests/unit/test_dark_heatmap_ramps.py`、`scripts/output/_w1365_spec.json`。
+
 ### W1364（2026-11-28）：宣纸淡彩插画族 48 张成套（4 画幅 × 12 题材）
 
 **本批要点**（W1364 宣纸淡彩插画族 48 张成套批）：
