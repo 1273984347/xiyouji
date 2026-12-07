@@ -28,7 +28,7 @@
 ## 一、当前进度（W1430 docs 19 件与 assets/site 5 件统一 w 前缀并去文件名日期，引用面同步后链接 0 broken，docs 与 assets 命名违规归零；更早批次详见 CHANGELOG.md）
 
 > **近四批已收官并推送（W1396–W1399·2026-12-03）**：W1396 Harness phase-1（doc-sync 适配器）/ W1397 pre-commit P0 根修 / W1398 Harness phase-2（a11y 单门禁）/ W1399 坑表 E-325 + Delivery Gate 近 19 批耗时实算——四批均已入 `origin/main`（区间 `553a7ad8b`..`6cb9feafd`），CI 全绿，细节见各批 CHANGELOG 段；此前「未 push / 在途」表述已由本批按 git 实况订正。
-> **当前在途 = W1430**（批次命名 v2 P2：docs 19 + assets 4 + site 1 改名；断点＝续接面/认领/preflight，步骤见 [TODOS.md](TODOS.md) §一）。
+> **当前在途 = 无**（W1430 已提交 `13ef9c2e6` 并收官回填；批次命名 v2 仅剩 P3 产物层 175 处）。
 
 > **待办单一入口（2026-11-27 用户令）**：未完成项、进行中项与其可复算判据集中在 [TODOS.md](TODOS.md)（只列未完成·完成即删）；本区只记已完成批次的结论。
 
