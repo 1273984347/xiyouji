@@ -658,6 +658,40 @@ def _step_resume_visibility(self_num, problems):
         print(f"OK    续接可见性：W{self_num} 已在 TODOS §一 与 HANDOVER「当前在途」同步登记")
 
 
+def _step_ledger_edition(problems):
+    """3.47) 台账「CHANGELOG 版段」列不得留占位（W1427）。
+
+    病因（本批实证）：**六批连续**都往该列填 `—（待回填）` 并从未回填（实测 42 行占位）。
+    列名是「CHANGELOG 版段」，而 CHANGELOG 的段标题就是 `### W####` ⇒ 该列应填**本行 W 号**。
+    只对**已收官**行硬判（在途行允许空：CHANGELOG 段可能尚未写）。
+    """
+    try:
+        text = open(os.path.join(ROOT, LEDGER), encoding="utf-8").read()
+    except OSError as exc:
+        print(f"FAIL  台账版段：对账表不可读（{exc}）·判据未执行")
+        problems.append("对账表不可读（版段判据）")
+        return
+    rows = [ln for ln in text.split("\n") if ln.startswith("| W")]
+    bad = []
+    for ln in rows:
+        cells = [c.strip() for c in ln.split("|")]
+        if len(cells) < 6:
+            continue
+        wid, edition, status = cells[1], cells[4], cells[5]
+        if not re.fullmatch(r"W\d{4}", wid):
+            continue
+        if "已收官" not in status:
+            continue
+        if not re.fullmatch(r"W\d{4}", edition):
+            bad.append(wid)
+    if bad:
+        print(f"FAIL  台账版段：{len(bad)} 行已收官但「CHANGELOG 版段」列非 W 号"
+              f"（占位/空·首例 {bad[0]}）")
+        problems.append("台账「CHANGELOG 版段」列留占位（应填本行 W 号）")
+    else:
+        print(f"OK    台账版段：已收官行 {len(rows)} 条的版段列均为 W 号，无占位")
+
+
 def _step_legacy_links(problems):
     """3.46) 交接三层一致性（W1426·用户 2026-12-07 令）——补 §3.1 的第 3、4 条硬规则。
 
@@ -849,6 +883,9 @@ def main():
 
     # 3.46) 交接三层一致性（W1426）：L-xx 指针不悬空 + 总账未闭合项不沉底
     _step_legacy_links(problems)
+
+    # 3.47) 台账「CHANGELOG 版段」列不得留占位（W1427·六批连续漏填实证）
+    _step_ledger_edition(problems)
 
     # 3.5) touches 在途盘点 + 交集拒绝（W739）+ git 条件二分（W956·P-43-01）
     _committed = _step_touches(git, ledger, args, self_num, problems)

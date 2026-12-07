@@ -1,69 +1,34 @@
 {
  "updated_at": "2026-12-07",
- "reason": "品牌字面量守卫存量基线（W1421·用户批准）。判据仍是零新增：基线外命中照旧判红。",
+ "reason": "品牌字面量守卫存量基线（W1421 立·W1427 改计数制）。判据＝某文件命中处数不得增加。",
  "scope": "仅禁改面历史文献；不含代码/配置/站点内容面",
  "review_period_days": 180,
- "exit_condition": "历史文献随归档滚动自然迁出后应递减；若长期不降，说明新增仍在用旧表述，需复查",
+ "exit_condition": "历史文献随归档滚动迁出后应递减；若长期不降，说明新增仍用旧表述",
  "entries": [
   {
-   "fp": "18baf28ef8f2",
    "file": "CHANGELOG.md",
-   "occurrences": 1,
-   "note": "W1412 批处理宿主工具本地目录时写入的历史文本·属禁改面（CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec），不可回溯改写"
+   "count": 2,
+   "note": "禁改面历史文献（CHANGELOG 历史段/archive/台账历史行/历史批 spec）"
   },
   {
-   "fp": "31a4d9648436",
-   "file": "CHANGELOG.md",
-   "occurrences": 1,
-   "note": "W1412 批处理宿主工具本地目录时写入的历史文本·属禁改面（CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec），不可回溯改写"
-  },
-  {
-   "fp": "7fcc226abf88",
    "file": "archive/docs/AGENTS-ARCHIVE.md",
-   "occurrences": 1,
-   "note": "W1412 批处理宿主工具本地目录时写入的历史文本·属禁改面（CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec），不可回溯改写"
+   "count": 1,
+   "note": "禁改面历史文献（CHANGELOG 历史段/archive/台账历史行/历史批 spec）"
   },
   {
-   "fp": "fa9d058ed515",
    "file": "archive/docs/workflows-readme-history.md",
-   "occurrences": 1,
-   "note": "W1412 批处理宿主工具本地目录时写入的历史文本·属禁改面（CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec），不可回溯改写"
+   "count": 1,
+   "note": "禁改面历史文献（CHANGELOG 历史段/archive/台账历史行/历史批 spec）"
   },
   {
-   "fp": "00a5b31eb868",
    "file": "docs/00-导读/W批次编号对账表.md",
-   "occurrences": 1,
-   "note": "W1412 批处理宿主工具本地目录时写入的历史文本·属禁改面（CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec），不可回溯改写"
+   "count": 1,
+   "note": "禁改面历史文献（CHANGELOG 历史段/archive/台账历史行/历史批 spec）"
   },
   {
-   "fp": "3e999586892a",
    "file": "scripts/output/_w1412_spec.json",
-   "occurrences": 1,
-   "note": "W1412 批处理宿主工具本地目录时写入的历史文本·属禁改面（CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec），不可回溯改写"
-  },
-  {
-   "fp": "5ae31ca0ae16",
-   "file": "scripts/output/_w1412_spec.json",
-   "occurrences": 1,
-   "note": "W1412 批处理宿主工具本地目录时写入的历史文本·属禁改面（CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec），不可回溯改写"
-  },
-  {
-   "fp": "73c2d8d80b4a",
-   "file": "scripts/output/_w1412_spec.json",
-   "occurrences": 1,
-   "note": "W1412 批处理宿主工具本地目录时写入的历史文本·属禁改面（CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec），不可回溯改写"
-  },
-  {
-   "fp": "7eef4f41f13b",
-   "file": "scripts/output/_w1412_spec.json",
-   "occurrences": 1,
-   "note": "W1412 批处理宿主工具本地目录时写入的历史文本·属禁改面（CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec），不可回溯改写"
-  },
-  {
-   "fp": "c9c2566ab624",
-   "file": "scripts/output/_w1412_spec.json",
-   "occurrences": 1,
-   "note": "W1412 批处理宿主工具本地目录时写入的历史文本·属禁改面（CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec），不可回溯改写"
+   "count": 5,
+   "note": "禁改面历史文献（CHANGELOG 历史段/archive/台账历史行/历史批 spec）"
   }
  ]
 }

@@ -111,7 +111,13 @@ _HISTORICAL_POINTER_PATTERNS = (
 
 
 def line_fingerprint(rel, line):
-    """行指纹：文件 + 归一化整行（空白折叠）的 sha1 前 12 位。"""
+    """行指纹（文件 + 归一化整行 sha1 前 12 位）。
+
+    W1427 起**不再承担判红**（基线改按文件计数：合法改写历史行不该触发红灯），
+    只承担**定位**：输出存量命中行的指纹，便于人工核对「这 10 处到底是哪几行」。
+    保留它是因为「判红」与「定位」两个职责需要不同粒度——批评红时宁粗（计数），
+    定位时宁细（行）。
+    """
     norm = " ".join(line.split())
     return hashlib.sha1(("%s|%s" % (rel, norm)).encode("utf-8")).hexdigest()[:12]
 
@@ -124,14 +130,33 @@ def load_baseline(root=ROOT):
     except (OSError, ValueError):
         return set()
     entries = data.get("entries") or []
-    return {e.get("fp") for e in entries if isinstance(e, dict) and e.get("fp")}
+    # W1427 改口径：按「文件 → 允许命中处数」冻结，不再按整行指纹。
+    #   病因（本批实证）：台账某行合法改写「CHANGELOG 版段」列后，整行文本变化 ⇒ 指纹不匹配 ⇒
+    #   即使**一个被禁字面量都没新增**也判「新增命中」。指纹制把「合法编辑历史行」变成
+    #   维护税，判据沦为噪音。计数制只拦「某文件的命中处数变多」，与本仓第 28/29/33 槽同款。
+    out = {}
+    for e in entries:
+        if isinstance(e, dict) and e.get("file"):
+            out[e["file"]] = max(out.get(e["file"], 0), int(e.get("count") or 0))
+    return out
 
 
 def classify_hits(hits, baseline):
-    """命中分流 → (新增, 存量)。基线只按行指纹放行，不按文件放行。"""
+    """命中分流 → (新增, 存量)。基线按**文件允许处数**放行：超出额度者判新增。
+
+    额度内无论出现在哪一行都算存量（合法编辑历史行不触发）；额度外的每一处都是新增。
+    """
+    from collections import Counter
+    quota = baseline or {}
+    seen = Counter()
     new, legacy = [], []
     for h in hits:
-        (legacy if h[3] in baseline else new).append(h)
+        rel = h[0]
+        seen[rel] += 1
+        if seen[rel] <= quota.get(rel, 0):
+            legacy.append(h)
+        else:
+            new.append(h)
     return new, legacy
 
 
@@ -327,15 +352,15 @@ def _self_test():
         hit = scan_text("prefix %s suffix" % probe, patterns)
         check(not hit, "反例不应命中：%r" % probe)
 
-    # W1421 基线分流：指纹对空白不敏感、对文件敏感；登记过的算存量，未登记的算新增
-    probe = patterns[0]  # 运行时派生：本文件不得出现明文字面量（纪律①·自指违规实测过一次）
-    a = line_fingerprint("f.md", "  提到 %s  的  一行 " % probe)
-    b = line_fingerprint("f.md", "提到 %s 的 一行" % probe)
-    check(a == b, "指纹对空白差异不敏感（换缩进不失效）")
-    check(a != line_fingerprint("g.md", "提到 %s 的 一行" % probe), "指纹对文件敏感（同句移库不冒认）")
-    new, legacy = classify_hits([("f.md", "p", "s", a), ("h.md", "p", "s", "deadbeef0000")], {a})
-    check(len(legacy) == 1 and len(new) == 1, "基线分流：登记项入存量、未登记项入新增")
-    check(bool(new), "未登记命中必须留在新增面（基线不得变成文件白名单）")
+    # W1427 基线分流：按文件计数——额度内算存量（行被合法改写也不触发），超额算新增
+    quota = {"a.md": 1, "b.md": 1}
+    _h = [("a.md", "p", "s", "f1"), ("a.md", "p", "s", "f2"), ("b.md", "p", "s", "f3")]
+    _new, _leg = classify_hits(_h, quota)
+    check(len(_leg) == 2 and len(_new) == 1, "计数基线：额度内 2 处入存量、超额 1 处入新增")
+    _new2, _leg2 = classify_hits([("a.md", "p", "s", "f9")], quota)
+    check(not _new2 and len(_leg2) == 1, "计数基线：同文件换行出现仍算存量（合法编辑不误判）")
+    _new3, _leg3 = classify_hits([("c.md", "p", "s", "f0")], quota)
+    check(len(_new3) == 1 and not _leg3, "无基线文件的命中一律判新增")
 
     # 退出码分流：判定为红=1；判据未执行=2
     check(_exit_code_for_hits(3) == 1, "有命中 → 退出码 1")
@@ -402,6 +427,10 @@ def main(argv):
     if legacy:
         print("NOTE 存量登记 %d 处（基线 %s·禁改面历史文献·不影响退出码）"
               % (len(legacy), BASELINE_REL))
+        for _rel, _pat, _sn, _fp in legacy[:6]:
+            print("       └ %s :: %s…（指纹 %s）" % (_rel, _sn[:28], _fp))
+        if len(legacy) > 6:
+            print("       └ ……另有 %d 处（用指纹到该文件定位）" % (len(legacy) - 6))
     if new:
         print("FAIL 品牌字面量新增命中 %d 处（扫描 %d 个已跟踪文件·存量 %d 处已登记）："
               % (len(new), scanned, len(legacy)))
