@@ -7,6 +7,7 @@
 > - **验证目的**：Screenshot Review 的 Determine screenshot scope 应判 **scope=targeted**、changed_names ≈ 106 页（全量 HTML 875），墙钟预期从全量 967s 降到约 570s（模型：初始开销 94s + gates 0.597s/页×108 + batch 2.86s/页×110 + slice 缩放）。
 > - **实测补盲（本批真实产出）**：用本批改动面预判时发现收窄规则**从未能触发**——`archive/docs/archive-log.jsonl` 不在任何非可视化前缀里、`site/rss.xml` 按 `site/*` 兜底成 full。已在 `check_screenshot_scope.py` 补 `archive/` 前缀与 `NONVISUAL_SITE_FILES`（rss/sitemap/robots），并加 4 条自测；复判本批 = **scope=targeted · 106 页**。
 > - **判据**：CI 全绿且 scope=targeted；墙钟对照 967s（全量）与 570s（模型）；若回退 full 须在结论里写明触发条件（引用页>160 / loaders 命中 / 混合改动）。
+> - **实测结果（补记 2026-12-08·推送后回读）**：Screenshot Review **967s → 381s（−586s·−60.6%）**；分步 Chart render gates **522s → 76s（−446s）**、batch screenshots 266s → 213s、slice 85s → 5s、固定开销 ≈94s 不变；同一轮 CI 332s → 283s、Security 202s → 157s、Lighthouse 217s → 224s；七项工作流全 success。结论：`scope=targeted` · 106 页生效，实测优于模型预估 ≈570s（模型高估 batch/slice 单价）。
 > - **文件**：site/static/js/label-contrast.js、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1437_spec.json
 
 
