@@ -465,7 +465,10 @@ async function probePage(browser, relPath, cfg) {
   let stability = null;
   try {
     const work = (async () => {
-      await gotoFileUrl(page, abs, 'load', TH.navTimeoutMs);
+      // W1432：导航只等 DOM 就绪，不等 load 事件——file:// 图表页的 load 可能被预加载字体/图片
+      // 拖住（CI 实证：character-appearance 中英两页连续两轮 20s 超时，而本地 4.7s 0 FAIL）。
+      // 数据就绪仍由下方 waitForSelector + waitStable + V2 断言保证，判据强度不降。
+      await gotoFileUrl(page, abs, 'domcontentloaded', TH.navTimeoutMs);
       try {
         await page.waitForSelector('svg,canvas', { timeout: TH.selectorTimeoutMs, state: 'attached' });
         readiness = 'chart-node';

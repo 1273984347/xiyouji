@@ -63,6 +63,7 @@
     "| scripts/output/entry-map.json | W1432 | 级联/索引/统计/探针再产 |",
     "| scripts/output/_w1432_spec.json | W1432 | 本批 spec |",
     "| .github/workflows/INDEX.md | W1432 | 目录索引再生 |",
-    "| scripts/INDEX.md | W1432 | 目录索引再生 |"
+    "| scripts/INDEX.md | W1432 | 目录索引再生 |",
+    "| scripts/check_chart_values.js | W1432 | 第43槽导航改 domcontentloaded（CI load 超时根修） |"
   ]
 }
