@@ -1,3 +1,25 @@
+## W1428 批次命名 v2 规范 P0 批（2026-12-07）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1428 | 级联/索引/统计/探针再产 |
+| archive/docs/（6 件） | W1428 | 台账超窗按工具迁出 W1368-W1369 |
+| docs/00-导读/（3 件） | W1428 | 认领行 + W1427 行版段占位回填（预检判红） |
+| docs/11-方案报告/（1 件） | W1428 | 级联/索引/统计/探针再产 |
+| scripts/（1 件） | W1428 | 新增批次命名判据（增量/全量/自检 14 例/工具产物豁免） |
+| scripts/output/（9 件） | W1428 | 本批 touched |
+| site/（3 件） | W1428 | 页脚版本面/CSP/产物再产（versions·refresh 步） |
+| site/data/（2 件） | W1428 | 页脚版本面/CSP/产物再产（versions·refresh 步） |
+| tests/unit/（3 件） | W1428 | 18 例锁口径（覆盖四判据 + 两类豁免 + 大小写冲突） |
+| HANDOVER.md | W1428 | 续接面与级联 |
+| TODOS.md | W1428 | 续接面与级联 |
+| AGENTS.md | W1428 | 级联/索引/统计/探针再产 |
+| CHANGELOG.md | W1428 | 级联/索引/统计/探针再产 |
+| CITATION.cff | W1428 | 级联/索引/统计/探针再产 |
+| README.md | W1428 | 级联/索引/统计/探针再产 |
+| STRUCTURE.md | W1428 | 级联/索引/统计/探针再产 |
+| pytest.ini | W1428 | 级联/索引/统计/探针再产 |
+
 ## W1427 交接三层人机双轨批（2026-12-07）
 
 | 文件 | W | 说明 |
@@ -1052,23 +1074,5 @@
 | CITATION.cff | W1365 | 版本滚动（cascade 写入） |
 | pytest.ini | W1365 | pytest collected 计数实体化刷新（stats 实算） |
 
-
-## W1364 宣纸淡彩插画族 48 张成套（2026-11-28）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1364 | 版本滚动（cascade 写入） |
-| archive/docs/（6 件） | W1364 | 版本滚动归档（cascade 写入） |
-| assets/promo/（2 件） | W1364 | 宣纸淡彩插画族 48 张成套 + 4 张目视拼版预览 + 风格锚点 + 族 RE |
-| docs/00-导读/（2 件） | W1364 | 本批认领行（W1364） |
-| scripts/output/（13 件） | W1364 | 本批 file-index 段（cascade 写入） |
-| site/（4 件） | W1364 | 页脚批次版本行滚动（cascade 写入） |
-| site/data/（2 件） | W1364 | 页脚批次版本行滚动（cascade 写入） |
-| CHANGELOG.md | W1364 | 宣纸淡彩插画族 48 张成套批 |
-| HANDOVER.md | W1364 | 里程碑块（cascade 写入） |
-| AGENTS.md | W1364 | 版本脚注滚动（cascade 写入） |
-| README.md | W1364 | 版本脚注滚动（cascade 写入） |
-| STRUCTURE.md | W1364 | 结构文档滚动（cascade 写入） |
-| CITATION.cff | W1364 | 版本滚动（cascade 写入） |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

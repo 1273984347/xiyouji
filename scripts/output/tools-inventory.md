@@ -4,11 +4,11 @@
 > 范围=git 跟踪态顶层 `*.py|*.js|*.mjs`（子目录与 gitignore 本地件不在内）；用途=模块 docstring 首行。
 > 场景化路由（要做什么→用哪个）见 [../README.md](../README.md) 场景速查表。
 
-生成时间：2026-12-06 21:08
+生成时间：2026-12-07 19:58
 
-共 **252** 件（门禁与校验 118 · 批次与登记 12 · 统计与对账 3 · 生成与索引 11 · 运维与临时区 1 · 工具 100 · 一次性（下划线前缀） 7）
+共 **253** 件（门禁与校验 119 · 批次与登记 12 · 统计与对账 3 · 生成与索引 11 · 运维与临时区 1 · 工具 100 · 一次性（下划线前缀） 7）
 
-## 门禁与校验（118）
+## 门禁与校验（119）
 
 | 脚本 | 用途 |
 |:---|:---|
@@ -17,6 +17,7 @@
 | `check_archive_health.py` | check_archive_health.py — 归档区健康探针（W994 建·报告型 exit 0）。 |
 | `check_audit_trigger.py` | check_audit_trigger.py — 对抗式审查触发器（W1000 建·与复盘触发器同族的第三哨）。 |
 | `check_backlog_review.py` | check_backlog_review.py — Backlog 登记面对账触发器（W1021 建·与对抗审查触发器同族第四哨）。 |
+| `check_batch_naming.py` | check_batch_naming.py — 批次命名 v2 判据（W1428 立·P0 只报不拦） |
 | `check_capacity_budget.py` | check_capacity_budget.py — 架构方案 v2 §8.3「容量阈值（10 条）」实算门禁（W1205）。 |
 | `check_cascade_line_anchor.py` | check_cascade_line_anchor.py — 级联三文档面「行锚定」不变量自证（跨批复用判据 · W1005 建） |
 | `check_chapter_stats_sync.py` | check_chapter_stats_sync.py — chapter_stats 双源同步校验（S-24 家族化首对·W699）。 |

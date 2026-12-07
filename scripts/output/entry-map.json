@@ -1,12 +1,12 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 251,
+ "total_scripts": 252,
  "by_category": {
   "gate": 77,
   "ci": 27,
   "hook": 0,
   "make": 12,
-  "script": 60,
+  "script": 61,
   "test": 42,
   "doc": 4,
   "none": 29
@@ -349,9 +349,7 @@
     "tests/unit/test_audit_oneoff.py"
    ],
    "weak_refs": [],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/audit_repo.py",
@@ -554,9 +552,7 @@
     "tests/unit/test_build_entry_map.py"
    ],
    "weak_refs": [],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/build_reader.py",
@@ -817,6 +813,23 @@
     "security_scan.py"
    ],
    "docs": []
+  },
+  {
+   "script": "scripts/check_batch_naming.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1428_batch_naming.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/00-导读/文档规范.md"
+   ]
   },
   {
    "script": "scripts/check_capacity_budget.py",
@@ -2223,9 +2236,7 @@
     "tests/unit/test_check_path_form.py"
    ],
    "weak_refs": [],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/check_perf_shadow.py",
@@ -2407,9 +2418,7 @@
     "tests/unit/test_check_refresh_order.py"
    ],
    "weak_refs": [],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/check_registration_surface.py",
@@ -3072,9 +3081,7 @@
     "tests/unit/test_extract_fingerprints.py"
    ],
    "weak_refs": [],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/extract_strings.py",
@@ -4765,14 +4772,17 @@
   },
   {
    "script": "scripts/w1327_related_links.py",
-   "cat": "test",
+   "cat": "script",
    "gate_slots": 0,
    "ci": [],
    "hook": [],
-   "by_script": [],
+   "by_script": [
+    "check_batch_naming.py"
+   ],
    "make": [],
    "tests": [
-    "tests/unit/test_w1327_related_links.py"
+    "tests/unit/test_w1327_related_links.py",
+    "tests/unit/test_w1428_batch_naming.py"
    ],
    "weak_refs": [],
    "docs": []

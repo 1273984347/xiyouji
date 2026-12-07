@@ -51,7 +51,7 @@
 - `rag/`
 - `utils/`
 
-## 文件（262）
+## 文件（263）
 
 ### Markdown 文档
 
@@ -93,6 +93,7 @@
 - `check_archive_health.py`
 - `check_audit_trigger.py`
 - `check_backlog_review.py`
+- `check_batch_naming.py`
 - `check_capacity_budget.py`
 - `check_cascade_line_anchor.py`
 - `check_chapter_stats_sync.py`

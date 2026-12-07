@@ -10,7 +10,12 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-（无——W1427 已于 2026-12-07 提交 `dbab605e9` 并收官回填；交接三层判据见 文档规范 §3.1.1（含六条人工命令）。下一批待点名）
+- **W1428 批次命名 v2 规范（P0）**
+  - 已完成：§4.4.1 规范 + 项目说明对齐 + scripts/check_batch_naming.py（自检 14/14）+ 单测 18 例 + 台账认领与 W1427 版段回填 + 台账超窗归档 + spec / 级联 / 收官链（至 sync 步）
+  - 当前步骤：等用户决定是否提交内容笔（工作树已全绿，未提交）
+  - 下一步：提交 → ledger_backfill --from-git 回填第二笔 → 推送后盯 CI；P1 存量迁移另开批
+  - 判据：`python scripts/verify_delivery.py --scope full` 核心全部通过 ✅ · `python scripts/check_batch_naming.py --strict` 本批 0 违规
+  - 关键文件：docs/00-导读/文档规范.md、docs/00-导读/项目说明.md、scripts/check_batch_naming.py、tests/unit/test_w1428_batch_naming.py、scripts/output/_w1428_spec.json
 ## 一之二、挂起交付（下一批首笔提交带走）
 
 > 用户 2026-11-27 裁决：不单独占一次推送，并入**下一批 W 批次的首笔提交**。
