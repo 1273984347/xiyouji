@@ -172,6 +172,8 @@
      * CI（2 核）两轮 20s 导航超时 ⇒ 整槽 probe_error。
      * 一次同步遍历内图形盒子/底色不会变（只有 text 的 fill/stroke 会被改），
      * 故按 <svg> 缓存描述符；判据（含「面积最小者」选取规则）逐条不变。
+     * 边界：若页面在单次 apply 期间发生布局位移（容器溢出出滚动条等）导致 CTM 变化，
+     * 本轮的缓存会短暂过期——下一轮 200ms 节流重算（MutationObserver/resize）会自愈。
      */
     function shapeDescriptors(svg) {
         var out = [];

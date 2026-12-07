@@ -1402,96 +1402,6 @@
       "basis": "渲染后可见图例 8 项（≥2 ⇒ 多系列且图例齐备）"
     },
     {
-      "page": "site/data/cross-time-danmaku.html",
-      "sha": "29de046a3b83",
-      "static": {
-        "svg": true,
-        "cls": true,
-        "lib": true
-      },
-      "pageVerdict": "has_chart",
-      "pageBasis": "渲染后有图表 svg 2 个（最大者：1152x509·图元 0·文本 10）",
-      "svgKinds": [
-        {
-          "cls": "",
-          "id": "hero-canvas",
-          "w": 1152,
-          "h": 509,
-          "marks": 0,
-          "texts": 10,
-          "kind": "chart",
-          "basis": "1152x509·图元 0·文本 10"
-        },
-        {
-          "cls": "ico ico-t",
-          "id": "",
-          "w": 16,
-          "h": 16,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "16x16·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "ico ico-t",
-          "id": "",
-          "w": 16,
-          "h": 16,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "16x16·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "ico ico-t",
-          "id": "",
-          "w": 16,
-          "h": 16,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "16x16·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "ico ico-t",
-          "id": "",
-          "w": 16,
-          "h": 16,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "16x16·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "",
-          "id": "",
-          "w": 1036,
-          "h": 358,
-          "marks": 12,
-          "texts": 4,
-          "kind": "chart",
-          "basis": "1036x358·图元 12·文本 4"
-        },
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 6,
-      "visibleLegend": true,
-      "seriesEvidence": 3,
-      "seriesDesc": "填充色组 3·描边色组 2·同 x 堆叠段 0",
-      "consoleErrors": 10,
-      "verdict": "multi_legend",
-      "basis": "渲染后可见图例 6 项（≥2 ⇒ 多系列且图例齐备）"
-    },
-    {
       "page": "site/data/cultural-misreading.html",
       "sha": "938059a9c29d",
       "static": {
@@ -5372,36 +5282,6 @@
       "basis": "渲染后可见图例 10 项（≥2 ⇒ 多系列且图例齐备）"
     },
     {
-      "page": "site/data/tag-cloud.html",
-      "sha": "82593ac59c36",
-      "static": {
-        "svg": false,
-        "cls": true,
-        "lib": true
-      },
-      "pageVerdict": "env_blocked",
-      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
-      "svgKinds": [
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 6,
-      "visibleLegend": true,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 6,
-      "verdict": "unknown",
-      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
-    },
-    {
       "page": "site/data/text-evolution.html",
       "sha": "e8e9ae5fe8a8",
       "static": {
@@ -6232,25 +6112,6 @@
       "basis": "渲染后可见图例 18 项（≥2 ⇒ 多系列且图例齐备）"
     },
     {
-      "page": "site/dukou-engine.html",
-      "sha": "407b7169b966",
-      "static": {
-        "svg": true,
-        "cls": false,
-        "lib": false
-      },
-      "pageVerdict": "no_chart",
-      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
-      "svgKinds": [],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 4,
-      "verdict": "nochart",
-      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
-    },
-    {
       "page": "site/guide.html",
       "sha": "390e5f94b0cc",
       "static": {
@@ -6347,46 +6208,6 @@
       "seriesEvidence": 0,
       "seriesDesc": "",
       "consoleErrors": 4,
-      "verdict": "nochart",
-      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
-    },
-    {
-      "page": "site/index.html",
-      "sha": "b624ba1875ac",
-      "static": {
-        "svg": true,
-        "cls": false,
-        "lib": false
-      },
-      "pageVerdict": "no_chart",
-      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
-      "svgKinds": [
-        {
-          "cls": "icon-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "ink-mountains",
-          "id": "",
-          "w": 1280,
-          "h": 100,
-          "marks": 2,
-          "texts": 0,
-          "kind": "illustration",
-          "basis": "1280x100·图元 2·无文本且未命中图表词表 ⇒ 装饰插画"
-        }
-      ],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 5,
       "verdict": "nochart",
       "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
     },
@@ -7189,6 +7010,36 @@
       "consoleErrors": 4,
       "verdict": "multi_legend",
       "basis": "渲染后可见图例 26 项（≥2 ⇒ 多系列且图例齐备）"
+    },
+    {
+      "page": "site/en/character-relationship-3d.html",
+      "sha": "6f8e62f94794",
+      "static": {
+        "svg": false,
+        "cls": true,
+        "lib": true
+      },
+      "pageVerdict": "env_blocked",
+      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
+      "svgKinds": [
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 10,
+      "visibleLegend": true,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 4,
+      "verdict": "unknown",
+      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
     },
     {
       "page": "site/en/character-semantic-network.html",
@@ -12441,8 +12292,98 @@
       "basis": "渲染后无可见图例·但系列证据 10 ⇒ 多系列却无图例"
     },
     {
-      "page": "site/en/character-relationship-3d.html",
-      "sha": "6f8e62f94794",
+      "page": "site/data/cross-time-danmaku.html",
+      "sha": "0e0de0d152ee",
+      "static": {
+        "svg": true,
+        "cls": true,
+        "lib": true
+      },
+      "pageVerdict": "has_chart",
+      "pageBasis": "渲染后有图表 svg 2 个（最大者：1152x509·图元 0·文本 10）",
+      "svgKinds": [
+        {
+          "cls": "",
+          "id": "hero-canvas",
+          "w": 1152,
+          "h": 509,
+          "marks": 0,
+          "texts": 10,
+          "kind": "chart",
+          "basis": "1152x509·图元 0·文本 10"
+        },
+        {
+          "cls": "ico ico-t",
+          "id": "",
+          "w": 16,
+          "h": 16,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "16x16·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "ico ico-t",
+          "id": "",
+          "w": 16,
+          "h": 16,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "16x16·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "ico ico-t",
+          "id": "",
+          "w": 16,
+          "h": 16,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "16x16·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "ico ico-t",
+          "id": "",
+          "w": 16,
+          "h": 16,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "16x16·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "",
+          "id": "",
+          "w": 1036,
+          "h": 358,
+          "marks": 12,
+          "texts": 4,
+          "kind": "chart",
+          "basis": "1036x358·图元 12·文本 4"
+        },
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 6,
+      "visibleLegend": true,
+      "seriesEvidence": 3,
+      "seriesDesc": "填充色组 3·描边色组 2·同 x 堆叠段 0",
+      "consoleErrors": 10,
+      "verdict": "multi_legend",
+      "basis": "渲染后可见图例 6 项（≥2 ⇒ 多系列且图例齐备）"
+    },
+    {
+      "page": "site/data/tag-cloud.html",
+      "sha": "4a78178f51e1",
       "static": {
         "svg": false,
         "cls": true,
@@ -12462,13 +12403,72 @@
           "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
         }
       ],
-      "legendItems": 10,
+      "legendItems": 6,
       "visibleLegend": true,
       "seriesEvidence": 0,
       "seriesDesc": "",
-      "consoleErrors": 4,
+      "consoleErrors": 6,
       "verdict": "unknown",
       "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
+    },
+    {
+      "page": "site/dukou-engine.html",
+      "sha": "ed9d31936015",
+      "static": {
+        "svg": true,
+        "cls": false,
+        "lib": false
+      },
+      "pageVerdict": "no_chart",
+      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
+      "svgKinds": [],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 4,
+      "verdict": "nochart",
+      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
+    },
+    {
+      "page": "site/index.html",
+      "sha": "2062940cdebc",
+      "static": {
+        "svg": true,
+        "cls": false,
+        "lib": false
+      },
+      "pageVerdict": "no_chart",
+      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
+      "svgKinds": [
+        {
+          "cls": "icon-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "ink-mountains",
+          "id": "",
+          "w": 1280,
+          "h": 100,
+          "marks": 2,
+          "texts": 0,
+          "kind": "illustration",
+          "basis": "1280x100·图元 2·无文本且未命中图表词表 ⇒ 装饰插画"
+        }
+      ],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 5,
+      "verdict": "nochart",
+      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
     }
   ]
 }

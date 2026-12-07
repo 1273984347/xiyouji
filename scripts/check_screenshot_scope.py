@@ -42,8 +42,11 @@ FOOTER_EXEMPT = (
 NONVISUAL_PREFIXES = (
     "scripts/", "docs/", "source/", "dataset/", "references/", "timeline/",
     "tools/", "mcp-server/", "xiyouji-agent-web/", "tests/",
-    ".github/",
+    ".github/", "archive/",
 )
+# W1437 实测补盲：site 下的非 HTML 资产（RSS/sitemap/robots）不产生可截图页面，
+# 但原规则按 `site/*` 兜底成 full ⇒ 每批 cascade 改 RSS 时收窄规则永远不触发。
+NONVISUAL_SITE_FILES = ("site/rss.xml", "site/sitemap.xml", "site/robots.txt")
 NONVISUAL_NAMES = (
     "Makefile", "CITATION.cff", "CONTRIBUTING.md", "pyproject.toml",
     "pytest.ini", "mypy.ini", ".gitignore", ".pre-commit-config.yaml",
@@ -90,6 +93,8 @@ def scope_of(path):
     if path in FOOTER_EXEMPT:
         return "skip", None
     if path in SEARCH_INDEX_DATA_FILES:
+        return "skip", None
+    if path in NONVISUAL_SITE_FILES:
         return "skip", None
     if _under(path, "site/data/json"):
         return "skip", None
@@ -362,6 +367,13 @@ def _self_test():
     # 成本上界：chart-a11y.js 约 225 页 > 160 ⇒ 全量更划算（W1436 审查 M2）
     n12, s12, _, _ = decide(["site/static/js/chart-a11y.js"])
     check("引用页超上限的静态 JS ⇒ full（成本对拍）", (n12, s12), (True, "full"))
+    # W1437 实测补盲：archive/ 与 site 下非 HTML 资产不得把静态 JS 收窄打断
+    check("归档日志 ⇒ skip（W1437 补盲）", scope_of("archive/docs/archive-log.jsonl")[0], "skip")
+    check("RSS ⇒ skip（W1437 补盲）", scope_of("site/rss.xml")[0], "skip")
+    n13, s13, _, _ = decide(["site/static/js/label-contrast.js", "archive/docs/archive-log.jsonl"])
+    check("静态 JS + 归档日志 ⇒ targeted（W1437 补盲）", (n13, s13), (True, "targeted"))
+    n14, s14, _, _ = decide(["site/static/js/label-contrast.js", "site/rss.xml"])
+    check("静态 JS + RSS ⇒ targeted（W1437 补盲）", (n14, s14), (True, "targeted"))
 
     print("---- scope 判据自测：%s ----" % ("全过" if ok else "存在失败"))
     return 0 if ok else 1

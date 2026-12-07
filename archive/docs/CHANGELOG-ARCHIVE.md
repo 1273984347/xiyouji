@@ -25,6 +25,18 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1373（2026-12-01）：S-4 入口索引生成与 Backlog 对账
+
+**本批要点**（W1373 S-4 方案 B 落地 + Backlog 对账清偿批）：
+
+> **来源**：S-4 前置重估（W1372 后续）判定物理分层（方案 A）不值得——344 处引用、漏一处不报错；改为**逻辑分层**：生成入口分类索引。同批清偿 W1021 触发器点名的 Backlog 对账（52 批 ≥ 25）。
+> - **新增 `scripts/gen_entry_map.py`**：七类入口（挂门禁 / CI / 钩子 / Makefile / 脚本互调 / 单测覆盖 / 文档指令 / 无入口）按优先级各归一类，产出 `scripts/ENTRY-MAP.md`（人读）+ `scripts/output/entry-map.json`（机读）。实测 **249 脚本：门禁 76 · CI 27 · 钩子 0 · Makefile 12 · 脚本互调 58 · 单测 43 · 文档 4 · 无入口 29**。
+> - **三处口径防错**（每处都是先做错再抓出来的）：① 只按门禁/CI/钩子/文档归类时 73 个脚本落「无入口」，其中大量 `check_*.py` 实为**被其他脚本调起的子检查** ⇒ 补「脚本互调」类；② 裸文件名匹配会把「注释里提一句」算成调用 ⇒ 加 `STRONG_CTX` 强弱分流（行内需含 `scripts/`/`import`/`subprocess`/`Popen`/`runpy`/`exec(`），弱引用只进 JSON 的 `weak_refs`；③ 单测多用 `import x as y`（无 `.py` 字样）⇒ 补 import 形态解析。
+> - **`build_entry_map.py` 两处改造**：抽 `collect_entries(root)` 供生成器复用（扫描口径单一事实源）；**ROOT 由固定 3 层改向上搜索** —— 落地 `scripts/` 后原实现把 ROOT 指到盘根，缺省运行实测「入口数 0、扫盘根下的 .github」，与 W1372 修的 `mutation_lab` 同族（跨位置复用禁写死层数）。
+> - **Backlog 对账（52 批点名·清偿）**：未决待办 0 条；登记滞后 3 行清偿（W1366/W1367 反填；**W1320 行原残 11 格** ⇒ 状态列被挤到第 8 格 ⇒ 触发器 in-flight 判定与 `ledger_backfill` 列定位双失能，整行重写为规范 7 格）；计数链现势核对全一致（pitfalls 429=实算 429 / gate_count 84 槽 vs verify 89 段双口径各自成立 / a4 209 / a3 215）；方向清单陈旧项 1 条订正（V4 竖版图表专项已于 W1331 落地，原文「尚未立项」过期）。
+> - **验证**：`tests/unit/test_gen_entry_map.py` 4 例（优先级链含 Makefile tab 行 / 强弱分流不洗白 / 确定性 + `--check` 判过期 / 两道守卫 fail-closed）；`--check` 幂等通过；第 42 槽 0 FAIL；第 45 槽刷新后 0 FAIL（scripts/INDEX.md 260 件）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/INDEX.md、scripts/build_entry_map.py、scripts/gen_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1373.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1373_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_gen_entry_map.py。
+
 ### W1372（2026-12-01）：备件批 3：变异测试台与风险预判落地
 
 **本批要点**（W1372 备件批 3 落地批）：

@@ -1,3 +1,15 @@
+### W1437（2026-12-08）：静态 JS scope 收窄小批验证
+
+**本批要点**（W1437 静态 JS scope 收窄小批验证）：
+
+> **来源**：用户 2026-12-08 令「先跑一轮小批测试验证算法」——W1436 上线的静态 JS 引用页收窄此前只经自测（label-contrast → 108 页定向），未见 CI 实测。
+> - **改动（零行为）**：site/static/js/label-contrast.js 仅在 shapeDescriptors 注释补一条边界说明（apply 期间布局位移时缓存短暂过期，下一轮 200ms 节流重算自愈）——不改任何逻辑、不改任何页面内联脚本。
+> - **验证目的**：Screenshot Review 的 Determine screenshot scope 应判 **scope=targeted**、changed_names ≈ 106 页（全量 HTML 875），墙钟预期从全量 967s 降到约 570s（模型：初始开销 94s + gates 0.597s/页×108 + batch 2.86s/页×110 + slice 缩放）。
+> - **实测补盲（本批真实产出）**：用本批改动面预判时发现收窄规则**从未能触发**——`archive/docs/archive-log.jsonl` 不在任何非可视化前缀里、`site/rss.xml` 按 `site/*` 兜底成 full。已在 `check_screenshot_scope.py` 补 `archive/` 前缀与 `NONVISUAL_SITE_FILES`（rss/sitemap/robots），并加 4 条自测；复判本批 = **scope=targeted · 106 页**。
+> - **判据**：CI 全绿且 scope=targeted；墙钟对照 967s（全量）与 570s（模型）；若回退 full 须在结论里写明触发条件（引用页>160 / loaders 命中 / 混合改动）。
+> - **文件**：site/static/js/label-contrast.js、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1437_spec.json
+
+
 ### W1436（2026-12-08）：3D 页判据加固与 CI 提速批
 
 **本批要点**（W1436 3D 页判据加固与 CI 提速批）：
@@ -858,18 +870,6 @@
 > - **验证**：`pytest tests/unit/test_gen_entry_map.py` 4 passed（新增两条汇总行断言）；`--scope docs` 该段 `0 FAIL / 249 脚本`。
 > - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/gates.md、scripts/ENTRY-MAP.md、scripts/gen_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1374.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1374_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/verify_delivery.py、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/test_gen_entry_map.py。
 
-### W1373（2026-12-01）：S-4 入口索引生成与 Backlog 对账
-
-**本批要点**（W1373 S-4 方案 B 落地 + Backlog 对账清偿批）：
-
-> **来源**：S-4 前置重估（W1372 后续）判定物理分层（方案 A）不值得——344 处引用、漏一处不报错；改为**逻辑分层**：生成入口分类索引。同批清偿 W1021 触发器点名的 Backlog 对账（52 批 ≥ 25）。
-> - **新增 `scripts/gen_entry_map.py`**：七类入口（挂门禁 / CI / 钩子 / Makefile / 脚本互调 / 单测覆盖 / 文档指令 / 无入口）按优先级各归一类，产出 `scripts/ENTRY-MAP.md`（人读）+ `scripts/output/entry-map.json`（机读）。实测 **249 脚本：门禁 76 · CI 27 · 钩子 0 · Makefile 12 · 脚本互调 58 · 单测 43 · 文档 4 · 无入口 29**。
-> - **三处口径防错**（每处都是先做错再抓出来的）：① 只按门禁/CI/钩子/文档归类时 73 个脚本落「无入口」，其中大量 `check_*.py` 实为**被其他脚本调起的子检查** ⇒ 补「脚本互调」类；② 裸文件名匹配会把「注释里提一句」算成调用 ⇒ 加 `STRONG_CTX` 强弱分流（行内需含 `scripts/`/`import`/`subprocess`/`Popen`/`runpy`/`exec(`），弱引用只进 JSON 的 `weak_refs`；③ 单测多用 `import x as y`（无 `.py` 字样）⇒ 补 import 形态解析。
-> - **`build_entry_map.py` 两处改造**：抽 `collect_entries(root)` 供生成器复用（扫描口径单一事实源）；**ROOT 由固定 3 层改向上搜索** —— 落地 `scripts/` 后原实现把 ROOT 指到盘根，缺省运行实测「入口数 0、扫盘根下的 .github」，与 W1372 修的 `mutation_lab` 同族（跨位置复用禁写死层数）。
-> - **Backlog 对账（52 批点名·清偿）**：未决待办 0 条；登记滞后 3 行清偿（W1366/W1367 反填；**W1320 行原残 11 格** ⇒ 状态列被挤到第 8 格 ⇒ 触发器 in-flight 判定与 `ledger_backfill` 列定位双失能，整行重写为规范 7 格）；计数链现势核对全一致（pitfalls 429=实算 429 / gate_count 84 槽 vs verify 89 段双口径各自成立 / a4 209 / a3 215）；方向清单陈旧项 1 条订正（V4 竖版图表专项已于 W1331 落地，原文「尚未立项」过期）。
-> - **验证**：`tests/unit/test_gen_entry_map.py` 4 例（优先级链含 Makefile tab 行 / 强弱分流不洗白 / 确定性 + `--check` 判过期 / 两道守卫 fail-closed）；`--check` 幂等通过；第 42 槽 0 FAIL；第 45 槽刷新后 0 FAIL（scripts/INDEX.md 260 件）。
-> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/INDEX.md、scripts/build_entry_map.py、scripts/gen_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1373.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1373_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_gen_entry_map.py。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -877,7 +877,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1436），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1437），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
