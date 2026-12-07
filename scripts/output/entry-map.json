@@ -1288,9 +1288,7 @@
     "tests/unit/test_dark_heatmap_ramps.py"
    ],
    "weak_refs": [],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/check_dark_state_gate.js",

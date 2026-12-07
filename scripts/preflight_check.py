@@ -658,6 +658,59 @@ def _step_resume_visibility(self_num, problems):
         print(f"OK    续接可见性：W{self_num} 已在 TODOS §一 与 HANDOVER「当前在途」同步登记")
 
 
+def _step_legacy_links(problems):
+    """3.46) 交接三层一致性（W1426·用户 2026-12-07 令）——补 §3.1 的第 3、4 条硬规则。
+
+    用户原令：「遗留总账难道不是已经被 TODOS 和 HANDOVER 冲突了吗？进行中的任务和后续要进行的任务
+    必须写进 HANDOVER 和 TODOS，严格避免出现突然中断任务后，不能随时继续接手中断任务进行后续。」
+    ⇒ 总账自称「唯一可见账本」而其「计划批次」列承载队列 ⇒ 与 TODOS 职责重叠。
+    本判据只守「指针不悬空、账本不沉底」两条：
+      ③ TODOS / HANDOVER 引用的 L-xx 必须在总账存在（接手方按号查得到）
+      ④ 总账里**未闭合**的 L-xx 必须在 TODOS 出现（否则账上写着「下一批」，队列里没有条目）
+    """
+    try:
+        todos = open(os.path.join(ROOT, "TODOS.md"), encoding="utf-8").read()
+        hand = open(os.path.join(ROOT, "HANDOVER.md"), encoding="utf-8").read()
+        ledger = open(os.path.join(ROOT, "docs", "00-导读", "遗留总账.md"),
+                      encoding="utf-8").read()
+    except OSError as exc:
+        print(f"FAIL  交接三层：三份交接面不可读（{exc}）")
+        problems.append("交接三层不可读（TODOS / HANDOVER / 遗留总账）")
+        return
+    ledger_ids = set(re.findall(r"\*\*(L-\d{2})\*\*", ledger))
+    if not ledger_ids:
+        print("FAIL  交接三层：总账未解析出任何 L-xx 编号（判据未执行）")
+        problems.append("总账未解析出 L-xx（判据未执行）")
+        return
+    # 未闭合面按**章节**取：「一、未清偿项」段内且未标 ✅ 的行——不靠行内字样去猜
+    #   （W1426 实证：已清偿表本无「状态」列 ⇒ 按字样判会把已清偿项误算成未闭合）。
+    open_ids = set()
+    seg = ledger
+    i_one = ledger.find("## 一、未清偿项")
+    i_two = ledger.find("## 二、已清偿项")
+    if i_one >= 0 and i_two > i_one:
+        seg = ledger[i_one:i_two]
+    for line in seg.split("\n"):
+        m = re.search(r"\*\*(L-\d{2})\*\*", line)
+        if m and "已闭合" not in line:
+            open_ids.add(m.group(1))
+    referenced = set(re.findall(r"L-\d{2}", todos + hand))
+    dangling = sorted(referenced - ledger_ids)
+    silent = sorted(open_ids - set(re.findall(r"L-\d{2}", todos)))
+    issues = []
+    for i in dangling:
+        issues.append(f"{i} 被 TODOS/HANDOVER 引用但总账无此号（悬空引用）")
+    for i in silent:
+        issues.append(f"{i} 在总账未闭合但 TODOS 无对应条目（账本沉底·中断后接不上）")
+    if issues:
+        for ln in issues:
+            print("FAIL  交接三层：" + ln)
+        problems.append("交接三层指针不一致（文档规范 §3.1 规则 3/4）")
+    else:
+        print(f"OK    交接三层：总账 {len(ledger_ids)} 条（未闭合 {len(open_ids)}）· "
+              f"引用 {len(referenced)} 个 L 号，无悬空、无沉底")
+
+
 def _step_worktree(git):
     """4) 工作树态 + W982 手搓前置劝导（只提示不拦截）。W1158 自 main 拆出。"""
     r = run([git, "status", "--porcelain", "-z"])
@@ -793,6 +846,9 @@ def main():
 
     # 3.45) 续接可见性（W1411·用户 2026-12-04 令）：开工即登记 TODOS §一 + HANDOVER 在途
     _step_resume_visibility(self_num, problems)
+
+    # 3.46) 交接三层一致性（W1426）：L-xx 指针不悬空 + 总账未闭合项不沉底
+    _step_legacy_links(problems)
 
     # 3.5) touches 在途盘点 + 交集拒绝（W739）+ git 条件二分（W956·P-43-01）
     _committed = _step_touches(git, ledger, args, self_num, problems)
