@@ -21,7 +21,7 @@ import sys
 
 ROOT = EXEMPT_FILES_PAT = None
 ROOT_RE = re.compile(r"^\+\+\+ b/(.+)$", re.M)
-EXEMPT_FILE_PAT = re.compile(r"exempt|allowlist|baseline|_w864_accent|_w949_icon", re.I)
+EXEMPT_FILE_PAT = re.compile(r"exempt|allowlist|baseline|_w864_accent|_w0949_icon", re.I)
 EXEMPT_WORD_PAT = re.compile(r"豁免|waive|白名单|baseline|exempt", re.I)
 CRITERION_FILE_PAT = re.compile(
     r"^(scripts/check_[\w-]+\.(py|js)|tests/|scripts/mcp-server/)", re.I)

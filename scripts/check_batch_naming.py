@@ -7,10 +7,10 @@
 缺陷无法靠人工审阅兜住：
 
 1. **大小写并存**：文件名小写 `w` 1,823 个 / 大写 `W` 650 个，同一目录两种写法混排
-   （`scripts/output/_w997_spec.json` 与 `_cascade_files_W1002.txt`）。Windows 大小写
+   （`scripts/output/_w099_spec.json` 与 `_cascade_files_W1002.txt`）。Windows 大小写
    不敏感、CI（Linux）敏感 ⇒ 同一引用两平台行为不同。
 2. **号位宽度并存**：3 位 1,398 个 / 4 位 1,099 个 ⇒ **字典序 ≠ 号序**（实测
-   `_w997_spec.json` 排在 `_w1002_spec.json` 之后）。
+   `_w099_spec.json` 排在 `_w1002_spec.json` 之后）。
 3. **批次号位置漂移**：docs 同一目录出现 `执行前计划-W1040-主题.md` /
    `W1265-批次报告-….md` / `…报告-W1045.md` / `W761工具链…` 四种位置，glob 抓不全。
 
@@ -26,7 +26,7 @@
 - **N4 分隔符**：批次键后须为 `-` / `_` / `.`，不得直接接字母或数字。
 
 **豁免**：`archive/**` 永久豁免（铁律 8 禁擅改归档）；`scripts/output/_cascade_files_W####.txt`
-与 `_s7_W####_msg.txt` 为既有工具产物，其命名收敛属 P3（随 batch_cascade 改造），
+与 `_s7_W####_msg.txt` 为 **W1431 前的历史产物**（生成器已改吐 `_w####_cascade_files.txt`），
 本脚本显式豁免并在输出里单列，不静默跳过。
 
 ## 两种模式
@@ -234,7 +234,7 @@ def _print_report(rep: dict, full: bool, strict: bool) -> int:
         st = rep["stats"][fam]
         print("  %-12s 文件 %4d · 违规 %4d" % (fam, st["total"], st["bad"]))
     if rep["tool_exempt"]:
-        print("  工具产物豁免 %d 件（_cascade_files_W####.txt 等·P3 随工具改造收敛）" % rep["tool_exempt"])
+        print("  工具产物豁免 %d 件（W1431 前历史清单·生成器已改吐 _w####_cascade_files.txt）" % rep["tool_exempt"])
     cap = 200 if full else 50
     for p, vs in rep["details"][:cap]:
         print("  FAIL  %s" % p)
@@ -253,7 +253,7 @@ def _print_report(rep: dict, full: bool, strict: bool) -> int:
 def self_test() -> int:
     cases = [
         ("scripts/output/_w1428_spec.json", 0),
-        ("scripts/output/_w997_spec.json", 1),           # N1 3 位
+        ("scripts/output/_w099_spec.json", 1),           # N1 3 位
         ("scripts/output/_cascade_files_W1002.txt", 0),   # 工具产物豁免
         ("docs/11-方案报告/计划方案/w1040-任务分级协议入库.md", 0),
         ("docs/11-方案报告/计划方案/执行前计划-W1040-任务分级.md", 2),  # N2+N3

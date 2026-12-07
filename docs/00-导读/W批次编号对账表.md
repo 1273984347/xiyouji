@@ -20,7 +20,7 @@
 
 - **W875**：设计迁移 B11——版段递延登记豁免（顶段 W874·spec 入库，待补段批按号序回写 W875）。 ~~已由 W876 收尾批回写（_w876_backfill_w875.py 单段补数）~~
 
-- **W877**：计划方案未落地项核查批——~~版段递延登记豁免（已由 W883 补段批按号序回写 W877-W882 六段）~~（CHANGELOG 顶段停在 W874·W875/W876 两批在递延链上·`batch_cascade` 断言「批次号应为 W875」不成立；spec 已入库 `scripts/output/_w877_spec.json`，待补段批按号序回写 W875 至 W877 三段及双索引）。doc-sync 对本号凭本行登记豁免照常有效。
+- **W877**：计划方案未落地项核查批——~~版段递延登记豁免（已由 W883 补段批按号序回写 W877-W882 六段）~~（CHANGELOG 顶段停在 W874·W875/W876 两批在递延链上·`batch_cascade` 断言「批次号应为 W875」不成立；spec 已入库 `scripts/output/_w0877_spec.json`，待补段批按号序回写 W875 至 W877 三段及双索引）。doc-sync 对本号凭本行登记豁免照常有效。
 
 - **W873**：设计迁移 B10——版段递延登记豁免（顶段 W864·W865-W872 亦递延·spec 入库，待补段批按号序回写 W865-W873 九段）。 ~~已由 W874 补段批回写~~
 
@@ -34,11 +34,11 @@
 
 - **W868**：设计迁移 B5——版段递延登记豁免（顶段 W864·W865-W867 亦递延·spec 入库，待补段批按号序回写 W865-W868）。 ~~已由 W874 补段批回写~~
 
-- **W867**：设计迁移 B4 妖怪与神力 10 页——**版段递延登记豁免**（CHANGELOG 顶段 W864·W865/W866 亦在递延链上·batch_cascade 断言「批次号应为 W865」不成立；spec 已入库 `scripts/output/_w867_spec.json`，待补段批按号序回写 W865-W867 三段及双索引）。doc-sync 对本号凭本行登记豁免照常有效。 ~~已由 W874 补段批回写~~
+- **W867**：设计迁移 B4 妖怪与神力 10 页——**版段递延登记豁免**（CHANGELOG 顶段 W864·W865/W866 亦在递延链上·batch_cascade 断言「批次号应为 W865」不成立；spec 已入库 `scripts/output/_w0867_spec.json`，待补段批按号序回写 W865-W867 三段及双索引）。doc-sync 对本号凭本行登记豁免照常有效。 ~~已由 W874 补段批回写~~
 
-- **W866**：设计迁移 B3 人物主线 9 页——**版段递延登记豁免**（CHANGELOG 顶段 W864·W865 亦为递延批「不落段·spec 已入库供 backfill_changelog.py 按号序补段」·batch_cascade 断言「批次号应为 W865」不成立；按 W852-W862 先例递延，spec 已入库 `scripts/output/_w866_spec.json`，待补段批按号序回写 W865 与 W866 两段及双索引）。doc-sync 对本号凭本行登记豁免照常有效。 ~~已由 W874 补段批回写~~
+- **W866**：设计迁移 B3 人物主线 9 页——**版段递延登记豁免**（CHANGELOG 顶段 W864·W865 亦为递延批「不落段·spec 已入库供 backfill_changelog.py 按号序补段」·batch_cascade 断言「批次号应为 W865」不成立；按 W852-W862 先例递延，spec 已入库 `scripts/output/_w0866_spec.json`，待补段批按号序回写 W865 与 W866 两段及双索引）。doc-sync 对本号凭本行登记豁免照常有效。 ~~已由 W874 补段批回写~~
 
-- **W862**：设计迁移 B1 根页与入口 8 页——**版段递延登记豁免**（CHANGELOG 顶段 W851·W852 至 W861 十批的版段均在递延链上·batch_cascade 断言「批次号应为 W852」不成立；按 W833-W840 先例递延，spec 已入库 `scripts/output/_w862_spec.json`，待补段批按号序一并回写 W852 至 W862 各段与双索引）。~~**已由 W863 补段批回写完毕**~~（CHANGELOG 149→160 段·顶段推进到 W862·本豁免条目转历史记录）。doc-sync 对本号凭本行登记豁免照常有效。
+- **W862**：设计迁移 B1 根页与入口 8 页——**版段递延登记豁免**（CHANGELOG 顶段 W851·W852 至 W861 十批的版段均在递延链上·batch_cascade 断言「批次号应为 W852」不成立；按 W833-W840 先例递延，spec 已入库 `scripts/output/_w0862_spec.json`，待补段批按号序一并回写 W852 至 W862 各段与双索引）。~~**已由 W863 补段批回写完毕**~~（CHANGELOG 149→160 段·顶段推进到 W862·本豁免条目转历史记录）。doc-sync 对本号凭本行登记豁免照常有效。
 
 - **W659 / W660**：~~提交先于版段~~ → **已按 D1 以合并段 v2.3.259（2026-10-05，W663 领衔）补录登记**；doc-sync 对这两号凭本行登记豁免照常有效。
 - 后续任何「chore/追加批递延版段」沿用同一通道：**先在本表登记，再提交**——登记即豁免，未登记的 W 号在 doc-sync 中按失配点名。
@@ -236,3 +236,4 @@
 | W1428 | 批次命名 v2 规范 P0：4 位小写 w + 按族位置固定 + 增量判据脚本（只报不拦） | 9ced4f9fa | W1428 | **已收官**（9ced4f9fa·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1428） | docs/00-导读/文档规范.md · docs/00-导读/项目说明.md · TODOS.md · HANDOVER.md · CHANGELOG.md · scripts/check_batch_naming.py · tests/unit/test_w1428_batch_naming.py |
 | W1429 | 批次命名 v2 P1 迁移：tests 族 3 件补 4 位零填充（test_w266 / test_w851 两件） | ca074e55a | W1429 | **已收官**（ca074e55a·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1429） | tests/e2e/test_w0266_e2e_extended.js · tests/unit/test_w0851_j1_name_audit.py · tests/unit/test_w0851_visual_regression_probe.py · .github/workflows/ci.yml · .github/workflows/README.md · scripts/check_batch_naming.py · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1430 | 批次命名 v2 P2 迁移：docs 19 + assets 4 + site 1 统一 w 前缀并去日期 | 13ef9c2e6 | W1430 | **已收官**（13ef9c2e6·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1430） | docs/11-方案报告 · assets/design · assets/promo/plate-set · site/static/images · TODOS.md · HANDOVER.md · CHANGELOG.md |
+| W1431 | 批次命名 v2 P3 迁移：产物层 175 件零填充 + 级联清单生成器改 _w####_cascade_files | —（待回填） | —（待回填） | 在途（认领·未收官） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1431） | scripts/batch_cascade.py · scripts/chain_sync.py · scripts/utils/gate_common.py · scripts/check_icon_fields.py · scripts/j1_name_audit.py · scripts/scan_targets.py · scripts/stats.py · scripts/patch_ratio.py · scripts/README.md · docs/00-导读/文档规范.md · TODOS.md · HANDOVER.md · CHANGELOG.md |

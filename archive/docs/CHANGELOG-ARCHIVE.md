@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1367（2026-11-29）：第 43 门禁抗抖动与诊断明细 + release 批次号截断修复
+
+**本批要点**（W1367 第 43 门禁抗抖动与诊断明细 + release 批次号截断修复批）：
+
+> - **触发事件**：W1366 推送后 CI 首跑「第 43 门禁 可视化数据断言：6 FAIL」判红，**重跑即绿**；本地同提交态实跑 0 FAIL（228 页 · probe_error 0 页）⇒ 判定为 CI 端偶发 flaky，而非代码缺陷。
+> - **根因（三处）**：① 第 43 门禁 **fail-closed**——任何页面探针异常/超时即整页记 FAIL，叠加单页硬超时 25s ⇒ CI 上偶发慢页被放大成整槽红（6 页 probe_error）；② `verify_delivery.py` 的标准 tail 只回显 **stdout 末 1 行** ⇒ 失败页面名不进 CI 日志，每次 flaky 只能靠重跑定位；③ `.github/workflows/release.yml` 的批次号提取用 `grep -oE 'W[0-9]{3}'` ⇒ 把 `W1366` 截成 **W136**，每次发布的「本版内容批次」都写错。
+> - **修法（三处对齐）**：① `check_chart_values.js` 新增纯函数 `isTransientProbeError`（**只认超时类**，真缺陷不重试）⇒ 超时**整页重试一次**；单页超时 25s→40s；重试标记经 `judgeProbe` 透传到汇总行（标注「重试后仍失败」）。② `verify_delivery.py` 把 `fail_tail` 参数化推广为 **stdoutN**（`stdout4` 向后兼容），第 43 槽设 `stdout6` ⇒ 失败回显带出 probe_error 页与 FAIL 明细行。③ release 提取正则改 `W[0-9]{3,4}`（兼容三/四位数）。
+> - **判定强度不降级（注入式负向证明）**：把单页超时临时压到 1ms 实跑 ⇒ 3 页全部标「(重试后仍失败)」，汇总仍 **18 FAIL / exit 1** ⇒ 重试只吸收瞬时抖动，真失败照红。
+> - **守卫**：新增 `tests/unit/test_w1367_gate_resilience.py` **6 项单测**——脚本内建自检全绿（含新增「T13 瞬态判定」）· 第 43 槽 fail_tail=stdout6 · stdoutN 回显带出明细行 · stdout4 旧口径不变 · release 正则兼容 3/4 位且从真实 CHANGELOG 首段抽到完整四位数 · 重试路径与瞬态判定函数在位。
+> - **过程实测踩坑**：守卫单测首跑 1 红 5 绿——自写的 `_code_lines` 漏了 `f.read()`（把文件对象当字符串用）⇒ 修正后 6 绿。
+> - **验证**：`node scripts/check_chart_values.js --self-test` **13/13 通过** · release 提取实跑得 **W1366**（修前 W136）· 注入漂移下「重试发生 + 判定不降级」双证 · verify 43 槽失败回显带出页面名。
+> - **文件**：`scripts/check_chart_values.js`、`scripts/verify_delivery.py`、`.github/workflows/release.yml`、`tests/unit/test_w1367_gate_resilience.py`、`docs/00-导读/W批次编号对账表.md`（W1367 认领行）、`scripts/output/_w1367_spec.json`。
+
 ### W1366（2026-11-29）：pre-push hook 批次号提取与「本批已推笔数」判据绑定修复
 
 **本批要点**（W1366 pre-push hook 批次号提取与「本批已推笔数」判据绑定修复批）：

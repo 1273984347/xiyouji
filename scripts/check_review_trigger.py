@@ -256,7 +256,7 @@ def collect(git):
     info["batches"] = batches_since(ledger, review["w"])
     # W1053 M-03：豁免簿停更天数（T4 取数）——读不到 = None 不评估（fail-open：T4 是建议性触发）
     try:
-        with open(os.path.join(ROOT, "scripts", "output", "_w864_accent_exemptions.json"),
+        with open(os.path.join(ROOT, "scripts", "output", "_w0864_accent_exemptions.json"),
                   encoding="utf-8") as f:
             _ex = json.load(f)
         info["exemptions_age"] = (datetime.date.today()

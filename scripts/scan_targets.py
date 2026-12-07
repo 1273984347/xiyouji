@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """W941 · UI 图标位 emoji 基准扫描器（机检判据·独立于替换逻辑）
 
-产出 scripts/output/_w939_targets.json：
+产出 scripts/output/_w0939_targets.json：
   reader_main : {files: [...], total_hits: N}   ← 615 个阅读页的三处主形态（收藏/赞/踩）
   scattered   : [ {file, line, cat, chars, snippet}, ... ]  ← 零散图标位逐条明细
   inline      : 全部 UI 图标位命中总数（复验用：治理后须为 0）
@@ -228,7 +228,7 @@ def scan(roots: list[str]):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--json", default="scripts/output/_w939_targets.json")
+    ap.add_argument("--json", default="scripts/output/_w0939_targets.json")
     ap.add_argument("--roots", nargs="*", default=SCAN_ROOTS)
     args = ap.parse_args()
 

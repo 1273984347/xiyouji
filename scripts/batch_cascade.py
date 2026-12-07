@@ -7,7 +7,7 @@
 
 两阶段设计：第一阶段在内存中对全部 10 个面做断言与改写（W628 起 +CITATION.cff），任何锚点失配立即中止（零落盘）；
 第二阶段仅在 --apply 时统一写入。写入后自检交接文档无 `））；` 双括号。--apply 落盘后输出级联文件清单
-（scripts/output/_cascade_files_<批号>.txt，W649 起——防 partial commit 漏级联面：提交时按清单 git add）。
+（scripts/output/_w<批号数字>_cascade_files.txt，W649 起——防 partial commit 漏级联面：提交时按清单 git add）。
 
 spec 字段见文末说明（JSON）。
 """
@@ -1101,7 +1101,8 @@ def _apply_pend(pend, batch):
 
     # ---------- 级联落盘清单（W649 防复发：W595/W632/W647 三次 partial commit 漏级联面——
     # 提交时按本清单逐面 git add，杜绝「级联落盘了但没进提交」的检出树≠工作树脱节） ----------
-    manifest = f"scripts/output/_cascade_files_{batch}.txt"
+    from utils.gate_common import manifest_relpath
+    manifest = manifest_relpath(batch)
     _real_m = os.path.realpath(os.path.join(ROOT, manifest))
     if not (_real_m == _root or _real_m.startswith(_root + os.sep)):
         raise SystemExit("path escapes project root: %s" % manifest)

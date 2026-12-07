@@ -120,13 +120,13 @@ def test_check_fields_requires_file_line():
 # ---------------------------------------------------------------------------
 
 def test_extract_file_line_paths_with_cjk_and_notes():
-    body = ("\n> **文件**：scripts/preflight_check.py、scripts/output/_w736_spec.json、"
+    body = ("\n> **文件**：scripts/preflight_check.py、scripts/output/_w0736_spec.json、"
             "docs/00-导读/W批次编号对账表.md、archive/docs/plans/（28 件）、"
             "file-index.md（另 725 件归档迁移至 archive/docs/plans 等七组目录）。\n")
     paths = release_prep.extract_file_line_paths(body)
     assert paths == [
         "scripts/preflight_check.py",
-        "scripts/output/_w736_spec.json",
+        "scripts/output/_w0736_spec.json",
         "docs/00-导读/W批次编号对账表.md",
         "file-index.md",
     ]
@@ -141,7 +141,7 @@ def test_extract_file_line_paths_none_when_missing():
 # ---------------------------------------------------------------------------
 
 def test_init_spec_creates_valid_template(tmp_path):
-    out = tmp_path / "_w737_spec.json"
+    out = tmp_path / "_w0737_spec.json"
     rc = release_prep.init_spec("W737", "W737 示例批", str(out))
     assert rc == 0
     spec = json.loads(out.read_text(encoding="utf-8"))

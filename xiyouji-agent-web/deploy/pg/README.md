@@ -147,7 +147,7 @@ bash bin/restore-drill.sh
 
 | 校验 | 命令 | 结果 |
 |:---|:---|:---|
-| 静态基线校验 | `py -3 bin/verify-baseline.py` | **66/66 通过 · 0 FAIL**（证据：`scripts/output/_w927_pg_baseline.json`） |
+| 静态基线校验 | `py -3 bin/verify-baseline.py` | **66/66 通过 · 0 FAIL**（证据：`scripts/output/_w0927_pg_baseline.json`） |
 | 反向验证 | `py -3 bin/_mutation_test.py` | **11/11 变异可证伪**（含基线未变异必须绿） |
 | Shell 语法 | `bash -n`（三个 .sh） | **3/3 通过**（经 git-bash；WSL 的 `bash.exe` 是坏转发器，不可信） |
 
@@ -174,7 +174,7 @@ bash bin/restore-drill.sh
 ## 4. 实跑状态（2026-10-25 · 真实 PostgreSQL 16.4 实例）
 
 > **环境**：Windows 11 + **PostgreSQL 16.4 免安装二进制**（官方 EDB zip，解压即用，**不需要 Docker / 不需要管理员 / 不进仓库**）。本机无 Docker ⇒ 该路径是可行替代。
-> **完整原始输出**：`scripts/output/_w927_pg_runtime_evidence.txt`（111 行机器证据）。
+> **完整原始输出**：`scripts/output/_w0927_pg_runtime_evidence.txt`（111 行机器证据）。
 
 ### 4.1 已实跑通过（6 项）
 
@@ -213,7 +213,7 @@ bash bin/restore-drill.sh
 ### 4.5 W934 D-2a 实跑结果（应用迁移批第一子批 · 2026-10-25）
 
 > **本节回答**：「M12 PG 存储层」这行模块说明能不能真的变成能跑的代码？
-> 机器证据：`scripts/output/_w934_d2a_migrate.json`（迁移对账）· `_w934_d2a_residue_before.txt`（清理前快照）· `_w934_d2a_grants.txt`（授权实查）。
+> 机器证据：`scripts/output/_w0934_d2a_migrate.json`（迁移对账）· `_w0934_d2a_residue_before.txt`（清理前快照）· `_w0934_d2a_grants.txt`（授权实查）。
 
 | # | 项 | 实测结果 |
 |:--:|:---|:---|
@@ -241,7 +241,7 @@ bash bin/restore-drill.sh
 cd xiyouji-agent-web
 node --import tsx deploy/pg/bin/migrate-sqlite-to-pg.ts \
   --sqlite "$(pwd)/data/chat.db" \
-  --json "../../scripts/output/_w934_d2a_migrate.json"
+  --json "../../scripts/output/_w0934_d2a_migrate.json"
 
 # 契约测试（双后端；PG 侧跑在专用 schema storage_contract_test·用完即删）
 node --import tsx --test server/storage/storage.test.ts

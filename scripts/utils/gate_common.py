@@ -389,6 +389,17 @@ def relpath(path: str) -> str:
     return os.path.relpath(path, ROOT)
 
 
+def manifest_relpath(batch: str) -> str:
+    """级联落盘清单路径（批次命名 v2：`scripts/output/_w####_cascade_files.txt`）。
+
+    W1431 收敛：W649 起用 `_cascade_files_W####.txt`（大写 + 位置不合规）。生成端
+    （batch_cascade）与消费端（chain_sync）**共用本函数**——两处各写一份模板正是
+    W1429 chain_sync/batch_closeout 双实现漂移的同型风险。
+    """
+    digits = str(batch).strip().lstrip("Ww")
+    return "scripts/output/_w%s_cascade_files.txt" % digits.zfill(4)
+
+
 # ---------------------------------------------------------------------------
 # 站点页面清单
 # ---------------------------------------------------------------------------

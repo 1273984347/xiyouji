@@ -8,7 +8,7 @@
 
 > 本文件用于解释 `xiyouji/` 项目各目录的用途、命名规范与协作约定。
 
-> 当前批次：W1430（2026-12-07）— docs 19 件与 assets/site 5 件统一 w 前缀并去文件名日期，引用面同步后链接 0 broken，docs 与 assets 命名违规归零—A1-A6
+> 当前批次：W1431（2026-12-07）— 产物层 175 件补零与位置收敛，活引用 46 处同步，级联清单生成器改单源新名，全仓命名违规归零—A1-A6
 > 当前批次：W1340（2026-11-27）— 腾窗工具链 六项 P0-1 P0-2 P1-1 P1-2 P1-3 P2 体积档 水位 事务 迁移台账 归档检索 段数窗推导—A1-A6
 > 当前批次：W1333（2026-11-26）— A1 逐回关联行补全 reader 首个折叠默认展开 A5 两篇提质—A1-A6
 > 当前批次：W1132（2026-11-04）— 提交范围门禁兜底分支透传 merge 带入面 + 带入段不再劫持归属 + 单测 4 例 + 计数链不动—A1-A6
@@ -525,7 +525,7 @@
 
 | **输出** | `output/figures/`、`output/data/` | 静态图（PNG/SVG）、数据（JSON/CSV）·data/ 系 gitignored 本地产物（.gitignore:59·每次 `make analyze` 重新生成·不入 tracked 基准·W716 注）·data_validate.py 校验完整性 |
 
-| **输出目录边界（W1017 立）** | `output/` 只放**活产物**（file-index / stats / tools-inventory / 各门禁缓存 / data/ 可视化源） | 历史批次一次性件（级联清单 `_cascade_files_W*.txt`、批次规格 `_w*_spec.json`、审图 PNG、一次性脚本与 `.err` 运行日志）**一律不入 output**——按批号归 `archive/scripts/batches/<段>/`（W1012 立原则·W1017 完成全量归位 366 件，跟踪件 689→323）。例外与理由：`_w*_spec.json` 保留在 output（`backfill_changelog.py` 全量 glob 用于补段·搬走即断能力）；门禁缓存 `_vermilion_solid_cache.json`/`_w864_accent_exemptions.json` 保留（活门禁读） |
+| **输出目录边界（W1017 立）** | `output/` 只放**活产物**（file-index / stats / tools-inventory / 各门禁缓存 / data/ 可视化源） | 历史批次一次性件（级联清单 `_cascade_files_W*.txt`、批次规格 `_w*_spec.json`、审图 PNG、一次性脚本与 `.err` 运行日志）**一律不入 output**——按批号归 `archive/scripts/batches/<段>/`（W1012 立原则·W1017 完成全量归位 366 件，跟踪件 689→323）。例外与理由：`_w*_spec.json` 保留在 output（`backfill_changelog.py` 全量 glob 用于补段·搬走即断能力）；门禁缓存 `_vermilion_solid_cache.json`/`_w0864_accent_exemptions.json` 保留（活门禁读） |
 
 | **DRL 产物** | `output/drl-r1-findings.md`、`output/audit-baseline.md`、`output/v08-data-check.md`、`output/v08-embedded-data.js`、`output/drl-screenshot-review.md` | v0.7 baseline 审查 + v0.8 DRL R1→R4 收敛记录 + B1 数据检查 + EMBEDDED_DATA 统一命名 + W010.2 截图审查 DRL 收敛记录 |
 

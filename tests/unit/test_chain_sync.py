@@ -59,11 +59,17 @@ def test_ensure_manifest_row_no_file_line_is_tolerated():
 
 def test_plan_detects_row_gap_and_splits_stable_vs_stray():
     spec = _spec()
-    dirty = ["a.md", "b.md", "c.md", "scripts/output/_cascade_files_W9999.txt"]
+    dirty = ["a.md", "b.md", "c.md", "scripts/output/_w9999_cascade_files.txt"]
     p = cs.plan(spec, dirty, spec_path="scripts/output/_w9999_spec.json", manifest_exists=True)
     assert p["row_gap"] is True
     assert p["to_stage"] == ["a.md", "b.md"]
     assert p["strays"] == ["c.md"], "清单文件应被 handle 掉，不列越界"
+
+
+def test_manifest_relpath_v2_shape():
+    """W1431：清单名改用命名 v2（`_w####_cascade_files.txt`），与批次号位数无关。"""
+    assert cs._gc.manifest_relpath("W1431") == "scripts/output/_w1431_cascade_files.txt"
+    assert cs._gc.manifest_relpath("W731") == "scripts/output/_w0731_cascade_files.txt"
 
 
 def test_plan_marks_spec_itself_stable_not_stray():

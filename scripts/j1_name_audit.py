@@ -44,7 +44,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 TOKENS = os.path.join(SITE, "tokens.css")
 SYSTEM = os.path.join(SITE, "system.css")
-OUT = os.path.join(ROOT, "scripts", "output", "_w851_j1_name_audit.json")
+OUT = os.path.join(ROOT, "scripts", "output", "_w0851_j1_name_audit.json")
 
 # W851 实际落地集（34 个零消费新名）：W826 §4 稿剔撞名项后
 LANDING_NAMES = (

@@ -6,14 +6,14 @@
 `batch_closeout` 的 `add` 步在 `refresh / stats / versions / refreshartifacts` **之前**执行，
 而这些步每批都会改写若干产物（朱砂缓存、rss、tools-inventory、SVG 探针报告、站点页脚面…）。
 结果：链跑完 → 工作树必留若干「已登记但未暂存」的残留 ⇒ 第 31 门禁 C4-f 判「漏 add」；
-同一处还漏 `scripts/output/_cascade_files_W####.txt`（级联清单由 cascade 生成，spec 无法预知它
+同一处还漏 `scripts/output/_w####_cascade_files.txt`（级联清单由 cascade 生成，spec 无法预知它
 会不会出现）⇒ 第 51 门禁判「代提风险·extra」。
 
 三批的人工处置完全同构：补 spec 行 → 改 CHANGELOG 文件行 → `git add`。本脚本把那三步固化。
 
 ## 它做什么（幂等·可反复跑）
 
-1. **补登记**：`scripts/output/_cascade_files_W####.txt` 存在而 spec.file_index_rows /
+1. **补登记**：`scripts/output/_w####_cascade_files.txt` 存在而 spec.file_index_rows /
    `changelog_body` 的文件行缺它 ⇒ 补上（写回 spec 文件）。
 2. **补暂存**：把 spec 已登记的路径里「脏了但没进索引」的件 `git add`。
 3. **fail-closed**：工作树有脏件却**不在 spec 登记面内** ⇒ 列出并退出 1（那是真·代提风险，
@@ -33,7 +33,6 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MANIFEST_TMPL = "scripts/output/_cascade_files_%s.txt"
 FILE_LINE_PREFIX = "> - **文件**："
 
 
@@ -144,7 +143,7 @@ def missing_paths(paths):
 
 
 def plan(spec, dirty, spec_path="", manifest_exists=None):
-    manifest = MANIFEST_TMPL % spec.get("batch", "")
+    manifest = _gc.manifest_relpath(spec.get("batch", ""))
     if manifest_exists is None:
         manifest_exists = os.path.isfile(os.path.join(ROOT, manifest))
     row_gap = manifest_exists and manifest not in row_paths(spec)

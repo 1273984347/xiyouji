@@ -1,3 +1,17 @@
+### W1431（2026-12-07）：批次命名 v2 P3 迁移批
+
+**本批要点**（W1431 批次命名 v2 P3 迁移批）：
+
+> **来源**：W1428 裁决的分批迁移 P3（产物层），用户 2026-12-07 令「开始 P3」。
+> - **迁移面（175 件）**：174 件为 3 位号补零（`_w736_spec.json` → `_w0736_spec.json` 等），1 件为位置与大小写双错（`svg_text_contrast_remaining_W1283.json` → `_w1283_svg_text_contrast_remaining.json`）；全部 `git mv` 保留历史。
+> - **活引用同步（46 处 / 14 件）**：icon 白名单（check_icon_fields / stats / patch_ratio）、j1 审计输出、scan_targets 默认输出、朱砂豁免册与自检临时名、文档规范与 gates 的判据锚点、STRUCTURE 与两处部署 README。
+> - **生成器收敛（单源）**：新增 `utils/gate_common.manifest_relpath`，`batch_cascade` 与 `chain_sync` 共用，级别清单自 W1431 起吐 `scripts/output/_w####_cascade_files.txt`；W1431 前的 426 件历史清单冻结豁免（不改写历史）。
+> - **判据复核**：`check_batch_naming.py --full` artifacts 175→0，全仓 **0 违规 / 7,938 文件**（426 件历史清单按豁免单列）。
+> - **测试面**：`pytest tests/unit -q` = 1942 passed（4 skipped）；第 42 槽覆盖、第 51 槽提交范围均绿。
+
+> - **文件**：scripts/batch_cascade.py、scripts/chain_sync.py、scripts/utils/gate_common.py、scripts/check_icon_fields.py、scripts/j1_name_audit.py、scripts/scan_targets.py、scripts/stats.py、scripts/patch_ratio.py、scripts/check_vermilion_solid.js、scripts/check_review_trigger.py、scripts/README.md、docs/00-导读/文档规范.md、docs/agent/gates.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1431_spec.json
+
+
 ### W1430（2026-12-07）：批次命名 v2 P2 迁移批
 
 **本批要点**（W1430 批次命名 v2 P2 迁移批）：
@@ -843,20 +857,6 @@
 > - **验证**：pytest 三份单测 9 passed；check_script_coverage 0 FAIL；台账体积窗触发后按门禁指引执行 archive_ledger_rows.py --apply（迁出 W1308-W1309，正本 59 行）。
 > - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/INDEX.md、scripts/audit_oneoff.py、scripts/check_path_form.py、scripts/check_refresh_order.py、scripts/output/_cascade_files_W1368.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1368_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_audit_oneoff.py、tests/unit/test_check_path_form.py、tests/unit/test_check_refresh_order.py。
 
-### W1367（2026-11-29）：第 43 门禁抗抖动与诊断明细 + release 批次号截断修复
-
-**本批要点**（W1367 第 43 门禁抗抖动与诊断明细 + release 批次号截断修复批）：
-
-> - **触发事件**：W1366 推送后 CI 首跑「第 43 门禁 可视化数据断言：6 FAIL」判红，**重跑即绿**；本地同提交态实跑 0 FAIL（228 页 · probe_error 0 页）⇒ 判定为 CI 端偶发 flaky，而非代码缺陷。
-> - **根因（三处）**：① 第 43 门禁 **fail-closed**——任何页面探针异常/超时即整页记 FAIL，叠加单页硬超时 25s ⇒ CI 上偶发慢页被放大成整槽红（6 页 probe_error）；② `verify_delivery.py` 的标准 tail 只回显 **stdout 末 1 行** ⇒ 失败页面名不进 CI 日志，每次 flaky 只能靠重跑定位；③ `.github/workflows/release.yml` 的批次号提取用 `grep -oE 'W[0-9]{3}'` ⇒ 把 `W1366` 截成 **W136**，每次发布的「本版内容批次」都写错。
-> - **修法（三处对齐）**：① `check_chart_values.js` 新增纯函数 `isTransientProbeError`（**只认超时类**，真缺陷不重试）⇒ 超时**整页重试一次**；单页超时 25s→40s；重试标记经 `judgeProbe` 透传到汇总行（标注「重试后仍失败」）。② `verify_delivery.py` 把 `fail_tail` 参数化推广为 **stdoutN**（`stdout4` 向后兼容），第 43 槽设 `stdout6` ⇒ 失败回显带出 probe_error 页与 FAIL 明细行。③ release 提取正则改 `W[0-9]{3,4}`（兼容三/四位数）。
-> - **判定强度不降级（注入式负向证明）**：把单页超时临时压到 1ms 实跑 ⇒ 3 页全部标「(重试后仍失败)」，汇总仍 **18 FAIL / exit 1** ⇒ 重试只吸收瞬时抖动，真失败照红。
-> - **守卫**：新增 `tests/unit/test_w1367_gate_resilience.py` **6 项单测**——脚本内建自检全绿（含新增「T13 瞬态判定」）· 第 43 槽 fail_tail=stdout6 · stdoutN 回显带出明细行 · stdout4 旧口径不变 · release 正则兼容 3/4 位且从真实 CHANGELOG 首段抽到完整四位数 · 重试路径与瞬态判定函数在位。
-> - **过程实测踩坑**：守卫单测首跑 1 红 5 绿——自写的 `_code_lines` 漏了 `f.read()`（把文件对象当字符串用）⇒ 修正后 6 绿。
-> - **验证**：`node scripts/check_chart_values.js --self-test` **13/13 通过** · release 提取实跑得 **W1366**（修前 W136）· 注入漂移下「重试发生 + 判定不降级」双证 · verify 43 槽失败回显带出页面名。
-> - **文件**：`scripts/check_chart_values.js`、`scripts/verify_delivery.py`、`.github/workflows/release.yml`、`tests/unit/test_w1367_gate_resilience.py`、`docs/00-导读/W批次编号对账表.md`（W1367 认领行）、`scripts/output/_w1367_spec.json`。
-
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -864,7 +864,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1430），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1431），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

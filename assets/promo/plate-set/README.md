@@ -308,8 +308,8 @@ html[data-theme="dark"] .chapter-plate { display: none; }
 W952 起改用「主体上方只留约一成呼吸空间」构图句的 **249 字符**母版（W953 = W952 = W974 三批逐字相同）。
 
 **W948 起，母版复用由程序保证而非人眼核对**（W974 批沿用此机制：`scripts/_w974_make_prompts.py` 读 W953 的
-`_w953_batch1.json` 取母版直接拼本批 SUBJECT 段，并断言「批内 12 条逐字一致」+「与 W953 逐字相同」+「stem 无冲突（含负样本自证）」）：`scripts/_w948_make_prompts.py` 读上批
-`_w945_batch1.json`，取「主体：」之前的母版直接拼本批 SUBJECT 段 ⇒ 一致性来自**构造**；
+`_w0953_batch1.json` 取母版直接拼本批 SUBJECT 段，并断言「批内 12 条逐字一致」+「与 W953 逐字相同」+「stem 无冲突（含负样本自证）」）：`scripts/_w948_make_prompts.py` 读上批
+`_w0945_batch1.json`，取「主体：」之前的母版直接拼本批 SUBJECT 段 ⇒ 一致性来自**构造**；
 再由 `python scripts/_w945_check_prompts.py` 的 `==` 断言二次确认（当前 20 条逐字相同）。
 
 母版全文：
@@ -323,9 +323,9 @@ W952 起改用「主体上方只留约一成呼吸空间」构图句的 **249 �
 画面中不得出现任何文字、书法、印章、水印、题跋。
 ```
 
-出图参数文件：`scripts/output/_w945_batch1.json`（W945 组 01–04）、`_w945_batch2.json`（05–08）、
-`_w945_batch3.json`（W945 重出 02/08）、`_w948_batch1.json`（W948 组 01–04）、`_w948_batch2.json`（05–08）、
-`_w948_batch3.json`（W948 重出 03/04）。
+出图参数文件：`scripts/output/_w0945_batch1.json`（W945 组 01–04）、`_w0945_batch2.json`（05–08）、
+`_w0945_batch3.json`（W945 重出 02/08）、`_w0948_batch1.json`（W948 组 01–04）、`_w0948_batch2.json`（05–08）、
+`_w0948_batch3.json`（W948 重出 03/04）。
 
 **重出某张时**：母版**逐字不动**，只改 SUBJECT 段 ⇒ 该张仍与其余 15 张同族。
 改母版则必须**全组重出**（否则母版不一致，成套一致性即断裂）。

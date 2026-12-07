@@ -17,10 +17,10 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent.parent
 SCRIPT = ROOT / "scripts" / "check_vermilion_solid.js"
 VERIFY = ROOT / "scripts" / "verify_delivery.py"
-EXEMPTIONS = ROOT / "scripts" / "output" / "_w864_accent_exemptions.json"
+EXEMPTIONS = ROOT / "scripts" / "output" / "_w0864_accent_exemptions.json"
 REPORT = ROOT / "scripts" / "output" / "_vermilion_solid_report.json"
 CACHE = ROOT / "scripts" / "output" / "_vermilion_solid_cache.json"
-AUDIT = ROOT / "scripts" / "output" / "_w876_site_audit_final.json"
+AUDIT = ROOT / "scripts" / "output" / "_w0876_site_audit_final.json"
 
 MARKER = "---- 第 49 门禁 朱砂实底："
 
@@ -149,7 +149,7 @@ def test_scope_matches_audit_surface():
 
     W876 时期的断言是「门禁范围 == 审计面（zh 96 页）」；W887 把第 49 槽
     `scopePages` 并入 `site/en`（138 页·en 侧豁免由 W886/W887 分册承接）后，
-    门禁范围 = zh 审计面 ∪ en 全量，而审计分册（`_w876_site_audit_final.json`）
+    门禁范围 = zh 审计面 ∪ en 全量，而审计分册（`_w0876_site_audit_final.json`）
     仍只覆盖 zh 96 页——旧断言与新契约不符（W889 CI 实证：pytest 2 failed 之
     一即此）。本测试按新契约改判：范围 == zh 审计面 ∪ en 全量，且 zh 审计面
     必须被门禁完整覆盖（豁免扣减对账的前提不变）。

@@ -2,7 +2,7 @@
  "gate": "第 49 门禁 朱砂实底",
  "criterion": "每页非豁免朱砂实底 ≤3 处（背景=--accent 盒面积>400·或 ≥2 朱砂顶条条带面积>400）",
  "scope": 238,
- "exemptions_file": "scripts/output/_w864_accent_exemptions.json",
+ "exemptions_file": "scripts/output/_w0864_accent_exemptions.json",
  "pages": {
   "data/81-hardships-view.html": {
    "measured": 0,
@@ -1673,5 +1673,5 @@
  },
  "fails": [],
  "notes": [],
- "generated_at": "2026-11-22T11:30:14.767Z"
+ "generated_at": "2026-12-07T13:36:47.385Z"
 }

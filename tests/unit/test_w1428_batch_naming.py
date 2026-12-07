@@ -37,7 +37,7 @@ def test_compliant_shapes_pass(path):
 
 
 def test_three_digit_width_is_flagged():
-    assert codes("scripts/output/_w997_spec.json") == ["N1"]
+    assert codes("scripts/output/_w099_spec.json") == ["N1"]
 
 
 def test_uppercase_key_is_flagged():

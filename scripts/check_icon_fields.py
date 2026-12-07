@@ -4,7 +4,7 @@
       漏掉了「数据字段值里用图形字符充当图标」的形态（avatar / icon / flag / STAGE_EMOJI），
       实测漏掉 5 个页面 + 1 个数据源 ⇒ 现作为**扩展判据**纳入机检。
 
-判据与白名单（scripts/output/_w949_icon_field_allowlist.json）逐条比对：
+判据与白名单（scripts/output/_w0949_icon_field_allowlist.json）逐条比对：
   · 白名单外的命中 ⇒ 判红（新漏网）
   · 白名单条目已消失 ⇒ 判红（白名单腐化，需同步核销）
   · 两者一致 ⇒ 通过（白名单清空后该判据自然转绿，不设恒红豁免）
@@ -17,7 +17,7 @@ import re
 from collections import Counter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ALLOW_FILE = ROOT / "scripts" / "output" / "_w949_icon_field_allowlist.json"
+ALLOW_FILE = ROOT / "scripts" / "output" / "_w0949_icon_field_allowlist.json"
 
 GRAPHICS = re.compile("[\U0001F000-\U0001FAFF"
                       "\u2728\u274C\u2705\u26A1\u2B50\u2934\u2935\u3030\u303D\u3297\u3299"

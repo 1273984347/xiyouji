@@ -5,7 +5,7 @@
  * ## 为什么需要它
  *
  * W826 裁决 2（朱砂实底每页 ≤3 处·严口径）自 W864 起由 B 渠迁移批逐页收敛，
- * 豁免登记簿（scripts/output/_w864_accent_exemptions.json）随批记「 justified 残留」。
+ * 豁免登记簿（scripts/output/_w0864_accent_exemptions.json）随批记「 justified 残留」。
  * 但**没有任何常驻门禁守着这条线**——回归（新实底、回吞、误改）只能靠人工发现。
  * 本门禁把裁决 2 变成机器断言：浏览器计算样式实测 + 豁免扣减 + 每页 >3 → FAIL。
  *
@@ -53,7 +53,7 @@ const LIMIT = 3;
 const AREA_MIN = 400;
 const BORDER_MIN_PX = 2;
 const ACCENT = 'rgb(200, 70, 58)';
-const DEFAULT_EXEMPTIONS = 'scripts/output/_w864_accent_exemptions.json';
+const DEFAULT_EXEMPTIONS = 'scripts/output/_w0864_accent_exemptions.json';
 const DEFAULT_CACHE = 'scripts/output/_vermilion_solid_cache.json';
 const DEFAULT_REPORT = 'scripts/output/_vermilion_solid_report.json';
 
@@ -250,7 +250,7 @@ function selfTest() {
      && normalizeCls('div', '') === 'div');
 
   // T9 登记簿跨批求和 + reason 必填
-  const tmp = path.join(ROOT, 'scripts/output/_w883_selftest_exemptions.json');
+  const tmp = path.join(ROOT, 'scripts/output/_w0883_selftest_exemptions.json');
   fs.writeFileSync(tmp, JSON.stringify({
     criterion: 't', batches: {
       W1: { exemptions: [{ page: 'p', cls: 'c', count: 2, reason: 'r' }] },
@@ -273,7 +273,7 @@ function selfTest() {
      && normalizeExemptCls('a / b（x）') === 'a / b');
 
   let bad = false;
-  const tmp2 = path.join(ROOT, 'scripts/output/_w883_selftest_bad.json');
+  const tmp2 = path.join(ROOT, 'scripts/output/_w0883_selftest_bad.json');
   try {
     fs.writeFileSync(tmp2, JSON.stringify({
       batches: { W1: { exemptions: [{ page: 'p', cls: 'c', count: 1 }] } },

@@ -107,8 +107,8 @@ META = {
     # W830 审查实证其漂移至 770（W808 测试三件套 + W816/W825 修复批新增）而无门禁兜底
     "pytest_collected": {"domain": "pytest --collect-only -q 收集数（tests/e2e 浏览器套件按 pytest.ini addopts 排除·W401 决议）", "introduced_by": "W830"},
     # W1053 M-02（W1046 方案）：豁免/白名单存量实体化——「豁免只增不减」的度量基础
-    "w864_entries": {"domain": "scripts/output/_w864_accent_exemptions.json batches[].exemptions 条目合计", "introduced_by": "W1053"},
-    "icon_allowlist_entries": {"domain": "scripts/output/_w949_icon_field_allowlist.json 顶层数组长度", "introduced_by": "W1053"},
+    "w864_entries": {"domain": "scripts/output/_w0864_accent_exemptions.json batches[].exemptions 条目合计", "introduced_by": "W1053"},
+    "icon_allowlist_entries": {"domain": "scripts/output/_w0949_icon_field_allowlist.json 顶层数组长度", "introduced_by": "W1053"},
     # W1215：坑位计数族（取数面 = check_doc_sync.pitfall_theme_counts·计数链生成器化）
     "pitfalls_total": {"domain": "pitfalls.md 六主题实测条目之和（E-NN 本体口径）", "introduced_by": "W1215"},
     "pitfalls_css": {"domain": "pitfalls.md 主题「CSS / 视觉渲染」实测条目数", "introduced_by": "W1215"},
@@ -125,8 +125,8 @@ def _exemption_count(rel_path, list_key=None):
 
     fail-closed（W830 同语义）：文件缺失/解析失败 → RuntimeError——豁免簿是 tracked 件，
     缺失即仓库状态异常，禁静默 0 掩盖。
-      · _w864_accent_exemptions.json：dict.batches[W#].exemptions 列表合计（实测 256）；
-      · _w949_icon_field_allowlist.json：顶层数组长度（实测 71）。
+      · _w0864_accent_exemptions.json：dict.batches[W#].exemptions 列表合计（实测 256）；
+      · _w0949_icon_field_allowlist.json：顶层数组长度（实测 71）。
     """
     fp = os.path.join(ROOT, rel_path)
     try:
@@ -252,8 +252,8 @@ def build():
         "pytest_collected": _pytest_collected(),  # W830：fail-closed（ RuntimeError → main 转 FAIL）
         # W1053 M-02（W1046 方案）：豁免/白名单存量实体化——「豁免只增不减」的度量基础，
         # C5b 标记自动跟随（登记面引用 <!--stats:w864_entries--> 等即被对账）。
-        "w864_entries": _exemption_count("scripts/output/_w864_accent_exemptions.json", "exemptions"),
-        "icon_allowlist_entries": _exemption_count("scripts/output/_w949_icon_field_allowlist.json"),
+        "w864_entries": _exemption_count("scripts/output/_w0864_accent_exemptions.json", "exemptions"),
+        "icon_allowlist_entries": _exemption_count("scripts/output/_w0949_icon_field_allowlist.json"),
         # W1215：坑位计数链生成器化（取数面复用 check_doc_sync.pitfall_theme_counts·引用不复制）——
         # pitfalls 段头 / AGENTS 分项行 / 各治理文档总数标记由 sweep 自动跟随，「9 处手工同步」退役；
         # 未知主题名在 _pitfall_stats 内直接抛出（fail-closed）
