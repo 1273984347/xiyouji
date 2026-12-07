@@ -103,6 +103,12 @@ function checkProtected(relPosix: string, mode: "read" | "write"): void {
 function guardPath(cwd: string, rel: string, mode: "read" | "write", mustExist: boolean): string {
   const root = fs.realpathSync(cwd);
   const target = path.resolve(root, rel);
+  // W1439：CodeQL 只认规范形态的边界断言（resolve + startsWith）——
+  // 原判据用 toRelPosix(rel).startsWith("..")，静态分析不视为屏障（4 条 path-injection 即此）。
+  // 这里补一条同函数内的规范断言，既让分析可判，也作纵深防御（语义与下一行判据等价）。
+  if (target !== root && !target.startsWith(root + path.sep)) {
+    throw new Error("路径越界：仅允许项目工作目录内的相对路径");
+  }
   const relPosix = toRelPosix(root, target);
   if (relPosix.startsWith("..")) throw new Error("路径越界：仅允许项目工作目录内的相对路径");
   checkProtected(relPosix, mode);
@@ -376,6 +382,11 @@ export function createToolset(cwd: string): Toolset {
             return { content: `写入内容超上限（${WRITE_MAX_BYTES} 字节）`, isError: true };
           }
           const p = guardPath(cwd, String(input.path ?? ""), "write", false);
+          // W1439：sink 前同函数内复检（CodeQL 跨函数屏障不可见；纵深防御）
+          const _root = fs.realpathSync(cwd);
+          if (p !== _root && !p.startsWith(_root + path.sep)) {
+            return { content: "路径越界", isError: true };
+          }
           fs.mkdirSync(path.dirname(p), { recursive: true });
           fs.writeFileSync(p, content, "utf8");
           noteSessionWrite(cwd, p);
@@ -383,6 +394,10 @@ export function createToolset(cwd: string): Toolset {
         }
         case "edit_file": {
           const p = guardPath(cwd, String(input.path ?? ""), "write", true);
+          const _root = fs.realpathSync(cwd);
+          if (p !== _root && !p.startsWith(_root + path.sep)) {
+            return { content: "路径越界", isError: true };
+          }
           const src = fs.readFileSync(p, "utf8");
           const oldStr = String(input.old_string ?? "");
           const newStr = String(input.new_string ?? "");

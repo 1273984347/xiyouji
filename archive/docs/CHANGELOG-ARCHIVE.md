@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1375（2026-12-01）：收官链新增 entrymap 步
+
+**本批要点**（W1375 收官链 entrymap 步批）：
+
+> **来源**：W1374 把「入口索引过期」挂成门禁后，代价是每批可能多一步手跑重生（文档提及面一动就过期）。用户裁决按方案 1 治本：**把重生塞进收官链**。
+> - **新增步骤 `entrymap`**（位置：`index` 之后、`docnums` 之前）：跑 `gen_entry_map.py` → 把 `scripts/ENTRY-MAP.md` 与 `scripts/output/entry-map.json` 入暂存 → 再跑 `--check` 自校验。三步任一失败即中止整链（fail-closed，不带病提交）。
+> - **为什么排在这个位次**：索引的「文档指令」类取自 docs/ 与根级治理文档里的 `scripts/<name>` 提及面，而 cascade / refresh / stats / versions / index 五步都会改这些文档 ⇒ 早于它们生成必留陈旧（W1374 实证：gates.md 加一句提及就让门禁判红）。排在 `index` 之后 = 提及面已定稿。
+> - **为什么步骤内自 add**：`add` 步在链首（生成器按 Git 索引收集须前置），本步产物在其后写出 ⇒ 不自行入暂存必触发 C4-f「工作树未提交残留」。
+> - **顺序锁**：既有断言全部保持——`versions == stats+1`、`cascade/archive` 居首、`csp/cspcheck` 末两个改文件步、`gate` 居尾。
+> - **测试**：新增 `tests/unit/test_w1375_entrymap_step.py` 4 例（声明序 index<entrymap<docnums / 行为锁两次调用且第二次带 --check / 生成器非零退出即 False 且不再 check / 两产物都进 pathspec）；连同 `test_w1102`/`test_w1114`/`test_w1124` 共 **42 passed** 无回归。
+> - **自证**：本批收官链自身就跑过这一步（日志出现 `[entrymap] gen_entry_map -> OK` / `[entrymap] --check -> OK`），即本批提交内的索引是由新步骤生成并暂存的，不是手跑。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/batch_closeout.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1375.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1375_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1375_entrymap_step.py。
+
 ### W1374（2026-12-01）：入口索引挂载为门禁
 
 **本批要点**（W1374 入口索引挂门禁批）：

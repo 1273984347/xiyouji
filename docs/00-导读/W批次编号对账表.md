@@ -177,7 +177,6 @@
 
 
 
-| W1380 | 浏览器门禁变异规格 2 条（朱砂实底/可视化数据）+ 测试台加 node_deps/timeout | 4fb3e714e | W1380 | **已收官**（4fb3e714e·两浏览器门禁规格·覆盖率 26.5%·ran=34 bad=0） | 主会话 2026-12-01（W1380） | scripts/ tests/unit docs/agent |
 | W1381 | 页面引用闭合变异规格 2 条（+1 负对照）· 按 verify 注册实参 --closure-only 对齐 | dd664061d | W1381 | **已收官**（dd664061d·闭合性规格 2 条·覆盖率 27.4%·ran=36 bad=0） | 主会话 2026-12-01（W1381） | scripts/output tests/unit docs/agent |
 | W1382 | 公共层覆盖率棘轮规格 2 条（一破一守）——历史 FAIL 频次>0 门禁全覆盖收官 | 2ac06ffd9 | W1382 | **已收官**（2ac06ffd9·棘轮规格 2 条·覆盖率 28.3%·高频门禁全覆盖·ran=38 bad=0） | 主会话 2026-12-01（W1382） | scripts/output tests/unit docs/agent |
 | W1383 | 变异测试台接入收官链（mutation 步：自建副本→prepare→apply→清理，38 条规格每批自动跑） | 79d9f456b | W1383 | **已收官**（79d9f456b·mutation 步入链·38 条规格每批自动跑 ran=38 bad=0） | 主会话 2026-12-01（W1383） | scripts/ tests/unit docs/agent |
@@ -236,3 +235,4 @@
 | W1436 | 3D 页性能判据加固与 CI 时间效率优化：节点/边上限判据 + 首帧 mark 报告 + CI 提速 | 0e1d4c388 | W1436 | **已收官**（0e1d4c388·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | site/data/character-relationship-3d.html · .github/workflows/ci.yml · .github/workflows/perf.yml | 本会话（W1436） | site/data/character-relationship-3d.html · tests/unit/test_w1435_rel3d_chunking.py · scripts/check_rel3d_perf.js · .github/workflows · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1437 | 小批验证静态 JS scope 收窄：仅改 label-contrast 注释，实测 Screenshot Review 定向与墙钟 | d4926f5ee | W1437 | **已收官**（d4926f5ee·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | site/static/js/label-contrast.js | 本会话（W1437） | site/static/js/label-contrast.js · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1438 | A2b 力导向判据去抖动：sim.tick×20 比较节点坐标（不依赖 rAF/墙钟） | 79e6ae646 | W1438 | **已收官**（79e6ae646·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | tests/e2e/test_site_quality.js | 本会话（W1438） | tests/e2e/test_site_quality.js · TODOS.md · HANDOVER.md · CHANGELOG.md |
+| W1439 | Code scanning 告警清理：4 条 path-injection 根修 + 14 条有据处置 | — | W1439 | **进行中**（2026-12-08 认领） | ROGSTRIX@xiyouji-9b5369 | xiyouji-agent-web/server/engine/tools.ts | 本会话（W1439） | xiyouji-agent-web/server/engine/tools.ts · TODOS.md · HANDOVER.md · CHANGELOG.md |

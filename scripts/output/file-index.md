@@ -1,3 +1,22 @@
+## W1439 Code scanning 告警清理（2026-12-08）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1439 | 级联/索引/统计/探针再产 |
+| archive/docs/（6 件） | W1439 | 级联/索引/统计/探针再产 |
+| docs/00-导读/（2 件） | W1439 | Code scanning 清理 |
+| scripts/output/（11 件） | W1439 | 本批 spec |
+| site/（3 件） | W1439 | 级联/索引/统计/探针再产 |
+| site/data/（2 件） | W1439 | 级联/索引/统计/探针再产 |
+| xiyouji-agent-web/server/（1 件） | W1439 | 4 处 sink 补 resolve+startsWith 边界断言 |
+| TODOS.md | W1439 | Code scanning 清理 |
+| HANDOVER.md | W1439 | Code scanning 清理 |
+| CHANGELOG.md | W1439 | Code scanning 清理 |
+| AGENTS.md | W1439 | 级联/索引/统计/探针再产 |
+| CITATION.cff | W1439 | 级联/索引/统计/探针再产 |
+| README.md | W1439 | 级联/索引/统计/探针再产 |
+| STRUCTURE.md | W1439 | 级联/索引/统计/探针再产 |
+
 ## W1438 A2b 力导向判据去抖动（2026-12-08）
 
 | 文件 | W | 说明 |
@@ -1181,13 +1200,5 @@
 | scripts/（1 件） | W1376 | 改造：.js 用 node 启动 + expect_marker 判红字样 |
 | scripts/output/（1 件） | W1376 | 重写：12 条已核验规格（10 判红 + 2 负对照） |
 | tests/unit/（1 件） | W1376 | 新增：4 例防腐烂测试 |
-
-## W1375 收官链新增 entrymap 步（2026-12-01）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| scripts/（2 件） | W1375 | 改造：新增 entrymap 步（重生 + 自 add + --check 复核 |
-| scripts/output/（1 件） | W1375 | 重生：同上 |
-| tests/unit/（1 件） | W1375 | 新增：4 例（声明序/行为锁/fail-closed/自 add） |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。
