@@ -13,7 +13,8 @@ W1191/W1193 注释），而仓库自己有 5 个依赖面：
 | Lighthouse CI | scripts/lighthouse/package-lock.json | npm audit |
 | Web Agent | xiyouji-agent-web/package-lock.json | npm audit |
 | 桌面壳 | xiyouji-desktop/package-lock.json | npm audit |
-| Python 工具链 | scripts/requirements.txt | pip-audit |
+| Python 直依赖 | scripts/requirements.txt | pip-audit |
+| Python 哈希锁 | scripts/requirements-hashed.txt（CI 实际安装面） | pip-audit |
 
 本脚本把这些面收成**一条命令 + 一个退出码**，供本地批尾与 GitHub Actions
 （`.github/workflows/dependency-audit.yml`）共用。
@@ -45,7 +46,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NPM_DIRS = ["scripts", "scripts/lighthouse", "xiyouji-agent-web", "xiyouji-desktop"]
-REQ_FILE = "scripts/requirements.txt"
+# W1433：Python 面必须两本都扫——直依赖清单 + 哈希化清单（CI 实际安装用的是后者；
+# 30 条 Dependabot 告警全落在 hashed 清单，只扫 requirements.txt 会漏掉整面）。
+REQ_FILES = ["scripts/requirements.txt", "scripts/requirements-hashed.txt"]
 SEV_ORDER = ["info", "low", "moderate", "high", "critical"]
 BLOCKING = {"high", "critical"}
 
@@ -119,27 +122,6 @@ def audit_npm(npm_bin: str, rel: str) -> dict | None:
         return {}
 
 
-def audit_python() -> dict | None:
-    """pip-audit 可用则审计；缺失返回 None（由调用方 fail-closed）。"""
-    req = os.path.join(ROOT, REQ_FILE)
-    if not os.path.isfile(req):
-        return None
-    r = _run([sys.executable, "-m", "pip_audit", "-r", req, "--format", "json", "--progress-spinner", "off"])
-    if r is None or r.returncode not in (0, 1):
-        return None
-    try:
-        data = json.loads(r.stdout or "[]")
-    except ValueError:
-        return None
-    out = {}
-    for dep in data if isinstance(data, list) else []:
-        name = dep.get("name", "?")
-        for vuln in dep.get("vulns", []) or []:
-            out[name] = {"severity": "high", "range": vuln.get("id", ""),
-                         "fix": ", ".join(vuln.get("fix_versions", []) or [])}
-    return out
-
-
 def fix_npm(npm_bin: str) -> list[str]:
     """安全修复（不 --force）：只改 lockfile，不动 package.json 的兼容范围。"""
     changed = []
@@ -151,6 +133,53 @@ def fix_npm(npm_bin: str) -> list[str]:
         if r is not None and r.returncode == 0:
             changed.append(rel)
     return changed
+
+
+def _audit_python_files() -> tuple[dict, list[str]]:
+    """两本 Python 清单逐个审计：返回 ({清单: {包: info}}, [未能审计的清单])。
+
+    pip-audit 模块不可用时两本都记入 missing（调用方 fail-closed）。
+    """
+    reports, missing = {}, []
+    req_ok = False
+    for rel in REQ_FILES:
+        path = os.path.join(ROOT, rel)
+        if not os.path.isfile(path):
+            missing.append(rel)
+            continue
+        r = _run([sys.executable, "-m", "pip_audit", "-r", path, "--format", "json",
+                  "--progress-spinner", "off"])
+        if r is None or r.returncode not in (0, 1):
+            missing.append(rel)
+            continue
+        req_ok = True
+        try:
+            data = json.loads(r.stdout or "[]")
+        except ValueError:
+            missing.append(rel)
+            continue
+        pkgs = {}
+        for dep in data if isinstance(data, list) else []:
+            name = dep.get("name", "?")
+            for vuln in dep.get("vulns", []) or []:
+                pkgs[name] = {"severity": "high", "range": vuln.get("id", ""),
+                              "fix": ", ".join(vuln.get("fix_versions", []) or [])}
+        if pkgs:
+            reports[rel] = pkgs
+    if not req_ok and not missing:
+        missing.extend(REQ_FILES)
+    return reports, missing
+
+
+def audit_python() -> dict | None:
+    """pip-audit 可用则审计两本清单并合并；全部不可用返回 None（保持既有公开契约）。"""
+    reports, missing = _audit_python_files()
+    if not reports and missing:
+        return None
+    merged = {}
+    for pkgs in reports.values():
+        merged.update(pkgs)
+    return merged
 
 
 def collect(skip_python: bool = False) -> dict:
@@ -167,11 +196,9 @@ def collect(skip_python: bool = False) -> dict:
             reports[rel] = rep
     if skip_python:
         return {"reports": reports, "missing": missing}
-    py = audit_python()
-    if py is None:
-        missing.append(REQ_FILE)
-    elif py:
-        reports[REQ_FILE] = py
+    py_reports, py_missing = _audit_python_files()
+    reports.update(py_reports)
+    missing.extend(py_missing)
     return {"reports": reports, "missing": missing}
 
 

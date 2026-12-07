@@ -1,3 +1,17 @@
+### W1433（2026-12-08）：复盘与陈旧告警处置批
+
+**本批要点**（W1433 复盘与陈旧告警处置批）：
+
+> **来源**：用户 2026-12-08 令「排查 GitHub 面板剩余告警的原因」。本批同时认领**复盘批**角色（复盘区间 W1391–W1433·T1/T2/T3 三阈值触发后按 W1164 开批）。
+> - **复盘报告**：`docs/11-方案报告/工作复盘与优化分析报告/工作复盘与优化分析报告-2026-12-08.md`——三条主线（命名 v2 / 依赖治理 / 门禁稳定性）+ 五类结构性教训（双实现、读取面缺口、审计面缺口、外部异步状态、声明≠落地）。
+> - **告警取证（面板 + API + SBOM 三源一致）**：30 条 open 告警**全部**是 `filelock 4.2.10`（manifest 全为 `scripts/requirements-hashed.txt`，25 low + 5 medium）；告警 `created_at`/`updated_at` 均停在 2026-12-06；而仓库与 origin/main 实钉均为 **4.3.3**（W1420 修复），GitHub SBOM 却同时含 4.3.3 与 4.2.10 两节点 ⇒ 判为**依赖图陈旧快照**，非当前依赖树真实漏洞。
+> - **处置**：① `requirements-hashed.txt` 头部加复核注释，触发依赖图重新解析；② `check_dep_vulns.py` 的 Python 面从「只扫 requirements.txt」扩到**两本清单都扫**（本批补的真实审计缺口）；③ 复核 `pip-audit -r` 两清单 0 漏洞、五面巡检 0 条。
+> - **未做**：未在面板 dismiss 告警（先等重解析结果；若幽灵节点仍在再按 `inaccurate` 批量处置）。
+> - **测试面**：`pytest tests/unit/test_w1432_dep_vulns.py` 6 passed（新增 hashed 清单覆盖用例）；`check_dep_vulns.py --self-test` 6/6。
+
+> - **文件**：docs/11-方案报告/工作复盘与优化分析报告/工作复盘与优化分析报告-2026-12-08.md、scripts/requirements-hashed.txt、scripts/check_dep_vulns.py、tests/unit/test_w1432_dep_vulns.py、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1433_spec.json
+
+
 ### W1432（2026-12-07）：依赖漏洞处理与推送后自动巡检批
 
 **本批要点**（W1432 依赖漏洞处理与推送后自动巡检批）：
@@ -847,18 +861,6 @@
 > - **验证（三档对照）**：`--scope docs` 改前改后逐行一致（132 OK · 51 段 · 0 差异）；`--scope auto` 退出 0；`--scope full --no-replay` **89/89 段 · OK 95→96 · FAIL 1→0**，唯一差异是另一处独立修复（第 45 槽目录文档）由红转绿。
 > - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1370.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1370_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/verify_delivery.py、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/sitemap.xml。
 
-### W1369（2026-12-01）：备件批 2 落地：坑表指纹抽取与入口脚本映射
-
-**本批要点**（W1369 备件批 2 落地批）：
-
-> **来源**：备件包批 2——把只读分析工具落到仓库，并补第 42 槽测试面（不走豁免，避开 --save-baseline 被历史未分类脚本阻断的问题）。
-> - **A-3 坑表指纹抽取**：多源自动发现（root pitfalls.md + docs/agent/pitfalls-topics/*.md，空源自动跳过），实测 **429 条 / 288 带 E-NN**（141 条无号、68 条无修法段）；产量下限守卫 --min-entries 300，低于即退出码 2 且不写产物。
-> - **A-4 入口脚本映射**：识别「解释器 + scripts/路径」强引用与同现路径弱引用，实测 **12 入口 / 55 脚本**；钩子入口优先在版 .githooks 并写 hook-source 元条目；守卫 --min-entries 6 / --min-scripts 30。
-> - **测试面**：新增 test_extract_fingerprints.py（2 例：解析计数与编号抽取 / 产量守卫 fail-closed）与 test_build_entry_map.py（3 例：workflow 强引用 / .githooks 优先于 .git/hooks / 脚本数守卫），**5 passed**。
-> - **第 42 槽**：两工具均由测试面覆盖，0 FAIL；未新增豁免行、未重建 baseline。
-> - **验证**：pytest 5 passed；check_script_coverage 0 FAIL；两工具落地后正样本条目数与源码实测一致。
-> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/INDEX.md、scripts/build_entry_map.py、scripts/extract_fingerprints.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1369.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1369_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_build_entry_map.py、tests/unit/test_extract_fingerprints.py。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -866,7 +868,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1432），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1433），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

@@ -10,7 +10,12 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-（无——W1432 已于 2026-12-07 提交 `88a70c7f2` 并收官回填；依赖巡检已自动化，后续推送后由 dependency-audit 工作流自动处理）
+- **W1433 依赖告警陈旧快照处置（filelock 30 条）**
+  - 已完成：取证定位——30 条告警全为 filelock 4.2.10（requirements-hashed.txt），而仓库与远端实钉 4.3.3；SBOM 同时含 4.3.3 与 4.2.10，告警 updated_at 停在 2026-12-06
+  - 当前步骤：写续接面 → 台账认领 → preflight
+  - 下一步：哈希清单加复核注释强制重解析 → 补 check_dep_vulns 对 hashed 清单的审计 → spec/级联/门禁 → 推送后复查 SBOM 与告警
+  - 判据：`pip-audit -r` 两清单 0 漏洞 · 推送后 SBOM 不再含 filelock 4.2.10 · `check_dep_vulns.py --strict` 0 条
+  - 关键文件：scripts/requirements-hashed.txt、scripts/check_dep_vulns.py、tests/unit/test_w1432_dep_vulns.py、scripts/output/_w1433_spec.json
 ## 一之二、挂起交付（下一批首笔提交带走）
 
 > 用户 2026-11-27 裁决：不单独占一次推送，并入**下一批 W 批次的首笔提交**。

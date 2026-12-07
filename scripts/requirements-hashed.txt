@@ -1,5 +1,9 @@
 # 哈希化依赖清单（W1195）——Scorecard Pinned-Dependencies 的 pip 面要求
 #
+# W1433 复核（2026-12-08）：GitHub Dependabot 仍挂 30 条 filelock 4.2.10 告警（created 12-06 未再更新），
+#   而本清单与 origin/main 实钉均为 4.3.3（W1420 修复）；SBOM 同时含 4.3.3 与 4.2.10 两节点 ⇒ 判为
+#   依赖图陈旧快照。本注释用于触发依赖图重新解析；复核依据 `pip-audit -r`（本清单 + requirements.txt）0 漏洞。
+#
 # 背景：OSSF Scorecard 的 Pinned-Dependencies 对 pip install 的判定是「必须钉 hash」而非「必须钉版本」。
 #   源码：checks/raw/shell_download_validate.go 的 isUnpinnedPipInstall：
 #     · 命令含 --require-hashes → pinned（直接 return false）

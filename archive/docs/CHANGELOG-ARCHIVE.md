@@ -25,6 +25,18 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1369（2026-12-01）：备件批 2 落地：坑表指纹抽取与入口脚本映射
+
+**本批要点**（W1369 备件批 2 落地批）：
+
+> **来源**：备件包批 2——把只读分析工具落到仓库，并补第 42 槽测试面（不走豁免，避开 --save-baseline 被历史未分类脚本阻断的问题）。
+> - **A-3 坑表指纹抽取**：多源自动发现（root pitfalls.md + docs/agent/pitfalls-topics/*.md，空源自动跳过），实测 **429 条 / 288 带 E-NN**（141 条无号、68 条无修法段）；产量下限守卫 --min-entries 300，低于即退出码 2 且不写产物。
+> - **A-4 入口脚本映射**：识别「解释器 + scripts/路径」强引用与同现路径弱引用，实测 **12 入口 / 55 脚本**；钩子入口优先在版 .githooks 并写 hook-source 元条目；守卫 --min-entries 6 / --min-scripts 30。
+> - **测试面**：新增 test_extract_fingerprints.py（2 例：解析计数与编号抽取 / 产量守卫 fail-closed）与 test_build_entry_map.py（3 例：workflow 强引用 / .githooks 优先于 .git/hooks / 脚本数守卫），**5 passed**。
+> - **第 42 槽**：两工具均由测试面覆盖，0 FAIL；未新增豁免行、未重建 baseline。
+> - **验证**：pytest 5 passed；check_script_coverage 0 FAIL；两工具落地后正样本条目数与源码实测一致。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/INDEX.md、scripts/build_entry_map.py、scripts/extract_fingerprints.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1369.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1369_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_build_entry_map.py、tests/unit/test_extract_fingerprints.py。
+
 ### W1368（2026-11-30）：对抗审查清偿 + 备件批 1 落地
 
 **本批要点**（W1368 对抗审查清偿 + 备件批 1 落地批）：

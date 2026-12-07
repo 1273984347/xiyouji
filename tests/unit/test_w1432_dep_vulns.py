@@ -52,5 +52,11 @@ def test_only_high_and_critical_block():
     assert dep.has_blocking({"totals": only_mod}) is True
 
 
+def test_python_surfaces_cover_hashed_lockfile():
+    """W1433：Python 面必须同时覆盖直依赖与哈希锁——30 条 Dependabot 告警全在后者。"""
+    assert "scripts/requirements.txt" in dep.REQ_FILES
+    assert "scripts/requirements-hashed.txt" in dep.REQ_FILES
+
+
 def test_self_test_summary_line():
     assert dep.self_test() == 0
