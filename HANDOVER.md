@@ -28,7 +28,7 @@
 ## 一、当前进度（W1440 path-injection 守卫收敛：合取守卫改单条件 startsWith，归一复用同一根，4 条告警复核归零；更早批次详见 CHANGELOG.md）
 
 > **近四批已收官并推送（W1396–W1399·2026-12-03）**：W1396 Harness phase-1（doc-sync 适配器）/ W1397 pre-commit P0 根修 / W1398 Harness phase-2（a11y 单门禁）/ W1399 坑表 E-325 + Delivery Gate 近 19 批耗时实算——四批均已入 `origin/main`（区间 `553a7ad8b`..`6cb9feafd`），CI 全绿，细节见各批 CHANGELOG 段；此前「未 push / 在途」表述已由本批按 git 实况订正。
-> **当前在途 = W1440**（path-injection 守卫收敛：W1439 推送后 CodeQL 重扫仍 4 条 open，取证为合取守卫不被静态净化器识别 ⇒ 改「归一 + 单条件 startsWith」规范形态；断点见 TODOS §一）。
+> **当前在途 = 无**（W1440 已提交 `ff592809d` 并收官：path-injection 守卫收敛为「归一 + 单条件 startsWith」，tools 51/51 · server 163 pass · verify 核心全绿；待推送后 CodeQL 重扫复核 open=0）。
 
 > **待办单一入口（2026-11-27 用户令）**：未完成项、进行中项与其可复算判据集中在 [TODOS.md](TODOS.md)（只列未完成·完成即删）；本区只记已完成批次的结论。
 
