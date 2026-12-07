@@ -382,6 +382,25 @@
       "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
     },
     {
+      "page": "site/dukou-engine.html",
+      "sha": "f9c5a50dd4ff",
+      "static": {
+        "svg": true,
+        "cls": false,
+        "lib": false
+      },
+      "pageVerdict": "no_chart",
+      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
+      "svgKinds": [],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 4,
+      "verdict": "nochart",
+      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
+    },
+    {
       "page": "site/en/81-hardships.html",
       "sha": "e3b87437f408",
       "static": {
@@ -762,27 +781,8 @@
       "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
     },
     {
-      "page": "site/dukou-engine.html",
-      "sha": "72e4731d8da4",
-      "static": {
-        "svg": true,
-        "cls": false,
-        "lib": false
-      },
-      "pageVerdict": "no_chart",
-      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
-      "svgKinds": [],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 4,
-      "verdict": "nochart",
-      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
-    },
-    {
       "page": "site/index.html",
-      "sha": "2c947b4bc5b1",
+      "sha": "85585483350f",
       "static": {
         "svg": true,
         "cls": false,

@@ -241,3 +241,4 @@
 + W1431 产物层 175 件补零与位置收敛，活引用 46 处同步，级联清单生成器改单源新名，全仓命名违规归零·无 workflow 结构改动）。
 + W1432 两个 npm 面 14 条 moderate 归零并新增推送后自动巡检工作流，安全修复开 PR 无修复面登记 issue·无 workflow 结构改动）。
 + W1433 复盘 W1391 至 W1433 并定位 30 条 filelock 告警为依赖图陈旧快照，审计面扩至哈希锁清单·无 workflow 结构改动）。
++ W1434 第 43 槽 CI 反复红于 character-appearance：label-contrast.js 每条文本重扫全 SVG 的 O(n²) 强制布局阻塞 DCL，改按 <svg> 缓存图形描述符·无 workflow 结构改动）。

@@ -89,9 +89,9 @@
     }
 
     /** 视觉实际底色：computed fill × filter 的 brightness 系数（暗色态公共层会提亮图形）。 */
-    function effectiveBg(el) {
-        var cs = getComputedStyle(el);
-        var c = parseColor(cs.fill);
+    function effectiveBg(el, cs, c) {
+        cs = cs || getComputedStyle(el);
+        c = c || parseColor(cs.fill);
         if (!c || c[3] < 0.3) return null;
         var k = 1;
         var fm = String(cs.filter || "").match(/brightness\(([\d.]+)\)/);
@@ -162,11 +162,21 @@
         return null;
     }
 
-    /** 找覆盖该文字的图形（面积最小者＝最贴近文字那层）。null = 未覆盖。 */
-    function coveringShape(svg, textEl, textBox) {
+    /**
+     * 采集一个 <svg> 下所有可作底色的图形（**每次 apply 只采一次**）。
+     *
+     * W1434（第 43 槽 CI 红根因）：原实现每条 <text> 都重扫该 <svg> 的全部图形，
+     * 每条都做 getComputedStyle + getBBox + getCTM —— character-appearance.html 实测
+     * 页级 336 条文本 × 909 个图形 / 9 个 <svg>（chart-heatmap 单图 253×402 主导），
+     * 单次 apply ≈ 11.6 万次强制布局读；4x CPU 节流下 DCL 31.7s（另一台机 54.7s·同量级），
+     * CI（2 核）两轮 20s 导航超时 ⇒ 整槽 probe_error。
+     * 一次同步遍历内图形盒子/底色不会变（只有 text 的 fill/stroke 会被改），
+     * 故按 <svg> 缓存描述符；判据（含「面积最小者」选取规则）逐条不变。
+     */
+    function shapeDescriptors(svg) {
+        var out = [];
+        if (!svg || !svg.querySelectorAll) return out;
         var shapes = svg.querySelectorAll("rect,circle,ellipse,polygon,path");
-        var area = textBox.w * textBox.h;
-        var best = null, bestArea = Infinity;
         for (var i = 0; i < shapes.length; i++) {
             var sh = shapes[i];
             if (sh.closest("text")) continue;
@@ -180,15 +190,33 @@
             if (shAlpha < 0.3) continue;
             var sb = normBox(sh);
             if (!sb) continue;
+            out.push({
+                el: sh,
+                box: sb,
+                area: sb.w * sb.h,
+                tag: sh.tagName.toLowerCase(),
+                bg: effectiveBg(sh, shCs, shFill),
+            });
+        }
+        return out;
+    }
+
+    /** 在已采集的描述符里找覆盖该文字的图形（面积最小者＝最贴近文字那层）。null = 未覆盖。 */
+    function coveringShapeFrom(descs, textBox) {
+        var area = textBox.w * textBox.h;
+        var best = null, bestArea = Infinity;
+        for (var i = 0; i < descs.length; i++) {
+            var d = descs[i];
+            var sb = d.box;
             var inter = intersectArea(textBox, sb);
             if (inter <= 0) continue;
-            if (sh.tagName.toLowerCase() === "path" || sh.tagName.toLowerCase() === "polygon") {
+            if (d.tag === "path" || d.tag === "polygon") {
                 // path/polygon：仅当 bbox 完全包含文字 bbox 才算覆盖（保守）
                 var contains = sb.x <= textBox.x + 0.5 && sb.y <= textBox.y + 0.5
                     && sb.x + sb.w >= textBox.x + textBox.w - 0.5
                     && sb.y + sb.h >= textBox.y + textBox.h - 0.5;
                 if (!contains) continue;
-            } else if (sh.tagName.toLowerCase() === "circle" || sh.tagName.toLowerCase() === "ellipse") {
+            } else if (d.tag === "circle" || d.tag === "ellipse") {
                 // 椭圆档：中心点须落在**真实椭圆**内（bbox 是外接矩形·直接用 bbox 会误判角落）
                 var cx = sb.x + sb.w / 2, cy = sb.y + sb.h / 2;
                 var rx = sb.w / 2, ry = sb.h / 2;
@@ -209,14 +237,19 @@
             //   **不同底色** ⇒ 工具判达标而门禁判红（实证 site/data/chart-design.html 的「戌」：
             //   工具取黑扇形·白描边已提供分离 ⇒ 不修；门禁取橙扇形·白描边分离度仅 2.80 < 3.0 ⇒ 判红）。
             //   面积相等时取**先出现**者 ⇒ 与门禁 Array.sort 的稳定序一致。
-            var shArea = sb.w * sb.h;
-            if (shArea < bestArea) { bestArea = shArea; best = sh; }
+            if (d.area < bestArea) { bestArea = d.area; best = d; }
         }
         return best;
     }
 
-    /** 处理单个 text：返回是否改动。 */
-    function fixText(textEl) {
+    /** 兼容入口（导出面签名不变）：临时采集一次再判，返回命中的图形元素。 */
+    function coveringShape(svg, textEl, textBox) {
+        var d = coveringShapeFrom(shapeDescriptors(svg), textBox);
+        return d ? d.el : null;
+    }
+
+    /** 处理单个 text：返回是否改动。descs 可由调用方按 <svg> 预采集（见 shapeDescriptors）。 */
+    function fixText(textEl, descs) {
         var svg = textEl.ownerSVGElement || textEl.closest("svg");
         if (!svg) return false;
         var cs = getComputedStyle(textEl);
@@ -226,10 +259,10 @@
         if (!fg || fg[3] < 0.3) return false;
         var tb = normBox(textEl);
         if (!tb) return false;
-        var shape = coveringShape(svg, textEl, tb);
+        var shape = coveringShapeFrom(descs || shapeDescriptors(svg), tb);
         var bg = null;
         if (shape) {
-            bg = effectiveBg(shape);
+            bg = shape.bg;
         } else {
             // 无覆盖图形 ⇒ 底色取「最近的非透明 CSS 背景」（含 body）
             // ——与第 80 门禁 graphic 口径的 body 回退同族：浅色文字直接放在纸底上时，
@@ -296,10 +329,18 @@
     function apply(root) {
         var scope = root && root.querySelectorAll ? root : document;
         var texts = scope.querySelectorAll("svg text");
+        var cache = new Map();   // <svg> → 描述符（同一次遍历内复用·W1434）
         var n = 0;
         for (var i = 0; i < texts.length; i++) {
             try {
-                if (fixText(texts[i])) n++;
+                var t = texts[i];
+                var svg = t.ownerSVGElement || t.closest("svg");
+                var descs = null;
+                if (svg) {
+                    descs = cache.get(svg);
+                    if (!descs) { descs = shapeDescriptors(svg); cache.set(svg, descs); }
+                }
+                if (fixText(t, descs || undefined)) n++;
             } catch (e) { /* 单个失败不影响其余 */ }
         }
         return n;

@@ -25,6 +25,17 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1370（2026-12-01）：去猴补丁：显式 ctx.run 与段数去硬编码
+
+**本批要点**（W1370 去除 subprocess 全局猴补丁批）：
+
+> **来源**：备件包 S-2；S-1 经复核发现前提不成立（段自洽锁已做成员双向断言），降级为「段数去硬编码」并随本批完成。
+> - **改造**：`subprocess.run = self._scoped_run` 全局猴补丁删除，改为 `_RAW_RUN` 常量 + `ctx.run()` 显式入口；4 个执行点（简单段/严格段/docs 链接/a11y）改走 `ctx.run`，3 处 module 级 git 助手显式走 `_RAW_RUN`。
+> - **顺带消除时序陷阱**：原注释记录的「补丁装早了会让 auto 档退化为 docs 子集」不再存在——助手显式走真实调用。
+> - **S-1 前提订正**：模块头原写「65 段」实为 89 段；且 `_check_section_lock` 早已对「缺段/多段」双向判红 ⇒ 单注册表重构的收益远低于估算（2 天），改为段数运行时实读、不在文档写死。
+> - **验证（三档对照）**：`--scope docs` 改前改后逐行一致（132 OK · 51 段 · 0 差异）；`--scope auto` 退出 0；`--scope full --no-replay` **89/89 段 · OK 95→96 · FAIL 1→0**，唯一差异是另一处独立修复（第 45 槽目录文档）由红转绿。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1370.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1370_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/verify_delivery.py、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/sitemap.xml。
+
 ### W1369（2026-12-01）：备件批 2 落地：坑表指纹抽取与入口脚本映射
 
 **本批要点**（W1369 备件批 2 落地批）：

@@ -177,8 +177,6 @@
 
 
 
-| W1374 | 入口索引挂载为门禁（gen_entry_map --check 挂第 45 槽旁·无编号段） | 33f871aff | W1374 | **已收官**（33f871aff·入口索引无编号严格段·挂载首跑即自证有效） | 主会话 2026-12-01（W1374） | scripts/ docs/ tests/unit |
-| W1375 | 收官链新增 entrymap 步（入口索引随批自动重生·免「每批必记得重跑」） | 0ebdf9947 | W1375 | **已收官**（0ebdf9947·入口索引随批重生·收官链自证跑通） | 主会话 2026-12-01（W1375） | scripts/ tests/unit |
 | W1376 | 变异测试规格补 10 条（+2 负对照）+ 修测试台两处假阳性（.js 用 node 启动 / expect_marker） | b1fe064ee | W1376 | **已收官**（b1fe064ee·12 条规格双副本实测·覆盖率 1.8%→8.8%） | 主会话 2026-12-01（W1376） | scripts/ tests/unit docs/agent |
 | W1377 | 变异规格按 FAIL 频次增补 8 条（13→20，覆盖率 15%）+ 测试台加 args 支持 | 5a230278a | W1377 | **已收官**（5a230278a·20 条规格 worktree 实跑 ran=20 bad=0·覆盖率 15%） | 主会话 2026-12-01（W1377） | scripts/ docs/agent |
 | W1378 | 测试台支持造索引态（stage）与新建文件（create_file）+ 规格补 4 条（含提交范围/可引用性/图表完备度） | 3ed7294c2 | W1378 | **已收官**（3ed7294c2·24 条规格 ran=24 bad=0·覆盖率 17.7%） | 主会话 2026-12-01（W1378） | scripts/ tests/unit docs/agent |
@@ -237,3 +235,4 @@
 | W1431 | 批次命名 v2 P3 迁移：产物层 175 件零填充 + 级联清单生成器改 _w####_cascade_files | 44c9a3198 | W1431 | **已收官**（44c9a3198·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1431） | scripts/batch_cascade.py · scripts/chain_sync.py · scripts/utils/gate_common.py · scripts/check_icon_fields.py · scripts/j1_name_audit.py · scripts/scan_targets.py · scripts/stats.py · scripts/patch_ratio.py · scripts/README.md · docs/00-导读/文档规范.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1432 | 依赖漏洞处理与推送后自动巡检：两 npm 面 14→0 + dependency-audit 工作流 | 88a70c7f2 | W1432 | **已收官**（88a70c7f2·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1432） | scripts/check_dep_vulns.py · tests/unit/test_w1432_dep_vulns.py · .github/workflows/dependency-audit.yml · .github/workflows/README.md · docs/10-方法论沉淀/批次交付流水线.md · xiyouji-desktop/package.json · scripts/lighthouse/package.json · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1433 | 依赖告警陈旧快照处置：filelock 30 条（清单复核注释 + 审计补面） | a3c0662e4 | W1433 | **已收官**（a3c0662e4·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1433） | scripts/requirements-hashed.txt · scripts/check_dep_vulns.py · tests/unit/test_w1432_dep_vulns.py · TODOS.md · HANDOVER.md · CHANGELOG.md |
+| W1434 | 第 43 槽 CI 红根修：label-contrast 同步脚本 O(n²) 强制布局阻塞 DCL（图形描述符按 svg 缓存） | — | W1434 | **进行中**（2026-12-08 认领） | ROGSTRIX@xiyouji-9b5369 | site/static/js/label-contrast.js | 本会话（W1434） | site/static/js/label-contrast.js · TODOS.md · HANDOVER.md · CHANGELOG.md |

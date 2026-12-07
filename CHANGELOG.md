@@ -1,3 +1,17 @@
+### W1434（2026-12-08）：第 43 槽 CI 红根修批
+
+**本批要点**（W1434 第 43 槽 CI 红根修批）：
+
+> **来源**：CI run `47874781236` 的 Delivery Gate 红 —— `FAIL site/data/character-appearance.html :: PROBE fail:probe-error (regress) page.goto: Timeout 20000ms exceeded`（waitUntil=domcontentloaded，整页重试一次仍失败，整槽 6 FAIL）。
+> - **取证（先证后断）**：本地同页 DCL 0.6s；CDP `Emulation.setCPUThrottlingRate` 实测 **4x → 31.7s / 10x → >60s**（超线性）；CPU 采样（4x·500µs）热点 = `normBox` 40.2% + `coveringShape` 36.6% + `parseColor` 7.8%，全部落在 `site/static/js/label-contrast.js`。
+> - **根因**：该脚本是解析期同步脚本，`apply()` 对每条 `<text>` 重新 `svg.querySelectorAll` 全部图形并逐条 `getComputedStyle + getBBox + getCTM`；该页实测**页级 336 文本 × 909 图形 / 9 个 `<svg>`**（其中 chart-heatmap 单图 253×402 主导），单次 apply ≈ **11.6 万次强制布局读**，慢核 runner 上直接吃掉 20s 导航窗 ⇒ 第 43 槽偶发整槽红（W1367 的「load→domcontentloaded」只是把阈值挪了一次，非根修）。
+> - **修法（判据不变）**：新增 `shapeDescriptors(svg)` 每次 `apply` 按 `<svg>` 采集一次（元素/归一化 bbox/面积/tag/预计算底色），新增 `coveringShapeFrom(descs, textBox)` 承接原判定（面积最小者优先、等面积取先出现、fill/alpha 过滤顺序、椭圆中心、path/polygon 完全包含全部逐条照搬）；`fixText(textEl, descs)` 可复用描述符；public API `coveringShape(svg, textEl, textBox)` 签名与返回值（元素）保持不变。
+> - **验证（全绿）**：① `node scripts/check_chart_values.js --gate` = 228 页 · **0 FAIL** · probe_error 0 页 · 29.0s；② 4x 节流 DCL **31.7s → 1.87s**（10x：>60s → 9.6s；独立复核机 54.7s → ≈2.1s，方向与量级一致）；③ 新旧脚本对拍（route 注入旧文件）character-appearance 336 条 + chart-design 129 条 svg text 的内联 fill/stroke/stroke-width **逐条 0 差异**；④ `node --check` 通过。
+> - **机器判据（铁律 15）**：`tests/unit/test_w1434_label_contrast_cost.py` 5 例钉结构因——图形扫描全文件只允许出现在 `shapeDescriptors` 一处、`coveringShapeFrom` 零布局读、`apply` 必须按 `<svg>` 缓存、导出面 13 键锁定（不测墙钟·抗机器抖动）。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：site/static/js/label-contrast.js、tests/unit/test_w1434_label_contrast_cost.py、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1434_spec.json
+
+
 ### W1433（2026-12-08）：复盘与陈旧告警处置批
 
 **本批要点**（W1433 复盘与陈旧告警处置批）：
@@ -850,17 +864,6 @@
 > - **未改**：`collect_paths` 的解析逻辑与 W1114 的「不存在则跳过」语义保持不变，只在疑似截断时升级为阻断。
 > - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、scripts/batch_closeout.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1371.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1371_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html。
 
-### W1370（2026-12-01）：去猴补丁：显式 ctx.run 与段数去硬编码
-
-**本批要点**（W1370 去除 subprocess 全局猴补丁批）：
-
-> **来源**：备件包 S-2；S-1 经复核发现前提不成立（段自洽锁已做成员双向断言），降级为「段数去硬编码」并随本批完成。
-> - **改造**：`subprocess.run = self._scoped_run` 全局猴补丁删除，改为 `_RAW_RUN` 常量 + `ctx.run()` 显式入口；4 个执行点（简单段/严格段/docs 链接/a11y）改走 `ctx.run`，3 处 module 级 git 助手显式走 `_RAW_RUN`。
-> - **顺带消除时序陷阱**：原注释记录的「补丁装早了会让 auto 档退化为 docs 子集」不再存在——助手显式走真实调用。
-> - **S-1 前提订正**：模块头原写「65 段」实为 89 段；且 `_check_section_lock` 早已对「缺段/多段」双向判红 ⇒ 单注册表重构的收益远低于估算（2 天），改为段数运行时实读、不在文档写死。
-> - **验证（三档对照）**：`--scope docs` 改前改后逐行一致（132 OK · 51 段 · 0 差异）；`--scope auto` 退出 0；`--scope full --no-replay` **89/89 段 · OK 95→96 · FAIL 1→0**，唯一差异是另一处独立修复（第 45 槽目录文档）由红转绿。
-> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1370.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1370_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/verify_delivery.py、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/sitemap.xml。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -868,7 +871,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1433），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1434），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
