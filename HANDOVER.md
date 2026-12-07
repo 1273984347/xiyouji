@@ -28,7 +28,7 @@
 ## 一、当前进度（W1437 静态 JS scope 收窄小批验证：仅改 label-contrast 注释并实测截图审查定向与墙钟；更早批次详见 CHANGELOG.md）
 
 > **近四批已收官并推送（W1396–W1399·2026-12-03）**：W1396 Harness phase-1（doc-sync 适配器）/ W1397 pre-commit P0 根修 / W1398 Harness phase-2（a11y 单门禁）/ W1399 坑表 E-325 + Delivery Gate 近 19 批耗时实算——四批均已入 `origin/main`（区间 `553a7ad8b`..`6cb9feafd`），CI 全绿，细节见各批 CHANGELOG 段；此前「未 push / 在途」表述已由本批按 git 实况订正。
-> **当前在途 = W1437**（小批验证静态 JS scope 收窄：仅改 label-contrast 注释，观察 Screenshot Review 是否 scope=targeted 并计时）。
+> **当前在途 = 无**（W1437 已提交 `d4926f5ee` 并收官：静态 JS 收窄补 archive/rss 盲点；待推送实测截图审查定向墙钟）。
 
 > **待办单一入口（2026-11-27 用户令）**：未完成项、进行中项与其可复算判据集中在 [TODOS.md](TODOS.md)（只列未完成·完成即删）；本区只记已完成批次的结论。
 
