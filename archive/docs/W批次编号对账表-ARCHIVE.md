@@ -1327,3 +1327,5 @@
 | W1363 | 推送笔数判据放宽为连续批次积压 | 0ca49de14 | —（待回填） | **已收官**（0ca49de14·git 反填·共 4 笔·P-43-01） | 主会话 2026-11-28 | — | 本会话（W1363） | scripts/ci_sim.py · README.md · docs/10-方法论沉淀/批次交付流水线.md |
 - 2026-12-07（修剪迁入 1 行·W1364-W1364·号序切分）
 | W1364 | 宣纸淡彩插画族 48 张成套（4 画幅 × 12 题材） | e23f03681 | —（待回填） | **已收官**（e23f03681·git 反填·共 2 笔·插画族暂存 assets/promo/ 未上线） | 主会话 2026-11-28 | assets/promo/ink-set/ · assets/promo/INDEX.md | 本会话（W1364） | assets/promo/ink-set/ · assets/promo/INDEX.md |
+- 2026-12-07（修剪迁入 1 行·W1365-W1365·号序切分）
+| W1365 | 热力图暗色态色阶不可见修复（10 页·ZH/EN 各 5） | 3de7a4884 | —（待回填） | **已收官**（3de7a4884·git 反填·共 2 笔 + 收尾补笔） | 主会话 2026-11-28 | site/data/relationships.html · site/data/pilgrim-team-dynamic-network.html · site/data/narratology-12d-network.html · site/data/narratology-16d-network.html · site/en/relationships.html · site/en/pilgrim-team-dynamic-network.html · site/en/narratology-12d-network.html · site/en/narratology-16d-network.html · scripts/check_dark_heatmap_ramps.py · tests/unit/test_dark_heatmap_ramps.py | 本会话（W1365） |

@@ -136,7 +136,8 @@
     "check_dark_state_gate.js"
    ],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md"
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/00-导读/遗留总账.md"
    ]
   },
   {
