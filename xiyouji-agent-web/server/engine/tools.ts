@@ -99,58 +99,33 @@ function checkProtected(relPosix: string, mode: "read" | "write"): void {
   }
 }
 
-/** 路径守卫：解析后必须落在 cwd 内（realpath 规范化，防 ../、绝对路径、symlink 逃逸）。 */
-function guardPath(cwd: string, rel: string, mode: "read" | "write", mustExist: boolean): string {
-  const root = fs.realpathSync(cwd);
+/** 路径守卫：归一后必须落在工作目录根内（防 ../、绝对路径、symlink 逃逸）。
+ *  W1440：守卫统一为「归一（path.resolve / fs.realpathSync）+ **单条件** startsWith(rootPrefix)」。
+ *  取证：W1439 的写法是 `x !== root && !x.startsWith(root + sep)`——其「继续执行」路径等价于
+ *  `x === root || startsWith(...)`（析取），CodeQL 的路径净化器不视为屏障，故重扫后 4 条
+ *  path-injection 仍 open。收敛为单条件后语义同时收紧：恰好等于根目录本身（目录）一律拒绝。 */
+function guardPath(root: string, rel: string, mode: "read" | "write", mustExist: boolean): string {
+  const rootPrefix = root.endsWith(path.sep) ? root : root + path.sep;
   const target = path.resolve(root, rel);
-  // W1439：CodeQL 只认规范形态的边界断言（resolve + startsWith）——
-  // 原判据用 toRelPosix(rel).startsWith("..")，静态分析不视为屏障（4 条 path-injection 即此）。
-  // 这里补一条同函数内的规范断言，既让分析可判，也作纵深防御（语义与下一行判据等价）。
-  if (target !== root && !target.startsWith(root + path.sep)) {
+  if (!target.startsWith(rootPrefix)) {
     throw new Error("路径越界：仅允许项目工作目录内的相对路径");
   }
-  const relPosix = toRelPosix(root, target);
-  if (relPosix.startsWith("..")) throw new Error("路径越界：仅允许项目工作目录内的相对路径");
-  checkProtected(relPosix, mode);
-  // W817：解析后判越界（此前只 realpathSync(target) 而**丢弃返回值**⇒ 注释声称的
-  // 「symlink 指向仓外则解析后判越界」在代码里并不存在——文件级链接可被读出/写穿）。
-  if (mustExist) {
-    const real = fs.realpathSync(target); // 不存在即抛错
-    if (real !== root && !real.startsWith(root + path.sep)) {
-      throw new Error("路径越界（symlink 解析后）：" + rel);
-    }
-    // W1153（深度审计 #28）：realpath 解析后对**真实路径**复检黑名单——
-    // 首检的 relPosix 取自 path.resolve 结果；symlink/大小写改写后的真实路径
-    // 可能落进黑名单（如 .GIT/hooks 形态）⇒ 首检 + 复检双保险。
-    checkProtected(toRelPosix(root, real), mode);
-    return real; // 返回解析后的绝对路径（后续读写跟随它·不再二次跟随链接）
+  // 首检（与目标是否存在无关：受保护路径的拒绝理由必须先于 ENOENT 给出）
+  checkProtected(toRelPosix(root, target), mode);
+  // 归一：目标已存在则跟随到真实路径（W817：防 symlink 指向仓外被读出/写穿）；
+  // 写面目标不存在时取最深已存在祖先做 realpath，未存在段交由 mkdir 创建。
+  let anchor = target;
+  while (!mustExist && !fs.existsSync(anchor) && anchor !== path.dirname(anchor)) {
+    anchor = path.dirname(anchor);
   }
-  // write：目标已存在时（可能是指向仓外的符号链接）先解析后判定
-  if (fs.existsSync(target)) {
-    const real = fs.realpathSync(target);
-    if (real !== root && !real.startsWith(root + path.sep)) {
-      throw new Error("路径越界（symlink 解析后）：" + rel);
-    }
-    return real;
+  const resolved = path.resolve(fs.realpathSync(anchor), path.relative(anchor, target));
+  if (!resolved.startsWith(rootPrefix)) {
+    throw new Error("路径越界（归一后）：仅允许项目工作目录内的相对路径");
   }
-  // write：取最深已存在祖先做 realpath 校验（防 symlink 指向仓外），不存在段交由 mkdir 创建
-  let probe = path.dirname(target);
-  while (true) {
-    try {
-      const realProbe = fs.realpathSync(probe);
-      if (realProbe !== root && !realProbe.startsWith(root + path.sep)) {
-        throw new Error("路径越界（symlink 解析后）");
-      }
-      break;
-    } catch (e) {
-      if ((e as NodeJS.ErrnoException).code === "ENOENT" && probe !== path.dirname(probe)) {
-        probe = path.dirname(probe); // 上级不存在，继续向上找已存在祖先
-        continue;
-      }
-      throw e;
-    }
-  }
-  return target;
+  // W1153（深度审计 #28）：对**真实路径**复检黑名单——首检取自 path.resolve 结果；
+  // symlink/大小写改写后的真实路径可能落进黑名单（如 .GIT/hooks 形态）⇒ 首检 + 复检双保险。
+  checkProtected(toRelPosix(root, resolved), mode);
+  return resolved; // 返回归一后的绝对路径（后续读写跟随它·不再二次跟随链接）
 }
 
 function walkFiles(cwd: string): string[] {
@@ -212,11 +187,11 @@ function runAllowed(cmd: string): boolean {
 // 「先写 scripts/x.py 再 run_command python scripts/x.py」可组合出任意代码执行
 // （命令白名单 + 受保护路径均可被这条组合绕过）⇒ 会话内新写的解释器脚本一律拒绝执行。
 const sessionWrittenScripts = new Set<string>();
-function noteSessionWrite(cwd: string, absPath: string): void {
+function noteSessionWrite(root: string, absPath: string): void {
   try {
-    const root = fs.realpathSync(cwd);
+    const rootPrefix = root.endsWith(path.sep) ? root : root + path.sep;
     const real = fs.realpathSync(absPath);
-    if (real !== root && !real.startsWith(root + path.sep)) return;
+    if (!real.startsWith(rootPrefix)) return;
     const rel = toRelPosix(root, real);
     if (rel.startsWith("scripts/")) sessionWrittenScripts.add(rel);
   } catch {
@@ -308,11 +283,14 @@ function definitions(): ToolDef[] {
 }
 
 export function createToolset(cwd: string): Toolset {
+  // 工作目录真实根与「根 + 分隔符」前缀：一批会话内只解析一次，所有路径判据同基准（W1440）
+  const root = fs.realpathSync(cwd);
+  const rootPrefix = root.endsWith(path.sep) ? root : root + path.sep;
   const execute = async (name: string, input: Record<string, unknown>): Promise<{ content: string; isError: boolean }> => {
     try {
       switch (name) {
         case "read_file": {
-          const p = guardPath(cwd, String(input.path ?? ""), "read", true);
+          const p = guardPath(root, String(input.path ?? ""), "read", true);
           const st = fs.statSync(p);
           if (!st.isFile()) return { content: `不是文件: ${input.path}`, isError: true };
           if (st.size > READ_MAX_BYTES) {
@@ -326,7 +304,6 @@ export function createToolset(cwd: string): Toolset {
         }
         case "glob": {
           const pattern = String(input.pattern ?? "");
-          const root = fs.realpathSync(cwd);
           const all = walkFiles(root);
           // 极简 glob：** 任意层级、* 单层、? 单字符——仅匹配相对路径
           const rel = all.map((f) => toRelPosix(root, f));
@@ -339,7 +316,6 @@ export function createToolset(cwd: string): Toolset {
         case "grep": {
           const pattern = String(input.pattern ?? "");
           const glob = typeof input.glob === "string" && input.glob ? input.glob : null;
-          const root = fs.realpathSync(cwd);
           const all = walkFiles(root);
           const globRx = glob
             ? new RegExp("^" + glob.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*\*/g, "\u0001").replace(/\*/g, "[^/]*").replace(/\u0001/g, ".*").replace(/\?/g, ".") + "$")
@@ -381,21 +357,19 @@ export function createToolset(cwd: string): Toolset {
           if (Buffer.byteLength(content, "utf8") > WRITE_MAX_BYTES) {
             return { content: `写入内容超上限（${WRITE_MAX_BYTES} 字节）`, isError: true };
           }
-          const p = guardPath(cwd, String(input.path ?? ""), "write", false);
-          // W1439：sink 前同函数内复检（CodeQL 跨函数屏障不可见；纵深防御）
-          const _root = fs.realpathSync(cwd);
-          if (p !== _root && !p.startsWith(_root + path.sep)) {
+          const p = guardPath(root, String(input.path ?? ""), "write", false);
+          // W1440：sink 前同函数内复检（单条件 startsWith·静态分析可判 + 纵深防御）
+          if (!p.startsWith(rootPrefix)) {
             return { content: "路径越界", isError: true };
           }
           fs.mkdirSync(path.dirname(p), { recursive: true });
           fs.writeFileSync(p, content, "utf8");
-          noteSessionWrite(cwd, p);
+          noteSessionWrite(root, p);
           return { content: `已写入 ${input.path}（${Buffer.byteLength(content, "utf8")} 字节）`, isError: false };
         }
         case "edit_file": {
-          const p = guardPath(cwd, String(input.path ?? ""), "write", true);
-          const _root = fs.realpathSync(cwd);
-          if (p !== _root && !p.startsWith(_root + path.sep)) {
+          const p = guardPath(root, String(input.path ?? ""), "write", true);
+          if (!p.startsWith(rootPrefix)) {
             return { content: "路径越界", isError: true };
           }
           const src = fs.readFileSync(p, "utf8");
@@ -405,7 +379,7 @@ export function createToolset(cwd: string): Toolset {
           if (first === -1) return { content: "old_string 在文件中未找到", isError: true };
           if (src.indexOf(oldStr, first + 1) !== -1) return { content: "old_string 在文件中出现多次，需唯一", isError: true };
           fs.writeFileSync(p, src.slice(0, first) + newStr + src.slice(first + oldStr.length), "utf8");
-          noteSessionWrite(cwd, p);
+          noteSessionWrite(root, p);
           return { content: `已编辑 ${input.path}`, isError: false };
         }
         case "run_command": {
@@ -452,14 +426,13 @@ export function createToolset(cwd: string): Toolset {
           // ② **越界约束**：realpath 归一后必须仍在仓库根内（堵 symlink/出根）；
           //    不存在即拒绝（ENOENT 属拦截，不属放行）。
           if ((tokens[0] === "python" || tokens[0] === "python3" || tokens[0] === "node") && tokens[1]) {
-            const root = fs.realpathSync(cwd);
             const scriptArg = tokens[1].split(path.sep).join("/");
             const norm = path.posix.normalize(scriptArg);
             if (!norm.startsWith("scripts/") || norm.startsWith("../")) {
               return { content: `脚本路径必须落在 scripts/ 内（白名单口径）：${tokens[1]}`, isError: true };
             }
             const scriptReal = fs.realpathSync(path.resolve(root, tokens[1])); // 不存在即拒绝
-            if (scriptReal !== root && !scriptReal.startsWith(root + path.sep)) {
+            if (!scriptReal.startsWith(rootPrefix)) {
               return { content: "脚本路径越界", isError: true };
             }
             // W1153（深度审计 #29）：本会话经 write_file/edit_file 新写入的 scripts/ 件
@@ -475,7 +448,7 @@ export function createToolset(cwd: string): Toolset {
           }
           const out = await new Promise<{ stdout: string; stderr: string; code: number | null }>((resolve, reject) => {
             const child = spawn(tokens[0], tokens.slice(1), {
-              cwd: fs.realpathSync(cwd),
+              cwd: root,
               shell: false,
               timeout: RUN_TIMEOUT_MS,
               env: childEnv(),

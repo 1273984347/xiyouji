@@ -10,7 +10,12 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-（无——W1439 已于 2026-12-08 提交 `dd6a43e54` 并收官；14 条已处置、4 条 path-injection 已根修，待推送后 CodeQL 重扫复核）
+- **W1440 path-injection 守卫收敛（CodeQL 可判形态）**
+  - 已完成：W1439 推送后 CodeQL 重扫仍留 4 条 open（#137–#140·commit c2cf932f2）；取证得守卫为「`x !== root && !x.startsWith(root + sep)`」合取形态——继续路径构成析取，静态净化器不认；CI 其余 8 条工作流全绿
+  - 当前步骤：改 `guardPath` 与 3 处 sink 守卫为「归一（resolve/realpath）+ 单条件 startsWith(rootPrefix)」规范形态
+  - 下一步：跑 agent-web 服务端测试 → 收官链 → 推送后复核 `code-scanning/alerts?state=open` = 0（仍 open 则按 false positive 附守卫证据处置）
+  - 判据：`node --import tsx --test server/engine/tools.test.ts` 全绿 + 推送后 CodeQL 重扫 open=0
+  - 关键文件：xiyouji-agent-web/server/engine/tools.ts、scripts/output/_w1440_spec.json、CHANGELOG.md、HANDOVER.md
 ## 一之二、挂起交付（下一批首笔提交带走）
 
 > 用户 2026-11-27 裁决：不单独占一次推送，并入**下一批 W 批次的首笔提交**。

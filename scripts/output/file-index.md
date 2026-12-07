@@ -1,3 +1,17 @@
+## W1440 path-injection 守卫收敛（2026-12-08）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1440 | path-injection 守卫收敛 |
+| docs/11-方案报告/（1 件） | W1440 | 必刷面再产 |
+| scripts/output/（5 件） | W1440 | 本批 spec |
+| tests/unit/（2 件） | W1440 | 必刷面再产 |
+| xiyouji-agent-web/server/（1 件） | W1440 | 守卫收敛：归一 + 单条件 startsWith（根/前缀一次解析复用） |
+| TODOS.md | W1440 | path-injection 守卫收敛 |
+| HANDOVER.md | W1440 | path-injection 守卫收敛 |
+| CHANGELOG.md | W1440 | path-injection 守卫收敛 |
+| pytest.ini | W1440 | 必刷面再产 |
+
 ## W1439 Code scanning 告警清理（2026-12-08）
 
 | 文件 | W | 说明 |
@@ -1191,14 +1205,5 @@
 | docs/agent/（1 件） | W1377 | 重写变异测试台节：worktree 建副本 + 20 条规格表 |
 | scripts/（1 件） | W1377 | 改造：支持 spec.args（报告型门禁带 --gate） |
 | scripts/output/（1 件） | W1377 | 增补：MUT-013…020（按 FAIL 频次选门禁） |
-
-## W1376 变异测试规格补齐（2026-12-01）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| docs/agent/（1 件） | W1376 | 新增「判据变异测试台」节 |
-| scripts/（1 件） | W1376 | 改造：.js 用 node 启动 + expect_marker 判红字样 |
-| scripts/output/（1 件） | W1376 | 重写：12 条已核验规格（10 判红 + 2 负对照） |
-| tests/unit/（1 件） | W1376 | 新增：4 例防腐烂测试 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

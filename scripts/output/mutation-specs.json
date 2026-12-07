@@ -269,27 +269,12 @@
         {
           "type": "delete_line",
           "target": "scripts/output/file-index.md",
-          "find": "| docs/agent/（1 件） | W1376"
-        },
-        {
-          "type": "delete_line",
-          "target": "scripts/output/file-index.md",
-          "find": "| scripts/（1 件） | W1376"
-        },
-        {
-          "type": "delete_line",
-          "target": "scripts/output/file-index.md",
-          "find": "| scripts/output/（1 件） | W1376"
-        },
-        {
-          "type": "delete_line",
-          "target": "scripts/output/file-index.md",
-          "find": "| tests/unit/（1 件） | W1376"
+          "find": "| 文件 | W | 说明 |"
         }
       ],
       "expect": "FAIL",
       "expect_marker": "段为空壳",
-      "note": "把某一批的文件索引段清空（只剩标题、无登记行）。风险：空壳段让「这一批改了什么」永久失去可追溯性，且肉眼很难发现。"
+      "note": "把文件索引各段的登记表格头删掉（每段只剩标题与数据行 ⇒ has_header 不成立）⇒ 空壳判据必须判红。风险：空壳段让「这一批改了什么」永久失去可追溯性，且肉眼很难发现。W1440：原写法把 find 钉在 W1376 段的具体行（`| docs/agent/（1 件） | W1376` 等 4 行），段随段数窗滚动迁出后即 find_not_matched（W1440 实跑 ran=38 bad=1 实证）——改为删除**段表头**（每段必有·与段号无关），不随窗口滚动漂移。"
     },
     {
       "id": "MUT-016",

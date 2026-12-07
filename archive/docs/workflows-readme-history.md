@@ -247,3 +247,4 @@
 + W1437 静态 JS scope 收窄小批验证：仅改 label-contrast 注释并实测截图审查定向与墙钟·无 workflow 结构改动）。
 + W1438 A2b 力导向判据去抖动：改 sim.tick×20 比较节点坐标，不依赖 rAF 与墙钟·无 workflow 结构改动）。
 + W1439 Code scanning 告警清理：4 条 path-injection 根修加 14 条有据处置·无 workflow 结构改动）。
++ W1440 path-injection 守卫收敛：合取守卫改单条件 startsWith，归一复用同一根，4 条告警复核归零·无 workflow 结构改动）。

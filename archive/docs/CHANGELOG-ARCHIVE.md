@@ -25,6 +25,21 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1376（2026-12-01）：变异测试规格补齐
+
+**本批要点**（W1376 变异测试规格补齐批）：
+
+> **来源**：S-4 收尾后遗留项——变异测试台只有 2 条未核实的示例规格（`_status: unverified`），`--coverage` 的 1.8% 不可当真实覆盖率。本批把规格补到 **12 条（10 判红 + 2 负对照）**，全部实跑核验。
+> - **覆盖率由 1.8% 升到 8.8%**：113 个门禁中 10 个已有「注入缺陷必转红」的证明；其余 103 个仍是未验证的 oracle（文档已如实标注）。
+> - **两处假阳性根修**（不修则「虚假通过」）：① `.js` 门禁原用 `sys.executable` 启动 ⇒ Python 解析 JS 必然 SyntaxError、退出码非零 ⇒ 被记成「门禁判红」；改为按扩展名选 `node`。② 新增 `expect_marker` 字段：判红还必须由**判据自己**打出预期字样，否则「脚本崩了 / 参数错」都会被算成「抓到缺陷」。
+> - **两条负对照（MUT-011/012）不可省**：一条插无关 CSS 注释、一条新增合法坑表条目（全新 E-401），门禁必须保持绿——否则「永远红的门禁」也能通过全部 FAIL 规格。
+> - **十处注入（均已实测转红）**：坑表重号（54）· 删 @AGENTS.md 指针（32）· 未定义 CSS 变量（34）· 同行声明缺分号（35）· 内联脚本语法错（内联语法段）· 双引号翻倍腐蚀（腐蚀插件段）· chapter 内嵌统计减一（40）· 搜索索引标题篡改（46）· 破坏 gates.md 第 84 条编号形态（41）· 残缀选择器（36）。
+> - **关键前置（写进文档与规格 `_precondition`）**：副本必须是**独立 git 仓库且有一次基线提交**——`check_pitfall_id_unique` 用 git 差分识别「新增条目」，无基线时重号只能降级为 NOTE（本批实测：先是 0 FAIL，建基线后立刻转红）。瘦拷贝实测 6345 文件 / 199MB / 27 秒。
+> - **防腐烂**：新增 `tests/unit/test_mutation_specs.py` 4 例——schema 与 id 唯一、每条 `script/target/find` 必须仍在仓库里（改判据文本即测红，逼同步更新）、负对照至少 2 条、测试台两处根修的存在性锁。
+> - **双副本验证**：迭代副本 12/12 ok；另建**全新副本**（含独立基线）复跑仍 12/12 ok（`ran=12 bad=0`），排除「只在被改过的副本上成立」。
+> - **文档**：`docs/agent/gates.md` 新增「判据变异测试台（X-3）」节（可直接粘贴的建副本命令 + 12 条规格表 + 覆盖率口径）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1376.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1376_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_mutation_specs.py。
+
 ### W1375（2026-12-01）：收官链新增 entrymap 步
 
 **本批要点**（W1375 收官链 entrymap 步批）：

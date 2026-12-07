@@ -1,3 +1,18 @@
+### W1440（2026-12-08）：path-injection 守卫收敛（CodeQL 可判形态）
+
+**本批要点**（W1440 path-injection 守卫收敛）：
+
+> **来源**：W1439 推送（`c2cf932f2`）后 CodeQL 重扫仍在 4 条 `js/path-injection`（#137–#140·error）上判红。取证：W1439 补的守卫是 `x !== root && !x.startsWith(root + sep)`——其「继续执行」路径等价于 `x === root || startsWith(...)`（析取），CodeQL 的路径净化器只认单条件形态，故合取不构成屏障。另：sink 侧复检的基准 `_root = fs.realpathSync(cwd)` 与 `guardPath` 内部的根是两次独立解析，静态分析也无法证明同源。
+> - **根修**：`xiyouji-agent-web/server/engine/tools.ts`
+>   - `createToolset` 一次解析 `root`（realpath）与 `rootPrefix`（root + 分隔符），`guardPath(root, …)`、`glob`/`grep`/`run_command`/`noteSessionWrite` 全部复用同一基准（不再各自 `realpathSync(cwd)`）。
+>   - `guardPath` 收敛为「`path.resolve` 归一 → 单条件 `startsWith(rootPrefix)` → `realpath` 归一（存在跟随真实路径·不存在取最深已存在祖先续接）→ 单条件复检」。语义同时收紧：恰好等于根目录本身（目录）不再放行。
+>   - 受保护路径**首检**前移到归一之前——保证「受保护路径」拒绝理由先于 ENOENT（T1.8 回归守住）；真实路径复检（W1153 #28）保留。
+>   - `run_command` 的脚本 realpath 越界判据同改单条件（原合同形态，同族风险一并收敛）。
+> - **验证**：`server/engine/tools.test.ts` 51 pass / 0 fail（1 skipped）；`npm run test:server` **163 pass / 0 fail**（4 skipped）；`tsc -b` 通过（server 面纳入类型检查）。
+> - **判据**：推送后 CodeQL 重扫 `code-scanning/alerts?state=open` = 0；若 4 条仍 open，按 false positive 附守卫证据（归一 + 单条件断言 + 163 测试）处置。
+> - **文件**：xiyouji-agent-web/server/engine/tools.ts、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1440_spec.json
+
+
 ### W1439（2026-12-08）：Code scanning 告警清理
 
 **本批要点**（W1439 Code scanning 告警清理）：
@@ -852,21 +867,6 @@
 > - **验证**：`mutation_lab --apply --worktree ../xiyouji-mut` ⇒ **ran=20 bad=0**（含前 12 条在同一 worktree 的复跑）；`pytest test_mutation_specs + test_mutation_lab` 7 passed。
 > - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/gates.md、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1377.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1377_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html。
 
-### W1376（2026-12-01）：变异测试规格补齐
-
-**本批要点**（W1376 变异测试规格补齐批）：
-
-> **来源**：S-4 收尾后遗留项——变异测试台只有 2 条未核实的示例规格（`_status: unverified`），`--coverage` 的 1.8% 不可当真实覆盖率。本批把规格补到 **12 条（10 判红 + 2 负对照）**，全部实跑核验。
-> - **覆盖率由 1.8% 升到 8.8%**：113 个门禁中 10 个已有「注入缺陷必转红」的证明；其余 103 个仍是未验证的 oracle（文档已如实标注）。
-> - **两处假阳性根修**（不修则「虚假通过」）：① `.js` 门禁原用 `sys.executable` 启动 ⇒ Python 解析 JS 必然 SyntaxError、退出码非零 ⇒ 被记成「门禁判红」；改为按扩展名选 `node`。② 新增 `expect_marker` 字段：判红还必须由**判据自己**打出预期字样，否则「脚本崩了 / 参数错」都会被算成「抓到缺陷」。
-> - **两条负对照（MUT-011/012）不可省**：一条插无关 CSS 注释、一条新增合法坑表条目（全新 E-401），门禁必须保持绿——否则「永远红的门禁」也能通过全部 FAIL 规格。
-> - **十处注入（均已实测转红）**：坑表重号（54）· 删 @AGENTS.md 指针（32）· 未定义 CSS 变量（34）· 同行声明缺分号（35）· 内联脚本语法错（内联语法段）· 双引号翻倍腐蚀（腐蚀插件段）· chapter 内嵌统计减一（40）· 搜索索引标题篡改（46）· 破坏 gates.md 第 84 条编号形态（41）· 残缀选择器（36）。
-> - **关键前置（写进文档与规格 `_precondition`）**：副本必须是**独立 git 仓库且有一次基线提交**——`check_pitfall_id_unique` 用 git 差分识别「新增条目」，无基线时重号只能降级为 NOTE（本批实测：先是 0 FAIL，建基线后立刻转红）。瘦拷贝实测 6345 文件 / 199MB / 27 秒。
-> - **防腐烂**：新增 `tests/unit/test_mutation_specs.py` 4 例——schema 与 id 唯一、每条 `script/target/find` 必须仍在仓库里（改判据文本即测红，逼同步更新）、负对照至少 2 条、测试台两处根修的存在性锁。
-> - **双副本验证**：迭代副本 12/12 ok；另建**全新副本**（含独立基线）复跑仍 12/12 ok（`ran=12 bad=0`），排除「只在被改过的副本上成立」。
-> - **文档**：`docs/agent/gates.md` 新增「判据变异测试台（X-3）」节（可直接粘贴的建副本命令 + 12 条规格表 + 覆盖率口径）。
-> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1376.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1376_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_mutation_specs.py。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -874,7 +874,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1439），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1440），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
