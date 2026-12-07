@@ -10,12 +10,7 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-- **W1431 批次命名 v2 P3 迁移（产物层）**
-  - 已完成：占号 W1431 · 违规面实测 175 件（174 件 3 位号 + 1 件大小写/位置）· 活引用已定位（icon_fields / j1_name_audit / scan_targets / stats / patch_ratio / scripts README）
-  - 当前步骤：写续接面 → 台账认领 → preflight
-  - 下一步：git mv 175 件 → 同步活引用 → 生成器清单名改 `_w####_cascade_files.txt`（单源 helper）→ 判据/测试/门禁
-  - 判据：`check_batch_naming.py --full` artifacts 违规 175→0 · `verify_delivery.py --scope full` 核心全过 · pytest 全过
-  - 关键文件：scripts/batch_cascade.py、scripts/chain_sync.py、scripts/utils/gate_common.py、scripts/check_icon_fields.py、scripts/stats.py、scripts/output/_w0949_icon_field_allowlist.json
+（无——W1431 已于 2026-12-07 提交 `44c9a3198` 并收官回填；批次命名 v2 P0-P3 全部落地，全仓命名违规 0）
 ## 一之二、挂起交付（下一批首笔提交带走）
 
 > 用户 2026-11-27 裁决：不单独占一次推送，并入**下一批 W 批次的首笔提交**。
