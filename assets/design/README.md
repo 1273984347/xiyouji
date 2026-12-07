@@ -206,7 +206,7 @@ assets/design/
 │   ├── INDEX.md
 │   └── README.md
 ├── process/                   过程留痕
-│   ├── RECEIPT-W855.md
+│   ├── w0855-receipt.md
 │   ├── INDEX.md
 │   └── README.md
 ├── screenshots/               派生证据截图（源在 tools/）

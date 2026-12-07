@@ -1,3 +1,18 @@
+### W1430（2026-12-07）：批次命名 v2 P2 迁移批
+
+**本批要点**（W1430 批次命名 v2 P2 迁移批）：
+
+> **来源**：W1428 裁决的分批迁移 P2（docs / assets / site），用户 2026-12-07 批准 24 条映射。
+> - **迁移面（24 件）**：docs 19（执行前计划 W1040/1042/1043/1045/1046/1047/1049/1051/1069、W761、W1264/W1265/W1266×2/W1273/W1274、W1137、W728、W1045 报告）＋ assets 4（RECEIPT + 三张 plate 预览）＋ site 1（hero 预览）。统一 `w####-` 前缀、全小写，文件名内的日期移入文档头部（逐件复核头部确有日期）。
+> - **引用面**：`docs/INDEX.md`、`docs/11-方案报告/README.md`、`docs/superpowers/plans/INDEX.md` 与三处生成索引；`lint_links` 实测 25,306 链接 0 broken。
+> - **刻意不改**：`CHANGELOG.md` 历史段、`archive/**`、历史批 `scripts/output/_w*_spec.json` 与 `_cascade_files_W*.txt`（时点快照；三条清单曾被抓到改动后已 `git checkout` 还原）。
+> - **判据复核**：`check_batch_naming.py --full` 的 docs 19→0、assets 5→0（site 1 计入 assets），全仓 199→175（余量全在 P3 产物层）。
+> - **门禁面**：第 48 门禁把 9 个改名后的计划件判为「新增·全项符合」；第 6 门禁 0 broken。
+> - **本批自伤与根修（release_prep）**：spec 预检把 W728 判「未登记」——`load_registry` 只读两本归档正册，拆册（`CHANGELOG-ARCHIVE-tier2-W673-W813.md` 等）不在读取面，与 W1145 第 31 槽 C4 的归档分册缺陷同型。根修＝归档路径改 glob `CHANGELOG-ARCHIVE*.md`，补 1 例分册登记单测。
+
+> - **文件**：docs/INDEX.md、docs/11-方案报告/README.md、docs/superpowers/plans/INDEX.md、scripts/check_batch_naming.py、scripts/release_prep.py、tests/unit/test_release_prep.py、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1430_spec.json
+
+
 ### W1429（2026-12-07）：批次命名 v2 P1 迁移批
 
 **本批要点**（W1429 批次命名 v2 P1 迁移批）：
@@ -842,19 +857,6 @@
 > - **文件**：`scripts/check_chart_values.js`、`scripts/verify_delivery.py`、`.github/workflows/release.yml`、`tests/unit/test_w1367_gate_resilience.py`、`docs/00-导读/W批次编号对账表.md`（W1367 认领行）、`scripts/output/_w1367_spec.json`。
 
 
-### W1366（2026-11-29）：pre-push hook 批次号提取与「本批已推笔数」判据绑定修复
-
-**本批要点**（W1366 pre-push hook 批次号提取与「本批已推笔数」判据绑定修复批）：
-
-> - **根因（三层·可复算取证）**：① `.githooks/pre-push` 用 `grep -oE "W[0-9]{4}"` 提取批次号，**只认大写 W**，而仓内提交标题的批次号主体是**小写** `w####`（`fix(w1365): …`）⇒ 提取恒为空；② `_batch_pushed_count` 的匹配是 `batch in ln`（**大小写敏感子串**）⇒ 即便显式传大写 `W1363` 也只误匹配到 1 笔（该批实际 6 笔）；③ batch 为空时短路 ⇒ n=0 ⇒ 判据**恒静默恒绿**（声明≠落地·铁律 E1）。
-> - **取证（改前·可复算）**：`W1363`→n=1（不告警·阈值 n≥2）；`w1363`→n=6（告警）；`''`→n=0（静默 PASS）。Git Bash 实跑：旧写法在真实 HEAD 标题 `fix(w1365): …` 上提取为空，新写法得 `W1365`。
-> - **修法（三处对齐）**：① hook 提取改 `grep -oiE "w[0-9]{4}" | tr "[:lower:]" "[:upper:]"`（大小写不敏感 + 规范大写）；② `ci_sim.py` 抽纯函数 `_extract_batch` 与 `_count_batch_subjects`（匹配改大小写不敏感），`_batch_pushed_count` 支持**注入标题列表**（单测不依赖会滚动的 `git log -n 40` 窗口）；③ 批次号解析不出时**判红**（fail closed·不静默当 0），batch 传空时用 HEAD 标题兜底提取、显式值优先。
-> - **守卫（教训转机器判据）**：新增 `tests/unit/test_ci_sim_batch_binding.py` **10 项单测**——提取四形态、匹配大小写不敏感、空 batch 判红、HEAD 兜底提取、注入式计数，以及「hook 提取命令必须带 `-i`」的**可执行行**断言。
-> - **过程实测踩坑**：守卫断言若做**全文匹配**，注释里为教学保留的旧写法会被误判为残留 ⇒ 断言只认**可执行行**（既有口径）——首轮单测因此 1 红 9 绿，修正后 10 绿。
-> - **验证**：改后 `W1363`→n=6（触发告警）、`w1363`→n=6、空 batch→兜底 `W1365` n=3；Git Bash 四种 subject 实跑通过；`pre_push_gate.py` 真全量绿。
-> - **文件**：`.githooks/pre-push`、`scripts/ci_sim.py`、`tests/unit/test_ci_sim_batch_binding.py`、`docs/00-导读/W批次编号对账表.md`（W1366 认领行 + 收官回填）、`scripts/output/_w1366_spec.json`。
-
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -862,7 +864,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1429），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1430），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

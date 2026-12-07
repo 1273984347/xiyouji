@@ -1,3 +1,31 @@
+## W1430 批次命名 v2 P2 迁移批（2026-12-07）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1430 | 级联/索引/统计/探针再产 |
+| archive/docs/（6 件） | W1430 | 台账超窗按工具迁出 W1370-W1371 |
+| assets/design/（2 件） | W1430 | 旧名（git mv 迁出） |
+| assets/promo/（7 件） | W1430 | 旧名（git mv 迁出） |
+| docs/（1 件） | W1430 | 文档索引链接同步新名 |
+| docs/00-导读/（2 件） | W1430 | 认领与收官行 |
+| docs/11-方案报告/（38 件） | W1430 | 旧名（git mv 迁出） |
+| docs/superpowers/（3 件） | W1430 | 旧名（git mv 迁出） |
+| scripts/（4 件） | W1430 | 入口索引再生 |
+| scripts/output/（14 件） | W1430 | 入口索引再生 |
+| site/（3 件） | W1430 | 级联/索引/统计/探针再产 |
+| site/data/（3 件） | W1430 | 搜索索引再生 |
+| site/static/（3 件） | W1430 | 旧名（git mv 迁出） |
+| tests/e2e/（1 件） | W1430 | 级联/索引/统计/探针再产 |
+| tests/unit/（3 件） | W1430 | 1 例锁分册登记 |
+| TODOS.md | W1430 | 续接面与级联 |
+| HANDOVER.md | W1430 | 续接面与级联 |
+| AGENTS.md | W1430 | 级联/索引/统计/探针再产 |
+| CHANGELOG.md | W1430 | 级联/索引/统计/探针再产 |
+| CITATION.cff | W1430 | 级联/索引/统计/探针再产 |
+| README.md | W1430 | 级联/索引/统计/探针再产 |
+| STRUCTURE.md | W1430 | 级联/索引/统计/探针再产 |
+| pytest.ini | W1430 | 级联/索引/统计/探针再产 |
+
 ## W1429 批次命名 v2 P1 迁移批（2026-12-07）
 
 | 文件 | W | 说明 |
@@ -1054,26 +1082,5 @@
 | STRUCTURE.md | W1367 | 版本脚注滚动（cascade 写入） |
 | CITATION.cff | W1367 | 版本滚动（cascade 写入） |
 | pytest.ini | W1367 | pytest collected 计数实体化刷新（stats 实算） |
-
-## W1366 pre-push hook 批次号提取与「本批已推笔数」判据绑定修复（2026-11-29）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .githooks/（1 件） | W1366 | pre-push 闸门批次号提取改大小写不敏感 + 规范大写（W1366 根修） |
-| .github/workflows/（1 件） | W1366 | 版本滚动（cascade 写入） |
-| archive/docs/（6 件） | W1366 | 对账表段迁移归档（收官链尾） |
-| docs/00-导读/（2 件） | W1366 | 本批认领行（W1366）+ 收官状态回填 |
-| scripts/（2 件） | W1366 | 「本批已推笔数」判据：抽纯函数 + 匹配大小写不敏感 + 空 batch 判红（ |
-| scripts/output/（14 件） | W1366 | 本批 file-index 段（cascade 写入） |
-| site/（3 件） | W1366 | 页脚批次版本行滚动（cascade 写入） |
-| site/data/（2 件） | W1366 | 页脚批次版本行滚动（cascade 写入） |
-| tests/unit/（3 件） | W1366 | 批次号绑定守卫单测（10 项·含注入式计数与 fail-closed 负样本） |
-| CHANGELOG.md | W1366 | pre-push hook 批次号提取与判据绑定修复批 |
-| HANDOVER.md | W1366 | 里程碑块（cascade 写入） |
-| AGENTS.md | W1366 | 版本脚注滚动（cascade 写入） |
-| README.md | W1366 | 版本脚注滚动（cascade 写入） |
-| STRUCTURE.md | W1366 | 版本脚注滚动（cascade 写入） |
-| CITATION.cff | W1366 | 版本滚动（cascade 写入） |
-| pytest.ini | W1366 | pytest collected 计数实体化刷新（1997→2007·stats 实算） |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

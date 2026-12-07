@@ -15,6 +15,7 @@
 """
 import argparse
 import datetime
+import glob
 import json
 import os
 import re
@@ -24,8 +25,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY_FILES = [
     "CHANGELOG.md",
-    os.path.join("archive", "docs", "CHANGELOG-ARCHIVE.md"),
-    os.path.join("archive", "docs", "CHANGELOG-ARCHIVE-tier2.md"),
+    # W1430 根修（与 W1145 第 31 槽 C4 同型）：归档按 W 段拆册后，只读单一
+    # `CHANGELOG-ARCHIVE-tier2.md` 会让分册里的批次（如 W728）被判「未登记」。
+    os.path.join("archive", "docs", "CHANGELOG-ARCHIVE*.md"),
     os.path.join("docs", "00-导读", "W批次编号对账表.md"),
 ]
 REQUIRED_FIELDS = ("batch", "date", "title", "desc", "head_entry", "head_sentence",
@@ -105,14 +107,15 @@ def run_git(*args, cwd=None):
 
 
 def load_registry(root):
-    """已登记 W 号集合：CHANGELOG 现役 + 两归档 + 对账表（C4 同源四件）。"""
+    """已登记 W 号集合：CHANGELOG 现役 + 归档（含分册 glob）+ 对账表（C4 同源四件）。"""
     reg = set()
     for rel in REGISTRY_FILES:
-        try:
-            text = open(os.path.join(root, rel), encoding="utf-8", errors="replace").read()
-        except OSError:
-            continue
-        reg.update(int(x) for x in re.findall(r"[Ww](\d{3,4})", text))
+        for path in sorted(glob.glob(os.path.join(root, rel))):
+            try:
+                text = open(path, encoding="utf-8", errors="replace").read()
+            except OSError:
+                continue
+            reg.update(int(x) for x in re.findall(r"[Ww](\d{3,4})", text))
     return reg
 
 

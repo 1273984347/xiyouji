@@ -262,7 +262,7 @@ def self_test() -> int:
         ("scripts/w1327_related_links.py", 0),
         ("scripts/w1327-related-links.py", 1),            # N3 分隔符
         ("assets/promo/plate-set/w1013-plate-preview.png", 0),
-        ("assets/promo/plate-set/preview-w1013-sheet.png", 1),  # N3
+        ("assets/promo/plate-set/preview-w9999-sheet.png", 1),  # N3（合成路径）
         ("archive/docs/CHANGELOG-ARCHIVE-tier2-W400-W559.md", 0),  # 归档豁免
         ("README.md", 0),
     ]

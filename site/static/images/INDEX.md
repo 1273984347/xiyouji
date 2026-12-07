@@ -93,7 +93,6 @@
 - `hero-line-08-jade-vase.webp`
 - `hero-line-09-somersault-cloud-dark.webp`
 - `hero-line-09-somersault-cloud.webp`
-- `hero-set-w932-preview.webp`
 - `ink-mountains-hero.webp`
 - `ink-mountains-night.webp`
 - `ink-mountains-path.webp`
@@ -472,6 +471,7 @@
 - `viz-dark-02-heatmap.webp`
 - `viz-dark-03-radar.webp`
 - `viz-dark-04-timeline.webp`
+- `w0932-hero-set-preview.webp`
 
 ---
 

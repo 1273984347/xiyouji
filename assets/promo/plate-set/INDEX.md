@@ -289,10 +289,10 @@
 - `preview-contact-sheet.webp`
 - `preview-site-sheet.png`
 - `preview-site-sheet.webp`
-- `preview-w1013-sheet.png`
-- `preview-w1018-sheet.png`
-- `preview-w1043-sheet.png`
 - `preview-zoom-final.png`
+- `w1013-preview-sheet.png`
+- `w1018-preview-sheet.png`
+- `w1043-preview-sheet.png`
 
 ---
 

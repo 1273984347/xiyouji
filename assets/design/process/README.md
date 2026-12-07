@@ -9,7 +9,7 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| `RECEIPT-W855.md` | W856 批跨会话回执：W855 落库核验、preflight 取号结论、touches 预判、并行协作三条纪律 |
+| `w0855-receipt.md` | W856 批跨会话回执：W855 落库核验、preflight 取号结论、touches 预判、并行协作三条纪律 |
 
 ## 维护约定
 

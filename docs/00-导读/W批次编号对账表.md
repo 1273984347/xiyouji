@@ -177,8 +177,6 @@
 
 
 
-| W1370 | S-2 去掉 subprocess.run 全局猴补丁（显式 ctx.run）+ S-1 前提订正（段数去硬编码） | 307728f07 | W1370 | **已收官**（307728f07） | 主会话 2026-12-01（W1370） | scripts/verify_delivery.py |
-| W1371 | batch_closeout 的 add 步加「路径截断」fail-closed 守卫 | 8d4e15ac3 | W1371 | **已收官**（8d4e15ac3） | 主会话 2026-12-01（W1371） | scripts/batch_closeout.py |
 | W1372 | 备件批 3 落地（变异测试台 / 提交前风险预判）+ 7 例单测 | a6358dcb1 | W1372 | **已收官**（a6358dcb1） | 主会话 2026-12-01（W1372） | scripts/mutation_lab.py · scripts/risk_precheck.py · scripts/output/mutation-specs.json · tests/unit/test_mutation_lab.py · tests/unit/test_risk_precheck.py |
 | W1373 | S-4 方案 B：生成 scripts/ENTRY-MAP.md 入口分类索引（+ build_entry_map 抽 collect_entries/修 ROOT 层数） + Backlog 对账清偿（52 批点名） | df12cd0da | W1373 | **已收官**（df12cd0da·Backlog 对账已执行·S-4 方案 B 入口分类索引落地·W1320 行形态补正） | 主会话 2026-12-01（W1373） | scripts/ tests/unit |
 | W1374 | 入口索引挂载为门禁（gen_entry_map --check 挂第 45 槽旁·无编号段） | 33f871aff | W1374 | **已收官**（33f871aff·入口索引无编号严格段·挂载首跑即自证有效） | 主会话 2026-12-01（W1374） | scripts/ docs/ tests/unit |
@@ -237,3 +235,4 @@
 | W1427 | 交接三层判据人机双轨（§3.1.1 判据表 + 六条命令）+ 台账版段 42 行回填与占位判据 | dbab605e9 | W1427 | **已收官**（dbab605e9·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | docs/00-导读/文档规范.md · docs/00-导读/遗留总账.md · docs/00-导读/W批次编号对账表.md · scripts/preflight_check.py · CHANGELOG.md · scripts/output/file-index.md | 本会话（W1427）·三问：①批内闭环（判据传参崩溃→自读原文 fail-closed；品牌守卫拦自身合法编辑→改计数制；E-199 函数消失→指纹转为「定位」职责而非死代码；台账行多写一格→修正）②防复发：§3.1.1 六条命令可粘贴自核；台账版段占位判据；品牌基线按文件计数（合法编辑不误判）③决策见 CHANGELOG W1427 段与 文档规范 §3.1.1 | docs/00-导读/文档规范.md · docs/00-导读/W批次编号对账表.md · scripts/preflight_check.py · scripts/check_no_brand_refs.py |
 | W1428 | 批次命名 v2 规范 P0：4 位小写 w + 按族位置固定 + 增量判据脚本（只报不拦） | 9ced4f9fa | W1428 | **已收官**（9ced4f9fa·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1428） | docs/00-导读/文档规范.md · docs/00-导读/项目说明.md · TODOS.md · HANDOVER.md · CHANGELOG.md · scripts/check_batch_naming.py · tests/unit/test_w1428_batch_naming.py |
 | W1429 | 批次命名 v2 P1 迁移：tests 族 3 件补 4 位零填充（test_w266 / test_w851 两件） | ca074e55a | W1429 | **已收官**（ca074e55a·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1429） | tests/e2e/test_w0266_e2e_extended.js · tests/unit/test_w0851_j1_name_audit.py · tests/unit/test_w0851_visual_regression_probe.py · .github/workflows/ci.yml · .github/workflows/README.md · scripts/check_batch_naming.py · TODOS.md · HANDOVER.md · CHANGELOG.md |
+| W1430 | 批次命名 v2 P2 迁移：docs 19 + assets 4 + site 1 统一 w 前缀并去日期 | —（待回填） | —（待回填） | 在途（认领·未收官） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1430） | docs/11-方案报告 · assets/design · assets/promo/plate-set · site/static/images · TODOS.md · HANDOVER.md · CHANGELOG.md |

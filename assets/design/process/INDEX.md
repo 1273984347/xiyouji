@@ -14,7 +14,7 @@
 
 ### Markdown 文档
 
-- `RECEIPT-W855.md`
+- `w0855-receipt.md`
 
 ---
 

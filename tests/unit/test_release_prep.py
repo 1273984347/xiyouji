@@ -38,6 +38,20 @@ def test_w_form_matches_four_digit_batches():
     assert hits == ["W0731", "w1234"]
 
 
+def test_registry_reads_split_archive_volumes(tmp_path):
+    """W1430 根修（与 W1145 同型）：归档按 W 段拆册后，分册里的批次号也须算已登记。"""
+    (tmp_path / "CHANGELOG.md").write_text("### W1430 现役段\n", encoding="utf-8")
+    docs = tmp_path / "docs" / "00-导读"
+    docs.mkdir(parents=True)
+    (docs / "W批次编号对账表.md").write_text("| W1429 | x |\n", encoding="utf-8")
+    arch = tmp_path / "archive" / "docs"
+    arch.mkdir(parents=True)
+    (arch / "CHANGELOG-ARCHIVE.md").write_text("### W400 段\n", encoding="utf-8")
+    (arch / "CHANGELOG-ARCHIVE-tier2-W673-W813.md").write_text("### W728 分册段\n", encoding="utf-8")
+    reg = release_prep.load_registry(str(tmp_path))
+    assert {400, 728, 1429, 1430} <= reg
+
+
 def test_find_unregistered_reports_only_unknown():
     text = "本批 W736 引用 W735 与 W268 的既有段"
     unreg = release_prep.find_unregistered(text, registry={736, 735})
