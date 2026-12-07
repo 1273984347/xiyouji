@@ -1,3 +1,18 @@
+### W1436（2026-12-08）：3D 页判据加固与 CI 提速批
+
+**本批要点**（W1436 3D 页判据加固与 CI 提速批）：
+
+> **来源**：用户 2026-12-08 令「都做了，并优化 CI 时间效率」——承接 W1435 复盘的三项加固建议。
+> - **加固一（规模上限·双页）**：`tests/unit/test_w1436_rel3d_scale_cap.py` 钉 nodes ≤ 33 / links ≤ 48（现状 22/32 的 1.5 倍），**zh + EN 双页同判**；计数口径改为「id 紧跟 name / source 紧跟 target」结构判据，跨多行展开与单行紧凑两种数据格式。
+> - **加固二（首帧埋点进报告）**：双页加 `rel3d-init-start` / `rel3d-init-built` / `rel3d-first-frame` 三 mark 与 `window.__rel3dPerf`；第 43 槽 `probeInPage` 回读、`projectPage` 投影落盘 `chart-values-report.json`（自测 T14 锁字段），摘要行打印实测读数（本机：zh init=71ms/firstFrame=123ms · EN 65/122ms）。仅观测不判红。
+> - **加固三（预算维持）**：Lighthouse 3D 页 TBT 预算保持 900ms 不放宽。
+> - **CI 提速**：`check_screenshot_scope.py` 新增静态 JS 引用页收窄——W1435 实证仅 `label-contrast.js` 变更就触发全量（Chart render gates 523s + batch screenshots 320s），而该脚本仅约 106/875 页引用。三条保守回退：引用页 0 / 他处 JS 出现该脚本名 / 引用页 > **160**（按 gates 0.60s + batch 3.44s 的成本对拍，平衡点 ≈209，取 160 留边距）。
+> - **对抗审查回批（W1400 触发·本批派发）**：H1 报告投影漏 `rel3dPerf`（声明≠落地）→ 补投影 + T14 自测；H2 定向截图 zh/en 同名页落盘互相覆盖 → `batch_screenshots.js` 同名时加目录前缀消歧（非同名页文件名不变）；H3 EN 页仍是被 W1435 漏掉的旧实现（逐节点几何 + 单体 init）→ 本批同步 W1435 修法并纳入双页判据；M2 收窄阈值 60% 过宽 → 改 160 成本对拍；M3 loaders 扫描误把 `site/data/*.js` 文档提及与 `site/js/` 自引用当加载器 → 排除数据件与全前缀自引用；M4 only 清单重复与 `_template/_shell` → 去重并排除。
+> - **验证**：`check_screenshot_scope.py --self-test` 全过（新增 5 例）；`check_chart_values.js --self-test` **14/14**；pytest `test_w1435 + test_w1436` **11 passed**；第 43 槽 228 页 **0 FAIL** 且双页均打印首帧读数；报告 JSON 实测含 `rel3dPerf`；CSP 重算零漂移。
+> - **预期收益**：静态 JS 类批次的截图审查由全量（约 1000s）降为定向（分钟级）；全量触发条件（workflow/审查脚本/站点页变更）不变。
+> - **文件**：site/data/character-relationship-3d.html、site/en/character-relationship-3d.html、tests/unit/test_w1436_rel3d_scale_cap.py、scripts/check_chart_values.js、scripts/check_screenshot_scope.py、scripts/batch_screenshots.js、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1436_spec.json
+
+
 ### W1435（2026-12-08）：3D 页 TBT 稳定化批
 
 **本批要点**（W1435 3D 页 TBT 稳定化批）：
@@ -855,18 +870,6 @@
 > - **验证**：`tests/unit/test_gen_entry_map.py` 4 例（优先级链含 Makefile tab 行 / 强弱分流不洗白 / 确定性 + `--check` 判过期 / 两道守卫 fail-closed）；`--check` 幂等通过；第 42 槽 0 FAIL；第 45 槽刷新后 0 FAIL（scripts/INDEX.md 260 件）。
 > - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/INDEX.md、scripts/build_entry_map.py、scripts/gen_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1373.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1373_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_gen_entry_map.py。
 
-### W1372（2026-12-01）：备件批 3：变异测试台与风险预判落地
-
-**本批要点**（W1372 备件批 3 落地批）：
-
-> **来源**：备件包批 3——把「判据变异测试台」与「提交前风险预判」两件只读工具落到仓库，并补齐第 42 槽测试面。
-> - **变异测试台（A-6）**：`--apply` 在副本注入缺陷 → 跑门禁 → 无论成败 `finally` 还原原文件；主工作树与其祖先一律拒绝；`target` 越界拒绝。规格文件改为入库路径 `scripts/output/mutation-specs.json`（当前 2 条示例，标注 `_status: unverified`，`covered` 不可当真实覆盖率）。
-> - **落地时抓到一处真缺陷**：`ROOT` 原用固定层数推导，备件包内是 3 层、落到 `scripts/` 是 1 层 ⇒ 落地后 `--coverage` 报 `gates=0`。改为向上搜索 `pytest.ini`/`.git` 定位仓库根，两个位置均得 `gates=113`。
-> - **风险预判（C-1）**：规则表驱动（RK-1…RK-6），按路径形态提示「大概率踩哪几个槽 + 建议先跑哪条判据」；**只提示不阻断**（缺省退出码恒 0，`--strict` 才有 HIGH 时返回 1）；RK-1b 按 docs 正文计数形态升 HIGH；RK-5 为成对规则（docs 改动同时带 CHANGELOG 则不命中）。
-> - **测试**：新增 `test_mutation_lab.py`（3 例：仓库根解析 / 主树拒绝 / 注入后还原）与 `test_risk_precheck.py`（4 例：RK-3 命中不阻断 / strict 返回 1 / RK-5 成对抑制 / JSON 结构），合计 7 例通过。
-> - **第 42 槽**：两工具均由测试面覆盖，0 FAIL（未新增豁免行）。
-> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/INDEX.md、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1372.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1372_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/risk_precheck.py、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_mutation_lab.py、tests/unit/test_risk_precheck.py。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -874,7 +877,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1435），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1436），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

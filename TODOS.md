@@ -10,7 +10,12 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-（无——W1435 已于 2026-12-08 提交 `7a0e37dbb` 并收官；3D 页 TBT 修法已本地验证，待推送后由 Lighthouse 复核）
+- **W1436 3D 页性能判据加固 + CI 时间效率优化**
+  - 已完成：W1436 占号；W1435 已闭环（Lighthouse TBT 0ms 转绿）
+  - 当前步骤：写续接面 + 台账认领 → preflight → 取证（CI 各作业耗时）→ 落地三项加固（节点/边上限判据、首帧 performance.mark 埋点与报告、900ms 预算维持）+ CI 提速
+  - 下一步：全量门禁 → 提交 → 推送后对比 CI 耗时基线
+  - 判据：新增判据全绿；`gh run view <id> --json jobs` 计算的 CI 墙钟较基线下降；Lighthouse TBT 仍 ≤900ms
+  - 关键文件：site/data/character-relationship-3d.html · tests/unit/test_w1435_rel3d_chunking.py · scripts/check_rel3d_perf.js · .github/workflows/*.yml · TODOS.md · HANDOVER.md
 ## 一之二、挂起交付（下一批首笔提交带走）
 
 > 用户 2026-11-27 裁决：不单独占一次推送，并入**下一批 W 批次的首笔提交**。

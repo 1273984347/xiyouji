@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8VoTjnyz75bDHaEeF39NJjL0ycbaU2rlBKuYiMBoIVM=' 'sha256-N3ASWYloajELOw/nhG2ybAGcMmf+Uo3NViKmkhdX2Vg=' 'sha256-s+sz7bbgl2AG0nrX+GmUnxMkN04f1u+4Lb7t8k2LJyo=' 'sha256-6jQV/Um6LwB/I2Wq1wO/MwgK17tuz453RE00TtIYgIo=' 'sha256-/rC/RZjK1Pi99poVd0g7Tf717Mt63D4gA+N3nkizTow=' 'sha256-nVTDew7P5hWk/Naiwxwqtoot9Zsu5DzDJEMC1ypqr8M='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://1273984347.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zp4sPMXnM6piLzq8nPfJ197rpeO3VdvO30/FgDhe+wU=' 'sha256-N3ASWYloajELOw/nhG2ybAGcMmf+Uo3NViKmkhdX2Vg=' 'sha256-s+sz7bbgl2AG0nrX+GmUnxMkN04f1u+4Lb7t8k2LJyo=' 'sha256-6jQV/Um6LwB/I2Wq1wO/MwgK17tuz453RE00TtIYgIo=' 'sha256-/rC/RZjK1Pi99poVd0g7Tf717Mt63D4gA+N3nkizTow=' 'sha256-nVTDew7P5hWk/Naiwxwqtoot9Zsu5DzDJEMC1ypqr8M='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://1273984347.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#FAF7F0">
     <title>Character Relations 3D Network · Journey to the West Explained</title>
@@ -398,11 +398,16 @@ svg text.dark-halo { stroke: rgba(20,20,30,0.85); }
     let velocity = [];
     let _tmpV3 = null; // W674 WP-3.10: shared temp vector inside loops (originally new-ed O(n^2) times per frame) - lazily created in init3D (three.r128 is deferred, THREE undefined at top level; regression caught by W674 e2e)
     let selectedNode = null;
+    let _rel3dBuiltMs = 0;   // W1436: scene build duration (first-frame instrumentation)
+    let _rel3dPerfT0 = 0;    // W1436: init start timestamp (module scope - animate lives outside init3D)
 
     function init3D() {
         const container = document.getElementById("three-container");
         const w = container.clientWidth;
         const h = container.clientHeight;
+        // W1436: first-frame instrumentation (gate 43 report reads window.__rel3dPerf; observation only)
+        _rel3dPerfT0 = (window.performance && performance.now) ? performance.now() : Date.now();
+        try { performance.mark("rel3d-init-start"); } catch (e) {}
 
         // 场景
         scene = new THREE.Scene();
@@ -469,71 +474,67 @@ svg text.dark-halo { stroke: rgba(20,20,30,0.85); }
             velocity.push(new THREE.Vector3(0, 0, 0));
         });
 
-        // 创建节点
-        EMBEDDED_DATA.nodes.forEach((node, i) => {
+        // Create nodes (W1436: shared unit geometries + per-faction materials + chunked build)
+        // Old: 22x new SphereGeometry(radius,32,32)/RingGeometry + per-node materials.
+        // Under Lighthouse 4x CPU throttle the whole init became one long task (TBT > budget).
+        const sphereGeo = new THREE.SphereGeometry(1, 32, 32);
+        const ringGeoUnit = new THREE.RingGeometry(1.4, 1.6, 32);
+        const sphereMats = GROUP_COLORS.map(function (c) {
+            return new THREE.MeshPhongMaterial({ color: c, shininess: 80, specular: 0x444444 });
+        });
+        const ringMats = GROUP_COLORS.map(function (c) {
+            return new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.4, side: THREE.DoubleSide });
+        });
+        function buildNode(node, i) {
             const radius = 4 + node.importance * 0.8;
-            const geo = new THREE.SphereGeometry(radius, 32, 32);
-            const mat = new THREE.MeshPhongMaterial({
-                color: GROUP_COLORS[node.group],
-                shininess: 80,
-                specular: 0x444444
-            });
-            const mesh = new THREE.Mesh(geo, mat);
+            const mesh = new THREE.Mesh(sphereGeo, sphereMats[node.group]);
+            mesh.scale.setScalar(radius);
             mesh.position.copy(nodePositions[i]);
             mesh.userData = { nodeIndex: i, node: node };
             scene.add(mesh);
             nodeMeshes.push(mesh);
 
-            // 节点光环（外圈）
-            const ringGeo = new THREE.RingGeometry(radius * 1.4, radius * 1.6, 32);
-            const ringMat = new THREE.MeshBasicMaterial({
-                color: GROUP_COLORS[node.group],
-                transparent: true,
-                opacity: 0.4,
-                side: THREE.DoubleSide
-            });
-            const ring = new THREE.Mesh(ringGeo, ringMat);
+            // node halo (outer ring)
+            const ring = new THREE.Mesh(ringGeoUnit, ringMats[node.group]);
+            ring.scale.setScalar(radius);
             ring.position.copy(nodePositions[i]);
             ring.lookAt(camera.position);
             mesh.userData.ring = ring;
             scene.add(ring);
 
-            // 文字标签（精灵）
+            // text label (sprite)
             const sprite = createTextSprite(node.name);
             sprite.position.copy(nodePositions[i]);
             sprite.position.y += radius + 8;
             mesh.userData.label = sprite;
             scene.add(sprite);
-        });
+        }
 
-        // 创建边
-        const lineMat = new THREE.LineBasicMaterial({
-            color: 0xaab8c8,
-            transparent: true,
-            opacity: 0.4
-        });
-        EMBEDDED_DATA.links.forEach(link => {
-            const geo = new THREE.BufferGeometry();
-            const positions = new Float32Array(6);
-            geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-            const line = new THREE.Line(geo, lineMat);
-            scene.add(line);
-            linkLines.push({ line: line, source: link.source, target: link.target, type: link.type });
-        });
+        // Create edges
+        function buildEdges() {
+            const lineMat = new THREE.LineBasicMaterial({
+                color: 0xaab8c8,
+                transparent: true,
+                opacity: 0.4
+            });
+            EMBEDDED_DATA.links.forEach(link => {
+                const geo = new THREE.BufferGeometry();
+                const positions = new Float32Array(6);
+                geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+                const line = new THREE.Line(geo, lineMat);
+                scene.add(line);
+                linkLines.push({ line: line, source: link.source, target: link.target, type: link.type });
+            });
+        }
 
         // Raycaster
         raycaster = new THREE.Raycaster();
         mouse = new THREE.Vector2();
 
-        // 鼠标事件：node = 3D 球体图元（hover 出 tooltip·click 出详情面板）
-        container.addEventListener("click", onNodeClick);
-        container.addEventListener("mousemove", onNodeHover);
-        container.addEventListener("mouseleave", function () { hideNodeTooltip(); });
-
-        // 窗口调整
+        // Window resize
         window.addEventListener("resize", onWindowResize);
 
-        // 关闭按钮
+        // Close button
         document.getElementById("infoClose").addEventListener("click", function() {
             document.getElementById("infoPanel").style.display = "none";
             if (selectedNode) {
@@ -542,7 +543,36 @@ svg text.dark-halo { stroke: rgba(20,20,30,0.85); }
             }
         });
 
-        animate();
+        function bindNodeEvents() {
+            // Node interactions: node = 3D sphere mesh (hover -> tooltip, click -> info panel)
+            container.addEventListener("click", onNodeClick);
+            container.addEventListener("mousemove", onNodeHover);
+            container.addEventListener("mouseleave", function () { hideNodeTooltip(); });
+        }
+
+        // W1436: chunked build (6 nodes per batch, yield between batches) so no single long task
+        (async function buildScene() {
+            const BATCH = 6;
+            const n = EMBEDDED_DATA.nodes.length;
+            const nextFrame = function () {
+                return new Promise(function (resolve) {
+                    if (window.requestAnimationFrame) requestAnimationFrame(resolve);
+                    else setTimeout(resolve, 0);
+                });
+            };
+            for (let start = 0; start < n; start += BATCH) {
+                const end = Math.min(start + BATCH, n);
+                for (let i = start; i < end; i++) buildNode(EMBEDDED_DATA.nodes[i], i);
+                if (end < n) await nextFrame();
+            }
+            await nextFrame();
+            buildEdges();
+            bindNodeEvents();
+            _rel3dBuiltMs = ((window.performance && performance.now) ? performance.now() : Date.now()) - _rel3dPerfT0;
+            try { performance.mark("rel3d-init-built"); } catch (e) {}
+            await nextFrame();
+            animate();
+        })();
     }
 
     // 文字精灵
@@ -659,6 +689,12 @@ svg text.dark-halo { stroke: rgba(20,20,30,0.85); }
                 selectedNode.material.emissive.setHex(0x000000);
             }
             selectedNode = mesh;
+            // W1436: sphere materials are shared per faction -> clone before emissive highlight,
+            // otherwise every node of the same faction lights up.
+            if (!mesh.userData.ownMat) {
+                mesh.material = mesh.material.clone();
+                mesh.userData.ownMat = true;
+            }
             mesh.material.emissive.setHex(0x442200);
 
             // 显示信息面板
@@ -786,13 +822,27 @@ svg text.dark-halo { stroke: rgba(20,20,30,0.85); }
 
     function animate() {
         requestAnimationFrame(animate);
-        if (document.hidden) return;  // 性能：标签页隐藏时跳过物理与渲染
+        if (document.hidden) return;  // performance: skip physics/render when tab hidden
         applyForces();
-        // 节点缓慢自转
+        // Slow node spin
         nodeMeshes.forEach(mesh => {
             mesh.rotation.y += 0.005;
         });
         renderer.render(scene, camera);
+        // W1436: expose build/first-frame timings once (gate 43 report reads them; observation only)
+        if (!window.__rel3dPerf) {
+            const _now = (window.performance && performance.now) ? performance.now() : Date.now();
+            try {
+                performance.mark("rel3d-first-frame");
+                performance.measure("rel3d-init", "rel3d-init-start", "rel3d-first-frame");
+            } catch (e) {}
+            window.__rel3dPerf = {
+                nodes: EMBEDDED_DATA.nodes.length,
+                links: EMBEDDED_DATA.links.length,
+                initMs: Math.round(_rel3dBuiltMs),
+                firstFrameMs: Math.round(_now - _rel3dPerfT0)
+            };
+        }
     }
 
     // ============= 主流程 =============

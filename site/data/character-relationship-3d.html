@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZRd4iWlMf9fPqcJA9ZwLBHdc4d6J08xeAIIgte4WDQg='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://1273984347.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1Tge705OYWncDKtbyik4Hr3gJo30ZfAVAj/rK/P34sU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://1273984347.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#FAF7F0">
     <title>人物关系 3D 网络图：妖界6节点零从属零师徒 · 详解西游记</title>
@@ -1403,11 +1403,16 @@ svg text.dark-halo { stroke: rgba(20,20,30,0.85); }
     let velocity = [];
         let _tmpV3 = null; // W674 WP-3.10：循环内共享临时向量（原每帧 new O(n²) 次）——init3D 内惰性创建（three.r128 为 defer，顶层语句时 THREE 未定义，W674 e2e 实证回归）
     let selectedNode = null;
+    let _rel3dBuiltMs = 0;   // W1436：场景构建完成耗时（首帧埋点用）
+    let _rel3dPerfT0 = 0;    // W1436：init 起点（模块级——animate 在 init3D 作用域外）
 
     function init3D() {
         const container = document.getElementById("three-container");
         const w = container.clientWidth;
         const h = container.clientHeight;
+        // W1436：首帧性能埋点（第 43 槽报告读取 window.__rel3dPerf；仅观测不参与判定）
+        _rel3dPerfT0 = (window.performance && performance.now) ? performance.now() : Date.now();
+        try { performance.mark("rel3d-init-start"); } catch (e) {}
 
         // 场景
         scene = new THREE.Scene();
@@ -1563,6 +1568,8 @@ svg text.dark-halo { stroke: rgba(20,20,30,0.85); }
             await nextFrame();          // 节点标签收尾与建边分到两帧，避免叠加成长任务
             buildEdges();
             bindNodeEvents(container);
+            _rel3dBuiltMs = ((window.performance && performance.now) ? performance.now() : Date.now()) - _rel3dPerfT0;
+            try { performance.mark("rel3d-init-built"); } catch (e) {}
             await nextFrame();          // 首帧渲染（着色器编译）单独成帧
             animate();
         })();
@@ -1827,6 +1834,20 @@ svg text.dark-halo { stroke: rgba(20,20,30,0.85); }
             mesh.rotation.y += 0.005;
         });
         renderer.render(scene, camera);
+        // W1436：首帧完成即把构建/首帧耗时挂到 window，供第 43 槽报告与本地观测（不参与判定）
+        if (!window.__rel3dPerf) {
+            const _now = (window.performance && performance.now) ? performance.now() : Date.now();
+            try {
+                performance.mark("rel3d-first-frame");
+                performance.measure("rel3d-init", "rel3d-init-start", "rel3d-first-frame");
+            } catch (e) {}
+            window.__rel3dPerf = {
+                nodes: EMBEDDED_DATA.nodes.length,
+                links: EMBEDDED_DATA.links.length,
+                initMs: Math.round(_rel3dBuiltMs),
+                firstFrameMs: Math.round(_now - _rel3dPerfT0)
+            };
+        }
     }
 
     // ============= 主流程 =============

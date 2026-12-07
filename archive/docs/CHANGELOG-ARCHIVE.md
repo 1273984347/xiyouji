@@ -25,6 +25,18 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1372（2026-12-01）：备件批 3：变异测试台与风险预判落地
+
+**本批要点**（W1372 备件批 3 落地批）：
+
+> **来源**：备件包批 3——把「判据变异测试台」与「提交前风险预判」两件只读工具落到仓库，并补齐第 42 槽测试面。
+> - **变异测试台（A-6）**：`--apply` 在副本注入缺陷 → 跑门禁 → 无论成败 `finally` 还原原文件；主工作树与其祖先一律拒绝；`target` 越界拒绝。规格文件改为入库路径 `scripts/output/mutation-specs.json`（当前 2 条示例，标注 `_status: unverified`，`covered` 不可当真实覆盖率）。
+> - **落地时抓到一处真缺陷**：`ROOT` 原用固定层数推导，备件包内是 3 层、落到 `scripts/` 是 1 层 ⇒ 落地后 `--coverage` 报 `gates=0`。改为向上搜索 `pytest.ini`/`.git` 定位仓库根，两个位置均得 `gates=113`。
+> - **风险预判（C-1）**：规则表驱动（RK-1…RK-6），按路径形态提示「大概率踩哪几个槽 + 建议先跑哪条判据」；**只提示不阻断**（缺省退出码恒 0，`--strict` 才有 HIGH 时返回 1）；RK-1b 按 docs 正文计数形态升 HIGH；RK-5 为成对规则（docs 改动同时带 CHANGELOG 则不命中）。
+> - **测试**：新增 `test_mutation_lab.py`（3 例：仓库根解析 / 主树拒绝 / 注入后还原）与 `test_risk_precheck.py`（4 例：RK-3 命中不阻断 / strict 返回 1 / RK-5 成对抑制 / JSON 结构），合计 7 例通过。
+> - **第 42 槽**：两工具均由测试面覆盖，0 FAIL（未新增豁免行）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/INDEX.md、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1372.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1372_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/risk_precheck.py、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_mutation_lab.py、tests/unit/test_risk_precheck.py。
+
 ### W1371（2026-12-01）：收官链 add 步路径截断守卫
 
 **本批要点**（W1371 收官链 add 步路径截断守卫批）：

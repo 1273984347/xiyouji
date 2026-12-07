@@ -243,3 +243,4 @@
 + W1433 复盘 W1391 至 W1433 并定位 30 条 filelock 告警为依赖图陈旧快照，审计面扩至哈希锁清单·无 workflow 结构改动）。
 + W1434 第 43 槽 CI 反复红于 character-appearance：label-contrast.js 每条文本重扫全 SVG 的 O(n²) 强制布局阻塞 DCL，改按 <svg> 缓存图形描述符·无 workflow 结构改动）。
 + W1435 3D 页 TBT 稳定化：character-relationship-3d 共享单位几何与阵营材质加分片构建，Lighthouse 三次中位 970-1378ms 超 900ms 预算·无 workflow 结构改动）。
++ W1436 3D 页判据加固与截图审查 scope 收窄：节点/边上限、首帧埋点报告、静态 JS 按引用页定向·无 workflow 结构改动）。

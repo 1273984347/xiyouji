@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（184）
+## 文件（185）
 
 ### Python 脚本
 
@@ -198,6 +198,7 @@
 - `test_w1432_dep_vulns.py`
 - `test_w1434_label_contrast_cost.py`
 - `test_w1435_rel3d_chunking.py`
+- `test_w1436_rel3d_scale_cap.py`
 
 ---
 

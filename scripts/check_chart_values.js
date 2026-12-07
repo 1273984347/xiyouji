@@ -358,6 +358,8 @@ function probeInPage(cfg) {
     dataSource: { kind: 'none', name: '', maxArrayLen: 0, arrays: [], scalars: [] },
     hasDataSourceAnchor: !!document.querySelector('#dataSource'),
     readyState: document.readyState,
+    // W1436：3D 页首帧埋点（仅观测·进报告不参与判定；无埋点页为 null）
+    rel3dPerf: window.__rel3dPerf || null,
   };
 }
 
@@ -509,6 +511,7 @@ async function probePage(browser, relPath, cfg) {
     kpi: (payload && payload.kpi) || [],
     textNumCount: (payload && payload.textNumCount) || 0,
     hasDataSourceAnchor: !!(payload && payload.hasDataSourceAnchor),
+    rel3dPerf: (payload && payload.rel3dPerf) || null,   // W1436：首帧埋点（仅报告）
     stability,
     readiness,
     viewIntent: {
@@ -1173,7 +1176,7 @@ function coverageGaps(judged) {
   return gaps;
 }
 
-function printSummary(judged, cmp, cfg, elapsed, mode) {
+function printSummary(judged, cmp, cfg, elapsed, mode, probes) {
   const tally = {};
   for (const item of ITEMS) tally[item] = { ok: 0, fail: 0, na: 0 };
   for (const j of judged) for (const item of ITEMS) tally[item][j.verdicts[item].status]++;
@@ -1188,6 +1191,11 @@ function printSummary(judged, cmp, cfg, elapsed, mode) {
       `可收紧 ${cmp ? cmp.tighten.length : '-'} · probe_error ${probeErr.length} 页 · ${elapsed.toFixed(1)}s · workers=${cfg.workers || ''}`
   );
   console.log('判据分布：' + ITEMS.map((i) => `${i} ok=${tally[i].ok}/fail=${tally[i].fail}/na=${tally[i].na}`).join(' · '));
+  // W1436：3D 页首帧埋点回读（仅报告·不参与判定）——让 TBT 这类机器相关指标在门禁报告里留读数
+  const perfRows = (probes || [])
+    .filter((p) => p.rel3dPerf)
+    .map((p) => `${p.page}（nodes=${p.rel3dPerf.nodes} links=${p.rel3dPerf.links} init=${p.rel3dPerf.initMs}ms firstFrame=${p.rel3dPerf.firstFrameMs}ms）`);
+  if (perfRows.length) console.log('3D 首帧埋点：' + perfRows.join(' · '));
   // W1053 G-03 → W1054 清偿：na 影子报数分层——「结构性不适用」（页面形态决定·no-view-intent/
   // no-rendered-view/no-kpi/small-data）不计入收紧口径；「真覆盖缺口」（数据在场但判据抓不到·
   // no-data-source/kpi-unmatched/interactive-input-page）才是收紧对象（方案阈值 2 页 FAIL）。
@@ -1425,8 +1433,17 @@ function runSelfTest() {
     if (ok) pass++;
     console.log(`${ok ? 'PASS' : 'FAIL'}  ${c.name}${detail.length ? ' :: ' + detail.join(' | ') : ''}`);
   }
-  console.log(`---- chart-values self-test：${pass}/${cases.length} 通过 ----`);
-  return pass === cases.length ? 0 : 1;
+  // T14（W1436）：报告投影必须保留 rel3dPerf——防「已写入报告」再次变成假话
+  const proj = projectPage(
+    { family: 'three', verdicts: { PROBE: { status: 'ok' }, V1: { status: 'ok' }, V2: { status: 'ok' }, V3: { status: 'ok' }, V4: { status: 'ok' }, V5: { status: 'ok' } } },
+    { rel3dPerf: { nodes: 22, links: 32, initMs: 72, firstFrameMs: 131 } }
+  );
+  const t14ok = !!(proj.rel3dPerf && proj.rel3dPerf.nodes === 22 && proj.rel3dPerf.firstFrameMs === 131);
+  if (t14ok) pass++;
+  console.log(`${t14ok ? 'PASS' : 'FAIL'}  T14 报告投影保留 rel3dPerf`);
+  const total = cases.length + 1;
+  console.log(`---- chart-values self-test：${pass}/${total} 通过 ----`);
+  return pass === total ? 0 : 1;
 }
 
 // ---------------- CLI ----------------
@@ -1601,7 +1618,14 @@ function buildReport(cfg, judged, probes, cal, citInfo, baselineFile, cmp, gaps,
   };
   for (const j of judged) {
     const p = probes.find((x) => x.page === j.page) || {};
-    report.pages[j.page] = {
+    report.pages[j.page] = projectPage(j, p);
+  }
+  return report;
+}
+
+/** 单页报告投影（W1436 抽出：字段白名单可被自测锁定，防「声明已落盘」变成假话）。 */
+function projectPage(j, p) {
+  return {
       family: j.family,
       verdicts: j.verdicts,
       dataSource: {
@@ -1641,9 +1665,9 @@ function buildReport(cfg, judged, probes, cal, citInfo, baselineFile, cmp, gaps,
       readiness: p.readiness || null,
       timing_ms: (p.timing && p.timing.ms) || 0,
       jsonTargets: p.jsonTargets || [],
+      // W1436：3D 首帧埋点落盘（无埋点页为 null；报告是长期观察读数的载体）
+      rel3dPerf: p.rel3dPerf || null,
     };
-  }
-  return report;
 }
 
 function printSurvey(judged, report, cal, gaps) {
@@ -1782,7 +1806,7 @@ async function main() {
     printReportOutput(cfg, cal, cmp, baselineFile, baselineMissing, baselineProblems);
   }
 
-  const nFailTotal = printSummary(judged, cmp, cfg, elapsed, cfg.mode);
+  const nFailTotal = printSummary(judged, cmp, cfg, elapsed, cfg.mode, probes);
   if (cfg.mode === 'gate') {
     // W1155（深度审计 #12）：覆盖缺口 nFail 在 cmp.exit 计算之后累加 ⇒ 缺口不进退出码
     // （汇总行红·gate 绿）。改按最终 nFail（newFail+gap）判退出。

@@ -111,6 +111,101 @@ def is_search_page(path):
     return path in ("site/data/search.html", "site/en/search.html")
 
 
+# ---- W1436：静态 JS 引用页收窄 ----
+# 现状：`site/static/js/*.js` 变更按 `site/*` 规则落 full（全站 800+ 页截图 + 图表门禁）。
+# 实证（W1435）：label-contrast.js 只被 108 页以 <script src> 直接引用，却触发
+# Chart render gates 523s + batch screenshots 320s。脚本只可能影响"引用它的页面"，
+# 故按引用面定向；以下任一情况保守回退 full（判据强度不降）：
+#   ① 引用页为 0（脚本可能是动态加载/改名）
+#   ② 该脚本名出现在其它 .js 内容里（可能是运行时注入的加载器）
+#   ③ 引用页 > 全站 HTML 的 60%（收窄收益不足，且大面积页面本就该全量）
+STATIC_JS_PREFIXES = ("site/static/js/", "site/js/")
+# 收窄上限：按成本对拍（W1436 审查实证：gates≈0.60s/页 + batch≈3.44s/页，全量≈843s
+# ⇒ 收窄 R 页≈4.04R，平衡点 R≈209）。取 160 留安全边距；超过则全量更划算/更省心。
+MAX_NARROW_PAGES = 160
+SKIP_STEMS = ("_template", "_shell")
+
+
+def is_static_js(path):
+    return path.startswith(STATIC_JS_PREFIXES) and path.endswith(".js")
+
+
+def _read(path):
+    try:
+        with open(os.path.join(ROOT, path), encoding="utf-8", errors="ignore") as f:
+            return f.read()
+    except OSError:
+        return ""
+
+
+def _html_pages():
+    out = []
+    for dirpath, _, names in os.walk(os.path.join(ROOT, "site")):
+        for name in names:
+            if name.endswith(".html"):
+                out.append(os.path.relpath(os.path.join(dirpath, name), ROOT).replace("\\", "/"))
+    return out
+
+
+def _scan_static_js_refs(basename):
+    """返回 (引用页清单, 其它 js 中的加载器清单)。
+
+    W1436 审查修正：
+      · `site/data/*.js` 是生成的数据载荷（含文档正文），里面提到文件名不算加载器；
+      · 自排除按 STATIC_JS_PREFIXES 全前缀判定（原先只排除 site/static/js/，site/js/ 自引用被误判）。
+    """
+    pages, loaders = [], []
+    for dirpath, _, names in os.walk(os.path.join(ROOT, "site")):
+        for name in names:
+            full = os.path.join(dirpath, name)
+            rel = os.path.relpath(full, ROOT).replace("\\", "/")
+            if name.endswith(".html"):
+                if basename in _read(rel):
+                    pages.append(rel)
+            elif name.endswith(".js"):
+                if rel.startswith("site/data/"):
+                    continue
+                if rel.startswith(STATIC_JS_PREFIXES) and os.path.basename(rel) == basename:
+                    continue
+                if basename in _read(rel):
+                    loaders.append(rel)
+    return pages, loaders
+
+
+def narrow_static_js(files, changed_map=None):
+    """W1436：若可视化改动仅为静态 JS，则按引用页定向。返回 (only_pages, changed_names) 或 None。"""
+    changed_map = changed_map or {}
+    visual = []
+    for f in files:
+        if content_only_search_change(f, changed_map.get(f, [])):
+            continue
+        sc, _ = scope_of(f)
+        if sc == "skip":
+            continue
+        visual.append(f)
+    if not visual or not all(is_static_js(f) for f in visual):
+        return None
+    pages = set()
+    for f in visual:
+        refs, loaders = _scan_static_js_refs(os.path.basename(f))
+        if loaders or not refs:
+            return None
+        pages.update(refs)
+    total = len(_html_pages())
+    if not total or len(pages) > MAX_NARROW_PAGES:
+        return None
+    # W1436 审查修正：默认入口页与引用页取并集后去重；_template/_shell 不是可截页
+    only = {"index.html:site", "dashboard.html:site"}
+    names = set()
+    for p in sorted(pages):
+        stem = os.path.splitext(os.path.basename(p))[0]
+        if stem in SKIP_STEMS:
+            continue
+        only.add("%s:%s" % (os.path.basename(p), os.path.dirname(p)))
+        names.add(os.path.basename(p))
+    return sorted(only), names
+
+
 def content_only_search_change(path, changed_lines):
     """C 修法：变更行是否全部落在 {CSP 哈希行, 内嵌索引数据行} 内。
 
@@ -159,6 +254,12 @@ def decide(files, changed_map=None):
     返回 (needed, scope, only_pages, changed_names)。
     """
     changed_map = changed_map or {}
+    # W1436：静态 JS 单独变更 ⇒ 按引用页定向（收窄失败自动回退原逻辑）
+    narrowed = narrow_static_js(files, changed_map)
+    if narrowed:
+        only, names = narrowed
+        return True, "targeted", ",".join(only), ",".join(sorted(names))
+
     needed = False
     scope = "skip"
     only = ["index.html:site", "dashboard.html:site"]
@@ -248,6 +349,19 @@ def _self_test():
     n8, s8, _, _ = decide(["site/data/search-index-docs.js",
                            "site/data/search-index-zh.js", "site/en/search-index-en.js"])
     check("索引数据件组合 ⇒ 免审", (n8, s8), (False, "skip"))
+
+    # W1436：静态 JS 变更按引用页收窄（label-contrast.js 实证只被约 108 页引用）
+    n9, s9, o9, c9 = decide(["site/static/js/label-contrast.js"])
+    check("静态 JS 单独变更 ⇒ targeted（W1436 收窄）", (n9, s9), (True, "targeted"))
+    check("静态 JS 收窄含引用页清单", ("character-appearance.html" in c9 and ":site/data" in o9), True)
+    check("静态 JS 收窄清单无重复页", len(o9.split(",")) == len(set(o9.split(","))), True)
+    n10, s10, _, _ = decide(["site/static/js/__w1436_nonexistent__.js"])
+    check("无引用页的静态 JS ⇒ full（保守回退）", (n10, s10), (True, "full"))
+    n11, s11, _, _ = decide(["site/static/js/label-contrast.js", "site/other.html"])
+    check("静态 JS 与站点页混合 ⇒ full（不越权收窄）", (n11, s11), (True, "full"))
+    # 成本上界：chart-a11y.js 约 225 页 > 160 ⇒ 全量更划算（W1436 审查 M2）
+    n12, s12, _, _ = decide(["site/static/js/chart-a11y.js"])
+    check("引用页超上限的静态 JS ⇒ full（成本对拍）", (n12, s12), (True, "full"))
 
     print("---- scope 判据自测：%s ----" % ("全过" if ok else "存在失败"))
     return 0 if ok else 1

@@ -270,7 +270,7 @@ async function capture(browser, pageInfo, viewportName, viewports, outDirs) {
   const layoutIssues = await runLayoutAssertions(page);
 
   const screenshotDir = outDirs[viewportName];
-  const screenshotPath = path.join(screenshotDir, `${path.basename(pageInfo.file, '.html')}.png`);
+  const screenshotPath = path.join(screenshotDir, `${pageInfo.stem || path.basename(pageInfo.file, '.html')}.png`);
   await page.screenshot({ path: screenshotPath, fullPage: true });
   const elapsed = Date.now() - start;
 
@@ -330,6 +330,21 @@ async function main() {
   } else {
     const extraDesc = config.extraPages.map((p) => p.file).join(' + ');
     console.log(`Found ${dataPages.length} visualization pages + ${config.extraPages.length} top-level pages (${extraDesc}).`);
+  }
+
+  // W1436：定向模式可能同时截 zh/en 同名页（site/data/x.html 与 site/en/x.html）——
+  // 原落盘只取 basename ⇒ 两页写同一 PNG（并发时还会竞争写）。同名时用目录前缀消歧；
+  // 非同名页保持原文件名不变（截图基线与人工复核习惯零影响）。
+  const _nameCount = {};
+  for (const p of pages) {
+    const b = path.basename(p.file, '.html');
+    _nameCount[b] = (_nameCount[b] || 0) + 1;
+  }
+  for (const p of pages) {
+    const b = path.basename(p.file, '.html');
+    p.stem = _nameCount[b] > 1
+      ? path.dirname(p.file).replace(/[\\/]+/g, '_').replace(/^_+|_+$/g, '') + '__' + b
+      : b;
   }
 
   let browser;
