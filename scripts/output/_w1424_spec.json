@@ -44,6 +44,8 @@
   "| site/data/cross-time-danmaku.html | W1424 | 页脚版本面/CSP/产物再产（versions·refresh 步） |",
   "| site/data/tag-cloud.html | W1424 | 页脚版本面/CSP/产物再产（versions·refresh 步） |",
   "| site/dukou-engine.html | W1424 | 页脚版本面/CSP/产物再产（versions·refresh 步） |",
-  "| site/index.html | W1424 | 页脚版本面/CSP/产物再产（versions·refresh 步） |"
+  "| site/index.html | W1424 | 页脚版本面/CSP/产物再产（versions·refresh 步） |",
+  "| scripts/output/_vermilion_solid_cache.json | W1424 | 朱砂缓存再产（探针现跑） |",
+  "| site/rss.xml | W1424 | RSS 再产（refresh 步） |"
  ]
 }
