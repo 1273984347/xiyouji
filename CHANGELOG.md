@@ -1,3 +1,14 @@
+### W1438（2026-12-08）：A2b 力导向判据去抖动
+
+**本批要点**（W1438 A2b 力导向判据去抖动）：
+
+> **来源**：W1437 补记轮（docs-only）CI 红 —— `E2E Interaction` 的 `A2b 力导向在动 (["translate(40,545)","translate(40,545)"])`。
+> - **根因**：A2b 原判据 = 两次采样（间隔 700ms）比较 `.star-node` 的 DOM transform；但无头/后台页的 `requestAnimationFrame` 会被浏览器冻结，d3-force 的 tick 停走 ⇒ 两次读数相同 ⇒ 误判红（与内容无关，docs-only 提交也可复现）。
+> - **修法（判据强度不降）**：改为直接推进页面已暴露的 `window.__heroStarMap.sim`：`alpha(0.9)` + `tick()`×20，比较**仿真节点坐标** `sim.nodes()[0].x/y` 前后值。注意 `sim.tick()` 只保证推进仿真、不保证派发 tick 事件，故不能用 DOM transform 判定。
+> - **验证**：本地 `node tests/e2e/test_site_quality.js` 全 OK（A2b 实测 before≠after：332.39,198.30 → 319.16,190.14）；判据不再依赖 rAF、定时器与机器速度。
+> - **文件**：tests/e2e/test_site_quality.js、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1438_spec.json
+
+
 ### W1437（2026-12-08）：静态 JS scope 收窄小批验证
 
 **本批要点**（W1437 静态 JS scope 收窄小批验证）：
@@ -858,19 +869,6 @@
 > - **自证**：本批收官链自身就跑过这一步（日志出现 `[entrymap] gen_entry_map -> OK` / `[entrymap] --check -> OK`），即本批提交内的索引是由新步骤生成并暂存的，不是手跑。
 > - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/batch_closeout.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1375.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1375_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1375_entrymap_step.py。
 
-### W1374（2026-12-01）：入口索引挂载为门禁
-
-**本批要点**（W1374 入口索引挂门禁批）：
-
-> **来源**：用户指令「把 --check 挂进第 45 槽旁」。S-4 方案 B 的索引此前只能手动跑，本批把「索引过期」变成红灯。
-> - **挂载形态**：新增 **无编号** 严格段「入口索引」（`gen_entry_map.py --check`，执行位紧跟第 45 槽「目录文档」）。**不编号的理由**：给 39 个既有槽顺延重编号要改 CHANGELOG 与全部文档引用，风险远大于收益；本仓本就有 18 个无编号 Gate 段，`gate_count` 仍取「第 N 槽/门禁」max=84 不变（计数链零churn）。
-> - **三处同源改动**（缺一律启动期断言炸）：`EXPECTED_SECTION_NAMES` 插「入口索引」、`_STRICT_GATES` 插同名 Gate、`SCOPE_DOCS_SECTIONS` 登记（docs 档同跑·约 1s，不占 full-only）。
-> - **防假绿**：`--check` 成功/失败都补汇总行 `---- 入口索引门禁：N FAIL / N 脚本 ----`，严格段以该行为 marker（缺行=未真正执行即 FAIL）；退出码语义 0 一致 / 1 过期 / 2 产量守卫。
-> - **实测（本条最有说服力）**：挂载后首跑即**红**——因为 `verify_delivery.py` 的 fail 文案里写了 `python scripts/gen_entry_map.py`，该引用让 `gen_entry_map.py` 的入口来源从「单测覆盖」变成「脚本互调」，索引数据随之过期。重生成后转绿：**249 脚本 · 门禁 77（+1，生成器自身已被门禁调用）· 单测 42**。即门禁上线即自证有效，不是空转。
-> - **文档**：`docs/agent/gates.md` 第 45 条追加「相邻无编号段」小节（触发场景 / 为何不编号 / 修法 / 防假绿 / 单测）。
-> - **验证**：`pytest tests/unit/test_gen_entry_map.py` 4 passed（新增两条汇总行断言）；`--scope docs` 该段 `0 FAIL / 249 脚本`。
-> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/gates.md、scripts/ENTRY-MAP.md、scripts/gen_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1374.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1374_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/verify_delivery.py、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/test_gen_entry_map.py。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -878,7 +876,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1437），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1438），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

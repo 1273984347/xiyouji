@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1374（2026-12-01）：入口索引挂载为门禁
+
+**本批要点**（W1374 入口索引挂门禁批）：
+
+> **来源**：用户指令「把 --check 挂进第 45 槽旁」。S-4 方案 B 的索引此前只能手动跑，本批把「索引过期」变成红灯。
+> - **挂载形态**：新增 **无编号** 严格段「入口索引」（`gen_entry_map.py --check`，执行位紧跟第 45 槽「目录文档」）。**不编号的理由**：给 39 个既有槽顺延重编号要改 CHANGELOG 与全部文档引用，风险远大于收益；本仓本就有 18 个无编号 Gate 段，`gate_count` 仍取「第 N 槽/门禁」max=84 不变（计数链零churn）。
+> - **三处同源改动**（缺一律启动期断言炸）：`EXPECTED_SECTION_NAMES` 插「入口索引」、`_STRICT_GATES` 插同名 Gate、`SCOPE_DOCS_SECTIONS` 登记（docs 档同跑·约 1s，不占 full-only）。
+> - **防假绿**：`--check` 成功/失败都补汇总行 `---- 入口索引门禁：N FAIL / N 脚本 ----`，严格段以该行为 marker（缺行=未真正执行即 FAIL）；退出码语义 0 一致 / 1 过期 / 2 产量守卫。
+> - **实测（本条最有说服力）**：挂载后首跑即**红**——因为 `verify_delivery.py` 的 fail 文案里写了 `python scripts/gen_entry_map.py`，该引用让 `gen_entry_map.py` 的入口来源从「单测覆盖」变成「脚本互调」，索引数据随之过期。重生成后转绿：**249 脚本 · 门禁 77（+1，生成器自身已被门禁调用）· 单测 42**。即门禁上线即自证有效，不是空转。
+> - **文档**：`docs/agent/gates.md` 第 45 条追加「相邻无编号段」小节（触发场景 / 为何不编号 / 修法 / 防假绿 / 单测）。
+> - **验证**：`pytest tests/unit/test_gen_entry_map.py` 4 passed（新增两条汇总行断言）；`--scope docs` 该段 `0 FAIL / 249 脚本`。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/gates.md、scripts/ENTRY-MAP.md、scripts/gen_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1374.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1374_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/verify_delivery.py、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/test_gen_entry_map.py。
+
 ### W1373（2026-12-01）：S-4 入口索引生成与 Backlog 对账
 
 **本批要点**（W1373 S-4 方案 B 落地 + Backlog 对账清偿批）：

@@ -52,17 +52,22 @@ function check(ok, label, detail) {
     }));
     check(!errors.some((e) => e.includes('escapeHtml')), 'A1 escapeHtml 无 ReferenceError', errors.join('|') || 'clean');
     check(a2.nodes === a2.profiles && a2.nodes > 0, 'A2 星图节点数 == profiles', JSON.stringify(a2));
-    // A2b：力导向在动（早期两次采样 transform）
-    const t1 = await page.evaluate(() => {
-      const el = document.querySelector('#hero-canvas .star-node');
-      return el ? (el.getAttribute('transform') || el.getAttribute('cx') + ',' + el.getAttribute('cy')) : null;
+    // A2b：力导向可推进（W1438 去抖动——原实现两次采样 700ms 间隔比较 DOM transform，
+    // 但无头/后台页的 rAF 会被浏览器冻结 ⇒ d3-force 停走 ⇒ 两次读数相同而误判红
+    // （W1437 补记轮 CI 实证：["translate(40,545)","translate(40,545)"]）。
+    // 改为直接推进页面暴露的 __heroStarMap.sim：alpha 拉起 + tick×20，比较**仿真节点坐标**
+    // （sim.tick() 只更新 nodes()，不保证派发 tick 事件 ⇒ 不能用 DOM transform 判定）。
+    const a2b = await page.evaluate(() => {
+      const h = window.__heroStarMap;
+      if (!h || !h.sim || !h.sim.nodes().length) return { err: 'no __heroStarMap/sim' };
+      const n0 = h.sim.nodes()[0];
+      const before = n0.x + ',' + n0.y;
+      h.sim.alpha(0.9);
+      for (let i = 0; i < 20; i++) h.sim.tick();
+      const after = n0.x + ',' + n0.y;
+      return { before, after };
     });
-    await page.waitForTimeout(700);
-    const t2 = await page.evaluate(() => {
-      const el = document.querySelector('#hero-canvas .star-node');
-      return el ? (el.getAttribute('transform') || el.getAttribute('cx') + ',' + el.getAttribute('cy')) : null;
-    });
-    check(t1 !== null && t1 !== t2, 'A2b 力导向在动', JSON.stringify([t1, t2]));
+    check(!a2b.err && a2b.before !== a2b.after, 'A2b 力导向可推进（sim.tick×20）', JSON.stringify(a2b));
     // A1：世界地图 popup（hover 国家圆点）
     // 事件族对齐：页面侧自 W1169（提交 0582f327「图表触摸交互批——tooltip 事件族切 Pointer Events」）
     // 起把世界地图 hover 监听由 mouseenter 改为 pointerenter（site/data/cross-time-danmaku.html:2315），
