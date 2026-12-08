@@ -108,6 +108,78 @@ def resume_visibility_issues(todos_text, handover_text, ledger_rows, committed_w
     return issues
 
 
+# —— 检查 9：台账文件清单实存性（W1444·L-23 残余根修）——
+# 背景：W1436 行曾登记 `scripts/check_rel3d_perf.js`（HEAD 与全历史均无），台账是
+# 「批次动了哪些文件」的唯一账簿 ⇒ 幽灵路径使对拍与取证失真。此前无任何判据覆盖。
+#
+# 口径设计（防假红三原则）：
+#   ① **只扫正本**（现役窗口 59 行）——归档台账是禁改历史（铁律 8），历史失配不可修，
+#      扫它只能靠基线豁免（又开一份豁免，违背「豁免只减不增」）；
+#   ② **只认严格路径形态**：含 `/`、无通配符 `*`、无 `§`、无空格、首段属已知顶层目录、
+#      basename 含扩展名。台账允许裸基名简写（`package-lock.json` 实存于子目录）与
+#      散文注记（`DESIGN §4A.9`），这类一律不判——判了就是一片假红；
+#   ③ **三类放行**：git tracked 即在库；磁盘目录；archive/ 下有同名件（归档迁移形态，
+#      如 `_w1413_dim_probe.py` 已迁 archive/scripts/batches/w14xx/）。
+# 存量实测（W1444）：正本严格形态失配仅 1 项（W1410 改名遗留，已同批订正）⇒ 零基线。
+_LEDGER_TOP_DIRS = ("scripts/", "docs/", "site/", "tests/", "archive/", "assets/",
+                    "xiyouji-agent-web/", "xiyouji-desktop/", ".github/", "deploy/",
+                    "timeline/", "dataset/", "src/", "mcp-server/", "packaging/")
+
+
+def _strict_path_tokens(file_cell):
+    """文件清单格 → 严格路径 token 列表（滤掉裸基名/通配符/散文注记）。"""
+    cell = re.sub(r"（[^）]*）", "", file_cell or "")
+    out = []
+    for p in re.split(r"[·,，]", cell):
+        p = p.strip().strip("`").strip()
+        if not p or "*" in p or "§" in p or " " in p:
+            continue
+        if not p.startswith(_LEDGER_TOP_DIRS):
+            continue
+        if "." not in os.path.basename(p):
+            continue
+        out.append(p)
+    return out
+
+
+def ledger_file_list_issues(ledger_text, tracked, archive_bases):
+    """检查 9（纯函数·可注入自测）：正本台账「文件清单」列不得含幽灵路径。"""
+    issues = []
+    for line in (ledger_text or "").splitlines():
+        m = re.match(r"^\|\s*W(\d{3,4})\s*\|", line)
+        if not m:
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 9:
+            continue
+        for p in _strict_path_tokens(cells[-1]):
+            if p in tracked or os.path.isdir(os.path.join(ROOT, p)):
+                continue
+            if os.path.basename(p) in archive_bases:
+                continue
+            issues.append("台账 W%s 文件清单含库内不存在的路径：%s（改登实存件或删该 token）"
+                          % (m.group(1), p))
+    return issues
+
+
+def _tracked_files():
+    """git 索引文件名集合（失败返回空集 ⇒ 判据退化为仅查磁盘，不静默放行）。"""
+    try:
+        r = subprocess.run(["git", "-c", "core.quotePath=false", "ls-files"],
+                           cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=60)
+        return set((r.stdout or "").splitlines())
+    except Exception:  # noqa: BLE001 — git 不可用 ⇒ 空集（后续仍按磁盘判，fail-soft 不假绿）
+        return set()
+
+
+def _archive_basenames():
+    """archive/ 下全部文件名（归档迁移形态放行用）。"""
+    out = set()
+    for _root, _dirs, files in os.walk(os.path.join(ROOT, "archive")):
+        out.update(files)
+    return out
+
+
 def _committed_wnums_or_none():
     """git 已提交批次号集合（批次标签口径·与 preflight 同源）；浅克隆/异常返回 None。"""
     try:
@@ -209,12 +281,19 @@ def main():
     except OSError as exc:
         issues.append("续接面不可读（TODOS.md / 台账）：%s" % exc)
 
+    # 9. 台账文件清单实存性（W1444·L-23 残余根修）：正本严格路径形态必须在库
+    try:
+        issues.extend(ledger_file_list_issues(read_rel(LEDGER_REL),
+                                               _tracked_files(), _archive_basenames()))
+    except OSError as exc:
+        issues.append("台账不可读（文件清单实存性）：%s" % exc)
+
     if issues:
         for it in issues:
             print("FAIL  " + it)
         print("治理文档维护契约检查失败：%d 项" % len(issues))
         return 1
-    print("治理文档维护契约通过（骨架/黑名单/重复/HEAD/编号/契约覆盖/最后更新新鲜度/续接可见性 8 项全过）")
+    print("治理文档维护契约通过（骨架/黑名单/重复/HEAD/编号/契约覆盖/最后更新新鲜度/续接可见性/文件清单实存性 9 项全过）")
     return 0
 
 
@@ -254,6 +333,19 @@ def _self_test():
         _TODOS_IDLE, _HANDOVER_IDLE, led, committed_wnums=set()))))
     cases.append(("T8 登记滞后行放行（git 已有提交）", not resume_visibility_issues(
         _TODOS_IDLE, _HANDOVER_IDLE, led, committed_wnums={1411})))
+
+    # T9-T12：台账文件清单实存性（W1444·L-23 残余根修）
+    _row = ("| W900 | 主题 | abc1234 | W900 | **已收官**（abc1234） | s | — | 本会话 | %s |\n")
+    tracked = {"scripts/real_gate.py", "tests/unit/test_real.py"}
+    arch = {"_moved_probe.py"}
+    cases.append(("T9 幽灵路径必红（L-23 形态）", bool(ledger_file_list_issues(
+        _row % "scripts/real_gate.py · scripts/ghost_gate.js", tracked, arch))))
+    cases.append(("T10 实存路径放行", not ledger_file_list_issues(
+        _row % "scripts/real_gate.py · tests/unit/test_real.py", tracked, arch)))
+    cases.append(("T11 裸基名/通配符/散文注记放行（防假红）", not ledger_file_list_issues(
+        _row % "package-lock.json · scripts/output/_w900_batch*.json · DESIGN §4A.9", tracked, arch)))
+    cases.append(("T12 archive 迁移形态放行", not ledger_file_list_issues(
+        _row % "scripts/_moved_probe.py", tracked, arch)))
 
     ok_all = True
     for name, ok in cases:
