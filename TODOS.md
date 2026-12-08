@@ -10,7 +10,12 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-（无——W1442 已于 2026-12-08 提交 `da62d64db` 并收官：agent-web 路径守卫拒绝 Windows ADS/尾点绕过，L-21 闭合，tools 55 pass / server 167 pass / verify full EXIT=0 90 段）
+- **W1443 P2 三项清偿（L-22 / L-23 / L-24）**：
+  - 已完成：开批占号 W1443 + 台账认领行；三项根因取证（AGENTS/CLAUDE 头部铁律数 24 实 25 且 check_claude_md 只扫正文假绿 / 台账 W1436 幽灵文件 scripts/check_rel3d_perf.js HEAD 与全历史均无 / stats.py 把 `>` 注插在 Markdown 表头分隔行与数据行之间致 stats-index 表格断裂）
+  - 已完成：三项施工——L-22 两处数字 24→25 + check_claude_md 新增 C6「头部声明数 == AGENTS 实列数」判据 + T8/T9 负样本，自测 9/9 全过（顺带修陈旧 T1 干净输入用例）；L-23 台账 W1436 幽灵文件改实存 tests/unit/test_w1436_rel3d_scale_cap.py（git cat-file 三件实存）；L-24 stats.py 注移到表格前，stats-index.md 表格连续
+  - 当前步骤：spec/cascade → 门禁 → 提交 → 收官并闭合 L-22/23/24
+  - 判据：check_claude_md 自测含「声明 24 实 25 判红」例 + AGENTS/CLAUDE 头部与实列数一致 + 台账 W1436 无幽灵文件（git cat-file 实存）+ stats-index.md 表格无断裂（表头后第一行即数据行）
+  - 关键文件：AGENTS.md · CLAUDE.md · scripts/check_claude_md.py · tests/unit/ · docs/00-导读/W批次编号对账表.md · scripts/stats.py · scripts/output/stats-index.md
 
 ## 一之二、挂起交付（下一批首笔提交带走）
 
@@ -28,9 +33,6 @@
 | T4 | E9 治理移植 | GateKeeper / 绿洲 / 大赛三仓治理经验反向移植（W 编号对账口径复用） | 移植清单逐条落地且在本仓可跑（门禁或脚本实跑绿） |
 | T5 | S2 分享发布 | 12 篇 A2 随笔 + 15 篇 A4 专题 → 博客 / 公众号 / 知乎（**外发动作需用户拍板**） | 用户裁决后逐篇发布并回填链接 |
 | T6 | S4 学术投稿 | 基于 `docs/04-文化与历史背景/` + 学术论文索引 50 条撰写投稿 | 用户裁决后成稿并通过引文硬验证 |
-| T8 | 清偿 L-22（P2） | 铁律数声明 24 实为 25（AGENTS/CLAUDE）+ check_claude_md 假绿 | 两处改 25 + 标题数==实列数判据落地，回归锁红绿 |
-| T9 | 清偿 L-23（P2） | 台账 W1436 幽灵文件 `scripts/check_rel3d_perf.js` | 关键文件列改为实存 `tests/unit/test_w1436_rel3d_scale_cap.py` |
-| T10 | 清偿 L-24（P2） | stats-index.md 表格断裂（注释放表头与数据行间） | stats.py 注释放表格前或数据行后，生成物表格渲染正常 |
 
 ## 三、使用方式（一分钟）
 

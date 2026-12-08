@@ -10,7 +10,11 @@
      导入式形态下旧「章节锚点对拍」（C2 对 AGENTS §N 的镜像锚）退役：AGENTS 地图化后
      CLAUDE 不再引用 AGENTS §N（仅存文档规范等外部锚·C2 保留只核这些）。「导入后运行时
      上下文包含 AGENTS 关键段落」由人工抽验一次并记录（静态判据不可见的部分）。
-用法：默认=只读校验（0 FAIL 才过）；--self-test 注入式负样本 5 例。本脚本绝不修改任何文件。
+  C6 铁律数声明对拍（W1443·L-22 根修）：AGENTS 头部「铁律 N 条」与 CLAUDE 导入说明
+     「铁律 N 条」须都等于 AGENTS 正文 r'^\\d+\\. \\*\\*' 实列数——此前无人校验声明数，
+     AGENTS 新增第 25 条后两处头部仍写 24，且 C4 只扫正文跳过 `>` 引用行故假绿。
+     机器判据替代「人记得同步」。
+用法：默认=只读校验（0 FAIL 才过）；--self-test 注入式负样本。本脚本绝不修改任何文件。
 """
 
 import os
@@ -33,6 +37,22 @@ def subitem_exists(text, topnum, sub):
     nxt = re.search(r"(?m)^#{2,6}\s", text[m.end():])
     seg = text[m.end(): m.end() + nxt.start()] if nxt else text[m.end():]
     return re.search(r"(?m)^%s\. " % re.escape(sub), seg) is not None
+
+
+def check_ironlaw_count(claude, files):
+    """C6（W1443·L-22）：两处头部铁律数声明 == AGENTS 正文实列数。
+    独立函数以控 evaluate 圈复杂度（结构档阈值 15）。"""
+    agents = files.get("AGENTS.md")
+    if not agents:
+        return []
+    actual = len(re.findall(r"(?m)^\d+\. \*\*", agents))
+    issues = []
+    for label, text in (("AGENTS", agents), ("CLAUDE", claude)):
+        m = re.search(r"铁律\s*(\d+)\s*条", text)
+        if m and int(m.group(1)) != actual:
+            issues.append("C6: %s 头部声明铁律 %d 条 != AGENTS 正文实列 %d 条"
+                          % (label, int(m.group(1)), actual))
+    return issues
 
 
 def evaluate(claude, files):
@@ -73,6 +93,8 @@ def evaluate(claude, files):
     # C5 导入有效性（W1279 重定义·静态面）：@AGENTS.md 导入指令必须存在（行首）
     if not re.search(r"(?m)^@AGENTS\.md\s*$", claude):
         issues.append("C5: 缺 @AGENTS.md 导入指令（导入式形态·W1279 起；运行时包含性由人工抽验记录）")
+    # C6 铁律数声明对拍（W1443·L-22）：声明数写在 `>` 引用行（C4 按设计跳过）⇒ 独立判据。
+    issues.extend(check_ironlaw_count(claude, files))
     return issues, notes
 
 
@@ -111,15 +133,18 @@ def run_self_test():
     """
     agents = read_text_strict(os.path.join(ROOT, "AGENTS.md"))
     gf = read_text_strict(os.path.join(ROOT, "docs", "00-导读", "文档规范.md"))
-    good = ("1. **E1 铁律**：声明≠落地 → AGENTS.md §6-2\n"
+    # W1443：原 good 缺 @AGENTS.md 导入行与 §6 锚，致 C5/C2 误报、T1 常年 FAIL（6/7）——
+    # 合成「干净输入」必须满足全部判据，否则负样本测试的可信度打折。
+    good = ("@AGENTS.md\n\n"
+            "1. **E1 铁律**：声明≠落地（导入 AGENTS 全文承载）\n"
             "2. **写作纪律**：禁模糊措辞 → docs/00-导读/文档规范.md §4.9\n"
             "3. 常用命令 `python scripts/verify_delivery.py` 与 `scripts/_cite_probe.py`\n")
     files = {"AGENTS.md": agents, "docs/00-导读/文档规范.md": gf,
              "scripts/verify_delivery.py": "x", "scripts/_cite_probe.py": "x"}
     cases = []
 
-    def case(name, claude, expect, absent=False):
-        cases.append((name, claude, expect, absent))
+    def case(name, claude, expect, absent=False, inject=None):
+        cases.append((name, claude, expect, absent, inject or files))
 
     case("T1 干净输入零误报", good, None)
     case("T2 指针文件缺失必红", good + "4. 见 scripts/不存在.py\n", "C1")
@@ -128,10 +153,14 @@ def run_self_test():
     case("T5 现役版本字面量必红", good + "6. 当前版本 v2.3.262\n", "C4")
     case("T6 W 区间字面量必红", good + "7. 覆盖 W001-W999\n", "C4")
     case("T7 元信息块血缘豁免", "> 生成来源：人工撰写·W664\n" + good, "C4", True)
+    # C6（W1443·L-22）：声明数写在 `>` 引用行——必须独立判据抓住，C4 按设计跳过引用行。
+    case("T8 CLAUDE 铁律数声明失配必红", "> 铁律 99 条\n" + good, "C6")
+    case("T9 AGENTS 铁律数声明失配必红", good, "C6",
+         inject={**files, "AGENTS.md": "## 一、硬约束（铁律 99 条）\n" + agents})
 
     tally = SelfTestTally("CLAUDE.md 门禁")
-    for name, claude, expect, absent in cases:
-        issues, _ = evaluate(claude, files)
+    for name, claude, expect, absent, case_files in cases:
+        issues, _ = evaluate(claude, case_files)
         ok = (not issues) if expect is None else (
             any(i.startswith(expect) for i in issues) if not absent
             else not any(i.startswith(expect) for i in issues))

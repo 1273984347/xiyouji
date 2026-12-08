@@ -25,6 +25,20 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1379（2026-12-01）：变异规格补至 32 条
+
+**本批要点**（W1379 变异规格补至 32 条批）：
+
+> **来源**：用户指令「都做」——补频次 1 的 7 条 + 给测试台加副本内提交能力以覆盖 `plan_template`。实际补 8 条，且**副本内提交能力最终未引入**（实测不需要，见下）。
+> - **覆盖 17.7% → 24.8%**（20→28/113），规格 **32 条（28 判红 + 4 负对照）**。`--apply` 实测 **ran=32 bad=0**。历史 FAIL 频次 > 0 的门禁**全部覆盖完毕**（剩 85 个全是频次 0，即历史 CHANGELOG 从未以 FAIL 出现）。
+> - **新增 8 条**：MUT-025 移动视口（删 `.site-footer nav` 的 flex-wrap ⇒ `违规 1`）· 026 产物服务地址（塞 localhost ⇒ `回环/内网地址硬编码`）· 027 仓库布局（根目录建未声明文件 ⇒ `未声明文件`）· 028 治理契约（启动 Prompt 第 3 步改第 9 步）· 029 回退块保真（`EMBEDDED_DATA` 改 `EMBEDDED_MOCK` ⇒ `变量名含 MOCK`）· 030 计划方案合规（0 字节计划件 ⇒ `0 字节`）· 031 元信息块（新正文缺四行血缘 ⇒ `缺 '> 生成来源：' 行`）· 032 设计令牌对账（`--ink` 定义改名 ⇒ `问题 2`）。
+> - **关键判断：省掉一层机制**。原以为 `plan_template` 需「副本内提交」才能验（它判 `merge-base..HEAD` 新增计划），实测其**目录卫生判据**（0 字节 / 非 .md 扩展名）直接扫目录 ⇒ `create_file` 造 0 字节件即判红（MUT-030）。同类 `check_frontmatter` 走基线清单而非 git diff（MUT-031）。⇒ 未引入提交能力，避免造用不上的代码。
+> - **两处环境边界（如实记录）**：`check_json_copies` 需连同 `scripts/output/data`（135 件真值原件）带入副本——补入后基线转绿；`check_public_layer_coverage` 是棘轮下限（11.8%），单点注入改不动到阈值以下——这两条不硬配假规格。
+> - **一处踩坑**：补入 data 原件后未重刷目录文档 ⇒ 负对照 MUT-020 从绿转红（`C3 文件清单漂移`）。重刷并提交基线后恢复。教训：副本改文件集后必须 `gen_folder_docs --refresh` 再提交基线。
+> - **清单刷新**：`.workbuddy/reports/mutation-backlog-2026-12-01.md` 现为 85 条（频次全 0），含逐条阻断原因。
+> - **验证**：`--apply` ran=32 bad=0；覆盖率 24.8%；`pytest test_mutation_specs` 通过。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/gates.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1379.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1379_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html。
+
 ### W1378（2026-12-01）：测试台造索引态与规格增补
 
 **本批要点**（W1378 测试台能力扩展 + 规格增补批）：

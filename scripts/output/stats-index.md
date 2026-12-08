@@ -5,10 +5,10 @@
 
 ## 正向：stats key 实体卡
 
-| key | value | domain | introduced_by | last_changed_by |
-|---|---|---|---|---|
 > **字段语义（W716 注）**：`introduced_by`=口径首次**正式化**批次（非历史首次出现批次）；`last_changed_by`=stats.py **检出**值变更的最近批次（建账前变更不记，如 site/reader 621→622 系主题枢纽页批次新增、早于建账）；`generator` 恒为 `scripts/stats.py` 故省略列。
 
+| key | value | domain | introduced_by | last_changed_by |
+|---|---|---|---|---|
 | a1_a6_docs | 629 | docs/01-06 六板块顶层内容 .md（排除 README） | W505 | W1243 |
 | a2_docs | 44 | docs/06-个人随笔/*.md（排除 README） | W904 | W904 |
 | a3_docs | 215 | docs/02-人物深度分析/*.md（排除 README） | W904 | W904 |

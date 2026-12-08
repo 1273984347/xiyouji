@@ -298,11 +298,13 @@ def render_index(hist, entities):
         "",
         "## 正向：stats key 实体卡",
         "",
-        "| key | value | domain | introduced_by | last_changed_by |",
-        "|---|---|---|---|---|",
-        # W716 表头注：三字段语义（introduced_by/last_changed_by 为批次视角·generator 恒同值故省略列）
+        # W716 字段语义注：三字段（introduced_by/last_changed_by 为批次视角·generator 恒同值故省略列）。
+        # W1443（L-24 根修）：注释必须放在表格**之前**——Markdown 表头分隔行与数据行之间插入
+        # 非表格行会令表格渲染断裂（原位置在 `|---|---|` 之后、首条数据之前）。
         "> **字段语义（W716 注）**：`introduced_by`=口径首次**正式化**批次（非历史首次出现批次）；`last_changed_by`=stats.py **检出**值变更的最近批次（建账前变更不记，如 site/reader 621→622 系主题枢纽页批次新增、早于建账）；`generator` 恒为 `scripts/stats.py` 故省略列。",
         "",
+        "| key | value | domain | introduced_by | last_changed_by |",
+        "|---|---|---|---|---|",
     ]
     for k in sorted(entities):
         e = entities[k]

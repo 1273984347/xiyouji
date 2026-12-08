@@ -3,7 +3,7 @@
 > **定位**：《详解西游记》＝「一源多形·数字人文可视化解读《西游记》100 回」——docs/ 解读文档 629<!--stats:a1_a6_docs--> 篇 + 纯静态站（file:// 直开）+ 90<!--stats:visualization_pages--> 个 D3/Three 可视化页 + 渡口问津 Web Agent。
 > **本文件是 AI 行为地图，不是手册**：铁律＋路由＋命令。规模/目录/架构看 README 与 STRUCTURE（§ 路由表）；治理文件自身的改法看 docs/agent/MAINTAINING.md；现役规模与状态以 `python scripts/agent_start.py` 实读为准（防记忆代读）。
 
-## 一、硬约束（铁律 24 条·每会话为真·违反即返工）
+## 一、硬约束（铁律 25 条·每会话为真·违反即返工）
 
 1. **六文档同步（W393 降级）**：每完成一个 W 批次，核心 2（CHANGELOG + HANDOVER）必须写，辅助 4（README/STRUCTURE/项目说明/file-index）里程碑时跑 bump_version.py 补齐。
 2. **E1 铁律（声明 ≠ 落地）**：每个文件修改后 Grep spot-check 验证落地，禁止假收敛。
@@ -76,4 +76,4 @@ Windows 单机的解释器三语境 / 编码 / heredoc / curl / 路径等环境�
 2. 每批核心 2 同步（CHANGELOG + HANDOVER）·批次经台账认领·提交一律 safe_commit（防代提）。
 3. 有复用价值的教训落 pitfalls（16-⑥ 载体铁则）·同类两犯的纪律**上提本文件铁律区**（上提后在坑条目预防段标注）。
 
-*本文件由 AGENTS 通读项目后生成于 2026-08-16（v2.3.73 W458）；W458-W707 沿革已迁 [archive/docs/AGENTS-ARCHIVE.md](archive/docs/AGENTS-ARCHIVE.md)（W709 建·W1437-W1437 级联自动滚动·脚注保留最近 5 条·每条 ≤120 字·日期阿拉伯形态·grep 查勿通读）；2026-12-08（W1438）A2b 力导向判据去抖动：sim.tick×20 比较节点坐标，rAF 冻结不再误判；2026-12-08（W1439）Code scanning 清理：4 条 path-injection 根修（规范边界断言）+ 14 条有据处置；2026-12-08（W1440）path-injection 守卫收敛：合取守卫改单条件 startsWith（归一复用同一根），4 条告警复核归零；2026-12-08（W1441）项目口径量化对比报告入库：一页报告落成仓内，项目说明写入 4 项口径保留，明确不写零保留全绿；2026-12-08（W1442）P1 安全批：guardPath 入口拒 Windows ADS/尾点形态，四条负向单测与独立复现均绿，闭合 L-21。如与上述权威文档冲突，以权威文档为准。*
+*本文件由 AGENTS 通读项目后生成于 2026-08-16（v2.3.73 W458）；W458-W707 沿革已迁 [archive/docs/AGENTS-ARCHIVE.md](archive/docs/AGENTS-ARCHIVE.md)（W709 建·W1438-W1438 级联自动滚动·脚注保留最近 5 条·每条 ≤120 字·日期阿拉伯形态·grep 查勿通读）；2026-12-08（W1439）Code scanning 清理：4 条 path-injection 根修（规范边界断言）+ 14 条有据处置；2026-12-08（W1440）path-injection 守卫收敛：合取守卫改单条件 startsWith（归一复用同一根），4 条告警复核归零；2026-12-08（W1441）项目口径量化对比报告入库：一页报告落成仓内，项目说明写入 4 项口径保留，明确不写零保留全绿；2026-12-08（W1442）P1 安全批：guardPath 入口拒 Windows ADS/尾点形态，四条负向单测与独立复现均绿，闭合 L-21；2026-12-08（W1443）P2 三项清偿：铁律数判据根修、台账幽灵文件订正、stats-index 表格断裂修复。如与上述权威文档冲突，以权威文档为准。*
