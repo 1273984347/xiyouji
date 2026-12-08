@@ -4432,6 +4432,7 @@
    "docs": [
     "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/文档规范.md",
+    "docs/00-导读/遗留总账.md",
     "docs/agent/batch-closeout-checklist.md",
     "docs/agent/gates.md",
     "docs/agent/pitfalls-topics/flow-collab.md"

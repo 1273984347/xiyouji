@@ -5,8 +5,10 @@
 > **来源**：用户指令「把这次量化对比整理成一页报告；把 4 项保留写进项目说明，别写零豁免全绿」。延续上一会话只读审计结论，落成仓内报告防只存会话记忆。
 > - **T1 报告入库**：新增 docs/11-方案报告/治理与核查/w1441-项目口径量化对比报告.md（编号 160），三层交叉验证（stats 33 键 / agent_start 实读 / 独立数盘）+ 全量门禁实跑 EXIT=0，9 项量化对账零漂移；数字用 stats 标记随 sweep 自动跟随。
 > - **T2 项目说明保留**：docs/00-导读/项目说明.md 项目状态段新增「口径诚实声明（4 项保留）」——7 页缺内嵌回退 / 公共层覆盖率 12% vs 40% / 三项冻结豁免 / 84 槽 vs 90 段口径，明确不写零保留全绿。
-> - **T3 开工前置**：台账超窗归档（迁出 W1381-W1382 两行）+ 对抗审查超阈派发只读 subagent（A-G 七项·结果按模板处置）。
-> - **验证**：stats.py --check 零差异 + verify_delivery.py --scope full EXIT=0 + 报告无绝对化表述 + TODOS/HANDOVER 在途同号。
+> - **T3 开工前置**：台账超窗归档（迁出 W1381-W1382 两行）+ 对抗审查超阈派发只读 subagent（A-G 七项·耗时 29m53s·全程只读）。
+> - **声明与实况不符项**（对抗审查回报）：① 台账 W1436 关键文件列登记 `scripts/check_rel3d_perf.js`，实测该路径 HEAD 与全历史均不存在 ⇒ L-23；② HANDOVER 曾写「待推送后复核 CodeQL」，实测 GitHub API open=0 ⇒ 本批订正。无 P0；规模口径 629/90/434/84 全链一致，W1396–W1440 CHANGELOG 45 段 == 台账 45 行无跳号。
+> - **对抗审查发现（编号化入账·C4-h）**：P1 一项（Windows 保护路径经 ADS/尾点绕过·agent-web tools.ts·L-21）+ P2 三项（铁律数声明 24 实为 25·L-22 / 台账 W1436 幽灵文件·L-23 / stats-index 表格断裂·L-24）——P1 涉另一产品线安全码，须用户拍板开工；三项 P2 与 P1 均已登记遗留总账，未在本批擅自扩大范围。
+> - **验证**：stats.py --check 零差异 + verify_delivery.py --scope full EXIT=0（90 段）+ 报告无绝对化表述 + TODOS/HANDOVER 在途同号 + doc-sync C4-h 有 L-xx 登记。
 > - **文件**：docs/11-方案报告/治理与核查/w1441-项目口径量化对比报告.md、docs/11-方案报告/README.md、docs/00-导读/项目说明.md、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1441_spec.json
 
 
