@@ -28,7 +28,7 @@
 ## 一、当前进度（W1442 在路径守卫入口拒绝 ADS 与尾随点空格形态，闭合对抗审查发现的 Windows 保护路径绕过；更早批次详见 CHANGELOG.md）
 
 > **近四批已收官并推送（W1396–W1399·2026-12-03）**：W1396 Harness phase-1（doc-sync 适配器）/ W1397 pre-commit P0 根修 / W1398 Harness phase-2（a11y 单门禁）/ W1399 坑表 E-325 + Delivery Gate 近 19 批耗时实算——四批均已入 `origin/main`（区间 `553a7ad8b`..`6cb9feafd`），CI 全绿，细节见各批 CHANGELOG 段；此前「未 push / 在途」表述已由本批按 git 实况订正。
-> **当前在途 = W1442**（P1 安全批：agent-web tools.ts Windows 保护路径 ADS/尾点绕过根修·清偿 L-21·断点：路径形态守卫落地→4 负向单测→tools/server 测试→级联→门禁→提交；判据见 TODOS §一）。
+> **当前在途 = 无**（W1442 已提交 `da62d64db` 并收官：agent-web 路径守卫拒绝 Windows ADS/尾点绕过·L-21 闭合，tools 55 pass / server 167 pass / verify full EXIT=0 90 段）。
 > W1441 已提交 `9e167ab9f` 并收官：项目口径量化对比报告入库 + 项目说明写入 4 项口径保留，verify full EXIT=0 90 段·台账 token 对抗审查已派发。
 > W1440 已提交 `ff592809d` 并收官：path-injection 守卫收敛为「归一 + 单条件 startsWith」，tools 51/51 · server 163 pass · verify 核心全绿；CodeQL open=0 已由 GitHub API 实测（本批订正「待推送后复核」的落后表述）。
 

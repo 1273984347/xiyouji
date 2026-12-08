@@ -10,12 +10,7 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-- **W1442 P1 安全批：agent-web tools.ts Windows 保护路径绕过根修（清偿 L-21）**：
-  - 已完成：开批占号 W1442 + 台账认领行；对抗审查隔离 temp 实证（`.env:secret` / `verify_delivery.py:secret` / `verify_delivery.py.` 写入返回成功且读回 PWN·主文件未变）
-  - 已完成：施工——`guardPath` 入口加 `hasIllegalPathSegment`（拒 rel 段含 `:`/尾随点空格），4 条负向单测 T1.3c-f 全绿；tools.test.ts 55 pass + server 167 pass（4 SKIP 既有）；tsc -b 绿；独立复现 4 个 PWN 场景全 REJECTED 且主文件哈希不变
-  - 当前步骤：spec 组装 → batch_cascade → 门禁 → 提交 → 收官并闭合 L-21
-  - 判据：4 条负向单测红转绿（ADS/尾点形态均拒且主文件 sha256 不变）+ tools.test.ts 全绿 + server 163 pass + verify full EXIT=0
-  - 关键文件：xiyouji-agent-web/server/engine/tools.ts · tools.test.ts · TODOS.md · HANDOVER.md · CHANGELOG.md · docs/00-导读/遗留总账.md
+（无——W1442 已于 2026-12-08 提交 `da62d64db` 并收官：agent-web 路径守卫拒绝 Windows ADS/尾点绕过，L-21 闭合，tools 55 pass / server 167 pass / verify full EXIT=0 90 段）
 
 ## 一之二、挂起交付（下一批首笔提交带走）
 
