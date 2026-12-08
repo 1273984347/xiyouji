@@ -10,13 +10,7 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-- **W1441 项目口径量化对比报告 + 项目说明 4 项保留**：
-  - 已完成：开批占号 W1441 + 台账认领行；三层交叉验证取证（stats.json 33 键 / agent_start 实读 / 独立数盘）+ 全量门禁实跑 EXIT=0（90 段）
-  - 当前步骤：施工——报告落盘 `docs/11-方案报告/治理与核查/w1441-项目口径量化对比报告.md` + README 登记；项目说明「项目状态」段写入 4 项口径保留
-  - 下一步：spec 组装（PASS）→ batch_cascade --apply 全量通道（因 spec.json 非 md 不满足 light 准入）已完成 → stats 已刷新 report_docs 268 → verify full → safe_commit → 收官
-  - 判据：`stats.py --check` 零差异 + `verify_delivery.py --scope full` EXIT=0 + 报告含 4 项保留且无「零豁免全绿」字面 + TODOS/HANDOVER 在途同号
-  - 关键文件：docs/11-方案报告/治理与核查/ 新报告 · docs/11-方案报告/README.md · docs/00-导读/项目说明.md · scripts/output/stats.json
-  - 记忆来源：上一会话量化审计结论（本批落成仓内报告，防只存会话记忆）
+（无——W1441 已于 2026-12-08 提交 `9e167ab9f` 并收官：量化对比报告入库 + 项目说明 4 项口径保留，verify full EXIT=0 90 段·对抗审查已派发）
 
 ## 一之二、挂起交付（下一批首笔提交带走）
 
