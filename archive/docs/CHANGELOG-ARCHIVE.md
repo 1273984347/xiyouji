@@ -25,6 +25,20 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1377（2026-12-01）：变异规格按频次增补
+
+**本批要点**（W1377 变异规格按 FAIL 频次增补批）：
+
+> **来源**：用户指令「按频次补一批规格」。先按 CHANGELOG（现行 + 5 份归档，16747 行）统计「FAIL 行中提及门禁段名」的频次，再按频次从高到低挑可执行的门禁，不按字母序。
+> - **频次实测（top）**：搜索索引 21 · 目录文档 15 · 文档口径 7 · 提交范围 6 · 可引用性 5 · 可视化数据 5 · 计划方案合规 5 · 坑表编号 4 · 索引健康 3 · 脚本覆盖/降级声明/朱砂实底/内联语法/设计令牌/元信息块 各 2。
+> - **新增 8 条**：目录文档（45·频次 15）· 文档口径（31·7）· 索引健康（17·3）· 脚本覆盖（42·2）· 降级声明（30·2）· 数据集清单（63）· 内联残留 · 目录文档负对照。全部在 worktree 实跑核验，**17 条判红 + 3 条负对照**。
+> - **覆盖率 8.8% → 15.0%**（17/113）；其余 96 个门禁仍是未验证的 oracle，已在 gates.md 如实标注。
+> - **副本方法换了（关键经验）**：瘦拷贝（只拷文本件，27 秒）只能覆盖约 10 个门禁——目录文档/文档口径/脚本覆盖 等基线直接红（缺图片与 `scripts/output` 派生件）。改用 **`git worktree add --detach`**（实测 20 秒 / 979MB，完整检出 + 独立 git），高频门禁才跑得起来；建好后须跑一次 `gen_folder_docs --refresh` 并提交基线。
+> - **测试台补 `args` 支持**（W1377）：报告型门禁（如 `check_folder_docs --gate`）不带参时 rc 恒 0，规格会「通过」却没验判据——这类假通过比没规格更危险。
+> - **排除项（如实记录）**：`check_vermilion_solid` / `check_chart_values` 依赖 playwright，副本无 `node_modules` ⇒ 无法在此环境配规格；`check_commit_scope` 判据读暂存区，测试台不建索引 ⇒ 暂不覆盖。
+> - **验证**：`mutation_lab --apply --worktree ../xiyouji-mut` ⇒ **ran=20 bad=0**（含前 12 条在同一 worktree 的复跑）；`pytest test_mutation_specs + test_mutation_lab` 7 passed。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/gates.md、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1377.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1377_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html。
+
 ### W1376（2026-12-01）：变异测试规格补齐
 
 **本批要点**（W1376 变异测试规格补齐批）：

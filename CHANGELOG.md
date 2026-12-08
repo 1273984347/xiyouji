@@ -1,3 +1,15 @@
+### W1441（2026-12-08）：项目口径量化对比报告入库 + 项目说明 4 项口径保留
+
+**本批要点**（W1441 项目口径量化对比报告入库 + 项目说明 4 项口径保留）：
+
+> **来源**：用户指令「把这次量化对比整理成一页报告；把 4 项保留写进项目说明，别写零豁免全绿」。延续上一会话只读审计结论，落成仓内报告防只存会话记忆。
+> - **T1 报告入库**：新增 docs/11-方案报告/治理与核查/w1441-项目口径量化对比报告.md（编号 160），三层交叉验证（stats 33 键 / agent_start 实读 / 独立数盘）+ 全量门禁实跑 EXIT=0，9 项量化对账零漂移；数字用 stats 标记随 sweep 自动跟随。
+> - **T2 项目说明保留**：docs/00-导读/项目说明.md 项目状态段新增「口径诚实声明（4 项保留）」——7 页缺内嵌回退 / 公共层覆盖率 12% vs 40% / 三项冻结豁免 / 84 槽 vs 90 段口径，明确不写零保留全绿。
+> - **T3 开工前置**：台账超窗归档（迁出 W1381-W1382 两行）+ 对抗审查超阈派发只读 subagent（A-G 七项·结果按模板处置）。
+> - **验证**：stats.py --check 零差异 + verify_delivery.py --scope full EXIT=0 + 报告无绝对化表述 + TODOS/HANDOVER 在途同号。
+> - **文件**：docs/11-方案报告/治理与核查/w1441-项目口径量化对比报告.md、docs/11-方案报告/README.md、docs/00-导读/项目说明.md、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1441_spec.json
+
+
 ### W1440（2026-12-08）：path-injection 守卫收敛（CodeQL 可判形态）
 
 **本批要点**（W1440 path-injection 守卫收敛）：
@@ -854,20 +866,6 @@
 > - **验证**：`pytest tests/unit/test_mutation_specs.py + test_mutation_lab.py` 8 passed（新增 stage/create_file 能力锁与 create_file 残留断言）。
 > - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、pytest.ini、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1378.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1378_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/test_mutation_specs.py。
 
-### W1377（2026-12-01）：变异规格按频次增补
-
-**本批要点**（W1377 变异规格按 FAIL 频次增补批）：
-
-> **来源**：用户指令「按频次补一批规格」。先按 CHANGELOG（现行 + 5 份归档，16747 行）统计「FAIL 行中提及门禁段名」的频次，再按频次从高到低挑可执行的门禁，不按字母序。
-> - **频次实测（top）**：搜索索引 21 · 目录文档 15 · 文档口径 7 · 提交范围 6 · 可引用性 5 · 可视化数据 5 · 计划方案合规 5 · 坑表编号 4 · 索引健康 3 · 脚本覆盖/降级声明/朱砂实底/内联语法/设计令牌/元信息块 各 2。
-> - **新增 8 条**：目录文档（45·频次 15）· 文档口径（31·7）· 索引健康（17·3）· 脚本覆盖（42·2）· 降级声明（30·2）· 数据集清单（63）· 内联残留 · 目录文档负对照。全部在 worktree 实跑核验，**17 条判红 + 3 条负对照**。
-> - **覆盖率 8.8% → 15.0%**（17/113）；其余 96 个门禁仍是未验证的 oracle，已在 gates.md 如实标注。
-> - **副本方法换了（关键经验）**：瘦拷贝（只拷文本件，27 秒）只能覆盖约 10 个门禁——目录文档/文档口径/脚本覆盖 等基线直接红（缺图片与 `scripts/output` 派生件）。改用 **`git worktree add --detach`**（实测 20 秒 / 979MB，完整检出 + 独立 git），高频门禁才跑得起来；建好后须跑一次 `gen_folder_docs --refresh` 并提交基线。
-> - **测试台补 `args` 支持**（W1377）：报告型门禁（如 `check_folder_docs --gate`）不带参时 rc 恒 0，规格会「通过」却没验判据——这类假通过比没规格更危险。
-> - **排除项（如实记录）**：`check_vermilion_solid` / `check_chart_values` 依赖 playwright，副本无 `node_modules` ⇒ 无法在此环境配规格；`check_commit_scope` 判据读暂存区，测试台不建索引 ⇒ 暂不覆盖。
-> - **验证**：`mutation_lab --apply --worktree ../xiyouji-mut` ⇒ **ran=20 bad=0**（含前 12 条在同一 worktree 的复跑）；`pytest test_mutation_specs + test_mutation_lab` 7 passed。
-> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/gates.md、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1377.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1377_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -875,7 +873,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1440），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1441），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
