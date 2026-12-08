@@ -10,7 +10,12 @@
 
 > 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头，其下必须含 已完成 / 当前步骤 / 下一步 / 判据 / 关键文件 五行；无进行中时本段只写「（无）」——收官未删会被门禁判红。
 
-（无——W1441 已于 2026-12-08 提交 `9e167ab9f` 并收官：量化对比报告入库 + 项目说明 4 项口径保留，verify full EXIT=0 90 段·对抗审查已派发）
+- **W1442 P1 安全批：agent-web tools.ts Windows 保护路径绕过根修（清偿 L-21）**：
+  - 已完成：开批占号 W1442 + 台账认领行；对抗审查隔离 temp 实证（`.env:secret` / `verify_delivery.py:secret` / `verify_delivery.py.` 写入返回成功且读回 PWN·主文件未变）
+  - 已完成：施工——`guardPath` 入口加 `hasIllegalPathSegment`（拒 rel 段含 `:`/尾随点空格），4 条负向单测 T1.3c-f 全绿；tools.test.ts 55 pass + server 167 pass（4 SKIP 既有）；tsc -b 绿；独立复现 4 个 PWN 场景全 REJECTED 且主文件哈希不变
+  - 当前步骤：spec 组装 → batch_cascade → 门禁 → 提交 → 收官并闭合 L-21
+  - 判据：4 条负向单测红转绿（ADS/尾点形态均拒且主文件 sha256 不变）+ tools.test.ts 全绿 + server 163 pass + verify full EXIT=0
+  - 关键文件：xiyouji-agent-web/server/engine/tools.ts · tools.test.ts · TODOS.md · HANDOVER.md · CHANGELOG.md · docs/00-导读/遗留总账.md
 
 ## 一之二、挂起交付（下一批首笔提交带走）
 
@@ -28,7 +33,6 @@
 | T4 | E9 治理移植 | GateKeeper / 绿洲 / 大赛三仓治理经验反向移植（W 编号对账口径复用） | 移植清单逐条落地且在本仓可跑（门禁或脚本实跑绿） |
 | T5 | S2 分享发布 | 12 篇 A2 随笔 + 15 篇 A4 专题 → 博客 / 公众号 / 知乎（**外发动作需用户拍板**） | 用户裁决后逐篇发布并回填链接 |
 | T6 | S4 学术投稿 | 基于 `docs/04-文化与历史背景/` + 学术论文索引 50 条撰写投稿 | 用户裁决后成稿并通过引文硬验证 |
-| T7 | 清偿 L-21（P1·安全） | agent-web tools.ts Windows 保护路径经 ADS/尾点绕过（隔离 temp 实测可写可读） | 用户拍板开工；win32 拒 `:`/尾点空格 + realpath 前后复检 + 4 条单测；tools/server 测试全绿 |
 | T8 | 清偿 L-22（P2） | 铁律数声明 24 实为 25（AGENTS/CLAUDE）+ check_claude_md 假绿 | 两处改 25 + 标题数==实列数判据落地，回归锁红绿 |
 | T9 | 清偿 L-23（P2） | 台账 W1436 幽灵文件 `scripts/check_rel3d_perf.js` | 关键文件列改为实存 `tests/unit/test_w1436_rel3d_scale_cap.py` |
 | T10 | 清偿 L-24（P2） | stats-index.md 表格断裂（注释放表头与数据行间） | stats.py 注释放表格前或数据行后，生成物表格渲染正常 |

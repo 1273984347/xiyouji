@@ -99,6 +99,22 @@ function checkProtected(relPosix: string, mode: "read" | "write"): void {
   }
 }
 
+/** 路径形态守卫（W1442·P1 根修）：拒绝 Windows 文件系统的两类歧义形态。
+ *  ① NTFS 备用数据流（ADS）：`.env:secret` / `verify_delivery.py:secret`——磁盘上主文件未变，
+ *     ADS 不入 git，但 write_file 落 stream、read_file 可读回 ⇒ DENY 黑名单「读+写双面」被破。
+ *  ② 尾随点/空格：`verify_delivery.py.` / `.git `——Windows 会静默归一到去尾点的真实文件，
+ *     而 DENY 正则以 `$`/`.` 收尾，对尾点形态失配。
+ *  根因是「黑名单按可见文件名匹配，而文件系统按归一后名字访问」⇒ 正解不是给每条 DENY 正则
+ *  补变体（补丁加补丁），而是在路径入口拒绝这类形态本身——业务路径不需要 ADS 与尾随空白。
+ *  盘符形态（如 `C:foo`）同样含冒号，一并拒绝；其报错措辞沿用「越界」不破坏既有 T1.1 断言。 */
+function hasIllegalPathSegment(rel: string): boolean {
+  return rel.split(/[\\/]+/).some((seg) => {
+    if (seg.includes(":")) return true; // ADS 分隔符 / 盘符相对形态
+    if (seg === "." || seg === "..") return false;
+    return seg.endsWith(".") || seg.endsWith(" ");
+  });
+}
+
 /** 路径守卫：归一后必须落在工作目录根内（防 ../、绝对路径、symlink 逃逸）。
  *  W1440：守卫统一为「归一（path.resolve / fs.realpathSync）+ **单条件** startsWith(rootPrefix)」。
  *  取证：W1439 的写法是 `x !== root && !x.startsWith(root + sep)`——其「继续执行」路径等价于
@@ -108,6 +124,11 @@ function guardPath(root: string, rel: string, mode: "read" | "write", mustExist:
   const rootPrefix = root.endsWith(path.sep) ? root : root + path.sep;
   // 跨平台片段判定：反斜杠一律视作分隔符——Windows 形态的 `..\..\x` 在 POSIX 上只是一个
   // 文件名（path.resolve 不会归一），但语义上仍属越界尝试 ⇒ 平台无关口径直接拒绝。
+  // W1442 P1：形态守卫先于 path.resolve——ADS/尾点的歧义在归一前就要拦，否则 resolve 会
+  // 把它当成合法文件名交给 DENY 判定（DENY 正则按可见形态写，无法覆盖文件系统归一）。
+  if (hasIllegalPathSegment(rel)) {
+    throw new Error("路径越界：不接受含备用数据流（:）或尾随点/空格的路径段");
+  }
   if (rel.split(/[\\/]+/).includes("..")) {
     throw new Error("路径越界：仅允许项目工作目录内的相对路径");
   }

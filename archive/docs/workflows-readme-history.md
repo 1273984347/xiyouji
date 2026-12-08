@@ -249,3 +249,4 @@
 + W1439 Code scanning 告警清理：4 条 path-injection 根修加 14 条有据处置·无 workflow 结构改动）。
 + W1440 path-injection 守卫收敛：合取守卫改单条件 startsWith，归一复用同一根，4 条告警复核归零·无 workflow 结构改动）。
 + W1441 把量化对比三层交叉验证整理成一页报告入库，并在项目说明写入口径保留声明·无 workflow 结构改动）。
++ W1442 在路径守卫入口拒绝 ADS 与尾随点空格形态，闭合对抗审查发现的 Windows 保护路径绕过·无 workflow 结构改动）。

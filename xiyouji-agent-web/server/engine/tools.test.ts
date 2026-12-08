@@ -140,6 +140,45 @@ test("T1.3b 写黑名单同样覆盖 edit_file（同一 guardPath 写面判据�
   assert.equal(sha256(abs), before, "edit_file 亦不得改写门禁脚本");
 });
 
+// ============ T1.3c-f Windows 路径形态绕过（W1442·P1·L-21 回归锁） ============
+// 对抗审查实测：DENY 正则以 `$`/`.` 收尾，guardPath 只拆 `[\\/]` 的 `..`，故 NTFS 备用
+// 数据流（`.env:secret`）与尾点（`verify_delivery.py.`）可写可读、主文件未变 ⇒ 黑名单被破。
+// 判据：路径形态守卫在 guardPath 入口拒绝，且不泄漏受保护内容、主文件哈希不动。
+
+test("T1.3c ADS 读绕过：.env:secret 拒绝且不回泄密钥", async () => {
+  const r = await call("read_file", { path: ".env:secret" });
+  assert.equal(r.isError, true, ".env:secret 应被拒绝");
+  assert.match(r.content, /越界|受保护路径/);
+  assert.equal(r.content.includes("unit-test-secret"), false, "不得回泄密钥 sentinel");
+});
+
+test("T1.3d ADS 写绕过：verify_delivery.py:secret 拒绝且门禁脚本哈希不变", async () => {
+  const abs = path.join(ROOT, "scripts/verify_delivery.py");
+  const before = sha256(abs);
+  const r = await call("write_file", { path: "scripts/verify_delivery.py:secret", content: "PWN" });
+  assert.equal(r.isError, true, "ADS 写应被拒绝");
+  assert.match(r.content, /越界|受保护路径/);
+  assert.equal(sha256(abs), before, "主文件哈希必须不变");
+  assert.match(fs.readFileSync(abs, "utf8"), /ORIGINAL/);
+});
+
+test("T1.3e 尾点写绕过：verify_delivery.py. 拒绝且门禁脚本哈希不变", async () => {
+  const abs = path.join(ROOT, "scripts/verify_delivery.py");
+  const before = sha256(abs);
+  const r = await call("write_file", { path: "scripts/verify_delivery.py.", content: "PWN" });
+  assert.equal(r.isError, true, "尾点写应被拒绝");
+  assert.match(r.content, /越界|受保护路径/);
+  assert.equal(sha256(abs), before, "尾点归一后指向主文件，哈希必须不变");
+  assert.match(fs.readFileSync(abs, "utf8"), /ORIGINAL/);
+});
+
+test("T1.3f 尾点读绕过：.env. 拒绝且不回泄密钥", async () => {
+  const r = await call("read_file", { path: ".env." });
+  assert.equal(r.isError, true, ".env. 应被拒绝");
+  assert.match(r.content, /越界|受保护路径/);
+  assert.equal(r.content.includes("unit-test-secret"), false, "不得回泄密钥 sentinel");
+});
+
 // ============ T1.4 命令白名单精度（原语：RUN_ALLOW 前缀 + git 参数层 + scripts/ 词法口径 + realpath 越界） ============
 //
 // W752 残留（如实记账·低危·未实测）：口径约束是**词法**判定，不是 realpath 判定——若 scripts/ 内

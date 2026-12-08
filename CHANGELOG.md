@@ -1,3 +1,15 @@
+### W1442（2026-12-08）：P1 安全批 agent-web tools.ts Windows 保护路径绕过根修
+
+**本批要点**（W1442 P1 安全批 agent-web tools.ts Windows 保护路径绕过根修）：
+
+> **来源**：W1441 对抗审查 P1（L-21）——隔离 temp 实测 write_file `.env:secret` / `verify_delivery.py:secret` / `verify_delivery.py.` 返回「已写入」且 read_file 读回 PWN，主文件未变（ADS 不入 git）⇒ 黑名单读+写双面语义被破。用户 2026-12-08 拍板开工。
+> - **根因**：DENY 正则以 `$`/`.` 收尾按可见文件名匹配，而 Windows 文件系统按归一后名字访问（ADS 冒号、尾点/空格静默归一）⇒ 判据与访问面脱节。非黑名单漏项，属结构性成因。
+> - **根修（非补丁加补丁）**：`guardPath` 入口新增 `hasIllegalPathSegment` 形态守卫，拒绝 rel 任一段含冒号（ADS/盘符）或尾随点/空格；W1440 的单条件 startsWith 判据与 dual checkProtected 不动（CodeQL 可判形态保留）。三处读写 sink（read_file/write_file/edit_file）全部经 guardPath，覆盖完整。
+> - **回归锁**：tools.test.ts 新增 T1.3c-f 四条负向单测（ADS 读/写、尾点读/写·主文件 sha256 不变 + 不回泄 sentinel）。tools 专项 55 pass / server 套件 167 pass / tsc -b 绿（SKIP 为既有 PG 不可达与本机建链权限）。
+> - **独立复现**：隔离 temp 重跑审查者 PWN 场景，四例全部 REJECTED 且主文件内容保持 ORIGINAL。
+> - **文件**：xiyouji-agent-web/server/engine/tools.ts、xiyouji-agent-web/server/engine/tools.test.ts、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/遗留总账.md
+
+
 ### W1441（2026-12-08）：项目口径量化对比报告入库 + 项目说明 4 项口径保留
 
 **本批要点**（W1441 项目口径量化对比报告入库 + 项目说明 4 项口径保留）：
@@ -854,20 +866,6 @@
 > - **验证**：`--apply` ran=32 bad=0；覆盖率 24.8%；`pytest test_mutation_specs` 通过。
 > - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/gates.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1379.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1379_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html。
 
-### W1378（2026-12-01）：测试台造索引态与规格增补
-
-**本批要点**（W1378 测试台能力扩展 + 规格增补批）：
-
-> **来源**：用户三项指令——① 让副本能造索引态（解锁「提交范围」判据）② 继续补 可引用性 / 计划方案合规 / 可视化数据 ③ 输出未验证 93 门禁的频次清单。
-> - **测试台两项新能力**（`scripts/mutation_lab.py`）：① `"stage": true` —— 把注入后的文件 `git add` 进副本索引，收尾 `git reset` 还原，供读索引的判据使用；② `create_file` 变异类型 —— 新建文件（验证「新增文件」类判据），收尾删除。
-> - **新增 4 条规格**：MUT-021 提交范围（索引塞入任何 spec 都不含的新文件 ⇒ `代提风险`）· MUT-022 可引用性（新建无锚点可视化页 ⇒ `基线外违规`）· MUT-023 提交范围**负对照**（暂存在 spec 内的文件应保持绿）· MUT-024 图表内容完备度（新建含图页但图元无 tooltip ⇒ `无 tooltip 可查细节`）。
-> - **覆盖率 15.0% → 17.7%**（20/113），规格 24 条（20 判红 + 4 负对照），`--apply` 实测 **ran=24 bad=0**。
-> - **两处实测踩坑（均已修）**：① `create_file` 分支被前置的「目标文件必须存在」检查挡死 ⇒ 先改存在性判定（`type != create_file` 才校验）；② `check_commit_scope` 有「按文件集反查 spec」兜底 ⇒ 暂存既有文件不判红，必须造**任何 spec 都不包含**的新文件才验得到判据。
-> - **计划方案合规 / 可视化数据 的边界（如实记录）**：`check_plan_template` 只判 `merge-base..HEAD` 的新增计划 ⇒ 需「在副本里提交」能力，本批不做；`check_chart_values` 需 playwright（副本无 node_modules）⇒ 不可跑；改用可静态运行的 `check_chart_content_completeness`（第 82 槽）代表「可视化数据」面。
-> - **未验证清单**：93 个门禁按历史 FAIL 频次排序（口径=CHANGELOG 现行+5 份归档 16747 行，同行含段名且含 FAIL/判红），含逐条阻断原因，落 `.workbuddy/reports/mutation-backlog-2026-12-01.md`（不入 docs，避免与批次门禁耦合）。
-> - **验证**：`pytest tests/unit/test_mutation_specs.py + test_mutation_lab.py` 8 passed（新增 stage/create_file 能力锁与 create_file 残留断言）。
-> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、pytest.ini、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1378.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1378_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/test_mutation_specs.py。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -875,7 +873,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1441），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1442），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

@@ -25,6 +25,20 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1378（2026-12-01）：测试台造索引态与规格增补
+
+**本批要点**（W1378 测试台能力扩展 + 规格增补批）：
+
+> **来源**：用户三项指令——① 让副本能造索引态（解锁「提交范围」判据）② 继续补 可引用性 / 计划方案合规 / 可视化数据 ③ 输出未验证 93 门禁的频次清单。
+> - **测试台两项新能力**（`scripts/mutation_lab.py`）：① `"stage": true` —— 把注入后的文件 `git add` 进副本索引，收尾 `git reset` 还原，供读索引的判据使用；② `create_file` 变异类型 —— 新建文件（验证「新增文件」类判据），收尾删除。
+> - **新增 4 条规格**：MUT-021 提交范围（索引塞入任何 spec 都不含的新文件 ⇒ `代提风险`）· MUT-022 可引用性（新建无锚点可视化页 ⇒ `基线外违规`）· MUT-023 提交范围**负对照**（暂存在 spec 内的文件应保持绿）· MUT-024 图表内容完备度（新建含图页但图元无 tooltip ⇒ `无 tooltip 可查细节`）。
+> - **覆盖率 15.0% → 17.7%**（20/113），规格 24 条（20 判红 + 4 负对照），`--apply` 实测 **ran=24 bad=0**。
+> - **两处实测踩坑（均已修）**：① `create_file` 分支被前置的「目标文件必须存在」检查挡死 ⇒ 先改存在性判定（`type != create_file` 才校验）；② `check_commit_scope` 有「按文件集反查 spec」兜底 ⇒ 暂存既有文件不判红，必须造**任何 spec 都不包含**的新文件才验得到判据。
+> - **计划方案合规 / 可视化数据 的边界（如实记录）**：`check_plan_template` 只判 `merge-base..HEAD` 的新增计划 ⇒ 需「在副本里提交」能力，本批不做；`check_chart_values` 需 playwright（副本无 node_modules）⇒ 不可跑；改用可静态运行的 `check_chart_content_completeness`（第 82 槽）代表「可视化数据」面。
+> - **未验证清单**：93 个门禁按历史 FAIL 频次排序（口径=CHANGELOG 现行+5 份归档 16747 行，同行含段名且含 FAIL/判红），含逐条阻断原因，落 `.workbuddy/reports/mutation-backlog-2026-12-01.md`（不入 docs，避免与批次门禁耦合）。
+> - **验证**：`pytest tests/unit/test_mutation_specs.py + test_mutation_lab.py` 8 passed（新增 stage/create_file 能力锁与 create_file 残留断言）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、pytest.ini、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1378.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1378_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/test_mutation_specs.py。
+
 ### W1377（2026-12-01）：变异规格按频次增补
 
 **本批要点**（W1377 变异规格按 FAIL 频次增补批）：

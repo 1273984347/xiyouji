@@ -763,7 +763,7 @@
     },
     {
       "page": "site/dukou-engine.html",
-      "sha": "00cce0f8bcba",
+      "sha": "583c8fc45593",
       "static": {
         "svg": true,
         "cls": false,
@@ -782,7 +782,7 @@
     },
     {
       "page": "site/index.html",
-      "sha": "1b37c51be11d",
+      "sha": "06258acf7639",
       "static": {
         "svg": true,
         "cls": false,
