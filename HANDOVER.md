@@ -28,7 +28,7 @@
 ## 一、当前进度（W1444 给台账文件清单列加机器判据，幽灵路径提交即红，零基线落地；更早批次详见 CHANGELOG.md）
 
 > **近四批已收官并推送（W1396–W1399·2026-12-03）**：W1396 Harness phase-1（doc-sync 适配器）/ W1397 pre-commit P0 根修 / W1398 Harness phase-2（a11y 单门禁）/ W1399 坑表 E-325 + Delivery Gate 近 19 批耗时实算——四批均已入 `origin/main`（区间 `553a7ad8b`..`6cb9feafd`），CI 全绿，细节见各批 CHANGELOG 段；此前「未 push / 在途」表述已由本批按 git 实况订正。
-> **当前在途 = W1444**（台账文件清单实存性判据·L-23 残余根修：check_governance_docs 第 9 项 + 自测 + 改正 W1410 历史失配；断点：判据落地→零存量验证→级联→门禁→提交）。
+> **当前在途 = 无**（W1444 已提交 `792d62832` 并收官：台账文件清单实存性判据落地——幽灵路径提交即红、零基线、自测 12/12、负向验证红绿成立；L-23 残余清零）。
 > W1443 已提交 `0a21fd276` 并收官：P2 三项清偿——铁律数 C6 判据根修 / 台账幽灵文件 / stats-index 表格断裂，L-22/23/24 闭合，self-test 9/9 + verify full EXIT=0 90 段。
 > W1442 已提交 `da62d64db` 并收官：agent-web 路径守卫拒绝 Windows ADS/尾点绕过·L-21 闭合，tools 55 pass / server 167 pass / verify full EXIT=0 90 段。
 > W1441 已提交 `9e167ab9f` 并收官：项目口径量化对比报告入库 + 项目说明写入 4 项口径保留，verify full EXIT=0 90 段·台账 token 对抗审查已派发。
