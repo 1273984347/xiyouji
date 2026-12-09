@@ -483,7 +483,8 @@
     "tests/unit/test_w1383_mutation_step.py",
     "tests/unit/test_w1385_ci_sim_cache_injection.py",
     "tests/unit/test_w1391_tool_batch.py",
-    "tests/unit/test_w1447_closestatus.py"
+    "tests/unit/test_w1447_closestatus.py",
+    "tests/unit/test_w1448_chain_autoreg.py"
    ],
    "weak_refs": [
     "check_script_coverage.py",
@@ -660,7 +661,8 @@
    ],
    "make": [],
    "tests": [
-    "tests/unit/test_chain_sync.py"
+    "tests/unit/test_chain_sync.py",
+    "tests/unit/test_w1448_chain_autoreg.py"
    ],
    "weak_refs": [
     "tracked_files.py"

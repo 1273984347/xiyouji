@@ -142,14 +142,29 @@ def missing_paths(paths):
     return [p for p in paths if not os.path.exists(os.path.join(ROOT, p))]
 
 
-def plan(spec, dirty, spec_path="", manifest_exists=None):
+def plan(spec, dirty, spec_path="", manifest_exists=None, chain_artifacts=None):
+    """链后补位计划。
+
+    **W1448**：`chain_artifacts` = 收官链**各步实际产生**的改动集合（由 batch_closeout 逐步
+    快照差集得到）。命中者不再判越界，转入 `to_register` 自动登记——判据从「人工清单」
+    换成「链内步骤的真实副作用」，同 W1446「应动面语义提取」的思路。
+    链外脏件（开工前就在树里的 / 并行会话的）仍 fail-closed，防代提边界不变。
+    """
     manifest = _gc.manifest_relpath(spec.get("batch", ""))
     if manifest_exists is None:
         manifest_exists = os.path.isfile(os.path.join(ROOT, manifest))
     row_gap = manifest_exists and manifest not in row_paths(spec)
     to_stage = stable_paths(spec, dirty, spec_path)
-    strays = [p for p in stray_paths(spec, dirty, spec_path) if p != manifest]
-    return {"manifest": manifest, "row_gap": row_gap, "to_stage": to_stage, "strays": strays}
+    listed = set(row_paths(spec))
+    auto = {p for p in (chain_artifacts or ()) if p not in listed and p != manifest}
+    strays = [p for p in stray_paths(spec, dirty, spec_path) if p != manifest and p not in auto]
+    # **W1448 修正**：不看 `p in dirty`——`dirty` 只覆盖未暂存面，而链内产物常已被前面
+    # 步骤 `git add`（如 refreshartifacts / entrymap 步自 add）⇒ 它们不在 dirty 却已在索引
+    # 里 ⇒ 只能由第 51 槽（索引面）发现，形成「chain_sync 说 0 越界 / 第 51 槽说 2 件 extra」
+    # 的口径分叉。改为：链内产物且文件实存 ⇒ 一律登记（登记面与索引面同口径）。
+    to_register = [p for p in sorted(auto) if os.path.exists(os.path.join(ROOT, p))]
+    return {"manifest": manifest, "row_gap": row_gap, "to_stage": to_stage,
+            "strays": strays, "to_register": to_register}
 
 
 def main(argv=None):
@@ -161,16 +176,19 @@ def main(argv=None):
     path = args.spec
     spec = load_spec(path)
     dirty = dirty_paths()
-    p = plan(spec, dirty, path)
-    print("[chain_sync] batch=%s 脏件=%d 待补暂存=%d 待补登记=%s 越界=%d"
-          % (spec.get("batch"), len(dirty), len(p["to_stage"]), "是" if p["row_gap"] else "否", len(p["strays"])))
+    p = plan(spec, dirty, path, chain_artifacts=spec.get("chain_artifacts") or ())
+    print("[chain_sync] batch=%s 脏件=%d 待补暂存=%d 待补登记=%s 自动登记=%d 越界=%d"
+          % (spec.get("batch"), len(dirty), len(p["to_stage"]), "是" if p["row_gap"] else "否",
+             len(p["to_register"]), len(p["strays"])))
     for x in p["to_stage"]:
         print("  + stage  %s" % x)
+    for x in p["to_register"]:
+        print("  ~ auto   %s（链内产物·W1448 自动登记）" % x)
     missing = missing_paths(p["to_stage"])
     for x in missing:
         print("  - skip   %s（工作树已不存在·改名/删除由 git mv/rm 入索引）" % x)
     for x in p["strays"]:
-        print("  ! stray  %s（不在 spec 登记面内·禁自动 add）" % x)
+        print("  ! stray  %s（不在 spec 登记面内且非链内产物·禁自动 add）" % x)
     if not args.apply:
         print("[chain_sync] 干跑结束（--apply 落盘）")
         return 1 if p["strays"] else 0
@@ -179,9 +197,20 @@ def main(argv=None):
     if changed:
         dump_spec(path, spec)
         print("  ~ 已补登记 %s" % p["manifest"])
+    # W1448：链内产物自动登记（只追加清单行 ⇒ 该件进入登记面，第 51 槽不再判 extra）
+    if p["to_register"]:
+        rows = spec.setdefault("file_index_rows", [])
+        for x in p["to_register"]:
+            rows.append("| %s | %s | 链内产物自动登记（W1448） |" % (x, spec.get("batch", "")))
+        dump_spec(path, spec)
+        changed = True
+        print("  ~ 已登记 %d 件链内产物（spec.file_index_rows）" % len(p["to_register"]))
     stage = [p for p in p["to_stage"] if p not in missing]
+    stage.extend(p["to_register"])
     if changed and p["manifest"] not in stage:
         stage.append(p["manifest"])
+    if path and _rel_to_root(path) not in stage:
+        stage.append(_rel_to_root(path))          # spec 自身有变 ⇒ 一并暂存
     if stage:
         r = subprocess.run(["git", "add", "--"] + stage, cwd=ROOT, check=False)
         print("  ~ 已暂存 %d 件（rc=%d）" % (len(stage), r.returncode))

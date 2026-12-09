@@ -1,3 +1,17 @@
+### W1448（2026-12-10）：链内产物自动登记（判据从人工清单换成步骤副作用）
+
+**本批要点**（W1448 链内产物自动登记）：
+
+> **来源**：用户 2026-12-10 批准「自动登记只对 git 已跟踪文件生效、全新文件仍 fail-closed」的边界后开工。
+> - **取证（三次实证）**：`chain_sync` 对「不在 spec 登记面内的脏件」fail-closed，而级联各步每批都改产物 ⇒ 靠人工预登记永远补不全：W1445 漏 32 件、W1446 漏 27 件、W1447 **预登记了 27 件仍漏 8 件**（台账腾窗归档件 / 两份方案报告版本行 / pytest.ini / stats 生成件 / tests 索引）。每次都要人工补 spec 再 `--resume-from sync`，实测 5–7 分钟一轮。
+> - **根因**：判据的输入面是**人工维护的清单**（与 W1446 CSP 应动面同型）——清单漏一项，判据就把链内产物当成「他方在途件」拦下。
+> - **修法（判据换成事实）**：`batch_closeout` 主循环**逐步快照** `git status --porcelain`，某步「执行前不在、执行后存在」的路径即该步产物，累积成 `_chain_artifacts`，在 `sync` 步注入 `spec.chain_artifacts`；`chain_sync.plan` 把命中者转入 `to_register` 自动追加 `file_index_rows` 并暂存。⇒ 链内产物自动进登记面，**链外脏件（开工前就在树里的 / 并行会话的）仍 fail-closed**——防代提边界不变。
+> - **resume 场景**：前几步没跑 ⇒ 无逐步快照 ⇒ fallback 到「**已跟踪**的脏件」（`git ls-files` 交集）；**未跟踪新文件不进**，与批准边界一致。
+> - **验证**：`pytest tests/unit/test_w1448_chain_autoreg.py` **6 passed**（链内命中转登记 / 链外仍越界 / 已登记不重复 / 无集合时全越界 / rename 取新名 / 空输入）；本批 closeout **故意不预登记级联产物**，实跑 sync 步自动兜住（见本批运行输出）。
+> - **改动分级**：收官链工具语义强化（非门禁豁免/基线新增），配纯函数单测。
+> - **文件**：scripts/chain_sync.py、scripts/batch_closeout.py、tests/unit/test_w1448_chain_autoreg.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1447（2026-12-09）：收官状态自动翻转（E-311① 落地·每批恒 1 笔）
 
 **本批要点**（W1447 收官状态自动翻转）：
@@ -858,20 +872,6 @@
 > - **验证**：pytest 2074 passed（tests 全树·pre_push_gate 同面·4 skipped）；ci_sim `--ci-steps` 21 项全 PASS（注入生效 + 干净断言绿）；ruff 改动面 0 违规。
 > - **文件**：.agent/skills/puti-shouye/SKILL.md、AGENTS.md、CITATION.cff、CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/pitfalls-detail-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/文档规范.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、pytest.ini、scripts/batch_closeout.py、scripts/check_motion_ban.py、scripts/ci_sim.py、scripts/color_delta_guard.py、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1385.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1266_render_legend.py、scripts/output/_w1385_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/plan_template_review.py、scripts/rag/eval/eval_retrieval.py、scripts/rag/page_router.py、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_check_path_form.py、tests/unit/test_verify_failclosed.py、tests/unit/test_w1385_ci_sim_cache_injection.py
 
-### W1384（2026-12-01）：渲染复核增量缓存
-
-**本批要点**（W1384 收官链效率优化批）：
-
-> **来源**：用户指令「优化一下效率」。先逐段实测定位瓶颈，不凭印象优化。
-> - **实测剖析（全链 12m14s）**：`_w1266_render_legend.py --all` **7m25s（占 62%）** · 豁免页模式 40s · mutation 步 95s（刚加） · 两 SVG 探针 <1s（已缓存） · prepare 4.5s · 其余约 2m。**瓶颈是渲染全量重扫，不是新加的 mutation 步**。
-> - **根因**：脚本每次对全部含图页重跑浏览器（每页 `wait_for_timeout(2000)` + 导航，180 页），尽管产物里**已存每页 sha**、且第 82 门禁逐页校验「档案 sha == 页面实况 sha」。典型的「有缓存数据、无缓存逻辑」。
-> - **根修（页级增量缓存）**：读旧档案 `{page: rec}` → 逐页算 sha（LF 归一，与门禁同口径）→ 命中复用旧 rec、变化页才重扫 → 按当前 targets 输出（删除页自然消失）。两个模式都加。
-> - **实测效果**：`--all` **7m25s → 3.8s**（缓存全命中），豁免页 40s → 1.3s；改 1 页后重扫 1 页 = 5.2s。全链预计 **12m14s → 约 4m45s（省 62%）**。第 82 门禁仍 0 FAIL。
-> - **fail-open 防护**：旧档案缺判定字段（pageVerdict/verdict/basis/legendItems/visibleLegend/seriesEvidence/consoleErrors/static/svgKinds 任一）⇒ 丢弃该条、回落重扫。防「缓存命中但门禁读到空值」。
-> - **未优化项（诚实登记）**：`check_chart_values` 48s 无缓存但已并行 5 workers，加缓存要改生产判据本体、风险收益不成比例，不动；mutation 步 95s 以保真优先，不动。
-> - **测试**：新增 `tests/unit/test_w1384_render_cache.py` 4 例（sha LF 归一 / 旧档案缺失损坏 fail-open 到空 / 主循环按 pending 分流 / 门禁 sha 校验未削弱）+ `test_chart_render_probe.py` 共 13 passed。
-> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/batch_closeout.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1384.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1266_render_legend.py、scripts/output/_w1384_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1384_render_cache.py。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -879,7 +879,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1447），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1448），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

@@ -25,6 +25,20 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1384（2026-12-01）：渲染复核增量缓存
+
+**本批要点**（W1384 收官链效率优化批）：
+
+> **来源**：用户指令「优化一下效率」。先逐段实测定位瓶颈，不凭印象优化。
+> - **实测剖析（全链 12m14s）**：`_w1266_render_legend.py --all` **7m25s（占 62%）** · 豁免页模式 40s · mutation 步 95s（刚加） · 两 SVG 探针 <1s（已缓存） · prepare 4.5s · 其余约 2m。**瓶颈是渲染全量重扫，不是新加的 mutation 步**。
+> - **根因**：脚本每次对全部含图页重跑浏览器（每页 `wait_for_timeout(2000)` + 导航，180 页），尽管产物里**已存每页 sha**、且第 82 门禁逐页校验「档案 sha == 页面实况 sha」。典型的「有缓存数据、无缓存逻辑」。
+> - **根修（页级增量缓存）**：读旧档案 `{page: rec}` → 逐页算 sha（LF 归一，与门禁同口径）→ 命中复用旧 rec、变化页才重扫 → 按当前 targets 输出（删除页自然消失）。两个模式都加。
+> - **实测效果**：`--all` **7m25s → 3.8s**（缓存全命中），豁免页 40s → 1.3s；改 1 页后重扫 1 页 = 5.2s。全链预计 **12m14s → 约 4m45s（省 62%）**。第 82 门禁仍 0 FAIL。
+> - **fail-open 防护**：旧档案缺判定字段（pageVerdict/verdict/basis/legendItems/visibleLegend/seriesEvidence/consoleErrors/static/svgKinds 任一）⇒ 丢弃该条、回落重扫。防「缓存命中但门禁读到空值」。
+> - **未优化项（诚实登记）**：`check_chart_values` 48s 无缓存但已并行 5 workers，加缓存要改生产判据本体、风险收益不成比例，不动；mutation 步 95s 以保真优先，不动。
+> - **测试**：新增 `tests/unit/test_w1384_render_cache.py` 4 例（sha LF 归一 / 旧档案缺失损坏 fail-open 到空 / 主循环按 pending 分流 / 门禁 sha 校验未削弱）+ `test_chart_render_probe.py` 共 13 passed。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/batch_closeout.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1384.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1266_render_legend.py、scripts/output/_w1384_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1384_render_cache.py。
+
 ### W1383（2026-12-01）：变异测试台接入收官链
 
 **本批要点**（W1383 变异规格自动执行批）：

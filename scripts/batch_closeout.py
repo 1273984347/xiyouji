@@ -148,6 +148,79 @@ def _run_mutation():
         run(["git", "worktree", "prune"])
 
 
+def parse_status_paths(text):
+    """`git status --porcelain`（非 -z）文本 → 路径集合（rename 取新名·纯函数）。
+
+    ⚠ **E-201**：非 `-z` 形态把非 ASCII 路径输出为八进制转义，**加 `-c core.quotePath=false`
+    也照转** ⇒ 中文路径永远匹配不上 spec 里的正常中文名。生产路径请用
+    `parse_status_paths_z`（`-z` 是唯一可还原形态）；本函数仅供 ASCII 夹具单测与兼容。
+    """
+    paths = set()
+    for ln in (text or "").splitlines():
+        if not ln.strip():
+            continue
+        raw = ln[3:].strip().replace('\\', '/')
+        if not raw:
+            continue
+        if ' -> ' in raw:
+            raw = raw.split(' -> ')[-1].strip().strip('"')
+        paths.add(raw)
+    return paths
+
+
+def parse_status_paths_z(text):
+    """`git status --porcelain -z` 文本 → 路径集合（**唯一可还原非 ASCII 的形态**·纯函数）。
+
+    `-z` 用 NUL 分隔：每段 `XY <path>`；rename/copy 时下一段是旧名 ⇒ 跳一段。
+    """
+    items = (text or "").split('\0')
+    paths = set()
+    skip = False
+    for item in items:
+        if skip:
+            skip = False
+            continue
+        if len(item) < 4:
+            continue
+        xy = item[:2]
+        raw = item[3:].replace('\\', '/')
+        if raw:
+            paths.add(raw)
+        if 'R' in xy or 'C' in xy:
+            skip = True
+    return paths
+
+
+def _status_paths():
+    """工作树脏件路径集合（相对根·正斜杠）。
+
+    **W1448 踩坑记录**：首版用非 `-z` 形态 ⇒ 4 件中文路径（台账归档件 / 项目说明 /
+    两份方案报告）被八进制转义、与 spec 中文名不匹配、误判越界（E-201 第 N 次复发·
+    坑表早已写明「唯一可还原形态是 -z」）。生产路径一律 `-z`。
+    """
+    rc, out = run(['git', 'status', '--porcelain', '-z'], cwd=ROOT)
+    return parse_status_paths_z(out) if rc == 0 else set()
+
+
+def _tracked_dirty_paths():
+    """已跟踪且脏的路径（resume 场景 fallback：前面各步已跑过、无逐步快照可用）。
+
+    只取 tracked ⇒ 新建文件不进（防并行会话新件被吸进本批），与批准边界一致。
+
+    **E-201 第三处**：`git ls-files` 默认同样把非 ASCII 路径八进制转义（且传中文路径
+    作命令行参数在 Windows 下有编码风险）⇒ 改为「全量 `-z` 输出 ∩ dirty」，两边都是
+    可还原形态，不做单个路径传参。
+    """
+    dirty = _status_paths()
+    if not dirty:
+        return set()
+    rc, out = run(['git', 'ls-files', '-z'], cwd=ROOT)
+    if rc != 0:
+        return set()
+    tracked = {x.replace('\\', '/') for x in out.split('\0') if x.strip()}
+    return dirty & tracked
+
+
 def _run_sync(spec_path, dry=False):
     """sync 步（W1404）：链后产物补位——把 `chain_sync` 的三件事接进收官链。
 
@@ -1095,6 +1168,25 @@ def _step_cspcheck(a, batch):
 
 
 def _step_sync(a, batch):
+    """W1448：把链内产物集合注入 spec.chain_artifacts，再委托 chain_sync 自动登记。
+
+    正常跑：集合 = 各步「执行前不在、执行后存在」的差集（精确到步）。
+    resume 跑：前几步没跑 ⇒ 无差集 ⇒ fallback 到「已跟踪的脏件」（新建文件仍拦）。
+    """
+    arts = set(getattr(a, '_chain_artifacts', None) or ())
+    if not arts and getattr(a, 'resume_from', ''):
+        arts = _tracked_dirty_paths()
+        if arts:
+            print('[sync] resume 模式无逐步快照 ⇒ fallback「已跟踪脏件」%d 件' % len(arts))
+    if arts and a.spec and os.path.isfile(os.path.join(ROOT, a.spec)):
+        import json as _json
+        sp = os.path.join(ROOT, a.spec)
+        with open(sp, encoding='utf-8') as fh:
+            spec = _json.load(fh)
+        spec['chain_artifacts'] = sorted(arts)
+        with open(sp, 'w', encoding='utf-8', newline='\n') as fh:
+            _json.dump(spec, fh, ensure_ascii=False, indent=2)
+        print('[sync] 链内产物 %d 件已注入 spec.chain_artifacts' % len(arts))
     return _run_sync(a.spec, dry=getattr(a, 'dry_run', False))
 
 
@@ -1290,7 +1382,15 @@ def main(argv=None):
         print('[closeout] 续跑自 %s ⇒ 跳过 %d 步（%s）'
               % (a.resume_from, len(skipped), ' → '.join(skipped) or '无'))
     for name in names:
-        if not STEP_RUNNERS[name](a, batch):
+        before = _status_paths()          # W1448：逐步快照（链内产物判据）
+        ok = STEP_RUNNERS[name](a, batch)
+        after = _status_paths()
+        arts = getattr(a, '_chain_artifacts', None)
+        if arts is None:
+            arts = set()
+        arts |= (after - before)
+        a._chain_artifacts = arts
+        if not ok:
             print('[closeout] FAIL 步 %s ⇒ 修复后可直接 --resume-from %s 续跑（免整链重跑）'
                   % (name, name))
             return 1

@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（186）
+## 文件（187）
 
 ### Python 脚本
 
@@ -200,6 +200,7 @@
 - `test_w1435_rel3d_chunking.py`
 - `test_w1436_rel3d_scale_cap.py`
 - `test_w1447_closestatus.py`
+- `test_w1448_chain_autoreg.py`
 
 ---
 
