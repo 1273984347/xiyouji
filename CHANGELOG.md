@@ -1,3 +1,18 @@
+### W1445（2026-12-09）：极限目标提示词改写模板落盘 + 坑表 434 条二犯分层诊断
+
+**本批要点**（W1445 极限目标提示词改写模板 + 坑表二犯分层诊断）：
+
+> **来源**：用户 2026-12-09 提出两类极限压测型提示词（「提速 100 倍 / 砍掉一半代码 / 每个 bug 变属性测试」与「在 ___ 前提下最大化稳定性性能」），要求改造成适配本仓的形态；并令「把 434 条坑按二犯率排个序，标出能直接当判据的」。
+> - **方法论落盘**（`docs/10-方法论沉淀/极限目标提示词改写模板.md`）：① 三个度量错配（倍数 / 砍代码 / 每个 bug）与其换法；② 模板 A 极限压测型（四项，每项须给改前实测→改后实测）；③ 模板 B 全局诊断型（四条不可破前提 + 五个面 + 每面四项输出）；④「在 ___ 的前提下」的填空判定标准=该前提能否被门禁直接判红；⑤ 100 倍拆四个不同单位（秒 / KB / tokens / 次），唯一有数量级空间的是「文档里写着→机器自动拦」（1→0）；⑥ 跨项目适配（茶途 / 量化 / 题库）。
+> - **诊断口径**（`docs/11-方案报告/治理与核查/w1445-坑表二犯分层诊断.md`）：实读六主题正本 434 条（与 stats 计数一致），三层判定 A 已守卫（文本含槽位/verify_delivery/已固化）60 条、B 可新增机检（可执行对象 + 判定谓词 + 无主观词）37 条、其余 337 条。
+> - **二犯证据只采信一种硬来源**：条目原文里 W 号与复发词（复发 / 二犯 / 三犯 / 两度 / 第二次 / 第三次）邻接——坑表无「复发次数」字段，多 W 号不作为复发依据。命中 14 条，分 T0（E-201 CJK 路径第五次）/ T1（CSP 哈希第三次、取证枚举三犯、级联落盘三犯）/ T2（10 条二次）。
+> - **核心结论**：T1 三条里两条早有明文铁律（铁律 3 CSP、七步链落盘自 add）仍复发 ⇒ 写进文档不足以阻断二犯，只有「在正确时机自动触发」才行。已复核本机 `core.hooksPath=.githooks` 生效、CSP 槽在 `SCOPE_SITE_SECTIONS` 内 ⇒ 复发发生在「改动未归入 site 轨」或「绕过钩子」的缝隙，属执行批要定位的具体面，非再加铁律可解。
+> - **门禁连带**：新增两文档触发 5 项连带（台账认领行 / 方法论 README 索引 / docs/INDEX 重建 / 搜索索引 1007 / 台账体积窗腾 2 行）；搜索索引与 docs_index 重跑后 CSP 零漂移。
+> - **W1444 遗留判据根修**（本批 gate 暴露·E-233 归因先回基线）：`check_governance_docs._strict_path_tokens` 第 131 行剥离注记正则 `（[^）]*）` 的字符类未排除换行 ⇒ 被判跨行改写候选（基线外新增 1 处；该文件本批未改、末次改动为 W1444 提交，故属存量红——W1444 验收只跑 verify 未跑 pytest）。修法＝字符类补 `\n` 排除（语义等价：输入本就是台账格单行文本，把隐含假设显式化），**非加基线**（不触 16⑦）⇒ 跨行门禁 0 FAIL（新增 0 处）、governance 自测 12/12、`test_cross_line_rewrite` 9 passed。
+> - **不做**：337 条「其余」不硬塞门禁（多数为协作纪律，机检化产假红反而降门禁可信度）；不新增豁免或基线；本批不改产品代码。
+> - **文件**：docs/10-方法论沉淀/极限目标提示词改写模板.md、docs/11-方案报告/治理与核查/w1445-坑表二犯分层诊断.md、docs/10-方法论沉淀/README.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1444（2026-12-08）：台账文件清单实存性判据（L-23 残余根修）
 
 **本批要点**（W1444 台账文件清单实存性判据）：
@@ -852,17 +867,6 @@
 > - **验证**：38 条全量 `ran=38 bad=0`；pytest 12 passed。
 > - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、pytest.ini、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1382.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1382_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/test_mutation_specs.py。
 
-### W1381（2026-12-01）：页面引用闭合变异规格
-
-**本批要点**（W1381 页面引用闭合规格批）：
-
-> **来源**：用户指令「先做 json_copies，public_layer_coverage 留最后」。
-> - **新增 2 条规格**：MUT-035（新建页 fetch 未部署 JSON ⇒ `基线外新增 1 条`）· MUT-036 负对照（fetch 已部署 JSON 保持绿）。规格 34→36，覆盖率 26.5%→**27.4%**（31/113）。历史 FAIL 频次>0 的未覆盖门禁只剩 1 个（`public_layer_coverage`·棘轮下限）。
-> - **关键判断：对齐注册实参，不验错判据**。此前记「json_copies 需带 135 件真值原件进副本」——**判断错了**。真相：verify 注册的是 `--closure-only`（只判闭合性、跳过对账），该模式在主库与副本基线均绿，**不需要搬运任何文件**。不带该参数跑全量会给 158 条「内容漂移」FAIL，但那是 CRLF/LF 行尾差异（原件 `\r\n`、副本 `\n`，内容相同），且非门禁实际调用面。
-> - **一条新的纪律写进文档**：`同一脚本的不同模式可能是完全不同的门禁面` —— 规格必须对齐 verify 注册的 `args`，否则验的是另一套判据。新增 `test_closure_gate_spec_uses_registered_args` 锁：从 verify_delivery 实读注册实参，与规格 args 对拍，注册面变了测试即红。
-> - **验证**：两条单跑通过；36 条全量 `ran=36 bad=0`；pytest 11 passed。
-> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、pytest.ini、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1381.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1381_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/test_mutation_specs.py。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -870,7 +874,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1444），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1445），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

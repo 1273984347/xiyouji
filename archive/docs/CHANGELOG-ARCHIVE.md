@@ -25,6 +25,17 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1381（2026-12-01）：页面引用闭合变异规格
+
+**本批要点**（W1381 页面引用闭合规格批）：
+
+> **来源**：用户指令「先做 json_copies，public_layer_coverage 留最后」。
+> - **新增 2 条规格**：MUT-035（新建页 fetch 未部署 JSON ⇒ `基线外新增 1 条`）· MUT-036 负对照（fetch 已部署 JSON 保持绿）。规格 34→36，覆盖率 26.5%→**27.4%**（31/113）。历史 FAIL 频次>0 的未覆盖门禁只剩 1 个（`public_layer_coverage`·棘轮下限）。
+> - **关键判断：对齐注册实参，不验错判据**。此前记「json_copies 需带 135 件真值原件进副本」——**判断错了**。真相：verify 注册的是 `--closure-only`（只判闭合性、跳过对账），该模式在主库与副本基线均绿，**不需要搬运任何文件**。不带该参数跑全量会给 158 条「内容漂移」FAIL，但那是 CRLF/LF 行尾差异（原件 `\r\n`、副本 `\n`，内容相同），且非门禁实际调用面。
+> - **一条新的纪律写进文档**：`同一脚本的不同模式可能是完全不同的门禁面` —— 规格必须对齐 verify 注册的 `args`，否则验的是另一套判据。新增 `test_closure_gate_spec_uses_registered_args` 锁：从 verify_delivery 实读注册实参，与规格 args 对拍，注册面变了测试即红。
+> - **验证**：两条单跑通过；36 条全量 `ran=36 bad=0`；pytest 11 passed。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、pytest.ini、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1381.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1381_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/test_mutation_specs.py。
+
 ### W1380（2026-12-01）：浏览器门禁变异规格
 
 **本批要点**（W1380 浏览器门禁变异规格批）：

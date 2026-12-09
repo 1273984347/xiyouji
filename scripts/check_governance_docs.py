@@ -128,7 +128,7 @@ _LEDGER_TOP_DIRS = ("scripts/", "docs/", "site/", "tests/", "archive/", "assets/
 
 def _strict_path_tokens(file_cell):
     """文件清单格 → 严格路径 token 列表（滤掉裸基名/通配符/散文注记）。"""
-    cell = re.sub(r"（[^）]*）", "", file_cell or "")
+    cell = re.sub(r"（[^\n）]*）", "", file_cell or "")
     out = []
     for p in re.split(r"[·,，]", cell):
         p = p.strip().strip("`").strip()

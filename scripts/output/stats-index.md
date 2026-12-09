@@ -22,7 +22,7 @@
 | icon_allowlist_entries | 63 | scripts/output/_w0949_icon_field_allowlist.json 顶层数组长度 | W1053 | W1261 |
 | inline_css_pages | 638 | site 全树含 INLINED 标记页 | W459 | 1333 |
 | learn_docs | 4 | docs/07-学以致用/*.md（排除 README） | W904 | W1096 |
-| methodology_docs | 29 | docs/10-方法论沉淀/*.md（含索引 README） | W070 | W1337 |
+| methodology_docs | 30 | docs/10-方法论沉淀/*.md（含索引 README） | W070 | 1445 |
 | pitfalls_cascade | 30 | pitfalls.md 主题「级联 / CHANGELOG」实测条目数 | W1215 | 1309 |
 | pitfalls_css | 91 | pitfalls.md 主题「CSS / 视觉渲染」实测条目数 | W1215 | W1299 |
 | pitfalls_data | 28 | pitfalls.md 主题「数据 / 内容可信度」实测条目数 | W1215 | 1287 |
@@ -31,7 +31,7 @@
 | pitfalls_js | 14 | pitfalls.md 主题「JS / CSP / 运行时」实测条目数 | W1215 | W1333 |
 | pitfalls_total | 434 | pitfalls.md 六主题实测条目之和（E-NN 本体口径） | W1215 | W1402 |
 | pytest_collected | 2220 | pytest --collect-only -q 收集数（tests/e2e 浏览器套件按 pytest.ini addopts 排除·W401 决议） | W830 | 1436 |
-| report_docs | 268 | docs/11-方案报告/**/*.md（含索引 README·W757 目录改名与子目录化） | W737 | 1441 |
+| report_docs | 269 | docs/11-方案报告/**/*.md（含索引 README·W757 目录改名与子目录化） | W737 | 1445 |
 | scan_files | 873 | html_total − _template.html − _shell.html（check_js_syntax/check_structure） | W459 | W1302 |
 | script_classes | 34 | scripts/[A-Z]_* 类目录数 | W528 | W528 |
 | seo_scanned | 873 | html_total − 两模板壳（check_seo_head SEO_EXCLUDE） | W591 | W1302 |
@@ -44,6 +44,10 @@
 | w864_entries | 0 | scripts/output/_w0864_accent_exemptions.json batches[].exemptions 条目合计 | W1053 | 1291 |
 
 ## 反向：W → stats key 变更（新→旧）
+
+### 1445（2026-12-09 08:42:12）
+- methodology_docs: 29 → 30
+- report_docs: 268 → 269
 
 ### 1441（2026-12-08 19:39:00）
 - report_docs: 267 → 268

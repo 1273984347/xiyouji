@@ -177,8 +177,6 @@
 
 
 
-| W1385 | ci_sim 缓存注入 | e533516f3 | W1385 | **已收官**（e533516f3·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1385） | — |
-| W1386 | CI 债清偿 forward-fix | 6d28e4503 | W1386 | **已收官**（6d28e4503·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1386） | — |
 | W1387 | 入口索引钩子扫描确定性根修 | 4f707dd2e | W1387 | **已收官**（4f707dd2e·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1387） | — |
 | W1388 | 入口索引 docs 扫描跟踪面口径 | 69ba35e89 | W1388 | **已收官**（69ba35e89·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1388） | — |
 | W1389 | 入口索引 git 参数顺序终修 | 36924f1cd | W1389 | **已收官**（36924f1cd·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1389） | — |
@@ -237,3 +235,4 @@
 | W1442 | P1 安全批 agent-web tools.ts Windows 保护路径 ADS/尾点绕过根修 | da62d64db | W1442 | **已收官**（da62d64db·git 反填·共 1 笔·P-43-01） | 本会话（W1442） | xiyouji-agent-web/server/engine/tools.ts · xiyouji-agent-web/server/engine/tools.test.ts | 本会话（W1442） | xiyouji-agent-web/server/engine/tools.ts · xiyouji-agent-web/server/engine/tools.test.ts · docs/00-导读/遗留总账.md |
 | W1443 | P2 三项清偿：铁律数声明与判据根修 / 台账幽灵文件 / stats-index 表格断裂 | 0a21fd276 | W1443 | **已收官**（0a21fd276·git 反填·共 1 笔·P-43-01） | 本会话（W1443） | AGENTS.md · CLAUDE.md · scripts/check_claude_md.py · scripts/stats.py | 本会话（W1443） | AGENTS.md · CLAUDE.md · scripts/check_claude_md.py · docs/00-导读/W批次编号对账表.md · scripts/stats.py · scripts/output/stats-index.md · docs/00-导读/遗留总账.md |
 | W1444 | 台账文件清单实存性判据（L-23 残余根修） | 792d62832 | W1444 | **已收官**（792d62832·git 反填·共 1 笔·P-43-01） | 本会话（W1444） | scripts/check_governance_docs.py | 本会话（W1444） | scripts/check_governance_docs.py · docs/00-导读/W批次编号对账表.md |
+| W1445 | 极限目标提示词改写模板落盘 + 坑表 434 条二犯分层诊断 | — | W1445 | 进行中 | 本会话（W1445） | docs/10-方法论沉淀/极限目标提示词改写模板.md | 本会话（W1445） | docs/10-方法论沉淀/极限目标提示词改写模板.md · docs/10-方法论沉淀/README.md · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
