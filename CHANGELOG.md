@@ -1,3 +1,19 @@
+### W1446（2026-12-09）：CSP 增量判据应动面语义提取（第 56 槽触发面收窄）
+
+**本批要点**（W1446 CSP 增量判据应动面语义提取）：
+
+> **来源**：用户 2026-12-09 引用 W1445 诊断报告第 1 条——「把 #5/#7/#9 合并成一条内联脚本 ↔ CSP 哈希一致性增量判据，收窄触发面」。挑选依据是复发次数最高（E-302 第三次复发，W1073/W1084/W1286 三次实证）。
+> - **取证（决定性）**：第 56 槽的「应动面」在 CI 浅克隆下取 `scripts/output/_w<批号>_spec.json` 的 `file_index_rows`（W1110 两轮收官笔修的产物）。但该解析是**表格首格 + `endswith(".html")`**：
+>   - 全量普查 100+ 份 spec / 35907 条 file_index_rows ⇒ **36 条 site 页被静默漏**，三形态：`| site/index.html（页脚批次链） |`（括号注记）/ `| site/data/*.html（87 页） |`（通配清单）/ `| site/index.html 等 12 页 |`（中文后缀）；
+>   - 影响面：9 个 spec、累计补回 **231 页**（去重）；其中 **W885 单批 229 页**（`site/data/*.html` + `site/en/*.html` 通配，该批「内联副本补 .hero-ornament 规则」恰是内联样式面）⇒ 该批第 56 槽实际一页未判；
+>   - 第二处静默：`spec_pages, _why = spec_changed_pages()` 的**原因被丢弃** ⇒ 应动面为 0 时开发者看不到，判据「绿」与「没判」不可区分。
+> - **根因判定**：不是「CSP 判据缺失」，而是**判据的输入面依赖人工清单的书写形态**（E-25「登记面不是事实源」的同族）——判据存在、在链上、口径正确，但拿不到该判的页。补铁律（铁律 3 早已明写）无效，只有把输入面做成**语义提取**才行。
+> - **修法**（`scripts/check_csp_drift.py`）：① 新增纯函数 `_extract_spec_pages(rows)`——按 `site/[^\s|`（）()]*?\.html` 语义提取，三形态全覆盖；② 通配项按磁盘展开（方向=宁可多判不可漏判，多判出的页未漂移自然不红）；③ **只扫清单前两格**（描述列的提及不等于本批改动·E-25）；④ 已删除页存在性过滤；⑤ `spec_changed_pages` 的 reason 不再丢弃，`changed_pages` 返回 `(pages, notes)` 并在 gate 输出打印；⑥ 应动面为 0 时显式 NOTE（不再与「通过」不可区分）。
+> - **验证**：self-test **10/10**（新增 T8 三形态提取、T8b 描述列不得误取、T9 通配展开计数）；新旧口径对拍：`_w0885` 差 ≥1 页、`_w0922` 补回 `site/index.html`、全量 231 页；`verify_delivery.py --scope full` EXIT=0（第 56 槽 0 FAIL）；`generate_csp.py --check` 零漂移。
+> - **改动分级**：属 §11.2「语义强化=可做+负样本自测」档（非放宽判据、未新增豁免/基线）。
+> - **文件**：scripts/check_csp_drift.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1445（2026-12-09）：极限目标提示词改写模板落盘 + 坑表 434 条二犯分层诊断
 
 **本批要点**（W1445 极限目标提示词改写模板 + 坑表二犯分层诊断）：
@@ -855,18 +871,6 @@
 > - **验证**：`_run_mutation()` 端到端真跑 `ran=38 bad=0`；46 例收官链测试无回归（含既有顺序锁）；变异相关 17 passed；gates.md 订正过期段落（json_copies/public_layer_coverage 的旧阻断陈述）。
 > - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/batch_closeout.py、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1383.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1383_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1383_mutation_step.py。
 
-### W1382（2026-12-01）：公共层覆盖率棘轮规格
-
-**本批要点**（W1382 棘轮规格收官批）：
-
-> **来源**：用户确认「值得」——覆盖最后一个历史 FAIL 频次 >0 的门禁 `check_public_layer_coverage`（第 76 槽）。
-> - **新增 2 条规格**：MUT-037（新建页塞 40 个全新私有 class ⇒ `棘轮破`·实测 12.0%→11.6%）· MUT-038 负对照（只带 5 个 ⇒ 保持绿）。规格 36→38，覆盖率 27.4%→**28.3%**（32/113）。
-> - **上一批判断错了（关键）**：我原判「棘轮下限 11.8% 必须批量改页几十页才破线，成本高风险大」——**错**。根因是覆盖率 = 公共类数 / 全部使用类数（117/972），**加新 class 只增分母不增分子** ⇒ 单页塞 21 个即破线，40 个留足余量（11.6%）。批量改页的判断来自把「加载面棘轮 0.8%」与「类覆盖率棘轮 11.8%」混为一谈——前者确需 228 页，后者只需一个页面。
-> - **历史高频门禁全覆盖**：CHANGELOG 现行 + 5 份归档中 FAIL 频次 >0 的门禁已全部有规格。剩余 81 个频次全为 0（历史从未以 FAIL 出现），清单见 `.workbuddy/reports/mutation-backlog-2026-12-01.md`，按「改到哪块补哪条」增量处理，不再专门刷。
-> - **两条原阻断解除**：`check_json_copies` 按注册实参 `--closure-only` 验闭合性（W1381）、`check_public_layer_coverage` 单页破棘轮（本批）——gates.md 已同步。
-> - **验证**：38 条全量 `ran=38 bad=0`；pytest 12 passed。
-> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、pytest.ini、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1382.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1382_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/test_mutation_specs.py。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -874,7 +878,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1445），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1446），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

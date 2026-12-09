@@ -39,6 +39,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import glob
 import hashlib
 import json
 import os
@@ -60,6 +61,12 @@ META_RE = re.compile(
     re.IGNORECASE,
 )
 FIX_CMD = "python scripts/generate_csp.py"
+# **W1446**：应动面**语义提取**正则——不依赖 `| path |` 首格形态。
+# 实证：历史 spec 35907 条 file_index_rows 中，36 条 site 页会被旧口径（cells[1].endswith(".html")）
+# 静默漏掉，形态三类：`| site/index.html（页脚批次链） |`（括号注记）/ `| site/data/*.html（87 页） |`
+# （通配清单）/ `| site/index.html 等 12 页 |`（中文后缀）。后两类的「页脚批次链」是高频改动面
+# ⇒ 应动面缺失 ⇒ 交集为空 ⇒ 假绿（W1286/E-302 三次复发的一个结构性原因）。
+_SPEC_PAGE_RE = re.compile(r"site/[^\s|`（）()]*?\.html")
 # **W1261 新增**：模板页排除集——与 generate_csp.py 的 TEMPLATE_EXCLUDE **同口径**。
 # 模板页从不承载 CSP meta（发布时逐页注入）⇒ 不参与漂移判定（详见 evaluate 内注释）。
 TEMPLATE_EXCLUDE = {"_template.html"}
@@ -101,6 +108,33 @@ def meta_hashes(html):
     return [t.strip("'\"") for t in re.findall(r"'sha256-[^']+'", m.group(1))]
 
 
+def _extract_spec_pages(rows):
+    """`file_index_rows` → 原始 site 页列表 + 通配命中数（**纯函数·self-test 可注入**）。
+
+    **W1446**：语义提取而非首格解析——三类历史形态（括号注记 / 通配清单 / 中文后缀）
+    与无竖线裸路径都必须命中；通配项按磁盘展开（方向=宁可多判不可漏判）。
+    存在性过滤由调用方做（本函数不触盘，便于自测）。
+    """
+    pages, wildcard = [], 0
+    for row in rows:
+        r = (row or "").replace("\\", "/")
+        # 只扫**清单前两格**（文件列 + 可能的序号列）——描述列的提及不等于本批改动
+        # （E-25「登记面不是事实源」：描述里出现 site/x.html 不代表改过它）。
+        # 非表格行（无竖线，如裸路径清单）扫全行。
+        cells = r.split("|")
+        scope = " ".join(cells[:2]) if len(cells) >= 3 else r
+        for q in _SPEC_PAGE_RE.findall(scope):
+            if "*" in q:
+                wildcard += 1
+                pages.extend(
+                    os.path.relpath(p, ROOT).replace(os.sep, "/")
+                    for p in glob.glob(os.path.join(ROOT, q), recursive=True)
+                )
+            else:
+                pages.append(q)
+    return pages, wildcard
+
+
 def spec_changed_pages():
     """**本批应动面**（来自 spec 的 file_index_rows）——CI 浅克隆下 git 基点不可得时的权威来源。
 
@@ -136,15 +170,11 @@ def spec_changed_pages():
             data = json.load(f)
     except (OSError, ValueError) as exc:
         return [], "spec 不可读：%s" % exc
-    pages = []
-    for row in data.get("file_index_rows") or []:
-        cells = row.split("|")
-        if len(cells) < 2:
-            continue
-        q = cells[1].strip().replace(chr(92), "/")
-        if q.endswith(".html") and q.startswith("site/"):
-            pages.append(q)
-    return sorted(set(pages)), "spec W%d 的应动面（%d 个 site 页）" % (w, len(set(pages)))
+    raw, wildcard_hits = _extract_spec_pages(data.get("file_index_rows") or [])
+    # 已删除页不参与（展开/历史清单可能含已下线文件）
+    pages = [p for p in raw if os.path.exists(os.path.join(ROOT, p))]
+    extra = "·通配展开 %d 条" % wildcard_hits if wildcard_hits else ""
+    return sorted(set(pages)), "spec W%d 的应动面（%d 个 site 页·语义提取%s）" % (w, len(set(pages)), extra)
 
 
 def resolve_base():
@@ -191,10 +221,13 @@ def changed_pages(base):
                     acc.add(q)
         return acc
 
+    notes = []
     out |= _collect(base)
     # **W1110 收官笔修（阻断 #1 二次）**：git 基点在 CI 浅克隆下不可得 ⇒ 改动页为空
     # ⇒ 叠加「spec 应动面」（仓内件 ⇒ 任何检出深度都可用）
-    spec_pages, _why = spec_changed_pages()
+    # **W1446**：reason 不再丢弃（原 `_why` 弃用 ⇒ 应动面为 0 时开发者看不到，判据静默）。
+    spec_pages, why = spec_changed_pages()
+    notes.append(why)
     out |= set(spec_pages)
     # 兜底：基点是 HEAD（提交后/干净检出）且无改动页 ⇒ 相对 origin/main 再取一次
     if not out and base == _git("rev-parse", "HEAD").strip():
@@ -205,7 +238,12 @@ def changed_pages(base):
         q = ln.strip().replace("\\", "/")
         if q.endswith(".html") and q.startswith("site/"):
             out.add(q)
-    return sorted(out)
+    if not out:
+        notes.append(
+            "本批应动面为 0：git 相对基点无 site 页改动、spec 亦未提取到 site 页 "
+            "⇒ 该槽对本批无页面可判（须确认本批是否真的没碰页面）"
+        )
+    return sorted(out), notes
 
 
 def read_page_at(ref, rel):
@@ -286,14 +324,14 @@ def run_check(report_only=False):
         print("FAIL  判据不可执行：无法确定改前基点（git 不可用）")
         print("---- CSP 增量漂移：不可执行（fail-closed）----")
         return 2
-    pages = changed_pages(base_ref)
+    pages, page_notes = changed_pages(base_ref)
     base_html, cur_html = {}, {}
     for rel in pages:
         base_html[rel] = read_page_at(base_ref, rel)
         cur_html[rel] = read_page_worktree(rel)
     issues, notes = evaluate(pages, base_html, cur_html)
     print("基点：%s（%s）·本批改动页 %d 个" % (base_ref[:12], base_desc, len(pages)))
-    for n in notes:
+    for n in page_notes + notes:
         print("NOTE  " + n)
     for it in issues:
         print("FAIL  " + it)
@@ -303,6 +341,29 @@ def run_check(report_only=False):
         return 0
     print("---- 第 56 门禁 CSP 增量漂移：%d FAIL ----" % n_fail)
     return 1 if n_fail else 0
+
+
+def _self_test_spec_pages():
+    """T8/T8b/T9：应动面语义提取（W1446）——三类历史形态必命中 + 描述列不得误取 + 通配须展开。"""
+    fails = []
+    rows8 = [
+        "| site/index.html（页脚批次链） | W912 | 页脚批次链插入 W912 |",
+        "| site/dukou-engine.html 等 12 页 | W922 | og:image 主题接线 |",
+        "site/reader/ch055.html",
+    ]
+    got8, _ = _extract_spec_pages(rows8)
+    for want in ("site/index.html", "site/dukou-engine.html", "site/reader/ch055.html"):
+        if want not in got8:
+            fails.append("T8 应动面提取漏 %s（得 %s）" % (want, got8))
+    # T8b 描述列提及不得当作应动面（E-25：登记面不是事实源）
+    got8b, _ = _extract_spec_pages(["| scripts/x.py | W913 | 描述提到 site/en/x.html |"])
+    if "site/en/x.html" in got8b:
+        fails.append("T8b 描述列提及被误当应动面：%s" % got8b)
+    # T9 通配清单须展开且计数（`site/data/*.html（87 页）`）
+    got9, wc9 = _extract_spec_pages(["| site/data/*.html（87 页） | W885 | 装饰插画 |"])
+    if wc9 != 1 or not got9:
+        fails.append("T9 通配清单未展开/未计数：wc=%s got=%d" % (wc9, len(got9)))
+    return fails
 
 
 def _self_test():
@@ -356,9 +417,12 @@ def _self_test():
     if not issues7:
         fails.append("T7 段级命中失败")
 
+    # T8–T9 应动面语义提取（W1446）——抽独立函数控复杂度（E-199 自测体量随判据增长）
+    fails.extend(_self_test_spec_pages())
+
     for f in fails:
         print("FAIL  " + f)
-    total = 7
+    total = 10
     print("---- 第 56 门禁 CSP 增量漂移 self-test：%d/%d 通过 ----" % (total - len(fails), total))
     return 1 if fails else 0
 
