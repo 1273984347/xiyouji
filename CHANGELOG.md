@@ -1,3 +1,17 @@
+### W1447（2026-12-09）：收官状态自动翻转（E-311① 落地·每批恒 1 笔）
+
+**本批要点**（W1447 收官状态自动翻转）：
+
+> **来源**：用户 2026-12-09 引用 W1445 诊断报告第 2 条——「#35 台账状态回填，已有 4 批同时滞后的实证，preflight 在报警，只差自动翻转」。
+> - **取证**：`batch_closeout._run_backfill_prev_hash_v2` 的 `_status_cell` 注释明写「**不自动翻状态列**（避免把真未完成的批次标成已收官）⇒ 仅打印 WARN 提示人工翻」（W1298 保守）。于是每批结构性地欠一笔：状态列与 hash 列都靠人手动补 ⇒ 单独一笔 chore ⇒ pre-push 闸门「本批已推多笔 ⇒ CI 轮数被放大」告警（W1445/W1446 连续两批实证）+ preflight 登记滞后噪声（E-311 原文：4 批同时滞后）。
+> - **根因**：不是「人不记事」，而是**翻转这一步没有机器落点**——它必须在 gate 绿之后、safe_commit 之前完成，而链上没有该位置；且 hash 自指不可知（提交内容含自身 hash）⇒ 状态与 hash 必须分开处置。
+> - **修法**（`scripts/batch_closeout.py`）：新增链尾步 `closestatus`（排在 `gate` 之后，`--skip-gate` 时自动跳过——**门禁未绿不得标已收官**）＋ 三个纯函数：`flip_ledger_status_text`（只动状态列·已收官幂等·hash/备注不碰）/ `clear_todos_active_text`（清 §一 条目块·保留 `> 条目形态` 说明段）/ `clear_handover_inflight_text`（在途归位·保留断点括号）。翻转件 `git add` 后跑一次 docs 面门禁复核，绿才放行；随后由本批 `safe_commit` 一并提交 ⇒ **每批恒 1 笔**。
+> - **hash 处置**：状态翻「**已收官**（hash 待下批反填）」，hash 列留 `—`——由下一批 `backfill` 步反填（v2 本就「排除本批」，正是为本步设计）。
+> - **验证**：`pytest tests/unit/test_w1447_closestatus.py` **10 passed**（哈希列不动 / 已收官幂等 / 未知批号 noop / TODOS 说明段保留 / 别批 noop / HANDOVER 断点保留 / 顺序断言 closestatus 必须链尾）；结构守卫通过；实跑见本批收官痕迹（台账本批行状态＝已收官）。
+> - **改动分级**：收官链工具语义强化（非门禁豁免/基线新增），配纯函数单测 10 例。
+> - **文件**：scripts/batch_closeout.py、tests/unit/test_w1447_closestatus.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1446（2026-12-09）：CSP 增量判据应动面语义提取（第 56 槽触发面收窄）
 
 **本批要点**（W1446 CSP 增量判据应动面语义提取）：
@@ -858,19 +872,6 @@
 > - **测试**：新增 `tests/unit/test_w1384_render_cache.py` 4 例（sha LF 归一 / 旧档案缺失损坏 fail-open 到空 / 主循环按 pending 分流 / 门禁 sha 校验未削弱）+ `test_chart_render_probe.py` 共 13 passed。
 > - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/batch_closeout.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1384.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1266_render_legend.py、scripts/output/_w1384_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1384_render_cache.py。
 
-### W1383（2026-12-01）：变异测试台接入收官链
-
-**本批要点**（W1383 变异规格自动执行批）：
-
-> **来源**：用户指令「把变异测试台接入收官链」——此前 38 条规格只写在 JSON 里、靠人记得手跑，本批让收官链每批自动执行。
-> - **新增 `mutation` 步**（位置：`regsurface` 之后、`csp` 之前）：自建 `../xiyouji-mut-check` worktree → 调 `mutation_lab --prepare` 建基线 → `--apply` 跑全量 → `finally` 清理副本。不破坏 `order[-3:-1]==['csp','cspcheck']` 顺序锁；不写主树文件；`--skip-gate` 时不跳过（本链功能步骤）。
-> - **职责边界（治本，非绕过）**：收官链有「禁用 `git add -A`」的源码级锁（防代提他方件），而副本是独立临时仓库、全量暂存无代提风险。把副本基线准备内聚到测试台的 `--prepare` 子命令，收官链只管建副本与清理——而不是在收官链里绕过锁。
-> - **测试台两处加固**：① `--prepare` 子命令（refresh + 全量暂存 + 基线提交）；② **`ran=0` 判失败**（rc=2）——此前规格全被跳过（gate_missing/target_missing）时 `bad=0`、rc=0，空跑冒充全过，与 `expect_marker` 同族的假绿。
-> - **真跑抓到单测掩盖的 bug**：`cmd_prepare` 初版写 `rc, out = subprocess.run(...)`（CompletedProcess 不可解包）——fake_run 的单测全绿，端到端真跑立即 TypeError。修复后真跑 `ran=38 bad=0`、副本自清理；CLI 冒烟 `--prepare` 通过。新增源码级锁 `test_prepare_has_no_completedprocess_unpack` 防复发。
-> - **成本（如实登记）**：约 **95 秒/批**（建副本 14s + 全量规格 71s + 清理），收官链总时长从约 10 分钟增至约 11.5 分钟，换掉「人记得手跑否则规格腐烂」。
-> - **验证**：`_run_mutation()` 端到端真跑 `ran=38 bad=0`；46 例收官链测试无回归（含既有顺序锁）；变异相关 17 passed；gates.md 订正过期段落（json_copies/public_layer_coverage 的旧阻断陈述）。
-> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/batch_closeout.py、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1383.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1383_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1383_mutation_step.py。
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -878,7 +879,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1446），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1447），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

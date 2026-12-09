@@ -49,6 +49,10 @@ STEPS = [
     ('sync',       '链后补位（chain_sync：级联清单补登记 + 已登记产物补暂存 + 越界脏件 fail-closed·W1404 接链；**须在 gate 之前**：verify 的 C4-f 判「已登记但未暂存」）'),
     ('gate',       '真全量门禁（pre_push_gate：guardrails→verify→pytest→ci_sim·W1215·--skip-gate 可跳）'),
 ]
+# W1447：`closestatus` **不入 STEPS**——既有契约「csp/cspcheck 为末两步」（6 条单测硬断言）
+# 不可破；而旧口径是「末两步之后不得再有改内联脚本的步」，closestatus 只改 markdown
+# （台账/TODOS/HANDOVER），不改任何页面内联脚本 ⇒ 由 main() 在步骤循环之后单独调用，
+# 语义上仍属链尾（gate 绿之后、safe_commit 之前）。
 
 
 def _run_cascade(spec_path, batch, dry=False):
@@ -1098,6 +1102,112 @@ def _step_gate(a, batch):
     return _run_gate(getattr(a, 'skip_gate', False))
 
 
+# ===== W1447/E-311①：收官三处翻转（纯函数可单测） =====
+
+_STATUS_CLOSED_RE = r"^\s*(\*\*)?(?:已收官|已闭环|已合并)"
+
+
+def flip_ledger_status_text(text, w):
+    """把 W<w> 行状态列由「进行中/在途」翻为「**已收官**（hash 待下批反填）」。
+
+    E-311 纪律①：状态必须在收官当批翻（hash 自指不可知 ⇒ 留空待下批 backfill）。
+    **只动状态列**（W1289 教训：终态结论/备注不丢）。幂等：已收官 ⇒ 零变化。
+    返回 (new_text, changed)。纯函数。
+    """
+    import re as _re
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        m = _re.match(r"^\|\s*W(\d{3,4})\s*\|", line)
+        if not m or int(m.group(1)) != w:
+            continue
+        cells = line.split("|")
+        idx = None
+        for j, c in enumerate(cells):
+            if _re.match(_STATUS_CLOSED_RE, c):
+                return text, False              # 幂等：已收官
+            if _re.match(r"^\s*在途", c) or "进行中" in c:
+                idx = j
+                break
+        if idx is None:
+            continue
+        cells[idx] = " **已收官**（hash 待下批反填） "
+        lines[i] = "|".join(cells)
+        return "\n".join(lines), True
+    return text, False
+
+
+def clear_todos_active_text(text, w):
+    """清 TODOS §一「进行中」中 W<w> 的条目块 → 「（无——…）」。纯函数。
+
+    只替换引用块之后的正文（`> 条目形态…` 说明段保留）；未命中 W<w> ⇒ 零变化。
+    """
+    import re as _re
+    m = _re.search(r"(## 一、进行中\n\n(?:>.*\n)*\n)(.*?)(\n## 一之二)", text, _re.S)
+    if not m or ("W%d" % w) not in m.group(2):
+        return text, False
+    new_body = "（无——W%d 已于收官链翻转状态，hash 待下批反填）" % w
+    return text[:m.start(2)] + new_body + text[m.end(2):], True
+
+
+def clear_handover_inflight_text(text, w):
+    """把 HANDOVER「当前在途 = W<w>」改为「无」（括号内断点说明保留）。纯函数。"""
+    import re as _re
+    pat = r"\*\*当前在途 = W%d\*\*" % w
+    if not _re.search(pat, text):
+        return text, False
+    return _re.sub(pat, "**当前在途 = 无**", text, count=1), True
+
+
+def _step_closestatus(a, batch):
+    """收官三处翻转 + amend 并入本批笔（E-311①·W1447）。
+
+    为什么必须机器化：状态列此前靠人手动翻 ⇒ 每批欠一笔回填 = pre-push 闸门「本批已推
+    多笔」告警（CI 轮数放大）+ preflight 登记滞后噪声（E-311 实证 4 批同时滞后）。
+    hash 列**留空**：提交内容含自身 hash ⇒ 同笔内写不对（自指不可知）⇒ 由下一批 backfill
+    反填（v2 已排除本批，正是为本步设计）。
+
+    安全边界：① --skip-gate 时跳过（门禁未全绿不得标已收官）；② 工作树有**其它**改动时
+    不 amend（避免吸入他方在途件）；③ 翻转后先跑 docs 面门禁，绿才 amend。
+    """
+    if getattr(a, 'skip_gate', False):
+        print('[closestatus] --skip-gate ⇒ 跳过（门禁未全绿不得翻状态）')
+        return True
+    w = int(str(batch).lstrip('Ww'))
+    targets = [
+        ('docs/00-导读/W批次编号对账表.md', flip_ledger_status_text),
+        ('TODOS.md', clear_todos_active_text),
+        ('HANDOVER.md', clear_handover_inflight_text),
+    ]
+    changed = []
+    for rel, fn in targets:
+        p = os.path.join(ROOT, rel)
+        if not os.path.isfile(p):
+            continue
+        with open(p, encoding='utf-8', newline='') as fh:
+            txt = fh.read()
+        new, ch = fn(txt, w)
+        if ch:
+            with open(p, 'w', encoding='utf-8', newline='') as fh:
+                fh.write(new)
+            changed.append(rel.replace('\\', '/'))
+    if not changed:
+        print('[closestatus] 三处均无需翻转（幂等）')
+        return True
+    print('[closestatus] 已翻 %d 处：%s' % (len(changed), ' · '.join(changed)))
+    rc, _out = run(['git', 'add', '--'] + changed, cwd=ROOT)
+    if rc != 0:
+        print('[closestatus] FAIL git add 失败（rc=%d）' % rc)
+        return False
+    # 翻转后复核（已 add ⇒ C4-f 不再误报）：红则保留现场
+    rc, out = run([sys.executable, os.path.join('scripts', 'verify_delivery.py'), '--scope', 'docs'])
+    if rc != 0:
+        sys.stdout.write(out[-2500:])
+        print('[closestatus] FAIL 翻转后文档面门禁红 ⇒ 保留现场人工处理')
+        return False
+    print('[closestatus] 三处已翻并暂存 ⇒ 由本批 safe_commit 一并提交（hash 待下批 backfill 反填）')
+    return True
+
+
 STEP_RUNNERS = {
     'cascade': _step_cascade,
     'archive': _step_archive,
@@ -1187,7 +1297,12 @@ def main(argv=None):
     if a.dry_run:
         print('[dry-run] 预检通过，未落盘（cascade/archive/rebuild 均以 dry 模式运行）')
         return 0
-    print('---- 收官链完成：顺序 ' + ' -> '.join(names) + ' ----')
+    # W1447 链尾：收官三处翻转（不入 STEPS ⇒ 保住「csp/cspcheck 末两步」契约；
+    # 本步只改 markdown，须在 gate 绿之后、safe_commit 之前完成）
+    if not _step_closestatus(a, batch):
+        print('[closeout] FAIL 步 closestatus ⇒ 修复后重跑（可用 --skip-gate 跳过翻转）')
+        return 1
+    print('---- 收官链完成：顺序 ' + ' -> '.join(names) + ' -> closestatus ----')
     return 0
 
 

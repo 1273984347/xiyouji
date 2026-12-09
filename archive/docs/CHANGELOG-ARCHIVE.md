@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1383（2026-12-01）：变异测试台接入收官链
+
+**本批要点**（W1383 变异规格自动执行批）：
+
+> **来源**：用户指令「把变异测试台接入收官链」——此前 38 条规格只写在 JSON 里、靠人记得手跑，本批让收官链每批自动执行。
+> - **新增 `mutation` 步**（位置：`regsurface` 之后、`csp` 之前）：自建 `../xiyouji-mut-check` worktree → 调 `mutation_lab --prepare` 建基线 → `--apply` 跑全量 → `finally` 清理副本。不破坏 `order[-3:-1]==['csp','cspcheck']` 顺序锁；不写主树文件；`--skip-gate` 时不跳过（本链功能步骤）。
+> - **职责边界（治本，非绕过）**：收官链有「禁用 `git add -A`」的源码级锁（防代提他方件），而副本是独立临时仓库、全量暂存无代提风险。把副本基线准备内聚到测试台的 `--prepare` 子命令，收官链只管建副本与清理——而不是在收官链里绕过锁。
+> - **测试台两处加固**：① `--prepare` 子命令（refresh + 全量暂存 + 基线提交）；② **`ran=0` 判失败**（rc=2）——此前规格全被跳过（gate_missing/target_missing）时 `bad=0`、rc=0，空跑冒充全过，与 `expect_marker` 同族的假绿。
+> - **真跑抓到单测掩盖的 bug**：`cmd_prepare` 初版写 `rc, out = subprocess.run(...)`（CompletedProcess 不可解包）——fake_run 的单测全绿，端到端真跑立即 TypeError。修复后真跑 `ran=38 bad=0`、副本自清理；CLI 冒烟 `--prepare` 通过。新增源码级锁 `test_prepare_has_no_completedprocess_unpack` 防复发。
+> - **成本（如实登记）**：约 **95 秒/批**（建副本 14s + 全量规格 71s + 清理），收官链总时长从约 10 分钟增至约 11.5 分钟，换掉「人记得手跑否则规格腐烂」。
+> - **验证**：`_run_mutation()` 端到端真跑 `ran=38 bad=0`；46 例收官链测试无回归（含既有顺序锁）；变异相关 17 passed；gates.md 订正过期段落（json_copies/public_layer_coverage 的旧阻断陈述）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/batch_closeout.py、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1383.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1383_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1383_mutation_step.py。
+
 ### W1382（2026-12-01）：公共层覆盖率棘轮规格
 
 **本批要点**（W1382 棘轮规格收官批）：
