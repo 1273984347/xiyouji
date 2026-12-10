@@ -218,12 +218,15 @@ def cmd_prepare(wt):
         print("FAIL 副本基线刷新失败：" + (r.stdout + r.stderr).strip()[-300:])
         return 1
     for args in (["git", "add", "-A"],
-                 ["git", "commit", "--allow-empty", "-qm", "baseline: mutation check"]):
+                 ["git", "commit", "--allow-empty", "--no-verify", "-qm", "baseline: mutation check"]):
         # W1392 根修：**空基线合法**。本批不改判据脚本时，副本与 HEAD 无差 ⇒ refresh 也不产生
         # 任何改动（W1391 修掉 tools-inventory 时间戳恒异后，副本首次真「干净」）⇒ 原 `git commit`
         # 报「nothing to commit」⇒ 整链在 mutation 步中止（W1392 实测）。基线提交的用途只是给
         # `check_pitfall_id_unique` 一个差分原点，**内容是否变化与它无关** ⇒ `--allow-empty`。
-        r = subprocess.run(args, cwd=wt, capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=120)
+        # W1450 根修：副本共享主仓 `core.hooksPath=.githooks` ⇒ 基线 commit 会触发 pre-commit
+        # （里面跑 verify full ≈4 分钟）⇒ 实测 120s 超时整链中止。基线是**测试台内部提交**
+        # （不入主库·只给差分原点）⇒ `--no-verify` 正确，不是跳过门禁。
+        r = subprocess.run(args, cwd=wt, capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=180)
         if r.returncode != 0:
             print("FAIL 副本基线命令失败 %s :: %s" % (args, (r.stdout + r.stderr).strip()[-300:]))
             return 1

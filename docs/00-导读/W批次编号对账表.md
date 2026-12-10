@@ -177,7 +177,6 @@
 
 
 
-| W1390 | 复盘报告 12 月篇 + lfs fail-closed 修复方案 | b2e48a532 | W1390 | **已收官**（b2e48a532·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1390） | — |
 | W1391 | 工具链判据化：lfs fail-closed + 收官链续跑 + 必刷面判据 + 复盘触发器双址 | 6ce1d64b4 | W1391 | **已收官**（6ce1d64b4·git 反填·共 3 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1391） | — |
 | W1392 | 依赖树安全债清偿：三处 lockfile 升版（cross-spawn/minimatch/glob/ws） | 9d2d4b2bc | W1392 | **已收官**（9d2d4b2bc·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1392） | — |
 | W1393 | CI 债 forward-fix：lighthouse 锁按 CI npm 版本重生成 + agent-web ws 升版 + Playwright 作业固定 24.04 | ea08eb021 | W1393 | **已收官**（ea08eb021·git 反填·共 3 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1393） | — |
@@ -234,6 +233,7 @@
 | W1444 | 台账文件清单实存性判据（L-23 残余根修） | 792d62832 | W1444 | **已收官**（792d62832·git 反填·共 1 笔·P-43-01） | 本会话（W1444） | scripts/check_governance_docs.py | 本会话（W1444） | scripts/check_governance_docs.py · docs/00-导读/W批次编号对账表.md |
 | W1445 | 极限目标提示词改写模板落盘 + 坑表 434 条二犯分层诊断 | 0c6e6f404 | W1445 | **已收官**（0c6e6f404·git 反填·共 1 笔·P-43-01） | 本会话（W1445） | docs/10-方法论沉淀/极限目标提示词改写模板.md | 本会话（W1445） | docs/10-方法论沉淀/极限目标提示词改写模板.md · docs/10-方法论沉淀/README.md · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1446 | CSP 增量判据应动面语义提取（第 56 槽触发面收窄） | 49640472c | W1446 | **已收官**（49640472c·git 反填·共 1 笔·P-43-01） | 本会话（W1446） | scripts/check_csp_drift.py | 本会话（W1446） | scripts/check_csp_drift.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
-| W1447 | 收官状态自动翻转（E-311① 落地·每批恒 1 笔） | 8788ffb630546c1c2ddfebbafb87d44ece1eee56 | W1447 | **已收官**（hash 待下批反填） | 本会话（W1447） | scripts/batch_closeout.py | 本会话（W1447） | scripts/batch_closeout.py · tests/unit/test_w1447_closestatus.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+| W1447 | 收官状态自动翻转（E-311① 落地·每批恒 1 笔） | 8788ffb630546c1c2ddfebbafb87d44ece1eee56 | W1447 | **已收官**（8788ffb63·git 反填·共 1 笔·P-43-01） | 本会话（W1447） | scripts/batch_closeout.py | 本会话（W1447） | scripts/batch_closeout.py · tests/unit/test_w1447_closestatus.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1448 | 链内产物自动登记（判据从人工清单换成步骤副作用） | 4bc55938450cc6509df11121b08d32e6e951ff8b | W1448 | **已收官**（git 反填） | 本会话（W1448） | scripts/chain_sync.py | 本会话（W1448） | scripts/chain_sync.py · scripts/batch_closeout.py · tests/unit/test_w1448_chain_autoreg.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
-| W1449 | backfill 清占位标记 + SSH 通道入 §八 + touches 入口归一 | — | W1449 | **已收官**（hash 待下批反填） | 本会话（W1449） | scripts/preflight_check.py | 本会话（W1449） | scripts/preflight_check.py · scripts/ledger_backfill.py · tests/unit/test_preflight_touches.py · tests/unit/test_w1449_backfill_marker.py · docs/agent/MAINTAINING.md · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+| W1449 | backfill 清占位标记 + SSH 通道入 §八 + touches 入口归一 | 350eb5031c4d9633b973493be3f2d6cb27b3f17c | W1449 | **已收官**（git 反填） | 本会话（W1449） | scripts/preflight_check.py | 本会话（W1449） | scripts/preflight_check.py · scripts/ledger_backfill.py · tests/unit/test_preflight_touches.py · tests/unit/test_w1449_backfill_marker.py · docs/agent/MAINTAINING.md · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+| W1450 | 清单命名根修 + touches 通配与无斜杠目录补漏 + 历史行订正 | — | W1450 | **已收官**（hash 待下批反填） | 本会话（W1450） | scripts/batch_closeout.py | 本会话（W1450） | scripts/batch_closeout.py · scripts/preflight_check.py · tests/unit/test_preflight_touches.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |

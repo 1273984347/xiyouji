@@ -106,19 +106,42 @@ def norm_touch(tok):
 
 
 def _prefix_hit(dir_tok, path_tok):
-    """目录 token 是否覆盖路径 token（前缀锚定整段 ``X/``·兄弟同名不误报）。"""
+    """目录 token 是否覆盖路径 token（前缀锚定整段 ``X/``·兄弟同名不误报）。
+
+    **W1450**：无尾斜杠的 token（``docs/a``）也当目录候选——只匹配 ``docs/a/`` 前缀，
+    兄弟 ``docs/ab.py`` 或以 ``docs/a`` 为文件名的路径都不命中，故不会误报。
+    """
     base = _dir_base(dir_tok)
     if base is None:
+        base = dir_tok
+    if not base:
         return False
     return path_tok == base or path_tok.startswith(base + "/")
+
+
+def _glob_hit(pat, path):
+    """通配 token（含 ``*`` / ``?``）→ 路径匹配（纯函数·W1450）。
+
+    实测漏判：``**/*.py``（裸通配）与 ``scripts/**/x.py``（中间通配）此前走字面比较恒不命中。
+    语义：``**`` 跨目录（``.*``）、``*`` 单段（``[^/]*``）、``?`` 单字符（``[^/]``）。
+    """
+    if '*' not in pat and '?' not in pat:
+        return False
+    rx = re.escape(pat)
+    rx = rx.replace(r'\*\*', '\x00').replace(r'\*', '[^/]*').replace(r'\?', '[^/]')
+    rx = rx.replace('\x00', '.*')
+    try:
+        return re.fullmatch(rx, path) is not None
+    except re.error:
+        return False
 
 
 def touches_conflict(inflight_touches, mine):
     """纯函数：在途批次 touches 与本批 touches 的冲突元素清单（空=可并行）。
 
-    **W1449 负样本修**：入口先 `norm_touch` 归一（带注记/反斜杠/前导 `./`/尾空格四形态
-    此前恒不命中）——命中集返回**原始 token** 供人读，匹配用归一后的形态。
-    W903 语义（对称目录前缀匹配、兄弟同名不误报）保持不变。
+    **W1449**：入口先 `norm_touch` 归一（反斜杠 / 前导 `./` / 尾部注记兜底）。
+    **W1450**：补通配语义（`**/*.py`、`scripts/**/x.py`）与无尾斜杠目录（`docs/a`）。
+    命中集返回**原始 token** 供人读；W903 对称前缀语义与「兄弟同名不误报」不变。
     """
     hits = set()
     inf = sorted(set(inflight_touches))
@@ -131,7 +154,8 @@ def touches_conflict(inflight_touches, mine):
             b = norm_touch(rb)
             if not b:
                 continue
-            if a == b or _prefix_hit(a, b) or _prefix_hit(b, a):
+            if (a == b or _prefix_hit(a, b) or _prefix_hit(b, a)
+                    or _glob_hit(a, b) or _glob_hit(b, a)):
                 hits.update((ra, rb))
     return sorted(hits)
 

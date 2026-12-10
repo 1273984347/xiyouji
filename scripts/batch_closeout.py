@@ -21,6 +21,16 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # W1315：体积窗/行窗下沉共享层（入口不再兼职常量持有方）
 from utils.gate_common import LEDGER_WINDOW, MAX_DOC_BYTES  # noqa: E402
+from utils.gate_common import manifest_relpath as _manifest_relpath  # noqa: E402
+
+# W1450 契约断言：清单命名**唯一来源** = gate_common.manifest_relpath。
+# 病根（W1450 定案）：_run_cascade 曾本地拼 `_cascade_files_%s.txt % batch`（老命名），
+# 与实际 `_w<号>_cascade_files.txt` 不符 ⇒ `os.path.isfile` 恒假 ⇒ W1385 那条「cascade
+# 落盘即自 add manifest」**从未执行过**，一直靠 chain_sync 补 add 兜住（潜伏 18 批）。
+# 本地拼接一旦分叉，启动即炸，不再给静默失效留路径。
+assert _manifest_relpath('W1449') == 'scripts/output/_w1449_cascade_files.txt', (
+    'manifest 命名契约漂移：gate_common.manifest_relpath 输出变了（禁本地复刻）'
+)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -86,7 +96,9 @@ def _run_cascade(spec_path, batch, dry=False):
     # 自 add 与 entrymap 步「产物本步自 add」同范式：文件是 cascade 自己刚写的（单写路径·
     # 无代提风险）；manifest 内容与 spec rows 的从属关系由 --expect-spec 对账兜底。
     if not dry:
-        manifest = os.path.join('scripts', 'output', '_cascade_files_%s.txt' % batch)
+        # W1450 根修：命名走 `_manifest_relpath`（与 chain_sync 同一事实源）。旧实现本地拼
+        # `_cascade_files_<批号>.txt`（老命名）⇒ isfile 恒假 ⇒ 本段 18 批从未执行。
+        manifest = _manifest_relpath(batch)
         if os.path.isfile(os.path.join(ROOT, manifest)):
             add_rc, add_out = run(['git', 'add', '--', manifest], cwd=ROOT)
             if add_rc != 0:
@@ -94,6 +106,8 @@ def _run_cascade(spec_path, batch, dry=False):
                       % (add_rc, str(add_out).strip()[:200]))
                 return False
             print('[cascade] manifest 自 add：%s（防 INDEX 少件入库·W1385）' % manifest)
+        else:
+            print('[cascade] NOTE manifest 未落盘（%s）⇒ 跳过自 add（chain_sync 兜底）' % manifest)
     return True
 
 
@@ -1365,6 +1379,33 @@ def resume_slice(start, names=None):
     return seq[seq.index(start):], ''
 
 
+def _inject_resume_artifacts(a):
+    """resume 模式：无逐步快照 ⇒ 把「已跟踪脏件」直接补进 spec.file_index_rows（W1450）。
+
+    病根：`chain_artifacts` 只有 `sync` 步会消费，而 `--resume-from gate` 等路径**跳过 sync**
+    ⇒ 链内产物无人登记 ⇒ 第 51 槽判 extra ⇒ 又回到「人工补 spec」（W1448 要消灭的那件事）。
+    边界不变：只取**已跟踪**的脏件（`_tracked_dirty_paths` 已排除未跟踪新文件）。
+    """
+    arts = _tracked_dirty_paths()
+    if not arts or not a.spec or not os.path.isfile(os.path.join(ROOT, a.spec)):
+        return
+    import json as _json
+    sp = os.path.join(ROOT, a.spec)
+    with open(sp, encoding='utf-8') as fh:
+        spec = _json.load(fh)
+    rows = spec.setdefault('file_index_rows', [])
+    listed = {r.split('|')[1].strip() for r in rows if r.count('|') >= 2}
+    added = [p for p in sorted(arts) if p not in listed]
+    if not added:
+        return
+    for p in added:
+        rows.append('| %s | %s | resume 自动登记（W1450） |' % (p, spec.get('batch', '')))
+    with open(sp, 'w', encoding='utf-8', newline='\n') as fh:
+        _json.dump(spec, fh, ensure_ascii=False, indent=2)
+    print('[closeout] resume 模式：%d 件已跟踪脏件补登记 spec（%s…）'
+          % (len(added), added[0]))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description='落段收官一键脚本')
     ap.add_argument('--spec', help='本批 spec json 路径')
@@ -1401,6 +1442,7 @@ def main(argv=None):
         skipped = [n for n in step_order() if n not in names]
         print('[closeout] 续跑自 %s ⇒ 跳过 %d 步（%s）'
               % (a.resume_from, len(skipped), ' → '.join(skipped) or '无'))
+        _inject_resume_artifacts(a)         # W1450：续跑无逐步快照 ⇒ 已跟踪脏件直接补登记
     for name in names:
         before = _status_paths()          # W1448：逐步快照（链内产物判据）
         ok = STEP_RUNNERS[name](a, batch)

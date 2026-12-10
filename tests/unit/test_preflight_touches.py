@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import os
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -135,10 +136,9 @@ def test_locate_status_pipe_split_row_still_finds_status():
 
 # ---- W1449：touches 入口归一的负样本（上游已处理 vs 本层兜底，分工要测准）----
 
-import pytest as _pytest  # noqa: E402
 
 
-@_pytest.mark.parametrize("raw,expect", [
+@pytest.mark.parametrize("raw,expect", [
     ("docs\\11-方案报告\\**", "docs/11-方案报告/**"),
     ("./scripts/foo.py", "scripts/foo.py"),
     ("  `scripts/foo.py`  ", "scripts/foo.py"),
@@ -177,3 +177,34 @@ def test_sibling_prefix_not_false_positive():
 def test_real_paren_in_filename_not_mangled():
     """负样本：真实文件名含半角括号不得被注记剥离误伤。"""
     assert pf.touches_conflict(["scripts/a(b).py"], ["scripts/a(b).py"])
+
+# ---- W1450：通配语义与无尾斜杠目录（探测实证的三处残余漏判）----
+
+@pytest.mark.parametrize("inflight,mine", [
+    ("**/*.py", "scripts/x.py"),
+    ("scripts/**/x.py", "scripts/a/x.py"),
+    ("docs/a", "docs/a/b.md"),
+])
+def test_glob_and_no_slash_dir_hits(inflight, mine):
+    """裸通配 / 中间通配 / 无尾斜杠目录 —— 旧实现走字面比较恒不命中（W1450 探测）。"""
+    assert pf.touches_conflict(pf._split_touches(inflight), pf._split_touches(mine)), \
+        "%s 应命中 %s" % (inflight, mine)
+
+
+@pytest.mark.parametrize("inflight,mine", [
+    ("**/*.py", "docs/x.md"),
+    ("docs/a", "docs/ab.py"),
+    ("scripts/*.py", "scripts/sub/x.py"),
+])
+def test_glob_negative_no_false_positive(inflight, mine):
+    """负样本：通配不跨段匹配、无尾斜杠目录不误伤兄弟名、单段 * 不进子目录。"""
+    assert pf.touches_conflict(pf._split_touches(inflight), pf._split_touches(mine)) == []
+
+
+def test_manifest_naming_contract_single_source():
+    """W1450 契约：清单命名唯一来源 = gate_common.manifest_relpath（禁本地复刻）。"""
+    from utils import gate_common as gc
+    assert gc.manifest_relpath("W1449") == "scripts/output/_w1449_cascade_files.txt"
+    src = (Path(__file__).resolve().parent.parent.parent / "scripts" / "batch_closeout.py").read_text(
+        encoding="utf-8")
+    assert "_cascade_files_%s.txt" % "" not in src, "batch_closeout 仍在本地拼清单名（契约漂移）"

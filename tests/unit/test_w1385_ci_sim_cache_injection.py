@@ -83,7 +83,7 @@ def _fake_env(tmp_path, monkeypatch, manifest_body=None):
     out_dir = tmp_path / "scripts" / "output"
     out_dir.mkdir(parents=True, exist_ok=True)
     if manifest_body is not None:
-        (out_dir / "_cascade_files_W1385.txt").write_text(manifest_body, encoding="utf-8")
+        (out_dir / "_w1385_cascade_files.txt").write_text(manifest_body, encoding="utf-8")
     spec = tmp_path / "spec.json"
     spec.write_text("{}", encoding="utf-8")
     calls = []
@@ -102,7 +102,7 @@ def test_cascade_apply_self_adds_manifest(tmp_path, monkeypatch):
     spec, calls = _fake_env(tmp_path, monkeypatch, manifest_body="scripts/a.py\n")
     assert bc._run_cascade(str(spec), "W1385", dry=False) is True
     adds = [c for c in calls if c[:2] == ["git", "add"]]
-    assert adds and any("_cascade_files_W1385.txt" in " ".join(c) for c in adds), calls
+    assert adds and any("_w1385_cascade_files.txt" in " ".join(c) for c in adds), calls
 
 
 def test_cascade_dry_run_neither_applies_nor_adds(tmp_path, monkeypatch):
@@ -124,7 +124,7 @@ def test_cascade_self_add_fail_closed_on_git_error(tmp_path, monkeypatch):
     """git add 非零 ⇒ 步骤 False（不带病续链）。"""
     out_dir = tmp_path / "scripts" / "output"
     out_dir.mkdir(parents=True)
-    (out_dir / "_cascade_files_W1385.txt").write_text("x\n", encoding="utf-8")
+    (out_dir / "_w1385_cascade_files.txt").write_text("x\n", encoding="utf-8")
     spec = tmp_path / "spec.json"
     spec.write_text("{}", encoding="utf-8")
 
@@ -139,12 +139,18 @@ def test_cascade_self_add_fail_closed_on_git_error(tmp_path, monkeypatch):
 
 
 def test_cascade_self_add_source_lock():
-    """声明锁：自 add 块必须挂在 _run_cascade 的 apply 成功路径里（防搬运丢失）。"""
+    """声明锁：自 add 块必须挂在 _run_cascade 的 apply 成功路径里（防搬运丢失）。
+
+    **W1450 口径变更**：锁的对象从「本地拼老命名 `_cascade_files_<批号>.txt`」改为
+    「走 `_manifest_relpath` 单一来源」。原测试锁的正是错误实现——夹具造老命名、
+    代码找老命名、测试恒绿，而真实 cascade 产物是新命名 ⇒ 自 add 18 批从未执行。
+    """
     src = (ROOT / "scripts" / "batch_closeout.py").read_text(encoding="utf-8")
     assert "manifest 自 add" in src, "自 add 块缺失"
     apply_pos = src.index("cmd.append('--apply')")
-    add_pos = src.index("_cascade_files_%s.txt")
+    add_pos = src.index("_manifest_relpath(batch)")
     assert apply_pos < add_pos, "自 add 必须在 apply 之后"
+    assert "_cascade_files_%s.txt" % "" not in src, "禁本地拼接清单名（W1450 契约）"
 
 
 def test_mutation_lab_syncs_targets_to_main_tree():

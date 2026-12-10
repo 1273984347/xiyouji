@@ -1,3 +1,15 @@
+## W1450 清单命名根修 + touches 通配与无斜杠目录补漏 + 历史行订正（2026-12-10）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1450 | 认领行 + W1447 状态文字订正 |
+| scripts/（2 件） | W1450 | 清单命名改走 manifest_relpath + 模块级契约断言 + 未落盘  |
+| scripts/output/（1 件） | W1450 | 本批 spec |
+| tests/unit/（1 件） | W1450 | 新增 7 例（三形态正样本 / 三负样本 / 命名契约） |
+| TODOS.md | W1450 | 在途登记 |
+| HANDOVER.md | W1450 | 当前在途 |
+| CHANGELOG.md | W1450 | 本批变更记录 |
+
 ## W1449 三项收尾：backfill 占位清理 / SSH 通道入仓 / touches 入口归一（2026-12-10）
 
 | 文件 | W | 说明 |
@@ -1225,27 +1237,5 @@
 | README.md | W1387 | 级联派生面 |
 | STRUCTURE.md | W1387 | 级联派生面 |
 | pitfalls.md | W1387 | 级联派生面 |
-
-## W1386 CI 债清偿 forward-fix（2026-12-01）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1386 | 级联派生面 |
-| archive/docs/（6 件） | W1386 | 级联派生面 |
-| docs/00-导读/（2 件） | W1386 | W1385 回填行 + W1386 认领行 |
-| docs/agent/（6 件） | W1386 | 级联派生面 |
-| scripts/（9 件） | W1386 | 品牌行级标记（docstring 历史用法行） |
-| scripts/output/（10 件） | W1386 | 级联派生面 |
-| site/（3 件） | W1386 | 级联派生面 |
-| site/data/（3 件） | W1386 | 级联派生面 |
-| tests/unit/（9 件） | W1386 | 级联派生面 |
-| xiyouji-agent-web/（1 件） | W1386 | npm audit fix（react-router 2 high·regist |
-| AGENTS.md | W1386 | 级联派生面 |
-| CHANGELOG.md | W1386 | 级联派生面 |
-| CITATION.cff | W1386 | 级联派生面 |
-| HANDOVER.md | W1386 | 级联派生面 |
-| README.md | W1386 | 级联派生面 |
-| STRUCTURE.md | W1386 | 级联派生面 |
-| pitfalls.md | W1386 | 级联派生面 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

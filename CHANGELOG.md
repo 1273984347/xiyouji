@@ -1,3 +1,16 @@
+### W1450（2026-12-10）：清单命名根修 + touches 通配与无斜杠目录补漏 + 历史行订正
+
+**本批要点**（W1450 三项遗留）：
+
+> **来源**：用户 2026-12-10 指令「下批先做遗留两件，manifest 命名那条；W1447 那行也一起订正了；补负样本自测先跑一下，看还有没有漏判」。
+> - **① 清单命名根修**（`scripts/batch_closeout.py`）：`_run_cascade` 旧实现本地拼 `_cascade_files_%s.txt % batch`（**老命名**），与实际 `_w<号>_cascade_files.txt` 不符 ⇒ `os.path.isfile` 恒假 ⇒ **W1385 那条「cascade 落盘即自 add manifest」18 批从未执行过**，一直靠 `chain_sync` 补 add 兜住（潜伏缺陷）。修法：命名走 `gate_common.manifest_relpath`（与 chain_sync 同一事实源），并加**模块级契约断言** `manifest_relpath('W1449') == 'scripts/output/_w1449_cascade_files.txt'`——本地拼接一旦分叉即启动炸，不再给静默失效留路径。未落盘时改打 NOTE（非静默跳过）。
+> - **② touches 补漏（先探测再修）**：按用户要求先跑真实链路探测（`_split_touches` → `touches_conflict`）15 例，实证残余漏判 **3 处**：裸通配 `**/*.py`、中间通配 `scripts/**/x.py`（通配语义完全未实现，走字面比较恒不命中）、无尾斜杠目录 `docs/a`（`_dir_base` 只认 `X/` 与 `X/**`）。修法：新增 `_glob_hit`（`**`→`.*` 跨目录、`*`→`[^/]*` 单段、`?`→`[^/]`，`re.escape` 后按序替换）+ `_prefix_hit` 在 `_dir_base` 为 None 时把 token 本身当目录候选（只匹配 `tok + "/"` 前缀 ⇒ 兄弟 `docs/ab.py` 不误伤）。修后探测 **15/15 全过**。
+> - **③ 历史行订正**：台账 W1447 状态列「（hash 待下批反填）」→「（8788ffb63·git 反填·共 1 笔·P-43-01）」——它的 hash 由 W1448 填、当时尚无 W1449 的占位清理逻辑，属历史残留。
+> - **验证**：`pytest tests/unit/test_preflight_touches.py` **38 passed**（新增 7：三形态正样本 ×3、负样本 ×3〈通配不跨段/无斜杠不误伤兄弟/单段星不进子目录〉、命名契约 1）；探测脚本 15/15；`import batch_closeout` 启动断言通过。
+> - **改动分级**：touches 为判据语义强化（识别面扩大=强度↑）；清单命名为缺陷根修 + 契约断言。
+> - **文件**：scripts/batch_closeout.py、scripts/preflight_check.py、tests/unit/test_preflight_touches.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1449（2026-12-10）：三项收尾：backfill 占位清理 / SSH 通道入仓 / touches 入口归一
 
 **本批要点**（W1449 三项收尾）：
@@ -858,18 +871,6 @@
 > - **W1386 台账回填（E-311 首动作）**：状态→**已收官**（6d28e4503·git 反填）。
 > - **文件**：CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、AGENTS.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、.github/workflows/README.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、scripts/ENTRY-MAP.md、scripts/build_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1387.txt、scripts/output/_w1387_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md
 
-### W1386（2026-12-01）：CI 债清偿 forward-fix
-
-**本批要点**（W1386 CI 债清偿 forward-fix·用户三项裁决落地）：
-
-> **来源**：W1385 推送后 CI 定性三笔存量债，用户裁决：verify_delivery E402 import 上移（铁律 8 例外·批准）+ 品牌声明性豁免扩登记（批准）+ npm audit fix（批准）。
-> - **Code Quality（ruff scripts/ 全仓·自建置以来首次清零）**：① verify_delivery 三行 import（urllib.request/typing/doc_areas）上移顶部 import 块——E402 ×3 系 W1370 S-2 推送时带上的存量（import 于模块加载时执行与位置无关·语义零变化·铁律 8 例外经用户批准）；② build_entry_map/risk_precheck I001（--fix 导入排序）；③ check_refresh_order/check_path_form E741（l→ln/loc 改名）。
-> - **Security 品牌字面量 40 处清零**：① 8 处「backlog 报告指针」（CHANGELOG 历史段×3 / gates.md×2 / _w1378·_w1379 spec / mutation-specs）——判据新增 `_HISTORICAL_POINTER_PATTERNS` **零改动豁免**（字面量来自路径本身、改动即破坏指针精度·CHANGELOG 历史段禁改铁律 8；收敛到 backlog 报告指针一种形态·不放宽任意工作区路径）；② 32 处迁移期历史留痕行（pending/checks 时代的 docstring 用法行与测试功能常量 PENDING_REL 等）——行级 brand-ban 标记（W1062 既有机制·值必须保留字面量的功能行不改值）。判据自检 63/63。
-> - **Security npm audit**：xiyouji-agent-web react-router / react-router-dom 2 high（registry 新告警·与提交无关·fixAvailable=True）→ `npm audit fix` 升级（package-lock 15/11 行·生产树 found 0 vulnerabilities），test:server **163 passed / 0 fail**（dev 依赖被 --omit=dev 安装态剪除致本地 tsx 缺失，npm install 补全后复跑即绿——与升级无关）。
-> - **W1385 台账回填（E-311 首动作）**：状态→**已收官**（e533516f3·git 反填）。
-> - **验证**：pytest 2074 passed（tests 全树·4 skipped）·ruff scripts/ **0 违规**（自建置首次）·品牌 **0 命中** rc=0（自检 63/63）·嵌套推导式 0 处·mutation 38/38·agent-web 163/0。
-> - **文件**：CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、AGENTS.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/pitfalls.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、.github/workflows/README.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、pitfalls.md、scripts/audit_oneoff.py、scripts/build_entry_map.py、scripts/check_no_brand_refs.py、scripts/check_path_form.py、scripts/check_refresh_order.py、scripts/extract_fingerprints.py、scripts/mutation_lab.py、scripts/risk_precheck.py、scripts/verify_delivery.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1386.txt、scripts/output/_w1386_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_audit_oneoff.py、tests/unit/test_build_entry_map.py、tests/unit/test_check_path_form.py、tests/unit/test_check_refresh_order.py、tests/unit/test_extract_fingerprints.py、tests/unit/test_mutation_lab.py、tests/unit/test_risk_precheck.py、xiyouji-agent-web/package-lock.json
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -877,7 +878,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1449），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1450），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
