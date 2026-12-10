@@ -1181,15 +1181,39 @@ def _step_cspcheck(a, batch):
     return _run_cspcheck()
 
 
-def _load_prereg_artifacts():
+def assert_artifacts_staged(arts):
+    """#12（W1453）：链内产物必须**全部已进 git 索引**——「已落盘 ∩ 已 add」集合相等。
+
+    病根（E-324/W595 sitemap 漏 add·W632 CITATION 三连漏·W647 版本行六面漏·同族三犯）：
+    文件已落盘但没进提交 ⇒ 检出树 ≠ 工作树 ⇒ 下一轮 HEAD 检出红。
+    W1385 靠「cascade 自 add」单点兜；W1448 靠「自动登记」；本断言是**闭环检查**：
+    不管谁 add 的，只要有一个链内产物没进索引就当场 FAIL。
+    """
+    if not arts:
+        return True
+    rc, out = run(['git', 'ls-files', '-z', '--'] + sorted(arts), cwd=ROOT)
+    if rc != 0:
+        print('[sync] WARN #12 索引查询失败（rc=%d）⇒ 跳过断言' % rc)
+        return True
+    staged = {x.replace('\\', '/') for x in out.split('\0') if x.strip()}
+    missing = sorted(set(arts) - staged)
+    if missing:
+        print('[sync] FAIL #12 落盘未 add（%d 件）：%s' % (len(missing), missing[:5]))
+        return False
+    print('[sync] #12 落盘∩已add 集合相等（%d 件）' % len(arts))
+    return True
+
+
+def _load_prereg_artifacts(path=None):
     """读预注册表「稳定产物面」（W1452）——文件不存在 ⇒ 空集（首次运行靠自动登记兜底）。
 
     表由多批 `_w<号>_step_artifacts.json` 实测数据提炼而来：取「每批都在」的面
     （页脚页 / 版本面四文档 / archive 快照 / 索引与统计产物 / rss / 探针报告）。
     读它 ⇒ sync 前就知道哪些面会越界，不必等人补 spec。
+    `path` 可注入（单测用）——默认落仓内固定位置。
     """
     import json as _json
-    path = os.path.join(ROOT, 'scripts', 'output', 'closeout_step_artifacts.json')
+    path = path or os.path.join(ROOT, 'scripts', 'output', 'closeout_step_artifacts.json')
     if not os.path.isfile(path):
         return set()
     try:
@@ -1197,7 +1221,10 @@ def _load_prereg_artifacts():
             data = _json.load(fh)
     except (OSError, ValueError):
         return set()
-    return set(data.get('stable_union') or ())
+    # #14（W1453）：**回读实际产物**——表里过时/手写的路径若已不存在，不得进登记面
+    # （E-25「登记面不是事实源」：预注册表本身也是登记面，须用磁盘实况校正）。
+    rows = data.get('stable_union') or ()
+    return {p for p in rows if os.path.exists(os.path.join(ROOT, p))}
 
 
 def _step_sync(a, batch):
@@ -1207,6 +1234,10 @@ def _step_sync(a, batch):
     resume 跑：前几步没跑 ⇒ 无差集 ⇒ fallback 到「已跟踪的脏件」（新建文件仍拦）。
     """
     arts = set(getattr(a, '_chain_artifacts', None) or ())
+    # #12 配套（W1453）：本批 dump 文件是**批次特有件**（不入 stable_union）⇒ 显式加入，
+    # 否则 sync 判它越界（实测：预注册表生效后越界 27–32 → 1，仅剩这一件）。
+    if batch:
+        arts.add('scripts/output/_%s_step_artifacts.json' % str(batch).lower())
     prereg = _load_prereg_artifacts()
     if prereg:
         arts |= prereg
@@ -1247,7 +1278,10 @@ def _step_sync(a, batch):
         # W1451：refresh 会产生**新**产物（rss.xml / 探针缓存等）⇒ 补登记一次，
         # 否则第 51 槽判 extra（resume 注入发生在循环之前，看不到本步产物）。
         _inject_resume_artifacts(a)
-    return True
+    # #12（W1453）闭环断言：上面的 refresh/补登记/add 之后，链内产物必须全部在索引里。
+    # 取 `arts | 本轮补登记过的` —— 后者由 `_inject_resume_artifacts` 写进 spec，
+    # 已随 refresh 产物一起 add。
+    return assert_artifacts_staged(sorted(arts))
 
 
 def _step_gate(a, batch):

@@ -1,3 +1,15 @@
+## W1453 级联 6 条全部落地（2026-12-11）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1453 | 认领行 W1453 |
+| scripts/（3 件） | W1453 | `bump_version_line` 主描述替换根修（正则补可选版本段并保留） |
+| scripts/output/（1 件） | W1453 | 本批 spec |
+| tests/unit/（1 件） | W1453 | 10 例（#11×2 / #12×2 / #13 / #14 / #15 / # |
+| TODOS.md | W1453 | 在途登记 |
+| HANDOVER.md | W1453 | 当前在途 |
+| CHANGELOG.md | W1453 | 本批变更记录 |
+
 ## W1452 级联面收尾（2026-12-10）
 
 | 文件 | W | 说明 |
@@ -1195,28 +1207,5 @@
 | README.md | W1390 | 级联派生面 |
 | STRUCTURE.md | W1390 | 级联派生面 |
 | pitfalls.md | W1390 | 级联派生面 |
-
-## W1389 入口索引 git 参数顺序与跟踪面口径终修（2026-12-01）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1389 | 级联派生面 |
-| archive/docs/（6 件） | W1389 | 级联派生面 |
-| docs/00-导读/（2 件） | W1389 | W1388 回填行 + W1389 认领行 |
-| docs/11-方案报告/（1 件） | W1389 | stats 标记刷新（pytest_collected 2078→2081） |
-| docs/agent/（6 件） | W1389 | 级联派生面 |
-| scripts/（2 件） | W1389 | 重生成（S4 条目 93→0） |
-| scripts/output/（16 件） | W1389 | 级联派生面 |
-| site/（3 件） | W1389 | 级联派生面 |
-| site/data/（3 件） | W1389 | 级联派生面 |
-| tests/unit/（3 件） | W1389 | 级联派生面 |
-| AGENTS.md | W1389 | 级联派生面 |
-| CHANGELOG.md | W1389 | 级联派生面 |
-| CITATION.cff | W1389 | 级联派生面 |
-| HANDOVER.md | W1389 | 级联派生面 |
-| README.md | W1389 | 级联派生面 |
-| STRUCTURE.md | W1389 | 级联派生面 |
-| pitfalls.md | W1389 | 级联派生面 |
-| pytest.ini | W1389 | stats 标记刷新（pytest_collected 2078→2081） |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

@@ -6,9 +6,9 @@
   "ci": 28,
   "hook": 0,
   "make": 12,
-  "script": 61,
+  "script": 62,
   "test": 42,
-  "doc": 6,
+  "doc": 5,
   "none": 27
  },
  "rows": [
@@ -484,7 +484,8 @@
     "tests/unit/test_w1385_ci_sim_cache_injection.py",
     "tests/unit/test_w1391_tool_batch.py",
     "tests/unit/test_w1447_closestatus.py",
-    "tests/unit/test_w1448_chain_autoreg.py"
+    "tests/unit/test_w1448_chain_autoreg.py",
+    "tests/unit/test_w1453_cascade_guards.py"
    ],
    "weak_refs": [
     "check_script_coverage.py",
@@ -606,11 +607,14 @@
     "verify_delivery.py"
    ],
    "make": [],
-   "tests": [],
+   "tests": [
+    "tests/unit/test_w1453_cascade_guards.py"
+   ],
    "weak_refs": [
     "check_index_health.py"
    ],
    "docs": [
+    "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/文档规范.md",
     "docs/00-导读/统计口径说明.md",
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
@@ -844,7 +848,8 @@
    "by_script": [],
    "make": [],
    "tests": [
-    "tests/unit/test_w1205_batch_scripts.py"
+    "tests/unit/test_w1205_batch_scripts.py",
+    "tests/unit/test_w1453_cascade_guards.py"
    ],
    "weak_refs": [],
    "docs": []
@@ -4052,7 +4057,8 @@
     "tests/unit/test_ledger_first_hash.py",
     "tests/unit/test_preflight_check.py",
     "tests/unit/test_preflight_touches.py",
-    "tests/unit/test_release_prep.py"
+    "tests/unit/test_release_prep.py",
+    "tests/unit/test_w1453_cascade_guards.py"
    ],
    "weak_refs": [
     "gen_tools_inventory.py",
@@ -4177,11 +4183,13 @@
   },
   {
    "script": "scripts/reserve_w.py",
-   "cat": "doc",
+   "cat": "script",
    "gate_slots": 0,
    "ci": [],
    "hook": [],
-   "by_script": [],
+   "by_script": [
+    "preflight_check.py"
+   ],
    "make": [],
    "tests": [],
    "weak_refs": [

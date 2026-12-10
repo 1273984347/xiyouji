@@ -15,9 +15,9 @@
 | CI 独立 | 28 | 由 .github/workflows 调用、未挂门禁，push 时在 CI 执行 |
 | 钩子 | 0 | 由 git 钩子调用、且未挂门禁 |
 | Makefile 目标 | 12 | 无门禁/CI/钩子入口，由 Makefile 目标触发（人工 `make <目标>`） |
-| 脚本互调 | 61 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
+| 脚本互调 | 62 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
 | 单测覆盖 | 42 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
-| 文档指令 | 6 | 只在文档里出现，靠文档中的命令人工触发 |
+| 文档指令 | 5 | 只在文档里出现，靠文档中的命令人工触发 |
 | 无入口 | 27 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
 
 ### 口径与局限（读表前必看）
@@ -164,7 +164,7 @@
 | `scripts/pre_push_gate.py` | make `gate` |
 | `scripts/release.py` | make `release` |
 
-## 脚本互调（61）
+## 脚本互调（62）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -218,6 +218,7 @@
 | `scripts/preflight_check.py` | `archive_ledger_rows.py`、`check_doc_size_budget.py`（另 2 处） |
 | `scripts/rebuild_section.py` | `batch_cascade.py`、`batch_closeout.py` |
 | `scripts/relink_public_css.py` | `check_token_coverage.py` |
+| `scripts/reserve_w.py` | `preflight_check.py` |
 | `scripts/scan_targets.py` | `check_emoji_icons.py` |
 | `scripts/stats.py` | `agent_start.py`、`agent_validate.py`（另 6 处） |
 | `scripts/subject_band.py` | `check_crop.py` |
@@ -240,7 +241,7 @@
 | `scripts/audit_oneoff.py` | `tests/unit/test_audit_oneoff.py` |
 | `scripts/audit_repo.py` | `tests/unit/test_w1149_reader_dataset.py`、`tests/unit/test_w1230_execution_faces.py` |
 | `scripts/check_batch_naming.py` | `tests/unit/test_w1428_batch_naming.py` |
-| `scripts/check_capacity_budget.py` | `tests/unit/test_w1205_batch_scripts.py` |
+| `scripts/check_capacity_budget.py` | `tests/unit/test_w1205_batch_scripts.py`、`tests/unit/test_w1453_cascade_guards.py` |
 | `scripts/check_crop.py` | `tests/unit/test_w1230_wire_archive.py` |
 | `scripts/check_css_inline_residue.py` | `tests/unit/test_css_inline_residue.py` |
 | `scripts/check_dark_heatmap_ramps.py` | `tests/unit/test_dark_heatmap_ramps.py` |
@@ -277,7 +278,7 @@
 | `scripts/w1331_chart_portrait_probe.py` | `tests/unit/test_w1331_chart_portrait.py` |
 | `scripts/w1333_a1_crossref.py` | `tests/unit/test_w1333_a1_crossref.py` |
 
-## 文档指令（6）
+## 文档指令（5）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -285,7 +286,6 @@
 | `scripts/extract_datasets.js` | `docs/superpowers/plans/2026-09-30-maintenance-backlog-registry.md` |
 | `scripts/gen_og_cover.py` | `docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md` |
 | `scripts/patch_ratio.py` | `docs/00-导读/W批次编号对账表.md` |
-| `scripts/reserve_w.py` | `AGENTS.md`、`docs/10-方法论沉淀/批次交付流水线.md`（另 3 处） |
 | `scripts/spot_check_nlp.py` | `docs/agent-guardrails/merge-patch.md`、`docs/superpowers/plans/2026-09-30-maintenance-backlog-registry.md` |
 
 ## 无入口（27）

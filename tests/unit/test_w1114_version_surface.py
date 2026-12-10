@@ -157,6 +157,7 @@ def test_closeout_main_runs_versions_step(monkeypatch):
 
     monkeypatch.setattr(bc, 'run', fake_run)
     monkeypatch.setattr(bc, 'snapshot_index', lambda: ['x'])
+    monkeypatch.setitem(bc.STEP_RUNNERS, 'sync', lambda a, b: True)  # W1453：sync 会真跑刷新/断言，单测须隔离
     monkeypatch.setattr(bc, 'precheck_ledger', lambda *a, **k: (True, []))
     monkeypatch.setattr(bc, 'selfref_precheck', lambda: (True, ['通过']))
     monkeypatch.setattr(vs, 'advance_all',

@@ -32,6 +32,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -688,6 +689,45 @@ _HANDOFF_FACES = ("CHANGELOG.md", "HANDOVER.md", "README.md", "STRUCTURE.md",
                   "AGENTS.md", "CITATION.cff", "scripts/output/file-index.md")
 
 
+def reservation_issues(reserved, self_num):
+    """#16（W1453）：开批先预约——本批号须在有效预约集中。纯函数，可单测。
+
+    预约表在 `tmpe/_w_reservations.json`（不入库）⇒ CI / 浅检出读到空表时**不报**
+    （不可判 ≠ 违规）。本地有表却缺本号 ⇒ 说明跳过了 `reserve_w.py reserve`
+    ⇒ 并行会话撞号风险（W1039/W1040 实证：两会话同取一号）。
+    """
+    if self_num is None or not reserved:
+        return []
+    if int(self_num) not in reserved:
+        return ["W%d 未在有效预约表中——开批须先跑 python scripts/reserve_w.py reserve" % int(self_num)]
+    return []
+
+
+def read_reservations(path=None):
+    """读有效预约集（TTL 内）→ {W 号:int}。表缺失/不可读 ⇒ 空集（调用方据此判「不可判」）。"""
+    p = path or os.path.join(ROOT, "tmpe", "_w_reservations.json")
+    if not os.path.isfile(p):
+        return set()
+    try:
+        with open(p, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return set()
+    if not isinstance(data, dict):
+        return set()
+    now = time.time()
+    out = set()
+    for key, val in data.items():
+        try:
+            w = int(str(key).lstrip("Ww"))
+        except ValueError:
+            continue
+        ts = val.get("ts", 0) if isinstance(val, dict) else 0
+        if not ts or now - ts < 24 * 3600:
+            out.add(w)
+    return out
+
+
 def _step_resume_visibility(self_num, problems):
     """3.45) 续接可见性（W1411·用户 2026-12-04 令）：开工即登记·两处同步。
 
@@ -950,6 +990,17 @@ def main():
 
     # 3.45) 续接可见性（W1411·用户 2026-12-04 令）：开工即登记 TODOS §一 + HANDOVER 在途
     _step_resume_visibility(self_num, problems)
+
+    # 3.455) 开批先预约（#16·W1453）：本批号须在有效预约集中（表缺失=不可判，不报）
+    _rsv = read_reservations()
+    _rsv_issues = reservation_issues(_rsv, self_num)
+    for _i in _rsv_issues:
+        print("FAIL  " + _i)
+        problems.append(_i)
+    if self_num is not None and not _rsv:
+        print("NOTE  开批预约：#16 不可判（tmpe/_w_reservations.json 缺失或已过期）")
+    elif not _rsv_issues:
+        print("OK    开批预约：W%d 在有效预约集中" % (self_num or 0))
 
     # 3.46) 交接三层一致性（W1426）：L-xx 指针不悬空 + 总账未闭合项不沉底
     _step_legacy_links(problems)

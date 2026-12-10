@@ -1,3 +1,19 @@
+### W1453（2026-12-11）：级联 6 条全部落地（#11–#16）
+
+**本批要点**（W1453 级联 6 条全部落地）：
+
+> **来源**：用户 2026-12-11 指令「下批全部落地，一次做完六条」（级联清单 = W1445 分层诊断 #11–#16）。
+> - **#11 版本坑（实测发现存量缺陷）**：`bump_version.py` 的 `bump_version_line` 主描述替换**从未生效**——正则 `([：:])\s*W\d{3,4}…` 要求「冒号后直接是 W」，而真实版本行形态是 `> **当前版本**：v2.3.73 W1443 …`（**版本号夹在冒号与 W 之间**）⇒ 恒不匹配 ⇒ 主描述一直靠行尾追加 `+ W###（note）` 兜着（负样本首跑即红）。根修：正则加可选版本段 `(?:v[\d.]+\s*)?` 并保留它。另补 file-index 空壳段存量守卫（表头后无数据行）。
+> - **#12 落盘 ∩ 已 add**：新增 `assert_artifacts_staged(arts)`——`git ls-files` 查索引，链内产物有任何未 add 即 FAIL；接在 `_step_sync` 末尾（refresh/补登记/add 之后），形成**闭环检查**（不管谁 add 的，只要漏了就当场红）。
+> - **#13 行尾**：实测 `git ls-files --eol` 显示 `i/crlf = 0`（仓库定形正确），但 `w/crlf` 101 + `w/mixed` 9（Windows checkout 缓存）。判据取**索引侧** `i/` —— 取 `w/` 侧会把平台缓存问题当仓库缺陷；`--renormalize` 实测只动 1 件（blob 本就 LF）。
+> - **#14 登记面不是事实源**：`_load_prereg_artifacts` 增加磁盘实况校正——表里已不存在的路径不得进 `chain_artifacts`（预注册表本身也是登记面）。
+> - **#15 注释剥离后的识别特征串**：判据已由 W1019/W1224 建于 `check_capacity_budget.INLINED_MARKER_RE`（按 `<!-- INLINED CSS … -->` 标记配对），本批补回归断言：剥离块注释后标记仍可匹配（防「压体积连带删标记」回退）。
+> - **#16 开批先预约**：新增 `reservation_issues(reserved, self_num)` 纯函数 + `read_reservations()`（读 `tmpe/_w_reservations.json`·TTL 24h），接入 preflight；表缺失/过期 ⇒ NOTE「不可判」而非 FAIL（CI 无表）。
+> - **验证**：`pytest tests/unit/test_w1453_cascade_guards.py` **10 passed**（#11×2 / #12×2 / #13 / #14 / #15 / #16×2 + 冒烟）；preflight 实测打印「OK 开批预约：W1453 在有效预约集中」；closeout sync 步打印「#12 落盘∩已add 集合相等」。
+> - **改动分级**：#11 为缺陷根修（禁改档的「语义强化 + 负样本自测」）；#12/#14/#16 为判据新增（接进门禁）；#13/#15 为存量守卫（不改判据强度）。
+> - **文件**：scripts/preflight_check.py、scripts/batch_closeout.py、scripts/bump_version.py、tests/unit/test_w1453_cascade_guards.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1452（2026-12-10）：级联面收尾（一）：各步产物面预注册表搭建
 
 **本批要点**（W1452 级联面收尾（一）：预注册表）：
@@ -866,16 +882,6 @@
 > - **验证**：第 31 门禁 0 FAIL / 第 45 门禁 0 FAIL / 229 目录；pytest 2077 passed（tests 全树·4 skipped·2081 collected）。
 > - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、archive/docs/复盘报告/INDEX.md、archive/docs/复盘报告/README.md、archive/docs/复盘报告/工作复盘与优化分析报告-2026-12-01.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、docs/superpowers/plans/2026-12-02-lfs-text-purity-failclosed-fix.md、docs/superpowers/plans/INDEX.md、docs/superpowers/plans/README.md、scripts/ENTRY-MAP.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1390.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1390_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md
 
-### W1389（2026-12-01）：入口索引 git 参数顺序与跟踪面口径终修
-
-**本批要点**（W1389 入口索引 git 参数顺序终修·CI 收官第三笔）：
-
-> **来源**：W1388 修 docs 跟踪面口径后本地绿、CI 仍 1 FAIL——干净检出复刻锁定真根因：doc_refs 的 git 调用  写在  **之前** ⇒ git 当顶层未知选项 rc=129 ⇒ fail-open 回磁盘口径 ⇒ 本机未跟踪面（S4×93 条）混进提交映射。
-> - **终修**：参数顺序归位（ls-files -z 顺序归位）+ 三道机器锁（tests/unit/test_w1388_entry_map_determinism.py）：① doc_refs 输出 ⊆ git 跟踪面（两机不变量·真仓实跑）；② 参数顺序源锁（禁回退）；③ 失败语义锁（tracked=None 仅限非 git 环境的 hermetic 回退）。
-> - **W1388 台账回填（E-311 首动作）**：状态→**已收官**（69ba35e89·git 反填）。
-> - **验证**：重生成映射 **S4 条目 93→0**·本地 --check 0 FAIL / 249 脚本·不变量测试 3/3·test_gen_entry_map 4/4·ruff 全改动面 0 违规·pytest 2074 passed（tests 全树·4 skipped）。
-> - **文件**：CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、AGENTS.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、pytest.ini、.github/workflows/README.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、scripts/ENTRY-MAP.md、scripts/gen_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1389.txt、scripts/output/_w1389_spec.json、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1388_entry_map_determinism.py
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -883,7 +889,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1452），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1453），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

@@ -86,9 +86,13 @@ def bump_version_line(c, old_ver, new_ver, w, note, desc=None):
         # 仅匹配首个括号（[^）\n] 禁跨括号嵌套），且不带 \s*· 后缀——避免吞掉 "）— A1-A6 共 611 篇（…201 篇）·" 等后续内容（W417 实测修复）
         if desc and w not in line and not is_secondary:
             desc_clean = re.sub(r"^W\d{3,4}\s*", "", desc).strip()
+            # **W1453 根修**：原正则 `([：:])\s*W\d{3,4}…` 要求「冒号后直接是 W」，但真实
+            # 版本行形态是 `> **当前版本**：v2.3.73 W1443 …`——**版本号夹在冒号与 W 之间**
+            # ⇒ 恒不匹配 ⇒ 主描述从未被替换，一直靠行尾追加 `+ W###（note）` 兜着
+            # （W1453 负样本实证）。改为可选版本段 `(?:v[\d.]+\s*)?` 并**保留**它。
             line = re.sub(
-                r"([：:])\s*W\d{3,4}[^\n]*?（[^）\n]*?）",
-                lambda m2: m2.group(1) + " " + w + " " + desc_clean,
+                r"([：:])\s*((?:v[\d.]+\s*)?)W\d{3,4}[^\n]*?（[^）\n]*?）",
+                lambda m2: m2.group(1) + " " + m2.group(2) + w + " " + desc_clean,
                 line,
                 count=1,
             )

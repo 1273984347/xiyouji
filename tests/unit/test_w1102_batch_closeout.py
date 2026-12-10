@@ -175,6 +175,7 @@ def test_main_executes_steps_in_declared_order(monkeypatch):
     #   （CI 单测 job 未装 playwright ⇒ 报 "Cannot find module 'playwright'"）必然 rc=1。
     #   单测验的是**步骤顺序**不验采集 ⇒ 此处 mock 掉刷新步（生产链仍 fail-closed）。
     monkeypatch.setattr(bc, '_run_refresh_artifacts', lambda **k: True)
+    monkeypatch.setitem(bc.STEP_RUNNERS, 'sync', lambda a, b: True)  # W1453：sync 会真跑刷新/断言，单测须隔离
 
     rc = bc.main(['--batch', 'W9999', '--paths', 'README.md'])
     assert rc == 0
@@ -226,6 +227,7 @@ def test_pycompile_step_runs_after_add(monkeypatch):
 
     monkeypatch.setattr(bc, 'run', fake_run)
     monkeypatch.setattr(bc, 'snapshot_index', lambda: ['x'])
+    monkeypatch.setitem(bc.STEP_RUNNERS, 'sync', lambda a, b: True)  # W1453：单测隔离
     monkeypatch.setattr(bc, 'precheck_ledger', lambda *a, **k: (True, []))
     monkeypatch.setattr(bc, 'selfref_precheck', lambda: (True, ['通过']))
     monkeypatch.setattr(bc, '_run_pycompile', lambda: calls.append('pycompile') or True)
