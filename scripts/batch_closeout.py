@@ -1187,7 +1187,27 @@ def _step_sync(a, batch):
         with open(sp, 'w', encoding='utf-8', newline='\n') as fh:
             _json.dump(spec, fh, ensure_ascii=False, indent=2)
         print('[sync] 链内产物 %d 件已注入 spec.chain_artifacts' % len(arts))
-    return _run_sync(a.spec, dry=getattr(a, 'dry_run', False))
+    ok = _run_sync(a.spec, dry=getattr(a, 'dry_run', False))
+    if not ok:
+        return False
+    # W1449：sync 补登记/补暂存会让「git 索引 ⊃ INDEX.md 清单」（第 45 槽 C3「索引有清单无」）——
+    # refresh 步在第 9 位、sync 在第 19 位 ⇒ 链内顺序天然倒挂，提交前必红一次。
+    # 在此补一次幂等刷新 + 限定目录暂存（scripts/output / tests/unit 是产物区，无代提风险）。
+    if not getattr(a, 'dry_run', False):
+        good, logs = refresh_until_stable()
+        for line in logs:
+            print('[sync] ' + line)
+        if not good:
+            return False
+        # **禁 `git add -A`**（test_source_has_no_git_add_all 硬契约·W989 取证）：先算集合再显式 add。
+        dirty = _status_paths()
+        tgts = [p for p in sorted(dirty)
+                if p.startswith('scripts/output/') or p.startswith('tests/unit/')]
+        if tgts:
+            rc, _out = run(['git', 'add', '--'] + tgts, cwd=ROOT)
+            if rc != 0:
+                print('[sync] WARN 刷新产物暂存失败（rc=%d）⇒ 第 45 槽可能红' % rc)
+    return True
 
 
 def _step_gate(a, batch):

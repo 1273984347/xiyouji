@@ -84,6 +84,58 @@ def _dir_base(tok):
     return None
 
 
+def norm_touch(tok):
+    """touches token 语义归一（W1449·纯函数）。
+
+    **分工要说准**：上游 `_split_touches` 已做「全角括号注记整体丢弃」(W903)、
+    「反引号包裹解析」(W934)、「多分隔符切分」(W897)、「首尾 strip」——所以真实链路里
+    带注记/尾空格**不达本函数即已归一**。本函数是 `touches_conflict` 的**入口防御层**
+    （防直接调用方绕过上游），并补两类上游确实不处理的形态：
+      ① 反斜杠 ``docs\\x\\**``——Windows 手写/脚本传入，前缀锚定按 ``/`` 判必失败；
+      ② 前导 ``./``——``--touches ./scripts/a.py`` 与 ``scripts/a.py`` 字面不等。
+    **归一不是放宽**：只会让原本漏掉的真实撞面被发现（判据强度↑）；返回给调用方的
+    仍是**原始 token**，便于人读。
+    """
+    t = (tok or "").strip().strip("`").strip()
+    t = t.replace("\\", "/")
+    while t.startswith("./"):
+        t = t[2:]
+    # 尾部括号注记兜底：仅在 `**` 或 `/` 之后出现时剥离（避免误伤 `a(b).py` 这类真实文件名）
+    t = re.sub(r"(\*\*|/)\s*[（(].*$", r"\1", t).strip()
+    return t
+
+
+def _prefix_hit(dir_tok, path_tok):
+    """目录 token 是否覆盖路径 token（前缀锚定整段 ``X/``·兄弟同名不误报）。"""
+    base = _dir_base(dir_tok)
+    if base is None:
+        return False
+    return path_tok == base or path_tok.startswith(base + "/")
+
+
+def touches_conflict(inflight_touches, mine):
+    """纯函数：在途批次 touches 与本批 touches 的冲突元素清单（空=可并行）。
+
+    **W1449 负样本修**：入口先 `norm_touch` 归一（带注记/反斜杠/前导 `./`/尾空格四形态
+    此前恒不命中）——命中集返回**原始 token** 供人读，匹配用归一后的形态。
+    W903 语义（对称目录前缀匹配、兄弟同名不误报）保持不变。
+    """
+    hits = set()
+    inf = sorted(set(inflight_touches))
+    mn = sorted(set(mine))
+    for ra in inf:
+        a = norm_touch(ra)
+        if not a:
+            continue
+        for rb in mn:
+            b = norm_touch(rb)
+            if not b:
+                continue
+            if a == b or _prefix_hit(a, b) or _prefix_hit(b, a):
+                hits.update((ra, rb))
+    return sorted(hits)
+
+
 # W935 判据 E：登记类共享面（台账认领行 + 方案报告 README 登记行）——**天然并发**，不得参与
 #   touches 交集拒绝。病根：每个批次都要写这两面（登记自己那行）⇒ 交集检查对它们**恒红**
 #   ⇒ 纪律在**准入阶段**被架空（实测 W930/W931/W934 三方在途时，任何新批次都撞台账）。
@@ -307,31 +359,6 @@ def find_hash_unfilled(rows, committed, self_num=None):
     return out
 
 
-def touches_conflict(inflight_touches, mine):
-    """纯函数：在途批次 touches 与本批 touches 的冲突元素清单（空=可并行）。
-
-    W903 语义归一（机制审查报告 F1·用户批准）：由字面集合交集扩为**对称目录前缀
-    匹配**——目录声明（``X/**`` / ``X/``）与对方集合中任一 ``X`` 本身或以 ``X/``
-    开头的路径即命中；返回**参与命中的双方元素**（排序）。前缀锚定整段 ``X/``，
-    兄弟同名路径（``docs/x`` vs ``docs2/y``）不误报。
-    旧病根（W897 修分隔符后的同族语义残余）：通配/带注记声明与对方具体文件
-    **字面不等恒不命中**——W900 认领行 ``docs/11-方案报告/**（…）`` 实证，
-    W825/W893 两起真实撞面未被机器拦下与之相关。
-    """
-    hits = set()
-    for a in set(inflight_touches):
-        for b in set(mine):
-            if a == b:
-                hits.update((a, b))
-                continue
-            ab = _dir_base(a)
-            if ab is not None and (b == ab or b.startswith(ab + "/")):
-                hits.update((a, b))
-                continue
-            bb = _dir_base(b)
-            if bb is not None and (a == bb or a.startswith(bb + "/")):
-                hits.update((a, b))
-    return sorted(hits)
 
 
 def rejection_pairs(inflight, mine_hard, self_num=None):

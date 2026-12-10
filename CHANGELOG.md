@@ -1,3 +1,16 @@
+### W1449（2026-12-10）：三项收尾：backfill 占位清理 / SSH 通道入仓 / touches 入口归一
+
+**本批要点**（W1449 三项收尾）：
+
+> **来源**：用户 2026-12-10 指令「把 backfill 清掉『待下批反填』那句并入下一批；把 SSH 443 推送通道补进 MAINTAINING.md §八；顺手把 touches 冲突声明和交集拒绝补负样本自测」。
+> - **① backfill 占位清理**（`scripts/ledger_backfill.py`）：W1447 起收官链把状态直接写「**已收官**（hash 待下批反填）」、hash 留空等下批反填；但 `_status_cell` 按 W1289「只动 hash 列」⇒ 填了 hash 后那句占位仍在 ⇒ 台账出现「hash 已填 / 文字仍说待填」的自相矛盾（W1448 收官后实测）。修法：新增纯函数 `clear_pending_hash_marker(cells, changes)`——**仅当本次改了 hash 列**时，把占位短句替换为「git 反填」，其余文字（人写的收官证据）一字不动。
+> - **② SSH 通道入仓**（`docs/agent/MAINTAINING.md` §八）：HTTPS 走本机代理时 `git push` 报 `CONNECT tunnel failed, response 502`（同代理 `curl` 到 GitHub 返 200 ⇒ 不是代理配置错，是 git 的 CONNECT 链路不稳），直连 443 亦不通。唯一可用通道 = SSH over 443：`Host 127.0.0.1` 规则（ssh.github.com:443 + 本仓专用 key）⇒ `ssh -T git@127.0.0.1` 验认证 → `git push git@127.0.0.1:1273984347/xiyouji.git main`；**推非 named remote 不更新 `refs/remotes/origin/main`**（假显示 ahead）⇒ 必须补 `git fetch ... main:refs/remotes/origin/main`。
+> - **③ touches 入口归一**（`scripts/preflight_check.py`）：先做分工核查——上游 `_split_touches` 已处理全角括号注记（W903）、反引号包裹（W934）、多分隔符（W897）、首尾 strip，故带注记与尾空格**在真实链路不达**。仍漏两形态：**反斜杠**（`docs\x\**`，Windows 手写/脚本传入，前缀按 `/` 锚定必失败）与**前导 `./`**（`--touches ./a.py` 与 `a.py` 字面不等）。修法：新增 `norm_touch` 作 `touches_conflict` 入口防御层（剥引号/反斜杠转正斜杠/去前导 `./`/兜底剥尾部注记），匹配用归一形态、**返回原始 token** 供人读；W903 对称前缀语义与「兄弟同名不误报」不变。
+> - **验证**：`pytest tests/unit/test_preflight_touches.py` **31 passed**（新增 8：`norm_touch` 六形态 / 反斜杠命中 / 前导 `./` 命中 / 上游注记分工 / 兄弟同名不误报 / 真文件名括号不误伤）；`test_w1449_backfill_marker.py` **4 passed**（清标记 / 未回填 hash 不动 / 保留人写证据 / 无标记幂等）；合计相关 53 passed。
+> - **改动分级**：touches 归一为判据语义强化（识别面扩大=强度↑，非放宽）；backfill 清理只动机器自写占位；§八 属环境事实补充。
+> - **文件**：scripts/preflight_check.py、scripts/ledger_backfill.py、tests/unit/test_preflight_touches.py、tests/unit/test_w1449_backfill_marker.py、docs/agent/MAINTAINING.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1448（2026-12-10）：链内产物自动登记（判据从人工清单换成步骤副作用）
 
 **本批要点**（W1448 链内产物自动登记）：
@@ -857,21 +870,6 @@
 > - **验证**：pytest 2074 passed（tests 全树·4 skipped）·ruff scripts/ **0 违规**（自建置首次）·品牌 **0 命中** rc=0（自检 63/63）·嵌套推导式 0 处·mutation 38/38·agent-web 163/0。
 > - **文件**：CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、AGENTS.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/pitfalls.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、.github/workflows/README.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、pitfalls.md、scripts/audit_oneoff.py、scripts/build_entry_map.py、scripts/check_no_brand_refs.py、scripts/check_path_form.py、scripts/check_refresh_order.py、scripts/extract_fingerprints.py、scripts/mutation_lab.py、scripts/risk_precheck.py、scripts/verify_delivery.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1386.txt、scripts/output/_w1386_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_audit_oneoff.py、tests/unit/test_build_entry_map.py、tests/unit/test_check_path_form.py、tests/unit/test_check_refresh_order.py、tests/unit/test_extract_fingerprints.py、tests/unit/test_mutation_lab.py、tests/unit/test_risk_precheck.py、xiyouji-agent-web/package-lock.json
 
-### W1385（2026-12-01）：ci_sim 探针缓存注入
-
-**本批要点**（W1385 ci_sim 探针缓存注入 + main CI pytest 债清偿批）：
-
-> **来源**：用户批准「ci_sim 缓存注入值得做」并按 W1384 同款流程开批。排查发现 ci_sim 临时 worktree 天然空缓存（W1301 探针缓存是 gitignore 本地件）⇒ 每次全量采集（graphic scope-all 最重）。
-> - **注入（纯加速·零语义改动）**：worktree 建好后把主树 `_svg_probe_cache_{graphic,body}.json` 拷入 worktree `scripts/output/`——W1301 缓存键 = 页 sha + 探针 sha + 口径元数据，任一不匹配探针自动回落全采（fail-closed 在探针自身）⇒ 注入只可能加速、不可能改变判定；缓存件不入库、不进干净断言（`ls-files --others --exclude-standard` 排除 gitignore 件）。实跑 `--ci-steps` 全链：注入打印、两口径探针、还原产物、干净断言全过。
-> - **根修（cascade manifest 自 add）**：排查揪出 HEAD 既有第 45 槽 C3 幽灵红——W1384 的级联 manifest 系链后补 spec 行、链后补暂存混进提交，链内 add/refresh/gate 对它全程不可见（gen_folder_docs 按 git 索引收集·W896 口径镜像面）⇒ INDEX.md 少一件入库、HEAD/CI 恒红。修 = `_run_cascade` 在 `--apply` 成功后立即自 add manifest（与 entrymap「产物本步自 add」同范式·E-324）；首版 `'_cascade_files_W%s'` 双 W 拼接被单测当场抓出。本批 INDEX.md 顺带治愈。
-> - **清偿 main CI pytest 既有红（11 项·required check「Unit Tests (pytest)」failure 在案）**：① test_verify_failclosed ×8——W1370 S-2 改 `ctx.run` 显式入口后测试夹具 `_Ctx` 未跟（期望 FAIL 的用例「碰巧绿」、期望 OK/WARN 的全红），补同形 run（动态查找 subprocess.run 保 monkeypatch 缝合面）；② test_check_public_repo_secrets——test_check_path_form 样本把完整本机路径字面量写进测试源码被自家扫描器判 local_path（同文件 L58 既有拆写防自伤范式漏照做），照范式修；③ test_w1141 + test_check_placeholder_hash_carrier——W1376 往 gates.md 变异台节写的 7 条建议项用 `N. **` 编号形态混进注册表计数正则（84 真槽+7 建议项=91≠H1 84），改无序形态归纯计数面，顺手修同节字面 `\n\n` 粘连缺陷（第 7 条被塞进第 8 条行内）；④ 文档规范「现役 89 段」→90（verify 实数·N2 同源）。
-> - **清偿 guardrails 既有红（E-323 未推送集口径实证）**：mutation_lab.py `cmd_apply` 自 W1372 落地即超结构档上限（complexity 35>15·「先提交再跑判据」致从未被扫），拆分五 helper（目标面同步/单变异应用/门禁执行/单规格编排/还原）归位 + I001/E741 清偿；guardrails 嵌套推导式判据全 scripts 面 8 处存量（motion_ban/color_delta_guard/_w1266_render_legend/plan_template_review/rag×4——均未推送批引入）改写为显式循环（行为不变·各自 self-test/单测对拍）；_w1266_render_legend UP009/B023 顺手清偿。
-> - **连带同步**：E-324 入坑表（三处：索引壳反查行 + flow-collab 条目 + 归档叙事）；MUT-014 锚点随 pitfalls_total 429→430 同步（活计数标记的规格锚由守卫测试逼同步·机制按设计工作）；搜索索引与 rss 重生成（HEAD 的 rss 领衔还停在 W1367·顺带治愈）；stats 刷新（pytest_collected 2068→2077·pitfalls 429→430）。
-> - **未做（诚实登记）**：RAG page_router 指纹失效机制按裁决随下次动 RAG 批次搭车；scripts/ 面存量 ruff 违规余 6 处（build_entry_map I001、risk_precheck I001、check_refresh_order E741——均非本批文件；verify_delivery E402 ×3 在铁律 8 禁改清单）登记待专项批。
-> - **测试**：新增 `tests/unit/test_w1385_ci_sim_cache_injection.py` 10 例（探针缓存注入 4 + cascade manifest 自 add 5 + 变异台目标面同步 1）。
-> - **验证**：pytest 2074 passed（tests 全树·pre_push_gate 同面·4 skipped）；ci_sim `--ci-steps` 21 项全 PASS（注入生效 + 干净断言绿）；ruff 改动面 0 违规。
-> - **文件**：.agent/skills/puti-shouye/SKILL.md、AGENTS.md、CITATION.cff、CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/pitfalls-detail-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/文档规范.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/gates.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、pytest.ini、scripts/batch_closeout.py、scripts/check_motion_ban.py、scripts/ci_sim.py、scripts/color_delta_guard.py、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1385.txt、scripts/output/_w1266_allrender.json、scripts/output/_w1266_render_legend.py、scripts/output/_w1385_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/plan_template_review.py、scripts/rag/eval/eval_retrieval.py、scripts/rag/page_router.py、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_check_path_form.py、tests/unit/test_verify_failclosed.py、tests/unit/test_w1385_ci_sim_cache_injection.py
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -879,7 +877,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1448），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1449），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

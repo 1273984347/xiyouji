@@ -132,3 +132,48 @@ def test_locate_status_pipe_split_row_still_finds_status():
     cells = ["W906", "主题左", "主题右含竖线段", "hash", "版段",
              "**已收官**（hash·证据（嵌套））", "主会话", "a.py"]
     assert "已收官" in pf._locate_status(cells)
+
+# ---- W1449：touches 入口归一的负样本（上游已处理 vs 本层兜底，分工要测准）----
+
+import pytest as _pytest  # noqa: E402
+
+
+@_pytest.mark.parametrize("raw,expect", [
+    ("docs\\11-方案报告\\**", "docs/11-方案报告/**"),
+    ("./scripts/foo.py", "scripts/foo.py"),
+    ("  `scripts/foo.py`  ", "scripts/foo.py"),
+    ("docs/11-方案报告/**（说明）", "docs/11-方案报告/**"),
+    ("scripts/a(b).py", "scripts/a(b).py"),
+    ("", ""),
+])
+def test_norm_touch_normalizes(raw, expect):
+    assert pf.norm_touch(raw) == expect
+
+
+def test_backslash_dir_declaration_hits():
+    """① 反斜杠目录声明（上游不处理）：旧实现按 `/` 锚定必漏。"""
+    hits = pf.touches_conflict(["docs\\11-方案报告\\**"], ["docs/11-方案报告/x.md"])
+    assert hits, "反斜杠目录声明必须命中"
+
+
+def test_dot_slash_prefix_hits():
+    """② 前导 `./`（上游不处理）：`--touches ./a.py` 与 `a.py` 旧口径字面不等。"""
+    hits = pf.touches_conflict(["./scripts/foo.py"], ["scripts/foo.py"])
+    assert hits, "前导 ./ 必须归一后命中"
+
+
+def test_split_touches_strips_fullwidth_note_upstream():
+    """③ 上游分工：全角注记由 `_split_touches` 整体丢弃（W903）——本层不重复承担。"""
+    split = pf._split_touches("docs/11-方案报告/**（22 文件移动）· CHANGELOG.md")
+    assert "docs/11-方案报告/**" in split
+    assert all("（" not in t for t in split)
+
+
+def test_sibling_prefix_not_false_positive():
+    """负样本：兄弟同名目录（docs/x vs docs2/y）不得误报（W903 锚定整段 X/）。"""
+    assert pf.touches_conflict(["docs/x/"], ["docs2/y.py"]) == []
+
+
+def test_real_paren_in_filename_not_mangled():
+    """负样本：真实文件名含半角括号不得被注记剥离误伤。"""
+    assert pf.touches_conflict(["scripts/a(b).py"], ["scripts/a(b).py"])

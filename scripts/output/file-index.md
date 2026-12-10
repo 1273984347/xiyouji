@@ -1,3 +1,16 @@
+## W1449 三项收尾：backfill 占位清理 / SSH 通道入仓 / touches 入口归一（2026-12-10）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1449 | 认领行 W1449 |
+| docs/agent/（1 件） | W1449 | §八 新增 Git 推送通道条（SSH over 443 + fetch 跟踪引 |
+| scripts/（2 件） | W1449 | `norm_touch` 入口归一 + `touches_conflict` 改 |
+| scripts/output/（1 件） | W1449 | 本批 spec |
+| tests/unit/（2 件） | W1449 | 新增 8 例（六形态归一 / 反斜杠 / 前导点 / 上游分工 / 兄弟不误报  |
+| TODOS.md | W1449 | 在途登记 |
+| HANDOVER.md | W1449 | 当前在途 |
+| CHANGELOG.md | W1449 | 本批变更记录 |
+
 ## W1448 链内产物自动登记（2026-12-10）
 
 | 文件 | W | 说明 |
@@ -1234,30 +1247,5 @@
 | README.md | W1386 | 级联派生面 |
 | STRUCTURE.md | W1386 | 级联派生面 |
 | pitfalls.md | W1386 | 级联派生面 |
-
-## W1385 ci_sim 探针缓存注入（2026-12-01）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .agent/skills/（1 件） | W1385 | stats 标记刷新 |
-| .github/workflows/（1 件） | W1385 | 级联派生面 |
-| archive/docs/（7 件） | W1385 | 级联派生面 |
-| docs/00-导读/（3 件） | W1385 | 认领行 + 归档迁出 2 行 |
-| docs/11-方案报告/（1 件） | W1385 | stats 标记刷新 |
-| docs/agent/（7 件） | W1385 | 订正：变异台纪律项改无序形态（计数面归纯·E-324 ③） |
-| scripts/（6 件） | W1385 | 改造：cascade manifest 自 add（W1385 根修）+ E74 |
-| scripts/output/（17 件） | W1385 | refresh 派生面 |
-| scripts/rag/（2 件） | W1385 | 改写嵌套推导式→显式循环（guardrails 债清偿·行为不变） |
-| site/（3 件） | W1385 | 级联派生面 |
-| site/data/（3 件） | W1385 | 级联派生面 |
-| tests/unit/（5 件） | W1385 | 级联派生面 |
-| AGENTS.md | W1385 | 级联派生面 |
-| CHANGELOG.md | W1385 | 级联派生面 |
-| CITATION.cff | W1385 | 级联派生面 |
-| HANDOVER.md | W1385 | 级联派生面 |
-| README.md | W1385 | 级联派生面 |
-| STRUCTURE.md | W1385 | 级联派生面 |
-| pitfalls.md | W1385 | E-324 反查行 |
-| pytest.ini | W1385 | stats collected 刷新 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

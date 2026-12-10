@@ -270,6 +270,10 @@ def cmd_backfill(args, path: str, commit_index=None) -> int:
         old_val = new_cells[i]
         new_cells[i] = val.strip()
         print("  · %-8s : 「%s」→「%s」" % (name, old_val, new_cells[i]))
+    cleared = clear_pending_hash_marker(new_cells, changes)
+    if cleared:
+        print("  · %-8s : 「hash 待下批反填」→「git 反填」（W1449 占位标记清理·%d 处）"
+              % ("状态列", cleared))
     # W1406：回写统一「| a | b |」单空格形态（cells 已去边界）——原实现保留 split 的空串
     # 边界再 "|".join，任何越界下标都会静默多出一格。
     new_line = "| " + " | ".join(new_cells) + " |"
@@ -481,6 +485,24 @@ def _self_test() -> int:
         return 1
     print("---- ledger_backfill self-test：0 FAIL ----")
     return 0
+
+
+def clear_pending_hash_marker(cells, changes):
+    """hash 列被回填时，清掉状态列里的「hash 待下批反填」占位标记（W1449·纯函数）。
+
+    背景：W1447 起收官链把状态直接翻「**已收官**（hash 待下批反填）」；下一批 backfill
+    填了 hash 却没清这句 ⇒ 台账出现「hash 已填 / 文字仍说待填」的自相矛盾。
+    **不改终态结论**（W1289「只动 hash 列」的本意是防覆盖人写的收官证据；本函数只清理
+    机器自己写的占位短句）。返回清理处数。
+    """
+    if not any(n == 'hash' for n, _i, _v in changes):
+        return 0
+    n = 0
+    for i, c in enumerate(cells):
+        if 'hash 待下批反填' in c:
+            cells[i] = c.replace('hash 待下批反填', 'git 反填')
+            n += 1
+    return n
 
 
 def main() -> int:
