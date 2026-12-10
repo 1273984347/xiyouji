@@ -1,0 +1,16 @@
+{
+  "batch": "W9999",
+  "steps": {
+    "versions": [],
+    "refreshartifacts": [],
+    "index": [],
+    "entrymap": [],
+    "docnums": [],
+    "regsurface": [],
+    "mutation": [],
+    "csp": [],
+    "cspcheck": [],
+    "sync": [],
+    "gate": []
+  }
+}

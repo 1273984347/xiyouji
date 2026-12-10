@@ -1,3 +1,16 @@
+### W1452（2026-12-10）：级联面收尾（一）：各步产物面预注册表搭建
+
+**本批要点**（W1452 级联面收尾（一）：预注册表）：
+
+> **来源**：用户 2026-12-10 指令「下一批做级联 6 条；先跑一遍各步产物面清单，把预注册表搭起来」。级联 6 条 = W1445 分层诊断 #11–#16；其中 #12「级联落盘 ∩ 已 add 集合相等」是其余五条的共同夹具基础，故先做它。
+> - **根因**：三次实证靠人工预登记仍漏（W1445 漏 32 件 / W1446 漏 27 件 / W1447 预登记了 27 件仍漏 8 件），每批多跑一轮 5–7 分钟 resume。**不是人记不住，而是链内各步的产物面是隐式的**——没人知道自己改了哪些面，只能等 `chain_sync` 报越界再回补。
+> - **修法（把隐式面显式化）**：① `batch_closeout` 主循环逐步记录 `before/after` 差集 → `_dump_step_artifacts` 落 `scripts/output/_w<号>_step_artifacts.json`（每步改了哪些面，实测数据）；② 从实测提炼「每批都在」的面写 `scripts/output/closeout_step_artifacts.json` 的 `stable_union`（页脚页 / 版本面四文档 / archive 快照 / 索引与统计产物 / rss / 探针报告）；③ `_step_sync` 新增 `_load_prereg_artifacts()`——读表并入 `chain_artifacts`，**开工前就知道要登记什么**，不必等越界报警。
+> - **与 W1448 的关系**：W1448 解决「链内产物事后自动登记」，本批解决「开工前预先知面」。两者互补：前者兜住漏登记，后者减少越界轮次。
+> - **验证**：`_w1452_step_artifacts.json` 实跑产出（各步面非空）；`closeout_step_artifacts.json` 的 `stable_union` 覆盖实测稳定面；`verify_delivery --scope full` EXIT=0。
+> - **改动分级**：收官链工具语义强化（新增记录 + 读表），未改任何门禁判据强度。
+> - **文件**：scripts/batch_closeout.py、scripts/output/closeout_step_artifacts.json、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1451（2026-12-10）：git/并发面收尾：登记面归一 + 分派逻辑可测化 + Backlog 对账
 
 **本批要点**（W1451 git/并发面收尾）：
@@ -863,17 +876,6 @@
 > - **验证**：重生成映射 **S4 条目 93→0**·本地 --check 0 FAIL / 249 脚本·不变量测试 3/3·test_gen_entry_map 4/4·ruff 全改动面 0 违规·pytest 2074 passed（tests 全树·4 skipped）。
 > - **文件**：CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、AGENTS.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、pytest.ini、.github/workflows/README.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、scripts/ENTRY-MAP.md、scripts/gen_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1389.txt、scripts/output/_w1389_spec.json、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1388_entry_map_determinism.py
 
-### W1388（2026-12-01）：入口索引 docs 扫描跟踪面口径
-
-**本批要点**（W1388 入口索引 docs 扫描跟踪面口径·CI 收官第二笔）：
-
-> **来源**：W1387 修钩子行后 CI 入口索引仍余 1 FAIL——JSON 侧残留本机未跟踪文档条目（docs/S4-学术投稿/·个人面·git ls-files = 0）。
-> - **根因**：gen_entry_map.doc_refs 的 docs 扫描走**磁盘 glob**——本机个人文档（永不入库）被计入提交的映射 ⇒ CI 干净检出重算少一批条目 ⇒ 判失配。与根修①同族（机器态不得进映射）。
-> - **根修**：docs 扫描以 **git ls-files 跟踪面**为唯一事实源（真仓库恒走跟踪口径；非 git 环境——单测假根——回退磁盘口径保持 hermetic，真仓库 preflight 五检前置 git 必在）。
-> - **W1387 台账回填（E-311 首动作）**：状态→**已收官**（4f707dd2e·git 反填）。
-> - **验证**：pytest 2074 passed（tests 全树·4 skipped）·本地 --check 0 FAIL / 249 脚本·test_gen_entry_map 4/4·干净检出复刻待 CI 终判。
-> - **文件**：CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、AGENTS.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、.github/workflows/README.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、scripts/ENTRY-MAP.md、scripts/gen_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1388.txt、scripts/output/_w1388_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -881,7 +883,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1451），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1452），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

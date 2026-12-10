@@ -25,6 +25,17 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1388（2026-12-01）：入口索引 docs 扫描跟踪面口径
+
+**本批要点**（W1388 入口索引 docs 扫描跟踪面口径·CI 收官第二笔）：
+
+> **来源**：W1387 修钩子行后 CI 入口索引仍余 1 FAIL——JSON 侧残留本机未跟踪文档条目（docs/S4-学术投稿/·个人面·git ls-files = 0）。
+> - **根因**：gen_entry_map.doc_refs 的 docs 扫描走**磁盘 glob**——本机个人文档（永不入库）被计入提交的映射 ⇒ CI 干净检出重算少一批条目 ⇒ 判失配。与根修①同族（机器态不得进映射）。
+> - **根修**：docs 扫描以 **git ls-files 跟踪面**为唯一事实源（真仓库恒走跟踪口径；非 git 环境——单测假根——回退磁盘口径保持 hermetic，真仓库 preflight 五检前置 git 必在）。
+> - **W1387 台账回填（E-311 首动作）**：状态→**已收官**（4f707dd2e·git 反填）。
+> - **验证**：pytest 2074 passed（tests 全树·4 skipped）·本地 --check 0 FAIL / 249 脚本·test_gen_entry_map 4/4·干净检出复刻待 CI 终判。
+> - **文件**：CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、AGENTS.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、.github/workflows/README.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、scripts/ENTRY-MAP.md、scripts/gen_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1388.txt、scripts/output/_w1388_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md
+
 ### W1387（2026-12-01）：入口索引钩子扫描确定性根修
 
 **本批要点**（W1387 入口索引钩子扫描确定性根修·CI 收官笔）：

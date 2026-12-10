@@ -11,7 +11,7 @@
 - `data/`
 - `figures/`
 
-## 文件（1218）
+## 文件（1223）
 
 ### Markdown 文档
 
@@ -1164,6 +1164,10 @@
 - `_w1450_spec.json`
 - `_w1451_cascade_files.txt`
 - `_w1451_spec.json`
+- `_w1452_cascade_files.txt`
+- `_w1452_spec.json`
+- `_w1452_step_artifacts.json`
+- `_w9999_step_artifacts.json`
 - `archive-manifest.json`
 - `chart-content-audit.json`
 - `chart-content-baseline.txt`
@@ -1178,6 +1182,7 @@
 - `chart_label_clipping_report.json`
 - `citability-baseline.txt`
 - `citability-report.json`
+- `closeout_step_artifacts.json`
 - `colorblind-baseline.txt`
 - `colorblind-survey.json`
 - `contract-smoke-baseline.jsonl`

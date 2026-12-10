@@ -177,7 +177,6 @@
 
 
 
-| W1392 | 依赖树安全债清偿：三处 lockfile 升版（cross-spawn/minimatch/glob/ws） | 9d2d4b2bc | W1392 | **已收官**（9d2d4b2bc·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1392） | — |
 | W1393 | CI 债 forward-fix：lighthouse 锁按 CI npm 版本重生成 + agent-web ws 升版 + Playwright 作业固定 24.04 | ea08eb021 | W1393 | **已收官**（ea08eb021·git 反填·共 3 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1393） | — |
 | W1394 | tar 跨 major 升 8.0.4（overrides 双树）+ 打包与单测验证 | c4410486c | W1394 | **已收官**（c4410486c·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1394） | — |
 | W1395 | 判定口径订正与数据源恢复方案：冻结条款三档同源 + 判定记录 + 恢复候选矩阵 | 3a13f640d | W1395 | **已收官**（3a13f640d·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1395） | — |
@@ -236,4 +235,5 @@
 | W1448 | 链内产物自动登记（判据从人工清单换成步骤副作用） | 4bc55938450cc6509df11121b08d32e6e951ff8b | W1448 | **已收官**（git 反填） | 本会话（W1448） | scripts/chain_sync.py | 本会话（W1448） | scripts/chain_sync.py · scripts/batch_closeout.py · tests/unit/test_w1448_chain_autoreg.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1449 | backfill 清占位标记 + SSH 通道入 §八 + touches 入口归一 | 350eb5031c4d9633b973493be3f2d6cb27b3f17c | W1449 | **已收官**（git 反填） | 本会话（W1449） | scripts/preflight_check.py | 本会话（W1449） | scripts/preflight_check.py · scripts/ledger_backfill.py · tests/unit/test_preflight_touches.py · tests/unit/test_w1449_backfill_marker.py · docs/agent/MAINTAINING.md · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1450 | 清单命名根修 + touches 通配与无斜杠目录补漏 + 历史行订正 | 967837dcbe0cc3472020988f65e8d20bbc915fb9 | W1450 | **已收官**（git 反填） | 本会话（W1450） | scripts/batch_closeout.py | 本会话（W1450） | scripts/batch_closeout.py · scripts/preflight_check.py · tests/unit/test_preflight_touches.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
-| W1451 | git/并发面收尾：登记面归一 + 分派逻辑可测化 + Backlog 对账 | — | W1451 | **已收官**（hash 待下批反填·Backlog 对账已执行） | 本会话（W1451） | scripts/preflight_check.py | 本会话（W1451） | scripts/preflight_check.py · tests/unit/test_preflight_touches.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+| W1451 | git/并发面收尾：登记面归一 + 分派逻辑可测化 + Backlog 对账 | be54d7433311c92e481525e799eb625c399e01f1 | W1451 | **已收官**（git 反填·Backlog 对账已执行） | 本会话（W1451） | scripts/preflight_check.py | 本会话（W1451） | scripts/preflight_check.py · tests/unit/test_preflight_touches.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+| W1452 | 级联面收尾（一）：各步产物面预注册表搭建 | — | W1452 | **已收官**（hash 待下批反填） | 本会话（W1452） | scripts/batch_closeout.py | 本会话（W1452） | scripts/batch_closeout.py · scripts/output/closeout_step_artifacts.json · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |

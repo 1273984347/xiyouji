@@ -1181,6 +1181,25 @@ def _step_cspcheck(a, batch):
     return _run_cspcheck()
 
 
+def _load_prereg_artifacts():
+    """读预注册表「稳定产物面」（W1452）——文件不存在 ⇒ 空集（首次运行靠自动登记兜底）。
+
+    表由多批 `_w<号>_step_artifacts.json` 实测数据提炼而来：取「每批都在」的面
+    （页脚页 / 版本面四文档 / archive 快照 / 索引与统计产物 / rss / 探针报告）。
+    读它 ⇒ sync 前就知道哪些面会越界，不必等人补 spec。
+    """
+    import json as _json
+    path = os.path.join(ROOT, 'scripts', 'output', 'closeout_step_artifacts.json')
+    if not os.path.isfile(path):
+        return set()
+    try:
+        with open(path, encoding='utf-8') as fh:
+            data = _json.load(fh)
+    except (OSError, ValueError):
+        return set()
+    return set(data.get('stable_union') or ())
+
+
 def _step_sync(a, batch):
     """W1448：把链内产物集合注入 spec.chain_artifacts，再委托 chain_sync 自动登记。
 
@@ -1188,6 +1207,10 @@ def _step_sync(a, batch):
     resume 跑：前几步没跑 ⇒ 无差集 ⇒ fallback 到「已跟踪的脏件」（新建文件仍拦）。
     """
     arts = set(getattr(a, '_chain_artifacts', None) or ())
+    prereg = _load_prereg_artifacts()
+    if prereg:
+        arts |= prereg
+        print('[sync] 预注册表命中 %d 个稳定产物面（W1452）' % len(prereg))
     if not arts and getattr(a, 'resume_from', ''):
         arts = _tracked_dirty_paths()
         if arts:
@@ -1414,6 +1437,53 @@ def _inject_resume_artifacts(a):
           % (len(added), added[0]))
 
 
+def _dump_step_artifacts(batch, step_arts):
+    """把「每步产出的文件面」落盘（W1452·预注册表的实测数据源）。
+
+    为什么需要：三次实证靠人工预登记仍漏（W1445 漏 32 / W1446 漏 27 / W1447 预登记 27 仍漏 8），
+    每批多跑一轮 5–7 分钟 resume。根因不是「人记不住」，而是**没人知道自己改了哪些面**——
+    链内各步的产物面是隐式的。本函数把它显式化：每步 before/after 差集落盘，
+    再从多批实测中提炼「稳定面」写成预注册表，让下一批开工前就知道要登记什么。
+    """
+    import json as _json
+    rel = 'scripts/output/_%s_step_artifacts.json' % str(batch).lower()
+    path = os.path.join(ROOT, rel)
+    # **W1452 修**：合并而非覆盖——`--resume-from gate` 只有 gate 一步的 step_arts，
+    # 直接覆盖会把首次全链跑出的步面数据抹成 1 步 0 面（本批实测踩到）。
+    if os.path.isfile(path):
+        try:
+            with open(path, encoding='utf-8') as fh:
+                old = _json.load(fh)
+            for k, v in (old.get('steps') or {}).items():
+                if len(v) > len(step_arts.get(k, [])):
+                    step_arts[k] = v
+        except (OSError, ValueError):
+            pass
+    payload = {'batch': batch, 'steps': step_arts}
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8', newline='\n') as fh:
+            _json.dump(payload, fh, ensure_ascii=False, indent=2)
+        total = sum(len(v) for v in step_arts.values())
+        print('[closeout] 步产物面已记录：%s（%d 步 / %d 面次）' % (rel, len(step_arts), total))
+    except OSError as exc:
+        print('[closeout] WARN 步产物记录失败：%r' % exc)
+        return
+    # 第 45 槽 C3：新文件须进 INDEX.md（生成器按 git 索引收集 ⇒ 先 add 再刷新）
+    run(['git', 'add', '--', rel], cwd=ROOT)
+    good, logs = refresh_until_stable()
+    for line in logs:
+        print('[dump] ' + line)
+    if not good:
+        print('[closeout] WARN 步产物记录后目录文档刷新未收敛')
+        return
+    dirty = _status_paths()
+    tgts = [p for p in sorted(dirty)
+            if p.startswith('scripts/output/') or p.startswith('tests/')]
+    if tgts:
+        run(['git', 'add', '--'] + tgts, cwd=ROOT)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description='落段收官一键脚本')
     ap.add_argument('--spec', help='本批 spec json 路径')
@@ -1451,10 +1521,16 @@ def main(argv=None):
         print('[closeout] 续跑自 %s ⇒ 跳过 %d 步（%s）'
               % (a.resume_from, len(skipped), ' → '.join(skipped) or '无'))
         _inject_resume_artifacts(a)         # W1450：续跑无逐步快照 ⇒ 已跟踪脏件直接补登记
+    step_arts = {}
     for name in names:
+        # W1452：dump 须在 sync 的 refresh **之前**（否则新文件进不了 INDEX ⇒ 第 45 槽 C3
+        # 「索引有清单无」）；resume-from gate 时 sync 不在 names 里 ⇒ 在 gate 前再兜一次。
+        if name in ('sync', 'gate') and not a.dry_run:
+            _dump_step_artifacts(batch, step_arts)
         before = _status_paths()          # W1448：逐步快照（链内产物判据）
         ok = STEP_RUNNERS[name](a, batch)
         after = _status_paths()
+        step_arts[name] = sorted(after - before)      # W1452：预注册表的实测数据
         arts = getattr(a, '_chain_artifacts', None)
         if arts is None:
             arts = set()
@@ -1467,6 +1543,9 @@ def main(argv=None):
     if a.dry_run:
         print('[dry-run] 预检通过，未落盘（cascade/archive/rebuild 均以 dry 模式运行）')
         return 0
+    # W1452 链尾：步产物面落盘（幂等；正常已在 sync/gate 前落过）
+    if not a.dry_run:
+        _dump_step_artifacts(batch, step_arts)
     # W1447 链尾：收官三处翻转（不入 STEPS ⇒ 保住「csp/cspcheck 末两步」契约；
     # 本步只改 markdown，须在 gate 绿之后、safe_commit 之前完成）
     if not _step_closestatus(a, batch):

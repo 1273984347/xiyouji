@@ -1,3 +1,14 @@
+## W1452 级联面收尾（2026-12-10）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1452 | 认领行 W1452 |
+| scripts/（1 件） | W1452 | `_dump_step_artifacts` 逐步记录 + `_load_pre |
+| scripts/output/（2 件） | W1452 | 稳定产物面预注册表（stable_union） |
+| TODOS.md | W1452 | 在途登记 |
+| HANDOVER.md | W1452 | 当前在途 |
+| CHANGELOG.md | W1452 | 本批变更记录 |
+
 ## W1451 git/并发面收尾：登记面归一 + 分派逻辑可测化 + Backlog 对账（2026-12-10）
 
 | 文件 | W | 说明 |
@@ -1207,26 +1218,5 @@
 | STRUCTURE.md | W1389 | 级联派生面 |
 | pitfalls.md | W1389 | 级联派生面 |
 | pytest.ini | W1389 | stats 标记刷新（pytest_collected 2078→2081） |
-
-## W1388 入口索引 docs 扫描跟踪面口径（2026-12-01）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1388 | 级联派生面 |
-| archive/docs/（6 件） | W1388 | 级联派生面 |
-| docs/00-导读/（2 件） | W1388 | W1387 回填行 + W1388 认领行 |
-| docs/agent/（6 件） | W1388 | 级联派生面 |
-| scripts/（2 件） | W1388 | 重生成（docs 条目去本机未跟踪面） |
-| scripts/output/（15 件） | W1388 | 级联派生面 |
-| site/（3 件） | W1388 | 级联派生面 |
-| site/data/（3 件） | W1388 | 级联派生面 |
-| tests/unit/（2 件） | W1388 | 级联派生面 |
-| AGENTS.md | W1388 | 级联派生面 |
-| CHANGELOG.md | W1388 | 级联派生面 |
-| CITATION.cff | W1388 | 级联派生面 |
-| HANDOVER.md | W1388 | 级联派生面 |
-| README.md | W1388 | 级联派生面 |
-| STRUCTURE.md | W1388 | 级联派生面 |
-| pitfalls.md | W1388 | 级联派生面 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

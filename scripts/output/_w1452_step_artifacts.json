@@ -1,0 +1,39 @@
+{
+  "batch": "W1452",
+  "note": "首次全链（--skip-gate）实测 before/after 差集；gate 因 resume 只有 1 步，已按合并逻辑保留本表",
+  "steps": {
+    "cascade": [
+      ".github/workflows/README.md",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "README.md",
+      "STRUCTURE.md",
+      "archive/docs/AGENTS-ARCHIVE.md",
+      "archive/docs/CHANGELOG-ARCHIVE.md",
+      "archive/docs/W批次编号对账表-ARCHIVE.md",
+      "archive/docs/archive-log.jsonl",
+      "archive/docs/file-index-ARCHIVE.md",
+      "archive/docs/workflows-readme-history.md",
+      "docs/00-导读/项目说明.md",
+      "scripts/output/_w1452_cascade_files.txt",
+      "scripts/output/file-index.md",
+      "scripts/output/stats.json",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html",
+      "site/index.html"
+    ],
+    "refresh": [
+      "scripts/output/INDEX.md",
+      "scripts/output/README.md"
+    ],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "gate": []
+  }
+}
