@@ -208,3 +208,73 @@ def test_manifest_naming_contract_single_source():
     src = (Path(__file__).resolve().parent.parent.parent / "scripts" / "batch_closeout.py").read_text(
         encoding="utf-8")
     assert "_cascade_files_%s.txt" % "" not in src, "batch_closeout 仍在本地拼清单名（契约漂移）"
+
+# ---- W1451：登记面识别归一 + 分派逻辑（此前埋在 main 里，零测试）----
+
+@pytest.mark.parametrize("tok,expect", [
+    ("docs/00-导读/W批次编号对账表.md", True),
+    ("docs/11-方案报告/README.md", True),
+    ("`docs/11-方案报告/README.md`", True),
+    ("./docs/00-导读/W批次编号对账表.md", True),
+    ("docs\\00-导读\\W批次编号对账表.md", True),
+    ("scripts/foo.py", False),
+    ("docs/00-导读/项目说明.md", False),
+])
+def test_register_surface_normalizes_before_match(tok, expect):
+    """W1451：登记面识别必须先归一——旧实现比对原始串 ⇒ `./` 与反斜杠形态被当硬面 ⇒ 误拒。"""
+    assert pf._is_register_surface(tok) is expect
+
+
+def _row(w, touches):
+    return {"w": w, "status": "进行中", "touches": touches}
+
+
+def test_classify_hard_surface_still_rejects():
+    """硬面照旧拒绝：本批声明 site 页，在途批也声明同一页 ⇒ 进 bad。"""
+    inflight = [_row(9001, ["site/index.html"])]
+    _hard, _reg, bad, reg_hits = pf.classify_touch_hits(inflight, ["site/index.html"], 9002)
+    assert [w for w, _c in bad] == [9001]
+    assert reg_hits == []
+
+
+def test_classify_register_surface_only_notes():
+    """登记面只 NOTE 不拒绝：本批与在途批同时写台账 ⇒ bad 空、reg_hits 有（W935 判据 E）。"""
+    inflight = [_row(9001, ["docs/00-导读/W批次编号对账表.md"])]
+    _hard, reg, bad, reg_hits = pf.classify_touch_hits(
+        inflight, ["docs/00-导读/W批次编号对账表.md"], 9002)
+    assert bad == [], "登记面不得进拒绝集（否则纪律在准入阶段被架空）"
+    assert reg_hits and reg_hits[0][0] == 9001
+    assert reg == {"docs/00-导读/W批次编号对账表.md"}
+
+
+def test_classify_mixed_surface_splits_correctly():
+    """混合声明：台账进登记面、site 页进硬面 ⇒ 只报 site 冲突，台账只 NOTE。"""
+    inflight = [_row(9001, ["docs/00-导读/W批次编号对账表.md", "site/index.html"])]
+    mine = ["docs/00-导读/W批次编号对账表.md", "site/index.html"]
+    hard, reg, bad, reg_hits = pf.classify_touch_hits(inflight, mine, 9002)
+    assert hard == {"site/index.html"}
+    assert reg == {"docs/00-导读/W批次编号对账表.md"}
+    assert [w for w, _c in bad] == [9001]
+    assert [w for w, _c in reg_hits] == [9001]
+
+
+def test_classify_excludes_self_batch():
+    """排除本批自身：自己的在途行不得自撞（W976）。"""
+    inflight = [_row(9002, ["site/index.html"])]
+    _hard, _reg, bad, reg_hits = pf.classify_touch_hits(inflight, ["site/index.html"], 9002)
+    assert bad == []
+    assert reg_hits == []
+
+
+def test_classify_multiple_inflight_batches():
+    """多批并发：两批各自撞不同面 ⇒ 两条独立拒绝，顺序按传入序。"""
+    inflight = [_row(9001, ["site/index.html"]), _row(9003, ["scripts/x.py"])]
+    _hard, _reg, bad, _rh = pf.classify_touch_hits(inflight, ["site/index.html", "scripts/x.py"], 9002)
+    assert [w for w, _c in bad] == [9001, 9003]
+
+
+def test_classify_clean_when_no_overlap():
+    """无交集 ⇒ 两集皆空（防恒红）。"""
+    inflight = [_row(9001, ["docs/a/"])]
+    _hard, _reg, bad, reg_hits = pf.classify_touch_hits(inflight, ["scripts/x.py"], 9002)
+    assert bad == [] and reg_hits == []

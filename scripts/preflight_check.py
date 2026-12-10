@@ -169,9 +169,34 @@ _REGISTER_SURFACES = ("docs/00-导读/W批次编号对账表.md", "docs/11-方�
 
 
 def _is_register_surface(tok: str) -> bool:
-    """该 touches token 是否属于登记类共享面（台账 / 方案报告 README）。"""
-    t = (tok or "").strip().strip("`")
+    """该 touches token 是否属于登记类共享面（台账 / 方案报告 README）。
+
+    **W1451**：先 `norm_touch` 归一——旧实现直接比对原始串 ⇒ `--touches
+    ./docs/00-导读/W批次编号对账表.md` 与反斜杠形态被判「非登记面」⇒ 进硬面拒绝集 ⇒
+    与任何在途批的台账声明相撞即**误拒开工**（假红，阻断并行）。与 W1449/W1450 同族：
+    判据消费的是归一后的语义形态，不是字面。
+    """
+    t = norm_touch(tok)
     return any(t == s or t.startswith(s + "/") for s in _REGISTER_SURFACES)
+
+
+def classify_touch_hits(inflight, mine, self_num=None):
+    """本批 touches 分派：硬面拒绝集 + 登记面仅提示集（W1451·纯函数·可测）。
+
+    两层语义（W935 判据 E）：登记类共享面每批必写 ⇒ 若参与交集拒绝，纪律在准入阶段
+    被架空；故只 NOTE 不计拒绝，保障改由「纯追加 + 精确暂存 + 回填行指纹」承担。
+    返回 (mine_hard, mine_reg, bad, reg_hits)。
+    """
+    mine_hard = {t for t in mine if not _is_register_surface(t)}
+    mine_reg = {t for t in mine if _is_register_surface(t)}
+    reg_hits = []
+    for r in inflight:
+        if r["w"] == self_num:
+            continue
+        c = touches_conflict(r["touches"], mine_reg)
+        if c:
+            reg_hits.append((r["w"], sorted(c)))
+    return mine_hard, mine_reg, rejection_pairs(inflight, mine_hard, self_num), reg_hits
 
 
 def duplicate_wnums(rows: list[dict]) -> list[int]:
@@ -602,15 +627,9 @@ def _step_touches(git, ledger, args, self_num, problems):
         # W935 判据 E：登记类共享面（台账 / 方案报告 README）**排除**出交集拒绝——
         #   每个批次都要写这两面（登记自己那行）⇒ 交集对它们恒红 ⇒ 纪律在准入阶段被架空。
         #   并发保障改由「纯追加 + 精确暂存 + 回填行指纹」承担（规范 §11.0 规则二）。
-        mine_hard = {t for t in mine if not _is_register_surface(t)}
-        mine_reg = {t for t in mine if _is_register_surface(t)}
+        # W1451：分派逻辑抽 `classify_touch_hits`（纯函数·可测），此处只消费结果。
+        mine_hard, mine_reg, bad, reg_hits = classify_touch_hits(inflight, mine, self_num)
         inflight_others = [r for r in inflight if r["w"] != self_num]
-        reg_hits = []
-        for r in inflight_others:
-            c = touches_conflict(r["touches"], mine_reg)
-            if c:
-                reg_hits.append((r["w"], sorted(c)))
-        bad = rejection_pairs(inflight, mine_hard, self_num)
         for w, c in bad:
             print(f"FAIL  touches 交集（在途 W{w}）：{', '.join(c)}——共享文件并行写风险·等对方收官或人工裁决")
             problems.append(f"touches 与在途批次 W{w} 冲突：{', '.join(c)}")

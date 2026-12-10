@@ -1221,6 +1221,9 @@ def _step_sync(a, batch):
             rc, _out = run(['git', 'add', '--'] + tgts, cwd=ROOT)
             if rc != 0:
                 print('[sync] WARN 刷新产物暂存失败（rc=%d）⇒ 第 45 槽可能红' % rc)
+        # W1451：refresh 会产生**新**产物（rss.xml / 探针缓存等）⇒ 补登记一次，
+        # 否则第 51 槽判 extra（resume 注入发生在循环之前，看不到本步产物）。
+        _inject_resume_artifacts(a)
     return True
 
 
@@ -1256,7 +1259,12 @@ def flip_ledger_status_text(text, w):
                 break
         if idx is None:
             continue
-        cells[idx] = " **已收官**（hash 待下批反填） "
+        # **W1451**：保留原状态里的括号注记（如「进行中（Backlog 对账已执行）」的事件 token）
+        # ——否则每次对账批翻转后 token 丢失，W1021 触发器下批又点名，形成「对账-丢失-再点名」循环。
+        orig = cells[idx]
+        m2 = _re.search(r"（([^）]*)）", orig)
+        extra = "·" + m2.group(1).strip() if (m2 and m2.group(1).strip()) else ""
+        cells[idx] = " **已收官**（hash 待下批反填%s） " % extra
         lines[i] = "|".join(cells)
         return "\n".join(lines), True
     return text, False

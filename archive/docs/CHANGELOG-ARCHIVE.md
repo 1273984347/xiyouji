@@ -25,6 +25,17 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1387（2026-12-01）：入口索引钩子扫描确定性根修
+
+**本批要点**（W1387 入口索引钩子扫描确定性根修·CI 收官笔）：
+
+> **来源**：W1386 推送后 CI 唯一红 = Delivery Gate 入口索引 2 FAIL——提交的 ENTRY-MAP 钩子行含本机态引用（历次推送被 Unit Tests/Code Quality 红掩盖·今日清偿后才显形）。
+> - **根因**：build_entry_map.collect_entries 钩子扫描「回退本机 .git/hooks」——本机手写 pre-commit（W424 现役钩子）引用 verify_delivery.py ⇒ 本地生成的映射被机器态污染；CI 干净检出无该本机态 ⇒ 重算少一条 ⇒ 2 FAIL。
+> - **根修**：钩子扫描只读**已跟踪的 .githooks/**（确定性来源·干净检出本就随检出携带）；本机钩子态由 .githooks/ 承载（W1288 迁仓内·git config core.hooksPath 启用·E-312）。回退分支不存在任何 .githooks 覆盖不了的入口。
+> - **验证**：干净检出 worktree 内重算映射与提交态一致（复刻 CI 判定路径）；本地 --check 0 FAIL / 249 脚本；test_gen_entry_map 全过；pytest 2074 passed（tests 全树·4 skipped）。
+> - **W1386 台账回填（E-311 首动作）**：状态→**已收官**（6d28e4503·git 反填）。
+> - **文件**：CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、AGENTS.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、.github/workflows/README.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、scripts/ENTRY-MAP.md、scripts/build_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1387.txt、scripts/output/_w1387_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md
+
 ### W1386（2026-12-01）：CI 债清偿 forward-fix
 
 **本批要点**（W1386 CI 债清偿 forward-fix·用户三项裁决落地）：

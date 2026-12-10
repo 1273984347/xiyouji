@@ -1,3 +1,15 @@
+## W1451 git/并发面收尾：登记面归一 + 分派逻辑可测化 + Backlog 对账（2026-12-10）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1451 | 认领行 + 状态列 Backlog token |
+| scripts/（2 件） | W1451 | `_is_register_surface` 走 norm_touch + `c |
+| scripts/output/（1 件） | W1451 | 本批 spec |
+| tests/unit/（2 件） | W1451 | 新增 13 例（登记面归一 7 / 分派 6） |
+| TODOS.md | W1451 | 在途登记 |
+| HANDOVER.md | W1451 | 当前在途 + §四 对账注记 |
+| CHANGELOG.md | W1451 | 本批变更记录 |
+
 ## W1450 清单命名根修 + touches 通配与无斜杠目录补漏 + 历史行订正（2026-12-10）
 
 | 文件 | W | 说明 |
@@ -1216,26 +1228,5 @@
 | README.md | W1388 | 级联派生面 |
 | STRUCTURE.md | W1388 | 级联派生面 |
 | pitfalls.md | W1388 | 级联派生面 |
-
-## W1387 入口索引钩子扫描确定性根修（2026-12-01）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1387 | 级联派生面 |
-| archive/docs/（6 件） | W1387 | 级联派生面 |
-| docs/00-导读/（2 件） | W1387 | W1386 回填行 + W1387 认领行 |
-| docs/agent/（6 件） | W1387 | 级联派生面 |
-| scripts/（2 件） | W1387 | 重生成（钩子行去本机态污染） |
-| scripts/output/（10 件） | W1387 | 级联派生面 |
-| site/（3 件） | W1387 | 级联派生面 |
-| site/data/（3 件） | W1387 | 级联派生面 |
-| tests/unit/（2 件） | W1387 | 级联派生面 |
-| AGENTS.md | W1387 | 级联派生面 |
-| CHANGELOG.md | W1387 | 级联派生面 |
-| CITATION.cff | W1387 | 级联派生面 |
-| HANDOVER.md | W1387 | 级联派生面 |
-| README.md | W1387 | 级联派生面 |
-| STRUCTURE.md | W1387 | 级联派生面 |
-| pitfalls.md | W1387 | 级联派生面 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

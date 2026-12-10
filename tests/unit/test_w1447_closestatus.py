@@ -113,3 +113,24 @@ def test_closestatus_outside_steps_keeps_csp_contract():
     assert set(order[order.index("cspcheck") + 1:]) <= {"sync", "gate"}, \
         "cspcheck 之后出现了可能改内联脚本的步：%s" % order[order.index("cspcheck") + 1:]
     assert hasattr(bc, "_step_closestatus"), "链尾翻转入口缺失"
+
+
+def test_flip_preserves_event_token_in_status():
+    """W1451：状态列原有括号注记（如 Backlog 对账 token）必须保留——否则对账批翻转后 token 丢失，
+    触发器下批再点名，形成「对账-丢失-再点名」循环。"""
+    ledger = (
+        "| W# | 主题 | 关联 commit | CHANGELOG 版段 | 状态 | 认领会话 | touches |\n"
+        "|----|------|------------|---------------|------|---------|---------|\n"
+        "| W1451 | 本批 | — | W1451 | 进行中（Backlog 对账已执行） | a | b |\n"
+    )
+    new, changed = bc.flip_ledger_status_text(ledger, 1451)
+    assert changed is True
+    assert "**已收官**" in new
+    assert "Backlog 对账已执行" in new, "事件 token 被翻转覆盖"
+    assert "hash 待下批反填" in new
+
+
+def test_flip_without_note_has_no_dangling_separator():
+    """无注记时不得产生「（hash 待下批反填·）」这种空尾巴。"""
+    new, _ = bc.flip_ledger_status_text(LEDGER, 1447)
+    assert "·）" not in new

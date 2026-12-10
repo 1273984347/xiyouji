@@ -1,3 +1,17 @@
+### W1451（2026-12-10）：git/并发面收尾：登记面归一 + 分派逻辑可测化 + Backlog 对账
+
+**本批要点**（W1451 git/并发面收尾）：
+
+> **来源**：用户 2026-12-10 指令「按你说的，下一批做 git/并发 主题的收尾；先跑一下 tests/unit -k 看看现在缺哪些模块」。
+> - **覆盖盘点先行**：`pytest tests/unit -k "touches or reject or commit_scope or chain_sync or ledger"` 命中 166/2009；逐函数对照发现三处空白——`_is_register_surface` **零测试**、`rejection_pairs` 只测「排除本批」一例、「硬面拒绝 vs 登记面仅 NOTE」的分派逻辑埋在 `main` 里无法测。
+> - **① 登记面识别补归一**（`_is_register_surface`）：探测实证 `./docs/00-导读/W批次编号对账表.md` 与反斜杠形态返回 False（应为 True）⇒ 本批若这样声明写台账面，会被判硬面 ⇒ 与任何在途批的台账声明相撞即 **误拒开工**（假红，阻断并行）。修法：入口先 `norm_touch`（与 W1449/W1450 同族——**判据消费的是归一后的语义形态，不是字面**）。
+> - **② 分派逻辑可测化**：新增纯函数 `classify_touch_hits(inflight, mine, self_num)` → `(mine_hard, mine_reg, bad, reg_hits)`，把 W935 判据 E 的两层语义（登记面每批必写 ⇒ 只 NOTE 不拒绝；其余硬面照旧拒绝）从 `main` 抽出；`main` 只消费结果。行为等价重构，无判据强度变化。
+> - **③ 负样本 13 例**：登记面归一 7（台账/README/反引号/前导点/反斜杠/近名不误判/非登记面）+ 分派 6（硬面必拒 / 登记面只 NOTE / 混合声明分流 / 排除本批 / 多批并发 / 无交集不恒红）。`test_preflight_touches.py` 38 → **51 passed**。
+> - **④ Backlog 对账**（preflight 硬拦：触发器距 W1400 已 50 批）：未决待办 **0 条**（§四 `- [ ]` 计数 0）· 台账在窗 60 行**非收官 0 行** · 计数链一致（`pitfalls_total` 434 = 六主题实算；`gate_count` 84 槽口径与 verify 90 段口径各自成立）。注记写入 HANDOVER §四，token「Backlog 对账已执行」写入台账 W1451 状态列，触发器实测归零（距上次 0 批）。
+> - **改动分级**：登记面归一为判据语义强化（修假红，识别面正确化）；分派可测化为等价重构 + 测试补面。
+> - **文件**：scripts/preflight_check.py、tests/unit/test_preflight_touches.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1450（2026-12-10）：清单命名根修 + touches 通配与无斜杠目录补漏 + 历史行订正
 
 **本批要点**（W1450 三项遗留）：
@@ -860,17 +874,6 @@
 > - **验证**：pytest 2074 passed（tests 全树·4 skipped）·本地 --check 0 FAIL / 249 脚本·test_gen_entry_map 4/4·干净检出复刻待 CI 终判。
 > - **文件**：CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、AGENTS.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、.github/workflows/README.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、scripts/ENTRY-MAP.md、scripts/gen_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1388.txt、scripts/output/_w1388_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md
 
-### W1387（2026-12-01）：入口索引钩子扫描确定性根修
-
-**本批要点**（W1387 入口索引钩子扫描确定性根修·CI 收官笔）：
-
-> **来源**：W1386 推送后 CI 唯一红 = Delivery Gate 入口索引 2 FAIL——提交的 ENTRY-MAP 钩子行含本机态引用（历次推送被 Unit Tests/Code Quality 红掩盖·今日清偿后才显形）。
-> - **根因**：build_entry_map.collect_entries 钩子扫描「回退本机 .git/hooks」——本机手写 pre-commit（W424 现役钩子）引用 verify_delivery.py ⇒ 本地生成的映射被机器态污染；CI 干净检出无该本机态 ⇒ 重算少一条 ⇒ 2 FAIL。
-> - **根修**：钩子扫描只读**已跟踪的 .githooks/**（确定性来源·干净检出本就随检出携带）；本机钩子态由 .githooks/ 承载（W1288 迁仓内·git config core.hooksPath 启用·E-312）。回退分支不存在任何 .githooks 覆盖不了的入口。
-> - **验证**：干净检出 worktree 内重算映射与提交态一致（复刻 CI 判定路径）；本地 --check 0 FAIL / 249 脚本；test_gen_entry_map 全过；pytest 2074 passed（tests 全树·4 skipped）。
-> - **W1386 台账回填（E-311 首动作）**：状态→**已收官**（6d28e4503·git 反填）。
-> - **文件**：CHANGELOG.md、HANDOVER.md、README.md、STRUCTURE.md、AGENTS.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、.github/workflows/README.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、scripts/ENTRY-MAP.md、scripts/build_entry_map.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1387.txt、scripts/output/_w1387_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -878,7 +881,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1450），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1451），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
