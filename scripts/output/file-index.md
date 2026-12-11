@@ -1,3 +1,14 @@
+## W1458 方案：A 类核验 + 形态字段 + C 类可判据挑选（2026-12-12）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1458 | 认领行 W1458 |
+| docs/11-方案报告/（1 件） | W1458 | 三项方案（做法/成本/风险/执行拆分/不做什么） |
+| scripts/output/（1 件） | W1458 | 本批 spec |
+| TODOS.md | W1458 | 在途登记 |
+| HANDOVER.md | W1458 | 当前在途 |
+| CHANGELOG.md | W1458 | 本批变更记录 |
+
 ## W1457 B 类收尾：数据可信度 3 + CSS 视觉 4 + JS CSP 5（2026-12-11）
 
 | 文件 | W | 说明 |
@@ -1138,28 +1149,5 @@
 | README.md | W1395 | 级联派生面 |
 | STRUCTURE.md | W1395 | 级联派生面 |
 | pytest.ini | W1395 | stats 纪元面（collected 2095） |
-
-## W1394 tar 跨 major 升版批（2026-12-02）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（2 件） | W1394 | 级联派生面 |
-| archive/docs/（6 件） | W1394 | 级联派生面 |
-| docs/00-导读/（2 件） | W1394 | W1394 认领行 |
-| docs/11-方案报告/（1 件） | W1394 | stats 纪元面（collected 计数） |
-| scripts/（1 件） | W1394 | 级联派生面 |
-| scripts/output/（16 件） | W1394 | 级联派生面 |
-| site/（4 件） | W1394 | 级联派生面 |
-| site/data/（3 件） | W1394 | 级联派生面 |
-| tests/unit/（3 件） | W1394 | gen_folder_docs 拾取新测试 |
-| xiyouji-agent-web/（2 件） | W1394 | tar 7.5.22→8.0.4 |
-| xiyouji-desktop/（2 件） | W1394 | tar 7.5.22→8.0.4（跨 major·唯一补丁版本） |
-| AGENTS.md | W1394 | 级联派生面 |
-| CHANGELOG.md | W1394 | 本批段 |
-| CITATION.cff | W1394 | 级联派生面 |
-| HANDOVER.md | W1394 | 级联派生面 |
-| README.md | W1394 | 级联派生面 |
-| STRUCTURE.md | W1394 | 级联派生面 |
-| pytest.ini | W1394 | stats 纪元面（collected 2095） |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

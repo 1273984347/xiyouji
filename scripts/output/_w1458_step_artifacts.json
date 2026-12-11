@@ -1,0 +1,50 @@
+{
+  "batch": "W1458",
+  "steps": {
+    "cascade": [
+      ".github/workflows/README.md",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "README.md",
+      "STRUCTURE.md",
+      "archive/docs/AGENTS-ARCHIVE.md",
+      "archive/docs/CHANGELOG-ARCHIVE.md",
+      "archive/docs/W批次编号对账表-ARCHIVE.md",
+      "archive/docs/archive-log.jsonl",
+      "archive/docs/file-index-ARCHIVE.md",
+      "archive/docs/workflows-readme-history.md",
+      "docs/00-导读/项目说明.md",
+      "docs/11-方案报告/治理与核查/w1441-项目口径量化对比报告.md",
+      "docs/11-方案报告/设计与架构方案/系统架构方案-分层模块与部署-2026-10-20.md",
+      "docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md",
+      "scripts/output/_w1458_cascade_files.txt",
+      "scripts/output/file-index.md",
+      "scripts/output/stats-changelog.json",
+      "scripts/output/stats-index.md",
+      "scripts/output/stats.json",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html",
+      "site/index.html"
+    ],
+    "refresh": [
+      "scripts/output/INDEX.md",
+      "scripts/output/README.md"
+    ],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "docs/INDEX.md",
+      "site/data/search-index-docs.js"
+    ],
+    "entrymap": [
+      "scripts/output/entry-map.json"
+    ],
+    "gate": []
+  }
+}

@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1394（2026-12-02）：tar 跨 major 升版批
+
+**本批要点**（W1394 tar 跨 major 升版批）：
+
+> **来源**：W1393 收官后 dependabot 余 2 条 high —— `tar 7.5.22`（`xiyouji-desktop` 与 `xiyouji-agent-web`，均 dev 依赖）。查证 GHSA-25mm-r35j-6hgm 的 **唯一补丁版本 = 8.0.0（跨 major）**，7.5.23/24 均不算修复；用户裁决「都做了」。
+> - **修法**：两树 `package.json` 的 `overrides` 各加 `"tar": "^8.0.4"`（不是直接依赖——tar 是 `app-builder-lib` / `node-gyp` / `cmake-js` 的传递依赖，ranges 均 `^7.5.x`，只有 override 能拉过 major）；用 **CI 同版本 npm 10** 重装生成锁。
+> - **兼容性证据（这是跨 major 的唯一风险面）**：desktop `npm test` 33/33；agent-web `test:server` 163 pass / 4 skipped 且 `npm run build` 成功；**desktop `npm run pack:dir` 打包成功**（`dist/win-unpacked/取经录.exe` 246MB·electron-builder 26.15.3 解包链未受 tar 8 影响）。
+> - **判据（全绿）**：两树 `npm audit` = 0、`npm ci`（npm 10）通过；`tests/unit/test_w1392_dep_security.py` 的受影响区间锁**扩到四树**并纳入 `tar >=7.5.22 <8.0.0`（回退即红），区间判定自证补 7.5.24 必中 / 8.0.4 必不中两例。
+> - **环境附记**：本机 electron 下载首跑因 TLS 中间证书失败（`unable to verify the first certificate`），以 `NODE_OPTIONS=--use-system-ca` 重跑通过——属本机 CA 链问题，与依赖改动无关，不入仓。
+> - **验证（全绿）**：pytest 2095 passed（tests 全树·4 skipped）；级联/门禁面照常。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：.github/workflows/README.md、.github/workflows/ci.yml、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1394.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1394_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1392_dep_security.py、xiyouji-agent-web/package-lock.json、xiyouji-agent-web/package.json、xiyouji-desktop/package-lock.json、xiyouji-desktop/package.json
+
 ### W1393（2026-12-02）：CI 债 forward-fix 批
 
 **本批要点**（W1393 CI 债 forward-fix 批）：

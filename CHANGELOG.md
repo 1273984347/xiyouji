@@ -1,3 +1,17 @@
+### W1458（2026-12-12）：方案：A 类核验 + 形态字段 + C 类可判据挑选
+
+**本批要点**（W1458 方案批·不含代码改动）：
+
+> **来源**：用户 2026-12-12 指令「把 A 类 60 条已守卫的测试补上；给坑表条目加上实测形态字段，先列个方案；C 类里挑几条能直接当判据的」。
+> - **三处口径修正（实测）**：① **A 类实测 41 条而非报告的 60 条**（同一判据重扫），「其余」393 而非 337，总数 434 不变；② **槽位核验必须查实现面**——抽验 74/83/53/80/82 五个槽号，在 `docs/agent/gates.md` 全部找不到，但在 `scripts/verify_delivery.py` 注释里全部存在（gates.md 是薄说明层，槽位唯一事实源是 verify 实跑段）⇒ 若按 gates 核验会得出「13 处幽灵守卫」的假结论；③ **C 类放宽扫描 30 条候选，前 10 条与 B 类重合** ⇒ 坑表存在「同坑多条目」（同一坑的两条不同表述分别落进 B 类与其余），任务 3 的第一步应是去重而非挑判据。
+> - **任务 1（A 类核验）**：不直接「补测试」，先按真/幽灵/弱三档核验 41 条（锚点提取：槽号查 verify／脚本查存在与执行面／测试查 tests/），幽灵与弱项才补测；拆两批（核验批 + 补测批），理由：核验成本低信息量大，能一次性确定「A 类到底有多少幽灵」这个未知量。
+> - **任务 2（形态字段）**：三选项对比后推荐 **B+轻量 C**——只给已落地 41 条回填 `⇒ 形态：<一句话>（带实测批次）`（+2.5KB），不建独立表（`grep "⇒ 形态："` 即可检索）；**明确不做全量 434 条**（337 条不可机检，形态=叙事，且 flow-collab 132KB 会 +18KB 加速触拆）。格式要求：一句话 ≤60 字、必带批次、描述现实写法而非应然。
+> - **任务 3（C 类）**：30 条候选预计 12–18 条与 B 类重合（去重后真新增 12–18），再按「可直接断言 6–10 / 需新探针 3–5 / 伪判据 3–5」分流；抽样 3 条给出可判性判断（「新增门禁须同批接线」高·「共享机制 git tracked」已被 W1454 覆盖·「batch_cascade CRLF 翻倍」成本高于收益）。
+> - **执行批次拆分**：W1459 核验 → W1460 补测 → W1461 形态回填 → W1462 去重与落地；顺序理由与两批压缩方案见 §5。
+> - **改动分级**：纯方案文档，无代码/判据改动。
+> - **文件**：docs/11-方案报告/治理与核查/w1458-方案-A类核验与形态字段.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1457（2026-12-11）：B 类收尾：数据可信度 3 + CSS 视觉 4 + JS CSP 5
 
 **本批要点**（W1457 B 类收尾 12 条 → 10 组判据）：
@@ -880,19 +894,6 @@
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 > - **文件**：.github/workflows/README.md、.github/workflows/ci.yml、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/11-方案报告/调研与数据复盘/访问统计方案.md、docs/11-方案报告/调研与数据复盘/读者数据复盘.md、docs/superpowers/plans/2026-12-02-reader-data-source-recovery.md、docs/superpowers/plans/INDEX.md、docs/superpowers/plans/README.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1395.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1395_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1392_dep_security.py、xiyouji-agent-web/package-lock.json、xiyouji-agent-web/package.json、xiyouji-desktop/package-lock.json、xiyouji-desktop/package.json
 
-### W1394（2026-12-02）：tar 跨 major 升版批
-
-**本批要点**（W1394 tar 跨 major 升版批）：
-
-> **来源**：W1393 收官后 dependabot 余 2 条 high —— `tar 7.5.22`（`xiyouji-desktop` 与 `xiyouji-agent-web`，均 dev 依赖）。查证 GHSA-25mm-r35j-6hgm 的 **唯一补丁版本 = 8.0.0（跨 major）**，7.5.23/24 均不算修复；用户裁决「都做了」。
-> - **修法**：两树 `package.json` 的 `overrides` 各加 `"tar": "^8.0.4"`（不是直接依赖——tar 是 `app-builder-lib` / `node-gyp` / `cmake-js` 的传递依赖，ranges 均 `^7.5.x`，只有 override 能拉过 major）；用 **CI 同版本 npm 10** 重装生成锁。
-> - **兼容性证据（这是跨 major 的唯一风险面）**：desktop `npm test` 33/33；agent-web `test:server` 163 pass / 4 skipped 且 `npm run build` 成功；**desktop `npm run pack:dir` 打包成功**（`dist/win-unpacked/取经录.exe` 246MB·electron-builder 26.15.3 解包链未受 tar 8 影响）。
-> - **判据（全绿）**：两树 `npm audit` = 0、`npm ci`（npm 10）通过；`tests/unit/test_w1392_dep_security.py` 的受影响区间锁**扩到四树**并纳入 `tar >=7.5.22 <8.0.0`（回退即红），区间判定自证补 7.5.24 必中 / 8.0.4 必不中两例。
-> - **环境附记**：本机 electron 下载首跑因 TLS 中间证书失败（`unable to verify the first certificate`），以 `NODE_OPTIONS=--use-system-ca` 重跑通过——属本机 CA 链问题，与依赖改动无关，不入仓。
-> - **验证（全绿）**：pytest 2095 passed（tests 全树·4 skipped）；级联/门禁面照常。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-> - **文件**：.github/workflows/README.md、.github/workflows/ci.yml、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1394.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1394_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1392_dep_security.py、xiyouji-agent-web/package-lock.json、xiyouji-agent-web/package.json、xiyouji-desktop/package-lock.json、xiyouji-desktop/package.json
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -900,7 +901,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1457），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1458），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
