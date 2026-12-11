@@ -1,3 +1,16 @@
+### W1461（2026-12-12）：L48 条目订正 + L23 两处判据化（jscheck 步入推送链）
+
+**本批要点**（W1461：L48 + L23①④）：
+
+> **来源**：用户 2026-12-12 指令「L48 那处正文过时，帮我同步订正；L23 那两处真没锚点，先判据化」。
+> - **L48 条目订正（条目漂移·比幽灵更难发现）**：原条目「W 批次收尾七步清单」成文于 W543（六批 dogfood），而现行收尾链已扩到 **21 步**——锚点还在、描述旧了。订正为「现行 21 步链 + 链后三段」：`batch_closeout.py --spec` 一条命令跑 cascade→…→closestatus 共 21 步；链后三段 = `safe_commit` / `pre_push_gate` / `push + gh run list`。并附**七步映射**（①generate_csp→csp/cspcheck ②ruff→pycompile+guardrails ③verify→gate ④cascade→cascade ⑦文档同步→closestatus；⑤commit -F 与 ⑥push 仍在链外）+ `⇒ **形态**：七步清单只作历史参考，现行以 `step_order()` 为准`。守卫 `test_l48_entry_reflects_current_chain` 断言条目步数与实现一致。
+> - **L23① 验证栏须含证据**：病根 W536 实证——声明先于验证（4 项 FAIL 状态下写「全绿 + 已推送」）。判据：CHANGELOG 现役段的 `**验证**：` 行必须含可核对证据串。**正则可校准**（第一版只认 `passed/EXIT/OK/项/全绿`，把 `self-test 12/12` 与 `636–699ms` 两条真证据误判为「无证据」）⇒ 补 `\d+/\d+` 与 `\d+\s*ms` 两种形态。
+> - **L23④ JS 改动须冒烟（补真缺口）**：`pre_push_gate` 此前**完全不看 .js** ⇒ 该纪律零锚点。新增 `_changed_js()`（三态并集 + `@{u}...HEAD` 未推送范围，与 `_changed_py` 同口径）+ `run_jscheck()`（逐个 `node --check`，无改动 SKIP）+ `STEP_ORDER` 插入 `jscheck`（紧跟 guardrails）⇒ 推送判据 5 步 → **6 步**。**边界诚实标注**：`node --check` 只覆盖语法层，运行时冒烟需各脚本自己的 `--dry-run`/`--self-test`（形态不一，暂不统一跑）。
+> - **验证**：`pytest tests/unit/test_w1461_pitfall_backfill.py` **4 passed**；jscheck 实跑——真实文件 PASS（0.08s）/ 缺失文件 FAIL。
+> - **改动分级**：1 处推送链加固（新增一步·只增检测）+ 1 处坑表条目订正 + 4 例守卫。
+> - **文件**：scripts/pre_push_gate.py、docs/agent/pitfalls-topics/flow-collab.md、tests/unit/test_w1461_pitfall_backfill.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1460（2026-12-12）：A 类补测：13 项处置 + 幽灵补齐 + 3 条判据化
 
 **本批要点**（W1460 A 类补测 13 项）：
@@ -889,19 +902,6 @@
 > - **状态**：已落地（认领登记 W1398·待提交）。
 > - **文件**：.github/workflows/README.md、AGENTS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、CITATION.cff、README.md、STRUCTURE.md、docs/00-导读/项目说明.md、CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/README.md、scripts/agent_validate.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1398.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1398_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/file-index.md、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/entry-map.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_agent_validate.py
 
-### W1397（2026-12-02）：pre-commit 失效 P0 根修批
-
-**本批要点**（W1397 pre-commit 失效 P0 根修批）：
-
-> **来源**：W1396 审计发现 `core.hooksPath=.githooks` 但仓库 `.githooks/` 只有 pre-push ⇒ `.git/hooks/pre-commit` 被旁路，`git hook run pre-commit` rc=1，gates.md「pre-commit 强制」为假机制（E-312）。用户 2026-12-02 令「下一批先修 pre-commit P0，别等现在；重新派发对抗审查」。
-> - **根修**：三处钩子位置收敛为仓库 `.githooks/` 单一权威目录——新增版本化 `.githooks/pre-commit`（gitleaks + `verify_delivery --scope auto` + 提交前三问 + 残留提示 + agent-guardrails 全链，去机器绝对路径），`install_hooks.sh` 目标从 `.git/hooks/` 改为 `.githooks/` 并在 hooksPath 未设时显式告警。
-> - **连带根因**：`install_hooks.sh` 原用 `awk -v bf=<mktemp 路径>`；Windows 返回反斜杠路径被 awk 当转义（`\U/\A/\L/\T`）⇒ guardrails 块被清空。改用 `ENVIRON` 传值，安装两次零差异幂等。
-> - **机器判据**：新增 `tests/unit/test_hook_wiring.py`（6 例）钉住单一目录、全链内容、可移植性、安装目标与 hooksPath 告警；`test_agent_validate.py` 补 4 例对抗审查修复。
-> - **对抗审查结果**：重派 subagent 报 2 个真实归因缺陷（反斜杠嵌套路径误判为根文件、只有行号却标 none）与 4 项契约风险；已全部修复——路径归一、precision 诚实化、JSON 通道校验 issues/notes、runner 异常转 InfraError、`--out` 失败转 ERROR envelope、T7 改 Z99。自测 14/14、相关单测 25 passed。
-> - **判据**：`git hook run pre-commit` 返回 0 且实跑 verify_delivery（首跑红 3 项系在途 spec 未登记，收官后复跑）；`verify_delivery --scope full` 核心 0 FAIL、`pre_push_gate` 全绿。
-> - **状态**：已落地（认领登记 W1397·待提交）。
-> - **文件**：.github/workflows/README.md、.githooks/pre-commit、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、TODOS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/MAINTAINING.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/agent_validate.py、scripts/install_hooks.sh、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1397.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1397_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/output/_w1266_allrender.json、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_agent_validate.py、tests/unit/test_hook_wiring.py
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -909,7 +909,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1460），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1461），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

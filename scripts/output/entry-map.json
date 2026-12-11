@@ -486,7 +486,8 @@
     "tests/unit/test_w1447_closestatus.py",
     "tests/unit/test_w1448_chain_autoreg.py",
     "tests/unit/test_w1453_cascade_guards.py",
-    "tests/unit/test_w1454_process_guards.py"
+    "tests/unit/test_w1454_process_guards.py",
+    "tests/unit/test_w1461_pitfall_backfill.py"
    ],
    "weak_refs": [
     "check_script_coverage.py",
@@ -495,7 +496,8 @@
    "docs": [
     "AGENTS.md",
     "docs/00-导读/W批次编号对账表.md",
-    "docs/agent/periodic-ops-checklist.md"
+    "docs/agent/periodic-ops-checklist.md",
+    "docs/agent/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -4019,13 +4021,15 @@
     "gate"
    ],
    "tests": [
-    "tests/unit/test_pre_push_gate.py"
+    "tests/unit/test_pre_push_gate.py",
+    "tests/unit/test_w1461_pitfall_backfill.py"
    ],
    "weak_refs": [
     "batch_closeout.py"
    ],
    "docs": [
     "AGENTS.md",
+    "docs/00-导读/W批次编号对账表.md",
     "docs/10-方法论沉淀/批次交付流水线.md",
     "docs/agent/periodic-ops-checklist.md"
    ]

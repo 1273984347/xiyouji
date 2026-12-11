@@ -1,3 +1,16 @@
+## W1461 L48 条目订正 + L23 两处判据化（2026-12-12）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1461 | 认领行 W1461 |
+| docs/agent/（1 件） | W1461 | L48 订正：七步清单 → 现行 21 步链 + 链后三段 + 映射 + 形态字 |
+| scripts/（1 件） | W1461 | 新增 `_changed_js` / `run_jscheck` + STEP_ |
+| scripts/output/（1 件） | W1461 | 本批 spec |
+| tests/unit/（1 件） | W1461 | 4 例（L48 步数一致 / 验证栏证据 / jscheck 存在 / 仓内 j |
+| TODOS.md | W1461 | 在途登记 |
+| HANDOVER.md | W1461 | 当前在途 |
+| CHANGELOG.md | W1461 | 本批变更记录 |
+
 ## W1460 A 类补测：13 项处置 + 幽灵补齐 + 3 条判据化（2026-12-12）
 
 | 文件 | W | 说明 |
@@ -1103,29 +1116,5 @@
 | HANDOVER.md | W1398 | 本批 touched |
 | TODOS.md | W1398 | 本批 touched |
 | pytest.ini | W1398 | 本批 touched |
-
-## W1397 pre-commit 失效 P0 根修批（2026-12-02）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .githooks/（1 件） | W1397 | 本批 touched |
-| .github/workflows/（1 件） | W1397 | 本批 touched |
-| archive/docs/（6 件） | W1397 | 本批 touched |
-| docs/00-导读/（2 件） | W1397 | 本批 touched |
-| docs/11-方案报告/（1 件） | W1397 | 本批 touched |
-| docs/agent/（1 件） | W1397 | 本批 touched |
-| scripts/（3 件） | W1397 | 本批 touched |
-| scripts/output/（16 件） | W1397 | 本批 touched |
-| site/（3 件） | W1397 | 本批 touched |
-| site/data/（2 件） | W1397 | 本批 touched |
-| tests/unit/（4 件） | W1397 | 本批 touched |
-| AGENTS.md | W1397 | 本批 touched |
-| CHANGELOG.md | W1397 | 本批 touched |
-| CITATION.cff | W1397 | 本批 touched |
-| HANDOVER.md | W1397 | 本批 touched |
-| README.md | W1397 | 本批 touched |
-| STRUCTURE.md | W1397 | 本批 touched |
-| TODOS.md | W1397 | 本批 touched |
-| pytest.ini | W1397 | 本批 touched |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

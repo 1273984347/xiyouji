@@ -41,10 +41,11 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-STEP_ORDER = ("regen", "guardrails", "verify", "pytest", "ci_sim")
+STEP_ORDER = ("regen", "guardrails", "jscheck", "verify", "pytest", "ci_sim")
 STEP_DESC = {
     "regen": "run_all.py 数据再生（CI Delivery Gate 前置步同轨·W1279 缺口根修）",
     "guardrails": "agent-guardrails（ruff 风格/结构档 + api_diff·铁律 20）",
+    "jscheck": "改动的 .js 语法冒烟（node --check·W1461/L23④）",
     "verify": "verify_delivery --scope full（71 槽交付门禁·Delivery Gate 同轨）",
     "pytest": "pytest tests -q（体积窗 C7/HANDOVER 概要块等判据载体）",
     "ci_sim": "ci_sim（CI 侧预演·clean worktree·工作树未提交时 SKIP）",
@@ -143,6 +144,51 @@ def _changed_py():
     return uniq
 
 
+def _changed_js():
+    """本批 .js 改动清单（三态并集 + 未推送提交范围，与 `_changed_py` 同口径）。
+
+    **W1461（L23④）**：条目要求「JS/工具脚本改动推送前必须以真实参数冒烟一次」，
+    而此前 `pre_push_gate` 完全不看 .js ⇒ 该纪律无锚点。本函数补上改动集来源。
+    """
+    rc, out = run(["git", "-c", "core.quotepath=false", "diff", "--name-only", "HEAD"])
+    files = [ln.strip() for ln in (out or "").splitlines() if ln.strip().endswith(".js")] if rc == 0 else []
+    rc_o, out_o = run(["git", "-c", "core.quotepath=false", "ls-files", "--others", "--exclude-standard"])
+    if rc_o == 0:
+        files += [ln.strip() for ln in (out_o or "").splitlines() if ln.strip().endswith(".js")]
+    rc_u, out_u = run(["git", "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}"])
+    up = (out_u or "").strip().splitlines()[-1].strip() if rc_u == 0 and (out_u or "").strip() else ""
+    if up:
+        rc2, out2 = run(["git", "-c", "core.quotepath=false", "diff", "--name-only", "%s...HEAD" % up])
+        if rc2 == 0:
+            files += [ln.strip() for ln in (out2 or "").splitlines() if ln.strip().endswith(".js")]
+    seen, uniq = set(), []
+    for f in files:
+        if f not in seen and os.path.isfile(os.path.join(ROOT, f)):
+            seen.add(f)
+            uniq.append(f)
+    return uniq
+
+
+def run_jscheck(js_changed):
+    """jscheck 步：改动的 .js 逐个 `node --check`；无改动则 SKIP。
+
+    边界（诚实标注）：`node --check` 只覆盖**语法层**，不覆盖运行时（L23④ 的原话）。
+    运行时冒烟需各脚本自己的 `--dry-run` / `--self-test`，形态不一，暂不在此统一跑。
+    """
+    t0 = time.time()
+    if not js_changed:
+        return ("jscheck", "SKIP", 0.0, "无 .js 改动")
+    bad = []
+    for f in js_changed:
+        rc, out = run(["node", "--check", f])
+        if rc != 0:
+            bad.append("%s: %s" % (f, (out or "").strip().splitlines()[-1:] or ""))
+    if bad:
+        print("[jscheck] " + "\n[jscheck] ".join(bad))
+        return ("jscheck", "FAIL", time.time() - t0, "%d/%d 语法失败" % (len(bad), len(js_changed)))
+    return ("jscheck", "PASS", time.time() - t0, "%d 件 .js 语法通过" % len(js_changed))
+
+
 def run_regen():
     """W1279 结构缺口根修：CI Delivery Gate 有 run_all.py 前置再生步而本地 pre_push_gate
     没有 ⇒ 「本地全绿」≠「CI 全绿」（实测：提交快照与生成器输出脱节的数据漂移 3 条 +
@@ -232,12 +278,15 @@ def main(argv=None):
         print("FAIL  基础设施缺失（fail-closed）：%s" % "；".join(missing))
         return 2
     py_changed = _changed_py() if "guardrails" in steps else []
+    js_changed = _changed_js() if "jscheck" in steps else []
     results = []
     for s in steps:
         if s == "regen":
             results.append(run_regen())
         elif s == "guardrails":
             results.append(run_guardrails(py_changed))
+        elif s == "jscheck":
+            results.append(run_jscheck(js_changed))
         elif s == "verify":
             results.append(run_verify())
         elif s == "pytest":

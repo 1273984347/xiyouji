@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1397（2026-12-02）：pre-commit 失效 P0 根修批
+
+**本批要点**（W1397 pre-commit 失效 P0 根修批）：
+
+> **来源**：W1396 审计发现 `core.hooksPath=.githooks` 但仓库 `.githooks/` 只有 pre-push ⇒ `.git/hooks/pre-commit` 被旁路，`git hook run pre-commit` rc=1，gates.md「pre-commit 强制」为假机制（E-312）。用户 2026-12-02 令「下一批先修 pre-commit P0，别等现在；重新派发对抗审查」。
+> - **根修**：三处钩子位置收敛为仓库 `.githooks/` 单一权威目录——新增版本化 `.githooks/pre-commit`（gitleaks + `verify_delivery --scope auto` + 提交前三问 + 残留提示 + agent-guardrails 全链，去机器绝对路径），`install_hooks.sh` 目标从 `.git/hooks/` 改为 `.githooks/` 并在 hooksPath 未设时显式告警。
+> - **连带根因**：`install_hooks.sh` 原用 `awk -v bf=<mktemp 路径>`；Windows 返回反斜杠路径被 awk 当转义（`\U/\A/\L/\T`）⇒ guardrails 块被清空。改用 `ENVIRON` 传值，安装两次零差异幂等。
+> - **机器判据**：新增 `tests/unit/test_hook_wiring.py`（6 例）钉住单一目录、全链内容、可移植性、安装目标与 hooksPath 告警；`test_agent_validate.py` 补 4 例对抗审查修复。
+> - **对抗审查结果**：重派 subagent 报 2 个真实归因缺陷（反斜杠嵌套路径误判为根文件、只有行号却标 none）与 4 项契约风险；已全部修复——路径归一、precision 诚实化、JSON 通道校验 issues/notes、runner 异常转 InfraError、`--out` 失败转 ERROR envelope、T7 改 Z99。自测 14/14、相关单测 25 passed。
+> - **判据**：`git hook run pre-commit` 返回 0 且实跑 verify_delivery（首跑红 3 项系在途 spec 未登记，收官后复跑）；`verify_delivery --scope full` 核心 0 FAIL、`pre_push_gate` 全绿。
+> - **状态**：已落地（认领登记 W1397·待提交）。
+> - **文件**：.github/workflows/README.md、.githooks/pre-commit、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、TODOS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/MAINTAINING.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/agent_validate.py、scripts/install_hooks.sh、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1397.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1397_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/output/_w1266_allrender.json、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_agent_validate.py、tests/unit/test_hook_wiring.py
+
 ### W1396（2026-12-02）：Validation Harness phase-1 单门禁适配器批
 
 **本批要点**（W1396 Validation Harness phase-1 单门禁适配器批）：
