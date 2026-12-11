@@ -1387,3 +1387,5 @@
 | W1398 | Validation Harness phase-2：a11y 单门禁接入（原生 JSON 通道·对抗审查已派发） | d3c7dd9eb | W1398 | **已收官**（d3c7dd9eb·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1398） | scripts/agent_validate.py · tests/unit/test_agent_validate.py · scripts/README.md · AGENTS.md |
 - 2026-12-12（修剪迁入 1 行·W1399-W1399·号序切分）
 | W1399 | CI 观测面坑位补录：E-325（check-runs 取证 / step 级归因）+ Delivery Gate 近 19 批耗时实算 | 64d7c9c9e | W1399 | **已收官**（64d7c9c9e·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | pitfalls.md · docs/agent/pitfalls-topics/flow-collab.md | 本会话（W1399） | pitfalls.md · docs/agent/pitfalls-topics/flow-collab.md · scripts/output/mutation-specs.json |
+- 2026-12-12（修剪迁入 1 行·W1400-W1400·号序切分）
+| W1400 | 对抗审查（W1396-W1399）+ Backlog 对账 + MUT-014 计数字面量自校准（对抗审查已派发） | e7fa6e67f | W1400 | **已收官**（e7fa6e67f·git 反填·共 1 笔·对抗审查已派发·Backlog 对账已执行） | ROGSTRIX@xiyouji-9b5369 | scripts/mutation_lab.py · tests/unit/test_mutation_specs.py · docs/agent/gates.md · HANDOVER.md | 本会话（W1400） | scripts/mutation_lab.py · tests/unit/test_mutation_specs.py · scripts/output/mutation-specs.json · docs/agent/gates.md · HANDOVER.md |

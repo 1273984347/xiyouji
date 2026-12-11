@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1396（2026-12-02）：Validation Harness phase-1 单门禁适配器批
+
+**本批要点**（W1396 Validation Harness phase-1 单门禁适配器批）：
+
+> **来源**：用户 2026-12-02 令「往 Lv.3 Harness 驾驭工程走，本轮只做最小一步」。上轮审计确认：84 槽交付门禁均可调用，但缺「统一入口 / 机器可读结果 / 失败到处置映射」三件契约；最强的一道提交门禁当前因 `core.hooksPath` 与钩子目录冲突而旁路（另立独立批次，不混入本批）。
+> - **实现**：新增 `scripts/agent_validate.py`（phase-1 单门禁适配器，注册表当前只有 doc-sync）——调用 `check_doc_sync.py --check --json`，把 issues 转为 `{check, slot, file, line, precision, message, fix_hint, anchor}`；位置提取不到即 null 不猜；未知 code（C9 / C5d / C4-b 变体）走通用 fallback 或族归一，不抛 KeyError；机器通道失效即 exit 2，绝不静默绿。
+> - **只读契约**：`--json` 只写 stdout，默认零写盘；仅显式 `--out` 落盘（原子写）；`--list` / `--self-test` 恒不写盘，`--no-out` 与默认等价。
+> - **定位**：聚合器原型，不是门禁；退出码镜像底层（0 绿 / 1 红 / 2 基础设施缺失）。不改判定、不改 CI、不改钩子、不 commit、不 push。
+> - **判据**：`--self-test` 10/10（含混合流取末行 JSON、C8 行号取第二、未知 code fallback、处置命令路径不误归因）；本文件单测 15 passed。`--gate doc-sync --json | python -m json.tool` 合法；显式 `--out tmpe/harness_last.json` 后工作树零新增产物。
+> - **登记**：第 42 槽由测试面覆盖；第 45 槽 `scripts/INDEX.md` 与入口索引 `scripts/ENTRY-MAP.md` + `scripts/output/entry-map.json` 已重生成；`scripts/README.md` / `AGENTS.md` 为发现面（非门禁强制）。
+> - **状态**：已落地（认领登记 W1396·待提交）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、archive/docs/workflows-readme-history.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/rss.xml、site/dukou-engine.html、site/index.html、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、TODOS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/INDEX.md、scripts/README.md、scripts/agent_validate.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1396.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1396_spec.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_agent_validate.py
+
 ### W1395（2026-12-02）：判定口径订正与数据源恢复方案批
 
 **本批要点**（W1395 判定口径订正与数据源恢复方案批）：

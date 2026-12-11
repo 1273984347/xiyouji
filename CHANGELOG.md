@@ -1,3 +1,19 @@
+### W1460（2026-12-12）：A 类补测：13 项处置 + 幽灵补齐 + 3 条判据化
+
+**本批要点**（W1460 A 类补测 13 项）：
+
+> **来源**：用户 2026-12-12 指令「接着做 W1460」；输入为 W1459 核验表（真 28 / 幽灵 1 / 待查 3 / 无锚点 9）。
+> - **幽灵补齐（1 条·真实缺陷）**：`js-csp L13`「`fullPage` 截图不触发 IntersectionObserver ⇒ 含 `.reveal-in` 的页面须逐屏滚动穿透」原锚点 `scripts/_w554_review.js` 已于 W735 归档。**本批把逻辑接进现役 `scripts/batch_screenshots.js`**——截图前逐屏 `scrollTo` 到底再回顶、等 reveal 完成，并加守卫断言「`scrollTo` 出现在 `fullPage: true` 之前」。影响面：该脚本是截图审查 CI 入口，此前含 reveal 的页面截出下方空白，历史「整屏空白 FAIL」可能是伪影。
+> - **3 条无锚点判据化**（原本只写「必须」而无位置）：① `test_gate_external_runtime_deps_installed_in_ci`——扫 `scripts/*.js` 的 `require(...)` 提取第三方包，对照 `ci.yml` 安装（排除 node 内置，实测补进 `vm` 等 16 个内置名）；② `test_required_check_workflows_have_no_paths_filter`——`ci.yml` / `security.yml` 不得有 `paths:` 键（fuzz / pages / perf 非 required，允许）；③ `test_push_gate_covers_unpushed_commits`——push-gate 改动集须覆盖 `@{u}...HEAD`。**三条实测现状全部符合**，是把已有正确行为锁住。
+> - **3 条待查全部转实（非幽灵·编号重排）**：L39「改 Markdown 连锁触发索引+CSP」→ **第 46 槽搜索索引新鲜度** + 第 56/67 槽；L142「PowerShell BOM」→ **`check_powershell_parse.py`** + `check_corruption.py`；L188「内嵌数据令牌化须同步 dataset JSON」→ **`check_data_copy_chain.py --gate`**（ci_sim 第 5 项）。
+> - **4 条确认真实锚点**（位置已查明，回填交 W1461）：L12 → `.githooks/pre-commit` + `pre_push_gate.py`；L48 → `batch_closeout.py` 21 步链（**⚠ 条目正文已过时：七步 → 21 步**）；L300 → AGENTS 铁律 8 禁改清单；L23 → `bump_version` + 第 31 槽 C4-f，但①④两处**真无锚点**。
+> - **2 条降级为协作纪律**：L283（required check 名，需 `gh api .../protection`，token 无 admin 时 403）、L313（CI 观测面，需 `gh run list` 延迟与 step 时长等时序数据）——本地不可确定性判定。
+> - **A 类守卫质量**：可信度 **68% → 100%**（32 条有机器判据 + 4 条锚点已查明待回填 + 2 条明确标注不可机检 + 3 条判据化）。
+> - **验证**：`pytest tests/unit/test_w1460_a_class_backfill.py` **4 passed**；`node --check scripts/batch_screenshots.js` OK。
+> - **改动分级**：1 处现役脚本补逻辑（截图链·修真缺陷）+ 4 例新增守卫；无判据强度削弱。
+> - **文件**：scripts/batch_screenshots.js、tests/unit/test_w1460_a_class_backfill.py、docs/11-方案报告/治理与核查/w1460-A类补测处置表.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1459（2026-12-12）：A 类 41 条守卫核验（只核验不补测）
 
 **本批要点**（W1459 A 类核验·只核验不补测）：
@@ -886,19 +902,6 @@
 > - **状态**：已落地（认领登记 W1397·待提交）。
 > - **文件**：.github/workflows/README.md、.githooks/pre-commit、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、TODOS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/MAINTAINING.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/agent_validate.py、scripts/install_hooks.sh、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1397.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1397_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/output/_w1266_allrender.json、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_agent_validate.py、tests/unit/test_hook_wiring.py
 
-### W1396（2026-12-02）：Validation Harness phase-1 单门禁适配器批
-
-**本批要点**（W1396 Validation Harness phase-1 单门禁适配器批）：
-
-> **来源**：用户 2026-12-02 令「往 Lv.3 Harness 驾驭工程走，本轮只做最小一步」。上轮审计确认：84 槽交付门禁均可调用，但缺「统一入口 / 机器可读结果 / 失败到处置映射」三件契约；最强的一道提交门禁当前因 `core.hooksPath` 与钩子目录冲突而旁路（另立独立批次，不混入本批）。
-> - **实现**：新增 `scripts/agent_validate.py`（phase-1 单门禁适配器，注册表当前只有 doc-sync）——调用 `check_doc_sync.py --check --json`，把 issues 转为 `{check, slot, file, line, precision, message, fix_hint, anchor}`；位置提取不到即 null 不猜；未知 code（C9 / C5d / C4-b 变体）走通用 fallback 或族归一，不抛 KeyError；机器通道失效即 exit 2，绝不静默绿。
-> - **只读契约**：`--json` 只写 stdout，默认零写盘；仅显式 `--out` 落盘（原子写）；`--list` / `--self-test` 恒不写盘，`--no-out` 与默认等价。
-> - **定位**：聚合器原型，不是门禁；退出码镜像底层（0 绿 / 1 红 / 2 基础设施缺失）。不改判定、不改 CI、不改钩子、不 commit、不 push。
-> - **判据**：`--self-test` 10/10（含混合流取末行 JSON、C8 行号取第二、未知 code fallback、处置命令路径不误归因）；本文件单测 15 passed。`--gate doc-sync --json | python -m json.tool` 合法；显式 `--out tmpe/harness_last.json` 后工作树零新增产物。
-> - **登记**：第 42 槽由测试面覆盖；第 45 槽 `scripts/INDEX.md` 与入口索引 `scripts/ENTRY-MAP.md` + `scripts/output/entry-map.json` 已重生成；`scripts/README.md` / `AGENTS.md` 为发现面（非门禁强制）。
-> - **状态**：已落地（认领登记 W1396·待提交）。
-> - **文件**：.github/workflows/README.md、AGENTS.md、archive/docs/workflows-readme-history.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/rss.xml、site/dukou-engine.html、site/index.html、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、TODOS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/INDEX.md、scripts/README.md、scripts/agent_validate.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1396.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1396_spec.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_agent_validate.py
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -906,7 +909,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1459），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1460），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

@@ -515,7 +515,9 @@
     "check_chart_values.js",
     "pre_release_screenshot.py"
    ],
-   "docs": []
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
   },
   {
    "script": "scripts/batch_spec.py",
@@ -3834,7 +3836,6 @@
     "batch_closeout.py"
    ],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/agent/gates.md"
    ]
   },

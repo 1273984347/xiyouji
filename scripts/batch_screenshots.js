@@ -266,6 +266,21 @@ async function capture(browser, pageInfo, viewportName, viewports, outDirs) {
   // Give D3 animations a moment to settle.
   await page.waitForTimeout(2000);
 
+  // W1460：**滚动穿透**（E-194/js-csp L13 的补齐）。
+  // fullPage 截图**不触发 IntersectionObserver** ⇒ 含 `.reveal-in`（js-reveal 滚动显现）的页面
+  // 下方区块在截图里是空白（W550 G4 → W554 教训，原锚点 `_w554_review.js` 已于 W735 归档）。
+  // 做法：逐屏下滚到底（步进 innerHeight），再回顶等一帧，让所有 reveal 完成。
+  await page.evaluate(async () => {
+    const step = Math.max(200, window.innerHeight);
+    for (let y = 0; y < document.body.scrollHeight; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 60)));
+    }
+    window.scrollTo(0, 0);
+    await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 120)));
+  });
+  await page.waitForTimeout(300);
+
   // Layout assertions before screenshot
   const layoutIssues = await runLayoutAssertions(page);
 
