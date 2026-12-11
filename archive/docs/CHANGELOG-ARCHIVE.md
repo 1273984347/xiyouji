@@ -25,6 +25,18 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1398（2026-12-03）：Validation Harness phase-2 a11y 单门禁接入批
+
+**本批要点**（W1398 Validation Harness phase-2 a11y 单门禁接入批）：
+
+> **来源**：W1396 / W1397 闭环后用户令「按 W1398 开批，只做注册表加单测」。范围严格限定 Harness 扩面，不改 CI / 钩子 / 门禁语义。
+> - **实现**：`agent_validate.py` 注册表新增 `a11y`（第 14 槽，`a11y_audit.py --dir site --format json --quiet`，与 verify_delivery 同实参）；新增 `a11y_result` 归一函数——按第 14 槽语义复算 P0+P1 与全规则 P1 锁，脚本 rc 只覆盖 P0 时不冒充绿。
+> - **机器通道**：`last_json_line` 支持 doc-sync 单行 JSON 与 a11y `indent=2` 多行 JSON（顶层行首 `{` 定位，避免 12430 行候选 O(n²) 拼接）；a11y 非阻断项按规则聚合为一条 note，不逐条淹没 Agent。
+> - **判据**：自测 14/14；`test_agent_validate.py` 28 passed（新增 9 例覆盖注册形态 / summary.E2-2 缺失 fail-closed / P1 阻断 / P2 非阻断 / summary-P1 补记录 / 未知规则 fallback / run_gate 分派 / 多行 JSON）；真跑 `--gate a11y --json` verdict=PASS / count=0 / 非阻断聚合 1 条。
+> - **只读契约**：默认不写盘、`--out` 才落盘、`--list` / `--self-test` 恒不写盘，均保持不变。
+> - **状态**：已落地（认领登记 W1398·待提交）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、CITATION.cff、README.md、STRUCTURE.md、docs/00-导读/项目说明.md、CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/README.md、scripts/agent_validate.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1398.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1398_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/file-index.md、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/entry-map.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_agent_validate.py
+
 ### W1397（2026-12-02）：pre-commit 失效 P0 根修批
 
 **本批要点**（W1397 pre-commit 失效 P0 根修批）：

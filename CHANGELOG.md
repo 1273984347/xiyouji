@@ -1,3 +1,20 @@
+### W1462（2026-12-12）：形态字段回填：8 处锚点与降级写进坑表
+
+**本批要点**（W1462·W1458 任务 2 收尾）：
+
+> **来源**：用户 2026-12-12 指令「先收尾 W1458，把 4 个锚点和 2 个降级写进坑表」。
+> - **回填 8 处**（统一格式 `⇒ **形态**：<一句话>（W####）`，写在条目正文末尾）：
+>   - **4 条锚点**：css-visual L12（提交/推送分层 → `.githooks/pre-commit` 跑 `--scope auto`、真全量在 `pre_push_gate`）；flow-collab L300（新判据优先门禁脚本内 → **AGENTS 铁律 8 禁改清单**）；git-concurrency L23（W537 三新规 → ②`bump_version` ③第 31 槽 C4-f ①④由 W1461 两处新守卫承载）；flow-collab L48 已于 W1461 订正（21 步链 + 形态字段）。
+>   - **2 条降级（标「不可机检」+ 理由）**：flow-collab L283（required check 名 → 需 `gh api .../protection`，token 无 admin 时 403）；L313（CI 观测面 → 需 `gh run list` 延迟与 job step 时长等时序数据）。
+>   - **3 条待查改锚**（顺带）：L39 → **第 46 槽搜索索引新鲜度** + 56/67 槽（旧「第 20 槽」是 84 槽时代编号）；L142 → **`check_powershell_parse.py`** + `check_corruption.py`；L188 → **`check_data_copy_chain.py --gate`**（ci_sim 第 5 项）。
+> - **为什么必须回填**：这 8 条此前虽是「A 已守卫」，但**指不出锚点位置**（4 条无锚点自述）、或**描述的是已迁走的脚本**（1 条幽灵）、或**标注的是旧编号**（3 条）。不写位置，下次核验还要重跑一遍全流程（W1459 花 2.5 小时就在做这件事）。
+> - **格式约束（W1458 §3.4）**：一句话 ≤60 字、必带批次号（可追溯）、描述**现实写法**而非应然。本批 8 处全部带 `W1460`/`W1461` 批次号。
+> - **守卫 3 例**：锚点条目须含形态字段**且字段里写出真实锚点名**（不是只写槽号）；降级条目须含「不可机检」；全仓形态字段格式统一且带批次号。
+> - **验证**：`pytest tests/unit/test_w1462_forms_backfilled.py` **3 passed**。
+> - **改动分级**：纯坑表文书回填 + 3 例守卫；无代码与判据强度改动。
+> - **文件**：docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、tests/unit/test_w1462_forms_backfilled.py、scripts/output/_w1462_backfill_forms.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1462_cascade_files.txt
+
+
 ### W1461（2026-12-12）：L48 条目订正 + L23 两处判据化（jscheck 步入推送链）
 
 **本批要点**（W1461：L48 + L23①④）：
@@ -890,18 +907,6 @@
 > - **状态**：已落地（认领登记 W1399·待提交）。
 > - **文件**：.agent/skills/puti-shouye/SKILL.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、pitfalls.md、pytest.ini、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1399.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1399_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、tests/unit/INDEX.md、tests/unit/README.md、.github/workflows/README.md、archive/docs/workflows-readme-history.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、scripts/mutation_lab.py
 
-### W1398（2026-12-03）：Validation Harness phase-2 a11y 单门禁接入批
-
-**本批要点**（W1398 Validation Harness phase-2 a11y 单门禁接入批）：
-
-> **来源**：W1396 / W1397 闭环后用户令「按 W1398 开批，只做注册表加单测」。范围严格限定 Harness 扩面，不改 CI / 钩子 / 门禁语义。
-> - **实现**：`agent_validate.py` 注册表新增 `a11y`（第 14 槽，`a11y_audit.py --dir site --format json --quiet`，与 verify_delivery 同实参）；新增 `a11y_result` 归一函数——按第 14 槽语义复算 P0+P1 与全规则 P1 锁，脚本 rc 只覆盖 P0 时不冒充绿。
-> - **机器通道**：`last_json_line` 支持 doc-sync 单行 JSON 与 a11y `indent=2` 多行 JSON（顶层行首 `{` 定位，避免 12430 行候选 O(n²) 拼接）；a11y 非阻断项按规则聚合为一条 note，不逐条淹没 Agent。
-> - **判据**：自测 14/14；`test_agent_validate.py` 28 passed（新增 9 例覆盖注册形态 / summary.E2-2 缺失 fail-closed / P1 阻断 / P2 非阻断 / summary-P1 补记录 / 未知规则 fallback / run_gate 分派 / 多行 JSON）；真跑 `--gate a11y --json` verdict=PASS / count=0 / 非阻断聚合 1 条。
-> - **只读契约**：默认不写盘、`--out` 才落盘、`--list` / `--self-test` 恒不写盘，均保持不变。
-> - **状态**：已落地（认领登记 W1398·待提交）。
-> - **文件**：.github/workflows/README.md、AGENTS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、CITATION.cff、README.md、STRUCTURE.md、docs/00-导读/项目说明.md、CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/README.md、scripts/agent_validate.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1398.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1398_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/file-index.md、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/entry-map.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_agent_validate.py
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -909,7 +914,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1461），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1462），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

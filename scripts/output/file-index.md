@@ -1,3 +1,28 @@
+## W1462 形态字段回填：8 处锚点与降级写进坑表（2026-12-12）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1462 | 链内产物自动登记（W1448） |
+| archive/docs/（6 件） | W1462 | 链内产物自动登记（W1448） |
+| docs/（1 件） | W1462 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1462 | 认领行 W1462 |
+| docs/11-方案报告/（3 件） | W1462 | 链内产物自动登记（W1448） |
+| docs/agent/（3 件） | W1462 | L12 补形态字段（提交/推送分层锚点） |
+| scripts/（1 件） | W1462 | 链内产物自动登记（W1448） |
+| scripts/output/（19 件） | W1462 | 回填脚本（按行号+关键词双确认·幂等） |
+| site/（4 件） | W1462 | 链内产物自动登记（W1448） |
+| site/data/（3 件） | W1462 | 链内产物自动登记（W1448） |
+| tests/e2e/（1 件） | W1462 | 链内产物自动登记（W1448） |
+| tests/unit/（3 件） | W1462 | 3 例（锚点含名 / 降级标注 / 格式统一带批次） |
+| TODOS.md | W1462 | 在途登记 |
+| HANDOVER.md | W1462 | 当前在途 |
+| CHANGELOG.md | W1462 | 本批变更记录 |
+| AGENTS.md | W1462 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1462 | 链内产物自动登记（W1448） |
+| README.md | W1462 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1462 | 链内产物自动登记（W1448） |
+| pytest.ini | W1462 | 链内产物自动登记（W1448） |
+
 ## W1461 L48 条目订正 + L23 两处判据化（2026-12-12）
 
 | 文件 | W | 说明 |
@@ -1094,27 +1119,5 @@
 | STRUCTURE.md | W1399 | 本批 touched |
 | pitfalls.md | W1399 | 本批 touched |
 | pytest.ini | W1399 | 本批 touched |
-
-## W1398 Validation Harness phase-2 a11y 单门禁接入批（2026-12-03）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1398 | 本批 touched |
-| archive/docs/（6 件） | W1398 | 本批 touched |
-| docs/00-导读/（2 件） | W1398 | 本批 touched |
-| docs/11-方案报告/（1 件） | W1398 | 本批 touched |
-| scripts/（2 件） | W1398 | 本批 touched |
-| scripts/output/（16 件） | W1398 | 本批 touched |
-| site/（3 件） | W1398 | 本批 touched |
-| site/data/（2 件） | W1398 | 本批 touched |
-| tests/unit/（3 件） | W1398 | 本批 touched |
-| AGENTS.md | W1398 | 本批 touched |
-| CITATION.cff | W1398 | 本批 touched |
-| README.md | W1398 | 本批 touched |
-| STRUCTURE.md | W1398 | 本批 touched |
-| CHANGELOG.md | W1398 | 本批 touched |
-| HANDOVER.md | W1398 | 本批 touched |
-| TODOS.md | W1398 | 本批 touched |
-| pytest.ini | W1398 | 本批 touched |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

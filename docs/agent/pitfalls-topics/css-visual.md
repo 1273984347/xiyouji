@@ -9,7 +9,7 @@
 
 - **修门禁「红点」前先走「标签 → 字段 → 产线」取证链——gate 打印的标签名不等于产线字段名，对着错误产线修判据＝假根修**（W1271 实证·E-271·跨项目通用·取证域，与 E-261「判据锚现象」同族的「证据等级」族）：CI dark-gate 报「[invisible] 0→5」，我先对 **invisible 计数字符串**（svgs|canvas|invisible|scrollHeight 的第三段）做了判据根修（移除 fill:none 误计）。⇒ 要点与纪律详见归档 E-271
 
-- **提交期与推送期的门禁必须分层——提交前手工跑全量 verify 会与 pre-commit 钩子重复一遍，全量的正确位置是推送判据**（W1266 实证·E-265·跨项目通用·流程/时间域）：提交时 `.git/hooks/pre-commit` 自动跑 `verify_delivery.py --scope auto`（按变更路径的子集·更快），真全量（guardrails→verify→pytest→ci_sim）恒属 `pre_push_gate.py`；本批提交前已跑过 pre_push_gate（verify ≈4 分钟 + pytest ≈3 分钟），提交时钩子又把 verify 重复跑了一遍（实测浪费 ≈4 分钟）。⇒ 要点与纪律详见归档 E-265
+- **提交期与推送期的门禁必须分层——提交前手工跑全量 verify 会与 pre-commit 钩子重复一遍，全量的正确位置是推送判据**（W1266 实证·E-265·跨项目通用·流程/时间域）：提交时 `.git/hooks/pre-commit` 自动跑 `verify_delivery.py --scope auto`（按变更路径的子集·更快），真全量（guardrails→verify→pytest→ci_sim）恒属 `pre_push_gate.py`；本批提交前已跑过 pre_push_gate（verify ≈4 分钟 + pytest ≈3 分钟），提交时钩子又把 verify 重复跑了一遍（实测浪费 ≈4 分钟）。⇒ 要点与纪律详见归档 E-265 ⇒ **形态**：提交期 `.githooks/pre-commit` 跑 `verify_delivery.py --scope auto`（按变更路径子集）；真全量（guardrails→verify→pytest→ci_sim）只在 `scripts/pre_push_gate.py`（W1460 查明锚点）。
 - **长任务前台跑会撞交互超时墙被中止 ⇒ 整任务重跑——一切 >2 分钟的任务一律后台运行并把输出落文件**（W1266 实证·E-266·跨项目通用·流程/时间域）：本批探针（237 页 ≈10 分钟）、全量门禁（≈7 分钟）、收官链（≈10 分钟）曾用前台执行。⇒ 要点与纪律详见归档 E-266
 - **收官链失败后先单跑失败步续跑，禁整链从头重跑**（W1266 实证·E-267·跨项目通用·流程/时间域）：本批收官链跑了 5 次，每次都把 cascade→archive→rebuild→selfref 全部重跑，而失败点只在后面的 add 或 gate（实测浪费 ≈10 分钟）；链内各步段幂等（W1122）。⇒ 要点与纪律详见归档 E-267
 - **门禁红先跑快判据三件套再全量——前两次失败直接跑 7 分钟全量才定位，后来三个秒级判据即定位**（W1266 实证·E-268·跨项目通用·流程/时间域）：快判据三件套 = `check_commit_scope.py`（第 51 槽·索引 vs spec 覆盖）、`check_doc_size_budget.py`（第 74 槽·体积窗口/密度）、`check_doc_sync.py`（第 31 槽·文档口径/计数链）＋ 目标 pytest 文件——合计秒级，且收官红的大头（spec 覆盖 / 密度 / 计数链）恰好都在这三个面上。⇒ 要点与纪律详见归档 E-268

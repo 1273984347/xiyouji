@@ -1391,3 +1391,5 @@
 | W1400 | 对抗审查（W1396-W1399）+ Backlog 对账 + MUT-014 计数字面量自校准（对抗审查已派发） | e7fa6e67f | W1400 | **已收官**（e7fa6e67f·git 反填·共 1 笔·对抗审查已派发·Backlog 对账已执行） | ROGSTRIX@xiyouji-9b5369 | scripts/mutation_lab.py · tests/unit/test_mutation_specs.py · docs/agent/gates.md · HANDOVER.md | 本会话（W1400） | scripts/mutation_lab.py · tests/unit/test_mutation_specs.py · scripts/output/mutation-specs.json · docs/agent/gates.md · HANDOVER.md |
 - 2026-12-12（修剪迁入 1 行·W1401-W1401·号序切分）
 | W1401 | 推送链路坑位补录：E-326（代理隧道 / LFS 锁校验双坑）+ E-327（触发器载体错位）+ 台账 token 订正 | df90233eb | W1401 | **已收官**（df90233eb·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | pitfalls.md · docs/agent/pitfalls-topics/git-concurrency.md · docs/agent/pitfalls-topics/flow-collab.md · docs/00-导读/W批次编号对账表.md | 本会话（W1401） | pitfalls.md · docs/agent/pitfalls-topics/git-concurrency.md · docs/agent/pitfalls-topics/flow-collab.md |
+- 2026-12-12（修剪迁入 1 行·W1402-W1402·号序切分）
+| W1402 | 降级路径坑位补录：E-328（文档降级承诺须与实现同测·静默归零）+ 同族承诺一致性排查 | ddda03d63 | W1402 | **已收官**（ddda03d63·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | pitfalls.md · docs/agent/pitfalls-topics/flow-collab.md | 本会话（W1402） | pitfalls.md · docs/agent/pitfalls-topics/flow-collab.md |
