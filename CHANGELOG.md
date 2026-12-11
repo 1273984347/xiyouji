@@ -1,3 +1,22 @@
+### W1459（2026-12-12）：A 类 41 条守卫核验（只核验不补测）
+
+**本批要点**（W1459 A 类核验·只核验不补测）：
+
+> **来源**：用户 2026-12-12 指令「现在开 W1459，只核验 A 类」。
+> - **条数口径**：用 W1445 同判据重扫得 **41 条**（诊断报告记 60），其余 393（报告 337），总数 434 不变；差额推测为诊断时把部分 B 类条目的槽位提及计入 A。不改报告正文，口径差记于核验表 §一。
+> - **核验结果**：**真 28 / 确认幽灵 1 / 待查 3 / 无锚点待人工 9**。
+>   - **确认幽灵 1**：`js-csp-runtime L13`「fullPage 截图不触发 IntersectionObserver ⇒ 截图前须逐屏滚动穿透」声称已固化进 `scripts/_w554_review.js`，但**该脚本已由 W735 全仓归档大扫除批迁入 archive**，scripts/ 下不存在。
+>   - **待查 3**：flow-collab L39/L142/L188 声称的第 20/9/25 槽在 verify 与 gates 均无字面匹配——**不判幽灵**，因槽位编号历经重构（84 槽 → 90 段），旧号可能已重排；转 W1460 按语义查覆盖。
+>   - **无锚点待人工 9**：条目只写「已固化进 / verify_delivery」而不给位置，机器无从核验——**这是最大风险面**。
+> - **三条方法结论（本批主要产出）**：
+>   1. **脚本锚点的核验判据必须含 import 关系**——自动脚本初判「弱·未接线」5 条，人工复核**5/5 全假阳性**（`css_public_layer` / `batch_spec` / `check_cross_line_rewrite` / `safe_commit` / `w1167_badge_inject` 全是被 import 的库模块，不是命令行脚本）。
+>   2. **槽号不是稳定的核验锚点**——编号随重构重排，且 `gates.md` 无编号表（`| N |` 形态计数 0，纯说明层）⇒ 槽号只能查 verify 注释，且仅对现行编号有效。本批抽验 5 槽在 gates 全找不到、在 verify 全在，正是「查说明面会得反向结论」的实证。
+>   3. **「无锚点自述」是结构性缺陷**——9 条声称已有机器判据却指不出在哪。⇒ 任务 2 的 `⇒ 形态` 字段**必须包含锚点位置**，否则形态字段同样退化成自述。
+> - **A 类可信度**：约 **68%（28/41）**——比预期好，但仍有 1 条确认幽灵 + 9 条无法核验。
+> - **改动分级**：纯核验报告，无代码/判据改动。补测交 W1460。
+> - **文件**：docs/11-方案报告/治理与核查/w1459-A类守卫核验表.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1458（2026-12-12）：方案：A 类核验 + 形态字段 + C 类可判据挑选
 
 **本批要点**（W1458 方案批·不含代码改动）：
@@ -880,20 +899,6 @@
 > - **状态**：已落地（认领登记 W1396·待提交）。
 > - **文件**：.github/workflows/README.md、AGENTS.md、archive/docs/workflows-readme-history.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/rss.xml、site/dukou-engine.html、site/index.html、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、TODOS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/INDEX.md、scripts/README.md、scripts/agent_validate.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1396.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1396_spec.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_agent_validate.py
 
-### W1395（2026-12-02）：判定口径订正与数据源恢复方案批
-
-**本批要点**（W1395 判定口径订正与数据源恢复方案批）：
-
-> **来源**：W1392-W1394 依赖债收尾后复算判定，实证两件事——① `fetch_gate_stats.py` 实跑 **HTTP 404**（GoatCounter 站点已不存在），W981「数据链恢复」是 2026-10-27 的时点状态，现已失效；② 冻结条款末句把「继续分发」写成「30 日 UV≥30」，而 `judge_gate` 的分发线是 30 日 ≥200 / 7 日 ≥100 ⇒ **同一条款可推出相反结论**（78 分按原文像已解冻，按脚本是中间态）。用户 2026-12-02 裁决「先订正口径、落判定记录，并把数据源恢复那批一起规划」。
-> - **口径订正**：`HANDOVER.md` 冻结条款末句改为**与脚本同源的三档表述**（分发 = 7 日 ≥100 或 30 日 ≥200；中间态 = 其余；归档 = 30 日 <30），并在条款内写明原文错在「把脱离归档线当成解冻线」，附本次复算取证。
-> - **判定记录**：`读者数据复盘.md` 追加「判定记录（2026-12-02·以快照复算）」——输入 5/78、输出**中间态**，并显式标注**输入非新测**、取数链 404 证据、以及本条不可用作「当前读者量」。
-> - **现状订正**：`访问统计方案.md` §一 增 W1395 复核注——W981 的「已恢复」标注为时点状态，当前全站无任何跨访客来源。
-> - **恢复方案（规划件）**：`docs/superpowers/plans/2026-12-02-reader-data-source-recovery.md`——硬约束 6 条（静态站 / 零 PII / 可离线复算 / 与守卫兼容 / 近零成本 / 不破坏交付链）、候选矩阵 5 项、**推荐 Cloudflare Worker + KV 自建端点**（唯一同时满足「可导出快照 + 30 日可复算 + 零成本」）、6 步实施、5 条可复算判据、3 项需用户裁决（选型 / 账号凭据 / 是否接受页面出现一次外域请求——即是否推翻 W806「零外域」裁决）、4 条风险与降级。
-> - **判据（全绿）**：本批纯文档面——`check_doc_sync` 0 FAIL、`check_plan_template` 0 新增不合规（方案件放 `docs/superpowers/plans/` 不进 11-方案报告/计划方案 的 32 项模板口径）、`judge_gate` 复算输出与记录一致（中间态）。
-> - **验证（全绿）**：pytest 2095 passed（tests 全树·4 skipped）；级联/门禁面照常。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-> - **文件**：.github/workflows/README.md、.github/workflows/ci.yml、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/11-方案报告/调研与数据复盘/访问统计方案.md、docs/11-方案报告/调研与数据复盘/读者数据复盘.md、docs/superpowers/plans/2026-12-02-reader-data-source-recovery.md、docs/superpowers/plans/INDEX.md、docs/superpowers/plans/README.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1395.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1395_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1392_dep_security.py、xiyouji-agent-web/package-lock.json、xiyouji-agent-web/package.json、xiyouji-desktop/package-lock.json、xiyouji-desktop/package.json
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -901,7 +906,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1458），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1459），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

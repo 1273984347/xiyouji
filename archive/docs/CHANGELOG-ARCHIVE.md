@@ -25,6 +25,20 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1395（2026-12-02）：判定口径订正与数据源恢复方案批
+
+**本批要点**（W1395 判定口径订正与数据源恢复方案批）：
+
+> **来源**：W1392-W1394 依赖债收尾后复算判定，实证两件事——① `fetch_gate_stats.py` 实跑 **HTTP 404**（GoatCounter 站点已不存在），W981「数据链恢复」是 2026-10-27 的时点状态，现已失效；② 冻结条款末句把「继续分发」写成「30 日 UV≥30」，而 `judge_gate` 的分发线是 30 日 ≥200 / 7 日 ≥100 ⇒ **同一条款可推出相反结论**（78 分按原文像已解冻，按脚本是中间态）。用户 2026-12-02 裁决「先订正口径、落判定记录，并把数据源恢复那批一起规划」。
+> - **口径订正**：`HANDOVER.md` 冻结条款末句改为**与脚本同源的三档表述**（分发 = 7 日 ≥100 或 30 日 ≥200；中间态 = 其余；归档 = 30 日 <30），并在条款内写明原文错在「把脱离归档线当成解冻线」，附本次复算取证。
+> - **判定记录**：`读者数据复盘.md` 追加「判定记录（2026-12-02·以快照复算）」——输入 5/78、输出**中间态**，并显式标注**输入非新测**、取数链 404 证据、以及本条不可用作「当前读者量」。
+> - **现状订正**：`访问统计方案.md` §一 增 W1395 复核注——W981 的「已恢复」标注为时点状态，当前全站无任何跨访客来源。
+> - **恢复方案（规划件）**：`docs/superpowers/plans/2026-12-02-reader-data-source-recovery.md`——硬约束 6 条（静态站 / 零 PII / 可离线复算 / 与守卫兼容 / 近零成本 / 不破坏交付链）、候选矩阵 5 项、**推荐 Cloudflare Worker + KV 自建端点**（唯一同时满足「可导出快照 + 30 日可复算 + 零成本」）、6 步实施、5 条可复算判据、3 项需用户裁决（选型 / 账号凭据 / 是否接受页面出现一次外域请求——即是否推翻 W806「零外域」裁决）、4 条风险与降级。
+> - **判据（全绿）**：本批纯文档面——`check_doc_sync` 0 FAIL、`check_plan_template` 0 新增不合规（方案件放 `docs/superpowers/plans/` 不进 11-方案报告/计划方案 的 32 项模板口径）、`judge_gate` 复算输出与记录一致（中间态）。
+> - **验证（全绿）**：pytest 2095 passed（tests 全树·4 skipped）；级联/门禁面照常。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：.github/workflows/README.md、.github/workflows/ci.yml、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/11-方案报告/调研与数据复盘/访问统计方案.md、docs/11-方案报告/调研与数据复盘/读者数据复盘.md、docs/superpowers/plans/2026-12-02-reader-data-source-recovery.md、docs/superpowers/plans/INDEX.md、docs/superpowers/plans/README.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1395.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1395_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1392_dep_security.py、xiyouji-agent-web/package-lock.json、xiyouji-agent-web/package.json、xiyouji-desktop/package-lock.json、xiyouji-desktop/package.json
+
 ### W1394（2026-12-02）：tar 跨 major 升版批
 
 **本批要点**（W1394 tar 跨 major 升版批）：

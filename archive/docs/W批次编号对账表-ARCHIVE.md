@@ -1385,3 +1385,5 @@
 | W1397 | pre-commit 失效 P0 根修：钩子单一目录 + 版本化 pre-commit（对抗审查已派发） | 329236b9e | W1397 | **已收官**（329236b9e·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1397） | .githooks/pre-commit · scripts/install_hooks.sh · AGENTS.md · docs/agent/MAINTAINING.md · tests/unit/test_hook_wiring.py |
 - 2026-12-12（修剪迁入 1 行·W1398-W1398·号序切分）
 | W1398 | Validation Harness phase-2：a11y 单门禁接入（原生 JSON 通道·对抗审查已派发） | d3c7dd9eb | W1398 | **已收官**（d3c7dd9eb·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1398） | scripts/agent_validate.py · tests/unit/test_agent_validate.py · scripts/README.md · AGENTS.md |
+- 2026-12-12（修剪迁入 1 行·W1399-W1399·号序切分）
+| W1399 | CI 观测面坑位补录：E-325（check-runs 取证 / step 级归因）+ Delivery Gate 近 19 批耗时实算 | 64d7c9c9e | W1399 | **已收官**（64d7c9c9e·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | pitfalls.md · docs/agent/pitfalls-topics/flow-collab.md | 本会话（W1399） | pitfalls.md · docs/agent/pitfalls-topics/flow-collab.md · scripts/output/mutation-specs.json |
