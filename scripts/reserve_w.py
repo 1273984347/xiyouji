@@ -38,7 +38,10 @@ RES_FILE = os.path.join(RES_DIR, "_w_reservations.json")
 SHARED_RES_FILE = os.path.join(os.path.expanduser("~"), ".mavis", "xiyouji_w_reservations.json")
 TTL = 24 * 3600  # 预约 24h 过期
 
-W_RE = re.compile(r"W(\d{3,4})")
+# W1455 根修（E-83）：**只认台账表格行首的 W 号**（第一列），不再全文匹配。
+# 病根：全文 `W(\d{3,4})` 会把「描述里预写的未来批号」（如本批在 W1084 行写
+# 「下一批 = W1085」）一并计入 ⇒ 取号直接跳过被提到的号（W1086 实测）。
+W_RE = re.compile(r"^\|\s*W(\d{3,4})\s*\|", re.M)
 
 
 def _git(*a):

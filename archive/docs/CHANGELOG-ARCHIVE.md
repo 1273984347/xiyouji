@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1391（2026-12-02）：工具链判据化批与复盘触发器双址根修
+
+**本批要点**（W1391 工具链判据化批·复盘 S-01/S-02 落地 + lfs fail-closed 清偿）：
+
+> **来源**：W1390 复盘报告待办 ①②（lfs 修复随内容批、S-01/S-02 随工具批）；用户 2026-12-02 裁决「先跑工具批」⇒ 内容扩容仍冻结，先清工具债。
+> - **lfs fail-closed 清偿（E-145 同族最后站点）**：`check_lfs_text_purity._git_bytes` 原 `check=False` 且不核 rc ⇒ git 本体故障（rc=129）时返回空 bytes ⇒ `index_entries` 空表 ⇒ 判据「0 违例」**假 PASS**（判据自己瞎了仍亮绿）。改为 rc≠0 抛 RuntimeError，由 `run_gate` 既有 RuntimeError 分支判红 rc=2；`index_entries` 不包 try/except（异常直达顶层）。两道机器锁：真仓非空不变量 + rc=129 语义锁（断言 rc=2 而非 0）。正常仓路径逐字节不变（实跑 0 FAIL / 6667 文本文件·self-test 全过）。
+> - **S-01 收官链断点续跑**：`batch_closeout` 的 STEPS 从「文档声明」升为**唯一执行源**——每条目配薄包装执行器（体内引用模块级名·调用时解析 ⇒ 单测 monkeypatch 语义不变），`main()` 按表逐条执行；新增 `--resume-from <步名>` 按表序切片，未知步名报错不降级为全跑，与 `--dry-run` 互斥。同时把两段**从未入表**的执行（台账反填 L-03、探针刷新 L-01）显式登记为 `backfill` / `refreshartifacts` ⇒ 表 18 段升 20 段，表与实现由单测双相等锁定。动机：W1389 实证 spawn 瞬断 exit 127 ×3 后只能整链重跑。
+> - **S-02 必刷面判据化**：refresh 5 件 + stats 纪元面 3 件落为 `REQUIRED_REFRESH_SURFACES`，cascade 每次运行打印 `[SPEC-WARN] 必刷面 N/8`（缺行逐件点名·WARN 不阻断，真伪由第 31 门禁终裁）。来源：W1386/W1387/W1389 三次「写 spec 时忘几行」被门禁拦回。
+> - **复盘触发器目录面双址（开工即撞·顺手根修）**：preflight 报「距上篇复盘 4 天」而 W1390 刚交复盘——根因是 W1390 把系列现役家并入 `archive/docs/复盘报告/`，`REVIEW_DIR` 仍指旧址 ⇒ 目录面看不到 2026-12-01 篇 ⇒ 每批误报，2× 阈值（6 天/60 批/160 提交·W1164 硬拦）时会造成**假阻塞**。改 `REVIEW_DIRS` 双址取最新；另补信号 D（段标题含「复盘报告」）修 W1390 登记面漏认。触发器状态：4 天/31 批/104 提交 → 0 天/0 批/3 提交。
+> - **验证（全绿）**：pytest 2092 passed（tests 全树·4 skipped·2082 collected → 本批新增 15 例）；lfs 门禁实跑 rc=0；两件自测（lfs self-test / 触发器 self-test）全过。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/10-方法论沉淀/批次交付流水线.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/superpowers/plans/2026-12-02-lfs-text-purity-failclosed-fix.md、pytest.ini、scripts/batch_cascade.py、scripts/batch_closeout.py、scripts/check_lfs_text_purity.py、scripts/check_review_trigger.py、scripts/gen_tools_inventory.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1391.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1391_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1391_tool_batch.py
+
 ### W1390（2026-12-02）：复盘报告与 lfs 修复方案文档批
 
 **本批要点**（W1390 复盘与方案文档批）：

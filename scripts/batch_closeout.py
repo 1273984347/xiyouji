@@ -1364,6 +1364,16 @@ def _step_closestatus(a, batch):
         print('[closestatus] --skip-gate ⇒ 跳过（门禁未全绿不得翻状态）')
         return True
     w = int(str(batch).lstrip('Ww'))
+    # **W1455 防御**：台账里没有该批号行 ⇒ batch 参数与真实在途不符（测试传 W9999 这类）
+    # ⇒ 一律不动。否则会拿一个不存在的批号去清 TODOS/HANDOVER（实测把 §一 改写成
+    # 「（无——W9999 已于收官链翻转状态…）」）。
+    import re as _re_led
+    _led = os.path.join(ROOT, 'docs', '00-导读', 'W批次编号对账表.md')
+    if os.path.isfile(_led):
+        with open(_led, encoding='utf-8') as fh:
+            if not _re_led.search(r'^\|\s*W%d\s*\|' % w, fh.read(), flags=_re_led.M):
+                print('[closestatus] 台账无 W%d 行 ⇒ 跳过（批号与在途不符）' % w)
+                return True
     targets = [
         ('docs/00-导读/W批次编号对账表.md', flip_ledger_status_text),
         ('TODOS.md', clear_todos_active_text),

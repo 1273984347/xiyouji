@@ -1,6 +1,16 @@
 {
   "batch": "W9999",
   "steps": {
+    "cascade": [],
+    "archive": [],
+    "rebuild": [],
+    "precheck": [],
+    "selfref": [],
+    "add": [],
+    "pycompile": [],
+    "backfill": [],
+    "refresh": [],
+    "stats": [],
     "versions": [],
     "refreshartifacts": [],
     "index": [],

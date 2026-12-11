@@ -177,7 +177,6 @@
 
 
 
-| W1395 | 判定口径订正与数据源恢复方案：冻结条款三档同源 + 判定记录 + 恢复候选矩阵 | 3a13f640d | W1395 | **已收官**（3a13f640d·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1395） | — |
 | W1396 | Validation Harness phase-1：doc-sync 单门禁适配器（只读·结构化错误·不改门禁语义·对抗审查已派发） | 658ec2973 | W1396 | **已收官**（658ec2973·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1396） | scripts/agent_validate.py · tests/unit/test_agent_validate.py · scripts/README.md · AGENTS.md |
 | W1397 | pre-commit 失效 P0 根修：钩子单一目录 + 版本化 pre-commit（对抗审查已派发） | 329236b9e | W1397 | **已收官**（329236b9e·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1397） | .githooks/pre-commit · scripts/install_hooks.sh · AGENTS.md · docs/agent/MAINTAINING.md · tests/unit/test_hook_wiring.py |
 | W1398 | Validation Harness phase-2：a11y 单门禁接入（原生 JSON 通道·对抗审查已派发） | d3c7dd9eb | W1398 | **已收官**（d3c7dd9eb·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1398） | scripts/agent_validate.py · tests/unit/test_agent_validate.py · scripts/README.md · AGENTS.md |
@@ -236,4 +235,5 @@
 | W1451 | git/并发面收尾：登记面归一 + 分派逻辑可测化 + Backlog 对账 | be54d7433311c92e481525e799eb625c399e01f1 | W1451 | **已收官**（git 反填·Backlog 对账已执行） | 本会话（W1451） | scripts/preflight_check.py | 本会话（W1451） | scripts/preflight_check.py · tests/unit/test_preflight_touches.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1452 | 级联面收尾（一）：各步产物面预注册表搭建 | 2cf695e223321357dc802e10316147f43573b778 | W1452 | **已收官**（git 反填） | 本会话（W1452） | scripts/batch_closeout.py | 本会话（W1452） | scripts/batch_closeout.py · scripts/output/closeout_step_artifacts.json · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1453 | 级联 6 条全部落地（#11–#16：版本坑 / 落盘∩add / 行尾 / 登记面 / 注释特征串 / 开批预约） | bd0ea5d868e4d6b37514a868603fdb0c87b51d64 | W1453 | **已收官**（git 反填） | 本会话（W1453） | scripts/batch_closeout.py | 本会话（W1453） | scripts/preflight_check.py · scripts/batch_closeout.py · scripts/bump_version.py · tests/unit/test_w1453_cascade_guards.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
-| W1454 | 流程协作面（一）：#20–#25 六条存量守卫 | — | W1454 | **已收官**（hash 待下批反填） | 本会话（W1454） | tests/unit/test_w1454_process_guards.py | 本会话（W1454） | tests/unit/test_w1454_process_guards.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+| W1454 | 流程协作面（一）：#20–#25 六条存量守卫 | 799bc1e280d8ed8f21284448637637b58735046b | W1454 | **已收官**（git 反填） | 本会话（W1454） | tests/unit/test_w1454_process_guards.py | 本会话（W1454） | tests/unit/test_w1454_process_guards.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+| W1455 | 流程协作面（二）：取号口径根修 + 占号位置 + 级联幂等 + 钩子生效 | — | W1455 | **已收官**（hash 待下批反填） | 本会话（W1455） | scripts/reserve_w.py | 本会话（W1455） | scripts/reserve_w.py · tests/unit/test_w1455_mechanism_guards.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |

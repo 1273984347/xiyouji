@@ -69,6 +69,10 @@ def test_refresh_until_stable_converges(monkeypatch):
         return seq[idx]
 
     monkeypatch.setattr(bc, 'run', fake_run)
+    # W1455：main 尾部现在还有 closestatus（翻转台账/TODOS/HANDOVER）与 dump（写盘 + 刷新），
+    # 单测必须一并隔离，否则会真改仓库并因 verify 红而 rc=1。
+    monkeypatch.setattr(bc, '_step_closestatus', lambda a, b: True)
+    monkeypatch.setattr(bc, '_dump_step_artifacts', lambda batch, arts: None)
     monkeypatch.setattr(bc, 'snapshot_index', fake_snapshot)
     good, logs = bc.refresh_until_stable(max_rounds=4)
     assert good is True
