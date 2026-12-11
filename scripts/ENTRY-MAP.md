@@ -241,7 +241,7 @@
 | `scripts/audit_oneoff.py` | `tests/unit/test_audit_oneoff.py` |
 | `scripts/audit_repo.py` | `tests/unit/test_w1149_reader_dataset.py`、`tests/unit/test_w1230_execution_faces.py` |
 | `scripts/check_batch_naming.py` | `tests/unit/test_w1428_batch_naming.py` |
-| `scripts/check_capacity_budget.py` | `tests/unit/test_w1205_batch_scripts.py`、`tests/unit/test_w1453_cascade_guards.py` |
+| `scripts/check_capacity_budget.py` | `tests/unit/test_w1205_batch_scripts.py`、`tests/unit/test_w1453_cascade_guards.py`（另 1 处） |
 | `scripts/check_crop.py` | `tests/unit/test_w1230_wire_archive.py` |
 | `scripts/check_css_inline_residue.py` | `tests/unit/test_css_inline_residue.py` |
 | `scripts/check_dark_heatmap_ramps.py` | `tests/unit/test_dark_heatmap_ramps.py` |

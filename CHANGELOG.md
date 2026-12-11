@@ -1,3 +1,17 @@
+### W1457（2026-12-11）：B 类收尾：数据可信度 3 + CSS 视觉 4 + JS CSP 5
+
+**本批要点**（W1457 B 类收尾 12 条 → 10 组判据）：
+
+> **来源**：用户 2026-12-11 指令「做数据可信度 3 条再补 CSS 视觉 4 条；补 CSS 视觉 4 条的断言；JS / CSP 5 条也一起补上」。
+> - **同族合并**：#5 / #7 / #9 三条都在说「内联脚本变了 ⇒ 该页 CSP 哈希必须同步」（E-302 族·三次复发），合并为一组 `test_csp_hash_zero_drift`（直接跑 `generate_csp.py --check` 验零漂移），避免同一判据写三遍。
+> - **CSS / 视觉 4**：① `check_structure` 必须**被执行面调用**（不能只是「有个脚本」）；② tokens 副本新鲜度须有判据在执行面（改 `tokens.css` 后不重跑 `inline_css.py` 会被拦）；③ **E-82 实测形变**——J2 属性集不是数组常量，而是逐条 `computed(sel, prop)` 调用，判据改为断言「**已知局限被显式记录**」（`J2 … 不含 stroke/fill` 那句必须在场），后来人才能判断新属性是否已登记；④ E-280 按 `INLINED CSS` **标记配对**识别（W1020 根修形态）。
+> - **JS / CSP 5**：CSP 零漂移（同族合并）+ 收官链必须跑 `generate_csp.py` **写路径**（断言 `_step_csp` 命令不含 `--check`）+ ML 脚本 import 顺序刻意时须标 `# noqa: I001`（否则 `ruff --fix` 每次都改回去）。
+> - **数据 / 可信度 3**：① CHANGELOG 现役段的坑数须等于 `stats.json` 实算（数字现测机器化；实测 `pitfalls_total` 是 dict，取值须走 `.value`）；② `_cite_probe.py` 存在且被执行面调用（引文硬验证轨前提）；③ 部署态冒烟与 `file://` 面**各自**要有产物（不能只覆盖一条）。
+> - **验证**：`pytest tests/unit/test_w1457_remaining_guards.py` **9 passed + 1 skipped**（skip = ML 脚本均无显式顺序依赖）。
+> - **改动分级**：纯新增测试，未改生产代码与门禁判据。
+> - **文件**：tests/unit/test_w1457_remaining_guards.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1456（2026-12-11）：流程协作面（三）：七条收尾（改动集含已提交 + 六条守卫）
 
 **本批要点**（W1456 流程协作面（三）：#26/#27/#31/#32/#33/#34/#37）：
@@ -879,20 +893,6 @@
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 > - **文件**：.github/workflows/README.md、.github/workflows/ci.yml、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1394.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1394_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1392_dep_security.py、xiyouji-agent-web/package-lock.json、xiyouji-agent-web/package.json、xiyouji-desktop/package-lock.json、xiyouji-desktop/package.json
 
-### W1393（2026-12-02）：CI 债 forward-fix 批
-
-**本批要点**（W1393 CI 债 forward-fix 批）：
-
-> **来源**：W1392（依赖债清偿）推送后 CI 三红——① Security 阻断 agent-web 生产依赖 ws（新公告 `>=8.0.0 <8.23.0`，W1392 时公告库尚未收录）；② Lighthouse CI 的 `npm ci` 报「Missing: proxy-agent@8.0.3 from lock file」；③ Site Smoke 的 `playwright install --with-deps` 在 apt 阶段 exit 100。三红逐条定性后两件在我方、一件在外部镜像。
-> - **① ws 升版**：`xiyouji-agent-web` 锁 `ws 8.21.3→8.23.1`（新公告：pong 无界内存耗尽；该树为**生产依赖**故 Security 硬阻断）。验证 `npm run test:server` **163 pass / 4 skipped**。
-> - **② lighthouse 锁按 CI 版本重生成**：根因是**版本错配**——本地 npm 11 的 `audit fix` 把 npm 10（CI 的 node 22 自带）仍需要的条目当 `extraneous` 裁掉 ⇒ npm 10 判锁与 package.json 不同步。改用 `npx npm@10 install --package-lock-only` 重生成（+214 行恢复必需条目），npm 10 与 npm 11 双版本 `npm ci` 均通过、`audit` 均 0。
-> - **③ 运行镜像固定**：`ubuntu-latest` 于 2026-12-02 轮转到 Ubuntu 26.04，apt 已无 `fonts-unifont` / `xfonts-cyrillic` / `fonts-wqy-zenhei` 等包 ⇒ `playwright install-deps` 必失败（exit 100）。凡用 `--with-deps` 的四个作业（pages-smoke / verify-delivery / e2e-interaction / agent-web-build）`runs-on` 固定 **ubuntu-24.04**，不再随 latest 漂移。
-> - **④ 第 43 门禁稳定性采样根修（verify 复跑时暴露）**：`character-appearance.html` 间歇红（`dom-unstable`·samples=1·ms≈6s），根因是该页首帧重同步渲染使单次 `page.evaluate` 阻塞约 6 秒，**一次采样即耗尽 3000ms 预算** ⇒ 判「DOM 不稳定」；同页连跑三次 OK/OK/FAIL 证明判据不可复现。修法 = 采样预算改从**首个成功样本**起算（总起跑仍兜底防 evaluate 恒抛），稳定性要求本身不变（连续 stableRounds 次同签名）⇒ 不放宽判据，只不把「主线程被占用」误算成「DOM 在变」。
-> - **判据（全绿）**：三处 `npm ci`（npm 10 与 npm 11 双版本）通过；三处 `npm audit` = 0；agent-web 163 pass；`ci.yml` YAML 可解析且 12 作业镜像声明符合预期。
-> - **验证（全绿）**：pytest 2095 passed（tests 全树·4 skipped）；级联/门禁面照常。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-> - **文件**：.github/workflows/README.md、.github/workflows/ci.yml、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/check_chart_values.js、scripts/lighthouse/package-lock.json、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1393.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1393_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/chart-values-report.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、xiyouji-agent-web/package-lock.json
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -900,7 +900,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1456），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1457），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

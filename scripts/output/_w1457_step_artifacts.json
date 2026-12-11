@@ -1,0 +1,68 @@
+{
+  "batch": "W1457",
+  "steps": {
+    "cascade": [
+      ".github/workflows/README.md",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "README.md",
+      "STRUCTURE.md",
+      "archive/docs/AGENTS-ARCHIVE.md",
+      "archive/docs/CHANGELOG-ARCHIVE.md",
+      "archive/docs/W批次编号对账表-ARCHIVE.md",
+      "archive/docs/archive-log.jsonl",
+      "archive/docs/file-index-ARCHIVE.md",
+      "archive/docs/workflows-readme-history.md",
+      "docs/00-导读/项目说明.md",
+      "docs/11-方案报告/治理与核查/w1441-项目口径量化对比报告.md",
+      "docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md",
+      "pytest.ini",
+      "scripts/output/_w1457_cascade_files.txt",
+      "scripts/output/file-index.md",
+      "scripts/output/stats-changelog.json",
+      "scripts/output/stats-index.md",
+      "scripts/output/stats.json",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html",
+      "site/index.html"
+    ],
+    "archive": [],
+    "rebuild": [],
+    "precheck": [],
+    "selfref": [],
+    "add": [],
+    "pycompile": [],
+    "backfill": [],
+    "refresh": [
+      "scripts/output/INDEX.md",
+      "scripts/output/README.md",
+      "tests/unit/INDEX.md",
+      "tests/unit/README.md"
+    ],
+    "stats": [],
+    "versions": [],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [],
+    "entrymap": [
+      "scripts/ENTRY-MAP.md",
+      "scripts/output/entry-map.json"
+    ],
+    "docnums": [],
+    "regsurface": [],
+    "mutation": [],
+    "csp": [],
+    "cspcheck": [],
+    "sync": [],
+    "gate": [
+      "scripts/output/_vermilion_solid_cache.json",
+      "site/rss.xml"
+    ]
+  }
+}

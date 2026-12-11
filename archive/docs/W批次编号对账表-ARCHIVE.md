@@ -1381,3 +1381,5 @@
 | W1395 | 判定口径订正与数据源恢复方案：冻结条款三档同源 + 判定记录 + 恢复候选矩阵 | 3a13f640d | W1395 | **已收官**（3a13f640d·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1395） | — |
 - 2026-12-11（修剪迁入 1 行·W1396-W1396·号序切分）
 | W1396 | Validation Harness phase-1：doc-sync 单门禁适配器（只读·结构化错误·不改门禁语义·对抗审查已派发） | 658ec2973 | W1396 | **已收官**（658ec2973·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1396） | scripts/agent_validate.py · tests/unit/test_agent_validate.py · scripts/README.md · AGENTS.md |
+- 2026-12-11（修剪迁入 1 行·W1397-W1397·号序切分）
+| W1397 | pre-commit 失效 P0 根修：钩子单一目录 + 版本化 pre-commit（对抗审查已派发） | 329236b9e | W1397 | **已收官**（329236b9e·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1397） | .githooks/pre-commit · scripts/install_hooks.sh · AGENTS.md · docs/agent/MAINTAINING.md · tests/unit/test_hook_wiring.py |

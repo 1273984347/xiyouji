@@ -25,6 +25,20 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1393（2026-12-02）：CI 债 forward-fix 批
+
+**本批要点**（W1393 CI 债 forward-fix 批）：
+
+> **来源**：W1392（依赖债清偿）推送后 CI 三红——① Security 阻断 agent-web 生产依赖 ws（新公告 `>=8.0.0 <8.23.0`，W1392 时公告库尚未收录）；② Lighthouse CI 的 `npm ci` 报「Missing: proxy-agent@8.0.3 from lock file」；③ Site Smoke 的 `playwright install --with-deps` 在 apt 阶段 exit 100。三红逐条定性后两件在我方、一件在外部镜像。
+> - **① ws 升版**：`xiyouji-agent-web` 锁 `ws 8.21.3→8.23.1`（新公告：pong 无界内存耗尽；该树为**生产依赖**故 Security 硬阻断）。验证 `npm run test:server` **163 pass / 4 skipped**。
+> - **② lighthouse 锁按 CI 版本重生成**：根因是**版本错配**——本地 npm 11 的 `audit fix` 把 npm 10（CI 的 node 22 自带）仍需要的条目当 `extraneous` 裁掉 ⇒ npm 10 判锁与 package.json 不同步。改用 `npx npm@10 install --package-lock-only` 重生成（+214 行恢复必需条目），npm 10 与 npm 11 双版本 `npm ci` 均通过、`audit` 均 0。
+> - **③ 运行镜像固定**：`ubuntu-latest` 于 2026-12-02 轮转到 Ubuntu 26.04，apt 已无 `fonts-unifont` / `xfonts-cyrillic` / `fonts-wqy-zenhei` 等包 ⇒ `playwright install-deps` 必失败（exit 100）。凡用 `--with-deps` 的四个作业（pages-smoke / verify-delivery / e2e-interaction / agent-web-build）`runs-on` 固定 **ubuntu-24.04**，不再随 latest 漂移。
+> - **④ 第 43 门禁稳定性采样根修（verify 复跑时暴露）**：`character-appearance.html` 间歇红（`dom-unstable`·samples=1·ms≈6s），根因是该页首帧重同步渲染使单次 `page.evaluate` 阻塞约 6 秒，**一次采样即耗尽 3000ms 预算** ⇒ 判「DOM 不稳定」；同页连跑三次 OK/OK/FAIL 证明判据不可复现。修法 = 采样预算改从**首个成功样本**起算（总起跑仍兜底防 evaluate 恒抛），稳定性要求本身不变（连续 stableRounds 次同签名）⇒ 不放宽判据，只不把「主线程被占用」误算成「DOM 在变」。
+> - **判据（全绿）**：三处 `npm ci`（npm 10 与 npm 11 双版本）通过；三处 `npm audit` = 0；agent-web 163 pass；`ci.yml` YAML 可解析且 12 作业镜像声明符合预期。
+> - **验证（全绿）**：pytest 2095 passed（tests 全树·4 skipped）；级联/门禁面照常。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：.github/workflows/README.md、.github/workflows/ci.yml、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/check_chart_values.js、scripts/lighthouse/package-lock.json、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1393.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1393_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/chart-values-report.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、xiyouji-agent-web/package-lock.json
+
 ### W1392（2026-12-02）：构建期依赖安全债清偿批
 
 **本批要点**（W1392 构建期依赖安全债清偿批）：
