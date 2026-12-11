@@ -1,3 +1,14 @@
+## W1454 流程协作面（2026-12-11）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1454 | 认领行 W1454 |
+| scripts/output/（1 件） | W1454 | 本批 spec |
+| tests/unit/（1 件） | W1454 | 六组守卫（#20 假证据 / #21 fail-closed / #22 护栏默 |
+| TODOS.md | W1454 | 在途登记 |
+| HANDOVER.md | W1454 | 当前在途 |
+| CHANGELOG.md | W1454 | 本批变更记录 |
+
 ## W1453 级联 6 条全部落地（2026-12-11）
 
 | 文件 | W | 说明 |
@@ -1185,27 +1196,5 @@
 | README.md | W1391 | 本批改动 |
 | STRUCTURE.md | W1391 | 本批改动 |
 | pytest.ini | W1391 | 本批改动 |
-
-## W1390 复盘报告与 lfs 修复方案文档批（2026-12-02）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1390 | 级联派生面 |
-| archive/docs/（9 件） | W1390 | 级联派生面 |
-| docs/00-导读/（2 件） | W1390 | W1390 认领行 |
-| docs/agent/（6 件） | W1390 | 级联派生面 |
-| docs/superpowers/（3 件） | W1390 | 新增：lfs fail-closed 修复方案（git -z 同族审计唯一真遗留 |
-| scripts/（1 件） | W1390 | 重生成（报告/方案引用脚本面更新） |
-| scripts/output/（16 件） | W1390 | refresh 派生面 |
-| site/（4 件） | W1390 | 级联派生面 |
-| site/data/（3 件） | W1390 | 级联派生面 |
-| tests/unit/（2 件） | W1390 | 级联派生面 |
-| AGENTS.md | W1390 | 级联派生面 |
-| CHANGELOG.md | W1390 | 级联派生面 |
-| CITATION.cff | W1390 | 级联派生面 |
-| HANDOVER.md | W1390 | 级联派生面 |
-| README.md | W1390 | 级联派生面 |
-| STRUCTURE.md | W1390 | 级联派生面 |
-| pitfalls.md | W1390 | 级联派生面 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

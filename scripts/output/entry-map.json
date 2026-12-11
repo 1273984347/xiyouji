@@ -485,7 +485,8 @@
     "tests/unit/test_w1391_tool_batch.py",
     "tests/unit/test_w1447_closestatus.py",
     "tests/unit/test_w1448_chain_autoreg.py",
-    "tests/unit/test_w1453_cascade_guards.py"
+    "tests/unit/test_w1453_cascade_guards.py",
+    "tests/unit/test_w1454_process_guards.py"
    ],
    "weak_refs": [
     "check_script_coverage.py",
@@ -666,7 +667,8 @@
    "make": [],
    "tests": [
     "tests/unit/test_chain_sync.py",
-    "tests/unit/test_w1448_chain_autoreg.py"
+    "tests/unit/test_w1448_chain_autoreg.py",
+    "tests/unit/test_w1454_process_guards.py"
    ],
    "weak_refs": [
     "tracked_files.py"
@@ -3709,7 +3711,8 @@
    ],
    "tests": [
     "tests/unit/test_ledger_first_hash.py",
-    "tests/unit/test_w1449_backfill_marker.py"
+    "tests/unit/test_w1449_backfill_marker.py",
+    "tests/unit/test_w1454_process_guards.py"
    ],
    "weak_refs": [
     "batch_closeout.py",
@@ -4191,7 +4194,9 @@
     "preflight_check.py"
    ],
    "make": [],
-   "tests": [],
+   "tests": [
+    "tests/unit/test_w1454_process_guards.py"
+   ],
    "weak_refs": [
     "check_script_coverage.py",
     "preflight_check.py"
@@ -4649,7 +4654,8 @@
     "tests/unit/test_verify_failclosed.py",
     "tests/unit/test_verify_registry.py",
     "tests/unit/test_verify_scope_fallback.py",
-    "tests/unit/test_w1410_chart_workers.py"
+    "tests/unit/test_w1410_chart_workers.py",
+    "tests/unit/test_w1454_process_guards.py"
    ],
    "weak_refs": [
     "agent_start.py",

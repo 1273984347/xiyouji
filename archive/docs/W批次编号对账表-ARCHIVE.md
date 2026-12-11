@@ -1375,3 +1375,5 @@
 | W1392 | 依赖树安全债清偿：三处 lockfile 升版（cross-spawn/minimatch/glob/ws） | 9d2d4b2bc | W1392 | **已收官**（9d2d4b2bc·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1392） | — |
 - 2026-12-11（修剪迁入 1 行·W1393-W1393·号序切分）
 | W1393 | CI 债 forward-fix：lighthouse 锁按 CI npm 版本重生成 + agent-web ws 升版 + Playwright 作业固定 24.04 | ea08eb021 | W1393 | **已收官**（ea08eb021·git 反填·共 3 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1393） | — |
+- 2026-12-11（修剪迁入 1 行·W1394-W1394·号序切分）
+| W1394 | tar 跨 major 升 8.0.4（overrides 双树）+ 打包与单测验证 | c4410486c | W1394 | **已收官**（c4410486c·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-d75b53 | — | 本会话（W1394） | — |

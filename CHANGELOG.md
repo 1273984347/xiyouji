@@ -1,3 +1,20 @@
+### W1454（2026-12-11）：流程协作面（一）：#20–#25 六条存量守卫
+
+**本批要点**（W1454 流程协作面（一）：#20–#25）：
+
+> **来源**：用户 2026-12-11 指令「先做流程协作 12 条里的前 6 条」（实际该主题 18 条 #20–#37，取前六）。
+> - **性质**：这六条**现状都已做对**，本批不是新建机制，而是把纪律固化成守卫——防以后改错。盘点结论：#22/#23/#24 现状符合；#21 探针已 fail-closed；#25 self-test 含正例C；#20 门禁引用产物实存。
+> - **#20 假证据检测**：`verify_delivery.py` 里以字面量引用的 `scripts/output/*.json|md` 必须实存——判据读了不存在的产物 ⇒ 结论无据。
+> - **#21 探针 fail-closed**：`_run_refresh_artifacts` 四步探针（graphic/body/渲染两态）任一失败必须 `return False`；守卫断言该函数体内 ≥2 处 `return False` 且有 `except Exception` 留痕（病根形态：采集器不可用时静默 `return 0` ⇒ 链绿但产物陈旧 ⇒ 下轮第 80/82 槽新鲜度判红却归因指向产物而非采集）。
+> - **#22 护栏覆盖默认路径**：扫描 `scripts/guardrails/` 不得存在 `if [[ …force… ]]; then` 形态——关键检查藏进 `--force` 分支等于默认路径无护栏。
+> - **#23 共享机制必须 tracked**：`reserve_w.py` / `gate_common.py` / `chain_sync.py` / `batch_closeout.py` 必须在 git 索引——私有路径（`tmpe/`）不随 clone 走，本地有 ≠ 新克隆有。
+> - **#24 E-05 ROOT 解析层数**：`scripts/check_*.py` 顶层必须有（跨批通用判据在顶层），且 `scripts/<子>/check_*.py` 不得按顶层层数 `dirname(dirname(__file__))` 解析 ROOT（否则 ROOT 指到 `scripts/` ⇒ 路径判据静默错位）。
+> - **#25 E-122 显式值不被吞**：`ledger_backfill` 的「自动取值」与「是否变更」必须分离——断言 self-test 含「正例C（`--from-git` + 显式 `--hash` 必须生效）」并跑通。病根：同一个 `if args.hash is None:` 兼管两件事 ⇒ 显式给了值反而不取自动也不记变更 ⇒ 静默无操作。
+> - **验证**：`pytest tests/unit/test_w1454_process_guards.py` **6 passed**（一次通过，无返工）。
+> - **改动分级**：纯新增测试，未改任何生产代码与门禁判据。
+> - **文件**：tests/unit/test_w1454_process_guards.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1453（2026-12-11）：级联 6 条全部落地（#11–#16）
 
 **本批要点**（W1453 级联 6 条全部落地）：
@@ -871,17 +888,6 @@
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 > - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/10-方法论沉淀/批次交付流水线.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/superpowers/plans/2026-12-02-lfs-text-purity-failclosed-fix.md、pytest.ini、scripts/batch_cascade.py、scripts/batch_closeout.py、scripts/check_lfs_text_purity.py、scripts/check_review_trigger.py、scripts/gen_tools_inventory.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1391.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1391_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1391_tool_batch.py
 
-### W1390（2026-12-02）：复盘报告与 lfs 修复方案文档批
-
-**本批要点**（W1390 复盘与方案文档批）：
-
-> - **新增①复盘系列 12 月篇**：《工作复盘与优化分析报告-2026-12-01》（archive/docs/复盘报告/·前篇 2026-10-06）——规范结构（执行摘要/一至九/附录 AB）覆盖 W1385-W1389 五批收官周期：CI 红不叠红四张互掩逐层清偿、入口索引两机确定性三连根因链、经验复用 6 项（干净检出复刻取证法/CI 红定性三步/stats 纪元面对账/未推送修复窗/fail-open 双查/隔离推送）、待办 4 项。
-> - **新增②lfs 修复方案**：《2026-12-02-lfs-text-purity-failclosed-fix.md》（docs/superpowers/plans/）——git -z 全仓扫描（8 处顺序全对·rc 处理逐站核验）唯一真同族遗留：check_lfs_text_purity `_git_bytes` check=False 无 rc 核⇒门禁假 PASS（潜伏形态）；fail-closed 修法 + 2 道机器锁，随下个内容批落地 ~15 行。
-> - **登记**：两目录 INDEX/README 经 gen_folder_docs 拾取（先 add 再 refresh——未跟踪件不可见老坑按正道处置）；stats 刷新；sitemap/搜索索引随 docs 新增 2 页重生成。
-> - **勘误注记**：W1389 段计数写作 2074，实为 2077（2081 collected − 4 skipped·3 例确定性锁测试入账滞后于认证跑）——历史段按铁律 8 不改，此注记为凭；本批实测 pytest 2077 passed（tests 全树·4 skipped·2081 collected）。
-> - **验证**：第 31 门禁 0 FAIL / 第 45 门禁 0 FAIL / 229 目录；pytest 2077 passed（tests 全树·4 skipped·2081 collected）。
-> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、archive/docs/复盘报告/INDEX.md、archive/docs/复盘报告/README.md、archive/docs/复盘报告/工作复盘与优化分析报告-2026-12-01.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、docs/superpowers/plans/2026-12-02-lfs-text-purity-failclosed-fix.md、docs/superpowers/plans/INDEX.md、docs/superpowers/plans/README.md、scripts/ENTRY-MAP.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1390.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1390_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -889,7 +895,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1453），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1454），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

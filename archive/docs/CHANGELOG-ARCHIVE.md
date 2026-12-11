@@ -25,6 +25,17 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1390（2026-12-02）：复盘报告与 lfs 修复方案文档批
+
+**本批要点**（W1390 复盘与方案文档批）：
+
+> - **新增①复盘系列 12 月篇**：《工作复盘与优化分析报告-2026-12-01》（archive/docs/复盘报告/·前篇 2026-10-06）——规范结构（执行摘要/一至九/附录 AB）覆盖 W1385-W1389 五批收官周期：CI 红不叠红四张互掩逐层清偿、入口索引两机确定性三连根因链、经验复用 6 项（干净检出复刻取证法/CI 红定性三步/stats 纪元面对账/未推送修复窗/fail-open 双查/隔离推送）、待办 4 项。
+> - **新增②lfs 修复方案**：《2026-12-02-lfs-text-purity-failclosed-fix.md》（docs/superpowers/plans/）——git -z 全仓扫描（8 处顺序全对·rc 处理逐站核验）唯一真同族遗留：check_lfs_text_purity `_git_bytes` check=False 无 rc 核⇒门禁假 PASS（潜伏形态）；fail-closed 修法 + 2 道机器锁，随下个内容批落地 ~15 行。
+> - **登记**：两目录 INDEX/README 经 gen_folder_docs 拾取（先 add 再 refresh——未跟踪件不可见老坑按正道处置）；stats 刷新；sitemap/搜索索引随 docs 新增 2 页重生成。
+> - **勘误注记**：W1389 段计数写作 2074，实为 2077（2081 collected − 4 skipped·3 例确定性锁测试入账滞后于认证跑）——历史段按铁律 8 不改，此注记为凭；本批实测 pytest 2077 passed（tests 全树·4 skipped·2081 collected）。
+> - **验证**：第 31 门禁 0 FAIL / 第 45 门禁 0 FAIL / 229 目录；pytest 2077 passed（tests 全树·4 skipped·2081 collected）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、archive/docs/复盘报告/INDEX.md、archive/docs/复盘报告/README.md、archive/docs/复盘报告/工作复盘与优化分析报告-2026-12-01.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、pitfalls.md、docs/superpowers/plans/2026-12-02-lfs-text-purity-failclosed-fix.md、docs/superpowers/plans/INDEX.md、docs/superpowers/plans/README.md、scripts/ENTRY-MAP.md、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1390.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1390_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md
+
 ### W1389（2026-12-01）：入口索引 git 参数顺序与跟踪面口径终修
 
 **本批要点**（W1389 入口索引 git 参数顺序终修·CI 收官第三笔）：
