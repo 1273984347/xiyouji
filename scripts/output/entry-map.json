@@ -2112,7 +2112,8 @@
    "by_script": [],
    "make": [],
    "tests": [
-    "tests/unit/test_w1135_gates.py"
+    "tests/unit/test_w1135_gates.py",
+    "tests/unit/test_w1456_process_guards3.py"
    ],
    "weak_refs": [
     "verify_delivery.py"

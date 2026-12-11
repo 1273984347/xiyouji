@@ -77,7 +77,11 @@ elif [ "$ALL" -eq 1 ]; then
 else
   MODE="改动集"
   LIST=$(
+    # W1456 根修（E-323）：原集只含「未提交改动 + 未跟踪」，**不含已提交** ⇒ 先提交再跑判据时
+    # 恒空 ⇒ 新 .py 从未过 lint，CI 首红（W1333 实证）。补 `HEAD~1..HEAD` 覆盖「最近一笔已提交」
+    # （pre-push 侧的实际场景；与 check_changed.ps1 的 `$up...HEAD` 同口径）。
     { git -c core.quotepath=false diff --name-only HEAD 2>/dev/null || true
+      git -c core.quotepath=false diff --name-only HEAD~1 HEAD 2>/dev/null || true
       git -c core.quotepath=false ls-files --others --exclude-standard
     } | sort -u
   )

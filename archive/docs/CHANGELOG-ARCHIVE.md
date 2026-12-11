@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1392（2026-12-02）：构建期依赖安全债清偿批
+
+**本批要点**（W1392 构建期依赖安全债清偿批）：
+
+> **来源**：W1391 推送上屏时 GitHub 报 default branch 依赖告警（2 critical / 1 moderate），本地 `npm audit` 复核为 3 处 `package-lock.json` 共 7 条（含 dependabot 未列的 minimatch 与 ws）；用户 2026-12-02 裁决「单开治理批，先跑 npm audit fix」。
+> - **修法**：三处逐树 `npm audit fix --ignore-scripts`，**不用 `--force`**——全部修复皆在 semver 兼容区间内（非破坏性），且跳过 postinstall 的 playwright 浏览器下载（浏览器已缓存，避免无谓 150MB 拉取）。
+> - **版本变更**：cross-spawn 7.0.6→7.1.2（Windows 批处理命令注入 GHSA）；minimatch 11.0.5→11.0.10（ReDoS/内存耗尽，三树同升）；glob 14.0.4→14.0.7（braceExpandMax 缺失）；ws 升至 8.23.1（pong 无界 DoS）；lighthouse 锁文件另清 14 条 `extraneous` 陈旧条目（npm 裁剪，非包丢失）。
+> - **判据（全绿）**：三树 `npm audit` 均 **0 vulnerabilities**（修前 scripts 2 / desktop 2 / lighthouse 3）；`npm ci --dry-run` 三树通过（锁文件可被 CI 复现安装）；playwright 实启浏览器 OK、eslint v10.11.0、lhci 0.16.0、desktop `npm test` **33/33 pass**。
+> - **范围控制**：只动三处 lockfile，`package.json` 零改动（既有 `overrides.minimatch ^11.0.5` 已容纳 11.0.10）；运行时面零依赖变更（全部为构建期工具链）。
+> - **验证（全绿）**：pytest 2095 passed（tests 全树·4 skipped·2099 collected → 本批新增 3 例）；级联/门禁面照常。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/lighthouse/package-lock.json、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1392.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1392_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/package-lock.json、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1392_dep_security.py、xiyouji-desktop/package-lock.json
+
 ### W1391（2026-12-02）：工具链判据化批与复盘触发器双址根修
 
 **本批要点**（W1391 工具链判据化批·复盘 S-01/S-02 落地 + lfs fail-closed 清偿）：

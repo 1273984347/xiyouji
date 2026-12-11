@@ -1,3 +1,20 @@
+### W1456（2026-12-11）：流程协作面（三）：七条收尾（改动集含已提交 + 六条守卫）
+
+**本批要点**（W1456 流程协作面（三）：#26/#27/#31/#32/#33/#34/#37）：
+
+> **来源**：用户 2026-12-11 指令「继续」——完成流程协作面最后七条。
+> - **#37 实测查出 E-323 病根仍在（本批唯一生产缺陷）**：`scripts/guardrails/check_changed.sh` 的改动集 = `git diff --name-only HEAD`（未提交）+ `ls-files --others`（未跟踪），**不含已提交** ⇒ 先提交再跑判据时集合恒空 ⇒ 已提交的新 `.py` 从未过 lint、CI 首红（W1333 实证）。根修：补 `git diff --name-only HEAD~1 HEAD`（覆盖最近一笔已提交，与 `check_changed.ps1` 的 `$up...HEAD` 同口径）。
+> - **#31 已修（W1136 修法在）**：`check_motion_guard.SCRIPT_RE` 用逐字符 `[sS][cC][rR][iI][pP][tT]` 而非 `re.I`——同样大小写无关，且不放松 `\bsrc=` 负向断言。守卫：三种大小写变体都须匹配、带 `src` 外链不得误命中。
+> - **#32 守卫重指向**：`check_no_goatcounter.py` 文件在、含「重指向」沿革（W806 建立 → W1167 重指向为「具名例外面」对账）、且**接在 `.github/workflows/ci.yml:569` 调用**——不是删除也不是加豁免（E-203 正解形态）。
+> - **#33 扫描面**：实测全仓 `scripts/**/*.sh` + `.githooks/**/*.sh` 里 `pip install`/`npm install` 仅 1 处且是错误提示文案（`echo` 装法），无真实未 pin 安装 ⇒ 无 E-218 盲区；守卫断言保持「全仓 shell 无未 pin 安装」。
+> - **#26 高熵夹具**：扫描 `tests/**/*.py` 的 32 位以上高熵字母数字串，排除 sha/hash/样例语境（E-73：合成密钥会被 gitleaks 拦下，须低熵占位或运行时派生）。
+> - **#27 YAML**：`.github/workflows/*.yml` 必须 PyYAML 可解析（冒号陷阱会让 CI 根本不启动）；附带断言「守卫不得有静默跳过分支」。
+> - **#34 回基线纪律**：E-233「门禁红 ≠ 本批引入 ⇒ 先回基线重跑再归因」必须在项目载体（坑表或方法论）里 grep 得到——只存 AI 记忆不算落地（16-⑥）。
+> - **验证**：`pytest tests/unit/test_w1456_process_guards3.py` **8 passed + 1 skipped**（skip = 无独立 YAML 守卫脚本，由 test_ci_wiring 承担）。
+> - **改动分级**：#37 为缺陷根修（改动集判据的覆盖面）；其余六条为存量守卫。
+> - **文件**：scripts/guardrails/check_changed.sh、tests/unit/test_w1456_process_guards3.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1455（2026-12-11）：流程协作面（二）：取号口径根修 + 占号位置 + 级联幂等 + 钩子生效
 
 **本批要点**（W1455 流程协作面（二）：#28/#29/#30/#36）：
@@ -876,19 +893,6 @@
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 > - **文件**：.github/workflows/README.md、.github/workflows/ci.yml、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/check_chart_values.js、scripts/lighthouse/package-lock.json、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1393.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1393_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/chart-legend-render-audit.md、scripts/output/chart-values-report.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、xiyouji-agent-web/package-lock.json
 
-### W1392（2026-12-02）：构建期依赖安全债清偿批
-
-**本批要点**（W1392 构建期依赖安全债清偿批）：
-
-> **来源**：W1391 推送上屏时 GitHub 报 default branch 依赖告警（2 critical / 1 moderate），本地 `npm audit` 复核为 3 处 `package-lock.json` 共 7 条（含 dependabot 未列的 minimatch 与 ws）；用户 2026-12-02 裁决「单开治理批，先跑 npm audit fix」。
-> - **修法**：三处逐树 `npm audit fix --ignore-scripts`，**不用 `--force`**——全部修复皆在 semver 兼容区间内（非破坏性），且跳过 postinstall 的 playwright 浏览器下载（浏览器已缓存，避免无谓 150MB 拉取）。
-> - **版本变更**：cross-spawn 7.0.6→7.1.2（Windows 批处理命令注入 GHSA）；minimatch 11.0.5→11.0.10（ReDoS/内存耗尽，三树同升）；glob 14.0.4→14.0.7（braceExpandMax 缺失）；ws 升至 8.23.1（pong 无界 DoS）；lighthouse 锁文件另清 14 条 `extraneous` 陈旧条目（npm 裁剪，非包丢失）。
-> - **判据（全绿）**：三树 `npm audit` 均 **0 vulnerabilities**（修前 scripts 2 / desktop 2 / lighthouse 3）；`npm ci --dry-run` 三树通过（锁文件可被 CI 复现安装）；playwright 实启浏览器 OK、eslint v10.11.0、lhci 0.16.0、desktop `npm test` **33/33 pass**。
-> - **范围控制**：只动三处 lockfile，`package.json` 零改动（既有 `overrides.minimatch ^11.0.5` 已容纳 11.0.10）；运行时面零依赖变更（全部为构建期工具链）。
-> - **验证（全绿）**：pytest 2095 passed（tests 全树·4 skipped·2099 collected → 本批新增 3 例）；级联/门禁面照常。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-> - **文件**：.github/workflows/README.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、pytest.ini、scripts/ENTRY-MAP.md、scripts/lighthouse/package-lock.json、scripts/mutation_lab.py、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1392.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1392_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/package-lock.json、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_w1392_dep_security.py、xiyouji-desktop/package-lock.json
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -896,7 +900,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1455），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1456），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

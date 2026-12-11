@@ -1,3 +1,15 @@
+## W1456 流程协作面（2026-12-11）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1456 | 认领行 W1456 |
+| scripts/guardrails/（1 件） | W1456 | 改动集补 `HEAD~1 HEAD`（E-323 根修：覆盖已提交） |
+| scripts/output/（1 件） | W1456 | 本批 spec |
+| tests/unit/（1 件） | W1456 | 9 例（#26/#27×2/#31/#32/#33/#34/#37×2） |
+| TODOS.md | W1456 | 在途登记 |
+| HANDOVER.md | W1456 | 当前在途 |
+| CHANGELOG.md | W1456 | 本批变更记录 |
+
 ## W1455 流程协作面（2026-12-11）
 
 | 文件 | W | 说明 |
@@ -1161,28 +1173,5 @@
 | README.md | W1393 | 级联派生面 |
 | STRUCTURE.md | W1393 | 级联派生面 |
 | pytest.ini | W1393 | stats 纪元面（collected 2095） |
-
-## W1392 构建期依赖安全债清偿批（2026-12-02）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1392 | 级联派生面 |
-| archive/docs/（6 件） | W1392 | 级联派生面 |
-| docs/00-导读/（2 件） | W1392 | W1392 认领行 |
-| docs/11-方案报告/（1 件） | W1392 | stats 纪元面（collected 计数） |
-| scripts/（3 件） | W1392 | 级联派生面 |
-| scripts/lighthouse/（1 件） | W1392 | glob 14.0.4→14.0.7 / minimatch→11.0.10 / |
-| scripts/output/（15 件） | W1392 | 级联派生面 |
-| site/（4 件） | W1392 | 级联派生面 |
-| site/data/（3 件） | W1392 | 级联派生面 |
-| tests/unit/（3 件） | W1392 | gen_folder_docs 拾取新测试 |
-| xiyouji-desktop/（1 件） | W1392 | cross-spawn 7.0.6→7.1.2 / minimatch 同期升版 |
-| AGENTS.md | W1392 | 级联派生面 |
-| CHANGELOG.md | W1392 | 本批段 |
-| CITATION.cff | W1392 | 级联派生面 |
-| HANDOVER.md | W1392 | 级联派生面 |
-| README.md | W1392 | 级联派生面 |
-| STRUCTURE.md | W1392 | 级联派生面 |
-| pytest.ini | W1392 | stats 纪元面（collected 2095） |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。
