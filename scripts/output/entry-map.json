@@ -2699,6 +2699,7 @@
    ],
    "docs": [
     "docs/10-方法论沉淀/前端显示问题诊断SOP.md",
+    "docs/agent/pitfalls-topics/css-visual.md",
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
     "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
    ]
