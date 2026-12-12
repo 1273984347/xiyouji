@@ -1,3 +1,27 @@
+## W1466 E-201 根治：CJK 路径 git 取数面补 quotepath（2026-12-13）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1466 | 链内产物自动登记（W1448） |
+| archive/docs/（6 件） | W1466 | 链内产物自动登记（W1448） |
+| docs/（1 件） | W1466 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1466 | 认领行 W1466 |
+| docs/11-方案报告/（3 件） | W1466 | 链内产物自动登记（W1448） |
+| scripts/（5 件） | W1466 | L1518 `ls-files scripts/_*` 补 quotepath |
+| scripts/output/（18 件） | W1466 | 本批 spec |
+| site/（4 件） | W1466 | 链内产物自动登记（W1448） |
+| site/data/（3 件） | W1466 | 链内产物自动登记（W1448） |
+| tests/e2e/（1 件） | W1466 | 链内产物自动登记（W1448） |
+| tests/unit/（3 件） | W1466 | 3 例（全仓扫描 / 检测器负样本 / 端到端中文路径） |
+| TODOS.md | W1466 | 在途登记 |
+| HANDOVER.md | W1466 | 当前在途 |
+| CHANGELOG.md | W1466 | 本批变更记录 |
+| AGENTS.md | W1466 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1466 | 链内产物自动登记（W1448） |
+| README.md | W1466 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1466 | 链内产物自动登记（W1448） |
+| pytest.ini | W1466 | 链内产物自动登记（W1448） |
+
 ## W1465 spec 文件行 token 实存校验（2026-12-13）
 
 | 文件 | W | 说明 |
@@ -1082,32 +1106,5 @@
 | pytest.ini | W1403 | 本批 touched |
 | README.md | W1403 | 本批 touched |
 | STRUCTURE.md | W1403 | 本批 touched |
-
-## W1402 降级路径坑位补录批（2026-12-03）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .agent/skills/（1 件） | W1402 | 本批 touched |
-| .githooks/（1 件） | W1402 | 本批 touched |
-| .github/workflows/（1 件） | W1402 | 本批 touched |
-| archive/docs/（6 件） | W1402 | 本批 touched |
-| docs/00-导读/（3 件） | W1402 | 本批 touched |
-| docs/11-方案报告/（1 件） | W1402 | 本批 touched |
-| docs/agent/（8 件） | W1402 | 本批 touched |
-| docs/agent-guardrails/（2 件） | W1402 | 本批 touched |
-| scripts/（7 件） | W1402 | 本批 touched |
-| scripts/output/（18 件） | W1402 | 本批 touched |
-| site/（4 件） | W1402 | 本批 touched |
-| site/data/（3 件） | W1402 | 本批 touched |
-| tests/unit/（6 件） | W1402 | 本批 touched |
-| .pre-commit-config.yaml | W1402 | 本批 touched |
-| AGENTS.md | W1402 | 本批 touched |
-| CHANGELOG.md | W1402 | 本批 touched |
-| CITATION.cff | W1402 | 本批 touched |
-| HANDOVER.md | W1402 | 本批 touched |
-| pitfalls.md | W1402 | 本批 touched |
-| pytest.ini | W1402 | 本批 touched |
-| README.md | W1402 | 本批 touched |
-| STRUCTURE.md | W1402 | 本批 touched |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

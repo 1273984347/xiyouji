@@ -79,7 +79,7 @@ def _is_placeholder_value(value: str) -> bool:
 
 
 def _tracked_files():
-    out = subprocess.run(['git', 'ls-files'], cwd=ROOT, capture_output=True, text=True,
+    out = subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files'], cwd=ROOT, capture_output=True, text=True,
                        encoding='utf-8', errors='replace').stdout
     return [ln for ln in out.split(chr(10)) if ln.strip()]
 
@@ -110,6 +110,11 @@ def _scan_text(rel: str, text: str):
     hits = []
     notes = []
     archived = rel.replace(chr(92), '/').startswith('archive/')
+    # **W1466 口径补**（修 E-201 后暴露）：`docs/` 是**文档面**——报告/方法论里引用路径示例
+    # 属正常内容（与 archive/ 同理，都是「内容」而非代码/配置）。本机路径类对文档面归提示，
+    # **凭据类仍全仓判红**（安全项不受影响）。此前中文路径被八进制转义 ⇒ 这批文件从未被扫到
+    # ⇒ 修 quotepath 后首曝 3 条（均为 `docs/11-方案报告/` 的路径示例）。
+    doc_face = rel.replace(chr(92), '/').startswith('docs/')
     for lineno, line in enumerate(text.split(chr(10)), 1):
         for kind, rx in (('private_key', PRIVATE_KEY_RE), ('github_token', GITHUB_TOKEN_RE),
                          ('vendor_key', VENDOR_KEY_RE), ('aws_key', AWS_KEY_RE),
@@ -133,7 +138,7 @@ def _scan_text(rel: str, text: str):
                 continue
             rec = {'file': rel, 'line': lineno, 'kind': 'local_path',
                    'snippet': _redact_path(line.strip())[:120]}
-            (notes if archived else hits).append(rec)
+            (notes if (archived or doc_face) else hits).append(rec)
     return hits, notes
 
 

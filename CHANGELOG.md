@@ -1,3 +1,18 @@
+### W1466（2026-12-13）：E-201 根治：CJK 路径 git 取数面补 quotepath（T0 五次复发）
+
+**本批要点**（W1466·E-201 根治）：
+
+> **来源**：用户 2026-12-13 指令「继续，往下做 W1466」；选题依据：W1445 诊断的 14 条复发梯队里，**E-201 是唯一 T0 级（五次复发）**——W814 / W1014 / W1016 三次记过，W1167 第五次复发。
+> - **病根**：`git ls-files` / `git diff --name-only` 默认 `core.quotePath=true` ⇒ 路径含非 ASCII 时输出 `"docs/\345\205\250..."` 八进制转义 ⇒ 下游按路径处理必然找不到文件，而报错形式常是「文件不存在」「清单为空」，**指向错误方向**。
+> - **实测 5 处未关 quotepath**（全仓扫描）：`batch_cascade.py:1518`（`ls-files scripts/_*`）/ `check_lfs_text_purity.py:198`（`ls-files`）/ `check_public_repo_secrets.py:82`（`ls-files`）/ `ci_sim.py:159`（`diff --name-only`）+ `ci_sim.py:161`（首次修漏，第二轮判据抓出）。全部补 `-c core.quotePath=false`。
+> - **两种正解**：① `-z`（NUL 分隔 + 不转义）② `-c core.quotePath=false`（关转义·仍换行分隔）。本仓统一取 ②——改动小、不动下游分割逻辑；判据两者都放行。
+> - **判据 3 例**（`tests/unit/test_w1466_git_quotepath.py`）：① 全仓扫描 `scripts/**/*.py` 的 git 取数调用；② 检测器负样本（未关必红 / quotepath 放行 / `-z` 放行）；③ **端到端**——`git -c core.quotePath=false ls-files docs/00-导读` 必须原样输出中文、无 `\3` 转义残片。
+> - **本轮自身**：首次只改 4 处（按前面扫描的清单），判据第二轮抓出第 5 处（`ci_sim:159` 与 161 是相邻两行，前者 `diff` 后者 `ls-files`）——**说明判据比人可靠**，这正是它该有的作用。
+> - **附带口径调整（需用户确认·可回退）**：修 quotepath 后安全扫描首曝 3 条 `local_path`（均在 `docs/11-方案报告/`，是报告引用路径的示例）——**此前中文路径被转义，这批文件从未被扫到**。处置：`docs/` 面（文档/报告）的本机路径类归**提示**（与 `archive/` 同理，都是「内容」而非代码配置），**凭据类仍全仓判红**。判红 3 → 0、提示 46 → 49。若认为文档面也该判红，可回退 `check_public_repo_secrets.py` 的 `doc_face` 两行。
+> - **改动分级**：5 处取数面加固（4 处含 2 个门禁脚本·**只增健壮性不改判据强度**）+ 3 例守卫。
+> - **文件**：scripts/batch_cascade.py、scripts/check_lfs_text_purity.py、scripts/check_public_repo_secrets.py、scripts/ci_sim.py、tests/unit/test_w1466_git_quotepath.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1466_cascade_files.txt
+
+
 ### W1465（2026-12-13）：spec 文件行 token 实存校验（前移到 cascade precheck）
 
 **本批要点**（W1465·W1462/W1464 二犯根治）：
@@ -905,17 +920,6 @@
 > - **状态**：已落地（认领登记 W1403·待提交）。
 > - **文件**：.agent/skills/puti-shouye/SKILL.md、.githooks/pre-push、.github/workflows/README.md、.pre-commit-config.yaml、AGENTS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/遗留总账.md、docs/00-导读/项目说明.md、docs/10-方法论沉淀/批次交付流水线.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent-guardrails/merge-patch.md、docs/agent-guardrails/README.md、docs/agent/gates.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、HANDOVER.md、pitfalls.md、pytest.ini、README.md、scripts/agent_validate.py、scripts/chain_sync.py、scripts/check_pitfalls_split.py、scripts/check_script_coverage.py、scripts/gen_tools_inventory.py、scripts/install_hooks.sh、scripts/mutation_lab.py、scripts/output/_cascade_files_W1399.txt、scripts/output/_cascade_files_W1400.txt、scripts/output/_cascade_files_W1401.txt、scripts/output/_cascade_files_W1402.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1403_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/INDEX.md、scripts/output/mutation-specs.json、scripts/output/README.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/README.md、scripts/tracked_files.py、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、STRUCTURE.md、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_chain_sync.py、tests/unit/test_hook_wiring.py、tests/unit/test_mutation_specs.py、tests/unit/test_pitfalls_split.py、tests/unit/test_tracked_files.py、scripts/ENTRY-MAP.md、scripts/INDEX.md
 
-### W1402（2026-12-03）：降级路径坑位补录批
-
-**本批要点**（W1402 降级路径坑位补录批）：
-
-> **来源**：W1401 实测暴露「docstring 承诺的降级路径从未实现」——`tracked_files` 在 git 取数失败时静默返回空集，导致工具清单写出「共 0 件」、160 个用例连坐；用户令「下批补成 E-328，文档降级路径也一起进坑表」。范围限于坑表补录，不改工具行为。
-> - **E-328（流程域）**：文档 / docstring 里承诺的降级路径**必须与实现同测**——只写不测等于没有；实跑会退化成**静默归零**（空集既骗过人又骗过门禁）。纪律四条：① 降级路径要有 monkeypatch 触发失败面的用例，断言降级后的取值形态（不只测正常路径）；② 降级产物必须**可区分**（非空 / 带标记 / 抛错三选一），空集永不作默认；③ 生成器对「取数与磁盘规模严重不符」要 fail-closed；④ 出现「大批用例同时失败、单跑全绿」先查共享取数面是否瞬时返空，别归因环境抖动。
-> - **同族排查（轻量）**：扫 `scripts/*.py` 的「回退 / 降级 / fallback」承诺——`agent_start`（W1104 四类显式告警）、`check_action_refs`（CI 模式降级 WARN）、`batch_closeout --resume-from`（未知步名拒绝降级成全跑）均为**承诺与实现同源**；唯一失配项即 W1401 已修。
-> - **计数**：坑位 433→**434**（流程 228→229），stats 标记面跟随；`check_pitfalls_split` C1–C7 全 PASS（C4 本体 289 / 反查表 289·零遗漏零多余零重复）。
-> - **状态**：已落地（认领登记 W1402·待提交）。
-> - **文件**：.agent/skills/puti-shouye/SKILL.md、.githooks/pre-push、.github/workflows/README.md、.pre-commit-config.yaml、AGENTS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/遗留总账.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent-guardrails/merge-patch.md、docs/agent-guardrails/README.md、docs/agent/gates.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、HANDOVER.md、pitfalls.md、pytest.ini、README.md、scripts/agent_validate.py、scripts/check_pitfalls_split.py、scripts/check_script_coverage.py、scripts/gen_tools_inventory.py、scripts/install_hooks.sh、scripts/mutation_lab.py、scripts/output/_cascade_files_W1399.txt、scripts/output/_cascade_files_W1400.txt、scripts/output/_cascade_files_W1401.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1402_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/INDEX.md、scripts/output/mutation-specs.json、scripts/output/README.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/tracked_files.py、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、STRUCTURE.md、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_hook_wiring.py、tests/unit/test_mutation_specs.py、tests/unit/test_pitfalls_split.py、tests/unit/test_tracked_files.py、scripts/output/_cascade_files_W1402.txt
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -923,7 +927,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1465），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1466），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

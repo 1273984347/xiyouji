@@ -195,7 +195,7 @@ def scan_index_text_pointers(root: str | None = None) -> tuple[int, list[str]]:
     base = root or ROOT
     entries = index_entries(base)
     if not entries:
-        proc = subprocess.run(["git", "-C", base, "ls-files"], capture_output=True, check=False)
+        proc = subprocess.run(["git", "-c", "core.quotePath=false", "-C", base, "ls-files"], capture_output=True, check=False)
         if proc.returncode != 0:
             raise RuntimeError("git 不可用（ls-files rc=%d）" % proc.returncode)
     text_entries = [(oid, path) for oid, path in entries if is_text_path(path)]

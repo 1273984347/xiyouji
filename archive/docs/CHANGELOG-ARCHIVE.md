@@ -25,6 +25,17 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1402（2026-12-03）：降级路径坑位补录批
+
+**本批要点**（W1402 降级路径坑位补录批）：
+
+> **来源**：W1401 实测暴露「docstring 承诺的降级路径从未实现」——`tracked_files` 在 git 取数失败时静默返回空集，导致工具清单写出「共 0 件」、160 个用例连坐；用户令「下批补成 E-328，文档降级路径也一起进坑表」。范围限于坑表补录，不改工具行为。
+> - **E-328（流程域）**：文档 / docstring 里承诺的降级路径**必须与实现同测**——只写不测等于没有；实跑会退化成**静默归零**（空集既骗过人又骗过门禁）。纪律四条：① 降级路径要有 monkeypatch 触发失败面的用例，断言降级后的取值形态（不只测正常路径）；② 降级产物必须**可区分**（非空 / 带标记 / 抛错三选一），空集永不作默认；③ 生成器对「取数与磁盘规模严重不符」要 fail-closed；④ 出现「大批用例同时失败、单跑全绿」先查共享取数面是否瞬时返空，别归因环境抖动。
+> - **同族排查（轻量）**：扫 `scripts/*.py` 的「回退 / 降级 / fallback」承诺——`agent_start`（W1104 四类显式告警）、`check_action_refs`（CI 模式降级 WARN）、`batch_closeout --resume-from`（未知步名拒绝降级成全跑）均为**承诺与实现同源**；唯一失配项即 W1401 已修。
+> - **计数**：坑位 433→**434**（流程 228→229），stats 标记面跟随；`check_pitfalls_split` C1–C7 全 PASS（C4 本体 289 / 反查表 289·零遗漏零多余零重复）。
+> - **状态**：已落地（认领登记 W1402·待提交）。
+> - **文件**：.agent/skills/puti-shouye/SKILL.md、.githooks/pre-push、.github/workflows/README.md、.pre-commit-config.yaml、AGENTS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/遗留总账.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent-guardrails/merge-patch.md、docs/agent-guardrails/README.md、docs/agent/gates.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、HANDOVER.md、pitfalls.md、pytest.ini、README.md、scripts/agent_validate.py、scripts/check_pitfalls_split.py、scripts/check_script_coverage.py、scripts/gen_tools_inventory.py、scripts/install_hooks.sh、scripts/mutation_lab.py、scripts/output/_cascade_files_W1399.txt、scripts/output/_cascade_files_W1400.txt、scripts/output/_cascade_files_W1401.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1402_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/INDEX.md、scripts/output/mutation-specs.json、scripts/output/README.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/tracked_files.py、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、STRUCTURE.md、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_hook_wiring.py、tests/unit/test_mutation_specs.py、tests/unit/test_pitfalls_split.py、tests/unit/test_tracked_files.py、scripts/output/_cascade_files_W1402.txt
+
 ### W1401（2026-12-03）：推送链路坑位补录批
 
 **本批要点**（W1401 推送链路坑位补录批）：

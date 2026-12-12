@@ -1515,7 +1515,7 @@ def _hint_scripts():
     try:
         import subprocess as _sp
 
-        _r = _sp.run(["git", "ls-files", "scripts/_*"], capture_output=True, text=True,
+        _r = _sp.run(["git", "-c", "core.quotePath=false", "ls-files", "scripts/_*"], capture_output=True, text=True,
                      encoding="utf-8", errors="replace", cwd=ROOT)
         _tracked = len([x for x in _r.stdout.splitlines() if "/" not in x.replace("scripts/", "", 1)])
         _on_disk = len([f for f in os.listdir(os.path.join(ROOT, "scripts"))

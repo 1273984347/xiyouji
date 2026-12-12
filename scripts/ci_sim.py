@@ -156,9 +156,9 @@ def _assert_clean_worktree(wt: str) -> tuple[int, str]:
     # 并上未跟踪文件（git diff 不覆盖 untracked ⇒ 否则 CI 步骤新建的产物会漏检）。
     # W1408：未跟踪面**排除宿主/工具运行态目录**（顶层点号目录·删了下次会话即重建）——
     # 否则每次推送都被「宿主会话目录存在」判红（实证：W1408 推送首轮被此项拦下）。
-    d = subprocess.run(["git", "-C", wt, "diff", "--name-only"],
+    d = subprocess.run(["git", "-c", "core.quotePath=false", "-C", wt, "diff", "--name-only"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
-    u = subprocess.run(["git", "-C", wt, "ls-files", "--others", "--exclude-standard"],
+    u = subprocess.run(["git", "-c", "core.quotePath=false", "-C", wt, "ls-files", "--others", "--exclude-standard"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     untracked = [ln for ln in (u.stdout or "").splitlines()
                  if ln.strip() and not _gc.is_host_state_path(ln.strip())]
