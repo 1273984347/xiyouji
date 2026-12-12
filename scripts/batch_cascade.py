@@ -101,6 +101,33 @@ def _paren_issues(spec):
     return out
 
 
+def _file_token_issues(spec):
+    """「文件」行 token 必须是实存路径（W1465·W1462/W1464 二犯根治）。纯函数·可单测。
+
+    病根：写同目录短名（`flow-collab.md`）或花括号简写（`{a,b}.md`）⇒ 第 31 门禁 C4-f 按
+    token 逐个查提交树 ⇒ 查不到 ⇒ FAIL「手工件漏 add 族」且**指错方向**（真因是 token
+    不是合法路径，不是没 add；照字面 git add 会白跑）。此处 spec 阶段当场红。
+    """
+    body = str(spec.get("changelog_body", ""))
+    m = re.search(r"\*\*文件\*\*：(.+)", body)
+    if not m:
+        return []
+    bad = []
+    for tok in re.split(r"[、，,]", m.group(1)):
+        tok = tok.strip().strip("`").strip("。").strip()
+        if not tok or tok.startswith("另") or tok.endswith("等"):
+            continue  # 「另…」「…等」是收尾语而非路径
+        if not os.path.exists(os.path.join(ROOT, tok)):
+            bad.append(tok)
+    if not bad:
+        return []
+    return [
+        "spec.changelog_body「文件」行有 %d 个 token 不是实存路径：%s"
+        "（禁同目录省略前缀 / 禁花括号简写 `{a,b}.md` —— W1462/W1464 实证二犯）"
+        % (len(bad), bad[:3])
+    ]
+
+
 def precheck(spec):
     """spec 预校验（W667/S-01）：字段级分隔符黑名单 + title 领衔断言——在 dry-run 断言之前拦截
     「能落盘但会破坏下一批锚点正则」的 spec（W664 实证：W663 desc 含「·」致 README/项目说明锚点失配）。
@@ -127,6 +154,7 @@ def precheck(spec):
     if "**文件**：" not in str(spec.get("changelog_body", "")):
         issues.append("spec.changelog_body 缺「**文件**」行（四件套必填·W723 起第 31 门禁 C4-f 据其对账手工件入库·"
                       "路径须写 repo 相对路径·见 pitfalls git 类）")
+    issues.extend(_file_token_issues(spec))
     # W964 定形契约：脚注条目头必须是「阿拉伯日期（W###）」——中文数字日期形态对滚动切分器
     # 不可见（实证 52 条二〇二六形态条目黏成 67.1KB 巨段使「保留 5 条」契约名存实亡·AGENTS.md
     # 被撑到 110KB）；条目是索引不是摘要，长度一并封顶。

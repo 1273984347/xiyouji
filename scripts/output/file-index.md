@@ -1,3 +1,15 @@
+## W1465 spec 文件行 token 实存校验（2026-12-13）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1465 | 认领行 W1465 |
+| scripts/（1 件） | W1465 | precheck 加「文件」行 token 实存校验（只增检测·回扫历史不回改） |
+| scripts/output/（1 件） | W1465 | 本批 spec |
+| tests/unit/（1 件） | W1465 | 4 例（现役 spec 通过 / 短名红 / 花括号红 / 收尾语不误报） |
+| TODOS.md | W1465 | 在途登记 |
+| HANDOVER.md | W1465 | 当前在途 |
+| CHANGELOG.md | W1465 | 本批变更记录 |
+
 ## W1464 C 类 27 条重合项回填形态字段（2026-12-13）
 
 | 文件 | W | 说明 |
@@ -1097,32 +1109,5 @@
 | pytest.ini | W1402 | 本批 touched |
 | README.md | W1402 | 本批 touched |
 | STRUCTURE.md | W1402 | 本批 touched |
-
-## W1401 推送链路坑位补录批（2026-12-03）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .agent/skills/（1 件） | W1401 | 本批 touched |
-| .githooks/（1 件） | W1401 | 本批 touched |
-| .github/workflows/（1 件） | W1401 | 本批 touched |
-| archive/docs/（6 件） | W1401 | 本批 touched |
-| docs/00-导读/（3 件） | W1401 | 本批 touched |
-| docs/11-方案报告/（1 件） | W1401 | 本批 touched |
-| docs/agent/（8 件） | W1401 | 本批 touched |
-| docs/agent-guardrails/（2 件） | W1401 | 本批 touched |
-| scripts/（5 件） | W1401 | 本批 touched |
-| scripts/output/（17 件） | W1401 | 本批 touched |
-| site/（4 件） | W1401 | 本批 touched |
-| site/data/（3 件） | W1401 | 本批 touched |
-| tests/unit/（5 件） | W1401 | 本批 touched |
-| .pre-commit-config.yaml | W1401 | 本批 touched |
-| AGENTS.md | W1401 | 本批 touched |
-| CHANGELOG.md | W1401 | 本批 touched |
-| CITATION.cff | W1401 | 本批 touched |
-| HANDOVER.md | W1401 | 本批 touched |
-| pitfalls.md | W1401 | 本批 touched |
-| pytest.ini | W1401 | 本批 touched |
-| README.md | W1401 | 本批 touched |
-| STRUCTURE.md | W1401 | 本批 touched |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

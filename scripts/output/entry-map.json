@@ -441,7 +441,8 @@
     "tests/unit/test_w1127_closeout_tools.py",
     "tests/unit/test_w1314_handover_audit.py",
     "tests/unit/test_w1391_tool_batch.py",
-    "tests/unit/test_w1455_mechanism_guards.py"
+    "tests/unit/test_w1455_mechanism_guards.py",
+    "tests/unit/test_w1465_spec_file_tokens.py"
    ],
    "weak_refs": [
     "backfill_changelog.py",
@@ -3980,7 +3981,6 @@
     "check_stat_events.py"
    ],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/agent/gates.md"
    ]
   },

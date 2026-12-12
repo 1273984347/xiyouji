@@ -1397,3 +1397,5 @@
 | W1403 | 收官链补位机械化：chain_sync.py（级联清单补登记 + 链后产物补暂存 + 越界脏件 fail-closed） | 4282fa5ec | W1403 | **已收官**（4282fa5ec·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | scripts/README.md · docs/10-方法论沉淀/批次交付流水线.md | 本会话（W1403） | scripts/chain_sync.py · tests/unit/test_chain_sync.py · scripts/README.md · docs/10-方法论沉淀/批次交付流水线.md |
 - 2026-12-13（修剪迁入 1 行·W1404-W1404·号序切分）
 | W1404 | 补位接链与脚注订正：batch_closeout 新增 sync 步（chain_sync 进链·gate 前）+ AGENTS W1403 脚注计数订正 | 18854674a | W1404 | **已收官**（18854674a·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | scripts/batch_closeout.py · AGENTS.md | 本会话（W1404） | scripts/batch_closeout.py · tests/unit/test_w1102_batch_closeout.py · AGENTS.md · docs/10-方法论沉淀/批次交付流水线.md |
+- 2026-12-13（修剪迁入 1 行·W1405-W1405·号序切分）
+| W1405 | 计划方案探针口径根修：缺口表滤 N/A（C12 虚增 103 次成因）+ 配对表硬编码改动态 derive_pairs + 汇总块 | 391259f17 | W1405 | **已收官**（391259f17·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | scripts/plan_template_review.py · CHANGELOG.md · HANDOVER.md | 本会话（W1405） | scripts/plan_template_review.py · scripts/output/_w1405_spec.json · CHANGELOG.md · HANDOVER.md · archive/docs/CHANGELOG-ARCHIVE.md |
