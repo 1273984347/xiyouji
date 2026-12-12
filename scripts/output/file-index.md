@@ -1,3 +1,30 @@
+## W1463 C 类去重与落地：30 条 → 27 重合 / 1 判据化 / 2 不做（2026-12-13）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .agent/skills/（1 件） | W1463 | 链内产物自动登记（W1448） |
+| .github/workflows/（1 件） | W1463 | 链内产物自动登记（W1448） |
+| archive/docs/（6 件） | W1463 | 链内产物自动登记（W1448） |
+| docs/（1 件） | W1463 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1463 | 认领行 W1463 |
+| docs/11-方案报告/（5 件） | W1463 | 30 条去重表 + 1 条落地 + 2 条不做理由 |
+| docs/agent/（7 件） | W1463 | 新增 1 条：文件行 token 必须是可查路径（W1462 教训） |
+| scripts/（1 件） | W1463 | 链内产物自动登记（W1448） |
+| scripts/output/（18 件） | W1463 | 本批 spec |
+| site/（4 件） | W1463 | 链内产物自动登记（W1448） |
+| site/data/（3 件） | W1463 | 链内产物自动登记（W1448） |
+| tests/e2e/（1 件） | W1463 | 链内产物自动登记（W1448） |
+| tests/unit/（3 件） | W1463 | 3 例（全仓隐式属性扫描 / 检测器负样本 / AST 兜底） |
+| TODOS.md | W1463 | 在途登记 |
+| HANDOVER.md | W1463 | 当前在途 |
+| CHANGELOG.md | W1463 | 本批变更记录 |
+| AGENTS.md | W1463 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1463 | 链内产物自动登记（W1448） |
+| README.md | W1463 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1463 | 链内产物自动登记（W1448） |
+| pitfalls.md | W1463 | 链内产物自动登记（W1448） |
+| pytest.ini | W1463 | 链内产物自动登记（W1448） |
+
 ## W1462 形态字段回填：8 处锚点与降级写进坑表（2026-12-12）
 
 | 文件 | W | 说明 |
@@ -1099,25 +1126,5 @@
 | pytest.ini | W1400 | 本批 touched |
 | README.md | W1400 | 本批 touched |
 | STRUCTURE.md | W1400 | 本批 touched |
-
-## W1399 CI 观测面坑位补录批（2026-12-03）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .agent/skills/（1 件） | W1399 | 本批 touched |
-| archive/docs/（5 件） | W1399 | 本批 touched |
-| docs/00-导读/（2 件） | W1399 | 本批 touched |
-| docs/11-方案报告/（1 件） | W1399 | 本批 touched |
-| docs/agent/（7 件） | W1399 | 本批 touched |
-| scripts/output/（12 件） | W1399 | 本批 touched |
-| tests/unit/（2 件） | W1399 | 本批 touched |
-| AGENTS.md | W1399 | 本批 touched |
-| CHANGELOG.md | W1399 | 本批 touched |
-| CITATION.cff | W1399 | 本批 touched |
-| HANDOVER.md | W1399 | 本批 touched |
-| README.md | W1399 | 本批 touched |
-| STRUCTURE.md | W1399 | 本批 touched |
-| pitfalls.md | W1399 | 本批 touched |
-| pytest.ini | W1399 | 本批 touched |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

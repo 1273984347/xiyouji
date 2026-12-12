@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（196）
+## 文件（197）
 
 ### Python 脚本
 
@@ -210,6 +210,7 @@
 - `test_w1460_a_class_backfill.py`
 - `test_w1461_pitfall_backfill.py`
 - `test_w1462_forms_backfilled.py`
+- `test_w1463_c_class_dedup.py`
 
 ---
 

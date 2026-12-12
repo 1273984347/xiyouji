@@ -2366,7 +2366,8 @@
    "make": [],
    "tests": [
     "tests/unit/test_check_plan_template.py",
-    "tests/unit/test_plan_template_read_disk.py"
+    "tests/unit/test_plan_template_read_disk.py",
+    "tests/unit/test_w1463_c_class_dedup.py"
    ],
    "weak_refs": [
     "check_script_coverage.py",
@@ -4119,7 +4120,9 @@
    "weak_refs": [
     "batch_closeout.py"
    ],
-   "docs": []
+   "docs": [
+    "docs/agent/pitfalls-topics/cascade-changelog.md"
+   ]
   },
   {
    "script": "scripts/release.py",

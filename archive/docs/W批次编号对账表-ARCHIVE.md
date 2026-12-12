@@ -1393,3 +1393,5 @@
 | W1401 | 推送链路坑位补录：E-326（代理隧道 / LFS 锁校验双坑）+ E-327（触发器载体错位）+ 台账 token 订正 | df90233eb | W1401 | **已收官**（df90233eb·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | pitfalls.md · docs/agent/pitfalls-topics/git-concurrency.md · docs/agent/pitfalls-topics/flow-collab.md · docs/00-导读/W批次编号对账表.md | 本会话（W1401） | pitfalls.md · docs/agent/pitfalls-topics/git-concurrency.md · docs/agent/pitfalls-topics/flow-collab.md |
 - 2026-12-12（修剪迁入 1 行·W1402-W1402·号序切分）
 | W1402 | 降级路径坑位补录：E-328（文档降级承诺须与实现同测·静默归零）+ 同族承诺一致性排查 | ddda03d63 | W1402 | **已收官**（ddda03d63·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | pitfalls.md · docs/agent/pitfalls-topics/flow-collab.md | 本会话（W1402） | pitfalls.md · docs/agent/pitfalls-topics/flow-collab.md |
+- 2026-12-13（修剪迁入 1 行·W1403-W1403·号序切分）
+| W1403 | 收官链补位机械化：chain_sync.py（级联清单补登记 + 链后产物补暂存 + 越界脏件 fail-closed） | 4282fa5ec | W1403 | **已收官**（4282fa5ec·git 反填·共 1 笔） | ROGSTRIX@xiyouji-9b5369 | scripts/README.md · docs/10-方法论沉淀/批次交付流水线.md | 本会话（W1403） | scripts/chain_sync.py · tests/unit/test_chain_sync.py · scripts/README.md · docs/10-方法论沉淀/批次交付流水线.md |

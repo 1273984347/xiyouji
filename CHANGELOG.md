@@ -1,3 +1,21 @@
+### W1463（2026-12-13）：C 类去重与落地：30 条 → 27 重合 / 1 判据化 / 2 不做
+
+**本批要点**（W1463 C 类去重与落地）：
+
+> **来源**：用户 2026-12-13 指令「接着 W1463，跑 C 类去重和落地；把 W1462 的坑表补进 W1463」。
+> - **去重结论：30 条 → 27 重合 / 1 落地 / 2 不做**。放宽扫描出的 30 条候选里，**27 条是同一坑的第二种表述**，判据早已由 W1449–W1457 落地。其中两条我原判为「真新增」，查证后发现现役判据一直在：
+>   - 「新增门禁脚本必须同批接线」→ **第 42 槽 `check_script_coverage.py`**（W751 挂载·四面引用〔测试/门禁/CI/编排〕任一即算被保护·存量走基线·只拦新增漂移）。
+>   - 「脚本三档归位（W1002 定式）」→ 同门禁的第 42 门禁 C4（历史批 `_w*.py|js` 仍在 `scripts/` 根即判红）。
+> - **1 条落地：E-34 隐式 stdlib 属性依赖**（`tests/unit/test_w1463_c_class_dedup.py` 3 例）。病根：`R.io.open(...)`（`R` = `import x as R`）借道对方模块**恰好** `import io` 的属性，对方删掉那个 import 就 `AttributeError`，而错误在**新增调用点**时引爆。判据：静态扫 `X.<stdlib>.<attr>`，且 X 是同名 import 别名、且 X≠中间段。**首版误报 5 处**——`datetime.datetime.now()` 这类同名嵌套是合法写法；收窄后归零（负样本自测：借道报红 / 同名嵌套放行 / 正则对象属性放行）。
+> - **2 条不做（附理由）**：① `batch_cascade` CRLF 翻倍行尾——**触发面已消失**（`.gitattributes` 全仓 `eol=lf`，W1457 实测索引侧 CRLF=0），构造夹具成本高于收益且判据会永久空跑；② `if` 块 `return` 提到函数体级致死代码——**形态无法静态可靠判定**（`if cond: return X` + 同级 `return Y` 多数是正确默认分支），静态扫必大量误报。
+> - **W1462 教训入坑表**（cascade-changelog 30→31 条 ⇒ 坑表总数 434→435 条坑）：`changelog_body` 的「文件」行写同目录短名（`css-visual.md、flow-collab.md、git-concurrency.md`）⇒ 第 31 门禁 C4-f 按 token 逐个查提交树 ⇒ 短名查不到 ⇒ FAIL「手工件漏 add 族」**指错方向**（真因是 token 不是合法路径，不是没 add）。形态字段写明「C4-f 的输入是**路径 token 集合**而非人读段落」。
+> - **本批结论**：C 类真新增率 **3%（1/30）**。C 类的主要价值不是「再写判据」而是「**回填锚点**」——那 27 条与 A 类的「无锚点自述」同病，判据在、条目没写位置。
+> - **又一次「按标题写判据必返工」**：E-34 首版把 `datetime.datetime.now()` 判成隐式依赖。这是该模式第五次实证（前四：E-82 / SCRIPT_RE / goatcounter / 验证栏证据）。
+> - **验证**：`pytest tests/unit/test_w1463_c_class_dedup.py` **3 passed**。
+> - **改动分级**：1 条新判据 + 1 条坑表新增 + 去重报告；无判据强度削弱。
+> - **文件**：tests/unit/test_w1463_c_class_dedup.py、docs/agent/pitfalls-topics/cascade-changelog.md、docs/11-方案报告/治理与核查/w1463-C类去重与落地.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1463_cascade_files.txt
+
+
 ### W1462（2026-12-12）：形态字段回填：8 处锚点与降级写进坑表
 
 **本批要点**（W1462·W1458 任务 2 收尾）：
@@ -895,18 +913,6 @@
 > - **状态**：已落地（认领登记 W1400·待提交）。
 > - **文件**：.agent/skills/puti-shouye/SKILL.md、.githooks/pre-push、.github/workflows/README.md、.pre-commit-config.yaml、AGENTS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/遗留总账.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent-guardrails/merge-patch.md、docs/agent-guardrails/README.md、docs/agent/gates.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、HANDOVER.md、pitfalls.md、pytest.ini、README.md、scripts/agent_validate.py、scripts/check_pitfalls_split.py、scripts/check_script_coverage.py、scripts/install_hooks.sh、scripts/mutation_lab.py、scripts/output/_cascade_files_W1399.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1399_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/INDEX.md、scripts/output/mutation-specs.json、scripts/output/README.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、STRUCTURE.md、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_hook_wiring.py、tests/unit/test_mutation_specs.py、tests/unit/test_pitfalls_split.py、scripts/output/_w1400_spec.json、scripts/output/_cascade_files_W1400.txt
 
-### W1399（2026-12-03）：CI 观测面坑位补录批
-
-**本批要点**（W1399 CI 观测面坑位补录批）：
-
-> **来源**：W1397 / W1398 推送后复核 CI 时暴露两处观测面失真，用户令「把这条坑补进 pitfalls.md；查下 Delivery Gate 耗时涨了多少，逐批看有没有累积」。范围限定坑表补录与取证结论入库，不改门禁 / 脚本 / CI 语义。
-> - **补录**：坑表新增 `E-325`（流程 / 协作 / 取证主题）——① `gh run list --commit` 与 `actions/runs?head_sha` 的索引延迟会伪装成「CI 未触发」（实测约 50 分钟返回空而 check-runs 已 30 项全绿）⇒ 复核以 `commits/<sha>/check-runs` 为准，run 记录由 check-run 的 `details_url` 反查；② job 聚合时长会把依赖安装波动读成判据变慢，归因必须下钻 step 级。
-> - **取证（Delivery Gate 近 19 批实算）**：成功批 11m01s–16m17s、中位 14m53s；W1397 11m01s 处下限、W1398 15m05s 处中位 ⇒ **无逐批累积**。W1398 的 +4m04s 全在 deps install 步（35s→3m55s），SVG 探针 6m57s→7m25s，`Run verify_delivery.py` 本体 2m35s→2m36s。
-> - **计数**：坑位 430→431（流程主题 226→227），stats 标记面 23 处跟随；`check_pitfalls_split.py` C1–C7 全 PASS（C4 本体 286 条 / 反查表零遗漏零多余）。
-> - **连带**：`scripts/output/mutation-specs.json` 的 MUT-014 把坑位计数字面量（430）钉进 find 片段，计数一变更即 `find_not_matched` ⇒ 本批同步为 431/430；该规格每增一条坑位即需同步一次，属已知维护税（自校准改造列入候选，未在本批动）。
-> - **状态**：已落地（认领登记 W1399·待提交）。
-> - **文件**：.agent/skills/puti-shouye/SKILL.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、pitfalls.md、pytest.ini、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1399.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1399_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、tests/unit/INDEX.md、tests/unit/README.md、.github/workflows/README.md、archive/docs/workflows-readme-history.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、scripts/mutation_lab.py
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -914,7 +920,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1462），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1463），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

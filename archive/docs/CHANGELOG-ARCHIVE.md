@@ -25,6 +25,18 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1399（2026-12-03）：CI 观测面坑位补录批
+
+**本批要点**（W1399 CI 观测面坑位补录批）：
+
+> **来源**：W1397 / W1398 推送后复核 CI 时暴露两处观测面失真，用户令「把这条坑补进 pitfalls.md；查下 Delivery Gate 耗时涨了多少，逐批看有没有累积」。范围限定坑表补录与取证结论入库，不改门禁 / 脚本 / CI 语义。
+> - **补录**：坑表新增 `E-325`（流程 / 协作 / 取证主题）——① `gh run list --commit` 与 `actions/runs?head_sha` 的索引延迟会伪装成「CI 未触发」（实测约 50 分钟返回空而 check-runs 已 30 项全绿）⇒ 复核以 `commits/<sha>/check-runs` 为准，run 记录由 check-run 的 `details_url` 反查；② job 聚合时长会把依赖安装波动读成判据变慢，归因必须下钻 step 级。
+> - **取证（Delivery Gate 近 19 批实算）**：成功批 11m01s–16m17s、中位 14m53s；W1397 11m01s 处下限、W1398 15m05s 处中位 ⇒ **无逐批累积**。W1398 的 +4m04s 全在 deps install 步（35s→3m55s），SVG 探针 6m57s→7m25s，`Run verify_delivery.py` 本体 2m35s→2m36s。
+> - **计数**：坑位 430→431（流程主题 226→227），stats 标记面 23 处跟随；`check_pitfalls_split.py` C1–C7 全 PASS（C4 本体 286 条 / 反查表零遗漏零多余）。
+> - **连带**：`scripts/output/mutation-specs.json` 的 MUT-014 把坑位计数字面量（430）钉进 find 片段，计数一变更即 `find_not_matched` ⇒ 本批同步为 431/430；该规格每增一条坑位即需同步一次，属已知维护税（自校准改造列入候选，未在本批动）。
+> - **状态**：已落地（认领登记 W1399·待提交）。
+> - **文件**：.agent/skills/puti-shouye/SKILL.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、README.md、STRUCTURE.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/W批次编号对账表-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/file-index-ARCHIVE.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/项目说明.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、pitfalls.md、pytest.ini、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/_cascade_files_W1399.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1399_spec.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/mutation-specs.json、scripts/output/_w1266_allrender.json、scripts/output/chart-legend-render-audit.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/tools-inventory.md、tests/unit/INDEX.md、tests/unit/README.md、.github/workflows/README.md、archive/docs/workflows-readme-history.md、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、scripts/mutation_lab.py
+
 ### W1398（2026-12-03）：Validation Harness phase-2 a11y 单门禁接入批
 
 **本批要点**（W1398 Validation Harness phase-2 a11y 单门禁接入批）：

@@ -136,7 +136,12 @@ def test_changelog_numbers_are_measured_this_batch():
         pytest.skip("stats.json / CHANGELOG 缺失")
     stats = _json.loads(stats_p.read_text(encoding="utf-8"))
     text = cl.read_text(encoding="utf-8")
-    head = text[:text.find("\n## ", 1)] if "\n## " in text[1:] else text[:4000]
+    # **W1463 修正**：原写法取「第一个 `## ` 之前」，但 CHANGELOG 的段标题是 `### W####（…）`，
+    # `## ` 到 10 万字符外才出现 ⇒ head 把多个历史段包了进来 ⇒ 匹配到历史值 434（当时正确）
+    # 而 stats 已 435（本批加了一条坑表条目）⇒ 自己写的判据判自己红。
+    # 改为只取**第一个 `### ` 段**（现役段）。
+    _m = re.search(r"^### W\d+.*?(?=^### |\Z)", text, re.M | re.S)
+    head = _m.group(0) if _m else text[:4000]
     # 现役段若写了 pitfalls 总数，必须等于 stats
     pt_raw = stats.get("pitfalls_total")
     pt = pt_raw.get("value") if isinstance(pt_raw, dict) else pt_raw

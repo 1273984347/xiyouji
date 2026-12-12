@@ -3,9 +3,9 @@
 > **📖 阅读契约**：查表型——级联 / CHANGELOG类踩坑排查时按本表查；每条含根因、判据与可执行纪律（纪律块留本层，叙事全文在归档层）。
 > **何时读**：跑级联（batch_cascade）或写 CHANGELOG 版段时（锚点失配、段倒序、版段格式）
 > **叙事全文**：`archive/docs/pitfalls-detail-ARCHIVE.md` 的 `#### E-NN` 段（只追加不修改）。
-> **同族**：总 434<!--stats:pitfalls_total--> 条 · CSS 91<!--stats:pitfalls_css--> / JS 14<!--stats:pitfalls_js--> / git 42<!--stats:pitfalls_git--> / 级联 30<!--stats:pitfalls_cascade--> / 数据 28<!--stats:pitfalls_data--> / 流程 229<!--stats:pitfalls_flow-->
+> **同族**：总 435<!--stats:pitfalls_total--> 条 · CSS 91<!--stats:pitfalls_css--> / JS 14<!--stats:pitfalls_js--> / git 42<!--stats:pitfalls_git--> / 级联 31<!--stats:pitfalls_cascade--> / 数据 28<!--stats:pitfalls_data--> / 流程 229<!--stats:pitfalls_flow-->
 
-### 级联 / CHANGELOG（30<!--stats:pitfalls_cascade--> 条）
+### 级联 / CHANGELOG（31<!--stats:pitfalls_cascade--> 条）
 
 - **spec 的 desc / head_sentence 字符集受限：含「；」「）」会让版本面推进器 fail-closed（一个字符停掉整条收官链）**（W1118 实证·E-150·跨项目通用）：版本面/级联工具用正则把批次描述写进文档标题行（如「## 一、当前进度（W1115 <desc>；详见 CHANGELOG.md）」）。⇒ 要点与纪律详见归档 E-150
 - **「声称幂等的工具」必须对全部目标面做二次推进自证——有一个面的正则要求匹配旧值就会在第二次跑时 fail-closed**（W1118 实证·E-151·跨项目通用）：工具 `version_surface`（跨文件版本面字面量推进器）自述「幂等·已是目标态则零变化」，其自证方式是「跑两次」。⇒ 要点与纪律详见归档 E-151
@@ -49,3 +49,4 @@
 - **幂等 upsert 按「行」定位 ⇒ 多行块被当成多块⇒替换只覆盖首行⇒其余行逐次累积成重复段**（W1308 实证·E-318·跨项目通用）：spec 的块内容若为多行（如 milestone_block 两行），写入侧用行正则定位本批块 ⇒ 每行都被当成独立块 ⇒ 替换区间只覆盖首行 ⇒ 第二行永久残留 ⇒ 每跑一次链多一份 ⇒ 实测同一批的 2 行里程碑累积成 6 行 ⇒ 第 31 门禁 C8「同段重复」判红。⇒ 纪律：① 定位层**分界时跳过与前一块同批号的 head**（视为同一块的续行）⇒ 区间覆盖整个多行块；② 写入层 spec 块内容**尽量单行**（多行块会被各类「按行计数」的判据当成多块 ⇒ 体积窗与重复判据同时受害）。
 
 - **窗口类补滚的触发面必须覆盖「内容变更（replaced）」路径·且须循环到达标——一次只滚一块等于没滚**（W1308 实证·E-319·跨项目通用）：里程碑滚动工具内部早有「窗口超限 ⇒ 继续补滚」守卫，但**调用点只在「本批块 inserted」路径触发** ⇒ 「replaced」（spec 内容变更·同批号替换）路径永不动 ⇒ 块数只增不减（实测累积到 11 块 ⇒ C7 体积窗判红）；且每次只淘汰 1 块 ⇒ 即使触发也解不了超限。⇒ 纪律：① 触发条件用**状态集合**（inserted / replaced / moved）而非单一状态；② 滚动量须**循环到达标**（内部守卫「已达标 ⇒ 零变化」使循环自然收敛）；③ 循环前须检查「无盈可滚」（窗口不足 2 块时停·否则会滚到断言失败）。
+- **CHANGELOG「文件」行的每个 token 必须是可查路径——同目录省略前缀会让 C4-f 的提交树对账失明**（W1462 实证）：spec 的 `changelog_body` 里把同目录三个文件写成 `css-visual.md、flow-collab.md、git-concurrency.md`（为排版简洁省略前缀）⇒ 第 31 门禁 C4-f 按 token 逐个查提交树 ⇒ 短名查不到 ⇒ FAIL「手工件漏 add 族」。**指错方向**：真因是 token 不是合法路径，不是文件没 add（`git diff --cached` 明明有）；照字面去 `git add` 会白跑一轮。修法：spec 写全路径 + `py -3 scripts/rebuild_section.py --batch <W> --spec <spec> --apply` 重建段。⇒ **形态**：C4-f 的输入是**路径 token 集合**而非「人读的段落」——任何缩写（同目录省略、`./` 前缀、反斜杠）都会让判据失明或误判；W1462 实测。
