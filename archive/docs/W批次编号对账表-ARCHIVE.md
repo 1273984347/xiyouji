@@ -1401,3 +1401,5 @@
 | W1405 | 计划方案探针口径根修：缺口表滤 N/A（C12 虚增 103 次成因）+ 配对表硬编码改动态 derive_pairs + 汇总块 | 391259f17 | W1405 | **已收官**（391259f17·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | scripts/plan_template_review.py · CHANGELOG.md · HANDOVER.md | 本会话（W1405） | scripts/plan_template_review.py · scripts/output/_w1405_spec.json · CHANGELOG.md · HANDOVER.md · archive/docs/CHANGELOG-ARCHIVE.md |
 - 2026-12-13（修剪迁入 1 行·W1406-W1406·号序切分）
 | W1406 | 归档工具与第 74 槽段数窗同源：archive_segments 默认档改双窗（段数+字节），消除手工 --keep 绕过 | 9f077e3cd | W1406 | **已收官**（9f077e3cd·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1406） | scripts/archive_segments.py · scripts/check_doc_size_budget.py · scripts/utils/gate_common.py · tests/unit/test_archive_segments_migration_plan.py · scripts/README.md · docs/00-导读/文档规范.md |
+- 2026-12-13（修剪迁入 1 行·W1407-W1407·号序切分）
+| W1407 | 计划方案存量债清偿：判据等价形式补全 + 缺失结构件补写（目录/摘要/附录/自评章） | 4455d36b2 | W1407 | **已收官**（4455d36b2·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1407） | — |

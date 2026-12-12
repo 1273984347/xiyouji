@@ -25,6 +25,18 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1403（2026-12-03）：收官链补位机械化批
+
+**本批要点**（W1403 收官链补位机械化批）：
+
+> **来源**：W1400–W1402 三批连续在同一处红——`batch_closeout` 的 `add` 步排在 `refresh/stats/versions/refreshartifacts` 之前，链后产物（朱砂缓存 / rss / tools-inventory / SVG 探针报告）与级联清单 `_cascade_files_W####.txt` 必然「已登记但未暂存」，每次都要人工补 row、补 CHANGELOG 文件行、再 `git add`。用户令「两件手工的事先机械化，先出个自动化脚本」。
+> - **新工具** `scripts/chain_sync.py`：① **补登记**——级联清单存在而 spec.file_index_rows / CHANGELOG 文件行缺它即补（幂等）；② **补暂存**——spec 已登记且确实脏的件 `git add`；③ **越界 fail-closed**——脏了但不在登记面内的件一律列出并退出 1（禁自动 add，真·代提风险必须让人看见）。`--apply` 才落盘/暂存，缺省干跑。
+> - **接线**：`scripts/README.md` 场景速查加行；`批次交付流水线` 第 6 步补「链后产物补位」条（含三批实证与调用式）。
+> - **判据**：`tests/unit/test_chain_sync.py` 6 passed（清单缺口识别 / 补 row 与文件行 / 幂等 / 稳定件与越界件分流 / spec 自身不算越界 / 无清单不误报）；`ruff check scripts/` 全绿；`verify --scope full` 核心全绿；`pytest tests` 二千一百四十一 passed（4 skipped）。
+> - **连带根修（mutation 副本同步）**：变异台副本基线是 HEAD，而本批新增件已 `git add` ⇒ 副本缺该件、登记型文档（INDEX/README）却被同步成「含该行」的现势版 ⇒ 负对照 MUT-020 报「清单有·树无」误判红。修：`_sync_untracked_from_main` 同步面扩为 `ls-files --others` ∪ `diff --cached --diff-filter=A`；二分实证 [MUT-013+MUT-020] 复现、修后 38/38 全过。
+> - **状态**：已落地（认领登记 W1403·待提交）。
+> - **文件**：.agent/skills/puti-shouye/SKILL.md、.githooks/pre-push、.github/workflows/README.md、.pre-commit-config.yaml、AGENTS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/遗留总账.md、docs/00-导读/项目说明.md、docs/10-方法论沉淀/批次交付流水线.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent-guardrails/merge-patch.md、docs/agent-guardrails/README.md、docs/agent/gates.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、HANDOVER.md、pitfalls.md、pytest.ini、README.md、scripts/agent_validate.py、scripts/chain_sync.py、scripts/check_pitfalls_split.py、scripts/check_script_coverage.py、scripts/gen_tools_inventory.py、scripts/install_hooks.sh、scripts/mutation_lab.py、scripts/output/_cascade_files_W1399.txt、scripts/output/_cascade_files_W1400.txt、scripts/output/_cascade_files_W1401.txt、scripts/output/_cascade_files_W1402.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1403_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/INDEX.md、scripts/output/mutation-specs.json、scripts/output/README.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/README.md、scripts/tracked_files.py、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、STRUCTURE.md、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_chain_sync.py、tests/unit/test_hook_wiring.py、tests/unit/test_mutation_specs.py、tests/unit/test_pitfalls_split.py、tests/unit/test_tracked_files.py、scripts/ENTRY-MAP.md、scripts/INDEX.md
+
 ### W1402（2026-12-03）：降级路径坑位补录批
 
 **本批要点**（W1402 降级路径坑位补录批）：
