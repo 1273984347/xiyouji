@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07",
+ "updated_at": "2026-12-14",
  "reason": "品牌字面量守卫存量基线（W1421 立·W1427 改计数制）。判据＝某文件命中处数不得增加。",
  "scope": "仅禁改面历史文献；不含代码/配置/站点内容面",
  "review_period_days": 180,
@@ -21,9 +21,9 @@
    "note": "禁改面历史文献（CHANGELOG 历史段/archive/台账历史行/历史批 spec）"
   },
   {
-   "file": "docs/00-导读/W批次编号对账表.md",
+   "file": "archive/docs/W批次编号对账表-ARCHIVE.md",
    "count": 1,
-   "note": "禁改面历史文献（CHANGELOG 历史段/archive/台账历史行/历史批 spec）"
+   "note": "禁改面历史文献（**W1472 迁移**：W1412 台账历史行随修剪迁入 ARCHIVE·全仓总处数不变）"
   },
   {
    "file": "scripts/output/_w1412_spec.json",

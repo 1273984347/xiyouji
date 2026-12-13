@@ -51,7 +51,7 @@
 - `rag/`
 - `utils/`
 
-## 文件（264）
+## 文件（265）
 
 ### Markdown 文档
 
@@ -308,6 +308,7 @@
 - `check_screenshot_gates.js`
 - `check_vermilion_solid.js`
 - `debug_page.js`
+- `deploy_smoke.js`
 - `diagnose_overflow.js`
 - `extract_datasets.js`
 - `gen_compliance_migration.mjs`

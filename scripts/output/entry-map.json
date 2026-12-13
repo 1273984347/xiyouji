@@ -1,13 +1,13 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 253,
+ "total_scripts": 254,
  "by_category": {
   "gate": 77,
   "ci": 28,
   "hook": 0,
   "make": 12,
   "script": 62,
-  "test": 42,
+  "test": 43,
   "doc": 5,
   "none": 27
  },
@@ -2923,6 +2923,24 @@
     "check_script_coverage.py"
    ],
    "docs": []
+  },
+  {
+   "script": "scripts/deploy_smoke.js",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1472_deploy_smoke.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "HANDOVER.md",
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/agent/pitfalls-topics/data-trust.md"
+   ]
   },
   {
    "script": "scripts/detect_unwrapped_tables.py",

@@ -1411,3 +1411,5 @@
 | W1410 | 可视化数据门禁提并发：worker 默认 5→8 + CI 侧 verify 加 --profile 出段级耗时 | 40c16b31a | W1410 | **已收官**（40c16b31a·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1410） | scripts/check_chart_values.js · .github/workflows/ci.yml · tests/unit/test_w1410_chart_workers.py |
 - 2026-12-13（修剪迁入 1 行·W1411-W1411·号序切分）
 | W1411 | 续接可见性铁律：进行中/后续任务实时写入 TODOS 与 HANDOVER（第 22 槽 C8 + preflight 第 8 检） | e1dc2fe05 | W1411 | **已收官**（e1dc2fe05·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1411） | AGENTS.md · TODOS.md · HANDOVER.md · docs/agent/gates.md · docs/10-方法论沉淀/批次交付流水线.md · scripts/utils/gate_common.py · scripts/check_governance_docs.py · scripts/preflight_check.py |
+- 2026-12-14（修剪迁入 1 行·W1412-W1412·号序切分）
+| W1412 | 审计欠账复核与 MCP 真装：十项欠账复核全清偿确认 + fastmcp 钉版改 4.x 真挂载自测 + workbuddy 本地残留删除 | 5af5ba30d | W1412 | **已收官**（5af5ba30d·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1412） | mcp-server/pyproject.toml · mcp-server/xiyouji_mcp.py · mcp-server/README.md · TODOS.md · HANDOVER.md · CHANGELOG.md · docs/00-导读/W批次编号对账表.md · scripts/output/_w1412_spec.json |

@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1408（2026-12-04）：Security 品牌守卫复红根修批
+
+**本批要点**（W1408 Security 品牌守卫复红根修批）：
+
+> **来源**：W1407 推送后核对 CI，发现 Security 作业连续三推红（W1403 `2e9c51d7f` / W1404 `1e31e712e` / W1407 `1541e670e`），失败步骤 = 品牌字面量零命中守卫（`scripts/check_no_brand_refs.py`）。本地复现：4 处命中——`.gitignore` 两行（W1406 加入）、W1406 spec 一行、`scripts/tracked_files.py` 一行（W1401 引入）。
+> - **根因**：两处都把**宿主运行态目录名写进仓库内容**。`tracked_files.py` 的磁盘降级扫描跳过表硬编码了一个宿主目录名（W1401 加入）⇒ 该守卫自 W1401 起即红，只是直到 W1403 推送才被看到；W1406 又用 `.gitignore` 追加同名目录与含品牌名的注释 ⇒ 命中翻倍。
+> - **修法（判据通用化，非豁免）**：① `scripts/tracked_files.py`：跳过表拆为「固定跳过」+「仓库自用点号目录白名单」，其余点号目录一律跳过——换宿主导无需改代码，且不再出现品牌字面量；② `scripts/chain_sync.py`：新增 `_is_host_state()`，脏件判定面排除顶层点号目录（与 `check_no_brand_refs.py` 的 W1235 收窄同一 doctrine：判据只看仓库内容面）；③ **回退** W1406 的 `.gitignore` 两行（改由工具层识别，不再需要忽略项）；④ W1406 spec 对应行改写为不含字面量的形态并注明回退。
+> - **判据**：`check_no_brand_refs.py` 全仓扫描 **0 命中**（扫描 6805 个已跟踪文件·含 archive/）、`--self-test` **63/63**；新增 3 例单测（`_is_host_state` 语义 / `dirty_paths` 过滤宿主目录 / `_skip_dir` 通用点号规则），两文件 17 passed；ruff 0 error。
+> - **影响面**：Security 作业恢复绿；`chain_sync` 不再把宿主会话目录报成「越界脏件」（W1407 期间需手工规避的那一类噪声）；仓库内容面零品牌字面量。
+> - **连带面（推送闸门）**：`ci_sim._assert_clean_worktree` 的未跟踪面同样把宿主点号目录判红（本批推送首轮即被此项拦下）⇒ 判据下沉 `utils/gate_common.is_host_state_path` 作单一事实源，`chain_sync` / `ci_sim` / `tracked_files` 三处共用；新增 1 例单测（宿主目录不判红·真残留照红）。
+> - **状态**：已收官（c6e62a2e6·2026-12-04；pre-commit 全量门禁绿：verify 90 段自洽 / pytest 2157 passed 4 skipped / guardrails PASS；品牌守卫 0 命中·self-test 63/63；台账已回填）。
+> - **文件**：scripts/tracked_files.py、scripts/chain_sync.py、scripts/utils/gate_common.py、scripts/ci_sim.py、.gitignore、tests/unit/test_chain_sync.py、tests/unit/test_tracked_files.py、tests/unit/test_ci_sim.py、scripts/output/_w1406_spec.json
+
 ### W1407（2026-12-04）：计划方案存量债清偿批
 
 **本批要点**（W1407 计划方案存量债清偿批）：

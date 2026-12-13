@@ -1,3 +1,24 @@
+### W1472（2026-12-14）：部署冒烟重建（deploy_smoke.js·补 W1471 真缺口）
+
+**本批要点**（W1472·补 W1471 真缺口）：
+
+> **来源**：用户 2026-12-14 指令「先补部署冒烟，重建 `_deploy_smoke.js`」；触发为 W1471 全量锚点核验发现的唯一真缺口。
+> - **缺口的由来**：坑表 data-trust L19 的纪律「凡改数据装载层 / fetch 链路的批次，收尾必跑部署态冒烟」——原锚 `scripts/_deploy_smoke.js`（W563/A-3）**随 W735 全仓归档大扫除迁入 `archive/scripts/batches/misc/`**，此后**无现役承接**。`batch_screenshots.js` 只覆盖截图，不覆盖「4xx 响应 + pageerror」断言。
+> - **重建**（`scripts/deploy_smoke.js`·按 W1002 三档归位 ③ 转正：去 `_` 前缀 + docstring + 单测），相比原件四处改进：
+>   ① **自带 Node 内置静态服务**——原件要求先手工 `python -m http.server 8000 --directory site`，忘了就全红；本版用 `http.createServer` 监听 `127.0.0.1:0`（随机端口·用完即关·零依赖·不依赖 py 在 PATH）；
+>   ② **`--pages a,b`** 只跑受影响面（收尾链时间纪律）；
+>   ③ **`--base http://…`** 可打已部署站（原件只能打本地）；
+>   ④ **退出码三态**：0 通过 / 1 有页失败 / **2 环境问题**——原件把「playwright 不可用」也报成页失败，会误导成页面缺陷。
+> - **默认抽样面**沿用原件六页（chapter-stats / 81-hardships / character-appearance / journey-geo-semiotics / en-social-media / relationships），**实存校验**入守卫（清单漂移会假红或漏面）。
+> - **实测**：`node scripts/deploy_smoke.js` → **6/6 页 OK · EXIT=0**；单页约 1 秒。
+> - **坑表条目更新**：data-trust L19 的形态字段从「这是真缺口（纪律在、实现失）」改为「W1472 已重建」并写明四处改进。
+> - **验证**：`pytest tests/unit/test_w1472_deploy_smoke.py` **5 passed**（转正 / 自带服务 / 默认页实存 / 三态退出码 / 端到端单页）。
+> - **连带口径修正（交付前被品牌守卫拦下）**：cascade 的 archive 步把台账 W1412 历史行修剪迁入 `archive/docs/W批次编号对账表-ARCHIVE.md`，该行含品牌字面量 ⇒ 守卫按「每文件处数」判为**新增 1 处**。实际是**文件间迁移**（台账→ARCHIVE·全仓总数仍 10）⇒ 基线登记随之迁移到新位置（非新增豁免·总数不变 10→10，守卫实测零新增）。
+> - **另一处判据缺陷根修**：`parse_todos_active` 原扫行首条目**整行** ⇒ 标题里提到的他批号（`W1472 补 W1471 真缺口`）被当成在途 ⇒ 契约恒红、**逼人改写条目文字迎合解析器**。改为只取条目开头批号（101 例相关测试全过）。
+> - **改动分级**：1 个重建脚本（含 docstring 与血缘）+ 5 例守卫 + 1 处坑表形态字段更新。
+> - **文件**：scripts/deploy_smoke.js、tests/unit/test_w1472_deploy_smoke.py、docs/agent/pitfalls-topics/data-trust.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1472_cascade_files.txt
+
+
 ### W1471（2026-12-13）：坑表锚点全量核验（435 条·4 真失效）
 
 **本批要点**（W1471·435 条全量核验）：
@@ -928,19 +949,6 @@
 > - **状态**：已收官（8f8647274·2026-12-04；pre-commit 全量门禁绿：verify 90 段自洽 / pytest 2161 passed 4 skipped / guardrails PASS；台账已回填）。
 > - **文件**：.github/workflows/ci.yml、scripts/ci_sim.py、tests/unit/test_w1409_probe_cache_key.py
 
-### W1408（2026-12-04）：Security 品牌守卫复红根修批
-
-**本批要点**（W1408 Security 品牌守卫复红根修批）：
-
-> **来源**：W1407 推送后核对 CI，发现 Security 作业连续三推红（W1403 `2e9c51d7f` / W1404 `1e31e712e` / W1407 `1541e670e`），失败步骤 = 品牌字面量零命中守卫（`scripts/check_no_brand_refs.py`）。本地复现：4 处命中——`.gitignore` 两行（W1406 加入）、W1406 spec 一行、`scripts/tracked_files.py` 一行（W1401 引入）。
-> - **根因**：两处都把**宿主运行态目录名写进仓库内容**。`tracked_files.py` 的磁盘降级扫描跳过表硬编码了一个宿主目录名（W1401 加入）⇒ 该守卫自 W1401 起即红，只是直到 W1403 推送才被看到；W1406 又用 `.gitignore` 追加同名目录与含品牌名的注释 ⇒ 命中翻倍。
-> - **修法（判据通用化，非豁免）**：① `scripts/tracked_files.py`：跳过表拆为「固定跳过」+「仓库自用点号目录白名单」，其余点号目录一律跳过——换宿主导无需改代码，且不再出现品牌字面量；② `scripts/chain_sync.py`：新增 `_is_host_state()`，脏件判定面排除顶层点号目录（与 `check_no_brand_refs.py` 的 W1235 收窄同一 doctrine：判据只看仓库内容面）；③ **回退** W1406 的 `.gitignore` 两行（改由工具层识别，不再需要忽略项）；④ W1406 spec 对应行改写为不含字面量的形态并注明回退。
-> - **判据**：`check_no_brand_refs.py` 全仓扫描 **0 命中**（扫描 6805 个已跟踪文件·含 archive/）、`--self-test` **63/63**；新增 3 例单测（`_is_host_state` 语义 / `dirty_paths` 过滤宿主目录 / `_skip_dir` 通用点号规则），两文件 17 passed；ruff 0 error。
-> - **影响面**：Security 作业恢复绿；`chain_sync` 不再把宿主会话目录报成「越界脏件」（W1407 期间需手工规避的那一类噪声）；仓库内容面零品牌字面量。
-> - **连带面（推送闸门）**：`ci_sim._assert_clean_worktree` 的未跟踪面同样把宿主点号目录判红（本批推送首轮即被此项拦下）⇒ 判据下沉 `utils/gate_common.is_host_state_path` 作单一事实源，`chain_sync` / `ci_sim` / `tracked_files` 三处共用；新增 1 例单测（宿主目录不判红·真残留照红）。
-> - **状态**：已收官（c6e62a2e6·2026-12-04；pre-commit 全量门禁绿：verify 90 段自洽 / pytest 2157 passed 4 skipped / guardrails PASS；品牌守卫 0 命中·self-test 63/63；台账已回填）。
-> - **文件**：scripts/tracked_files.py、scripts/chain_sync.py、scripts/utils/gate_common.py、scripts/ci_sim.py、.gitignore、tests/unit/test_chain_sync.py、tests/unit/test_tracked_files.py、tests/unit/test_ci_sim.py、scripts/output/_w1406_spec.json
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -948,7 +956,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1471），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1472），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

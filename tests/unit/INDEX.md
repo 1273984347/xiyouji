@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（202）
+## 文件（203）
 
 ### Python 脚本
 
@@ -216,6 +216,7 @@
 - `test_w1466_git_quotepath.py`
 - `test_w1468_scan_coverage.py`
 - `test_w1469_forensics_traps.py`
+- `test_w1472_deploy_smoke.py`
 
 ---
 

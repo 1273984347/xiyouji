@@ -295,8 +295,13 @@ def parse_todos_active(text):
         return None
     active = set()
     for ln in m.group(1).splitlines():
-        if re.match(r"^(?:[-*]|\|)", ln):
-            active |= {int(w) for w in _WNUM_ANY_RE.findall(ln)}
+        # **W1472 根修**：原实现扫行首条目的**整行** ⇒ 标题里提到的他批号会被当成在途
+        # （实证：`- **W1472 部署冒烟重建（补 W1471 真缺口）**` ⇒ active={1471,1472}，
+        # 与 HANDOVER 只有 1472 不等 ⇒ 契约恒红，逼人改写条目文字迎合解析器）。
+        # 改为只取**条目开头的批号**（标题号 / 表格首列）；叙述里提到的批号不参与集合。
+        mm = re.match(r"^\s*(?:[-*]\s*(?:\*\*)?|\|\s*)(W\d{3,4})", ln)
+        if mm:
+            active.add(int(mm.group(1)[1:]))
     return active
 
 

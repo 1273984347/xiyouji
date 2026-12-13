@@ -4,9 +4,9 @@
 > 范围=git 跟踪态顶层 `*.py|*.js|*.mjs`（子目录与 gitignore 本地件不在内）；用途=模块 docstring 首行。
 > 场景化路由（要做什么→用哪个）见 [../README.md](../README.md) 场景速查表。
 
-生成时间：2026-12-07 23:07
+生成时间：2026-12-14 03:36
 
-共 **254** 件（门禁与校验 120 · 批次与登记 12 · 统计与对账 3 · 生成与索引 11 · 运维与临时区 1 · 工具 100 · 一次性（下划线前缀） 7）
+共 **255** 件（门禁与校验 120 · 批次与登记 12 · 统计与对账 3 · 生成与索引 11 · 运维与临时区 1 · 工具 101 · 一次性（下划线前缀） 7）
 
 ## 门禁与校验（120）
 
@@ -180,7 +180,7 @@
 |:---|:---|
 | `tmpe_tidy.py` | tmpe_tidy.py — tmpe 本地临时区策略化治理工具（W738 起·策略源=tmpe/policy.yml）。 |
 
-## 工具（100）
+## 工具（101）
 
 | 脚本 | 用途 |
 |:---|:---|
@@ -211,6 +211,7 @@
 | `containment_block_scan.py` | containment_block_scan.py — 包含块退化族静态扫描（CSS 特性 × fixed/sticky 规则交叉面） |
 | `data_validate.py` | data_validate.py — output/data/ JSON 结构完整性校验 |
 | `debug_page.js` | Debug a web page using Playwright. Capture console messages and/or page  |
+| `deploy_smoke.js` | 默认抽样面：覆盖「数据装载 / fetch 链路」六类代表页（与原件一致，均为现役页） |
 | `diagnose_overflow.js` | 批量诊断 mobile (375x812) 视口下所有页面的横向溢出根因 |
 | `dismiss_pillow_alerts.py` | 批量关闭 / 恢复 GitHub Dependabot 的 pillow 告警（W1202·GitHub「Security and qualit |
 | `dismiss_scorecard_alerts.py` | 批量关闭 / 恢复 GitHub Code scanning 的 Scorecard 整体评级告警（W1205 子任务 A）。 |
