@@ -518,7 +518,8 @@
     "pre_release_screenshot.py"
    ],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md"
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/agent/pitfalls-topics/js-csp-runtime.md"
    ]
   },
   {

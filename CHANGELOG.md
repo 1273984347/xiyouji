@@ -1,3 +1,18 @@
+### W1471（2026-12-13）：坑表锚点全量核验（435 条·4 真失效）
+
+**本批要点**（W1471·435 条全量核验）：
+
+> **来源**：用户 2026-12-13 指令「先做 4」（W1470 清单 §三 第 4 项：全量扫其余 397 条锚点有效性）。
+> - **全量结果**：431 条里**只有 65 条有机器锚点**——脚本 43（38 现役 / 4 归档 / 1 已退役）+ 槽号 22（19 有效 / 3 已查明为重排）。**锚点有效率 93.4%（57/61）**，真失效 **4 个**。
+> - **纠正 W1470 的外推错误（本批最重要的一条）**：W1470 按「38 条样本 4 个失效 ⇒ 10.5% ⇒ 435 条约 40 个」推算，**分母错了**——435 条里 370 条是纯叙述型条目、压根没有锚点。正确分母是「有锚点的约 60 条」。**10.5% 这个比例没错，错在它乘的是 435 而不是 65。**
+> - **4 个真失效锚点处置**：① cascade L15（`_w553_jiacheck` / `_w663_close_cascade` 均归档）——**无缺口**，`.gitattributes` 已定形 eol=lf，W1463 判过不做判据；② data-trust L19（`_deploy_smoke.js` 归档）——**真缺口**：原职责 http.server + Playwright 断言 4xx/pageerror 无现役承接，`batch_screenshots.js` 只覆盖截图；③ js-csp L13（`_w554_review.js` 归档）——**已改锚**到 `batch_screenshots.js`（W1460 已补实现 + 守卫）；④ flow-collab L47（举例含 `sync_skills.py`）——该脚本随第 16 门禁 W562 退役，**举例过时但结论成立**。
+> - **一个假阳性**：首轮报 6 个失效，其中 `render-state-audit.js` 是假的——条目原文是 `render-state-audit.jsonl`（**产物文件**），正则 `\.(?:py|js|sh)` 把 `.jsonl` 里的 `js` 截成了 `.js`。加词边界 `(?![a-z])` 后修正。**同 W1469 教训：正则边界比想象中松，`.jsonl`/`.json`/`.jsx` 都会被 `\.js` 命中。**
+> - **与 A 类核验的对比（有价值的判断）**：A 类 41 条「已守卫」可信度 **68%**（W1459），本批全量锚点有效率 **93.4%**。差异原因：A 类按「文本含锚点词」筛（自称有），本批按「实际写了路径/槽号」筛（写清了在哪）——**「写清具体位置」这个动作本身就在过滤**。这也反证 W1462/W1464 回填形态字段的价值。
+> - **遗留**：① 部署冒烟无承接需决定（重建 or 并入 `batch_screenshots.js`）；② 370 条无锚点条目本批确认「没有锚点」而非「锚点失效」，是否补锚需另行评估。
+> - **改动分级**：4 处坑表条目补/改形态字段 + 1 份核验报告；无代码与判据改动。
+> - **文件**：docs/11-方案报告/治理与核查/w1471-坑表锚点全量核验.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls-topics/flow-collab.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1470（2026-12-13）：坑表锚点抽查（38 条清单）+ 四陷阱处理说明
 
 **本批要点**（W1470·抽查与说明）：
@@ -926,20 +941,6 @@
 > - **状态**：已收官（c6e62a2e6·2026-12-04；pre-commit 全量门禁绿：verify 90 段自洽 / pytest 2157 passed 4 skipped / guardrails PASS；品牌守卫 0 命中·self-test 63/63；台账已回填）。
 > - **文件**：scripts/tracked_files.py、scripts/chain_sync.py、scripts/utils/gate_common.py、scripts/ci_sim.py、.gitignore、tests/unit/test_chain_sync.py、tests/unit/test_tracked_files.py、tests/unit/test_ci_sim.py、scripts/output/_w1406_spec.json
 
-### W1407（2026-12-04）：计划方案存量债清偿批
-
-**本批要点**（W1407 计划方案存量债清偿批）：
-
-> **来源**：TODOS T8（W1405 登记；用户 2026-12-04 裁决「补写结构件 + 收窄记录类判据」）。开工先取证：29 项硬不符合逐条比对模板原文与文档实况，结论是三类而非一类——判据漏检 8 项、结构件真缺 14 项、记录实体真缺 7 项。
-> - **判据侧（漏检根修）**：① §12「风险与偏差记录」认等价写法（偏差留档 / 风险与备选 / 风险与回退 / 偏差登记）——原判据只认字面四字，3 份实质合规报告被判硬缺；② §7/§12 记录实体（C24/C25/C26/C29/C31）收窄为「声明了 §12 交付物章才适用」，章存在性由 **C28 哨兵**承担（缺章仍判 1 项不符合，缺口不被 N/A 吞掉）。新增 3 例机器判据（tests/unit/test_check_plan_template.py：等价写法命中 / 缺章时 N/A 且 C28 红 / 有章时照常判缺）。
-> - **文档侧（结构件补写·不新增事实）**：T125–T130 六份 + T51 + 执行前计划-T01 补「执行摘要」；T04 / T51 / T74 / 两份执行前计划补「附录」（编号索引与命令清单）；T74 补「目录」；T74 §3.1 验收表规范化为模板 5 列（AC- / 验收项 / 实际结果 / 结论 / 整改措施，逐行沿用原表事实，AC-01 按「追加修复后达标」如实标注）。
-> - **文档侧（记录实体补写·全部从既有正文提炼）**：T74 补 §7 A 表 + 总体自评结论 + §8 决策记录 D-01~D-04；T51 补 A 表 + 总体自评结论 + 决策记录 D-01~D-05；T04 补总体自评结论；T130 把四条经验沉淀结构化登记为 E-01~E-04。
-> - **判据**：探针重跑 158 份 ⇒ 不符合 **29 → 0**、含硬不符合文件 **12 → 0**；模糊词合计保持 **179**（新增文字零新增禁词，中途自查发现 3 处并已改写）；第 48 槽 `--self-test` **9/9**；新增 3 例 pytest 全绿；`gates.md` 第 48 槽补记两处口径根修。
-> - **未动的面**：不新增判据、不放宽判据强度（C28 仍为哨兵）、不改任何文档的既有事实与数字。
-> - **附带实证（T7 修复首次自动生效）**：本批 cascade 插段后 CHANGELOG/file-index 各 65 段 > 段数窗 64，收官链 archive 步按 W1406 的双窗档**自动迁出 1 段**（两面同下界 W1343），全程无需手工 `--keep`——W1405 时期「工具报无段可迁、门禁判红」的形态未再出现（archive-log 两条记录可复算）。
-> - **状态**：已收官（4455d36b2·2026-12-04；pre-commit 全量门禁绿：verify 90 段自洽 / pytest 2154 passed 4 skipped / guardrails PASS；台账已回填）。
-> - **文件**：scripts/plan_template_review.py、tests/unit/test_check_plan_template.py、docs/agent/gates.md、docs/11-方案报告/计划方案/（T125–T130 · T51 · T74 · T04 · 执行前计划-T01 · 执行前计划-T02）
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -947,7 +948,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1470），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1471），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
