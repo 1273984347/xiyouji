@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（201）
+## 文件（202）
 
 ### Python 脚本
 
@@ -215,6 +215,7 @@
 - `test_w1465_spec_file_tokens.py`
 - `test_w1466_git_quotepath.py`
 - `test_w1468_scan_coverage.py`
+- `test_w1469_forensics_traps.py`
 
 ---
 

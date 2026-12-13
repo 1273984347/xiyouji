@@ -1,3 +1,23 @@
+### W1469（2026-12-13）：取证枚举四陷阱判据化（①③④可判·②无机器判据）
+
+**本批要点**（W1469·14 条复发梯队的最后一条）：
+
+> **来源**：用户 2026-12-13 指令「接着做取证枚举四陷阱」。
+> - **四陷阱逐条定状态**（原条目 W563-W566 三犯沉淀·④ W649 补录）：
+>   | # | 陷阱 | 可判性 | 处置 |
+>   |---|---|---|---|
+>   | ① | 仓级枚举用 shell 单层 glob（`for f in *.md` 只扫当前层·曾漏 `scripts/B_人物/`） | **可判** | `find_toplevel_glob` 检测器 + 全仓 `.sh` 扫描 + 负样本自测（单层必检 / 带目录前缀与 `**` 放行） |
+>   | ② | `grep -n` 行号前缀与其他输出混读 | **不可判** | 这是**人读错**不是代码错——机器无法判定「某次人眼把行号当内容」；只保留纪律并写明理由 |
+>   | ③ | ugrep 循环失真 | **可判** | 扫 `scripts/**/*.py|sh` 的 ugrep **调用**形态（注释提及不拦） |
+>   | ④ | 磁盘存在 ≠ 已跟踪 | **可判** | 「判仓库归属」的函数必须含 `ls-files` + 端到端探针（磁盘有而 `ls-files` 无） |
+> - **④ 的首版误报（本批主要教训）**：按「docstring 含『跟踪』」收取语义，把 **12 个无关函数**判进来（`t2_coverage` / `disp` / `load_doc_ignores` / `_check_c4_commit_ledger` 等）——它们只是**顺带提到**「跟踪」这个词。收窄为「函数名含 `track` 或 docstring 含『是否跟踪 / 是否入库 / 在仓库内 / 已入库』」后归零。**这是「按词面写判据必返工」的第六次实证**（前五：E-82 / SCRIPT_RE / goatcounter / 验证栏证据 / E-34）。
+> - **① 的检测器也踩了一次**：首版 `if "echo" in s: continue` 会把 `for f in *.md; do echo $f; done` 这种**最常见形态**漏掉（循环体里就有 echo）。改为只豁免「以 echo 起首」的提示文案。
+> - **实测现状**：四条的触发面**全为 0**——本批是「防回退」而非「修缺陷」。
+> - **验证**：`pytest tests/unit/test_w1469_forensics_traps.py` **5 passed**。
+> - **改动分级**：5 例新增判据 + 1 条坑表条目形态字段；无生产代码改动。
+> - **文件**：docs/agent/pitfalls-topics/flow-collab.md、tests/unit/test_w1469_forensics_traps.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1468（2026-12-13）：中文路径盲区补齐 + E-201 闭环（扫描覆盖率判据）
 
 **本批要点**（W1468·E-201 闭环）：
@@ -917,20 +937,6 @@
 > - **状态**：已收官（9f077e3cd·2026-12-04；pre-commit 全量门禁绿：verify 90 段自洽 / pytest 2150 passed 4 skipped / guardrails PASS；台账已回填；追加根修见 `chore(w1406)` 后一笔）。
 > - **文件**：scripts/archive_segments.py、scripts/utils/gate_common.py、scripts/check_doc_size_budget.py、tests/unit/test_archive_segments_migration_plan.py、scripts/ledger_backfill.py、tests/unit/test_ledger_first_hash.py、scripts/README.md、docs/00-导读/文档规范.md
 
-### W1405（2026-12-03）：计划方案探针口径根修批
-
-**本批要点**（W1405 计划方案探针口径根修批）：
-
-> **来源**：审查第 48 槽判据来源探针 `scripts/plan_template_review.py` 时发现两处口径缺陷，二者均会使结论反向；用户令「先修口径、再清数据」。本批只修口径，不动任何计划方案文档。
-> - **缺陷①（缺口表混入 N/A）**：逐判据缺口段条件为 `verdict != '符合'`，把「按件型不适用」的 N/A 一并入表，与表头声明「仅列部分符合/不符合」矛盾。后果：报告件的 §5 判据（C04–C22 共 19 项）全被当作缺口列出，任何按判据聚合都得到虚高频次——实测 C12「目标与完成标准」被虚增到 **103 次**，照此结论补文档方向完全错误。
-> - **缺陷②（配对表硬编码）**：`PAIRS` 硬编码 3 对（W857 建探针时存量 8 份）；语料增至 158 份后覆盖率 3/158，「十项全符合」的分母只代表 3 组却极易被读作全局结论。
-> - **修法**：① 缺口表改 `not in ('部分符合','不符合')`，并新增 verdict 列使口径自明；② 配对改 `derive_pairs()` 按 TAG（`T|W\d+`）动态配对，缺报告件者聚合成一行；③ 新增「=== 汇总 ===」块（文档数分件型 / 四态计数 / 硬不符合文件数 / 章末结论为 0 数 / 模糊词合计）；④ docstring「8 份」改实测 158 份并订正用法路径（W1002 已去 `_` 前缀）。
-> - **判据**：`check_plan_template.py --self-test` **9/9 PASS**（门禁仅依赖 `judge()`/`fail_set()`，两者未改动 ⇒ 门禁行为不变）；探针重跑 158 份，N/A 1611 项不再入缺口表，输出 2760 行→1281 行。
-> - **口径修正后的实测事实**：158 份＝报告件 131 + 计划件 27；符合 3076 / 部分符合 340 / 不符合 29 / N/A 1611；含硬不符合的文件 12 份；章末结论标记为 0 者 98 份；配对 27 组（双件齐备 14 / 缺报告件 13）。
-> - **存量债分类（本批不动）**：29 项硬不符合分两类——真缺结构节 14 项（目录 1 / 附录 5 / 执行摘要 8）、需表格化或措辞等效 15 项。后者若批量补写即属「为迎合判据补数据」，按铁律 15 禁止；两类均待用户裁决后另批处理。
-> - **状态**：已收官（391259f17·2026-12-04；pre-commit 全量门禁绿：verify 核心通过 / pytest 2144 passed 4 skipped / guardrails PASS；台账已回填）。
-> - **文件**：CHANGELOG.md、HANDOVER.md、archive/docs/CHANGELOG-ARCHIVE.md、scripts/plan_template_review.py、scripts/output/_cascade_files_W1405.txt
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -938,7 +944,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1468），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1469），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
