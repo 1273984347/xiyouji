@@ -1,3 +1,14 @@
+## W1470 坑表锚点抽查（2026-12-13）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1470 | 认领行 W1470 |
+| docs/11-方案报告/（3 件） | W1470 | 38 条分类 + 6 个失效锚点 + 处置优先级 |
+| scripts/output/（1 件） | W1470 | 本批 spec |
+| TODOS.md | W1470 | 在途登记 |
+| HANDOVER.md | W1470 | 当前在途 |
+| CHANGELOG.md | W1470 | 本批变更记录 |
+
 ## W1469 取证枚举四陷阱判据化（2026-12-13）
 
 | 文件 | W | 说明 |
@@ -1062,28 +1073,5 @@
 | STRUCTURE.md | W1407 | 版本面级联 |
 | AGENTS.md | W1407 | 版本面级联（脚注轮换） |
 | CITATION.cff | W1407 | 版本面级联 |
-
-## W1406 归档工具与段数窗同源批（2026-12-04）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1406 | 版本面级联 |
-| archive/docs/（6 件） | W1406 | 回窗 |
-| docs/00-导读/（3 件） | W1406 | §8 修法指引改默认双窗档 |
-| docs/11-方案报告/（1 件） | W1406 | stats 纪元面 |
-| scripts/（4 件） | W1406 | 默认档改双窗（plan_to_windows 段数+字节取严） |
-| scripts/output/（9 件） | W1406 | 本批新增 |
-| scripts/utils/（1 件） | W1406 | SEG_WINDOW/SEG_WINDOW_BYTES_FLOOR 下沉（单一事 |
-| site/（3 件） | W1406 | 页脚版本面 |
-| site/data/（2 件） | W1406 | 页脚版本面 |
-| tests/unit/（3 件） | W1406 | 新增 6 例双窗判据 |
-| CHANGELOG.md | W1406 | 级联·现役段 |
-| HANDOVER.md | W1406 | 级联 + 进度面 |
-| TODOS.md | W1406 | 删 T7（判据满足） |
-| pytest.ini | W1406 | stats 纪元面 |
-| README.md | W1406 | 版本面级联 |
-| STRUCTURE.md | W1406 | 版本面级联 |
-| AGENTS.md | W1406 | 版本面级联（脚注轮换） |
-| CITATION.cff | W1406 | 版本面级联 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

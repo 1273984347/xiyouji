@@ -1407,3 +1407,5 @@
 | W1408 | Security 品牌守卫复红根修：宿主点号目录改由工具层识别（去 .gitignore 与代码内字面量） | c6e62a2e6 | W1408 | **已收官**（c6e62a2e6·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1408） | .gitignore · scripts/chain_sync.py · scripts/tracked_files.py · tests/unit/test_chain_sync.py · scripts/output/_w1406_spec.json |
 - 2026-12-13（修剪迁入 1 行·W1409-W1409·号序切分）
 | W1409 | CI 探针缓存增量键根修：固定键导致 save 永不生效（每批近全量重采 631s） | 8f8647274 | W1409 | **已收官**（8f8647274·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1409） | .github/workflows/ci.yml · scripts/ci_sim.py · tests/unit/test_w1409_probe_cache_key.py · docs/10-方法论沉淀/批次交付流水线.md |
+- 2026-12-13（修剪迁入 1 行·W1410-W1410·号序切分）
+| W1410 | 可视化数据门禁提并发：worker 默认 5→8 + CI 侧 verify 加 --profile 出段级耗时 | 40c16b31a | W1410 | **已收官**（40c16b31a·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1410） | scripts/check_chart_values.js · .github/workflows/ci.yml · tests/unit/test_w1410_chart_workers.py |

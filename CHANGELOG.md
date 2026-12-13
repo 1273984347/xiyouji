@@ -1,3 +1,20 @@
+### W1470（2026-12-13）：坑表锚点抽查（38 条清单）+ 四陷阱处理说明
+
+**本批要点**（W1470·抽查与说明）：
+
+> **来源**：用户 2026-12-13 指令「抽查 37 处没写形态的条目，列个清单；把这次四陷阱的处理整理成一页说明」。
+> - **抽查结果：38 条**（原估 37）「有机器锚点但无 `⇒ **形态**` 字段」。分类：
+>   - **A 有效锚点 30 条**（槽号 / 现役脚本，可直接回填）；
+>   - **B 锚点已失效 4 条**（详见下）；
+>   - **C 无锚点但判据已在 3 条**（W1460 判据化过，当时只出处置表没回填条目）。
+> - **副产品比清单更有价值：捞出 6 个失效脚本锚点**——`_w553_jiacheck.py` / `_w663_close_cascade.py` / `_deploy_smoke.js` / `_w554_review.js`（**已归档**）+ `render-state-audit.js` / `sync_skills.py`（**全仓找不到**）。前 4 个被 4 条坑表条目当作「已固化进」的依据 ⇒ **幽灵锚点的另一种形态**。小样本失效率 **10.5%**，按同比例推算全仓 435 条可能有约 40 个失效锚点。
+> - **这验证了 W1445 诊断的核心结论**：「已守卫」是自述，必须逐条核锚点。W1459 在 A 类 41 条上证明过（68% 可信度），本批在 38 条小样本上再次证明。
+> - **四陷阱一页说明**（`w1469-四陷阱处理说明.md`）：逐条定可判性——①单层 glob / ③ugrep / ④磁盘≠跟踪**可判**（已落判据含自测与双轴探针）；②`grep -n` 行号混读**不可判**（人读错非代码错），**写明理由而非拿弱判据充数**。附两次误报（④ 语义过宽判进 12 个无关函数 / ① `echo` 条件漏检最常见形态），记作「按词面写判据必返工」第六次。
+> - **处置建议（清单 §三，按优先级）**：① 改锚 4 条失效（30 分钟·幽灵锚点最危险）→ ② 回填 C 组 3 条（15 分钟）→ ③ 批量回填 A 组 30 条（1 小时）→ ④ 全量扫其余 397 条锚点有效性（单独批）。
+> - **改动分级**：两份文档（清单 + 说明），无代码与判据改动。
+> - **文件**：docs/11-方案报告/治理与核查/w1470-坑表锚点抽查清单.md、docs/11-方案报告/治理与核查/w1469-四陷阱处理说明.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1469（2026-12-13）：取证枚举四陷阱判据化（①③④可判·②无机器判据）
 
 **本批要点**（W1469·14 条复发梯队的最后一条）：
@@ -923,20 +940,6 @@
 > - **状态**：已收官（4455d36b2·2026-12-04；pre-commit 全量门禁绿：verify 90 段自洽 / pytest 2154 passed 4 skipped / guardrails PASS；台账已回填）。
 > - **文件**：scripts/plan_template_review.py、tests/unit/test_check_plan_template.py、docs/agent/gates.md、docs/11-方案报告/计划方案/（T125–T130 · T51 · T74 · T04 · 执行前计划-T01 · 执行前计划-T02）
 
-### W1406（2026-12-04）：归档工具与段数窗同源批
-
-**本批要点**（W1406 归档工具与段数窗同源批）：
-
-> **来源**：TODOS T7（W1405 收官时登记）——CHANGELOG 段数先于字节触线时，`archive_segments.py` 默认档报「体积未超阈值·无段可迁」，而第 74 槽判 65 段 > 64 FAIL ⇒ W1405 只能手工 `--keep 63` 绕过。
-> - **根因**：段数窗 `SEG_WINDOW` 只在门禁侧持有（`check_doc_size_budget.py` 内部推导），归档工具默认只认字节窗 ⇒ 两个判据不同源，「超窗即被点名 + 点名即有工具」的闭环在段数维度断开。
-> - **修法**：① `SEG_WINDOW_BYTES_FLOOR`/`SEG_WINDOW` 下沉 `scripts/utils/gate_common.py`（单一事实源），门禁保留同名再导出；② `archive_segments.py` 新增 `plan_to_windows()` 双窗规划（段数窗与字节窗取更严者），**默认档与 `--max-bytes` 档均走双窗**；显式 `--keep` 仍是纯段数档（batch_cascade 回窗口径不变）；③ 对齐分支终态断言增加「段数 ≤ 窗」第二判据（原只断体积）。
-> - **判据**：新增 6 例单测（段数单独触窗必迁 1 段 / 双窗皆未触线零迁移 / 字节窗仍生效且与 `plan_by_size` 同源 / 默认分派即双窗 / 门禁与工具常量同一 / 迁出后用门禁计数器复核 ≤ 窗）；`check_doc_size_budget.py --self-test` 通过；仓内实测三路径（默认 / --max-bytes / 门禁）在 63 段时一致报 SKIP。
-> - **行为影响**：段数先触线时归档工具从「无动作」变为「自动腾窗」（含两面同 W 号下界对齐）；字节先触线路径逐字不变。
-> - **口径同步**：`docs/00-导读/文档规范.md` §8 与 `scripts/README.md` 的修法指引由「默认体积档」改为「默认双窗档」。
-> - **同批追加根修（台账工具）**：`ledger_backfill.py --touches` 会把行写多一格——根因是 `cmd_backfill` 传给 `locate_cells` 的 cells 含首尾边界空串（该函数契约要求**去边界**），「touches=末格」落在尾部空串上 ⇒ 值被追加成第 10 格（本批认领行实证：9 格 → 10 格）。修法：剥边界后再定位、回写统一 `| a | b |` 单空格形态；`locate_cells` docstring 补明入参契约；新增回归测试「回填后格数不变」1 例。本批 W1406 台账行已修正回 9 格并经 `gate_common.parse_ledger` 复核 touches=6 条。
-> - **状态**：已收官（9f077e3cd·2026-12-04；pre-commit 全量门禁绿：verify 90 段自洽 / pytest 2150 passed 4 skipped / guardrails PASS；台账已回填；追加根修见 `chore(w1406)` 后一笔）。
-> - **文件**：scripts/archive_segments.py、scripts/utils/gate_common.py、scripts/check_doc_size_budget.py、tests/unit/test_archive_segments_migration_plan.py、scripts/ledger_backfill.py、tests/unit/test_ledger_first_hash.py、scripts/README.md、docs/00-导读/文档规范.md
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -944,7 +947,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1469），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1470），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
