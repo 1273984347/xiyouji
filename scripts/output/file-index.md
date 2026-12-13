@@ -1,3 +1,15 @@
+## W1468 中文路径盲区补齐 + E-201 闭环（2026-12-13）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1468 | 认领行 W1468 |
+| docs/agent/（1 件） | W1468 | E-201 条目补形态字段（两陷阱现役状态 + 2040 文件漏扫量测） |
+| scripts/output/（1 件） | W1468 | 本批 spec |
+| tests/unit/（1 件） | W1468 | 3 例（文本类全部可读 / 非 ASCII 面 >1000 / 未跟踪面无残片） |
+| TODOS.md | W1468 | 在途登记 |
+| HANDOVER.md | W1468 | 当前在途 |
+| CHANGELOG.md | W1468 | 本批变更记录 |
+
 ## W1467 回退 W1466 宽口径 + 两处文档脱敏（2026-12-13）
 
 | 文件 | W | 说明 |
@@ -1074,33 +1086,5 @@
 | CHANGELOG.md | W1405 | 级联·现役段 |
 | HANDOVER.md | W1405 | 级联 |
 | pytest.ini | W1405 | stats 纪元面 |
-
-## W1404 补位接链与脚注订正批（2026-12-03）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .agent/skills/（1 件） | W1404 | 本批 touched |
-| .githooks/（1 件） | W1404 | 本批 touched |
-| .github/workflows/（1 件） | W1404 | 本批 touched |
-| archive/docs/（6 件） | W1404 | 本批 touched |
-| docs/00-导读/（3 件） | W1404 | 本批 touched |
-| docs/10-方法论沉淀/（1 件） | W1404 | 本批 touched |
-| docs/11-方案报告/（1 件） | W1404 | 本批 touched |
-| docs/agent/（8 件） | W1404 | 本批 touched |
-| docs/agent-guardrails/（2 件） | W1404 | 本批 touched |
-| scripts/（12 件） | W1404 | 本批 touched |
-| scripts/output/（20 件） | W1404 | 本批 touched |
-| site/（4 件） | W1404 | 本批 touched |
-| site/data/（3 件） | W1404 | 本批 touched |
-| tests/unit/（8 件） | W1404 | 本批 touched |
-| .pre-commit-config.yaml | W1404 | 本批 touched |
-| AGENTS.md | W1404 | 本批 touched |
-| CHANGELOG.md | W1404 | 本批 touched |
-| CITATION.cff | W1404 | 本批 touched |
-| HANDOVER.md | W1404 | 本批 touched |
-| pitfalls.md | W1404 | 本批 touched |
-| pytest.ini | W1404 | 本批 touched |
-| README.md | W1404 | 本批 touched |
-| STRUCTURE.md | W1404 | 本批 touched |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

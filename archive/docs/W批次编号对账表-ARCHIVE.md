@@ -1403,3 +1403,5 @@
 | W1406 | 归档工具与第 74 槽段数窗同源：archive_segments 默认档改双窗（段数+字节），消除手工 --keep 绕过 | 9f077e3cd | W1406 | **已收官**（9f077e3cd·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1406） | scripts/archive_segments.py · scripts/check_doc_size_budget.py · scripts/utils/gate_common.py · tests/unit/test_archive_segments_migration_plan.py · scripts/README.md · docs/00-导读/文档规范.md |
 - 2026-12-13（修剪迁入 1 行·W1407-W1407·号序切分）
 | W1407 | 计划方案存量债清偿：判据等价形式补全 + 缺失结构件补写（目录/摘要/附录/自评章） | 4455d36b2 | W1407 | **已收官**（4455d36b2·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1407） | — |
+- 2026-12-13（修剪迁入 1 行·W1408-W1408·号序切分）
+| W1408 | Security 品牌守卫复红根修：宿主点号目录改由工具层识别（去 .gitignore 与代码内字面量） | c6e62a2e6 | W1408 | **已收官**（c6e62a2e6·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | — | 本会话（W1408） | .gitignore · scripts/chain_sync.py · scripts/tracked_files.py · tests/unit/test_chain_sync.py · scripts/output/_w1406_spec.json |

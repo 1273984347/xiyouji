@@ -1,3 +1,20 @@
+### W1468（2026-12-13）：中文路径盲区补齐 + E-201 闭环（扫描覆盖率判据）
+
+**本批要点**（W1468·E-201 闭环）：
+
+> **来源**：用户 2026-12-13 指令「把中文路径的盲区补上；把 E-201 这条做完」。
+> - **盲区量测**：仓内 **git 跟踪文件 8061 · 文本类 6804 · 含非 ASCII 路径 2040**（占文本面 **25%**）。修 quotepath 之前，`check_public_repo_secrets._read()` 对这批文件的 `open()` 全部失败 → 返回 None → **静默跳过** ⇒ 安全扫描对四分之一的内容面**长期零覆盖**，且不产生任何红灯。
+> - **判据 3 例**（`tests/unit/test_w1468_scan_coverage.py`）：
+>   - ① **文本类跟踪文件必须全部可读**（除设计允许的 >4MB·实测 4 个）——直接验证「没有文件因路径问题被静默跳过」，比「配置里有 quotepath 那串字」强，因为它验的是**结果**；
+>   - ② **非 ASCII 路径文件数 > 1000**（实测 2040）——防「配置对了但枚举仍漏」；
+>   - ③ **未跟踪面枚举无八进制转义残片**（`ci_sim` 那处曾漏·W1466 已修）。
+> - **E-201 条目补形态字段**（flow-collab L239）：把「两个独立陷阱」的现役状态写清——① **取数面**（`ls-files` / `diff --name-only`）W1466 根治 5 处补 quotepath；② **status 面**（`status --porcelain` 加 quotepath 仍转义·只有 `-z` 可还原）现役用法**均只判空不解析路径**（`agent_validate` 用 `bool()`、`archive_file` 取首行做提示）⇒ 当前无触发面，将来若要解析路径必须走 `-z`。
+> - **E-201 为什么复发五次**（本批的答案）：后果不是报错而是**静默失真 / 静默漏扫**——每次看到的现象都不同（「找不到文件」「清单为空」「门禁漏扫」），不像同一个问题。这也是它必须靠机器判据而非文档拦住的原因。
+> - **验证**：`pytest tests/unit/test_w1468_scan_coverage.py` **3 passed**；静默跳过数实测 **0**。
+> - **改动分级**：3 例新增判据 + 1 条坑表条目形态字段；无生产代码改动（W1466 已修完 5 处）。
+> - **文件**：docs/agent/pitfalls-topics/flow-collab.md、tests/unit/test_w1468_scan_coverage.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1467（2026-12-13）：回退 W1466 宽口径 + 两处文档脱敏
 
 **本批要点**（W1467·修正 W1466 的过宽口径）：
@@ -914,18 +931,6 @@
 > - **状态**：已收官（391259f17·2026-12-04；pre-commit 全量门禁绿：verify 核心通过 / pytest 2144 passed 4 skipped / guardrails PASS；台账已回填）。
 > - **文件**：CHANGELOG.md、HANDOVER.md、archive/docs/CHANGELOG-ARCHIVE.md、scripts/plan_template_review.py、scripts/output/_cascade_files_W1405.txt
 
-### W1404（2026-12-03）：补位接链与脚注订正批
-
-**本批要点**（W1404 补位接链与脚注订正批）：
-
-> **来源**：W1403 收官后两件遗留——① `AGENTS` W1403 脚注写「二千一百四十一 passed」而实测 collected 2148（落后一代）；② `chain_sync` 仍靠手工调用。用户令「现在做」。
-> - **接链**：`batch_closeout` 新增 **`sync` 步**（`cspcheck` 之后、`gate` 之前）——补登记级联清单、补暂存已登记产物、越界脏件 fail-closed；与步表单源锁（`STEPS` / `STEP_RUNNERS` 集合断言）同步登记，`--resume-from sync` 可单独续跑。位置理由：verify 的 C4-f 判「已登记但未暂存」，故必须在 gate 之前。
-> - **空 spec 语义**：无 `--spec`（手工提交场景）时该步跳过（非阻断），与 cascade/rebuild 一致；行为锁 2 例随步序更新（`csp/cspcheck` 仍是末端**改文件**步，`sync/gate` 为只读末两步）。
-> - **脚注订正**：`AGENTS` W1403 条改为「二千一百四十四 passed（4 skipped）」（collected 2148 − skipped 4）。
-> - **判据**：`test_w1102_batch_closeout.py` 14 passed（步序断言更新）；`ruff check scripts/` 全绿；`verify --scope full` 核心全绿；`pytest tests` 二千一百四十四 passed（4 skipped）。
-> - **状态**：已落地（认领登记 W1404·待提交）。
-> - **文件**：.agent/skills/puti-shouye/SKILL.md、.githooks/pre-push、.github/workflows/README.md、.pre-commit-config.yaml、AGENTS.md、archive/docs/AGENTS-ARCHIVE.md、archive/docs/archive-log.jsonl、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/file-index-ARCHIVE.md、archive/docs/workflows-readme-history.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、docs/00-导读/遗留总账.md、docs/00-导读/项目说明.md、docs/10-方法论沉淀/批次交付流水线.md、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、docs/agent-guardrails/merge-patch.md、docs/agent-guardrails/README.md、docs/agent/gates.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、HANDOVER.md、pitfalls.md、pytest.ini、README.md、scripts/agent_validate.py、scripts/batch_closeout.py、scripts/chain_sync.py、scripts/check_pitfalls_split.py、scripts/check_script_coverage.py、scripts/ENTRY-MAP.md、scripts/gen_tools_inventory.py、scripts/INDEX.md、scripts/install_hooks.sh、scripts/mutation_lab.py、scripts/output/_cascade_files_W1399.txt、scripts/output/_cascade_files_W1400.txt、scripts/output/_cascade_files_W1401.txt、scripts/output/_cascade_files_W1402.txt、scripts/output/_cascade_files_W1403.txt、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1404_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/file-index.md、scripts/output/INDEX.md、scripts/output/mutation-specs.json、scripts/output/README.md、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、scripts/output/tools-inventory.md、scripts/README.md、scripts/tracked_files.py、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml、site/sitemap.xml、STRUCTURE.md、tests/unit/INDEX.md、tests/unit/README.md、tests/unit/test_chain_sync.py、tests/unit/test_hook_wiring.py、tests/unit/test_mutation_specs.py、tests/unit/test_pitfalls_split.py、tests/unit/test_tracked_files.py、tests/unit/test_w1102_batch_closeout.py、tests/unit/test_w1114_version_surface.py、tests/unit/test_w1124_closeout_rebuild.py、tests/unit/test_w1383_mutation_step.py
-
 # 更新日志
 
 📖 阅读契约（W707）**：查表型——判断「当前版本/最近批次」时只读**顶段 1 个版本段**；查历史段用 grep（`grep -A 30 "### vX"`）；完整通读非预期用法（历史细节在 archive/docs/CHANGELOG-ARCHIVE*.md·grep 单段查勿打开通读）。
@@ -933,7 +938,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1467），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1468），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

@@ -248,7 +248,7 @@
 | `scripts/check_page_css_deps.py` | `tests/unit/test_page_css_deps.py` |
 | `scripts/check_path_form.py` | `tests/unit/test_check_path_form.py` |
 | `scripts/check_pitfalls_split.py` | `tests/unit/test_pitfalls_split.py` |
-| `scripts/check_public_repo_secrets.py` | `tests/unit/test_check_public_repo_secrets.py` |
+| `scripts/check_public_repo_secrets.py` | `tests/unit/test_check_public_repo_secrets.py`、`tests/unit/test_w1468_scan_coverage.py` |
 | `scripts/check_refresh_order.py` | `tests/unit/test_check_refresh_order.py` |
 | `scripts/check_segment_gaps.py` | `tests/unit/test_w1127_closeout_tools.py`、`tests/unit/test_w1230_execution_faces.py` |
 | `scripts/color_delta_guard.py` | `tests/unit/test_w1103_color_delta_guard.py`、`tests/unit/test_w1230_execution_faces.py` |

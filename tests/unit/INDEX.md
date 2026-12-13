@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（200）
+## 文件（201）
 
 ### Python 脚本
 
@@ -214,6 +214,7 @@
 - `test_w1464_c_class_backfill.py`
 - `test_w1465_spec_file_tokens.py`
 - `test_w1466_git_quotepath.py`
+- `test_w1468_scan_coverage.py`
 
 ---
 
