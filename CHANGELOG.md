@@ -1,3 +1,18 @@
+### W1475（2026-12-15）：W1461 验证栏判据改块级 + 恢复 W1474 误删的 TODOS 章节
+
+**本批要点**（W1475·判据口径修正 + 数据恢复）：
+
+> **来源**：用户 2026-12-15 指令「W1461 那两行验证行一起改掉」。
+> - **病根**：`test_w1461_pitfall_backfill.py` 的验证栏判据要求**每一行**「**验证**」都含证据词 ⇒「一行写结论（974→975）+ 一行写证据（5 passed）」这种**合理写法**被误判成「声明先于验证」。W1474 实证：两行拆开即红，只能合并成一行绕过。
+> - **判据修正（块级·非放宽）**：抽出 `_verification_block_has_evidence(ver_lines)`——同段内所有「**验证**」行构成一个**块**，**块内至少一行**含可核对证据（`passed` / `EXIT=` / `OK` / `n/m` / `n ms` / `n 项` / 全绿）即通过；**整块无证据仍红**（W536 病根不退化）。
+> - **自测 4 形态**（`test_verification_block_evidence_semantics`）：① 单行「已验证通过」→ 红；② 两行结论+证据 → **绿**（原判据误判形态）；③ 单行含证据 → 绿；④ 空块 → 红。
+> - **附带恢复（本批发现的真数据丢失）**：W1474 我删 W1473 条目时用 `re.search(r'^- \*\*W1473.*?(?=^- \*\*W|^## 三)', s, re.S)`，`.*?` **跨段**吃到 `## 一之二、挂起交付` 与 `## 二、待办`（**T1-T6 六条待办全表**）⇒ HEAD 版 TODOS 只剩 §一/§三两节。已从 `HEAD~1` 精确恢复两节（874 字·T1/T2/T6 校验通过），章节恢复为 §一 / §一之二 / §二 / §三 四节。
+> - **教训（与 W1471/W1474 同源）**：**「按段删条目」的正则必须锚定段边界**——`.*?` + 跨行标志在 Markdown 里必然吃到相邻章节。本篇删条目的正法是「按行定位条目首尾」，不是「从头匹配到下一个任意 `## `」。
+> - **验证**：`pytest tests/unit/test_w1461_pitfall_backfill.py` **5 passed**（原 4 + 新自测 1）；`check_governance_docs.py` **0 FAIL**；TODOS 章节 4 节齐、T1-T6 全在。
+> - **改动分级**：1 处测试判据（块级化 + 4 形态自测）+ 恢复两张被误删的表。
+> - **文件**：tests/unit/test_w1461_pitfall_backfill.py、TODOS.md、docs/00-导读/W批次编号对账表.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1474（2026-12-15）：rebuild_section 段边界根修（`## [Unreleased]` 被吞）
 
 **本批要点**（W1474·段重建边界根修）：
@@ -31,7 +46,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1474），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1475），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -926,18 +941,6 @@
 > - **.workbuddy 处置**：复核发现其非死残留——仍每日写入（最新 2026-12-04·W1405-W1408 真实收官日志·commit hash 与官方史一致）；经用户知情裁决删除（3.7MB·写入者下次会话可重建·gitignore 隔离不涉仓内面）；`.workbuddy-ai/` 已不存在。
 > - **状态**：已收官（本地提交待推送·hash 待台账回填）。
 > - **文件**：mcp-server/pyproject.toml、mcp-server/xiyouji_mcp.py、mcp-server/README.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1412_spec.json
-
-### W1411（2026-12-04）：续接可见性铁律批
-
-**本批要点**（W1411 续接可见性铁律批）：
-
-> **来源**：用户 2026-12-04 补充令——「进行中的任务和后续要进行的任务，都必须随时写进文档并同步更新 HANDOVER 和 TODOS，避免突然中断任务后不能随时接手中断任务」。
-> - **规则面（三处落规则）**：① AGENTS 铁律 25（开工即写 TODOS §一 + HANDOVER「当前在途 = W####」，每完成一步即更新，收官即清；文档是唯一断点）；② TODOS 维护契约第 ③ 条与条目形态（批次号 + 已完成/当前步骤/下一步/判据/关键文件）、HANDOVER 维护契约第 ⑥ 条与锚点行；③ 批次交付流水线第 1 步加「续接面登记」、第 7 步加「续接面清理」，新 Agent 启动 Prompt 接手先读 TODOS 断点。
-> - **机器判据（两处同源）**：① 第 22 槽检查 8（`check_governance_docs.py`）——TODOS §一 ↔ HANDOVER「当前在途」↔ 台账在途行**三方集合一致**，收官未删 / 在途未登记 / 两处不同步 = FAIL；② preflight 第 8 检——开工面按 `--self` 硬判同两处已登记；解析与状态词表下沉 `utils/gate_common.py`（`parse_todos_active` / `parse_handover_inflight` / `is_inflight_status`），与 W956「登记滞后」口径同源（git 已有批次标签提交的旧行不卡提交，浅克隆跳过该向）。
-> - **判据**：`check_governance_docs.py --self-test` **8/8**（新增 T4-T8：一致放行 / HANDOVER 未同步必红 / 收官未清必红 / 在途未登记必红 / 登记滞后放行）；preflight 对未登记号的负例判 FAIL、对本批正例判 OK；全量 verify **90/90 段 0 FAIL**；ruff 0 问题。
-> - **本批自身即样本**：开工先登记（TODOS §一 W1411 + HANDOVER 在途），中途按步骤更新，收官回填时清回「无」——规则生效当批可验证。
-> - **状态**：已落地（认领 W1411·本地提交待推送）。
-> - **文件**：scripts/utils/gate_common.py、scripts/check_governance_docs.py、scripts/preflight_check.py、docs/agent/gates.md、docs/10-方法论沉淀/批次交付流水线.md、docs/00-导读/新Agent启动Prompt.md、AGENTS.md、TODOS.md、HANDOVER.md
 
 # 更新日志
 

@@ -42,6 +42,35 @@ def test_l48_entry_reflects_current_chain():
 
 # ---------------- L23①：验证栏必须有实跑证据 ----------------
 
+def _verification_block_has_evidence(ver_lines):
+    """验证栏「块级」证据判定（W1475）。
+
+    **病根（W536）**：声明先于验证——4 项 FAIL 状态下写出「全绿 + 已推送」。
+    **W1475 修正**：原判据要求**每一行**都含证据 ⇒ 把「一行结论 + 一行证据」的
+    合理写法误判成「只有结论」（W1474 实证：974→975 那行 + `5 passed` 那行被拆开即红）。
+    改为**块级**：同一段内所有「**验证**」行构成一个块，**块内至少一行**含可核对证据
+    即通过；整块无证据仍红（防病根不退化）。
+
+    证据形态（按仓内实际）: pytest 计数 / EXIT 码 / 自测比例 / 时序实测 / 项数 / 全绿。
+    """
+    evidence = re.compile(r"(passed|EXIT\s*=|\bOK\b|\d+/\d+|\d+\s*ms|\d+\s*项|全绿)")
+    return any(evidence.search(ln) for ln in ver_lines)
+
+
+def test_verification_block_evidence_semantics():
+    """W1475 自测：块级判定的三种形态（防判据退化）。"""
+    # ① 单行无证据 ⇒ 红（病根仍拦得住）
+    assert not _verification_block_has_evidence(["> - **验证**：已验证通过。"])
+    # ② 两行：结论 + 证据 ⇒ 绿（原判据误判的形态）
+    assert _verification_block_has_evidence(
+        ["> - **验证**：修复后 974→975 差异替换生效。",
+         "> - **验证**：`pytest ...` **5 passed**。"])
+    # ③ 单行含证据 ⇒ 绿
+    assert _verification_block_has_evidence(["> - **验证**：`pytest` **5 passed**"])
+    # ④ 空块 ⇒ 红
+    assert not _verification_block_has_evidence([])
+
+
 def test_changelog_verification_has_evidence():
     """L23①：CHANGELOG 现役段的「验证」栏必须含**具体证据**，不得只写「已验证」。
 
@@ -54,10 +83,8 @@ def test_changelog_verification_has_evidence():
     ver_lines = [ln for ln in head.splitlines()
                  if ln.strip().startswith("> - **验证**") or ln.strip().startswith("> **验证**")]
     assert ver_lines, "现役段缺「验证」栏（L23① 无法判定）"
-    # 证据形态（按仓内实际）: pytest 计数 / EXIT 码 / 自测比例 / 时序实测 / 项数 / 全绿
-    evidence = re.compile(r"(passed|EXIT\s*=|\bOK\b|\d+/\d+|\d+\s*ms|\d+\s*项|全绿)")
-    bad = [ln[:60] for ln in ver_lines if not evidence.search(ln)]
-    assert not bad, "验证栏只有结论没有证据（声明先于验证）：%s" % bad
+    assert _verification_block_has_evidence(ver_lines), (
+        "验证栏只有结论没有证据（声明先于验证）：%s" % [ln[:60] for ln in ver_lines])
 
 
 # ---------------- L23④：JS 改动须冒烟 ----------------

@@ -25,6 +25,18 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1411（2026-12-04）：续接可见性铁律批
+
+**本批要点**（W1411 续接可见性铁律批）：
+
+> **来源**：用户 2026-12-04 补充令——「进行中的任务和后续要进行的任务，都必须随时写进文档并同步更新 HANDOVER 和 TODOS，避免突然中断任务后不能随时接手中断任务」。
+> - **规则面（三处落规则）**：① AGENTS 铁律 25（开工即写 TODOS §一 + HANDOVER「当前在途 = W####」，每完成一步即更新，收官即清；文档是唯一断点）；② TODOS 维护契约第 ③ 条与条目形态（批次号 + 已完成/当前步骤/下一步/判据/关键文件）、HANDOVER 维护契约第 ⑥ 条与锚点行；③ 批次交付流水线第 1 步加「续接面登记」、第 7 步加「续接面清理」，新 Agent 启动 Prompt 接手先读 TODOS 断点。
+> - **机器判据（两处同源）**：① 第 22 槽检查 8（`check_governance_docs.py`）——TODOS §一 ↔ HANDOVER「当前在途」↔ 台账在途行**三方集合一致**，收官未删 / 在途未登记 / 两处不同步 = FAIL；② preflight 第 8 检——开工面按 `--self` 硬判同两处已登记；解析与状态词表下沉 `utils/gate_common.py`（`parse_todos_active` / `parse_handover_inflight` / `is_inflight_status`），与 W956「登记滞后」口径同源（git 已有批次标签提交的旧行不卡提交，浅克隆跳过该向）。
+> - **判据**：`check_governance_docs.py --self-test` **8/8**（新增 T4-T8：一致放行 / HANDOVER 未同步必红 / 收官未清必红 / 在途未登记必红 / 登记滞后放行）；preflight 对未登记号的负例判 FAIL、对本批正例判 OK；全量 verify **90/90 段 0 FAIL**；ruff 0 问题。
+> - **本批自身即样本**：开工先登记（TODOS §一 W1411 + HANDOVER 在途），中途按步骤更新，收官回填时清回「无」——规则生效当批可验证。
+> - **状态**：已落地（认领 W1411·本地提交待推送）。
+> - **文件**：scripts/utils/gate_common.py、scripts/check_governance_docs.py、scripts/preflight_check.py、docs/agent/gates.md、docs/10-方法论沉淀/批次交付流水线.md、docs/00-导读/新Agent启动Prompt.md、AGENTS.md、TODOS.md、HANDOVER.md
+
 ### W1410（2026-12-04）：可视化数据门禁提并发批
 
 **本批要点**（W1410 可视化数据门禁提并发批）：
