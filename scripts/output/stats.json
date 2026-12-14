@@ -1,13 +1,13 @@
 {
   "_format": "entity-v1",
-  "_generated": "2026-12-14T03:37:11",
+  "_generated": "2026-12-14T21:16:52",
   "_generator": "scripts/stats.py（W704 实体化·第 31 门禁 C5 对账基准·改口径批次须同批 --w 刷新）",
   "a1_a6_docs": {
     "domain": "docs/01-06 六板块顶层内容 .md（排除 README）",
     "generator": "scripts/stats.py",
     "introduced_by": "W505",
     "last_changed_by": "W1243",
-    "value": 629
+    "value": 630
   },
   "a2_docs": {
     "domain": "docs/06-个人随笔/*.md（排除 README）",
@@ -35,7 +35,7 @@
     "generator": "scripts/stats.py",
     "introduced_by": "W904",
     "last_changed_by": "W1187",
-    "value": 42
+    "value": 43
   },
   "a6_docs": {
     "domain": "docs/05-诗词歌赋/*.md（排除 README）",

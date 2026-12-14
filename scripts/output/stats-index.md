@@ -9,11 +9,11 @@
 
 | key | value | domain | introduced_by | last_changed_by |
 |---|---|---|---|---|
-| a1_a6_docs | 629 | docs/01-06 六板块顶层内容 .md（排除 README） | W505 | W1243 |
+| a1_a6_docs | 630 | docs/01-06 六板块顶层内容 .md（排除 README） | W505 | W1243 |
 | a2_docs | 44 | docs/06-个人随笔/*.md（排除 README） | W904 | W904 |
 | a3_docs | 215 | docs/02-人物深度分析/*.md（排除 README） | W904 | W904 |
 | a4_docs | 209 | docs/03-主题与情节专题/*.md（排除 README） | W722 | W722 |
-| a5_docs | 42 | docs/04-文化与历史背景/*.md（排除 README） | W904 | W1187 |
+| a5_docs | 43 | docs/04-文化与历史背景/*.md（排除 README） | W904 | W1187 |
 | a6_docs | 19 | docs/05-诗词歌赋/*.md（排除 README） | W904 | W1243 |
 | cognition_docs | 3 | docs/08-提升认知/*.md（排除 README） | W904 | W1096 |
 | csp_covered | 874 | html_total − _template.html（generate_csp TEMPLATE_EXCLUDE） | W459 | W1302 |
@@ -44,6 +44,10 @@
 | w864_entries | 0 | scripts/output/_w0864_accent_exemptions.json batches[].exemptions 条目合计 | W1053 | 1291 |
 
 ## 反向：W → stats key 变更（新→旧）
+
+### （未记 W）（2026-12-14 21:09:25）
+- a1_a6_docs: 629 → 630
+- a5_docs: 42 → 43
 
 ### 1472（2026-12-14 03:36:43）
 - pytest_collected: 2349 → 2354
