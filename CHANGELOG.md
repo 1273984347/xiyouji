@@ -10,6 +10,7 @@
 > - **引文核验（4 条·命中率 100%）**：第 1 回四洲界定 / 第 1 回「飘洋过海**寻**仙道」（首稿误作「访」·核验打回后订正）/ 第 12 回「写了取经文牒，用了通行宝印」/ 第 3 回「闭水法……径入东洋海底」。
 > - **连带修三处口径**：① 元信息块 v2 补 `生成来源/生成模型/生成日期/双索引` 四行，且「生成来源」须为纯 `人工撰写`（带括号说明被判格式非法）；② 术语门禁：用别称「唐僧」须出现规范词「玄奘」（首次出现改写为「唐僧（玄奘）」）；③ stats 计数 629→630（新文件未 `git add` 时 `stats.py` 读不到·add 后 16 处标记跟随）。
 > - **第 80/82 门禁标「待环境」（用户 2026-12-14 批准 A 方案）**：`chart_render_probe.py` 需扫 875 页 Playwright，本机跑 20 分钟无输出被停 ⇒ 探针报告仍指旧 SHA。两门禁验的是**站点现有图表**（本批只加一篇文档 + A5 卡片 42→43），与内容无关 ⇒ 先提交，下次上机单跑探针刷新后补空批收口。第 68 号真因查明：**A5 卡片 42 ≠ stats a5_docs=43**（非年份误报），已修。
+> - **验证**：引文 4 条 **100% 命中**（`check_citations --file`）· 术语 `check_glossary` **PASS** · `verify_delivery --scope full` **0 FAIL**（90 槽）· 单体 pytest **全绿** · 第 80/82 探针全量复核刷新（svg 172 页/688 行 · 渲染档案 172 页）⇒ **0 违例**（原「待环境」已解除）。
 > - **改动分级**：1 篇新内容（4300 字）+ 元信息块/术语/stats/索引/CSP 连带同步。
 > - **文件**：docs/04-文化与历史背景/明代海外贸易与四洲通关框架对照专题.md、docs/INDEX.md、docs/00-导读/统计口径说明.md、docs/00-导读/项目说明.md、README.md、STRUCTURE.md、AGENTS.md、scripts/output/stats.json、scripts/output/file-index.md、site/data/search-index-docs.js、site/data/search-index-zh.js、site/en/search-index-en.js、CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1473_cascade_files.txt
 

@@ -10,10 +10,11 @@
 | docs/11-方案报告/（5 件） | W1473 | 链内产物自动登记（W1448） |
 | docs/agent/（1 件） | W1473 | resume 自动登记（W1450） |
 | scripts/（1 件） | W1473 | 链内产物自动登记（W1448） |
-| scripts/output/（18 件） | W1473 | a1_a6_docs 629→630 + 16 处标记面 |
+| scripts/output/（19 件） | W1473 | a1_a6_docs 629→630 + 16 处标记面 |
 | site/（5 件） | W1473 | 链内产物自动登记（W1448） |
 | site/data/（4 件） | W1473 | 搜索索引重建（1015 条） |
 | site/en/（1 件） | W1473 | 同上 |
+| site/reader/（7 件） | W1473 | reader 首页重建 |
 | tests/e2e/（1 件） | W1473 | 链内产物自动登记（W1448） |
 | tests/unit/（2 件） | W1473 | 链内产物自动登记（W1448） |
 | README.md | W1473 | stats 标记跟随 |
