@@ -9,10 +9,10 @@
 
 | key | value | domain | introduced_by | last_changed_by |
 |---|---|---|---|---|
-| a1_a6_docs | 631 | docs/01-06 六板块顶层内容 .md（排除 README） | W505 | W1476 |
+| a1_a6_docs | 632 | docs/01-06 六板块顶层内容 .md（排除 README） | W505 | 1477 |
 | a2_docs | 44 | docs/06-个人随笔/*.md（排除 README） | W904 | W904 |
 | a3_docs | 215 | docs/02-人物深度分析/*.md（排除 README） | W904 | W904 |
-| a4_docs | 209 | docs/03-主题与情节专题/*.md（排除 README） | W722 | W722 |
+| a4_docs | 210 | docs/03-主题与情节专题/*.md（排除 README） | W722 | 1477 |
 | a5_docs | 44 | docs/04-文化与历史背景/*.md（排除 README） | W904 | W1476 |
 | a6_docs | 19 | docs/05-诗词歌赋/*.md（排除 README） | W904 | W1243 |
 | cognition_docs | 3 | docs/08-提升认知/*.md（排除 README） | W904 | W1096 |
@@ -44,6 +44,10 @@
 | w864_entries | 0 | scripts/output/_w0864_accent_exemptions.json batches[].exemptions 条目合计 | W1053 | 1291 |
 
 ## 反向：W → stats key 变更（新→旧）
+
+### 1477（2026-12-15 04:42:08）
+- a1_a6_docs: 631 → 632
+- a4_docs: 209 → 210
 
 ### 1476（2026-12-15 03:06:28）
 - csp_covered: 875 → 876

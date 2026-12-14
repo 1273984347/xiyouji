@@ -1798,18 +1798,30 @@ def _gate_scope_drift(ctx):
 
 
 def _gate_a4_count(ctx):
-    """A4 计数一致性（W722 双形态：裸字面量「209 篇」或实体标记「209<!--stats:a4_docs--> 篇」）。"""
+    """A4 计数一致性（W722 双形态·**W1477 改动态读 stats a4_docs**）。
+
+    病根：W722 把数字写死成 209 ⇒ A4 增篇（209→210）后判据恒红，只能改文档数字
+    迎合判据（补丁）。W1477 改为读 `scripts/output/stats.json` 的 `a4_docs.value`
+    （与 stats 生成器同源）；读不到 ⇒ fail-closed（不认可信）。双形态保留：
+    裸字面量「N 篇」或实体标记「N<!--stats:a4_docs--> 篇」。
+    """
     ctx.section("A4计数")
-    _a4_re = re.compile(r"209(?:<!--stats:a4_docs-->)?\s*篇")
+    import json as _json
+    try:
+        _n = _json.load(open(os.path.join(ROOT, "scripts/output/stats.json"), encoding="utf-8"))["a4_docs"]["value"]
+    except Exception as _e:
+        ctx.rep.fail("A4 计数判据无法读取 stats.json a4_docs（fail-closed）：%s" % _e)
+        return
+    _a4_re = re.compile(r"%d(?:<!--stats:a4_docs-->)?\s*篇" % _n)
     miss = []
     for d in A4_DOCS:
         c = _read(os.path.join(ROOT, d))
         if not _a4_re.search(c):
             miss.append(d)
     if miss:
-        ctx.rep.fail("A4 计数不一致（缺 '209 篇/209<!--stats:a4_docs--> 篇'）：%s" % ", ".join(miss))
+        ctx.rep.fail("A4 计数不一致（缺 '%d 篇/%d<!--stats:a4_docs--> 篇'）：%s" % (_n, _n, ", ".join(miss)))
     else:
-        ctx.rep.ok("A4 计数一致（四份文档均含 '209 篇' 或实体标记形态）")
+        ctx.rep.ok("A4 计数一致（四份文档均含 '%d 篇' 或实体标记形态）" % _n)
 
 
 def _gate_a1_a6_count(ctx):
