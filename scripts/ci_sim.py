@@ -46,6 +46,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -94,11 +95,12 @@ CI_STEPS = [
 
 
 def _node_path() -> str:
-    """worktree 里没有 node_modules ⇒ 探针需借主仓的 playwright（NODE_PATH）。"""
-    nm = os.path.join(ROOT, "scripts", "node_modules")
-    if os.name == "nt":
-        return 'set "NODE_PATH=%s" &&' % nm
-    return "NODE_PATH=%s" % nm
+    """W1478：返回空串（废除 `set "NODE_PATH=..." &&` shell 前缀）。
+
+    NODE_PATH 改由 `_run` 的 env 注入——不再需要命令串里拼 shell 语法，
+    因此 `shell=True` 可撤（移植创界山门禁纪律 A4）。
+    """
+    return ""
 
 
 # W1385：SVG 探针跨 run 缓存注入——把主树热缓存带进干净检出（病根与 fail-closed 语义见模块头）。
@@ -257,8 +259,18 @@ def _batch_pushed_count(batch: str, subjects: list | None = None) -> tuple[int, 
 
 
 def _run(cmd: str, cwd: str) -> tuple[int, str]:
+    """argv 直调（**W1478 移植创界山门禁纪律 A4**：不用 shell 包装·退出码直取子进程）。
+
+    原 `subprocess.run(cmd, shell=True)` 为了 Windows `set "NODE_PATH=..." &&` 前缀 ——
+    那层 shell 包装会吞退出码/受 shell 解析影响（A4 禁例）。现在 NODE_PATH 由 env 注入，
+    `shlex.split(cmd, posix=False)` 拆 argv、`shell=False` 直调、returncode 原样直取。
+    `posix=False` 保留 Windows 反斜杠路径不被当转义。
+    """
     try:
-        p = subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True,
+        env = dict(os.environ)
+        env["NODE_PATH"] = os.path.join(ROOT, "scripts", "node_modules")
+        argv = shlex.split(cmd, posix=False)
+        p = subprocess.run(argv, cwd=cwd, env=env, capture_output=True, text=True,
                            encoding="utf-8", errors="replace", timeout=1800)
         return p.returncode, ((p.stdout or "") + (p.stderr or ""))
     except subprocess.TimeoutExpired:

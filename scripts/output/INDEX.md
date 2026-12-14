@@ -11,7 +11,7 @@
 - `data/`
 - `figures/`
 
-## 文件（1300）
+## 文件（1303）
 
 ### Markdown 文档
 
@@ -1244,6 +1244,9 @@
 - `_w1477_cascade_files.txt`
 - `_w1477_spec.json`
 - `_w1477_step_artifacts.json`
+- `_w1478_cascade_files.txt`
+- `_w1478_spec.json`
+- `_w1478_step_artifacts.json`
 - `_w9999_step_artifacts.json`
 - `archive-manifest.json`
 - `chart-content-audit.json`

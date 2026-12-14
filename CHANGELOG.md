@@ -1,3 +1,18 @@
+### W1478（2026-12-15）：T4 E9 治理移植·门禁纪律 A4（ci_sim 去 shell 包装）
+
+**本批要点**（W1478·T4 E9 治理移植第一条）：
+
+> **来源**：用户 2026-12-15 指令「现在开 T4，不只有 GateKeeper / 绿洲 / 大赛三仓经验，还有其他的」。
+> - **候选来源盘点（D: 项目区）**：三仓（GateKeeper / 绿洲共享田园 / 千问办公 AI 生产力大赛）+ **同类仓 3 个**（zk-quiz / stock-scanner / 创界山2026：活人认证）+ W663 旧移植计划（2026-10-05·已落地）。
+> - **候选移植点**：① **创界山 A4 门禁纪律**「不得用 shell 包装命令·退出码直取子进程状态」；② stock-scanner **L0–L10 分层门禁**（不可跳级·门禁与 pytest 串行）；③ 创界山 **门禁清单四列**（职责/依赖顺序/负样本锚点/失败排查）；④ zk-quiz **RULES 真源↔生成物对应**。本批先落 ①（最小可验证），余列候选。
+> - **本仓违规实证**：全仓门禁脚本 `shell=True` 仅 `scripts/ci_sim.py:261` 一处（为 Windows `set NODE_PATH=... &&` 前缀）；同批在 1 处改掉。
+> - **改法**：`_run` 改 `shlex.split(cmd, posix=False)` + `subprocess.run(argv, shell=False, env={**os.environ, NODE_PATH: ...})` + `p.returncode` 直取；`_node_path()` 返空串（废 shell 前缀）；`import shlex`。**不是**「给 shell=True 加白名单/注释豁免」那种补丁。
+> - **验证**：`py -3 scripts/ci_sim.py` 全量 **16/16 PASS**（1m36s）；`--fast` 同 16/16；`grep -c shell=True` 代码 **0 处**（余 2 为注释）。
+> - **教训**：门禁脚本自己也要过门禁纪律——`ci_sim` 是 CI 侧预演，它用 shell=True 时 CI 真环境（bash 并行）与本地仿真的退出码语义就会差一层；撤掉后两边一致。
+> - **改动分级**：1 处函数改造（`_run`/`_node_path` + import）。
+> - **文件**：scripts/ci_sim.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1477（2026-12-15）：A4 补《五行理论》+ 明刊层补唐僧本朱本杨本 + 聚星堂纠正
 
 **本批要点**（W1477·T3 A4 按需补齐 + 明刊层补遗）：
@@ -76,7 +91,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1477），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1478），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -931,20 +946,6 @@
 > - **未立判据（明示）**：残留 40 处（`10px`×17 / `14px`×8 / `16px`×6 / `3px`×4 / `20px`×2 / `22px`×2 / `0`×1）与 100 处 `50%` 并存；此刻立「裸圆角=0」会立即判红 40 处并要求长期豁免 `50%`，属铁律 15 明禁的豁免压红。判据须等残留逐页定档 + `50%` 形态豁免报批后再立。
 
 > - **文件**：site/tokens.css、DESIGN.md、docs/00-导读/design.md、scripts/output/design-tokens.json、scripts/check_css_decl_separators.py、docs/agent/gates.md、archive/scripts/batches/w14xx/_w1415_radius_bp.py、docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1415_spec.json；另 site/ 侧 720 页（令牌重灌与 B 档页面侧改动，逐件见本 spec 登记面）、scripts/output/_cascade_files_W1415.txt
-
-
-### W1414（2026-12-06）：A 档设计契约文档订正批
-
-**本批要点**（W1414 A 档设计契约文档订正批）：
-
-> **来源**：W1413 体检报告 §六 A 档，用户令「先做 A 档，做完之后再做 B 档」。
-> - **D1 圆角值对齐（§4A.5）**：文档原写 `md 6px / lg 10px`，与 `site/tokens.css` 的 `4px / 6px` 差 2px / 4px，而全站 815 页按令牌渲染 ⇒ 文档是错方。改为 `2px / 4px / 6px / 999px` 逐字同值，并加「真值口径」注说明第 5 槽只判存在性不比对数值、故旧文本长期静默漂移。
-> - **D2 死令牌标注（§4A.4）**：`--text-step-0…5` 六令牌全站消费位为 0（system.css 0 次 / 页面私有块 0 页 / 含 INLINED 副本毛计 0 次），标注为「未启用的一代方案」，现役排版角色正本指向 §4C `--type-*`（已启用 body/number 两角色），新页勿再引用 `--text-step-*`。
-> - **D6 断点三层化（§4A.6）**：原「统一取这五档」与实现不符（480px 92 页、520 属 §6.1 历史口径零使用、另 6 档 13 处零散）。改为「规范五档 + 准入档 480 + 禁新增」三层，并标注 xl/2xl 为预留档、存量 13 处待 B 档归并。
-> - **D6 归因精度修正**：体检报告原把 480px 归为「文档缺口」，比对 §4A.6 原文（明令统一取五档）后订正为「实现漂移 + 事实标准」——归因方向决定修法（补登 vs 收敛），已在报告 §四 留 W1414 修订块。
-> - **未做（明示）**：未加 D1 值对账判据——DESIGN 正文令牌值书写形态混杂（圆角空格分隔 / 行高空格 / 字号斜杠列表 / hero 含 clamp 冒号），临时写正文解析器会复刻「判据过宽 ⇒ 误判」的旧坑（本批来源报告 §五 第 2 条即此类自证伪）。根治方向改为「消除第二事实源」而非「加解析器」，归入 B 档首项提案，待用户裁决。
-> - **零渲染改动**：仅 DESIGN.md 与两份文档，`site/` 全树未触碰。
-> - **文件**：DESIGN.md、docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md、scripts/output/_w1414_spec.json、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md
 
 
 # 更新日志

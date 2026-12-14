@@ -1,3 +1,23 @@
+## W1478 T4 E9 治理移植·门禁纪律 A4（2026-12-15）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1478 | 认领行 W1478 |
+| scripts/（1 件） | W1478 | `_run` argv 直调 + env NODE_PATH + returnc |
+| scripts/output/（1 件） | W1478 | 本批 spec |
+| TODOS.md | W1478 | 在途登记 |
+| HANDOVER.md | W1478 | 当前在途 |
+| CHANGELOG.md | W1478 | 本批变更记录 |## W1478 T4 E9 治理移植·门禁纪律 A4（2026-12-15）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1478 | 认领行 W1478 |
+| scripts/（1 件） | W1478 | `_run` argv 直调 + env NODE_PATH + returnc |
+| scripts/output/（1 件） | W1478 | 本批 spec |
+| TODOS.md | W1478 | 在途登记 |
+| HANDOVER.md | W1478 | 当前在途 |
+| CHANGELOG.md | W1478 | 本批变更记录 |
+
 ## W1477 A4 补《五行理论》+ 明刊层补唐僧本朱本杨本 + 聚星堂纠正（2026-12-15）
 
 | 文件 | W | 说明 |
@@ -1070,25 +1090,5 @@
 | CITATION.cff | W1415 | 版本面推进（agents_note 级联·幂等） |
 | README.md | W1415 | 版本面推进（agents_note 级联·幂等） |
 | STRUCTURE.md | W1415 | 版本面推进（agents_note 级联·幂等） |
-
-## W1414 A 档设计契约文档订正批（2026-12-06）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1414 | 版本面推进（幂等） |
-| archive/docs/（5 件） | W1414 | 级联回窗（脚注迁出） |
-| docs/00-导读/（2 件） | W1414 | 认领登记 + 回窗 |
-| docs/11-方案报告/（1 件） | W1414 | D6 归因精度修正 + A 档落地状态回写 |
-| scripts/output/（12 件） | W1414 | 本批新增 |
-| site/（4 件） | W1414 | 页脚版本面/CSP 再算（versions/csp 步） |
-| site/data/（2 件） | W1414 | 页脚版本面/CSP 再算（versions/csp 步） |
-| DESIGN.md | W1414 | §4A.4 / §4A.5 / §4A.6 三节就地订正（圆角真值 / 死令牌标注 / 断点三层化） |
-| TODOS.md | W1414 | 进行中条目登记与收官清理 |
-| HANDOVER.md | W1414 | 在途锚点 + 级联 |
-| CHANGELOG.md | W1414 | 级联·现役段 |
-| AGENTS.md | W1414 | 版本面推进·脚注轮换（agents_note 级联） |
-| README.md | W1414 | 版本面推进（幂等） |
-| STRUCTURE.md | W1414 | 版本面推进（幂等） |
-| CITATION.cff | W1414 | 版本面推进（幂等） |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。
