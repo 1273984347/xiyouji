@@ -16,11 +16,11 @@
 | a5_docs | 44 | docs/04-文化与历史背景/*.md（排除 README） | W904 | W1476 |
 | a6_docs | 19 | docs/05-诗词歌赋/*.md（排除 README） | W904 | W1243 |
 | cognition_docs | 3 | docs/08-提升认知/*.md（排除 README） | W904 | W1096 |
-| csp_covered | 876 | html_total − _template.html（generate_csp TEMPLATE_EXCLUDE） | W459 | 1476 |
+| csp_covered | 877 | html_total − _template.html（generate_csp TEMPLATE_EXCLUDE） | W459 | W1477 |
 | gate_count | 84 | scripts/verify_delivery.py「第 N 槽/门禁」max | W493 | W1336 |
-| html_total | 877 | site/**/*.html（递归全站） | W459 | 1476 |
+| html_total | 878 | site/**/*.html（递归全站） | W459 | W1477 |
 | icon_allowlist_entries | 63 | scripts/output/_w0949_icon_field_allowlist.json 顶层数组长度 | W1053 | W1261 |
-| inline_css_pages | 640 | site 全树含 INLINED 标记页 | W459 | 1476 |
+| inline_css_pages | 641 | site 全树含 INLINED 标记页 | W459 | W1477 |
 | learn_docs | 4 | docs/07-学以致用/*.md（排除 README） | W904 | W1096 |
 | methodology_docs | 30 | docs/10-方法论沉淀/*.md（含索引 README） | W070 | 1445 |
 | pitfalls_cascade | 31 | pitfalls.md 主题「级联 / CHANGELOG」实测条目数 | W1215 | 1463 |
@@ -32,18 +32,26 @@
 | pitfalls_total | 435 | pitfalls.md 六主题实测条目之和（E-NN 本体口径） | W1215 | 1463 |
 | pytest_collected | 2360 | pytest --collect-only -q 收集数（tests/e2e 浏览器套件按 pytest.ini addopts 排除·W401 决议） | W830 | 1475 |
 | report_docs | 276 | docs/11-方案报告/**/*.md（含索引 README·W757 目录改名与子目录化） | W737 | 1471 |
-| scan_files | 875 | html_total − _template.html − _shell.html（check_js_syntax/check_structure） | W459 | 1476 |
+| scan_files | 876 | html_total − _template.html − _shell.html（check_js_syntax/check_structure） | W459 | W1477 |
 | script_classes | 34 | scripts/[A-Z]_* 类目录数 | W528 | W528 |
-| seo_scanned | 875 | html_total − 两模板壳（check_seo_head SEO_EXCLUDE） | W591 | 1476 |
+| seo_scanned | 876 | html_total − 两模板壳（check_seo_head SEO_EXCLUDE） | W591 | W1477 |
 | site_data_html | 91 | site/data/*.html | W459 | W1302 |
 | site_en_html | 138 | site/en/*.html | W528 | W528 |
-| site_reader_html | 638 | site/reader/**/*.html | W593 | 1476 |
+| site_reader_html | 639 | site/reader/**/*.html | W593 | W1477 |
 | site_root_html | 10 | site/*.html | W459 | W1141 |
 | spirit_docs | 4 | docs/09-精神塑造/*.md（排除 README） | W904 | W1096 |
 | visualization_pages | 90 | site/data_html − _shell.html | W459 | W1302 |
 | w864_entries | 0 | scripts/output/_w0864_accent_exemptions.json batches[].exemptions 条目合计 | W1053 | 1291 |
 
 ## 反向：W → stats key 变更（新→旧）
+
+### W1477（2026-12-15 05:58:54）
+- csp_covered: 876 → 877
+- html_total: 877 → 878
+- inline_css_pages: 640 → 641
+- scan_files: 875 → 876
+- seo_scanned: 875 → 876
+- site_reader_html: 638 → 639
 
 ### 1477（2026-12-15 04:42:08）
 - a1_a6_docs: 631 → 632

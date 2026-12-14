@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- W591 SEO 清零·sitemap 由 scripts/gen_sitemap.py 生成·871 页面（EXCLUDE: _template.html, data/81-hardships-view.html, data/_shell.html, data/character-relationship-3d-view.html, rum-viewer.html, visit-viewer.html） -->
+<!-- W591 SEO 清零·sitemap 由 scripts/gen_sitemap.py 生成·872 页面（EXCLUDE: _template.html, data/81-hardships-view.html, data/_shell.html, data/character-relationship-3d-view.html, rum-viewer.html, visit-viewer.html） -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://1273984347.github.io/xiyouji/404.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://1273984347.github.io/xiyouji/about.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
@@ -669,6 +669,7 @@
   <url><loc>https://1273984347.github.io/xiyouji/reader/themes/互文性叙事学专题.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://1273984347.github.io/xiyouji/reader/themes/五方揭谛专题.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://1273984347.github.io/xiyouji/reader/themes/五次蜕变专题.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://1273984347.github.io/xiyouji/reader/themes/五行理论.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://1273984347.github.io/xiyouji/reader/themes/人参果-人与欲望的关系.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://1273984347.github.io/xiyouji/reader/themes/佛学AI西游三维语义映射表.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://1273984347.github.io/xiyouji/reader/themes/修辞叙事学专题.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>

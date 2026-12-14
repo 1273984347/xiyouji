@@ -66,7 +66,17 @@
     "| tests/unit/INDEX.md | W1477 | 链内产物自动登记（W1448） |",
     "| tests/unit/README.md | W1477 | 链内产物自动登记（W1448） |",
     "| scripts/verify_delivery.py | W1477 | A4 计数判据改动态读 stats（W722 硬编码 209 根修） |",
-    "| site/dashboard.html | W1477 | A4 卡片 209→210 · 段落 631→632 |"
+    "| site/dashboard.html | W1477 | A4 卡片 209→210 · 段落 631→632 |",
+    "| scripts/output/_w1167_nav_plan.json | W1477 | reader/索引/标记连带产物 |",
+    "| site/data/search-index-zh.js | W1477 | reader/索引/标记连带产物 |",
+    "| site/reader/culture/明代诸刊本异文对照专题.html | W1477 | reader/索引/标记连带产物 |",
+    "| site/reader/index.html | W1477 | reader/索引/标记连带产物 |",
+    "| site/reader/themes-hub.html | W1477 | reader/索引/标记连带产物 |",
+    "| site/reader/themes/INDEX.md | W1477 | reader/索引/标记连带产物 |",
+    "| site/reader/themes/README.md | W1477 | reader/索引/标记连带产物 |",
+    "| site/reader/themes/五次蜕变专题.html | W1477 | reader/索引/标记连带产物 |",
+    "| site/reader/themes/五行理论.html | W1477 | reader/索引/标记连带产物 |",
+    "| site/reader/themes/人参果-人与欲望的关系.html | W1477 | reader/索引/标记连带产物 |"
   ],
   "chain_artifacts": [
     ".github/workflows/README.md",
