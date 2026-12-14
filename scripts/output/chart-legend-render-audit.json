@@ -62,76 +62,6 @@
       "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
     },
     {
-      "page": "site/dashboard.html",
-      "sha": "43e3ec1c19e4",
-      "static": {
-        "svg": true,
-        "cls": true,
-        "lib": true
-      },
-      "pageVerdict": "has_chart",
-      "pageBasis": "渲染后有图表 svg 3 个（最大者：297x297·图元 4·文本 2·命中图表词表）",
-      "svgKinds": [
-        {
-          "cls": "icon-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "",
-          "id": "chart-cause",
-          "w": 297,
-          "h": 297,
-          "marks": 4,
-          "texts": 2,
-          "kind": "chart",
-          "basis": "297x297·图元 4·文本 2·命中图表词表"
-        },
-        {
-          "cls": "",
-          "id": "chart-ending",
-          "w": 273,
-          "h": 273,
-          "marks": 3,
-          "texts": 2,
-          "kind": "chart",
-          "basis": "273x273·图元 3·文本 2·命中图表词表"
-        },
-        {
-          "cls": "",
-          "id": "chart-difficulty",
-          "w": 273,
-          "h": 273,
-          "marks": 2,
-          "texts": 2,
-          "kind": "chart",
-          "basis": "273x273·图元 2·文本 2·命中图表词表"
-        },
-        {
-          "cls": "search-icon",
-          "id": "",
-          "w": 14,
-          "h": 14,
-          "marks": 2,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "14x14·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 18,
-      "visibleLegend": true,
-      "seriesEvidence": 4,
-      "seriesDesc": "填充色组 4·描边色组 1·同 x 堆叠段 0",
-      "consoleErrors": 6,
-      "verdict": "multi_legend",
-      "basis": "渲染后可见图例 18 项（≥2 ⇒ 多系列且图例齐备）"
-    },
-    {
       "page": "site/data/81-hardships.html",
       "sha": "530c402efb84",
       "static": {
@@ -762,8 +692,78 @@
       "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
     },
     {
+      "page": "site/dashboard.html",
+      "sha": "7842be28fb90",
+      "static": {
+        "svg": true,
+        "cls": true,
+        "lib": true
+      },
+      "pageVerdict": "has_chart",
+      "pageBasis": "渲染后有图表 svg 3 个（最大者：297x297·图元 4·文本 2·命中图表词表）",
+      "svgKinds": [
+        {
+          "cls": "icon-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "",
+          "id": "chart-cause",
+          "w": 297,
+          "h": 297,
+          "marks": 4,
+          "texts": 2,
+          "kind": "chart",
+          "basis": "297x297·图元 4·文本 2·命中图表词表"
+        },
+        {
+          "cls": "",
+          "id": "chart-ending",
+          "w": 273,
+          "h": 273,
+          "marks": 3,
+          "texts": 2,
+          "kind": "chart",
+          "basis": "273x273·图元 3·文本 2·命中图表词表"
+        },
+        {
+          "cls": "",
+          "id": "chart-difficulty",
+          "w": 273,
+          "h": 273,
+          "marks": 2,
+          "texts": 2,
+          "kind": "chart",
+          "basis": "273x273·图元 2·文本 2·命中图表词表"
+        },
+        {
+          "cls": "search-icon",
+          "id": "",
+          "w": 14,
+          "h": 14,
+          "marks": 2,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "14x14·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 18,
+      "visibleLegend": true,
+      "seriesEvidence": 4,
+      "seriesDesc": "填充色组 4·描边色组 1·同 x 堆叠段 0",
+      "consoleErrors": 6,
+      "verdict": "multi_legend",
+      "basis": "渲染后可见图例 18 项（≥2 ⇒ 多系列且图例齐备）"
+    },
+    {
       "page": "site/dukou-engine.html",
-      "sha": "19ea3ce10e9e",
+      "sha": "1da12290120a",
       "static": {
         "svg": true,
         "cls": false,
@@ -782,7 +782,7 @@
     },
     {
       "page": "site/index.html",
-      "sha": "fdaaafb5f71e",
+      "sha": "1ec6962ae329",
       "static": {
         "svg": true,
         "cls": false,

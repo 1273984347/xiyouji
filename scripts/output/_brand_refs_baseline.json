@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-12-14",
+ "updated_at": "2026-12-15",
  "reason": "品牌字面量守卫存量基线（W1421 立·W1427 改计数制）。判据＝某文件命中处数不得增加。",
  "scope": "仅禁改面历史文献；不含代码/配置/站点内容面",
  "review_period_days": 180,
  "exit_condition": "历史文献随归档滚动迁出后应递减；若长期不降，说明新增仍用旧表述",
  "entries": [
   {
-   "file": "CHANGELOG.md",
+   "file": "archive/docs/CHANGELOG-ARCHIVE.md",
    "count": 2,
-   "note": "禁改面历史文献（CHANGELOG 历史段/archive/台账历史行/历史批 spec）"
+   "note": "禁改面历史文献（**W1476 迁移**：CHANGELOG 两处随归档滚动入 ARCHIVE·全仓总数不变）"
   },
   {
    "file": "archive/docs/AGENTS-ARCHIVE.md",

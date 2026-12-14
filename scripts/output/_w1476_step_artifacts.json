@@ -1,0 +1,31 @@
+{
+  "batch": "W1476",
+  "steps": {
+    "cascade": [
+      ".github/workflows/README.md",
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "archive/docs/AGENTS-ARCHIVE.md",
+      "archive/docs/CHANGELOG-ARCHIVE.md",
+      "archive/docs/W批次编号对账表-ARCHIVE.md",
+      "archive/docs/archive-log.jsonl",
+      "archive/docs/file-index-ARCHIVE.md",
+      "archive/docs/workflows-readme-history.md",
+      "scripts/output/_w1476_cascade_files.txt",
+      "scripts/output/file-index.md",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html"
+    ],
+    "refresh": [
+      "scripts/output/INDEX.md",
+      "scripts/output/README.md",
+      "site/reader/culture/INDEX.md",
+      "site/reader/culture/README.md"
+    ],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json"
+    ],
+    "gate": []
+  }
+}

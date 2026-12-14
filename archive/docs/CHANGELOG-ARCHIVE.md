@@ -25,6 +25,18 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1412（2026-12-05）：审计欠账复核与 MCP 真装批
+
+**本批要点**（W1412 审计欠账复核与 MCP 真装批）：
+
+> **来源**：用户点名「审计欠账复核」＋两项裁决——fastmcp 现在装、.workbuddy 直接删除。
+> - **复核面（十项全清偿确认）**：2026-11-06 两份审计报告的登记专批逐项实读核销——48 件未接线脚本（W1230）/单侧键 1702 条（W1231·判据入第 53 槽）/复杂度棘轮（W1233 C901 清零＋W1237 PLR1702 十九条清零）/E2E 接线（W1234·提交 6da364945）/emoji 挂槽·reader-rss 新鲜度·packaging 同步 CI·brand-runtime·#51（W1232·第 72/73/74 槽见 gates.md 头注）；唯一未完项 MCP 注册＝本批真装清偿。
+> - **fastmcp 根因与修法**：原钉版 fastmcp>=0.1.0,<1.0 在今日 PyPI 不可满足——0.x 版本号已被项目方重发为 4 代 slim 构建物（server 面 import `mcp.server.request_state`，mcp SDK 1.2.0→1.30.0 共 9 版 wheel 探针全无此模块）；改锁 `fastmcp[server]>=4,<5`（实装 fastmcp 4.2.7 + fastmcp-slim 4.2.7 + mcp 2.3.0）。服务端 API 面（FastMCP(name, instructions=)＋@mcp.tool(annotations=)＋mcp.run()）零改动兼容，仅 pyproject 钉版与 docstring/README 安装行随契约更新。
+> - **判据**：in-memory Client 真挂载自测——5 工具全列、readOnlyHint 全 True（MOUNT SMOKE PASS）；mock 面 test_xiyouji_mcp.py＋test_xiyouji_mcp_extra.py **101 passed**；`from fastmcp import FastMCP, Context` server 面导入 OK。
+> - **.workbuddy 处置**：复核发现其非死残留——仍每日写入（最新 2026-12-04·W1405-W1408 真实收官日志·commit hash 与官方史一致）；经用户知情裁决删除（3.7MB·写入者下次会话可重建·gitignore 隔离不涉仓内面）；`.workbuddy-ai/` 已不存在。
+> - **状态**：已收官（本地提交待推送·hash 待台账回填）。
+> - **文件**：mcp-server/pyproject.toml、mcp-server/xiyouji_mcp.py、mcp-server/README.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1412_spec.json
+
 ### W1411（2026-12-04）：续接可见性铁律批
 
 **本批要点**（W1411 续接可见性铁律批）：
