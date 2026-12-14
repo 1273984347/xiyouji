@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T13:17:04.834Z",
+ "generated_at": "2026-12-14T15:15:38.126Z",
  "threshold": 3,
  "scope": "all",
  "bg_mode": "graphic",
@@ -40,6 +40,7 @@
   "data/concept-device.html": "a9ab157a66ba",
   "data/counterfactual.html": "c83a0d6133df",
   "data/criticism-history.html": "4c96eb38d669",
+  "data/cross-time-danmaku.html": "98da54691d4b",
   "data/cultural-misreading.html": "938059a9c29d",
   "data/customs-pass-route.html": "d664778e5189",
   "data/data-explorer.html": "39c8bf5a35a4",
@@ -189,11 +190,10 @@
   "en/workplace.html": "7f1747af4f7b",
   "about.html": "84b4ce2e3b40",
   "curated.html": "5925d7ff6241",
-  "dashboard.html": "e3467cffdc59",
-  "guide.html": "390e5f94b0cc",
   "dukou-engine.html": "63deb6dd5948",
+  "guide.html": "390e5f94b0cc",
   "index.html": "6a67ee5dd0e2",
-  "data/cross-time-danmaku.html": "98da54691d4b"
+  "dashboard.html": "43e3ec1c19e4"
  },
  "by_page": {}
 }

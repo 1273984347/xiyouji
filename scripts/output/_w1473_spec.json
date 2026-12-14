@@ -66,7 +66,15 @@
     "| docs/11-方案报告/工作复盘与优化分析报告/工作复盘与优化分析报告-2026-11-12.md | W1473 | resume 自动登记（W1450） |",
     "| docs/11-方案报告/工作复盘与优化分析报告/工作复盘与优化分析报告-2026-11-21.md | W1473 | resume 自动登记（W1450） |",
     "| docs/agent/gates.md | W1473 | resume 自动登记（W1450） |",
-    "| site/dashboard.html | W1473 | resume 自动登记（W1450） |"
+    "| site/dashboard.html | W1473 | resume 自动登记（W1450） |",
+    "| scripts/output/_w1167_nav_plan.json | W1473 | nav 注入计划产物（build_reader 连锁） |",
+    "| site/reader/index.html | W1473 | reader 首页重建 |",
+    "| site/reader/culture/INDEX.md | W1473 | culture 板块索引重建 |",
+    "| site/reader/culture/README.md | W1473 | culture 板块 README 重建 |",
+    "| site/reader/culture/index.html | W1473 | culture 板块页重建 |",
+    "| site/reader/culture/明代海外贸易与四洲通关框架对照专题.html | W1473 | 本篇 reader 版（新生成） |",
+    "| site/reader/culture/明代海禁政策对照专题.html | W1473 | 同板块旧页重写（build_reader 全量） |",
+    "| site/reader/culture/明代服饰舆服制度对照专题.html | W1473 | 同板块旧页重写（同上） |"
   ],
   "chain_artifacts": [
     ".github/workflows/README.md",
