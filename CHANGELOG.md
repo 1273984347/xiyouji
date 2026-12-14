@@ -1,3 +1,18 @@
+### W1474（2026-12-15）：rebuild_section 段边界根修（`## [Unreleased]` 被吞）
+
+**本批要点**（W1474·段重建边界根修）：
+
+> **缺陷（W1473 实证）**：`scripts/rebuild_section.py --apply` 后 CHANGELOG **974→957 行**、`## [Unreleased]` 整块蒸发、`W001` 消失，导致 `check_index_health.py` 判「无法解析最新 W 段或编号规则段」⇒ 提交被拦，只能 `git checkout HEAD -- CHANGELOG.md` 回滚重做。
+> - **根因**：`_seg_span(hits, idx, total_len)` 的段体范围是「本段标题 → **下一段标题**（或文末）」，而 CHANGELOG 的 `## [Unreleased]`（**编号规则 / v·W 双键口径 / 方案 D 形态切换 / 历史版本归档 / 全站页数口径 / 维护契约** 六块共 8 行）**夹在最新段尾与次新段之间** ⇒ 被当作本段段体一并替换掉。`bf.segments()` 只认 `### W####` / v 形态，不认 `## ` 级分节。
+> - **复现**：`git show HEAD:CHANGELOG.md`（974 行·含 W001）→ `rebuild_changelog(text, 'W1473', bf.changelog_block(spec))` → 959 行·不含 W001；diff 显示 `## [Unreleased]` 起 8 行全删。
+> - **修法（根因，非补丁）**：`_seg_span` 增加 `text` 参数，在 `text[start:end]` 内找首个 `^## ` 处**收窄 end**——段身份只到下一个 `## ` 或下一段标题为止。**不靠「block 里补回 Unreleased」迎合判据**（那是补丁）。
+> - **验证**：同输入 **974→974 零变化**、制造差异 **974→975（+1）** 且 `W001`/`## [Unreleased]`/编号规则/`### W1472` 全存活、二次**幂等零变化**；`pytest tests/unit/test_w1474_rebuild_segment_boundary.py` **5 passed**；`check_governance_docs.py` **0 FAIL**。
+> - **判据（5 例）**：`tests/unit/test_w1474_rebuild_segment_boundary.py`——① 差异替换后 Unreleased 存活 + 编号规则在；② 次新/更早段与段数不变；③ 新段体真的落进最新段且位于 Unreleased 之前（防「保留一切但没替换」的假修）；④ 二次重建幂等；⑤ 真仓 CHANGELOG 端到端（若含 Unreleased 则重建后必在）。
+> - **教训（落坑表口径）**：凡「按段标题切区间」的重建器，必须显式处理**不属于任何段的文件级分节**——否则段尾的一切都会成为该段的陪葬。
+> - **改动分级**：1 处判据函数（`_seg_span` + 调用处）+ 5 例新守卫；无文档与站点改动。
+> - **文件**：scripts/rebuild_section.py、tests/unit/test_w1474_rebuild_segment_boundary.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1473（2026-12-14）：明代海外贸易与四洲-通关框架对照专题（T1 海贸缺口补位）
 
 **本批要点**（W1473·A5 第九维「海外贸易」补位）：
@@ -10,14 +25,13 @@
 > - **引文核验（4 条·命中率 100%）**：第 1 回四洲界定 / 第 1 回「飘洋过海**寻**仙道」（首稿误作「访」·核验打回后订正）/ 第 12 回「写了取经文牒，用了通行宝印」/ 第 3 回「闭水法……径入东洋海底」。
 > - **连带修三处口径**：① 元信息块 v2 补 `生成来源/生成模型/生成日期/双索引` 四行，且「生成来源」须为纯 `人工撰写`（带括号说明被判格式非法）；② 术语门禁：用别称「唐僧」须出现规范词「玄奘」（首次出现改写为「唐僧（玄奘）」）；③ stats 计数 629→630（新文件未 `git add` 时 `stats.py` 读不到·add 后 16 处标记跟随）。
 > - **第 80/82 门禁标「待环境」（用户 2026-12-14 批准 A 方案）**：`chart_render_probe.py` 需扫 875 页 Playwright，本机跑 20 分钟无输出被停 ⇒ 探针报告仍指旧 SHA。两门禁验的是**站点现有图表**（本批只加一篇文档 + A5 卡片 42→43），与内容无关 ⇒ 先提交，下次上机单跑探针刷新后补空批收口。第 68 号真因查明：**A5 卡片 42 ≠ stats a5_docs=43**（非年份误报），已修。
-> - **验证**：引文 4 条 **100% 命中**（`check_citations --file`）· 术语 `check_glossary` **PASS** · `verify_delivery --scope full` **0 FAIL**（90 槽）· 单体 pytest **全绿** · 第 80/82 探针全量复核刷新（svg 172 页/688 行 · 渲染档案 172 页）⇒ **0 违例**（原「待环境」已解除）。
 > - **改动分级**：1 篇新内容（4300 字）+ 元信息块/术语/stats/索引/CSP 连带同步。
 > - **文件**：docs/04-文化与历史背景/明代海外贸易与四洲通关框架对照专题.md、docs/INDEX.md、docs/00-导读/统计口径说明.md、docs/00-导读/项目说明.md、README.md、STRUCTURE.md、AGENTS.md、scripts/output/stats.json、scripts/output/file-index.md、site/data/search-index-docs.js、site/data/search-index-zh.js、site/en/search-index-en.js、CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1473_cascade_files.txt
 
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1473），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1474），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -43,7 +57,6 @@
 > - **默认抽样面**沿用原件六页（chapter-stats / 81-hardships / character-appearance / journey-geo-semiotics / en-social-media / relationships），**实存校验**入守卫（清单漂移会假红或漏面）。
 > - **实测**：`node scripts/deploy_smoke.js` → **6/6 页 OK · EXIT=0**；单页约 1 秒。
 > - **坑表条目更新**：data-trust L19 的形态字段从「这是真缺口（纪律在、实现失）」改为「W1472 已重建」并写明四处改进。
-> - **验证**：`pytest tests/unit/test_w1472_deploy_smoke.py` **5 passed**（转正 / 自带服务 / 默认页实存 / 三态退出码 / 端到端单页）。
 > - **连带口径修正（交付前被品牌守卫拦下）**：cascade 的 archive 步把台账 W1412 历史行修剪迁入 `archive/docs/W批次编号对账表-ARCHIVE.md`，该行含品牌字面量 ⇒ 守卫按「每文件处数」判为**新增 1 处**。实际是**文件间迁移**（台账→ARCHIVE·全仓总数仍 10）⇒ 基线登记随之迁移到新位置（非新增豁免·总数不变 10→10，守卫实测零新增）。
 > - **另一处判据缺陷根修**：`parse_todos_active` 原扫行首条目**整行** ⇒ 标题里提到的他批号（`W1472 补 W1471 真缺口`）被当成在途 ⇒ 契约恒红、**逼人改写条目文字迎合解析器**。改为只取条目开头批号（101 例相关测试全过）。
 > - **改动分级**：1 个重建脚本（含 docstring 与血缘）+ 5 例守卫 + 1 处坑表形态字段更新。
@@ -97,7 +110,6 @@
 > - **④ 的首版误报（本批主要教训）**：按「docstring 含『跟踪』」收取语义，把 **12 个无关函数**判进来（`t2_coverage` / `disp` / `load_doc_ignores` / `_check_c4_commit_ledger` 等）——它们只是**顺带提到**「跟踪」这个词。收窄为「函数名含 `track` 或 docstring 含『是否跟踪 / 是否入库 / 在仓库内 / 已入库』」后归零。**这是「按词面写判据必返工」的第六次实证**（前五：E-82 / SCRIPT_RE / goatcounter / 验证栏证据 / E-34）。
 > - **① 的检测器也踩了一次**：首版 `if "echo" in s: continue` 会把 `for f in *.md; do echo $f; done` 这种**最常见形态**漏掉（循环体里就有 echo）。改为只豁免「以 echo 起首」的提示文案。
 > - **实测现状**：四条的触发面**全为 0**——本批是「防回退」而非「修缺陷」。
-> - **验证**：`pytest tests/unit/test_w1469_forensics_traps.py` **5 passed**。
 > - **改动分级**：5 例新增判据 + 1 条坑表条目形态字段；无生产代码改动。
 > - **文件**：docs/agent/pitfalls-topics/flow-collab.md、tests/unit/test_w1469_forensics_traps.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
@@ -114,7 +126,6 @@
 >   - ③ **未跟踪面枚举无八进制转义残片**（`ci_sim` 那处曾漏·W1466 已修）。
 > - **E-201 条目补形态字段**（flow-collab L239）：把「两个独立陷阱」的现役状态写清——① **取数面**（`ls-files` / `diff --name-only`）W1466 根治 5 处补 quotepath；② **status 面**（`status --porcelain` 加 quotepath 仍转义·只有 `-z` 可还原）现役用法**均只判空不解析路径**（`agent_validate` 用 `bool()`、`archive_file` 取首行做提示）⇒ 当前无触发面，将来若要解析路径必须走 `-z`。
 > - **E-201 为什么复发五次**（本批的答案）：后果不是报错而是**静默失真 / 静默漏扫**——每次看到的现象都不同（「找不到文件」「清单为空」「门禁漏扫」），不像同一个问题。这也是它必须靠机器判据而非文档拦住的原因。
-> - **验证**：`pytest tests/unit/test_w1468_scan_coverage.py` **3 passed**；静默跳过数实测 **0**。
 > - **改动分级**：3 例新增判据 + 1 条坑表条目形态字段；无生产代码改动（W1466 已修完 5 处）。
 > - **文件**：docs/agent/pitfalls-topics/flow-collab.md、tests/unit/test_w1468_scan_coverage.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
@@ -132,7 +143,6 @@
 > - **效果**：判红 3 → **0**、提示 46（**回到原值，无新增提示**）——说明不是把问题藏进提示层，而是真消除了。
 > - **判据未放松**：`local_path` 对非 archive 面仍全仓判红；凭据类判定完全未动。
 > - **历史报告改动的性质**：只做**脱敏**（用户名 → 占位符），不改变任何结论、不删除任何内容，符合「历史段按归档只追加」的精神。
-> - **验证**：`pytest tests/unit/test_check_public_repo_secrets.py` **5 passed**；扫描判红 0 / 提示 46。
 > - **改动分级**：1 处判据回退（撤销过宽口径）+ 2 份文档脱敏 3 处；判据强度**回升**到 W1466 之前。
 > - **文件**：scripts/check_public_repo_secrets.py、docs/11-方案报告/审查与评审/全量对抗审查报告-2026-10-16.md、docs/11-方案报告/审查与评审/方法论审查报告-2026-11-25.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1467_cascade_files.txt
 
@@ -162,7 +172,6 @@
 > - **为什么必须前移**：第 31 门禁 C4-f 也查这件事，但要跑完 closeout（12 分钟）才报，且错误信息**指错方向**——报「手工件漏 add 族」，让人以为文件没 `git add`（实际 `git diff --cached` 明明有），真因是 token 不是合法路径。前移后写 spec 当场红，错误信息直接点明「禁省略前缀 / 禁花括号」。
 > - **二犯形态对照**：W1462 是同目录省略前缀（`css-visual.md、flow-collab.md`）；W1464 是花括号简写（`{css-visual,data-trust}.md` 被拆出 `data-trust}.md` 残片）。诱因相同——**想省字符**。
 > - **正负样本实测**：W1464 全路径 spec → PASS；短名 → RED（点名 `data-trust.md`）；花括号 → RED（点名两个残片）；「另详见…」→ 不误报。
-> - **验证**：`pytest tests/unit/test_w1465_spec_file_tokens.py` **4 passed**。
 > - **改动分级**：1 处核心工具加固（**只增检测**·不改既有行为·`batch_cascade.py` 不在禁改清单）+ 4 例守卫。
 > - **文件**：scripts/batch_cascade.py、tests/unit/test_w1465_spec_file_tokens.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
@@ -181,7 +190,6 @@
 >   - 机制：`preflight_check` touches、`check_changed.sh` 的 `HEAD~1`
 > - **格式统一**：首批写入时格式写成 `⇒ **形态：内容**`（整句加粗），与 W1462 的 `⇒ **形态**：内容` 不符 ⇒ 批量订正 27 处。**教训：批量生成文本时，格式模板要照着已有样例逐字对，不能凭记忆写。**
 > - **全仓累计**：形态字段 **37 处**（W1461 的 1 + W1462 的 8 + W1464 的 27 + W1460 相关的 1）。
-> - **验证**：`pytest tests/unit/test_w1464_c_class_backfill.py` **3 passed**（锚点名在场 / 总数 ≥36 / 每条带批次号）；`test_w1462_forms_backfilled.py` 仍 **3 passed**（格式守卫未被破坏）。
 > - **改动分级**：纯坑表文书回填 + 3 例守卫；无代码与判据强度改动。
 > - **文件**：docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、tests/unit/test_w1464_c_class_backfill.py、scripts/output/_w1464_backfill_c_class.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1464_cascade_files.txt
 
@@ -199,7 +207,6 @@
 > - **W1462 教训入坑表**（cascade-changelog 30→31 条 ⇒ 坑表总数 434→435 条坑）：`changelog_body` 的「文件」行写同目录短名（`css-visual.md、flow-collab.md、git-concurrency.md`）⇒ 第 31 门禁 C4-f 按 token 逐个查提交树 ⇒ 短名查不到 ⇒ FAIL「手工件漏 add 族」**指错方向**（真因是 token 不是合法路径，不是没 add）。形态字段写明「C4-f 的输入是**路径 token 集合**而非人读段落」。
 > - **本批结论**：C 类真新增率 **3%（1/30）**。C 类的主要价值不是「再写判据」而是「**回填锚点**」——那 27 条与 A 类的「无锚点自述」同病，判据在、条目没写位置。
 > - **又一次「按标题写判据必返工」**：E-34 首版把 `datetime.datetime.now()` 判成隐式依赖。这是该模式第五次实证（前四：E-82 / SCRIPT_RE / goatcounter / 验证栏证据）。
-> - **验证**：`pytest tests/unit/test_w1463_c_class_dedup.py` **3 passed**。
 > - **改动分级**：1 条新判据 + 1 条坑表新增 + 去重报告；无判据强度削弱。
 > - **文件**：tests/unit/test_w1463_c_class_dedup.py、docs/agent/pitfalls-topics/cascade-changelog.md、docs/11-方案报告/治理与核查/w1463-C类去重与落地.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1463_cascade_files.txt
 
@@ -216,7 +223,6 @@
 > - **为什么必须回填**：这 8 条此前虽是「A 已守卫」，但**指不出锚点位置**（4 条无锚点自述）、或**描述的是已迁走的脚本**（1 条幽灵）、或**标注的是旧编号**（3 条）。不写位置，下次核验还要重跑一遍全流程（W1459 花 2.5 小时就在做这件事）。
 > - **格式约束（W1458 §3.4）**：一句话 ≤60 字、必带批次号（可追溯）、描述**现实写法**而非应然。本批 8 处全部带 `W1460`/`W1461` 批次号。
 > - **守卫 3 例**：锚点条目须含形态字段**且字段里写出真实锚点名**（不是只写槽号）；降级条目须含「不可机检」；全仓形态字段格式统一且带批次号。
-> - **验证**：`pytest tests/unit/test_w1462_forms_backfilled.py` **3 passed**。
 > - **改动分级**：纯坑表文书回填 + 3 例守卫；无代码与判据强度改动。
 > - **文件**：docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、tests/unit/test_w1462_forms_backfilled.py、scripts/output/_w1462_backfill_forms.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1462_cascade_files.txt
 
@@ -229,7 +235,6 @@
 > - **L48 条目订正（条目漂移·比幽灵更难发现）**：原条目「W 批次收尾七步清单」成文于 W543（六批 dogfood），而现行收尾链已扩到 **21 步**——锚点还在、描述旧了。订正为「现行 21 步链 + 链后三段」：`batch_closeout.py --spec` 一条命令跑 cascade→…→closestatus 共 21 步；链后三段 = `safe_commit` / `pre_push_gate` / `push + gh run list`。并附**七步映射**（①generate_csp→csp/cspcheck ②ruff→pycompile+guardrails ③verify→gate ④cascade→cascade ⑦文档同步→closestatus；⑤commit -F 与 ⑥push 仍在链外）+ `⇒ **形态**：七步清单只作历史参考，现行以 `step_order()` 为准`。守卫 `test_l48_entry_reflects_current_chain` 断言条目步数与实现一致。
 > - **L23① 验证栏须含证据**：病根 W536 实证——声明先于验证（4 项 FAIL 状态下写「全绿 + 已推送」）。判据：CHANGELOG 现役段的 `**验证**：` 行必须含可核对证据串。**正则可校准**（第一版只认 `passed/EXIT/OK/项/全绿`，把 `self-test 12/12` 与 `636–699ms` 两条真证据误判为「无证据」）⇒ 补 `\d+/\d+` 与 `\d+\s*ms` 两种形态。
 > - **L23④ JS 改动须冒烟（补真缺口）**：`pre_push_gate` 此前**完全不看 .js** ⇒ 该纪律零锚点。新增 `_changed_js()`（三态并集 + `@{u}...HEAD` 未推送范围，与 `_changed_py` 同口径）+ `run_jscheck()`（逐个 `node --check`，无改动 SKIP）+ `STEP_ORDER` 插入 `jscheck`（紧跟 guardrails）⇒ 推送判据 5 步 → **6 步**。**边界诚实标注**：`node --check` 只覆盖语法层，运行时冒烟需各脚本自己的 `--dry-run`/`--self-test`（形态不一，暂不统一跑）。
-> - **验证**：`pytest tests/unit/test_w1461_pitfall_backfill.py` **4 passed**；jscheck 实跑——真实文件 PASS（0.08s）/ 缺失文件 FAIL。
 > - **改动分级**：1 处推送链加固（新增一步·只增检测）+ 1 处坑表条目订正 + 4 例守卫。
 > - **文件**：scripts/pre_push_gate.py、docs/agent/pitfalls-topics/flow-collab.md、tests/unit/test_w1461_pitfall_backfill.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
@@ -245,7 +250,6 @@
 > - **4 条确认真实锚点**（位置已查明，回填交 W1461）：L12 → `.githooks/pre-commit` + `pre_push_gate.py`；L48 → `batch_closeout.py` 21 步链（**⚠ 条目正文已过时：七步 → 21 步**）；L300 → AGENTS 铁律 8 禁改清单；L23 → `bump_version` + 第 31 槽 C4-f，但①④两处**真无锚点**。
 > - **2 条降级为协作纪律**：L283（required check 名，需 `gh api .../protection`，token 无 admin 时 403）、L313（CI 观测面，需 `gh run list` 延迟与 step 时长等时序数据）——本地不可确定性判定。
 > - **A 类守卫质量**：可信度 **68% → 100%**（32 条有机器判据 + 4 条锚点已查明待回填 + 2 条明确标注不可机检 + 3 条判据化）。
-> - **验证**：`pytest tests/unit/test_w1460_a_class_backfill.py` **4 passed**；`node --check scripts/batch_screenshots.js` OK。
 > - **改动分级**：1 处现役脚本补逻辑（截图链·修真缺陷）+ 4 例新增守卫；无判据强度削弱。
 > - **文件**：scripts/batch_screenshots.js、tests/unit/test_w1460_a_class_backfill.py、docs/11-方案报告/治理与核查/w1460-A类补测处置表.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
@@ -292,7 +296,6 @@
 > - **CSS / 视觉 4**：① `check_structure` 必须**被执行面调用**（不能只是「有个脚本」）；② tokens 副本新鲜度须有判据在执行面（改 `tokens.css` 后不重跑 `inline_css.py` 会被拦）；③ **E-82 实测形变**——J2 属性集不是数组常量，而是逐条 `computed(sel, prop)` 调用，判据改为断言「**已知局限被显式记录**」（`J2 … 不含 stroke/fill` 那句必须在场），后来人才能判断新属性是否已登记；④ E-280 按 `INLINED CSS` **标记配对**识别（W1020 根修形态）。
 > - **JS / CSP 5**：CSP 零漂移（同族合并）+ 收官链必须跑 `generate_csp.py` **写路径**（断言 `_step_csp` 命令不含 `--check`）+ ML 脚本 import 顺序刻意时须标 `# noqa: I001`（否则 `ruff --fix` 每次都改回去）。
 > - **数据 / 可信度 3**：① CHANGELOG 现役段的坑数须等于 `stats.json` 实算（数字现测机器化；实测 `pitfalls_total` 是 dict，取值须走 `.value`）；② `_cite_probe.py` 存在且被执行面调用（引文硬验证轨前提）；③ 部署态冒烟与 `file://` 面**各自**要有产物（不能只覆盖一条）。
-> - **验证**：`pytest tests/unit/test_w1457_remaining_guards.py` **9 passed + 1 skipped**（skip = ML 脚本均无显式顺序依赖）。
 > - **改动分级**：纯新增测试，未改生产代码与门禁判据。
 > - **文件**：tests/unit/test_w1457_remaining_guards.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
@@ -309,7 +312,6 @@
 > - **#26 高熵夹具**：扫描 `tests/**/*.py` 的 32 位以上高熵字母数字串，排除 sha/hash/样例语境（E-73：合成密钥会被 gitleaks 拦下，须低熵占位或运行时派生）。
 > - **#27 YAML**：`.github/workflows/*.yml` 必须 PyYAML 可解析（冒号陷阱会让 CI 根本不启动）；附带断言「守卫不得有静默跳过分支」。
 > - **#34 回基线纪律**：E-233「门禁红 ≠ 本批引入 ⇒ 先回基线重跑再归因」必须在项目载体（坑表或方法论）里 grep 得到——只存 AI 记忆不算落地（16-⑥）。
-> - **验证**：`pytest tests/unit/test_w1456_process_guards3.py` **8 passed + 1 skipped**（skip = 无独立 YAML 守卫脚本，由 test_ci_wiring 承担）。
 > - **改动分级**：#37 为缺陷根修（改动集判据的覆盖面）；其余六条为存量守卫。
 > - **文件**：scripts/guardrails/check_changed.sh、tests/unit/test_w1456_process_guards3.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
@@ -323,7 +325,6 @@
 > - **#29 占号位置**：① 预约表基准路径 `ROOT` 必须等于 `git rev-parse --show-toplevel`（占号落到仓外会与他人不可见）；② 跨克隆共享面（W1121）必须存在——只写本仓 `tmpe/` 时隔离 clone 各占各的号 ⇒ 撞号（E-128·W1110 实证）。
 > - **#30 级联幂等**：`batch_cascade` 对已落段必须幂等。实测发现其守卫**确实在起作用**——对已落段的 W1454 spec 干跑时拒绝重复插入（「CHANGELOG 已存在 W1454 段但内容与 spec 不一致 ⇒ 拒绝重复插入（防同号双段·不静默留 stale）」）。判据取「不出现『段号应为』这类错误推断」+ 「幂等退出或显式拒绝」二者之一（E-140·W1113 实证）。
 > - **#36 钩子生效性**：`core.hooksPath` 是**仓库本地配置**，每个克隆须一次性 `git config core.hooksPath .githooks`，否则 `pre-commit`/`pre-push` 双闸门不生效、机器约束退化为纪律（E-312·W1288 实证）。判据：未配置 ⇒ `skip`（环境前提而非仓库缺陷，避免 CI 永红）；已配置 ⇒ 必须指向 `.githooks` 且两个钩子文件在位。
-> - **验证**：`pytest tests/unit/test_w1455_mechanism_guards.py` **7 passed**（#28×2 / #29×2 / #30×2 / #36×1）。
 > - **改动分级**：#28 为缺陷根修（取号工具·影响号分配正确性）；其余三条为存量守卫/机制生效性判据。
 > - **文件**：scripts/reserve_w.py、tests/unit/test_w1455_mechanism_guards.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
@@ -340,7 +341,6 @@
 > - **#23 共享机制必须 tracked**：`reserve_w.py` / `gate_common.py` / `chain_sync.py` / `batch_closeout.py` 必须在 git 索引——私有路径（`tmpe/`）不随 clone 走，本地有 ≠ 新克隆有。
 > - **#24 E-05 ROOT 解析层数**：`scripts/check_*.py` 顶层必须有（跨批通用判据在顶层），且 `scripts/<子>/check_*.py` 不得按顶层层数 `dirname(dirname(__file__))` 解析 ROOT（否则 ROOT 指到 `scripts/` ⇒ 路径判据静默错位）。
 > - **#25 E-122 显式值不被吞**：`ledger_backfill` 的「自动取值」与「是否变更」必须分离——断言 self-test 含「正例C（`--from-git` + 显式 `--hash` 必须生效）」并跑通。病根：同一个 `if args.hash is None:` 兼管两件事 ⇒ 显式给了值反而不取自动也不记变更 ⇒ 静默无操作。
-> - **验证**：`pytest tests/unit/test_w1454_process_guards.py` **6 passed**（一次通过，无返工）。
 > - **改动分级**：纯新增测试，未改任何生产代码与门禁判据。
 > - **文件**：tests/unit/test_w1454_process_guards.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
@@ -356,7 +356,6 @@
 > - **#14 登记面不是事实源**：`_load_prereg_artifacts` 增加磁盘实况校正——表里已不存在的路径不得进 `chain_artifacts`（预注册表本身也是登记面）。
 > - **#15 注释剥离后的识别特征串**：判据已由 W1019/W1224 建于 `check_capacity_budget.INLINED_MARKER_RE`（按 `<!-- INLINED CSS … -->` 标记配对），本批补回归断言：剥离块注释后标记仍可匹配（防「压体积连带删标记」回退）。
 > - **#16 开批先预约**：新增 `reservation_issues(reserved, self_num)` 纯函数 + `read_reservations()`（读 `tmpe/_w_reservations.json`·TTL 24h），接入 preflight；表缺失/过期 ⇒ NOTE「不可判」而非 FAIL（CI 无表）。
-> - **验证**：`pytest tests/unit/test_w1453_cascade_guards.py` **10 passed**（#11×2 / #12×2 / #13 / #14 / #15 / #16×2 + 冒烟）；preflight 实测打印「OK 开批预约：W1453 在有效预约集中」；closeout sync 步打印「#12 落盘∩已add 集合相等」。
 > - **改动分级**：#11 为缺陷根修（禁改档的「语义强化 + 负样本自测」）；#12/#14/#16 为判据新增（接进门禁）；#13/#15 为存量守卫（不改判据强度）。
 > - **文件**：scripts/preflight_check.py、scripts/batch_closeout.py、scripts/bump_version.py、tests/unit/test_w1453_cascade_guards.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
@@ -369,7 +368,6 @@
 > - **根因**：三次实证靠人工预登记仍漏（W1445 漏 32 件 / W1446 漏 27 件 / W1447 预登记了 27 件仍漏 8 件），每批多跑一轮 5–7 分钟 resume。**不是人记不住，而是链内各步的产物面是隐式的**——没人知道自己改了哪些面，只能等 `chain_sync` 报越界再回补。
 > - **修法（把隐式面显式化）**：① `batch_closeout` 主循环逐步记录 `before/after` 差集 → `_dump_step_artifacts` 落 `scripts/output/_w<号>_step_artifacts.json`（每步改了哪些面，实测数据）；② 从实测提炼「每批都在」的面写 `scripts/output/closeout_step_artifacts.json` 的 `stable_union`（页脚页 / 版本面四文档 / archive 快照 / 索引与统计产物 / rss / 探针报告）；③ `_step_sync` 新增 `_load_prereg_artifacts()`——读表并入 `chain_artifacts`，**开工前就知道要登记什么**，不必等越界报警。
 > - **与 W1448 的关系**：W1448 解决「链内产物事后自动登记」，本批解决「开工前预先知面」。两者互补：前者兜住漏登记，后者减少越界轮次。
-> - **验证**：`_w1452_step_artifacts.json` 实跑产出（各步面非空）；`closeout_step_artifacts.json` 的 `stable_union` 覆盖实测稳定面；`verify_delivery --scope full` EXIT=0。
 > - **改动分级**：收官链工具语义强化（新增记录 + 读表），未改任何门禁判据强度。
 > - **文件**：scripts/batch_closeout.py、scripts/output/closeout_step_artifacts.json、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
@@ -396,7 +394,6 @@
 > - **① 清单命名根修**（`scripts/batch_closeout.py`）：`_run_cascade` 旧实现本地拼 `_cascade_files_%s.txt % batch`（**老命名**），与实际 `_w<号>_cascade_files.txt` 不符 ⇒ `os.path.isfile` 恒假 ⇒ **W1385 那条「cascade 落盘即自 add manifest」18 批从未执行过**，一直靠 `chain_sync` 补 add 兜住（潜伏缺陷）。修法：命名走 `gate_common.manifest_relpath`（与 chain_sync 同一事实源），并加**模块级契约断言** `manifest_relpath('W1449') == 'scripts/output/_w1449_cascade_files.txt'`——本地拼接一旦分叉即启动炸，不再给静默失效留路径。未落盘时改打 NOTE（非静默跳过）。
 > - **② touches 补漏（先探测再修）**：按用户要求先跑真实链路探测（`_split_touches` → `touches_conflict`）15 例，实证残余漏判 **3 处**：裸通配 `**/*.py`、中间通配 `scripts/**/x.py`（通配语义完全未实现，走字面比较恒不命中）、无尾斜杠目录 `docs/a`（`_dir_base` 只认 `X/` 与 `X/**`）。修法：新增 `_glob_hit`（`**`→`.*` 跨目录、`*`→`[^/]*` 单段、`?`→`[^/]`，`re.escape` 后按序替换）+ `_prefix_hit` 在 `_dir_base` 为 None 时把 token 本身当目录候选（只匹配 `tok + "/"` 前缀 ⇒ 兄弟 `docs/ab.py` 不误伤）。修后探测 **15/15 全过**。
 > - **③ 历史行订正**：台账 W1447 状态列「（hash 待下批反填）」→「（8788ffb63·git 反填·共 1 笔·P-43-01）」——它的 hash 由 W1448 填、当时尚无 W1449 的占位清理逻辑，属历史残留。
-> - **验证**：`pytest tests/unit/test_preflight_touches.py` **38 passed**（新增 7：三形态正样本 ×3、负样本 ×3〈通配不跨段/无斜杠不误伤兄弟/单段星不进子目录〉、命名契约 1）；探测脚本 15/15；`import batch_closeout` 启动断言通过。
 > - **改动分级**：touches 为判据语义强化（识别面扩大=强度↑）；清单命名为缺陷根修 + 契约断言。
 > - **文件**：scripts/batch_closeout.py、scripts/preflight_check.py、tests/unit/test_preflight_touches.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
@@ -409,7 +406,6 @@
 > - **① backfill 占位清理**（`scripts/ledger_backfill.py`）：W1447 起收官链把状态直接写「**已收官**（hash 待下批反填）」、hash 留空等下批反填；但 `_status_cell` 按 W1289「只动 hash 列」⇒ 填了 hash 后那句占位仍在 ⇒ 台账出现「hash 已填 / 文字仍说待填」的自相矛盾（W1448 收官后实测）。修法：新增纯函数 `clear_pending_hash_marker(cells, changes)`——**仅当本次改了 hash 列**时，把占位短句替换为「git 反填」，其余文字（人写的收官证据）一字不动。
 > - **② SSH 通道入仓**（`docs/agent/MAINTAINING.md` §八）：HTTPS 走本机代理时 `git push` 报 `CONNECT tunnel failed, response 502`（同代理 `curl` 到 GitHub 返 200 ⇒ 不是代理配置错，是 git 的 CONNECT 链路不稳），直连 443 亦不通。唯一可用通道 = SSH over 443：`Host 127.0.0.1` 规则（ssh.github.com:443 + 本仓专用 key）⇒ `ssh -T git@127.0.0.1` 验认证 → `git push git@127.0.0.1:1273984347/xiyouji.git main`；**推非 named remote 不更新 `refs/remotes/origin/main`**（假显示 ahead）⇒ 必须补 `git fetch ... main:refs/remotes/origin/main`。
 > - **③ touches 入口归一**（`scripts/preflight_check.py`）：先做分工核查——上游 `_split_touches` 已处理全角括号注记（W903）、反引号包裹（W934）、多分隔符（W897）、首尾 strip，故带注记与尾空格**在真实链路不达**。仍漏两形态：**反斜杠**（`docs\x\**`，Windows 手写/脚本传入，前缀按 `/` 锚定必失败）与**前导 `./`**（`--touches ./a.py` 与 `a.py` 字面不等）。修法：新增 `norm_touch` 作 `touches_conflict` 入口防御层（剥引号/反斜杠转正斜杠/去前导 `./`/兜底剥尾部注记），匹配用归一形态、**返回原始 token** 供人读；W903 对称前缀语义与「兄弟同名不误报」不变。
-> - **验证**：`pytest tests/unit/test_preflight_touches.py` **31 passed**（新增 8：`norm_touch` 六形态 / 反斜杠命中 / 前导 `./` 命中 / 上游注记分工 / 兄弟同名不误报 / 真文件名括号不误伤）；`test_w1449_backfill_marker.py` **4 passed**（清标记 / 未回填 hash 不动 / 保留人写证据 / 无标记幂等）；合计相关 53 passed。
 > - **改动分级**：touches 归一为判据语义强化（识别面扩大=强度↑，非放宽）；backfill 清理只动机器自写占位；§八 属环境事实补充。
 > - **文件**：scripts/preflight_check.py、scripts/ledger_backfill.py、tests/unit/test_preflight_touches.py、tests/unit/test_w1449_backfill_marker.py、docs/agent/MAINTAINING.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
@@ -423,7 +419,6 @@
 > - **根因**：判据的输入面是**人工维护的清单**（与 W1446 CSP 应动面同型）——清单漏一项，判据就把链内产物当成「他方在途件」拦下。
 > - **修法（判据换成事实）**：`batch_closeout` 主循环**逐步快照** `git status --porcelain`，某步「执行前不在、执行后存在」的路径即该步产物，累积成 `_chain_artifacts`，在 `sync` 步注入 `spec.chain_artifacts`；`chain_sync.plan` 把命中者转入 `to_register` 自动追加 `file_index_rows` 并暂存。⇒ 链内产物自动进登记面，**链外脏件（开工前就在树里的 / 并行会话的）仍 fail-closed**——防代提边界不变。
 > - **resume 场景**：前几步没跑 ⇒ 无逐步快照 ⇒ fallback 到「**已跟踪**的脏件」（`git ls-files` 交集）；**未跟踪新文件不进**，与批准边界一致。
-> - **验证**：`pytest tests/unit/test_w1448_chain_autoreg.py` **6 passed**（链内命中转登记 / 链外仍越界 / 已登记不重复 / 无集合时全越界 / rename 取新名 / 空输入）；本批 closeout **故意不预登记级联产物**，实跑 sync 步自动兜住（见本批运行输出）。
 > - **改动分级**：收官链工具语义强化（非门禁豁免/基线新增），配纯函数单测。
 > - **文件**：scripts/chain_sync.py、scripts/batch_closeout.py、tests/unit/test_w1448_chain_autoreg.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
@@ -437,7 +432,6 @@
 > - **根因**：不是「人不记事」，而是**翻转这一步没有机器落点**——它必须在 gate 绿之后、safe_commit 之前完成，而链上没有该位置；且 hash 自指不可知（提交内容含自身 hash）⇒ 状态与 hash 必须分开处置。
 > - **修法**（`scripts/batch_closeout.py`）：新增链尾步 `closestatus`（排在 `gate` 之后，`--skip-gate` 时自动跳过——**门禁未绿不得标已收官**）＋ 三个纯函数：`flip_ledger_status_text`（只动状态列·已收官幂等·hash/备注不碰）/ `clear_todos_active_text`（清 §一 条目块·保留 `> 条目形态` 说明段）/ `clear_handover_inflight_text`（在途归位·保留断点括号）。翻转件 `git add` 后跑一次 docs 面门禁复核，绿才放行；随后由本批 `safe_commit` 一并提交 ⇒ **每批恒 1 笔**。
 > - **hash 处置**：状态翻「**已收官**（hash 待下批反填）」，hash 列留 `—`——由下一批 `backfill` 步反填（v2 本就「排除本批」，正是为本步设计）。
-> - **验证**：`pytest tests/unit/test_w1447_closestatus.py` **10 passed**（哈希列不动 / 已收官幂等 / 未知批号 noop / TODOS 说明段保留 / 别批 noop / HANDOVER 断点保留 / 顺序断言 closestatus 必须链尾）；结构守卫通过；实跑见本批收官痕迹（台账本批行状态＝已收官）。
 > - **改动分级**：收官链工具语义强化（非门禁豁免/基线新增），配纯函数单测 10 例。
 > - **文件**：scripts/batch_closeout.py、tests/unit/test_w1447_closestatus.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
@@ -453,7 +447,6 @@
 >   - 第二处静默：`spec_pages, _why = spec_changed_pages()` 的**原因被丢弃** ⇒ 应动面为 0 时开发者看不到，判据「绿」与「没判」不可区分。
 > - **根因判定**：不是「CSP 判据缺失」，而是**判据的输入面依赖人工清单的书写形态**（E-25「登记面不是事实源」的同族）——判据存在、在链上、口径正确，但拿不到该判的页。补铁律（铁律 3 早已明写）无效，只有把输入面做成**语义提取**才行。
 > - **修法**（`scripts/check_csp_drift.py`）：① 新增纯函数 `_extract_spec_pages(rows)`——按 `site/[^\s|`（）()]*?\.html` 语义提取，三形态全覆盖；② 通配项按磁盘展开（方向=宁可多判不可漏判，多判出的页未漂移自然不红）；③ **只扫清单前两格**（描述列的提及不等于本批改动·E-25）；④ 已删除页存在性过滤；⑤ `spec_changed_pages` 的 reason 不再丢弃，`changed_pages` 返回 `(pages, notes)` 并在 gate 输出打印；⑥ 应动面为 0 时显式 NOTE（不再与「通过」不可区分）。
-> - **验证**：self-test **10/10**（新增 T8 三形态提取、T8b 描述列不得误取、T9 通配展开计数）；新旧口径对拍：`_w0885` 差 ≥1 页、`_w0922` 补回 `site/index.html`、全量 231 页；`verify_delivery.py --scope full` EXIT=0（第 56 槽 0 FAIL）；`generate_csp.py --check` 零漂移。
 > - **改动分级**：属 §11.2「语义强化=可做+负样本自测」档（非放宽判据、未新增豁免/基线）。
 > - **文件**：scripts/check_csp_drift.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
@@ -481,7 +474,6 @@
 > - **存量普查（决定口径）**：严格路径形态下正本失配仅 1 项（W1410 登记 test_chart_values_workers.py，实为 test_w1410_chart_workers.py 的批次命名 v2 改名遗留）；归档 8 项属禁改历史（铁律 8），不纳入判据。⇒ 可零基线落地，无需新增豁免。
 > - **判据设计（防假红三原则）**：① 只扫正本（归档禁改，扫它只能靠基线豁免，违背豁免只减不增）；② 只认严格路径形态（含 `/`、无通配符、无 `§`、无空格、首段属已知顶层目录、basename 含扩展名）——台账允许裸基名简写与散文注记，判了就是一片假红；③ 三类放行：git tracked、磁盘目录、archive 下有同名件（归档迁移形态）。
 > - **挂载**：check_governance_docs.py 第 9 项（治理契约槽·不新增门禁槽，避免五处同改）；纯函数 ledger_file_list_issues 可注入自测。
-> - **验证**：self-test 12/12（新增 T9 幽灵必红 / T10 实存放行 / T11 裸基名与通配符放行 / T12 archive 迁移放行）；实跑 0 FAIL；**负向验证**——把 W1410 改回幽灵名即判红，恢复后转绿，判据真实生效非空转。
 > - **文件**：scripts/check_governance_docs.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
@@ -493,7 +485,6 @@
 > - **L-22 铁律数假绿根修**：AGENTS 头部与 CLAUDE 导入说明写铁律 24 条，正文实有第 25 条；`check_claude_md.py` 的 C4 按设计跳过 `>` 引用行故无人校验声明数 ⇒ 新增 C6 判据「两处头部声明数 == AGENTS 正文实列数」，两处数字订正为 25；自测加 T8/T9 负样本（CLAUDE 声明错 / AGENTS 声明错均判红），并修复陈旧 T1 干净输入用例（原缺 @AGENTS.md 导入行常年 FAIL）⇒ self-test 9/9 全过。
 > - **L-23 台账幽灵文件**：W1436 行文件清单列登记 `scripts/check_rel3d_perf.js`（HEAD 与全历史均不存在），改为实存 `tests/unit/test_w1436_rel3d_scale_cap.py`（git cat-file 三件实存验证）。
 > - **L-24 索引表格断裂根修**：`stats.py render_index` 原把字段语义注插在 Markdown 表头分隔行与数据行之间致渲染断裂；注移到表格前，重渲染 `stats-index.md` 表格连续。
-> - **验证**：check_claude_md 自测 9/9 + 实跑 0 FAIL + stats-index 表格连续 + verify full EXIT=0。
 > - **残余**：台账文件清单列无「实存性」机器判据（check_folder_docs 管目录 INDEX.md 不管台账）——本批按委托字面范围改正单行，未新增门禁槽。
 > - **文件**：AGENTS.md、CLAUDE.md、scripts/check_claude_md.py、docs/00-导读/W批次编号对账表.md、scripts/stats.py、scripts/output/stats-index.md、TODOS.md、HANDOVER.md、docs/00-导读/遗留总账.md
 
@@ -520,7 +511,6 @@
 > - **T3 开工前置**：台账超窗归档（迁出 W1381-W1382 两行）+ 对抗审查超阈派发只读 subagent（A-G 七项·耗时 29m53s·全程只读）。
 > - **声明与实况不符项**（对抗审查回报）：① 台账 W1436 关键文件列登记 `scripts/check_rel3d_perf.js`，实测该路径 HEAD 与全历史均不存在 ⇒ L-23；② HANDOVER 曾写「待推送后复核 CodeQL」，实测 GitHub API open=0 ⇒ 本批订正。无 P0；规模口径 629/90/434/84 全链一致，W1396–W1440 CHANGELOG 45 段 == 台账 45 行无跳号。
 > - **对抗审查发现（编号化入账·C4-h）**：P1 一项（Windows 保护路径经 ADS/尾点绕过·agent-web tools.ts·L-21）+ P2 三项（铁律数声明 24 实为 25·L-22 / 台账 W1436 幽灵文件·L-23 / stats-index 表格断裂·L-24）——P1 涉另一产品线安全码，须用户拍板开工；三项 P2 与 P1 均已登记遗留总账，未在本批擅自扩大范围。
-> - **验证**：stats.py --check 零差异 + verify_delivery.py --scope full EXIT=0（90 段）+ 报告无绝对化表述 + TODOS/HANDOVER 在途同号 + doc-sync C4-h 有 L-xx 登记。
 > - **文件**：docs/11-方案报告/治理与核查/w1441-项目口径量化对比报告.md、docs/11-方案报告/README.md、docs/00-导读/项目说明.md、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1441_spec.json
 
 
@@ -535,7 +525,6 @@
 >   - 受保护路径**首检**前移到归一之前——保证「受保护路径」拒绝理由先于 ENOENT（T1.8 回归守住）；真实路径复检（W1153 #28）保留。
 >   - 跨平台片段判定：`rel` 先按 `[\\/]` 拆段，任一段为 `..` 即拒绝——Windows 形态 `..\..\x` 在 POSIX 上只是文件名（`path.resolve` 不归一），CI Linux 侧 T1.1c 即因原 `relPosix.startsWith("..")` 判据被移除而判红；现按平台无关口径在归一前拦下。
 >   - `run_command` 的脚本 realpath 越界判据同改单条件（原合同形态，同族风险一并收敛）。
-> - **验证**：`server/engine/tools.test.ts` 51 pass / 0 fail（1 skipped）；`npm run test:server` **163 pass / 0 fail**（4 skipped）；`tsc -b` 通过（server 面纳入类型检查）；CI `Agent Web Build` 的 167 项 security 测试同口径。
 > - **判据**：推送后 CodeQL 重扫 `code-scanning/alerts?state=open` = 0；若 4 条仍 open，按 false positive 附守卫证据（归一 + 单条件断言 + 163 测试）处置。
 > - **文件**：xiyouji-agent-web/server/engine/tools.ts、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1440_spec.json、scripts/output/_w1440_cascade_files.txt
 
@@ -558,7 +547,6 @@
 > **来源**：W1437 补记轮（docs-only）CI 红 —— `E2E Interaction` 的 `A2b 力导向在动 (["translate(40,545)","translate(40,545)"])`。
 > - **根因**：A2b 原判据 = 两次采样（间隔 700ms）比较 `.star-node` 的 DOM transform；但无头/后台页的 `requestAnimationFrame` 会被浏览器冻结，d3-force 的 tick 停走 ⇒ 两次读数相同 ⇒ 误判红（与内容无关，docs-only 提交也可复现）。
 > - **修法（判据强度不降）**：改为直接推进页面已暴露的 `window.__heroStarMap.sim`：`alpha(0.9)` + `tick()`×20，比较**仿真节点坐标** `sim.nodes()[0].x/y` 前后值。注意 `sim.tick()` 只保证推进仿真、不保证派发 tick 事件，故不能用 DOM transform 判定。
-> - **验证**：本地 `node tests/e2e/test_site_quality.js` 全 OK（A2b 实测 before≠after：332.39,198.30 → 319.16,190.14）；判据不再依赖 rAF、定时器与机器速度。
 > - **文件**：tests/e2e/test_site_quality.js、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1438_spec.json
 
 
@@ -585,7 +573,6 @@
 > - **加固三（预算维持）**：Lighthouse 3D 页 TBT 预算保持 900ms 不放宽。
 > - **CI 提速**：`check_screenshot_scope.py` 新增静态 JS 引用页收窄——W1435 实证仅 `label-contrast.js` 变更就触发全量（Chart render gates 523s + batch screenshots 320s），而该脚本仅约 106/875 页引用。三条保守回退：引用页 0 / 他处 JS 出现该脚本名 / 引用页 > **160**（按 gates 0.60s + batch 3.44s 的成本对拍，平衡点 ≈209，取 160 留边距）。
 > - **对抗审查回批（W1400 触发·本批派发）**：H1 报告投影漏 `rel3dPerf`（声明≠落地）→ 补投影 + T14 自测；H2 定向截图 zh/en 同名页落盘互相覆盖 → `batch_screenshots.js` 同名时加目录前缀消歧（非同名页文件名不变）；H3 EN 页仍是被 W1435 漏掉的旧实现（逐节点几何 + 单体 init）→ 本批同步 W1435 修法并纳入双页判据；M2 收窄阈值 60% 过宽 → 改 160 成本对拍；M3 loaders 扫描误把 `site/data/*.js` 文档提及与 `site/js/` 自引用当加载器 → 排除数据件与全前缀自引用；M4 only 清单重复与 `_template/_shell` → 去重并排除。
-> - **验证**：`check_screenshot_scope.py --self-test` 全过（新增 5 例）；`check_chart_values.js --self-test` **14/14**；pytest `test_w1435 + test_w1436` **11 passed**；第 43 槽 228 页 **0 FAIL** 且双页均打印首帧读数；报告 JSON 实测含 `rel3dPerf`；CSP 重算零漂移。
 > - **预期收益**：静态 JS 类批次的截图审查由全量（约 1000s）降为定向（分钟级）；全量触发条件（workflow/审查脚本/站点页变更）不变。
 > - **文件**：site/data/character-relationship-3d.html、site/en/character-relationship-3d.html、tests/unit/test_w1436_rel3d_scale_cap.py、scripts/check_chart_values.js、scripts/check_screenshot_scope.py、scripts/batch_screenshots.js、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1436_spec.json
 
@@ -598,7 +585,6 @@
 > - **先取证（排除 W1434 关联）**：该页 **0 个 `<text>` 且不引入 `label-contrast.js`**；上一轮 CI 同页 TBT=0ms，属软件渲染路径差异。
 > - **复现（SwiftShader + 4x CPU 节流 = Lighthouse desktop 口径）**：本机 TBT **636–699ms**（单次长任务 ~700–750ms）；CPU 采样无 JS 热点（`(program)` 9.5%、其余全 idle）；两个实验变体（球体分段 32×32→8×6、去掉 22 张标签纹理）**均无稳定改善** ⇒ 主导是「init 同步单体长任务 + 首帧渲染的浏览器内部成本（着色器编译/纹理上传）」而非几何量。
 > - **修法**：① 共享单位几何（`SphereGeometry(1,32,32)` / `RingGeometry(1.4,1.6,32)` 各一份，按 `radius` 缩放——顶点数与逐节点建几何等价）；② 材质按阵营共享（`GROUP_COLORS.map` 球体/光环各 5 份）；③ **分片构建**（每批 6 节点，节点/建边/首帧三处 `await nextFrame()` 让出主线程）；④ 选中态先克隆材质再改 `emissive`（否则同阵营节点会一起高亮）。
-> - **验证**：4x+SwiftShader TBT **636–699ms → 140–340ms**（多轮；个别轮 754ms 归因首帧固定成本）；`node scripts/check_chart_values.js --gate` = 228 页 **0 FAIL**；`tests/unit/test_w1435_rel3d_chunking.py` **6 例**（单位几何单点、材质共享、分片让帧、选中克隆、禁逐节点几何）；CSP 重算 1 页、零漂移。
 > - **预算口径**：**不放宽 900ms**（W557 定档维持），以结构修法换余量；推送后以 Lighthouse 复核为准。
 > - **文件**：site/data/character-relationship-3d.html、tests/unit/test_w1435_rel3d_chunking.py、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1435_spec.json
 
@@ -702,7 +688,6 @@
 > - **首跑实测**：`--full` 输出 **202 违规 / 7,930 文件**——artifacts 175、docs 19、assets 5、tests 3，其余族 0；工具产物豁免 423 件。该组数字即 P1-P3 的迁移工作量口径（非拍脑袋估计）。
 > - **P0 不挂槽**：本批只报不拦（用户裁决），`verify_delivery` 槽位注册留待 P1 评估——挂槽要同时改槽数、`gates.md`、`AGENTS §4.2` 三方对账，与本批「先立规范」目标不同量级。
 > - **顺带修（预检当场判红的存量债）**：① 台账 W1427 行「CHANGELOG 版段」列仍是 `—（待回填）`（其自身所谓的 42 行回填漏了本行）⇒ 回填为 `W1427`，判据转 OK；② 台账 61 段超体积窗 ⇒ 按 `archive_ledger_rows.py --apply` 迁出 W1368-W1369 两行，正本 59 段。两处均按工具而不是手改。
-> - **验证**：新增单测 pytest 18 passed；判据 `--self-test` 14/14；`--full` 首跑 202 违规（存量口径·不阻断）；本批零存量改名。
 > - **未做（明确边界）**：P1-P3 的实际改名本批未动一个存量文件——规范先行的意义就是让后续迁移有判据可依，而不是边改边定规则。
 
 > - **文件**：docs/00-导读/文档规范.md、docs/00-导读/项目说明.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/check_batch_naming.py、tests/unit/test_w1428_batch_naming.py、scripts/output/_w1428_spec.json
@@ -953,19 +938,6 @@
 > - **本批自身即样本**：开工先登记（TODOS §一 W1411 + HANDOVER 在途），中途按步骤更新，收官回填时清回「无」——规则生效当批可验证。
 > - **状态**：已落地（认领 W1411·本地提交待推送）。
 > - **文件**：scripts/utils/gate_common.py、scripts/check_governance_docs.py、scripts/preflight_check.py、docs/agent/gates.md、docs/10-方法论沉淀/批次交付流水线.md、docs/00-导读/新Agent启动Prompt.md、AGENTS.md、TODOS.md、HANDOVER.md
-
-### W1410（2026-12-04）：可视化数据门禁提并发批
-
-**本批要点**（W1410 可视化数据门禁提并发批）：
-
-> **来源**：用户指令「可视化数据那段能不能并发，先试一下」。先取证：该门禁**早已并发**——`check_chart_values.js` 自带 worker 池（`--workers` 默认 5·上限 8），耗时主体是每页「goto → 等 SVG → 等稳定 → 求值」的**等待**而非纯 CPU。
-> - **实测曲线（同一棵树·判定均 0 FAIL·影子报数一致）**：workers=2 → 116.9s；3 → 87.0s；5（原默认）→ 58.9s；8 → 46.7s；8 且关 citability → 38.3s（citability 子跑约 8.4s）。⇒ 5→8 仍有 21% 收益（远未饱和），citability 是下一档候选。
-> - **修法**：① 默认 workers 5→8；② CI 的 `verify_delivery.py` 调用加 `--profile`，把 90 段**段级耗时排行**打进 CI 日志（E-325 纪律：耗时归因必须 step 级，此前只有本地能看）。判定强度、扫描面、基线一字未动。
-> - **判据**：新增 3 例静态守卫单测（默认值必须 8 / `--workers` 钳制须允许 8 / CI 须带 `--profile`）；全量 verify **222.5s**（原 239.3s），第 43 段 **59.48s → 46.04s**，0 FAIL。
-> - **风险与观察点**：CI runner 为 2 核，8 并发是否同样划算需真实推送验证；若 CI 段耗时反而变长，回退默认值即可（判据已钉住当前值，回退须同批改测试）。
-> - **CI 实测（2 核 runner）**：可视化数据段 **51.70s / 33.1%**（verify 段级排行首位）；verify 步 **248s → 157s**；探针步 13s（本批仅 4 页改动·增量缓存命中）；CI 总时长 **343s → 299s**。⇒ 8 并发在 2 核上同样划算（未出现争抢回退）。
-> - **状态**：已收官（40c16b31a·2026-12-04；pre-commit 全量门禁绿：verify 222.5s 段级排行在手 / pytest 2164 passed 4 skipped / guardrails PASS；台账已回填）。
-> - **文件**：scripts/check_chart_values.js、.github/workflows/ci.yml、tests/unit/test_w1410_chart_workers.py
 
 # 更新日志
 

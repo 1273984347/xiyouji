@@ -384,7 +384,8 @@
     "tests/unit/test_w1120_size_threshold_and_rebuild.py",
     "tests/unit/test_w1122_pending_faces.py",
     "tests/unit/test_w1124_closeout_rebuild.py",
-    "tests/unit/test_w1157_changelog_block_guard.py"
+    "tests/unit/test_w1157_changelog_block_guard.py",
+    "tests/unit/test_w1474_rebuild_segment_boundary.py"
    ],
    "weak_refs": [
     "batch_cascade.py",
@@ -4136,12 +4137,14 @@
    "tests": [
     "tests/unit/test_w1120_cascade_file_index_idempotence.py",
     "tests/unit/test_w1120_size_threshold_and_rebuild.py",
-    "tests/unit/test_w1124_closeout_rebuild.py"
+    "tests/unit/test_w1124_closeout_rebuild.py",
+    "tests/unit/test_w1474_rebuild_segment_boundary.py"
    ],
    "weak_refs": [
     "batch_closeout.py"
    ],
    "docs": [
+    "docs/00-导读/W批次编号对账表.md",
     "docs/agent/pitfalls-topics/cascade-changelog.md"
    ]
   },

@@ -44,10 +44,21 @@ def load_spec(path):
         return json.load(f)
 
 
-def _seg_span(hits, idx, total_len):
-    """段体范围 = 段标题起点 → 下一段起点（或文末）。"""
+def _seg_span(hits, idx, total_len, text=None):
+    """段体范围 = 段标题起点 → 下一段起点（或文末）。
+
+    **W1474 根修**：段边界**不得越过文件级分节（``^## ``）**——否则夹在段尾的
+    ``## [Unreleased]``（编号规则 / v/W 双键口径 / 方案 D / 归档说明 / 页数口径 /
+    维护契约六块）会被当成本段段体一并替换掉。W1473 实证：``--apply`` 后 CHANGELOG
+    974→957 行、``## [Unreleased]`` 整块蒸发、``W001`` 消失，导致 check_index_health
+    判「无法解析最新 W 段或编号规则段」。段身份只到下一个 ``## `` 或下一段标题为止。
+    """
     start = hits[idx][1]
     end = hits[idx + 1][1] if idx + 1 < len(hits) else total_len
+    if text is not None:
+        m = re.search(r"^## ", text[start:end], re.M)
+        if m:
+            end = start + m.start()
     return start, end
 
 
@@ -81,7 +92,7 @@ def rebuild_face(text, batch, block, kind):
     hits = _hits(text, kind)
     for i, (w, _st) in enumerate(hits):
         if w == bnum:
-            start, end = _seg_span(hits, i, len(text))
+            start, end = _seg_span(hits, i, len(text), text)
             new_text, changed = _replace_segment(text, start, end, block)
             return new_text, changed, ("已立段·就地重建" if changed else "已立段·内容一致·零变化")
     if kind == "changelog":

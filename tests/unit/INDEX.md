@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（203）
+## 文件（204）
 
 ### Python 脚本
 
@@ -217,6 +217,7 @@
 - `test_w1468_scan_coverage.py`
 - `test_w1469_forensics_traps.py`
 - `test_w1472_deploy_smoke.py`
+- `test_w1474_rebuild_segment_boundary.py`
 
 ---
 

@@ -1,3 +1,25 @@
+## W1474 rebuild_section 段边界根修（2026-12-15）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1474 | 认领行 W1474 |
+| scripts/（1 件） | W1474 | `_seg_span` 增 text 参数·段边界不越 `^## ` |
+| scripts/output/（1 件） | W1474 | 本批 spec |
+| tests/unit/（1 件） | W1474 | 5 例（Unreleased 存活/他段不波/新体真落/幂等/真仓端到端） |
+| TODOS.md | W1474 | 在途登记 |
+| HANDOVER.md | W1474 | 当前在途 |
+| CHANGELOG.md | W1474 | 本批变更记录 |## W1474 rebuild_section 段边界根修（2026-12-15）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| docs/00-导读/（1 件） | W1474 | 认领行 W1474 |
+| scripts/（1 件） | W1474 | `_seg_span` 增 text 参数·段边界不越 `^## ` |
+| scripts/output/（1 件） | W1474 | 本批 spec |
+| tests/unit/（1 件） | W1474 | 5 例（Unreleased 存活/他段不波/新体真落/幂等/真仓端到端） |
+| TODOS.md | W1474 | 在途登记 |
+| HANDOVER.md | W1474 | 当前在途 |
+| CHANGELOG.md | W1474 | 本批变更记录 |
+
 ## W1473 明代海外贸易与四洲-通关框架对照专题（2026-12-14）
 
 | 文件 | W | 说明 |
@@ -1052,26 +1074,5 @@
 | README.md | W1411 | 版本面级联 |
 | STRUCTURE.md | W1411 | 版本面级联 |
 | CITATION.cff | W1411 | 版本面级联 |
-
-## W1410 可视化数据门禁提并发批（2026-12-04）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（2 件） | W1410 | verify 调用加 --profile（段级耗时进 CI 日志） |
-| archive/docs/（6 件） | W1410 | 回窗（台账迁出） |
-| docs/00-导读/（2 件） | W1410 | 认领登记 + 回窗 |
-| docs/11-方案报告/（1 件） | W1410 | stats 纪元面 |
-| scripts/（2 件） | W1410 | 默认 workers 5→8（实测 -21%·判定零变化） |
-| scripts/output/（16 件） | W1410 | 本批新增 |
-| site/（3 件） | W1410 | 页脚版本面 |
-| site/data/（2 件） | W1410 | 页脚版本面 |
-| tests/unit/（3 件） | W1410 | 新增 3 例静态守卫 |
-| CHANGELOG.md | W1410 | 级联·现役段 |
-| HANDOVER.md | W1410 | 级联 + 进度面 |
-| pytest.ini | W1410 | stats 纪元面 |
-| README.md | W1410 | 版本面级联 |
-| STRUCTURE.md | W1410 | 版本面级联 |
-| AGENTS.md | W1410 | 版本面级联（脚注轮换） |
-| CITATION.cff | W1410 | 版本面级联 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。
