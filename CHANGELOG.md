@@ -1,3 +1,14 @@
+### W1482（2026-12-16）：计数链清偿批
+
+> **来源**：W1480 验收观察遗留的预存在漂移（preflight N1/N5 WARN 三处）——用户令「按顺序开始」的队列第 ② 项。W1481 收官后接续开批。
+> - **四处数字订正（事实源=磁盘实算与 stats.json）**：① `docs/00-导读/协议边界速查.md` docs/03 行 A4 209→210（W1477 补《五行理论》后磁盘实算）；② 同文件 docs/04 行 A5 42→44（W1473/W1476 两专题入库后）；③④ `docs/00-导读/新Agent启动Prompt.md` 两处 A1-A6 总数 629→632。订正后 `check_gov_doc_claims.py` 实跑 N1/N5 全「一致」零 FAIL（preflight N1/N5 WARN 清零）。
+> - **L-25 闭合重落**：W1481 批内完成的 L-25 闭合编辑（header 计数 3→1 + 状态✅）被收官链 refreshartifacts 采样 restore 吞失（38 次「restored 1 file(s)」波及非页面文件的嫌疑·待专项取证）——本批重落并留痕。至此 L-25/25a 闭环、未清偿余 L-26 一项（TODOS §二 T7 在案）。
+> - **登记义务**：W1480 状态列补 token「对抗审查已派发」（W1481 批内已落·触发器由 40 批硬拦清为距上次 1 批）；W1480 版段列补 W1480（W1427）。
+> - **遗留候选（须用户批准·不擅动）**：协议边界速查/启动 Prompt 计数 marker 化 + 挂 C5b 对账面（自动跟随·须改判据面）；check_gov_doc_claims 升格判红挂槽（其 docstring 自述升格需用户批准）。
+> - **验证**：check_gov_doc_claims 0 FAIL（N1/N5 一致）· preflight PASS · 全量门禁见收官提交验证栏。
+> - **文件**：docs/00-导读/协议边界速查.md、docs/00-导读/新Agent启动Prompt.md、docs/00-导读/遗留总账.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、STRUCTURE.md、docs/00-导读/项目说明.md、AGENTS.md、CITATION.cff、.github/workflows/README.md、site/index.html、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/tools-inventory.md、scripts/output/file-index.md、scripts/output/stats.json、scripts/output/entry-map.json、scripts/output/_w1482_spec.json、scripts/output/_w1481_spec.json
+> - **状态**：已落地（认领登记 W1482·待提交）。
+
 ### W1481（2026-12-16）：J1 裁决批
 
 > **来源**：W1480 验收观察判定的判据本体发现 J1（L-25·当时按范围纪律登记未修）——README 开发者区五条历史「当前批次」行全部带双豁免标记，而 C1/C6 首条匹配永久绑定 W1337 行 ⇒ C1 恒被豁免跳过（现行抬头从未被校验）、C6 锚在陈旧行。用户令「按顺序开始」后本批裁决执行。修法取证：README line 159 维护契约明文「禁止追加里程碑 / 批次速记」（历史行违反其自身契约）；cascade advance_readme 严格尾锚只命中现行行（历史行为老时代残留·信息全在 CHANGELOG）。
@@ -134,7 +145,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1481），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1482），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -930,20 +941,6 @@
 > - **仍未做**：手写页 5,390 处归并（D4 第三步）。
 
 > - **文件**：scripts/build_reader.py、DESIGN.md、docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1419_spec.json；另 site/reader 636 页（产物重生成，逐件见本 spec 登记面）
-
-
-### W1418（2026-12-07）：D4 第一步 间距密集区补档批
-
-**本批要点**（W1418 D4 第一步·间距密集区补档批）：
-
-> **来源**：W1415 体检报告 D4，用户在「先开 D4 第一步，补 5 档更新设计文件」上点名。
-> - **命名决策（关键）**：不往 `--space-1…12` 里塞中间值——那必须重排序号，等于一次性改写 871 页的消费位。改用**值命名命名空间** `--sp-<px>`（名即像素），插入新档永不重排，后续可机械迁移为唯一刻度。本批仅补密集区缺口 `--sp-6 / --sp-10 / --sp-14 / --sp-16 / --sp-18`；2/4/8/12 不重复定义（仍取 `--space-1/2/3/4`），避免同一数值出现第二个事实源。
-> - **实测依据**：手写页 239 页裸间距 px 分量 5,390 处 / 32 种取值，主力 `14px(4502)` `10px(3587)` `6px(1844)` `16px(999)` `18px(943)`，4px 栅格符合率仅 30.7%——实际节奏是 2px 步进，与旧 12 档令牌系统性错位 ⇒ **补档而非改值**（补档零视觉变化，改值要全站位移 2px 并重跑视觉基线）。
-> - **文档结构**：DESIGN 新增 §4A.9（两段式刻度 / 两类命名 / 使用口径 / reader 生成器登记为后续步骤），并按维护契约以子节追加、不打乱 §1–§11 既有编号；同时订正 tokens.css 旧注释「8pt 栅格」——实际取值是两段式步进（小值 2px / 大值 4px），8pt 表述不成立。
-> - **传播链**：`export_design_tokens`（201 键 / light 146 + dark 55）→ `inline_css --force` 638 页 → `generate_csp --check` 874 页 0 漂移；第 5 槽设计令牌对账 0 问题。
-> - **未做（明示）**：D4 第二/三步未动——reader 生成器（636 页 · 占全站裸间距 73%）须改模板而非改产物，登记待点名；手写页 5,390 处归并未动。本批只做「让令牌承认现实」，不改任何页面视觉。
-
-> - **文件**：site/tokens.css、DESIGN.md、docs/00-导读/design.md、scripts/output/design-tokens.json、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1418_spec.json；另 site 侧 638 页（令牌传播链重灌，逐件见本 spec 登记面）
 
 
 # 更新日志
