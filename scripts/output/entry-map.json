@@ -1225,6 +1225,7 @@
     "tests/unit/test_w1110_gate_slots.py"
    ],
    "weak_refs": [
+    "agent_validate.py",
     "check_script_coverage.py",
     "verify_delivery.py"
    ],
@@ -3435,6 +3436,7 @@
    "hook": [],
    "by_script": [
     "agent_start.py",
+    "agent_validate.py",
     "batch_closeout.py",
     "chart_render_probe.py",
     "check_csp_drift.py",
@@ -3447,6 +3449,7 @@
    ],
    "make": [],
    "tests": [
+    "tests/unit/test_agent_validate.py",
     "tests/unit/test_check_placeholder_hash_carrier.py",
     "tests/unit/test_w1110_gate_slots.py",
     "tests/unit/test_w1168_stat_events.py",

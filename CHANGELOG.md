@@ -1,3 +1,13 @@
+### W1483（2026-12-16）：队列③
+
+> **来源**：用户令「按顺序开始」队列 ③——W1480 验收观察后 D1-D6 已落仓推送（0fdb438b4 CI 30/30），按路线图先做归因合格判定再扩面。判定方法：隔离 worktree（HEAD 0553fca2e）重放场景矩阵，回放脚本按 D1-D6 后的新语义全锚点更新（证据 tmpe/obs_harness_1216/ 15 件·含 rep_r1/r2/r2b/r3/ra/csp_red 六信封）。
+> - **Part A 归因合格判定：合格 ✅**。重放 33 条（doc-sync 31 + a11y 2）：exact 10（30%）/ partial 20（61%）/ none 3（9%）——对照 W1480 基线（28 条·exact 11% / none 36%）大幅收敛；none 仅剩两个合法无锚面（C4 提交主张·C5e 分项之和）。D1-D6 全实弹命中：D1 冒号行号 exact×6（README.md:296 等）；D2 gates.md→真身路径；D3 canonical×7（C1 现行行缺失→README、C2→HANDOVER、C4-g/C4-claim→台账、C5d/C10→stats.json、C5e 主题→坑表正本）；D6 .py 主体归因（ledger_backfill.py 残留）；C4-e 复活真红（manifest 幽灵行 → 1 个级联面未入提交树）；C1 新语义真红（现行行缺失）。
+> - **Part B CSP adapter（第 56 槽 check_csp_drift.py --gate）**：注册表第三门禁 + 文本通道解析器 text_gate_result（FAIL 行 → records 经 to_record 全套归一·check 统一 csp-drift/CSP·fix_hint=CSP 专用条目；汇总 marker 缺失 ⇒ InfraError fail-closed；NOTE 行收敛 notes 上限 10；全等 FAIL 行去重）。自测 30→30 例（T26 真红灯样本解析 / T27 marker 缺失 / T28 绿输出零记录 / T29 NOTE 收敛 / T30 去重）；单元测试 45 例全绿（新增注册表三门禁 / 文本解析 / marker fail-closed 三例·原双门禁断言随扩面合法更新）。
+> - **端到端实弹**：主树绿态 PASS/0 记录（NOTE 收敛 1 条）；worktree 注入内联脚本漂移 → FAIL/1 条 partial 归因 site/index.html（hash sha256-mDnp…）→ 还原绿。三门禁 --list：csp-drift(56)/doc-sync(31)/a11y(14)。
+> - **验证**：agent_validate self-test 30/30 + pytest tests/unit/test_agent_validate.py 45 例 + 双端实弹（绿态/红态）+ 全量门禁见收官提交验证栏。
+> - **文件**：scripts/agent_validate.py、tests/unit/test_agent_validate.py、CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、STRUCTURE.md、docs/00-导读/项目说明.md、AGENTS.md、CITATION.cff、.github/workflows/README.md、site/index.html、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/tools-inventory.md、scripts/output/file-index.md、scripts/output/stats.json、scripts/output/entry-map.json、tests/unit/INDEX.md、tests/unit/README.md、pytest.ini、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1483_spec.json
+> - **状态**：已落地（认领登记 W1483·待提交）。
+
 ### W1482（2026-12-16）：计数链清偿批
 
 > **来源**：W1480 验收观察遗留的预存在漂移（preflight N1/N5 WARN 三处）——用户令「按顺序开始」的队列第 ② 项。W1481 收官后接续开批。
@@ -145,7 +155,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1482），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1483），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -924,23 +934,6 @@
 > - **未做**：未动其他依赖、未改直依赖清单、未改 SECURITY-AUDIT 档（禁改面）。
 
 > - **文件**：scripts/requirements-hashed.txt、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1420_spec.json
-
-
-### W1419（2026-12-07）：D4 第二步 reader 生成器令牌化批
-
-**本批要点**（W1419 D4 第二步·reader 生成器令牌化批）：
-
-> **来源**：用户点名「先做第 1 步，读模板常量看看 14/10/6 有没有刻意」。
-> - **取证结论（本批核心）**：`scripts/build_reader.py` 的 STYLE 为 66 行手写 CSS，无刻度注释。逐处比对后判定——**14/10/6 不是随手值**（14px 稳定承担行内水平留白：topnav gap / blockquote / summary / fold / chip 全是 14；10 与 6 承担纵向紧凑层级），**但也不是一套刻意的刻度**（同一份样式里混着 28/44/72/26/3/5/36 的长尾）。准确表述是「2px 节奏 + 少量版式特值」。
-> - **交叉验证（支撑 W1418 补档决策）**：reader 的 31 处组件间距中 **19 处正好落在新补的 6/10/14/16/18**——生成器与手写页各自独立收敛到同一组值，构成「补档而非改值」的独立证据。
-> - **两类分开处置**：组件间距 26 个 px 分量 → `--sp-*` / `--space-*`（**零视觉变化**，值逐一等值）；**9 类版式呼吸特值** → **保留**（28 导航下距 / 34 标题上距 / 26 小节下距 / 36 页脚上距 / 44 分块上距与空态 / 72 版尾底距 / 3·5·9 徽标垂直配平）。理由：这些值随正文 17px × 行高 1.9 ≈ 32px 的垂直韵律派生，按 4px 栅格归并会破坏阅读版面。
-> - **防复发**：把口径写进 STYLE 段首（「改样式前先读」四行），明确「新增样式禁写裸 px 间距；确需新特值须在段内登记并写明版式理由」——让下一个人改这份模板时不会重新引入字面值。
-> - **四连跑**（第 8 槽 PRE-26 纪律）：`build_reader` 636 页 → `inline_css --force` 638 页 → `generate_csp` 874 页 → `check_chapter_stats_sync` 100 回双源一致（漂移 0），末步 `generate_csp --check` 0 漂移。
-> - **实测收敛**：reader 侧裸间距 **14,614 → 7,630 处**，余者全为已登记特值。口径订正：reader 现为 **636 页**（旧记 623 为历史数）。
-> - **一次假警报留痕**：我用 `grep "sp-14: 14px"` 验证页内令牌，返回 0 一度误判为回归——实为内联时**去掉了冒号后的空格**（`--sp-14:14px`）。判据写错形态，不是代码错（与本批来源报告 §五 第 2 条同型）。
-> - **仍未做**：手写页 5,390 处归并（D4 第三步）。
-
-> - **文件**：scripts/build_reader.py、DESIGN.md、docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1419_spec.json；另 site/reader 636 页（产物重生成，逐件见本 spec 登记面）
 
 
 # 更新日志

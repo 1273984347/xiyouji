@@ -156,7 +156,8 @@ def _a11y_payload(summary=None, findings=None):
 
 
 def test_registry_has_two_gates():
-    assert set(av.CHECKS) == {"a11y", "doc-sync"}
+    # W1483 扩面后三门禁（原双门禁断言随注册表扩展合法过时·本断言保留防缩水）
+    assert set(av.CHECKS) == {"a11y", "csp-drift", "doc-sync"}
     assert av.CHECKS["a11y"]["slot"] == 14
     assert av.CHECKS["a11y"]["args"] == ("--dir", "site", "--format", "json", "--quiet")
     assert av.CHECKS["a11y"]["json_keys"] == ("summary", "findings")
@@ -336,6 +337,33 @@ def test_w1480_p2_filelist_cjk_guard():
     # 审查轮 P2-2：显式终止锚不截断含「有/未」的路径名（全树现零实例·防潜伏）
     r = _rec("C4-f: 文件清单 docs/03-主题与情节专题/未解之谜.md 有工作树未提交残留（漏 add）")
     assert (r["file"], r["precision"]) == ("docs/03-主题与情节专题/未解之谜.md", "partial")
+
+
+def test_w1483_registry_three_gates():
+    assert set(av.CHECKS) == {"a11y", "csp-drift", "doc-sync"}
+    assert av.CHECKS["csp-drift"]["slot"] == 56
+    assert av.CHECKS["csp-drift"]["output"] == "text"
+    assert av.CHECKS["csp-drift"]["marker"] == "---- 第 56 门禁 CSP 增量漂移："
+
+
+_CSP_RED = ("基点：0553fca2·本批改动页 4 个\n"
+            "FAIL  CSP 漂移：site/index.html 第 1 段内联块（哈希 sha256-a6xNcEZTfP5+） —— "
+            "本批改动页 ∩ 漂移页命中；该段内联脚本字节已变但 CSP meta 未同步｜修复：python scripts/generate_csp.py\n"
+            "---- 第 56 门禁 CSP 增量漂移：1 FAIL ----")
+
+
+def test_w1483_csp_text_channel_parse():
+    r = av.text_gate_result("csp-drift", av.CHECKS["csp-drift"], _CSP_RED, 1)
+    assert r["rc"] == 1 and len(r["records"]) == 1
+    rec = r["records"][0]
+    assert (rec["file"], rec["check"], rec["precision"]) == ("site/index.html", "csp-drift/CSP", "partial")
+    assert rec["fix_hint"] == av.FIX_HINTS["CSP"]
+    assert "generate_csp" in rec["fix_hint"]
+
+
+def test_w1483_csp_marker_missing_fail_closed():
+    with pytest.raises(av.InfraError):
+        av.text_gate_result("csp-drift", av.CHECKS["csp-drift"], "基点：x\n（无汇总行）", 1)
 
 
 def test_w1480_p2_dedupe_docsync_only():

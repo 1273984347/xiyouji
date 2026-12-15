@@ -62,6 +62,16 @@ SCHEMA = "harness.v1"
 # 注册表：phase-1 仅一项。args 是该判据的机器通道（--json 必须保留）。
 # ---------------------------------------------------------------------------
 CHECKS = {
+    "csp-drift": {
+        "slot": 56,
+        "script": "check_csp_drift.py",
+        "args": ("--gate",),
+        "timeout": 300,
+        "anchor": "docs/agent/gates.md（第 56 槽）",
+        "title": "CSP 增量漂移（本批改动页 ∩ 漂移页）",
+        "output": "text",
+        "marker": "---- 第 56 门禁 CSP 增量漂移：",
+    },
     "doc-sync": {
         "slot": 31,
         "script": "check_doc_sync.py",
@@ -98,6 +108,7 @@ FIX_HINTS = {
     "C6": "三处版本行 desc 段去掉 · ； — 分隔符",
     "C7": "首页展示块与 stats.json 权威值对拍后同步",
     "C8": "删除级联插入造成的同段重复行，保留一份",
+    "CSP": "跑 python scripts/generate_csp.py 重算内联脚本哈希（铁律 3：改内联脚本后必跑）",
 }
 FALLBACK_HINT = (
     "该判据无专用处置提示——读 docs/agent/gates.md（第 31 槽）对应支；"
@@ -389,6 +400,29 @@ def _subprocess_runner(cmd: list, timeout: int) -> tuple:
     return p.returncode, p.stdout or "", p.stderr or ""
 
 
+def text_gate_result(name: str, spec: dict, stdout, rc):
+    """文本通道判据（无 JSON 机器面·W1483：check_csp_drift 第 56 槽）。
+
+    FAIL 行 → records（经 to_record 归一：RE_FILE/冒号行号/canonical 全套适用）；
+    check code 统一标 CSP、fix_hint 走 CSP 专用条目；NOTE 行收敛为 notes（上限 10）。
+    汇总 marker 缺失 ⇒ InfraError（fail-closed·W1396 机器通道失效契约）。
+    """
+    lines = (stdout or "").splitlines()
+    marker = spec["marker"]
+    if not any(marker in ln for ln in lines):
+        raise InfraError("判据 stdout 缺汇总 marker（%r·判据崩溃或通道失效）" % marker[:40])
+    records = []
+    for ln in lines:
+        if not ln.startswith("FAIL"):
+            continue
+        rec = to_record(name, spec, ln)
+        rec["check"] = "%s/CSP" % name
+        rec["fix_hint"] = FIX_HINTS["CSP"]
+        records.append(rec)
+    notes = [ln.strip() for ln in lines if ln.strip().startswith("NOTE")][:10]
+    return {"rc": rc, "records": dedupe_records(records), "notes": notes}
+
+
 def run_gate(name: str, runner=None) -> dict:
     """调用一条判据并归因。runner 可注入（单测不跑真门禁）。"""
     spec = CHECKS[name]
@@ -397,6 +431,8 @@ def run_gate(name: str, runner=None) -> dict:
         raise InfraError("判据脚本缺失：%s（fail-closed）" % spec["script"])
     runner = runner or _subprocess_runner
     rc, stdout, _stderr = runner([sys.executable, script, *spec["args"]], spec["timeout"])
+    if spec.get("output") == "text":
+        return text_gate_result(name, spec, stdout, rc)
     payload = last_json_line(stdout, spec.get("json_keys", ("issues", "notes")))
     if name == "a11y":
         # W1480 审查轮（P2-3）：去重仅限 doc-sync——a11y 的静态文案规则可对同文件同行
@@ -541,6 +577,28 @@ def _self_test() -> int:
         == ("CITATION.cff", None, "partial"))
     case("T23 处置命令 .py 路径仍不误归因（T10 同款·D6 不倒退）", lambda: locate(
         "C5d", "C5d: stats.json 漂移——重跑 python scripts/stats.py --w W1480")[0] is None)
+    # ---- W1483：CSP adapter（文本通道）----
+    _RED = ("FAIL  CSP 漂移：site/index.html 第 1 段内联块（哈希 sha256-a6xNcEZTfP5+） —— "
+            "本批改动页 ∩ 漂移页命中；该段内联脚本字节已变但 CSP meta 未同步｜修复：python scripts/generate_csp.py")
+    _GREEN_OUT = "基点：0553fca2（merge-base origin/main HEAD）·本批改动页 4 个\n---- 第 56 门禁 CSP 增量漂移：0 FAIL ----"
+    _RED_OUT = "基点：0553fca2·本批改动页 4 个\n" + _RED + "\n---- 第 56 门禁 CSP 增量漂移：1 FAIL ----"
+
+    def _text(out):
+        # rc 模拟判据语义：汇总行「漂移：0 FAIL」⇒ 0，否则 1（"0 FAIL" 含子串 FAIL·不能按子串判）
+        return text_gate_result("csp-drift", CHECKS["csp-drift"], out, 0 if "：0 FAIL ----" in out else 1)
+
+    case("T26 CSP 文本通道解析（W1483·真红灯样本）", lambda: (
+        (lambda r: (r["records"][0]["file"], r["records"][0]["check"], r["records"][0]["fix_hint"] == FIX_HINTS["CSP"]))(_text(_RED_OUT))
+        == ("site/index.html", "csp-drift/CSP", True)))
+    case("T27 CSP 汇总 marker 缺失 ⇒ InfraError（fail-closed）", lambda: _raises(
+        lambda: text_gate_result("csp-drift", CHECKS["csp-drift"], "基点：x\n（无汇总行）", 1)))
+    case("T28 CSP 绿输出 ⇒ 零记录 rc=0", lambda: (
+        (lambda r: r["records"] == [] and r["rc"] == 0)(_text(_GREEN_OUT))))
+    case("T29 CSP NOTE 行收敛为 notes（上限 10）", lambda: (
+        (lambda r: 1 <= len(r["notes"]) <= 10)(_text(
+            "NOTE a\nNOTE b\n" + _GREEN_OUT))))
+    case("T30 CSP 全等 FAIL 行去重", lambda: (
+        (lambda r: len(r["records"]) == 1)(_text(_RED_OUT + "\n" + _RED + "\n---- 第 56 门禁 CSP 增量漂移：2 FAIL ----"))))
     case("T24 文件清单锚不截断含「未」的路径（审查轮 P2-2 负样本）", lambda: locate(
         "C4-f", "C4-f: 文件清单 docs/03-主题与情节专题/未解之谜.md 有工作树未提交残留（漏 add）")
         == ("docs/03-主题与情节专题/未解之谜.md", None, "partial"))
