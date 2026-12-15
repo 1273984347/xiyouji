@@ -1229,7 +1229,9 @@ def gather():
     inputs["foreign_append_only"] = _foreign_append_only(_dirty)
     try:
         _top = changelog_top(inputs["changelog"])
-        _mp = os.path.join(ROOT, "scripts", "output", "_cascade_files_W%03d.txt" % _top[1]) if _top else None
+        # W1480 根修：清单命名自 W649 起为 _w<数字>_cascade_files.txt（batch_cascade 产物名），
+        # 旧形态 _cascade_files_W<批号>.txt 永不存在 ⇒ C4-e 对现役批静默失明（NOTE 假通道）。
+        _mp = os.path.join(ROOT, "scripts", "output", "_w%03d_cascade_files.txt" % _top[1]) if _top else None
         inputs["cascade_manifest"] = (
             [ln.strip() for ln in open(_mp, encoding="utf-8").read().splitlines() if ln.strip()]
             if _mp and os.path.exists(_mp)

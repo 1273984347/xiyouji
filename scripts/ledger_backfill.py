@@ -320,6 +320,13 @@ def cmd_append_claim(args, path: str) -> int:
         print("FAIL  台账中找不到任何 W 行（结构异常）")
         return 1
     lines.insert(last + 1, row)
+    # W1480 根修：--dry-run 此前只挂在回填路径，append-claim 从不检查 ⇒ 声称「只演练不写盘」
+    # 却真实落盘（2026-12-16 W1480 开批实证：--dry-run 认领后真跑因「已存在」被拒）。
+    # 修法 = 写盘前显式干跑闸；getattr 兼容自测 Namespace（无该属性时按 false）。
+    if getattr(args, "dry_run", False):
+        print("DRY   只演练不写盘——将追加 W%03d 认领行（纯追加·未改任何既有行）·新行指纹 %s"
+              % (args.w, fingerprint(row)))
+        return 0
     write_ledger(path, lines)
     print("OK    已追加 W%03d 认领行（纯追加·未改任何既有行）·新行指纹 %s" % (args.w, fingerprint(row)))
     print("      提交提示：若工作树同时有他方未提交的台账行，用 git update-index --cacheinfo 精确暂存本行，"
@@ -380,17 +387,8 @@ def _st_compose_git_status(fails):
     if wnum_commit_index(["chore: 提及 W940 教训但不带批次标签"]):
         fails.append("散文提及 W 号（无 type(w###): 标签）不得计入提交索引")
 
-def _st_from_git_precedence(path, fails):
-    """自测组 3：--from-git 的显式值优先级回归锁。"""
-    # W1042 根因修复回归锁：--from-git 分支**不得吞掉**显式 --status/--hash/--cascade
-    # （原实现把「取值优先级」与「是否产生变更」耦合在同一个 `is None` 判断里 ⇒ 显式值静默丢失；
-    #   同族缺陷：--cascade 只在 else 分支处理 ⇒ --from-git --cascade X 也被吞）
-    _idx932 = wnum_commit_index(["abc1234 feat(w932): 主体提交", "def5678 chore(w932): 收官回填"])
-
-    def _row932():
-        return next(row for row in read_ledger(path) if row.startswith("| W932 "))
-
-    # 正例 A：--from-git 纯自动 ⇒ status + hash 均反填
+def _st_case_auto_backfill(path, fails, _idx932, _row932):
+    """正例 A：--from-git 纯自动 ⇒ status + hash 均反填（W1480 棘轮：自 _st_from_git_precedence 拆出）。"""
     rc = cmd_backfill(argparse.Namespace(w=932, hash=None, cascade=None, status=None,
                                         touches=None, expect=None, verify=None, dry_run=False,
                                         from_git=True),
@@ -402,7 +400,10 @@ def _st_from_git_precedence(path, fails):
             fails.append("正例A 自动反填 hash 应为首笔 abc1234")
         if "共 2 笔" not in _row932():
             fails.append("正例A 自动反填 status 应含「共 2 笔」")
-    # 正例 B：--from-git + 显式 --status ⇒ **显式值生效**（本批根因·原实现静默吞掉）
+
+
+def _st_case_explicit_status(path, fails, _idx932, _row932):
+    """正例 B：--from-git + 显式 --status ⇒ 显式值生效（本批根因·原实现静默吞掉）。"""
     rc = cmd_backfill(argparse.Namespace(w=932, hash=None, cascade=None,
                                         status="**已收官**（显式覆盖）", touches=None,
                                         expect=None, verify=None, dry_run=False, from_git=True),
@@ -411,7 +412,10 @@ def _st_from_git_precedence(path, fails):
         fails.append("正例B --from-git + 显式 --status 应成功")
     elif "显式覆盖" not in _row932():
         fails.append("正例B 显式 --status 必须生效（原实现被静默吞）")
-    # 正例 C：--from-git + 显式 --hash ⇒ 显式 hash 生效，status 仍走自动
+
+
+def _st_case_explicit_hash(path, fails, _idx932, _row932):
+    """正例 C：--from-git + 显式 --hash ⇒ 显式 hash 生效，status 仍走自动。"""
     rc = cmd_backfill(argparse.Namespace(w=932, hash="zzz9999", cascade=None, status=None,
                                         touches=None, expect=None, verify=None, dry_run=False,
                                         from_git=True),
@@ -420,7 +424,10 @@ def _st_from_git_precedence(path, fails):
         fails.append("正例C --from-git + 显式 --hash 应成功")
     elif "zzz9999" not in _row932():
         fails.append("正例C 显式 --hash 必须生效")
-    # 正例 D：--from-git + 显式 --cascade ⇒ 级联列被回填（同族吞参修复）
+
+
+def _st_case_explicit_cascade(path, fails, _idx932, _row932):
+    """正例 D：--from-git + 显式 --cascade ⇒ 级联列被回填（同族吞参修复）。"""
     rc = cmd_backfill(argparse.Namespace(w=932, hash=None, cascade="cas7777", status=None,
                                         touches=None, expect=None, verify=None, dry_run=False,
                                         from_git=True),
@@ -429,6 +436,24 @@ def _st_from_git_precedence(path, fails):
         fails.append("正例D --from-git + 显式 --cascade 应成功")
     elif "cas7777" not in _row932():
         fails.append("正例D 显式 --cascade 必须生效（原实现在 --from-git 下被吞）")
+
+
+def _st_from_git_precedence(path, fails):
+    """自测组 3：--from-git 的显式值优先级回归锁。"""
+    # W1042 根因修复回归锁：--from-git 分支**不得吞掉**显式 --status/--hash/--cascade
+    # （原实现把「取值优先级」与「是否产生变更」耦合在同一个 `is None` 判断里 ⇒ 显式值静默丢失；
+    #   同族缺陷：--cascade 只在 else 分支处理 ⇒ --from-git --cascade X 也被吞）
+    # W1480 棘轮：正例 A-D 拆四个助手（触碰即被拦·complex-structure 16>15 消号）；
+    # fails.append("正例…") 字面量原样保留——自测末尾的动态计数按该源码模式统计。
+    _idx932 = wnum_commit_index(["abc1234 feat(w932): 主体提交", "def5678 chore(w932): 收官回填"])
+
+    def _row932():
+        return next(row for row in read_ledger(path) if row.startswith("| W932 "))
+
+    _st_case_auto_backfill(path, fails, _idx932, _row932)
+    _st_case_explicit_status(path, fails, _idx932, _row932)
+    _st_case_explicit_hash(path, fails, _idx932, _row932)
+    _st_case_explicit_cascade(path, fails, _idx932, _row932)
     # 负例 4：--from-git 且该 W 无批次提交且未显式给 status ⇒ 必红（不可凭空反填收官状态）
     rc = cmd_backfill(argparse.Namespace(w=929, hash=None, cascade=None, status=None,
                                         touches=None, expect=None, verify=None, dry_run=False,
@@ -446,6 +471,14 @@ def _st_from_git_precedence(path, fails):
                            path)
     if rc == 0:
         fails.append("负例5 重复认领必须判红")
+    # 正例 4（W1480）：--dry-run 认领 → rc=0 且零写盘（行数不变）
+    _n_before = len(read_ledger(path))
+    rc = cmd_append_claim(argparse.Namespace(w=999, desc="干跑批", session="自测",
+                                             touches="x.py", dry_run=True),
+                           path)
+    _n_after = len(read_ledger(path))
+    if rc != 0 or _n_after != _n_before:
+        fails.append("正例4 append-claim 干跑必须 rc=0 且零写盘（W1480 根修回归）")
 
     print()
     if fails:

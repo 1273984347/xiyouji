@@ -287,3 +287,4 @@
 + W1477 补全仓唯一 A4 引用断链五行理论，明刊层扩三种未入表明刊，并纠正聚星堂自引之误·无 workflow 结构改动）。
 + W1478 移植创界山 A4 门禁纪律，ci_sim 由 shell 包装改 argv 直调并退码直取·无 workflow 结构改动）。
 + W1479 移植 zk-quiz RULES 真源表、创界山四列门禁清单、stock-scanner 分层验证·无 workflow 结构改动）。
++ W1480 适配器归因修复 D1-D6 与 J1-J3 入账 L-25/26/27、复盘报告入库、ledger 干跑根修、台账归档 2 行·无 workflow 结构改动）。

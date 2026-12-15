@@ -1,3 +1,19 @@
+### W1480（2026-12-16）：Harness 适配器归因修复
+
+> **来源**：用户 2026-12-13 Harness Lv.3 路线图第一步「W1396 验收观察」欠账清偿——2026-12-16 隔离 worktree 实跑完成（主树零写入·原始信封存 tmpe/obs_harness_1216/ 本地件·9 份可复现），28 条真实红记录判定**归因漂移**（exact 3 / partial 15 / none 10），按路线图冻结扩面、本批先修适配器。用户令「可以」开批。
+> - **D1-D6 适配器根修（scripts/agent_validate.py·不改判据本体）**：① D1 冒号行号——RE_COLON_LINE 后缀锚定补位提取（C5/C5b/C5c 的「README.md:301」形态此前全降 partial；「对比度 2.85:1」负样本防误命中）；② D2 具名映射——C3 消息裸名「gates.md」定位到真身 docs/agent/gates.md；③ D3 canonical 定位——C1/C2/C5d/C10/C4-g 按 code、C4 认领行按消息锚、C5e 按主题名查判据单一事实源 PITFALL_TOPIC_FILES（file-only 转 partial 不猜行号；C4 提交主张与 C5e 之和保持 none 不硬安锚）；④ D4 C5c 专用处置提示（原归一 C5「跑 stats 刷新」不对症——真解法是实体化或行内豁免）+ fix_hint 改精确键优先；⑤ D5 全等记录去重（观察期文件行重复 token 出 CHANGELOG.md×2 实锤）；⑥ D6 文件清单锚（施工态回归发现·铁律 14 同批根治）——RE_FILE 刻意排除 .py/.cff/.ini 后缀（防 C5d 处置命令误归因），但 C4-f「文件清单 X」消息的 X 就是违规主体（本批施工态 5 条 none 实锤），按消息锚点精确提取。
+> - **回归与自测**：test_agent_validate 新增 14 例（消息串逐字取自观察期真实信封——判据消息形态漂移时回归自动红·行为信封法）；agent_validate self-test 扩至 T15-T25；实测 test_agent_validate 42 例全绿 + self-test 25/25（全仓收集数以级联 stats 步为准）；双门禁主树真跑（doc-sync 施工态真跑 25 条全部 partial 归因（0 unattributed·D1-D6 生效实证；暂存后 C4-f/C5d 按提交面与级联 stats 步消解）；a11y PASS）。
+> - **判据本体发现 J1-J3 入账遗留总账（L-25/26/27·待用户裁决另批修）**：J1 C1/C6 首条匹配被 README 六条历史「当前批次」行的双豁免标记致盲（现行抬头从未被校验·worktree 实测剥标记即红 W1337≠W1479）；J2 a11y 对比度 findings 行号硬编码 0 且规则只认「选择器+直接色值」CSS 规则形态（style 属性裸声明不可见）；J3 C4 提交主张红的可触发域为全仓未用号（w777 实测 PASS 不红·换全仓未用四位号才红·号值见遗留总账 L-27）。
+> - **同批根修（铁律 14）**：ledger_backfill.py --append-claim --dry-run 声称「只演练不写盘」却真实落盘（本批开批实证：dry-run 认领后真跑因「已存在」被拒）——写盘前干跑闸（getattr 兼容自测 Namespace）+ 自测正例 4 + 真机干跑前后字节对拍零写盘；ledger_backfill self-test 14 正 5 负 0 FAIL。
+> - **复盘批角色（本批同时认领·W1164 复盘触发器硬拦清偿）**：工作复盘与优化分析报告 2026-12-16 篇入库（覆盖 W1434-W1480 区间·距上篇复盘 8 天越 T1 硬拦线 6 天），方案报告 README 分区表编号 160 登记、目录索引与 §五 计数同步 25。
+> - **连带根修（铁律 14·本批施工中实锤）**：check_doc_sync.py 的 C4-e 级联清单路径仍找旧命名 `_cascade_files_W<批号>.txt`（现役命名=W649 起 `_w<数字>_cascade_files.txt`）⇒ C4-e 对现役批静默失明（清单在却被报「不存在」·与 J1 同属死检查族）——一行路径根修复活，C4-e 立即恢复「staged ⊇ 清单」强校验并实测通过；
+> - **台账维护**：archive_ledger_rows 迁出 W1420-W1421 两行入归档表（窗口 61 段超 60 清偿·preflight 体积窗 FAIL 处置）；W1480 认领行本批落。
+> - **对抗审查已派发并回收（八维 A-H）**：0 P0 / 2 P1 / 7 P2 全部当批闭环——P1×1 区间提交数 git rev-list 五口径实证订正（90→67 笔·T3 未越线）、P1×1 回归例数三处统一为实况 14 例；P2 五项代码根修（自测 help 计数、文件清单锚显式终止 + C4 族收窄、去重收窄 doc-sync、ini/toml 后缀缺口、canonical 两处窄错位）+ .agent 点前缀归因补齐 + L-25/26 计划批次列改未排期；既有触及面 ledger_backfill complex-structure 16>15（触碰即被拦族）按棘轮先例拆四助手消号（字面量断言原样保计数）。
+> - **遗留（取证未修·待点名）**：CLAUDE.md 协议边界速查 03/04 板块计数漂移 2 处（A4 应 210、A5 应 44·preflight N1 WARN）与新 Agent 启动 Prompt a1_a6_docs=629 漂移（N5 WARN）同族，建议下一批计数链批清偿；Backlog 对账 29 批 ≥ 25 到期，建议独立对账批。
+> - **验证**：agent_validate self-test 25/25 + test_agent_validate 42 例全绿（全仓收集数以级联 stats 步为准）+ ledger self-test 0 FAIL + 干跑零写盘对拍 + 双门禁真跑；全量门禁与对抗审查结论见本验证栏更新与收官提交。
+> - **文件**：scripts/agent_validate.py、tests/unit/test_agent_validate.py、scripts/ledger_backfill.py、scripts/check_doc_sync.py、docs/00-导读/遗留总账.md、docs/11-方案报告/工作复盘与优化分析报告/工作复盘与优化分析报告-2026-12-16.md、docs/11-方案报告/README.md、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、README.md、STRUCTURE.md、docs/00-导读/项目说明.md、AGENTS.md、CITATION.cff、.github/workflows/README.md、site/index.html、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/tools-inventory.md、scripts/output/file-index.md、scripts/output/stats.json、scripts/output/entry-map.json、tests/unit/INDEX.md、tests/unit/README.md、pytest.ini、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1480_spec.json、scripts/output/_w1480_cascade_files.txt
+> - **状态**：已落地（认领登记 W1480·待提交）。
+
 ### W1479（2026-12-15）：T4 治理移植 ③④②：RULES 真源表 + gates 四列 + 分层验证 L0–L6
 
 **本批要点**（W1479·T4 E9 治理移植 ③④② 三条）：
@@ -105,7 +121,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1479），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1480），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -930,21 +946,6 @@
 > - **同批订正**：gates.md 第 12 槽原文把私有块识别写成「`tokens.css —` 注释特征」，该判据 W1019 已废（剥注释即失效·228 页误判实证），W1022 已改为标记配对——本批把描述同步为现役口径，避免文档继续误导。
 
 > - **文件**：scripts/check_token_coverage.py、docs/agent/gates.md、docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1417_spec.json
-
-
-### W1416（2026-12-06）：残留圆角定档批
-
-**本批要点**（W1416 残留圆角定档批）：
-
-> **来源**：W1415 收官后用户在「40 处残留逐页定档 + 50% 先报批」上点名。
-> - **定档原则**：按**元素语义**定，不按数值就近。胶囊类元素（`.pill` / `.data-badge` / `.evo-step` / `.cat-pill` / `.topic-btn` / `.adaptation-chip` / `.danmaku-fly` / `#banner` / `#search-input`）一律走 `--radius-pill`——`999px` 会被 clamp 到元素半高，与 14/16/20/22px 视觉等同，而语义可读；卡片面板族（`.panel` / `.stat` / `table` / `.kpi-card`）统一 `--radius-xl` 8px；小方块图例与印章走 `--radius-sm`；6px 高进度条走 `--radius-md`。合计 41 处。
-> - **中英不一致修正**：`en/guide.html` 的 `.path-card` 写 10px 而中文版已是 `--radius-lg`，取中文版现值对齐——这是镜像站漂移，不是档位争议。
-> - **自含页不留例外**：`site/404.html` 上批被令牌可达性守卫跳过（无半径令牌定义）。本批按其既有「页内令牌副本」先例（W1273 补 `--accent-primary`）补 `--radius-md/lg/pill` 三档后归并 2 处——用「补定义」消掉「留例外」。
-> - **视觉位移留痕**：41 处中仅 2 项位移 >2px——`.radio-box` 拟物收音机面板 14→8（−6px）、`#banner` 横幅 20→pill(clamp 12.5)（−7.5px），已在报告 D5 定档表标注「建议人眼复核」，其余 ≤2px。
-> - **报批项 R-1（未获批前不落判据）**：`border-radius: 50%`（100 处 / 71 页）申请**形态豁免**——圆形是几何形态非圆角档位，令牌化会让意图失真；同批申请 `0`（1 处虚线图例显式直角）。材料含豁免类型 / 度量 / 复核期 180 天 / 退出条件 / owner，见体检报告 §六 R-1。
-> - **残留归零进度**：全站私有块裸圆角由 485 处 → **101 处**，且 101 全是上述两形态，无第三种裸值。
-
-> - **文件**：site/404.html、docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1416_spec.json；另 site 侧 39 页（残留圆角定档所在页，逐件见本 spec 登记面）
 
 
 # 更新日志

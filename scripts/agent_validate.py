@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""agent_validate.py — Validation Harness phase-2：双门禁适配器（W1396 建 / W1398 扩面）。
+"""agent_validate.py — Validation Harness phase-2：双门禁适配器（W1396 建 / W1398 扩面 / W1480 归因修复）。
 
 ## 定位（必读）
 
@@ -51,6 +51,9 @@ import re
 import subprocess
 import sys
 
+# W1480 D3：C5e 主题 → 坑表正本文件映射复用判据本体的单一事实源（不复制·防双源漂移）。
+from check_doc_sync import PITFALL_TOPIC_FILES  # noqa: E402 — 同目录判据模块
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SCHEMA = "harness.v1"
@@ -82,12 +85,16 @@ CHECKS = {
 }
 
 # 判据 code → 处置提示（C1-C8 有专用提示；C9/C10 及未来 code 走 FALLBACK，见 T7）。
+# W1480 D4：C5c 补专用提示——原来归一到 C5 的「跑 stats 刷新」不对症（裸数字的解法是
+# 实体化或豁免，刷新 stats 不消红）；fix_hint() 改为「精确键优先、族前缀兜底」。
 FIX_HINTS = {
     "C1": "README 抬头（W/日期）与 CHANGELOG 顶段对齐；或给该行加 doc-sync:exempt 豁免",
     "C2": "HANDOVER 头链链首 W 与 CHANGELOG 顶段对齐",
     "C3": "AGENTS 门禁清单上限与 gates.md/verify 实况对齐（84 槽）",
     "C4": "本批四件套/文件清单/台账 hash 与 git 事实对齐（见 gates.md 第 31 槽 C4 各支）",
     "C5": "跑 py -3 scripts/stats.py --w <批号> 刷新口径；禁手改 <!--stats:KEY--> 标记",
+    "C5c": "裸聚合数字实体化：加 <!--stats:KEY--> 标记（新聚合量先登记 scripts/stats.py META）；"
+           "常量/历史时点用行内 <!--doc-sync:exempt--> 豁免",
     "C6": "三处版本行 desc 段去掉 · ； — 分隔符",
     "C7": "首页展示块与 stats.json 权威值对拍后同步",
     "C8": "删除级联插入造成的同段重复行，保留一份",
@@ -111,11 +118,36 @@ RE_CODE = re.compile(r"^([A-Z]\d+[a-z]?(?:-[a-z])?)\s*:")
 # 「python scripts/stats.py …」是处置命令，不是违规文件（W1396 实测误归因）。
 # 第二支为根目录 md 通式（pitfalls.md / TODOS.md / DESIGN.md 等），前置断言防嵌套误吞。
 RE_FILE = re.compile(
-    r"((?:docs|site|scripts|tests|archive|dataset|source|\.github)/[\w.\\/\-]+\.(?:md|html|json|css|js|ya?ml))"
-    r"|(?<![/\w])([A-Za-z][\w.-]*\.md)"
-)
+    r"((?:docs|site|scripts|tests|archive|dataset|source|\.github|\.agent)/[\w.\\/\-]+\.(?:md|html|json|css|js|ya?ml))"
+    r"|(?<![/\w])([A-Za-z][\w.-]*\.(?:md|ini|toml|cff))"
+)  # W1480 审查轮：branch1 增 .agent（点前缀目录此前经 branch2 丢首点）；branch2 增 ini/toml/cff
+# （json/txt 刻意不进 branch2——裸「stats.json」是 C5d 的对比目标而非叙事文件，交给 canonical D3）
 RE_LINE_PAIR = re.compile(r"L(\d+)\s*与\s*L(\d+)")  # C8：第一个是前次，第二个是违规行
 RE_LINE = re.compile(r"(?:L|行\s*)(\d+)")
+# W1480 D1：冒号行号（判据 where= 形态「README.md:301」）——后缀锚定，防「对比度 2.85:1」
+# 这类比例串被当行号（.85 不在扩展名表内 ⇒ 不命中）。RE_LINE 先行，本式只补位。
+RE_COLON_LINE = re.compile(r"\.(?:md|html|json|css|js|ya?ml|cff|txt|ini|toml)[:：](\d+)")
+# W1480 D6（观察期回归发现·铁律 14 同批根治）：RE_FILE 刻意不含 .py（防 C5d 的
+# 「重跑 python scripts/stats.py」处置命令被当违规文件），但 C4-f 的「文件清单 X 残留/未入
+# 提交树」消息里 X 就是违规主体（W1480 施工态实锤：agent_validate.py/test_agent_validate.py/
+# ledger_backfill.py/CITATION.cff/pytest.ini 五条全落 none）——按消息锚点精确提取。
+# W1480 审查轮（P2-2）：终止锚改显式双形态（防「有/未」入路径名的截断隐患·当前全树零实例）。
+RE_FILELIST = re.compile(r"文件清单 (\S+?)(?: 有工作树| 未入提交树|（|$)")
+# W1480 D2：判据消息给「裸文件名」但根下并无此件——具名映射到真身路径
+# （C3 消息只写「gates.md」，实际是 docs/agent/gates.md，观察期实测定向到不存在的根文件）。
+KNOWN_BARE_NAMES = {
+    "gates.md": os.path.join("docs", "agent", "gates.md"),
+}
+# W1480 D3：code → canonical file（判据消息不带任何路径时按 code 给诚实定位——
+# 只给文件不给行号 ⇒ precision 仍是 partial，不猜行号）。观察期 10 条 none 记录里
+# 8 条可由此表回到 partial；C4 提交主张与 C5e 之和两条保持 none（无单一可指文件）。
+CANONICAL_FILES = {
+    "C1": "README.md",
+    "C2": "HANDOVER.md",
+    "C5d": "scripts/output/stats.json",
+    "C10": "scripts/output/stats.json",
+    "C4-g": "docs/00-导读/W批次编号对账表.md",
+}  # 信封 file 字段仓内惯例为正斜杠（与 a11y_result 归一一致）——直接字面量，不走 os.path.join
 
 
 class InfraError(RuntimeError):
@@ -147,10 +179,22 @@ def locate(code: str, message: str) -> tuple:
     """提取 (file, line, precision)。提取不到即 None——不猜、不编造。
 
     Windows 反斜杠路径先归一为 /，否则 (?<![/\\w]) 前置断言会把嵌套路径误判为根文件。
+    W1480 D1：RE_LINE 不中时补试冒号行号（「README.md:301」形态）；D2：裸文件名经
+    KNOWN_BARE_NAMES 映射到真身路径（C3 的「gates.md」→ docs/agent/gates.md）。
     """
     msg = (message or "").replace("\\", "/")
     mf = RE_FILE.search(msg)
     path = (mf.group(1) or mf.group(2)) if mf else None
+    if path is None and code.startswith("C4"):
+        # W1480 D6：C4-f 的「文件清单 <路径>」形态（RE_FILE 不认 .py 后缀）；
+        # 审查轮收窄到 C4 族（「文件清单 」锚仅 C4-f 两支消息使用）。
+        mf2 = RE_FILELIST.search(msg)
+        if mf2:
+            path = mf2.group(1).rstrip("。；,，")
+    if path and "/" not in path:
+        known = KNOWN_BARE_NAMES.get(path)
+        if known:
+            path = known.replace("\\", "/")
     line = None
     mp = RE_LINE_PAIR.search(msg)
     if code.startswith("C8") and mp:
@@ -159,6 +203,10 @@ def locate(code: str, message: str) -> tuple:
         ml = RE_LINE.search(msg)
         if ml:
             line = int(ml.group(1))
+        else:
+            mc = RE_COLON_LINE.search(msg)
+            if mc:
+                line = int(mc.group(1))
     # 只有行号没有文件也算 partial——不能标 none 后从 unattributed 中消失。
     precision = "exact" if path and line else ("partial" if path or line else "none")
     return path, line, precision
@@ -167,15 +215,53 @@ def locate(code: str, message: str) -> tuple:
 def fix_hint(code: str) -> str:
     """code → 处置提示；未知 code 回落通用提示（T7：无 KeyError）。
 
-    变体归一：C5d / C5e → C5；C4-b → C4（判据族的处置同源）。
+    W1480 D4：精确键优先（C5c 有专用提示），无精确键再按族前缀归一
+    （C5d / C5e → C5；C4-b / C4-e / C4-f / C4-g → C4——判据族的处置同源）。
     """
+    if (code or "") in FIX_HINTS:
+        return FIX_HINTS[code]
     m = re.match(r"[A-Z]\d+", code or "")
     return FIX_HINTS.get(m.group(0) if m else "", FALLBACK_HINT)
+
+
+def canonical_file(code: str, message: str):
+    """W1480 D3：判据消息不带路径时按 code / 消息锚点给诚实定位（file-only ⇒ partial）。
+
+    返回 None = 保持 none（C4 提交主张、C5e 之和——没有单一可指文件，不硬安锚点）。
+    C5e 主题名 → 坑表正本文件取 check_doc_sync.PITFALL_TOPIC_FILES（单一事实源·不复制映射）。
+    """
+    if code in CANONICAL_FILES:
+        base = CANONICAL_FILES[code]
+        if code == "C1" and "未解析出现役顶段" in (message or ""):
+            # W1480 审查轮（P2-5①）：仅 C1 的「CHANGELOG 未解析出现役顶段」病灶在 CHANGELOG；
+            # 锚不可放宽到「含 CHANGELOG」——失配消息（「≠ CHANGELOG 顶段」）病灶仍在 README
+            return "CHANGELOG.md"
+        if code == "C4-g" and "无法取得" in (message or ""):
+            # W1480 审查轮（P2-5②）：git 基础设施 fail-closed，无单一可指文件
+            return None
+        return base
+    msg = message or ""
+    if code.startswith("C4") and "无对账表认领行" in msg:
+        return CANONICAL_FILES["C4-g"]
+    if code == "C5e":
+        m = re.search(r"坑表主题「([^」]+)」", msg)
+        if m:
+            topic = PITFALL_TOPIC_FILES.get(m.group(1))
+            if topic:
+                return topic.replace("\\", "/")
+        if "AGENTS 分项" in msg:
+            return "AGENTS.md"
+    return None
 
 
 def to_record(name: str, spec: dict, issue: str) -> dict:
     code = code_of(issue)
     path, line, precision = locate(code, issue)
+    if path is None and line is None:
+        # W1480 D3：消息无路径且无行号 → 按 code/消息锚点给 canonical file（不猜行号）。
+        canon = canonical_file(code, issue)
+        if canon:
+            path, precision = canon, "partial"
     return {
         "check": "%s/%s" % (name, code or "NA"),
         "slot": spec["slot"],
@@ -186,6 +272,20 @@ def to_record(name: str, spec: dict, issue: str) -> dict:
         "fix_hint": fix_hint(code),
         "anchor": spec["anchor"],
     }
+
+
+def dedupe_records(records: list) -> list:
+    """W1480 D5：判据对文件行重复 token 会发射全等记录（观察期 CHANGELOG.md×2 实测）——
+    按 (check, file, line, message) 去重，保序保留首条。"""
+    seen = set()
+    out = []
+    for r in records:
+        key = (r.get("check"), r.get("file"), r.get("line"), r.get("message"))
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(r)
+    return out
 
 
 def a11y_result(name: str, spec: dict, payload: dict, script_rc: int) -> dict:
@@ -299,10 +399,14 @@ def run_gate(name: str, runner=None) -> dict:
     rc, stdout, _stderr = runner([sys.executable, script, *spec["args"]], spec["timeout"])
     payload = last_json_line(stdout, spec.get("json_keys", ("issues", "notes")))
     if name == "a11y":
+        # W1480 审查轮（P2-3）：去重仅限 doc-sync——a11y 的静态文案规则可对同文件同行
+        # 两个同罪元素产出全等记录（合法同形·E2-2 行号 0 抬高碰撞面），不适用全等去重。
         return a11y_result(name, spec, payload, rc)
     issues = payload.get("issues") or []
     notes = payload.get("notes") or []
-    return {"rc": rc, "records": [to_record(name, spec, i) for i in issues], "notes": notes}
+    result = {"rc": rc, "records": dedupe_records([to_record(name, spec, i) for i in issues]),
+              "notes": notes}  # W1480 D5：doc-sync 消息全带区分 token，全等即真重复
+    return result
 
 
 def envelope(name: str, result: dict) -> dict:
@@ -371,7 +475,7 @@ def render_human(env: dict) -> str:
 
 
 def _self_test() -> int:
-    """T1-T7：纯函数 + 注入 runner；不跑真门禁、不写盘。"""
+    """T1-T25：纯函数 + 注入 runner；不跑真门禁、不写盘。"""
     cases = []
 
     def case(name, fn):
@@ -408,6 +512,41 @@ def _self_test() -> int:
     case("T14 仅行号不落 unattributed", lambda: envelope(
         "doc-sync", {"rc": 1, "records": [to_record("doc-sync", CHECKS["doc-sync"], "C3: L12")],
                      "notes": []})["unattributed"] == [])
+    # ---- W1480 D1-D6 回归（消息串取自 2026-12-16 观察期真实信封） ----
+    case("T15 冒号行号提取（D1·观察期实锤形态）", lambda: locate(
+        "C5", "C5: README.md:301「99 项自动化门禁」=99 ≠ stats.json gate_count=84"
+              "（跑 python scripts/stats.py --w <批号> 刷新或修正文档）")
+        == ("README.md", 301, "exact"))
+    case("T16 比例串 2.85:1 不误当行号（D1 负样本）", lambda: locate(
+        "C5", "C5: 对比度 2.85:1 低于阈值（无文件路径形态）")[1] is None)
+    case("T17 C3 裸名具名映射（D2）", lambda: locate(
+        "C3", "C3: gates.md 门禁清单止于 83，verify 实况最高槽位 84（声明落后于代码实况）")
+        == ("docs/agent/gates.md", None, "partial"))
+    case("T18 C1 canonical 定位（D3）", lambda: to_record(
+        "doc-sync", CHECKS["doc-sync"],
+        "C1: README 抬头（2026-11-27）W1337 ≠ CHANGELOG 顶段（2026-12-15）W1479")["file"]
+        == "README.md")
+    case("T19 C5e 主题映射走判据单一事实源（D3）", lambda: canonical_file(
+        "C5e", "C5e: 坑表主题「CSS / 视觉渲染」声明 90 条 ≠ 实测 91 条（改完坑表须实算分项）")
+        == "docs/agent/pitfalls-topics/css-visual.md")
+    case("T20 C5c 提示对症且 C5d 仍走族提示（D4）", lambda: "实体化" in fix_hint("C5c")
+        and fix_hint("C5d") == FIX_HINTS["C5"])
+    case("T21 全等记录去重（D5·观察期 CHANGELOG.md×2 实锤）", lambda: len(dedupe_records([
+        {"check": "doc-sync/C4-f", "file": "CHANGELOG.md", "line": None, "message": "m"},
+        {"check": "doc-sync/C4-f", "file": "CHANGELOG.md", "line": None, "message": "m"}])) == 1)
+    case("T22 C4-f .py 主体经文件清单锚提取（D6·施工态实锤）", lambda: locate(
+        "C4-f", "C4-f: 文件清单 scripts/agent_validate.py 有工作树未提交残留（漏 add）")
+        == ("scripts/agent_validate.py", None, "partial")
+        and locate("C4-f", "C4-f: 文件清单 CITATION.cff 有工作树未提交残留（漏 add）")
+        == ("CITATION.cff", None, "partial"))
+    case("T23 处置命令 .py 路径仍不误归因（T10 同款·D6 不倒退）", lambda: locate(
+        "C5d", "C5d: stats.json 漂移——重跑 python scripts/stats.py --w W1480")[0] is None)
+    case("T24 文件清单锚不截断含「未」的路径（审查轮 P2-2 负样本）", lambda: locate(
+        "C4-f", "C4-f: 文件清单 docs/03-主题与情节专题/未解之谜.md 有工作树未提交残留（漏 add）")
+        == ("docs/03-主题与情节专题/未解之谜.md", None, "partial"))
+    case("T25 C1 的 CHANGELOG 分支 canonical（审查轮 P2-5①）", lambda: to_record(
+        "doc-sync", CHECKS["doc-sync"],
+        "C1: CHANGELOG 未解析出现役顶段（期望 ### W###（日期）：标题）")["file"] == "CHANGELOG.md")
 
     bad = 0
     for name, ok, err in cases:
@@ -450,7 +589,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default="", help="显式落盘路径（如 tmpe/harness_last.json）；缺省不写")
     ap.add_argument("--no-out", action="store_true", help="显式声明不写盘（与默认等价）")
     ap.add_argument("--list", action="store_true", help="列出注册表（不写盘）")
-    ap.add_argument("--self-test", action="store_true", help="契约自测 T1-T14（不写盘、不跑真门禁）")
+    ap.add_argument("--self-test", action="store_true", help="契约自测 T1-T25（不写盘、不跑真门禁）")
     a = ap.parse_args(argv)
 
     if a.list:

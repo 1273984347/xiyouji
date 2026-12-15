@@ -227,3 +227,135 @@ def test_last_json_line_custom_keys():
 def test_last_json_line_indented_multiline():
     payload = json.dumps(_a11y_payload(), indent=2)
     assert av.last_json_line("NOTE x\n" + payload, ("summary", "findings"))["findings"] == []
+
+
+# ---- W1480：适配器归因修复 D1-D6 回归（消息串逐字取自 2026-12-16 观察期真实信封
+# tmpe/obs_harness_1216/*.json——非合成；判据消息形态漂移时本组会红） ----
+
+M_C5 = ("C5: README.md:301「99 项自动化门禁」=99 ≠ stats.json gate_count=84"
+        "（跑 python scripts/stats.py --w <批号> 刷新或修正文档）")
+M_C5B_AGENTS = "C5b: AGENTS.md:3 标记数字 631 ≠ stats.json a1_a6_docs=632（跑 python scripts/stats.py --w <批号> 刷新）"
+M_C5C = ("C5c: 裸聚合数字 1 处未实体化（W904 起判红——实体化加 <!--stats:KEY-->；豁免：整行或命中后置 "
+         "<!--doc-sync:exempt-->·常量/历史时点/功能描述适用·前 20）：README.md:302「9 篇」")
+M_C1 = "C1: README 抬头（2026-11-27）W1337 ≠ CHANGELOG 顶段（2026-12-15）W1479"
+M_C2 = "C2: 交接头链 W1478 ≠ CHANGELOG 顶段 W1479"
+M_C3 = "C3: gates.md 门禁清单止于 83，verify 实况最高槽位 84（声明落后于代码实况）"
+M_C4G = ("C4-g: 台账 W1478 的 hash 68a7a25b4d6e6f5acd0ea2883a686e3f78cb5370 不在 main 历史链上"
+         "（压缩/改写后失效·须改指承载 commit；确属存量则登记遗留总账「存量豁免基线」）")
+M_C4_CLAIM = "C4: CHANGELOG 现役段 W1479 无对账表认领行（动工前须先在本表登记·预留豁免 bullet 不算认领·W719 流程遗漏实例）"
+M_C4_COMMIT = "C4: 提交「test(w9487): 观察期伪造未登记提交（worktree·永不推送）」的 W9487 无 CHANGELOG 版段且未在对账表登记"
+M_C10 = "C10: 板块 06-个人随笔（a2_docs）内容篇数异源复算 45 ≠ stats.json a2_docs=44（排除集口径漂移或未刷新 stats）"
+M_C5D = "C5d: stats.json 与磁盘实算漂移（FAIL  2 键漂移——重跑 python scripts/stats.py --w <批号> 刷新）"
+M_C5E_TOPIC = "C5e: 坑表主题「CSS / 视觉渲染」声明 90 条 ≠ 实测 91 条（改完坑表须实算分项·W1024 实证）"
+M_C5E_SUM = "C5e: 坑表分项声明之和 434 ≠ 实测条目之和 435"
+M_C5E_AGENTS = "C5e: AGENTS 分项「CSS / 视觉渲染」声明 91 ≠ 坑表 90 条（W1044 补分项对拍）"
+
+
+def _rec(message):
+    return av.to_record("doc-sync", av.CHECKS["doc-sync"], message)
+
+
+def test_w1480_d1_colon_line_exact():
+    assert (_rec(M_C5)["file"], _rec(M_C5)["line"], _rec(M_C5)["precision"]) == ("README.md", 301, "exact")
+    assert (_rec(M_C5B_AGENTS)["file"], _rec(M_C5B_AGENTS)["line"],
+            _rec(M_C5B_AGENTS)["precision"]) == ("AGENTS.md", 3, "exact")
+    assert (_rec(M_C5C)["file"], _rec(M_C5C)["line"], _rec(M_C5C)["precision"]) == ("README.md", 302, "exact")
+
+
+def test_w1480_d1_ratio_not_line():
+    r = _rec("C5: 对比度 2.85:1 低于阈值 4.5:1（无文件路径形态）")
+    assert r["file"] is None and r["line"] is None and r["precision"] == "none"
+
+
+def test_w1480_d2_gates_md_known_name():
+    r = _rec(M_C3)
+    assert (r["file"], r["line"], r["precision"]) == ("docs/agent/gates.md", None, "partial")
+
+
+def test_w1480_d3_canonical_files():
+    assert _rec(M_C1)["file"] == "README.md" and _rec(M_C1)["precision"] == "partial"
+    assert _rec(M_C2)["file"] == "HANDOVER.md"
+    assert _rec(M_C4G)["file"] == "docs/00-导读/W批次编号对账表.md"
+    assert _rec(M_C4_CLAIM)["file"] == "docs/00-导读/W批次编号对账表.md"
+    assert _rec(M_C10)["file"] == "scripts/output/stats.json"
+    assert _rec(M_C5D)["file"] == "scripts/output/stats.json"
+    assert _rec(M_C5E_TOPIC)["file"] == "docs/agent/pitfalls-topics/css-visual.md"
+    assert _rec(M_C5E_AGENTS)["file"] == "AGENTS.md"
+
+
+def test_w1480_d3_none_stays_none():
+    # 提交主张与 C5e 之和没有单一可指文件——不得硬安锚点（保持 unattributed 可见）
+    for m in (M_C4_COMMIT, M_C5E_SUM):
+        r = _rec(m)
+        assert r["file"] is None and r["precision"] == "none"
+
+
+def test_w1480_d4_hints():
+    assert "实体化" in av.fix_hint("C5c") and "exempt" in av.fix_hint("C5c")
+    assert av.fix_hint("C5d") == av.FIX_HINTS["C5"]
+    assert av.fix_hint("C5b") == av.FIX_HINTS["C5"]
+    assert av.fix_hint("C4-g") == av.FIX_HINTS["C4"]
+
+
+def test_w1480_d5_dedupe_via_run_gate():
+    issues = json.dumps({"issues": [M_C4_COMMIT, M_C4_COMMIT], "notes": []})
+    result = av.run_gate("doc-sync", runner=lambda cmd, t: (1, issues, ""))
+    assert result["rc"] == 1 and len(result["records"]) == 1
+
+
+def test_w1480_d6_filelist_anchor():
+    # D6：C4-f 消息的 .py/.cff/.ini 主体（RE_FILE 刻意不含这些后缀——防 C5d 处置命令误归因；
+    # 但「文件清单 X」里 X 就是违规主体，W1480 施工态 5 条 none 实锤）
+    r = _rec("C4-f: 文件清单 scripts/agent_validate.py 有工作树未提交残留（漏 add）")
+    assert (r["file"], r["precision"]) == ("scripts/agent_validate.py", "partial")
+    assert _rec("C4-f: 文件清单 CITATION.cff 有工作树未提交残留（漏 add）")["file"] == "CITATION.cff"
+    assert _rec("C4-f: 文件清单 pytest.ini 有工作树未提交残留（漏 add）")["file"] == "pytest.ini"
+
+
+def test_w1480_p2_suffix_and_agent_prefix():
+    # 审查轮 P2-4：ini 后缀进冒号行号表 + branch2（C5b 的 pytest.ini:12 形态此前落 none）
+    r = _rec("C5b: pytest.ini:12 标记数字 770 ≠ stats.json collected=2370（跑 python scripts/stats.py --w <批号> 刷新）")
+    assert (r["file"], r["line"], r["precision"]) == ("pytest.ini", 12, "exact")
+    # 审查轮 P2-7：.agent 点前缀目录经 branch1 完整归因（此前丢首点得 agent/skills/…）
+    r = _rec("C5b: .agent/skills/puti-shouye/SKILL.md:65 标记数字 434 ≠ stats.json pitfalls_total=435（跑 python scripts/stats.py --w <批号> 刷新）")
+    assert (r["file"], r["line"]) == (".agent/skills/puti-shouye/SKILL.md", 65)
+
+
+def test_w1480_p2_canonical_narrowing():
+    # 审查轮 P2-5①：C1 的 CHANGELOG parse-fail 病灶在 CHANGELOG 而非 README
+    r = _rec("C1: CHANGELOG 未解析出现役顶段（期望 ### W###（日期）：标题 或历史 ### vX.Y.Z（日期）：W###）")
+    assert r["file"] == "CHANGELOG.md"
+    # 失配消息病灶仍在 README（收紧锚的负样本）
+    assert _rec(M_C1)["file"] == "README.md"
+    # 审查轮 P2-5②：C4-g 基础设施 fail-closed 无单一可指文件
+    r = _rec("C4-g: 无法取得 git rev-list HEAD（git 调用失败）⇒ 本支 fail-closed 拒绝通过")
+    assert r["file"] is None and r["precision"] == "none"
+
+
+def test_w1480_p2_filelist_cjk_guard():
+    # 审查轮 P2-2：显式终止锚不截断含「有/未」的路径名（全树现零实例·防潜伏）
+    r = _rec("C4-f: 文件清单 docs/03-主题与情节专题/未解之谜.md 有工作树未提交残留（漏 add）")
+    assert (r["file"], r["precision"]) == ("docs/03-主题与情节专题/未解之谜.md", "partial")
+
+
+def test_w1480_p2_dedupe_docsync_only():
+    # 审查轮 P2-3：去重仅限 doc-sync——a11y 同文件同行两条全等 finding 是合法同形
+    finding = {"file": "site/x.html", "line": 9, "rule_id": "E9-9",
+               "severity": "P0", "message": "<button> 缺少可访问名"}
+    payload = json.dumps(_a11y_payload(findings=[finding, finding]))
+    result = av.run_gate("a11y", runner=lambda cmd, t: (1, payload, ""))
+    assert result["rc"] == 1 and len(result["records"]) == 2
+
+
+def test_w1480_d6_remedy_command_still_not_attributed():
+    # T10 同款不倒退：C5d 消息里「python scripts/stats.py」是处置命令，不是违规文件
+    r = _rec("C5d: stats.json 与磁盘实算漂移——重跑 python scripts/stats.py --w W1480")
+    assert r["file"] == "scripts/output/stats.json"  # canonical（D3）而非误归因的 .py 路径
+
+
+def test_w1480_envelope_unattributed_shrinks():
+    # 观察期 R2 场景回放：canonical 映射后 unattributed 只剩真无锚点的两条（提交主张 / C5e 之和）
+    msgs = [M_C4_CLAIM, M_C5D, M_C10, M_C4G, M_C4_COMMIT, M_C5E_SUM]
+    env = av.envelope("doc-sync", {"rc": 1, "records": [_rec(m) for m in msgs], "notes": []})
+    assert env["unattributed"] == [M_C4_COMMIT, M_C5E_SUM]
+    assert env["summary"]["by_precision"] == {"none": 2, "partial": 4}
