@@ -1,3 +1,16 @@
+### W1481（2026-12-16）：J1 裁决批
+
+> **来源**：W1480 验收观察判定的判据本体发现 J1（L-25·当时按范围纪律登记未修）——README 开发者区五条历史「当前批次」行全部带双豁免标记，而 C1/C6 首条匹配永久绑定 W1337 行 ⇒ C1 恒被豁免跳过（现行抬头从未被校验）、C6 锚在陈旧行。用户令「按顺序开始」后本批裁决执行。修法取证：README line 159 维护契约明文「禁止追加里程碑 / 批次速记」（历史行违反其自身契约）；cascade advance_readme 严格尾锚只命中现行行（历史行为老时代残留·信息全在 CHANGELOG）。
+> - **判据改锚（C1）**：re.search 首条匹配 → 收集全部「当前批次」匹配、按 **现行 W（CHANGELOG 顶段）定位现行行**校验日期；豁免语义收窄为「仅对历史行有效」——现行行无论是否带标记一律校验。三防线：① 现行行缺失必红；② 历史行未豁免必红（复发守卫·README 契约指引豁免或迁出）；③ 历史行豁免放行（时点事实语义不变）。
+> - **判据改锚（C6）**：三面（README/STRUCTURE/项目说明）首条匹配 → 现行 W 定位版本行查 desc 分隔符；无现行 W 行 ⇒ 形态未识别 fail-closed；CHANGELOG 顶段不可解析时让位（C1 已红不重复计数）。
+> - **内容侧（README）**：删 5 条历史抬头行（W1337/W1340/W1132/W1133/W1134——违反 README 自身维护契约的批次速记·信息全在 CHANGELOG）；现行 W1480 行原样保留（行尾双豁免标记系老残留被 advance_readme 逐批携带·与判据新语义兼容不再剥）。
+> - **自测**：check_doc_sync self-test 39 → 44 例（T6 重写为「现行行缺失时豁免不再放行」+ T34 多行豁免放行 / T35 历史行未豁免红 / T36 现行缺失红 / T37 C6 历史行豁免放行 / T38 C6 现行行分隔符红）；44/44 全绿。
+> - **J1 复活实弹证明**：README 现行行注入 W1479 → `FAIL C1: README 无现行批次抬头行（W1480）`（C1 首次对现行行真实判红）→ 还原绿。L-25 状态闭合（✅ 已闭合 W1481）。
+> - **本批 preflight 处置（登记义务回填）**：W1480 收官行「CHANGELOG 版段」列占位补填 W1480（W1427 判据）；W1480 状态列补登记 token「对抗审查已派发」（实派发 subagent 八维审查·登记义务漏项回填——对抗审查触发器由此认得 W1480·距上次 1 批）；L-27 状态改已闭合（知识已归档复盘报告）；L-26 进 TODOS §二（T7·交接三层防沉底）。
+> - **验证**：self-test 44/44 + 真跑 doc-sync 0 FAIL（负样本注入必红已实证）+ 全量门禁见收官提交验证栏。
+> - **文件**：scripts/check_doc_sync.py、README.md、docs/00-导读/遗留总账.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、STRUCTURE.md、docs/00-导读/项目说明.md、AGENTS.md、CITATION.cff、.github/workflows/README.md、site/index.html、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、scripts/output/INDEX.md、scripts/output/README.md、scripts/output/tools-inventory.md、scripts/output/file-index.md、scripts/output/stats.json、scripts/output/entry-map.json、tests/unit/INDEX.md、tests/unit/README.md、pytest.ini、docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1481_spec.json
+> - **状态**：已落地（认领登记 W1481·待提交）。
+
 ### W1480（2026-12-16）：Harness 适配器归因修复
 
 > **来源**：用户 2026-12-13 Harness Lv.3 路线图第一步「W1396 验收观察」欠账清偿——2026-12-16 隔离 worktree 实跑完成（主树零写入·原始信封存 tmpe/obs_harness_1216/ 本地件·9 份可复现），28 条真实红记录判定**归因漂移**（exact 3 / partial 15 / none 10），按路线图冻结扩面、本批先修适配器。用户令「可以」开批。
@@ -121,7 +134,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1480），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1481），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -931,21 +944,6 @@
 > - **未做（明示）**：D4 第二/三步未动——reader 生成器（636 页 · 占全站裸间距 73%）须改模板而非改产物，登记待点名；手写页 5,390 处归并未动。本批只做「让令牌承认现实」，不改任何页面视觉。
 
 > - **文件**：site/tokens.css、DESIGN.md、docs/00-导读/design.md、scripts/output/design-tokens.json、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1418_spec.json；另 site 侧 638 页（令牌传播链重灌，逐件见本 spec 登记面）
-
-
-### W1417（2026-12-06）：R-1 落地批
-
-**本批要点**（W1417 R-1 落地批）：
-
-> **来源**：W1416 报批项 R-1（`border-radius: 50%` 100 处 / 71 页 + `0` 1 处 的形态豁免）经用户裁决**批准**。
-> - **槽位决策**：**不新开槽，扩展第 12 槽**（`check_token_coverage`）。新开槽会把 `84→85` 的槽数级联到 gates.md 计数、N3 对拍与门禁段自洽锁，成本远大于收益；而第 12 槽本就只扫页面私有块，判据语义同族。
-> - **判据实现**：`_radius_fails()`——私有块内 `border-radius` 只允许 `var(--radius-sm|md|lg|xl|pill)` / `50%` / `0` 三形态，其余判红。`var()` 多值中含 `0` 分量视为合规**且不计入**豁免度量（避免把 `var(--x) var(--x) 0 0` 的两个 0 算成两处豁免）。
-> - **度量口径**：按**声明**计数，与 R-1 报批数同口径。全站实测 **裸圆角 0 · 50%=100 · 0=1 · FAIL 0**——批准数与实测数完全对上。
-> - **配套验证**：`--self-test` 6 例（裸值判红 / 令牌放行 / `50%` 放行 / `0` 放行 / 多值全合规放行 / 多值含裸值判红）全通过；另有反证——把 `border-radius: 6px` 注入临时页，判据返回 1 条违规。
-> - **分级依据**：属「语义强化」（只增检测、不放宽任何既有判据），按文档规范 §11.2 W1053 I-03 可做+配套验证；未动 `verify_delivery.py`、未新增豁免白名单文件。
-> - **同批订正**：gates.md 第 12 槽原文把私有块识别写成「`tokens.css —` 注释特征」，该判据 W1019 已废（剥注释即失效·228 页误判实证），W1022 已改为标记配对——本批把描述同步为现役口径，避免文档继续误导。
-
-> - **文件**：scripts/check_token_coverage.py、docs/agent/gates.md、docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1417_spec.json
 
 
 # 更新日志

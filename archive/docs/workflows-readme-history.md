@@ -288,3 +288,4 @@
 + W1478 移植创界山 A4 门禁纪律，ci_sim 由 shell 包装改 argv 直调并退码直取·无 workflow 结构改动）。
 + W1479 移植 zk-quiz RULES 真源表、创界山四列门禁清单、stock-scanner 分层验证·无 workflow 结构改动）。
 + W1480 适配器归因修复 D1-D6 与 J1-J3 入账 L-25/26/27、复盘报告入库、ledger 干跑根修、台账归档 2 行·无 workflow 结构改动）。
++ W1481 C1/C6 现行 W 匹配改锚与 README 历史抬头行迁出、L-25 闭合、W1480 版段列与对抗审查 token 补登记·无 workflow 结构改动）。

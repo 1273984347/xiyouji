@@ -411,18 +411,32 @@ def _check_c6_version_desc_seps(inp, issues, notes):
     但那只管「走 batch_cascade 的 spec」；段一旦手工写入（W826 实证）就完全绕过 precheck。
     版本行是 desc 的唯一落点，扫它能把手工路径一并闭上。
 
-    fail-closed 口径：文档非空但版本行形态不识别 → 报 FAIL（形态变更会让本支静默失效，
-    这正是 W813 记过的「滤除即不被校验」同族）；文档为空 → 跳过（合成输入场景）。
+    W1481 根修（L-25/J1 同源）：原实现各面 re.search **首条匹配**——README 开发者区的
+    历史「当前批次」行会劫持锚点（现行版本行从未被查·恰是下一批级联锚点的唯一落点）。
+    改为按 **现行 W**（CHANGELOG 顶段）定位版本行；无现行 W 行 ⇒ 形态未识别 fail-closed。
+    CHANGELOG 顶段不可解析时本支直接让位（C1 已红·不重复计数）。
+
+    fail-closed 口径：文档非空但现行 W 版本行形态不识别 → 报 FAIL（形态变更会让本支静默
+    失效，这正是 W813 记过的「滤除即不被校验」同族）；文档为空 → 跳过（合成输入场景）。
     """
+    _top = changelog_top(inp["changelog"])
+    top_w = _top[1] if _top else None
+    if top_w is None:
+        return
     for key, name, pat, tails in C6_SURFACES:
         text = inp.get(key) or ""
         if not text.strip():
             continue
-        m = pat.search(text)
-        if not m:
+        m = None
+        for _m in pat.finditer(text):
+            _wm = re.search(r"当前批次[:：]?\s*W(\d+)", _m.group(0))
+            if _wm and int(_wm.group(1)) == top_w:
+                m = _m
+                break
+        if m is None:
             issues.append(
-                "C6: %s 版本行形态未识别（期望「当前批次 W###（日期）」抬头）——"
-                "形态变更会使本支静默失效，须同步正则" % name
+                "C6: %s 现行批次（W%d）版本行形态未识别——历史行占位或锚点漂移"
+                "（期望「当前批次 W###（日期）」抬头·L-25 根修）" % (name, top_w)
             )
             continue
         raw = m.group(1)
@@ -540,15 +554,36 @@ def _check_c8_dup_long_lines(inp, issues, notes):
 
 
 def _check_c1_readme_head(inp, date, wnum, issues, notes):
-    """C1：README 抬头 (W, date) == CHANGELOG 顶段（W711 双形态·行级豁免）。W730 提取。"""
-    m1 = RE_README_HEAD.search(inp["readme"])
-    if not m1:
-        issues.append("C1: README 未解析出「当前批次 W###（日期）**：」抬头句")
-    elif line_has_exempt(inp["readme"], m1):
-        notes.append("C1: README 抬头行带 doc-sync:exempt 豁免，跳过")
-    elif (int(m1.group(1) or m1.group(3)), m1.group(2)) != (wnum, date):
+    """C1：README 抬头 (W, date) == CHANGELOG 顶段（W711 双形态）。
+
+    W1481 根修（L-25/J1·五次失明实证）：原实现 re.search **首条匹配**——README 开发者区的
+    历史「当前批次」行（W1337 等五条·全部带豁免标记）永久占位 ⇒ C1 恒被豁免跳过，现行抬头
+    从未被校验。改为收集全部「当前批次」匹配，按 **W 号定位现行行**（W == CHANGELOG 顶段）
+    后校验日期；豁免只对**历史行**有意义——现行行无论是否带标记一律校验。三防线：
+    ① 现行行缺失必红；② 历史行未豁免必红（README 维护契约禁批次速记·须豁免或迁出）；
+    ③ 历史行豁免 → 放行（时点事实豁免语义不变）。
+    """
+    rows = []  # (wnum, date, exempt)
+    for m1 in RE_README_HEAD.finditer(inp["readme"]):
+        wn = int(m1.group(1) or m1.group(3) or 0)
+        rows.append((wn, m1.group(2), line_has_exempt(inp["readme"], m1)))
+    cur = [r for r in rows if r[0] == wnum]
+    if not cur:
         issues.append(
-            "C1: README 抬头（%s）W%s ≠ CHANGELOG 顶段（%s）W%s" % (m1.group(2), m1.group(1) or m1.group(3), date, wnum)
+            "C1: README 无现行批次抬头行（W%d）——历史行占位或抬头缺失"
+            "（首条匹配已被历史豁免行劫持·L-25 根修）" % wnum
+        )
+    else:
+        _wn, dt, _exempt = cur[0]
+        if dt != date:
+            issues.append(
+                "C1: README 抬头（%s）W%d ≠ CHANGELOG 顶段（%s）W%d" % (dt, _wn, date, wnum)
+            )
+    stale = [(w, d) for w, d, ex in rows if w != wnum and not ex]
+    if stale:
+        issues.append(
+            "C1: README 历史抬头行未豁免（%s）——README 禁批次速记（维护契约）"
+            "须豁免或迁出（L-25 根修·复发守卫）" % "、".join("W%d" % w for w, _d in stale[:5])
         )
 
 
@@ -1376,12 +1411,11 @@ _SELFTEST_CASES = [
         "C4",
     ),
     _selftest_case(
-        "T6 行级豁免标记生效",
+        "T6 现行行缺失时豁免不再放行（L-25 根修·原「行级豁免跳过」语义作废）",
         lambda d: d.update(
             readme="> **当前批次 W996（2026-10-05）**：自测抬头行 <!--doc-sync:exempt 历史时点事实-->\n"
         ),
         "C1",
-        expect_absent=True,
     ),
     _selftest_case("T7 干净输入零误报", lambda d: None),
     _selftest_case(
@@ -1595,6 +1629,45 @@ _SELFTEST_CASES = [
             }
         ),
         "C8",
+    ),
+    # W1481（L-25/J1 根修）：C1/C6 现行 W 匹配的多行语义
+    _selftest_case(
+        "T34 多行：历史行豁免+现行行在位 ⇒ C1/C6 放行",
+        lambda d: d.update(readme=(
+            "> **当前批次 W996（2026-10-01）**：旧批次速记 <!--doc-sync:exempt-->\n"
+            + d["readme"]
+        )),
+        "C1",
+        expect_absent=True,
+    ),
+    _selftest_case(
+        "T35 历史抬头行未豁免 ⇒ 红（复发守卫）",
+        lambda d: d.update(readme=(
+            "> **当前批次 W996（2026-10-01）**：旧批次速记\n" + d["readme"]
+        )),
+        "C1",
+    ),
+    _selftest_case(
+        "T36 现行行缺失（仅历史豁免行）⇒ 红",
+        lambda d: d.update(readme="> **当前批次 W996（2026-10-01）**：旧批次速记 <!--doc-sync:exempt-->\n"),
+        "C1",
+    ),
+    _selftest_case(
+        "T37 C6 锚现行行：历史行含分隔符但已豁免 ⇒ 放行",
+        lambda d: d.update(readme=(
+            "> **当前批次 W996（2026-10-01）**：旧·含分隔符 <!--doc-sync:exempt-->\n"
+            + d["readme"]
+        )),
+        "C6",
+        expect_absent=True,
+    ),
+    _selftest_case(
+        "T38 C6 现行行 desc 含分隔符 ⇒ 红（历史行干净不顶包）",
+        lambda d: d.update(readme=(
+            "> **当前批次 W996（2026-10-01）**：旧批次速记 <!--doc-sync:exempt-->\n"
+            + d["readme"].replace("自测抬头行", "自测·抬头行")
+        )),
+        "C6",
     ),
     _selftest_case(
         "T31 表格行/短行/代码围栏内重复放行（C8·W1052 防误伤）",
