@@ -14,6 +14,31 @@
 6. **六文档同步**：每批 CHANGELOG+HANDOVER 必写（核心 2），里程碑时 bump_version 补齐辅助 4 → AGENTS.md §6-1
 7. **治理文档体积窗**：CHANGELOG/file-index ≤256KiB、台账 ≤60 数据行；仅超窗才搬，压缩优先于搬段 → AGENTS.md §6-22
 
+## 1.5 真相源与生成物（W1479·移植 zk-quiz RULES 形态）
+
+> 病根：改生成物不跑真相源（门禁一跑就红、还得回滚）；或改真相源忘了重建（C4-f 漏 add 判据拦）。
+
+| 是什么 | 真相源 | 生成物 | 重建命令 |
+|---|---|---|---|
+| 文档正文 | `docs/**/*.md` | `site/reader/**/*.html`（+ nav 注入） | `py -3 scripts/build_reader.py` |
+| 文档索引 | `docs/` 目录实存 | `docs/INDEX.md` | `py -3 scripts/docs_index.py` |
+| CHANGELOG 段 | spec `changelog_body` | `CHANGELOG.md` | `py -3 scripts/rebuild_section.py --batch W#### --spec … --apply` |
+| 文件索引 | 仓库实存文件 | `scripts/output/file-index.md` | 同上 |
+| 搜索索引 | `docs/` + `site/` | `site/data/search-index-docs.js` / `search-index-zh.js` / `site/en/search-index-en.js` | `py -3 scripts/_gen_search_index.py` |
+| sitemap | `site/` 页集合 | `site/sitemap.xml` | `py -3 scripts/gen_sitemap.py` |
+| CSP 哈希 | 站点内联脚本 | 各页 CSP meta（`generate_csp.py` 写） | `py -3 scripts/generate_csp.py` |
+| 统计 | 磁盘实算 | `scripts/output/stats.json` | `py -3 scripts/stats.py --w W####` |
+| RSS | reader 页集 | `site/rss.xml` | `py -3 scripts/gen_rss.py` |
+| 归档滚动 | 超限 CHANGELOG 段 | `archive/docs/CHANGELOG-ARCHIVE*.md` | 收官链 `batch_closeout.py` |
+| 对比度探针报告 | 页面渲染结果 | `scripts/output/svg_text_contrast_report.json` / `_graphic_report.json` | `node scripts/svg_text_contrast_probe.js` |
+| 渲染档案 | 页面渲染实况 | `scripts/output/chart-legend-render-audit.json` | `py -3 scripts/output/_w1266_render_legend.py` |
+
+**铁则**：
+
+1. **生成物一律不手改** —— 改它们 ⇒ 改真相源后重跑对应重建命令。
+2. **改真相源 ⇒ 必须重建 + `git add`** —— 忘了重建，第 73 槽（reader/RSS 新鲜度）/ C4-f（漏 add）会判红。
+3. **改 `docs/03` `docs/04` 增篇 ⇒ 连带一排**：`stats.py` → `docs_index.py` → `build_reader.py` → `gen_rss.py` → `gen_sitemap.py` → `_gen_search_index.py` → `generate_csp.py` → `gen_folder_docs.py --refresh` → 探针三件（`svg_text_contrast_probe` ×2 + `_w1266_render_legend.py`）。**漏哪个都会在 verify 里红**。
+
 ## 2. 代码与验证
 
 1. **E1 铁律**：每个文件修改后 Grep spot-check 验证落地，声明≠落地=假收敛 → AGENTS.md §6-2

@@ -25,6 +25,20 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1415（2026-12-06）：B 档圆角与断点收敛批
+
+**本批要点**（W1415 B 档圆角与断点收敛批）：
+
+> **来源**：W1413 体检报告 §六 B 档，用户裁决「新增 `--radius-xl 8px`」与「断点只归并近似档」。
+> - **令牌加法**：`site/tokens.css` 新增 `--radius-xl: 8px`（第五档），按设计传播链四连跑——`export_design_tokens` 重生成 `docs/00-导读/design.md`（196 键，第 5 槽 0 问题）→ `inline_css --force` 重灌 638 页内联副本 → `generate_csp --check` 874 页 0 漂移。令牌纯加法，现役渲染零变化。
+> - **圆角零视觉映射**：单值精确等值 345 处换令牌（4px→md 169 · 8px→xl 118 · 2px→sm 33 · 6px→lg 21 · 999px→pill 4），75 页。多值、`50%`、`10/14/16/20/22/3px` 一律不动——多值改写会变视觉意图。
+> - **断点近似档归并**：639→640（笔误 +1px）1 处 · 760→768 6 处 · 720→768 2 处，共 9 处；900（5）/960（1）/420（1）共 7 处按裁决保留待实测。
+> - **第 35 槽判据补洞（附带根治）**：D5 取证时抓出 `cross-time-danmaku.html` ZH/EN 镜像 2 处真实失效声明——`border-radius: 16px` 后缺分号直接接 `padding`，两条声明被并成一条非法声明整体丢弃。门禁未拦的根因是可复现判据洞：两条通道只在「开规则行 `{` 后片段」内查两 prop 间缺分隔，不查片段末尾。补第三通道 `_open_tail_defect`（豁免口径同换行形态）+ 正负样本各一例，`--self-test` 4 例升 6 例全通过，反证原始形态判 `open-tail`，全站复扫 0 违例。
+> - **我引入并自查回退的回归（留痕）**：批量替换曾误改 `site/404.html`——该页是自含页（不参与 inline_css 分发，仅自建间距/强调色副本，无圆角令牌定义），换成 `var(--radius-lg)` 会让圆角 computed value invalid ⇒ 回退 0。已回退该页并把「令牌可达性守卫」写进变换器（无本页定义且无 tokens/system 外链则跳过），复跑确认跳过 `404.html` 与 `reader/themes/index.html`、全站 radius var 不可达页 0。
+> - **未立判据（明示）**：残留 40 处（`10px`×17 / `14px`×8 / `16px`×6 / `3px`×4 / `20px`×2 / `22px`×2 / `0`×1）与 100 处 `50%` 并存；此刻立「裸圆角=0」会立即判红 40 处并要求长期豁免 `50%`，属铁律 15 明禁的豁免压红。判据须等残留逐页定档 + `50%` 形态豁免报批后再立。
+
+> - **文件**：site/tokens.css、DESIGN.md、docs/00-导读/design.md、scripts/output/design-tokens.json、scripts/check_css_decl_separators.py、docs/agent/gates.md、archive/scripts/batches/w14xx/_w1415_radius_bp.py、docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1415_spec.json；另 site/ 侧 720 页（令牌重灌与 B 档页面侧改动，逐件见本 spec 登记面）、scripts/output/_cascade_files_W1415.txt
+
 ### W1414（2026-12-06）：A 档设计契约文档订正批
 
 **本批要点**（W1414 A 档设计契约文档订正批）：

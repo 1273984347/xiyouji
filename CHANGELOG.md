@@ -1,3 +1,17 @@
+### W1479（2026-12-15）：T4 治理移植 ③④②：RULES 真源表 + gates 四列 + 分层验证 L0–L6
+
+**本批要点**（W1479·T4 E9 治理移植 ③④② 三条）：
+
+> **来源**：用户 2026-12-15 指令「开 W1479，先做③和④，②也做」。
+> - **④ zk-quiz 形态 → `RULES.md §1.5 真相源与生成物`**：12 行对照表（文档正文/INDEX/CHANGELOG 段/file-index/搜索索引/sitemap/CSP/stats/RSS/归档/探针报告/渲染档案）+ 3 条铁则（生成物不手改；改真相源必重建+add；增篇连带 9 步走完）。
+> - **③ 创界山形态 → `docs/agent/gates.md` 速查表补两列**：**负样本锚点**（`mutation_lab.py` 38 条 / `--self-test` / 具体 test 文件）与 **失败排查**（该组红时看哪条命令/哪个槽）。
+> - **② stock-scanner 形态 → `gates.md` 新增 `## 分层验证（L0–L6·不可跳级）`**：L0 语法 → L1 快检 → L2 同步 → L3 渲染探针 → L4 全量 verify → L5 单测 → L6 CI 预演；每层给命令入口 + 前置 + 对应 stock 层。**移植的是「分层/不可跳级/串行」三条原则，不是层数**（stock 11 层·本仓单站单仓 7 层）。
+> - **连带**：ENTRY-MAP 重生成（254 脚本·挂门禁 77）；台账/TODOS/HANDOVER。
+> - **验证**：`check_governance_docs.py` 0 FAIL；`verify_delivery --scope docs` 0 FAIL。
+> - **改动分级**：2 份治理文档扩写（RULES + gates）+ 1 生成物刷新。
+> - **文件**：RULES.md、docs/agent/gates.md、scripts/ENTRY-MAP.md、scripts/output/entry-map.json、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
+
 ### W1478（2026-12-15）：T4 E9 治理移植·门禁纪律 A4（ci_sim 去 shell 包装）
 
 **本批要点**（W1478·T4 E9 治理移植第一条）：
@@ -91,7 +105,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1478），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1479），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -931,21 +945,6 @@
 > - **残留归零进度**：全站私有块裸圆角由 485 处 → **101 处**，且 101 全是上述两形态，无第三种裸值。
 
 > - **文件**：site/404.html、docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1416_spec.json；另 site 侧 39 页（残留圆角定档所在页，逐件见本 spec 登记面）
-
-
-### W1415（2026-12-06）：B 档圆角与断点收敛批
-
-**本批要点**（W1415 B 档圆角与断点收敛批）：
-
-> **来源**：W1413 体检报告 §六 B 档，用户裁决「新增 `--radius-xl 8px`」与「断点只归并近似档」。
-> - **令牌加法**：`site/tokens.css` 新增 `--radius-xl: 8px`（第五档），按设计传播链四连跑——`export_design_tokens` 重生成 `docs/00-导读/design.md`（196 键，第 5 槽 0 问题）→ `inline_css --force` 重灌 638 页内联副本 → `generate_csp --check` 874 页 0 漂移。令牌纯加法，现役渲染零变化。
-> - **圆角零视觉映射**：单值精确等值 345 处换令牌（4px→md 169 · 8px→xl 118 · 2px→sm 33 · 6px→lg 21 · 999px→pill 4），75 页。多值、`50%`、`10/14/16/20/22/3px` 一律不动——多值改写会变视觉意图。
-> - **断点近似档归并**：639→640（笔误 +1px）1 处 · 760→768 6 处 · 720→768 2 处，共 9 处；900（5）/960（1）/420（1）共 7 处按裁决保留待实测。
-> - **第 35 槽判据补洞（附带根治）**：D5 取证时抓出 `cross-time-danmaku.html` ZH/EN 镜像 2 处真实失效声明——`border-radius: 16px` 后缺分号直接接 `padding`，两条声明被并成一条非法声明整体丢弃。门禁未拦的根因是可复现判据洞：两条通道只在「开规则行 `{` 后片段」内查两 prop 间缺分隔，不查片段末尾。补第三通道 `_open_tail_defect`（豁免口径同换行形态）+ 正负样本各一例，`--self-test` 4 例升 6 例全通过，反证原始形态判 `open-tail`，全站复扫 0 违例。
-> - **我引入并自查回退的回归（留痕）**：批量替换曾误改 `site/404.html`——该页是自含页（不参与 inline_css 分发，仅自建间距/强调色副本，无圆角令牌定义），换成 `var(--radius-lg)` 会让圆角 computed value invalid ⇒ 回退 0。已回退该页并把「令牌可达性守卫」写进变换器（无本页定义且无 tokens/system 外链则跳过），复跑确认跳过 `404.html` 与 `reader/themes/index.html`、全站 radius var 不可达页 0。
-> - **未立判据（明示）**：残留 40 处（`10px`×17 / `14px`×8 / `16px`×6 / `3px`×4 / `20px`×2 / `22px`×2 / `0`×1）与 100 处 `50%` 并存；此刻立「裸圆角=0」会立即判红 40 处并要求长期豁免 `50%`，属铁律 15 明禁的豁免压红。判据须等残留逐页定档 + `50%` 形态豁免报批后再立。
-
-> - **文件**：site/tokens.css、DESIGN.md、docs/00-导读/design.md、scripts/output/design-tokens.json、scripts/check_css_decl_separators.py、docs/agent/gates.md、archive/scripts/batches/w14xx/_w1415_radius_bp.py、docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1415_spec.json；另 site/ 侧 720 页（令牌重灌与 B 档页面侧改动，逐件见本 spec 登记面）、scripts/output/_cascade_files_W1415.txt
 
 
 # 更新日志

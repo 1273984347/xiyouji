@@ -5,13 +5,33 @@
 
 ## 何时触发速查
 
-| 组 | 槽位 | 主题 |
-|---|---|---|
-| 内容与同步类（1-5） | 1-5 | 六文档同步、范围漂移检测、A4 计数一致（EXPECT_A4 209 篇）、学术研究轨显式引用、A1 导航相邻性 |
-| 结构与加载类（6-11） | 6-11 | docs 全量链接校验、sitemap 覆盖、CSP 漂移、数据漂移、内联脚本语法、CSS 结构平衡 |
-| 声明与完整性类（12-15） | 12-15 | token 覆盖率、动效禁止清单、a11y 对比度、INLINED CSS 完整性 |
-| 数据与一致性类（16-26） | 16-26 | Skills 索引一致性、索引健康、元信息块 v2、术语一致性、原著引文硬验证、动态链接门禁、治理文档维护契约、旁文档同步、图表静态自洽、数据内容一致性、SEO head |
-| 编号与质量防线类（27-64） | 27-64 | W 号区间字面量、可视化可引用性、色盲安全、窄屏降级声明、文档口径体检、CLAUDE.md 速查层完整性、head 内容合法性、CSS 变量引用、声明分隔、孤立选择器、kpi-card 基类、页面内嵌残留标记、故事内时间线双源同步、chapter_stats 双源同步、AGENTS 分层完整性、根级脚本覆盖、目录文档新鲜度、搜索索引新鲜度、性能影子槽、朱砂实底限额、GSAP 写法机检 |
+| 组 | 槽位 | 主题 | 负样本锚点 | 失败排查 |
+|---|---|---|---|---|
+| 内容与同步类（1-5） | 1-5 | 六文档同步、范围漂移检测、A4 计数一致（EXPECT_A4 209 篇）、学术研究轨显式引用、A1 导航相邻性 | `tests/unit/test_w1461_pitfall_backfill.py`（验证栏证据）· `tests/unit/test_w1474_rebuild_segment_boundary.py` | 改文档/版本段后跑 `verify_delivery.py --scope docs`；看 FAIL 行尾的「跑 xxx 刷新」 |
+| 结构与加载类（6-11） | 6-11 | docs 全量链接校验、sitemap 覆盖、CSP 漂移、数据漂移、内联脚本语法、CSS 结构平衡 | `scripts/mutation_lab.py`（X-3 变异测试台 38 条）· `generate_csp.py --check` | 内联脚本改动 → `generate_csp.py`；站点改动 → `gen_sitemap.py` / `_gen_search_index.py` |
+| 声明与完整性类（12-15） | 12-15 | token 覆盖率、动效禁止清单、a11y 对比度、INLINED CSS 完整性 | 各 check 脚本 `--self-test` | `docs/agent/gates.md` 第 12-15 槽定义 + DESIGN.md §5 |
+| 数据与一致性类（16-26） | 16-26 | Skills 索引一致性、索引健康、元信息块 v2、术语一致性、原著引文硬验证、动态链接门禁、治理文档维护契约、旁文档同步、图表静态自洽、数据内容一致性、SEO head | `check_citations.py` / `check_glossary.py` 自测 + 探针三件（`svg_text_contrast_probe` ×2 + `_w1266_render_legend.py`） | 新篇 → 引文/术语/元信息块三件；改 dashboard → 探针刷新 + KPI 68 槽 |
+| 编号与质量防线类（27-64） | 27-64 | W 号区间字面量、可视化可引用性、色盲安全、窄屏降级声明、文档口径体检、CLAUDE.md 速查层完整性、head 内容合法性、CSS 变量引用、声明分隔、孤立选择器、kpi-card 基类、页面内嵌残留标记、故事内时间线双源同步、chapter_stats 双源同步、AGENTS 分层完整性、根级脚本覆盖、目录文档新鲜度、搜索索引新鲜度、性能影子槽、朱砂实底限额、GSAP 写法机检 | `mutation_lab.py`（38 条）· 各脚本 `--self-test` | `check_doc_sync --gate`（口径块/漏 add）；`gen_folder_docs.py --refresh`（目录新鲜）；`_gen_search_index.py`（搜索索引） |
+
+## 分层验证（L0–L6·移植 stock-scanner「L0–L10 分层·不可跳级」·W1479）
+
+> **原则**：门禁按「**快 → 慢、便宜 → 贵**」分层，**不可跳级**（上一层的漏检会被层间夹带放大）；
+> 门禁与 pytest **必须串行**（并行会互相污染工作树）。stock-scanner 为 L0–L10（11 层）；
+> 本仓合并为 **7 层（L0–L6）**——对应关系见末列。
+
+| 层 | 内容 | 命令入口 | 前置（须先过） | 对应 stock-scanner |
+|---|---|---|---|---|
+| **L0 语法** | py_compile / ruff（.py）；`node --check`（.js） | `py -3 -m py_compile` · `py -3 -m ruff check` · `node --check` | 无 | L0 语法 |
+| **L1 快检** | 文档面门禁（`--scope docs`） | `py -3 scripts/verify_delivery.py --scope docs` | L0 | L1 快检 |
+| **L2 同步** | stats / docs_index / rebuild_section / folder_docs / search_index / CSP | 各重建脚本（见 RULES.md §1.5 表） | L1 | — （stock 无独立层） |
+| **L3 渲染与探针** | 探针三件（body/graphic 对比度 + 渲染档案） | `node scripts/svg_text_contrast_probe.js …` · `_w1266_render_legend.py` | L2 | L2 渲染 |
+| **L4 全量 verify** | 84 槽全量（`--scope full`） | `py -3 scripts/verify_delivery.py --scope full` | L3 | L3–L6 打包 |
+| **L5 单测** | pytest tests/unit（含 W1461/W1474 判据、C7 体积窗） | `py -3 -m pytest tests/unit -q` | L4 | L7–L8 打包 |
+| **L6 CI 预演** | `ci_sim`（重生成、两个口径探针、工作树干净断言） | `py -3 scripts/ci_sim.py` | L5 | L9–L10 打包 |
+
+**为什么不可跳级**：L1 省掉 → L4 才红（贵）；L2 省掉 → L4 口径块/索引红（连锁）；L3 省掉 → L4 第 80/82 槽判「探针报告陈旧」fail-closed。
+
+**对应关系**：stock-scanner 的 L0–L10 切得更细（分层是它对「大仓 + 多服务」的细粒度）；本仓只有单站单仓，7 层已够——**移植的是「分层 + 不可跳级 + 串行」三条原则**，不是层数。
 
 ## 完整定义
 
