@@ -1,0 +1,27 @@
+{
+  "schema": "verification.v1",
+  "task": "T7 清偿 L-26：a11y_audit.py E2-2 对比度判据行号硬编码 0 + 仅认 CSS 规则形态",
+  "batch": "W1484",
+  "role": "verifier",
+  "round": 1,
+  "ran_at": "2026-12-17T00:58:30+08:00",
+  "gates": [
+    {
+      "gate": "a11y",
+      "verdict": "PASS",
+      "exit": 0,
+      "count": 0,
+      "command": "python scripts/agent_validate.py --gate a11y --json"
+    },
+    {
+      "gate": "pytest",
+      "verdict": "PASS",
+      "exit": 0,
+      "count": 63,
+      "command": "python -m pytest tests/unit/test_a11y_audit.py -q"
+    }
+  ],
+  "verdict": "PASS",
+  "failed_finding_ids": [],
+  "created_at": "2026-12-17T00:58:30+08:00"
+}

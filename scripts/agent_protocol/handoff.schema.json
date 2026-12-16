@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "handoff.v1",
+  "title": "handoff.v1 — 角色间交接单（Lv.4-1 手动调度）",
+  "description": "调度者（Lv.4-1 = 人工/主会话手动触发）在角色切换时写出。上下文只通过文件传递：findings_ref 指向 findings.json，finding_ids 限定本次范围，scope 写死可改与不可改。",
+  "type": "object",
+  "required": ["schema", "task", "batch", "from_role", "to_role", "round", "findings_ref", "finding_ids", "scope", "state", "created_at"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "handoff.v1"},
+    "task": {"type": "string", "minLength": 1},
+    "batch": {"type": "string", "pattern": "^W\\d{4}$"},
+    "from_role": {"type": "string", "enum": ["reviewer", "fixer", "verifier", "human"]},
+    "to_role": {"type": "string", "enum": ["reviewer", "fixer", "verifier", "human"]},
+    "round": {"type": "integer", "minimum": 1},
+    "findings_ref": {"type": "string", "minLength": 1},
+    "finding_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "pattern": "^F-\\d{3}$"}
+    },
+    "scope": {
+      "type": "object",
+      "required": ["files", "non_goals"],
+      "additionalProperties": false,
+      "properties": {
+        "files": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "non_goals": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "verify_commands": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "context": {"type": "string"},
+    "state": {
+      "type": "object",
+      "required": ["review", "fix", "verify"],
+      "additionalProperties": false,
+      "properties": {
+        "review": {"type": "string", "enum": ["pending", "in_progress", "done", "failed"]},
+        "fix": {"type": "string", "enum": ["pending", "in_progress", "done", "failed"]},
+        "verify": {"type": "string", "enum": ["pending", "in_progress", "done", "failed"]}
+      }
+    },
+    "created_at": {"type": "string", "minLength": 10}
+  }
+}

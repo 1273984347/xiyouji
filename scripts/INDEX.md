@@ -6,7 +6,7 @@
 > 本文件逐条列出 `scripts/` 的直属文件与子目录，供检索与盘点使用（自动生成·勿手改）。
 > 目录导读与维护约定见同目录 `README.md`；全仓目录用途见根目录 `STRUCTURE.md`。
 
-## 子目录（42）
+## 子目录（43）
 
 - `AA_叙事实验/`
 - `AB_视觉艺术/`
@@ -42,6 +42,7 @@
 - `X_游戏网文/`
 - `Y_伦理消费/`
 - `Z_图表设计/`
+- `agent_protocol/`
 - `api/`
 - `audit/`
 - `guardrails/`
@@ -51,7 +52,7 @@
 - `rag/`
 - `utils/`
 
-## 文件（265）
+## 文件（266）
 
 ### Markdown 文档
 
@@ -66,6 +67,7 @@
 - `_gen_search_index.py`
 - `a11y_audit.py`
 - `acceptance_snapshot.py`
+- `agent_protocol.py`
 - `agent_start.py`
 - `agent_validate.py`
 - `agg_entities.py`

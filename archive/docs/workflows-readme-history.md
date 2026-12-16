@@ -291,3 +291,4 @@
 + W1481 C1/C6 现行 W 匹配改锚与 README 历史抬头行迁出、L-25 闭合、W1480 版段列与对抗审查 token 补登记·无 workflow 结构改动）。
 + W1482 协议边界速查 A4/A5 与新Agent启动Prompt 三处计数漂移订正、L-25 闭合重落与链内吞编辑留痕·无 workflow 结构改动）。
 + W1483 归因合格判定批：worktree 场景重放 33 条、exact 30% none 9%、D1-D6 实弹全命中、CSP adapter 扩面第 56 槽文本通道·无 workflow 结构改动）。
++ W1484 Lv.4-1 双Agent手动接力跑通：findings/handoff/verification 三 schema + 协议校验器 + 真实任务 T7 清偿 L-26 审查→修复→复验 PASS·无 workflow 结构改动）。

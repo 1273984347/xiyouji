@@ -1,0 +1,36 @@
+{
+  "schema": "handoff.v1",
+  "task": "T7 清偿 L-26：a11y_audit.py E2-2 对比度判据行号硬编码 0 + 仅认 CSS 规则形态",
+  "batch": "W1484",
+  "from_role": "reviewer",
+  "to_role": "fixer",
+  "round": 1,
+  "findings_ref": "docs/agent/relay-runs/W1484/findings.json",
+  "finding_ids": [
+    "F-001",
+    "F-002"
+  ],
+  "scope": {
+    "files": [
+      "scripts/a11y_audit.py",
+      "tests/unit/test_a11y_audit.py"
+    ],
+    "non_goals": [
+      "F-003（_extract_css_rules 不解析 @media 嵌套块）越出 T7 范围：不改共享 _extract_css_rules 的嵌套语义，登记待批",
+      "不改 E2-2 阈值（4.5/3.0）与严重度口径（P1/P2）",
+      "不改 a11y_audit 其它规则的 line=0 现状",
+      "不碰 site/ 页面与生成物"
+    ]
+  },
+  "verify_commands": [
+    "python scripts/agent_validate.py --gate a11y --json",
+    "python -m pytest tests/unit/test_a11y_audit.py -q"
+  ],
+  "context": "TODOS §二 T7；遗留总账 L-26（W1480 观察期 J2）。审查 Agent 另发现 F-003，本单不纳入。",
+  "state": {
+    "review": "done",
+    "fix": "in_progress",
+    "verify": "pending"
+  },
+  "created_at": "2026-12-17T00:58:00+08:00"
+}

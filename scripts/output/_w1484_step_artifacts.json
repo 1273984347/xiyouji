@@ -1,0 +1,36 @@
+{
+  "batch": "W1484",
+  "steps": {
+    "refresh": [
+      "docs/agent/INDEX.md",
+      "docs/agent/README.md",
+      "docs/agent/relay-runs/INDEX.md",
+      "docs/agent/relay-runs/README.md",
+      "docs/agent/relay-runs/W1484/INDEX.md",
+      "docs/agent/relay-runs/W1484/README.md",
+      "scripts/INDEX.md",
+      "scripts/agent_protocol/INDEX.md",
+      "scripts/agent_protocol/README.md",
+      "scripts/output/INDEX.md",
+      "scripts/output/README.md",
+      "scripts/output/tools-inventory.md",
+      "tests/unit/INDEX.md",
+      "tests/unit/README.md"
+    ],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "site/data/search-index-docs.js",
+      "site/sitemap.xml"
+    ],
+    "entrymap": [
+      "scripts/ENTRY-MAP.md",
+      "scripts/output/entry-map.json"
+    ],
+    "gate": []
+  }
+}

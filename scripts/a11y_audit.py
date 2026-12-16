@@ -484,55 +484,118 @@ def rule_1_keyboard_navigation(html_content, file_path):
 
 
 # ---------- 规则 2：色彩对比度 ----------
+def _extract_css_rules_with_lines(css_text):
+    """E2-2 专用：规则解析同 _extract_css_rules，额外返回规则在 CSS 文本内的 0-based 行偏移。
+
+    不改共享 _extract_css_rules 的签名与（不解析 @media 嵌套块的）语义——F-003 另单处理。
+    注释先替换为等量换行，保证行偏移与源码一致。
+    返回 [(selector, decls, line_offset)]。
+    """
+    css = re.sub(
+        r"/\*.*?\*/",
+        lambda m: "\n" * m.group(0).count("\n"),
+        css_text,
+        flags=re.DOTALL,
+    )
+    rules = []
+    pos = 0
+    while True:
+        bo = css.find("{", pos)
+        if bo == -1:
+            break
+        bc = css.find("}", bo)
+        if bc == -1:
+            break
+        raw_selector = css[pos:bo]
+        selector = raw_selector.strip()
+        decls = css[bo + 1:bc]
+        if selector and "@" not in selector:
+            lead = len(raw_selector) - len(raw_selector.lstrip())
+            sel_start = pos + lead
+            line_offset = css.count("\n", 0, sel_start)
+            rules.append((selector, decls, line_offset))
+        pos = bc + 1
+    return rules
+
+
+def _extract_contrast_decl_values(decls):
+    """E2-2 共用：从声明片段取 color 与 background/background-color 原始值。"""
+    color_val = None
+    bg_val = None
+    for decl in decls.split(";"):
+        if ":" not in decl:
+            continue
+        k, _, v = decl.partition(":")
+        k = k.strip().lower()
+        v = v.strip()
+        if k == "color":
+            color_val = v
+        elif k in ("background", "background-color"):
+            bg_val = v
+    return color_val, bg_val
+
+
+def _contrast_ratio_for_decl_pair(color_val, bg_val):
+    """E2-2 共用：仅当 color 与 bg 都是直接颜色值（非 var/gradient）时返回对比度，否则 None。"""
+    if not color_val or not bg_val:
+        return None
+    if "var(" in color_val or "var(" in bg_val:
+        return None
+    if "gradient" in bg_val or "gradient" in color_val:
+        return None
+    color_rgb = _parse_color(color_val)
+    bg_rgb = _parse_color(bg_val)
+    if not color_rgb or not bg_rgb:
+        return None
+    return _contrast_ratio(color_rgb, bg_rgb)
+
+
 def rule_2_color_contrast(html_content, file_path):
-    """E2-2：解析 CSS color/background-color 计算对比度"""
+    """E2-2：解析 style 块规则与内联 style 属性（裸声明）的 color/background-color 计算对比度"""
     findings = []
     parser = _parse_html(html_content)
 
-    # 收集 CSS：style 块 + 内联 style
-    css_blocks = [css for _, css in parser.style_blocks]
-    for el in parser.elements:
-        if "style" in el.attrs and el.attrs["style"]:
-            css_blocks.append(el.attrs["style"])
-
-    for css in css_blocks:
-        for selector, decls in _extract_css_rules(css):
-            color_val = None
-            bg_val = None
-            for decl in decls.split(";"):
-                if ":" not in decl:
-                    continue
-                k, _, v = decl.partition(":")
-                k = k.strip().lower()
-                v = v.strip()
-                if k == "color":
-                    color_val = v
-                elif k in ("background", "background-color"):
-                    bg_val = v
-            # 仅当 color 与 bg 都是直接颜色值（非 var/gradient）才检测
-            if not color_val or not bg_val:
+    # style 块规则：行号 = style 块起始行 + 规则在 CSS 文本内的行偏移
+    for start_line, css in parser.style_blocks:
+        for selector, decls, line_offset in _extract_css_rules_with_lines(css):
+            color_val, bg_val = _extract_contrast_decl_values(decls)
+            ratio = _contrast_ratio_for_decl_pair(color_val, bg_val)
+            if ratio is None:
                 continue
-            if "var(" in color_val or "var(" in bg_val:
-                continue
-            if "gradient" in bg_val or "gradient" in color_val:
-                continue
-            color_rgb = _parse_color(color_val)
-            bg_rgb = _parse_color(bg_val)
-            if not color_rgb or not bg_rgb:
-                continue
-            ratio = _contrast_ratio(color_rgb, bg_rgb)
             # 启发式判断大文本：选择器含 h1/h2/h3/hero/title/headline
             is_large = bool(re.search(r"\b(h1|h2|h3|hero|title|headline)\b", selector, re.I))
             threshold = 3.0 if is_large else 4.5
             if ratio < threshold:
                 sev = Severity.P1 if ratio < 3.0 else Severity.P2
                 findings.append(_finding(
-                    file_path, 0, R_CONTRAST, sev,
+                    file_path, start_line + line_offset, R_CONTRAST, sev,
                     f"选择器 {selector!r} 的 color={color_val} vs background={bg_val} "
                     f"对比度 {ratio:.2f}:1 低于 WCAG AA 阈值 {threshold}:1"
                     f"（{'大文本' if is_large else '正常文本'}）",
                     f"color:{color_val}; background:{bg_val}; ratio={ratio:.2f}",
                 ))
+
+    # 内联 style 属性：裸声明无 {} 包裹，独立按 ; 拆 key:value，复用同一颜色/对比度判定；
+    # 行号取所属元素的 el.line。无选择器可推断大文本，明确按正常文本阈值 4.5:1 判定。
+    for el in parser.elements:
+        style = el.attrs.get("style", "")
+        if not style:
+            continue
+        color_val, bg_val = _extract_contrast_decl_values(style)
+        ratio = _contrast_ratio_for_decl_pair(color_val, bg_val)
+        if ratio is None:
+            continue
+        is_large = False
+        threshold = 4.5
+        if ratio < threshold:
+            sev = Severity.P1 if ratio < 3.0 else Severity.P2
+            findings.append(_finding(
+                file_path, el.line, R_CONTRAST, sev,
+                f"内联 style 属性（<{el.tag}> 元素）的 color={color_val} vs background={bg_val} "
+                f"对比度 {ratio:.2f}:1 低于 WCAG AA 阈值 {threshold}:1（正常文本）",
+                f"inline style (<{el.tag}>): color:{color_val}; background:{bg_val}; "
+                f"ratio={ratio:.2f}",
+            ))
 
     return findings
 

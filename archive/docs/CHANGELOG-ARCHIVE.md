@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1420（2026-12-07）：Security 依赖漏洞修复批
+
+**本批要点**（W1420 Security 依赖漏洞修复批）：
+
+> **来源**：W1413–W1419 十八笔推送后 GitHub `Security` 工作流转红，`pip-audit` 命中 **filelock 4.2.10** 的 `CVE-2026-1443xx` 系列（CI 实测 fix 自 4.3.0 起）。
+> - **定位**：filelock 为**传递依赖**（不在 `scripts/requirements.txt` 直声明面），由 W1195 钉进 `scripts/requirements-hashed.txt`；CI 以 `pip-audit -r` 扫该清单，故红点落在锁定清单而非直依赖。
+> - **修法（按 W412/W890 先例）**：钉版 `4.2.10 → 4.3.3`（取该大版本最新补丁，避免刚升到 4.3.0 又踩下一版 advisory），双哈希取自 PyPI 官方 JSON API 的 `sha256`（whl + tar.gz 各一），并在块前写明 CVE 族、同型复发背景与定点复核结论。
+> - **实测三连**：① 定点审计 `pip_audit -r "filelock==4.3.3"` → **No known vulnerabilities found**；② 真实哈希清单下载 `pip download --require-hashes --no-deps` → **Successfully downloaded filelock**（证明哈希与产物对应）；③ 全量审计 `pip_audit -r scripts/requirements-hashed.txt` → **No known vulnerabilities found**（确认无第二个漏网）。
+> - **同型复发留痕**：这是第三次「上游发布新版本 ⇒ 旧钉版暴露新 advisory」（W412 Pillow / W890 Pillow / W1420 filelock）。共性结论：钉版清单是**时间敏感资产**，上游发版即可能变红，须靠 CI pip-audit 兜住而不是靠人记得。
+> - **未做**：未动其他依赖、未改直依赖清单、未改 SECURITY-AUDIT 档（禁改面）。
+
+> - **文件**：scripts/requirements-hashed.txt、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1420_spec.json
+
 ### W1419（2026-12-07）：D4 第二步 reader 生成器令牌化批
 
 **本批要点**（W1419 D4 第二步·reader 生成器令牌化批）：

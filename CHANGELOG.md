@@ -1,3 +1,14 @@
+### W1484（2026-12-17）：Lv.4-1 双Agent手动接力（三 schema + 协议校验 + T7 真实任务跑通）
+
+> **来源**：用户 2026-12-17 路线图指令——Lv.3 已收口，下一批只做 Lv.4-1 双Agent手动接力（审查→修复→复验·手动触发）；先定义三个最小 schema，不扩角色，不做自动调度，跑通一次真实任务后停下汇报。
+> - **三 schema + 协议校验器（scripts/agent_protocol/）**：findings.v1（审查唯一输出·finding 形态对齐 harness.v1）/ handoff.v1（角色交接单：findings_ref + finding_ids + scope + state）/ verification.v1（逐 gate verdict + 总体 verdict + failed_finding_ids）；`scripts/agent_protocol.py` stdlib-only 只读校验器（JSON Schema 子集 + 跨字段不变量：finding id 唯一 / 总体 verdict 与逐 gate 一致 / FAIL 必填 failed_finding_ids 可回退到审查），self-test 12/12 + 单测 25 例。
+> - **协议文档**：docs/agent/agent-relay-protocol.md——固定三角色边界、手动调度五步、通关判据、非目标（不做调度器/记忆层/CI 阻断）。
+> - **真实任务 T7/L-26 手动接力跑通（round 1·PASS）**：审查 Agent 只写 findings.json（3 条：F-001 行号硬编码 0 / F-002 内联 style 裸声明不可见 / F-003 @media 嵌套块漏检）→ 调度者交接 finding_ids=[F-001,F-002]（F-003 越 T7 范围·登记 TODOS T10·审查发现不吞）→ 修复 Agent 只改 scope 内两文件（行号=style 块起始行+块内行偏移 / 内联 el.line；内联裸声明独立分支复用同一对比度判定；+5 条回归）→ 复验 Agent 只跑 verify_commands（agent_validate --gate a11y exit 0 PASS；pytest test_a11y_audit 63 passed）→ verification.v1 verdict=PASS failed_finding_ids=[]。四件产物在 docs/agent/relay-runs/W1484/ 且均过校验器。
+> - **L-26 闭合**：遗留总账未清偿清零（当前 0 项）；TODOS 销 T7、T10 登记 F-003；W1483 版段列占位补填 W1483。
+> - **验证**：agent_protocol --self-test 12/12 + pytest test_agent_protocol 25 passed + test_a11y_audit 63 passed + 四件真实产物 validate OK + 全量门禁见收官提交验证栏。
+> - **文件**：scripts/agent_protocol.py、scripts/agent_protocol/findings.schema.json、scripts/agent_protocol/handoff.schema.json、scripts/agent_protocol/verification.schema.json、tests/unit/test_agent_protocol.py、docs/agent/agent-relay-protocol.md、docs/agent/relay-runs/W1484/findings.json、docs/agent/relay-runs/W1484/handoff-review-to-fix.json、docs/agent/relay-runs/W1484/handoff-fix-to-verify.json、docs/agent/relay-runs/W1484/verification.json、scripts/a11y_audit.py、tests/unit/test_a11y_audit.py、docs/00-导读/遗留总账.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1484_spec.json、README.md
+> - **状态**：已落地（认领登记 W1484·待提交）。
+
 ### W1483（2026-12-16）：队列③
 
 > **来源**：用户令「按顺序开始」队列 ③——W1480 验收观察后 D1-D6 已落仓推送（0fdb438b4 CI 30/30），按路线图先做归因合格判定再扩面。判定方法：隔离 worktree（HEAD 0553fca2e）重放场景矩阵，回放脚本按 D1-D6 后的新语义全锚点更新（证据 tmpe/obs_harness_1216/ 15 件·含 rep_r1/r2/r2b/r3/ra/csp_red 六信封）。
@@ -155,7 +166,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1483），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1484），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -920,20 +931,6 @@
 > - **未做**：未为守卫新开 verify 槽（改钩子面避免 84→85 槽数级联）；未动禁改面 10 处文本（基线登记而非改写）。
 
 > - **文件**：xiyouji-agent-web/package.json、xiyouji-agent-web/package-lock.json、scripts/check_no_brand_refs.py、scripts/output/_brand_refs_baseline.json、.githooks/pre-commit、docs/agent/gates.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1421_spec.json
-
-
-### W1420（2026-12-07）：Security 依赖漏洞修复批
-
-**本批要点**（W1420 Security 依赖漏洞修复批）：
-
-> **来源**：W1413–W1419 十八笔推送后 GitHub `Security` 工作流转红，`pip-audit` 命中 **filelock 4.2.10** 的 `CVE-2026-1443xx` 系列（CI 实测 fix 自 4.3.0 起）。
-> - **定位**：filelock 为**传递依赖**（不在 `scripts/requirements.txt` 直声明面），由 W1195 钉进 `scripts/requirements-hashed.txt`；CI 以 `pip-audit -r` 扫该清单，故红点落在锁定清单而非直依赖。
-> - **修法（按 W412/W890 先例）**：钉版 `4.2.10 → 4.3.3`（取该大版本最新补丁，避免刚升到 4.3.0 又踩下一版 advisory），双哈希取自 PyPI 官方 JSON API 的 `sha256`（whl + tar.gz 各一），并在块前写明 CVE 族、同型复发背景与定点复核结论。
-> - **实测三连**：① 定点审计 `pip_audit -r "filelock==4.3.3"` → **No known vulnerabilities found**；② 真实哈希清单下载 `pip download --require-hashes --no-deps` → **Successfully downloaded filelock**（证明哈希与产物对应）；③ 全量审计 `pip_audit -r scripts/requirements-hashed.txt` → **No known vulnerabilities found**（确认无第二个漏网）。
-> - **同型复发留痕**：这是第三次「上游发布新版本 ⇒ 旧钉版暴露新 advisory」（W412 Pillow / W890 Pillow / W1420 filelock）。共性结论：钉版清单是**时间敏感资产**，上游发版即可能变红，须靠 CI pip-audit 兜住而不是靠人记得。
-> - **未做**：未动其他依赖、未改直依赖清单、未改 SECURITY-AUDIT 档（禁改面）。
-
-> - **文件**：scripts/requirements-hashed.txt、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1420_spec.json
 
 
 # 更新日志

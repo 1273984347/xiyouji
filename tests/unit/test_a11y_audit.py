@@ -156,6 +156,86 @@ def test_rule_2_color_contrast_fail():
 
 
 # ---------------------------------------------------------------------------
+# 规则 2 回归（T7 / L-26）：真实行号 + 内联 style 裸声明
+# ---------------------------------------------------------------------------
+
+def test_rule_2_style_block_inline_start_line():
+    """<style> 与规则同行：finding line 应指向该行（非 0）"""
+    text = (
+        '<html><head><style>.low { color: #aaaaaa; background-color: #cccccc; }'
+        '</style></head><body><p class="low">low contrast</p></body></html>'
+    )
+    findings = a11y_audit.rule_2_color_contrast(text, Path("inline_start.html"))
+    assert len(findings) >= 1
+    assert findings[0]["line"] == 1
+
+
+def test_rule_2_style_block_multiline_rule_line():
+    """多行 style 块：finding line == style 起始行 + 规则在 CSS 文本内行偏移"""
+    text = "\n".join([
+        "<!DOCTYPE html>",  # 1
+        "<html><head>",  # 2
+        "<style>",  # 3
+        ".ok { color: #000000; background-color: #ffffff; }",  # 4
+        ".low { color: #aaaaaa; background-color: #cccccc; }",  # 5
+        "</style>",  # 6
+        "</head><body></body></html>",  # 7
+    ])
+    findings = a11y_audit.rule_2_color_contrast(text, Path("multiline.html"))
+    assert len(findings) == 1
+    assert findings[0]["line"] == 5
+    assert findings[0]["line"] >= 1
+
+
+def test_rule_2_inline_style_bare_decl_low_contrast():
+    """内联 style 裸声明低对比度必报，且 line == 所属元素所在行"""
+    text = "\n".join([
+        "<!DOCTYPE html>",  # 1
+        "<html>",  # 2
+        "<body>",  # 3
+        '<p style="color: #aaaaaa; background-color: #cccccc;">low</p>',  # 4
+        "</body>",  # 5
+        "</html>",  # 6
+    ])
+    findings = a11y_audit.rule_2_color_contrast(text, Path("inline_low.html"))
+    assert len(findings) == 1
+    f = findings[0]
+    assert f["line"] == 4
+    assert f["rule_id"] == "E2-2"
+    assert "对比度" in f["message"]
+    assert "内联 style" in f["message"]
+    assert "inline style" in f["evidence"]
+
+
+def test_rule_2_inline_style_bare_decl_high_contrast():
+    """内联 style 裸声明高对比度不应误报"""
+    text = "\n".join([
+        "<!DOCTYPE html>",
+        "<html>",
+        "<body>",
+        '<p style="color: #000000; background-color: #ffffff;">high</p>',
+        "</body>",
+        "</html>",
+    ])
+    findings = a11y_audit.rule_2_color_contrast(text, Path("inline_ok.html"))
+    assert len(findings) == 0
+
+
+def test_rule_2_inline_style_var_still_skipped():
+    """内联 style 含 var() 仍应跳过（不误报）"""
+    text = "\n".join([
+        "<!DOCTYPE html>",
+        "<html>",
+        "<body>",
+        '<p style="color: var(--ink); background-color: #ffffff;">var</p>',
+        "</body>",
+        "</html>",
+    ])
+    findings = a11y_audit.rule_2_color_contrast(text, Path("inline_var.html"))
+    assert len(findings) == 0
+
+
+# ---------------------------------------------------------------------------
 # 规则 3：ARIA 标签 + label 关联
 # ---------------------------------------------------------------------------
 
