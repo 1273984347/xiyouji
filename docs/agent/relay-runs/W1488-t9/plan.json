@@ -1,0 +1,22 @@
+{
+  "schema": "relay-plan.v1",
+  "task": "T9 治理缺口：closestatus 翻状态同批填 CHANGELOG 版段列（eliminate 每批 preflight 一次假红）",
+  "batch": "W1488",
+  "scope": {
+    "files": [
+      "scripts/batch_closeout.py",
+      "tests/unit/test_w1447_closestatus.py"
+    ],
+    "non_goals": [
+      "不改 closestatus 只动状态列的既有契约（8 格/9 格行兼容）",
+      "不改 batch_closeout 其它步骤",
+      "不碰数据/生成物"
+    ]
+  },
+  "verify_commands": [
+    "python -m pytest tests/unit/test_w1447_closestatus.py -q"
+  ],
+  "max_rounds": 3,
+  "context": "TODOS §二 T9：closestatus flip 时同批填版段列=本行 W 号 + closestatus 自测负样本（W1427 判据）",
+  "created_at": "2026-12-17T04:55:00+08:00"
+}

@@ -70,6 +70,19 @@ def _w(path: Path, doc: dict):
     path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _sediment(requested=False, outcome="PASS", cls="none", detail="一轮通过"):
+    lessons = [{"id": "L-001", "summary": "行号须取真实源码位置", "carrier":
+                "project_memory" if requested else "task_only"}]
+    if requested:
+        lessons[0]["target"] = "pitfalls"
+    return {
+        "schema": "sediment.v1", "task": "T7 L-26 复验", "batch": "W1485", "role": "curator",
+        "round": 1, "created_at": "2026-12-17T10:20:00+08:00", "outcome": outcome,
+        "attribution": {"class": cls, "detail": detail}, "lessons": lessons,
+        "promotion": {"requested": requested, "requires_governor_approval": True},
+    }
+
+
 @pytest.fixture
 def run_dir(tmp_path, monkeypatch):
     root = tmp_path / "docs" / "agent" / "relay-runs"
@@ -156,11 +169,17 @@ def test_full_happy_path(run_dir, capsys):
 
     _w(run_dir / "verification.json", _verification("PASS"))
     assert ar.main(["tick", "--run", str(run_dir)]) == 0
-    assert "DONE verdict=PASS" in capsys.readouterr().out
+    assert "NEXT curator" in capsys.readouterr().out
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    assert "WAIT curator" in capsys.readouterr().out
+    _w(run_dir / "sediment.json", _sediment(False))
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    assert "DONE" in capsys.readouterr().out
     st = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
     assert (st["status"], st["phase"], st["next_role"]) == ("done", "done", "none")
     assert [e["event"] for e in st["history"]] == [
-        "findings_accepted", "handoff_issued", "fix_applied", "handoff_issued", "verification_pass"]
+        "findings_accepted", "handoff_issued", "fix_applied", "handoff_issued", "verification_pass",
+        "sediment_accepted"]
     # 终态幂等
     assert ar.main(["tick", "--run", str(run_dir)]) == 0
     assert "done" in capsys.readouterr().out
@@ -277,7 +296,10 @@ def test_scripted_verifier_passes_and_matches_schema(run_dir, capsys):
     assert doc["gates"][1]["count"] == 63 and doc["gates"][0]["count"] == 0
     assert agent_protocol.validate_document("verification", doc) == []
     assert json.loads(Path(vpath).read_text(encoding="utf-8"))["schema"] == "verification.v1"
-    # 产物交给状态机 → done
+    # 产物交给状态机 → sediment → done（无 promotion 请求）
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    assert "NEXT curator" in capsys.readouterr().out
+    _w(run_dir / "sediment.json", _sediment(False))
     assert ar.main(["tick", "--run", str(run_dir)]) == 0
     capsys.readouterr()
     assert ar.main(["status", "--run", str(run_dir)]) == 0
@@ -336,9 +358,138 @@ def test_scheduler_writes_only_inside_run_dir(run_dir, tmp_path, monkeypatch):
 
     ar.run_verifier(str(run_dir), runner=runner)
     assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    _w(run_dir / "sediment.json", _sediment(True))
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    assert ar.main(["approve", "--run", str(run_dir), "--note", "批准沉淀候选"]) == 0
     assert sentinel.read_bytes() == before
     written = sorted(p.name for p in run_dir.iterdir())
     assert written == sorted([
         "plan.json", "state.json", "findings.json", "handoff-review-to-fix.json",
-        "handoff-fix-to-verify.json", "verification.json",
+        "handoff-fix-to-verify.json", "verification.json", "sediment.json",
     ])
+
+
+# ---------------------------------------------------------------------------
+# Lv.4-3：第四角色（沉淀）+ 审批缝隙 + 冲突仲裁 + 多批 list
+# ---------------------------------------------------------------------------
+
+def _to_sediment(run: Path):
+    _advance_to_verify(run)
+    _w(run / "verification.json", _verification("PASS"))
+    assert ar.main(["tick", "--run", str(run)]) == 0
+    st = json.loads((run / "state.json").read_text(encoding="utf-8"))
+    assert (st["phase"], st["next_role"]) == ("sediment", "curator")
+
+
+def test_promotion_requires_governor_approval(run_dir, capsys):
+    _to_sediment(run_dir)
+    capsys.readouterr()
+    _w(run_dir / "sediment.json", _sediment(True))
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    assert "NEXT governor" in capsys.readouterr().out
+    st = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+    assert (st["status"], st["phase"], st["next_role"]) == ("awaiting_governor", "approval", "human")
+    # 未批不得进入终态；tick 幂等等待
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    assert "WAIT governor" in capsys.readouterr().out
+    # 无 note 的 approve 拒绝
+    assert ar.main(["approve", "--run", str(run_dir), "--note", " "]) == 1
+    assert ar.main(["approve", "--run", str(run_dir), "--note", "教训值得入坑表"]) == 0
+    st = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+    assert (st["status"], st["phase"], st["next_role"]) == ("done", "done", "none")
+    assert st["approvals"][0]["action"] == "approve_promotion" and st["approvals"][0]["by"] == "human"
+    events = [e["event"] for e in st["history"]]
+    assert "governor_approval" in events and events.index("governor_approval") > events.index("sediment_accepted")
+    # 非 approval 阶段重复 approve 必红
+    assert ar.main(["approve", "--run", str(run_dir), "--note", "x"]) == 1
+
+
+def test_sediment_outcome_must_match_verification(run_dir):
+    _to_sediment(run_dir)
+    bad = _sediment(False)
+    bad["outcome"] = "FAIL"
+    bad["attribution"] = {"class": "role", "detail": "不应出现"}
+    _w(run_dir / "sediment.json", bad)
+    assert ar.main(["tick", "--run", str(run_dir)]) == 1
+
+
+def test_sediment_invalid_schema_fails_closed(run_dir):
+    _to_sediment(run_dir)
+    bad = _sediment(False)
+    bad["attribution"] = {"class": "none", "detail": "x"}
+    bad["outcome"] = "PASS"
+    bad["promotion"] = {"requested": True, "requires_governor_approval": True}  # 无 project_memory 教训
+    _w(run_dir / "sediment.json", bad)
+    assert ar.main(["tick", "--run", str(run_dir)]) == 1
+
+
+def test_govern_arbitrates_escalated_with_attribution(run_dir, capsys):
+    _w(run_dir / "plan.json", _plan(max_rounds=1))
+    assert ar.main(["init", "--run", str(run_dir)]) == 0
+    _w(run_dir / "findings.json", _findings())
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    assert ar.main(["tick", "--run", str(run_dir), "--fix-applied"]) == 0
+    _w(run_dir / "verification.json", _verification("FAIL", failed=["F-001"]))
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    capsys.readouterr()
+    st0 = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+    assert st0["status"] == "escalated"
+    # 非法归因类必拒
+    assert ar.main(["govern", "--run", str(run_dir), "--class", "mood", "--decision", "requeue",
+                    "--note", "x"]) == 1
+    assert ar.main(["govern", "--run", str(run_dir), "--class", "criterion", "--decision", "requeue",
+                    "--note", "判据阈值误报，人工复判后重跑"]) == 0
+    st = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+    assert (st["status"], st["phase"], st["round"], st["next_role"]) == ("active", "review", 2, "reviewer")
+    arb = [e for e in st["history"] if e["event"] == "governor_arbitration"][-1]
+    assert (arb["class"], arb["decision"]) == ("criterion", "requeue")
+    # 非 escalated 状态下 govern 必拒
+    assert ar.main(["govern", "--run", str(run_dir), "--class", "role", "--decision", "accept",
+                    "--note", "x"]) == 1
+
+
+def test_govern_accept_and_close_terminate(run_dir, capsys):
+    _w(run_dir / "plan.json", _plan(max_rounds=1))
+    assert ar.main(["init", "--run", str(run_dir)]) == 0
+    _w(run_dir / "findings.json", _findings())
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    assert ar.main(["tick", "--run", str(run_dir), "--fix-applied"]) == 0
+    _w(run_dir / "verification.json", _verification("FAIL", failed=["F-001"]))
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    capsys.readouterr()
+    assert ar.main(["govern", "--run", str(run_dir), "--class", "role", "--decision", "accept",
+                    "--note", "修复角色漏改，接受现状"]) == 0
+    st = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+    assert (st["status"], st["phase"], st["next_role"]) == ("done", "done", "none")
+    # 终态幂等
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    assert "done" in capsys.readouterr().out
+
+
+def test_govern_close_sets_closed(run_dir, capsys):
+    _w(run_dir / "plan.json", _plan(max_rounds=1))
+    assert ar.main(["init", "--run", str(run_dir)]) == 0
+    _w(run_dir / "findings.json", _findings())
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    assert ar.main(["tick", "--run", str(run_dir), "--fix-applied"]) == 0
+    _w(run_dir / "verification.json", _verification("FAIL", failed=["F-001"]))
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    capsys.readouterr()
+    assert ar.main(["govern", "--run", str(run_dir), "--class", "protocol", "--decision", "close",
+                    "--note", "协议缺口关闭"]) == 0
+    st = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+    assert (st["status"], st["phase"]) == ("closed", "done")
+
+
+def test_list_reports_multiple_batch_runs(run_dir, capsys):
+    # 第二个 run（模拟相邻批次）同根下并存
+    other = run_dir.parent / "W1484-swap"
+    other.mkdir()
+    _w(other / "state.json", {"schema": "relay-state.v1", "task": "t", "batch": "W1484",
+                              "round": 1, "phase": "done", "status": "done",
+                              "next_role": "none", "max_rounds": 3, "history": []})
+    assert ar.main(["init", "--run", str(run_dir)]) == 0
+    capsys.readouterr()
+    assert ar.main(["list"]) == 0
+    out = capsys.readouterr().out
+    assert "W1484" in out and "W1485" in out and "2 个 run" in out

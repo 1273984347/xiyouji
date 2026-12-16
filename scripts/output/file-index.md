@@ -1,3 +1,51 @@
+## W1488 Lv.4-3 小规模集群与治理（2026-12-17）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1488 | 链内产物自动登记（W1448） |
+| archive/docs/（6 件） | W1488 | 台账行归档（W1428-W1429 迁出） |
+| docs/（1 件） | W1488 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1488 | W1488 认领行 + 行归档 |
+| docs/11-方案报告/（2 件） | W1488 | 链内产物自动登记（W1448） |
+| docs/agent/（8 件） | W1488 | 增 §七 Lv.4-3 四角色与 System Governor 治理 + §八 |
+| scripts/（4 件） | W1488 | 注册第四契约 + _sem_sediment 跨字段不变量（失败必归因 role |
+| scripts/agent_protocol/（1 件） | W1488 | 第四契约 sediment.v1：沉淀角色唯一输出（归因/教训/promotio |
+| scripts/output/（10 件） | W1488 | 本批 spec |
+| site/（2 件） | W1488 | 链内产物自动登记（W1448） |
+| site/data/（2 件） | W1488 | 链内产物自动登记（W1448） |
+| tests/unit/（5 件） | W1488 | sediment.v1 协议 8 例（正负样本/归因/promotion/重复  |
+| TODOS.md | W1488 | 在途登记 W1488 + 销 T9 |
+| HANDOVER.md | W1488 | 当前在途 W1488 |
+| CHANGELOG.md | W1488 | 本批变更记录 |
+| README.md | W1488 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1488 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1488 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1488 | 链内产物自动登记（W1448） |
+| pytest.ini | W1488 | 链内产物自动登记（W1448） |## W1488 Lv.4-3 小规模集群与治理（2026-12-17）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1488 | 链内产物自动登记（W1448） |
+| archive/docs/（1 件） | W1488 | 台账行归档（W1428-W1429 迁出） |
+| docs/（1 件） | W1488 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1488 | W1488 认领行 + 行归档 |
+| docs/11-方案报告/（1 件） | W1488 | 链内产物自动登记（W1448） |
+| docs/agent/（8 件） | W1488 | 增 §七 Lv.4-3 四角色与 System Governor 治理 + §八 |
+| scripts/（4 件） | W1488 | 注册第四契约 + _sem_sediment 跨字段不变量（失败必归因 role |
+| scripts/agent_protocol/（1 件） | W1488 | 第四契约 sediment.v1：沉淀角色唯一输出（归因/教训/promotio |
+| scripts/output/（10 件） | W1488 | 本批 spec |
+| site/（2 件） | W1488 | 链内产物自动登记（W1448） |
+| site/data/（2 件） | W1488 | 链内产物自动登记（W1448） |
+| tests/unit/（5 件） | W1488 | sediment.v1 协议 8 例（正负样本/归因/promotion/重复  |
+| TODOS.md | W1488 | 在途登记 W1488 + 销 T9 |
+| HANDOVER.md | W1488 | 当前在途 W1488 |
+| CHANGELOG.md | W1488 | 本批变更记录 |
+| README.md | W1488 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1488 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1488 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1488 | 链内产物自动登记（W1448） |
+| pytest.ini | W1488 | 链内产物自动登记（W1448） |
+
 ## W1487 依赖安全修复：落地 vite critical 的 lockfile-only 升版（2026-12-17）
 
 | 文件 | W | 说明 |
@@ -1257,16 +1305,5 @@
 | scripts/output/（1 件） | W1425 | 入口索引重生成（修 W1422 遗留漂移） |
 | HANDOVER.md | W1425 | 续接面与级联 |
 | TODOS.md | W1425 | 续接面与级联 |
-
-## W1424 暗色门禁覆盖补强批（2026-12-07）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1424 | 编排注释同步口径与基线页数 |
-| docs/00-导读/（1 件） | W1424 | 认领登记 + 回窗 |
-| scripts/（2 件） | W1424 | charts 面口径钉死（按内容含 svg·与语言无关·初判不成立留痕） |
-| scripts/output/（1 件） | W1424 | 补入 4 个 EN 独有图表页实测行（168→172·均零缺陷） |
-| HANDOVER.md | W1424 | 续接面与级联 |
-| TODOS.md | W1424 | 续接面与级联 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

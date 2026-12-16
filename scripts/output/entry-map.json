@@ -888,7 +888,6 @@
    ],
    "weak_refs": [],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/文档规范.md"
    ]
   },
@@ -3374,6 +3373,8 @@
     "docs/agent/relay-runs/W1484-swap/README.md",
     "docs/agent/relay-runs/W1484/INDEX.md",
     "docs/agent/relay-runs/W1484/README.md",
+    "docs/agent/relay-runs/W1488-t9/INDEX.md",
+    "docs/agent/relay-runs/W1488-t9/README.md",
     "docs/superpowers/INDEX.md",
     "docs/superpowers/README.md",
     "docs/superpowers/plans/INDEX.md",
@@ -4146,6 +4147,7 @@
     "tests/unit/test_preflight_check.py",
     "tests/unit/test_preflight_touches.py",
     "tests/unit/test_release_prep.py",
+    "tests/unit/test_w1447_closestatus.py",
     "tests/unit/test_w1453_cascade_guards.py"
    ],
    "weak_refs": [

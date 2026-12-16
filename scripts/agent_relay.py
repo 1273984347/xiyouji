@@ -67,6 +67,7 @@ DEFAULT_MAX_ROUNDS = 3
 STATE_SCHEMA = "relay-state.v1"
 PLAN_SCHEMA = "relay-plan.v1"
 GATE_ENUM = ("doc-sync", "a11y", "csp-drift", "pytest")
+_VALID_PHASES = ("review", "fix", "verify", "sediment", "approval")
 
 
 def _now() -> str:
@@ -263,10 +264,10 @@ def _apply_verdict(run: str, state: dict, vpath: str, doc: dict) -> str:
     digest = _sha256(vpath)
     if verdict == "PASS":
         _history_append(state, "verification_pass", _rel(vpath), digest)
-        state["status"] = "done"
-        state["phase"] = "done"
-        state["next_role"] = "none"
-        return "DONE verdict=PASS -> %s" % _rel(vpath)
+        state["phase"] = "sediment"
+        state["next_role"] = "curator"
+        return "NEXT curator -> 写 %s（沉淀与归因·sediment.v1）" % _rel(
+            artifact_path(run, "sediment", state["round"]))
     if verdict == "INFRA":
         _history_append(state, "escalated", _rel(vpath), digest)
         state["status"] = "escalated"
@@ -301,6 +302,29 @@ def _tick_verify(run: str, plan: dict, state: dict) -> str:
     return _apply_verdict(run, state, vpath, doc)
 
 
+def _tick_sediment(run: str, plan: dict, state: dict) -> str:
+    spath = artifact_path(run, "sediment", state["round"])
+    if not os.path.exists(spath):
+        return "WAIT curator -> %s" % _rel(spath)
+    errs = ap.validate_file(spath, "sediment")[0]
+    if errs:
+        raise ValueError("sediment 违约：%s" % "; ".join(errs))
+    doc = _read_json(spath)
+    if doc.get("outcome") != "PASS":
+        raise ValueError("本轮 verification=PASS，sediment.outcome 应为 PASS（实际 %r）" % doc.get("outcome"))
+    _history_append(state, "sediment_accepted", _rel(spath), _sha256(spath))
+    promo = doc.get("promotion", {})
+    if promo.get("requested") is True:
+        state["phase"] = "approval"
+        state["next_role"] = "human"
+        state["status"] = "awaiting_governor"
+        return "NEXT governor -> approve --run %s（promotion.requested=true·审批缝隙）" % _rel(run)
+    state["status"] = "done"
+    state["phase"] = "done"
+    state["next_role"] = "none"
+    return "DONE（沉淀完成·无项目记忆提升请求）"
+
+
 def cmd_init(args) -> int:
     run = resolve_run(args.run)
     plan_path = os.path.join(run, "plan.json")
@@ -321,6 +345,21 @@ def cmd_init(args) -> int:
     return 0
 
 
+def _dispatch_tick(run: str, plan: dict, state: dict, args) -> str:
+    phase = state["phase"]
+    if phase == "review":
+        return _tick_review(run, plan, state)
+    if phase == "fix":
+        return _tick_fix(run, plan, state, getattr(args, "fix_applied", False), getattr(args, "changed", ""))
+    if phase == "verify":
+        return _tick_verify(run, plan, state)
+    if phase == "sediment":
+        return _tick_sediment(run, plan, state)
+    if phase == "approval":
+        return "WAIT governor -> approve --run %s（promotion 待审批）" % _rel(run)
+    raise ValueError("未知 phase：%r" % phase)
+
+
 def cmd_tick(args) -> int:
     run = resolve_run(args.run)
     state_path = os.path.join(run, "state.json")
@@ -333,19 +372,13 @@ def cmd_tick(args) -> int:
         print("FAIL  plan 违约：%s" % "; ".join(errs))
         return 1
     state = _read_json(state_path)
-    if state.get("status") in ("done", "escalated"):
+    if state.get("status") in ("done", "escalated", "closed"):
         print("OK    %s（终态，幂等）" % state["status"])
         return 0
     try:
-        phase = state["phase"]
-        if phase == "review":
-            msg = _tick_review(run, plan, state)
-        elif phase == "fix":
-            msg = _tick_fix(run, plan, state, args.fix_applied, args.changed)
-        elif phase == "verify":
-            msg = _tick_verify(run, plan, state)
-        else:
-            raise ValueError("未知 phase：%r" % phase)
+        if state.get("phase") not in _VALID_PHASES:
+            raise ValueError("未知 phase：%r" % state.get("phase"))
+        msg = _dispatch_tick(run, plan, state, args)
     except ValueError as exc:
         print("FAIL  %s" % exc)
         return 1
@@ -363,6 +396,103 @@ def cmd_status(args) -> int:
     state = _read_json(state_path)
     print("round=%s/%s phase=%s status=%s next=%s" % (
         state["round"], state["max_rounds"], state["phase"], state["status"], state["next_role"]))
+    return 0
+
+
+def _load_run_state(run: str):
+    run = resolve_run(run)
+    state_path = os.path.join(run, "state.json")
+    if not os.path.exists(state_path):
+        raise ValueError("缺 state.json（未 init）")
+    return run, state_path, _read_json(state_path)
+
+
+def cmd_approve(args) -> int:
+    """System Governor 审批缝隙：promotion 提项目记忆须人明确确认（调度器不代写项目记忆）。"""
+    try:
+        run, state_path, state = _load_run_state(args.run)
+    except ValueError as exc:
+        print("FAIL  %s" % exc)
+        return 1
+    note = (args.note or "").strip()
+    if state.get("phase") != "approval":
+        print("FAIL  当前 phase=%s，非 approval（无待审批 promotion）" % state.get("phase"))
+        return 1
+    if not note:
+        print("FAIL  approve 必须给 --note（裁决理由）")
+        return 1
+    rec = {"at": _now(), "action": "approve_promotion", "by": "human", "note": note}
+    state.setdefault("approvals", []).append(rec)
+    sed_path = artifact_path(run, "sediment", state["round"])
+    _history_append(state, "governor_approval", _rel(sed_path), _sha256(sed_path))
+    state["status"] = "done"
+    state["phase"] = "done"
+    state["next_role"] = "none"
+    _write_json(state_path, state)
+    print("OK    Governor 已批准 promotion（%s）；项目记忆落盘仍由 Governor 走批流程执行" % note)
+    return 0
+
+
+def cmd_govern(args) -> int:
+    """System Governor 冲突仲裁：升级态必须归因到 角色/协议/判据 并记录裁决。"""
+    try:
+        run, state_path, state = _load_run_state(args.run)
+    except ValueError as exc:
+        print("FAIL  %s" % exc)
+        return 1
+    note = (args.note or "").strip()
+    if state.get("status") != "escalated":
+        print("FAIL  当前 status=%s，非 escalated（无需仲裁）" % state.get("status"))
+        return 1
+    if args.class_ not in ("role", "protocol", "criterion"):
+        print("FAIL  --class 须为 role/protocol/criterion")
+        return 1
+    if not note:
+        print("FAIL  govern 必须给 --note（裁决理由）")
+        return 1
+    state.setdefault("history", []).append({
+        "at": _now(), "round": state["round"], "event": "governor_arbitration",
+        "artifact": None, "sha256": None, "class": args.class_,
+        "decision": args.decision, "note": note,
+    })
+    if args.decision == "requeue":
+        state["round"] = state["round"] + 1
+        state["phase"] = "review"
+        state["next_role"] = "reviewer"
+        state["status"] = "active"
+        msg = "GOVERN requeue -> round=%d reviewer（归因=%s）" % (state["round"], args.class_)
+    elif args.decision == "accept":
+        state["status"] = "done"
+        state["phase"] = "done"
+        state["next_role"] = "none"
+        msg = "GOVERN accept -> 终态 done（归因=%s）" % args.class_
+    else:
+        state["status"] = "closed"
+        state["phase"] = "done"
+        state["next_role"] = "none"
+        msg = "GOVERN close -> 终态 closed（归因=%s）" % args.class_
+    _write_json(state_path, state)
+    print(msg)
+    return 0
+
+
+def cmd_list(args) -> int:
+    root = os.path.realpath(args.root or RELAY_ROOT)
+    if not os.path.isdir(root):
+        print("FAIL  %s 不是目录" % root)
+        return 1
+    rows = []
+    for name in sorted(os.listdir(root)):
+        sp = os.path.join(root, name, "state.json")
+        if not os.path.isfile(sp):
+            continue
+        st = _read_json(sp)
+        rows.append("%-8s %-14s %-18s round=%s/%s next=%s" % (
+            st.get("batch", "?"), name, "%s/%s" % (st.get("status"), st.get("phase")),
+            st.get("round"), st.get("max_rounds"), st.get("next_role")))
+    for r in rows:
+        print(r)
+    print("---- %d 个 run ----" % len(rows))
     return 0
 
 
@@ -524,8 +654,19 @@ def main(argv=None) -> int:
     p_status.add_argument("--run", required=True)
     p_ver = sub.add_parser("run-verifier", help="换实现：脚本化 verifier（只跑 verify_commands）")
     p_ver.add_argument("--run", required=True)
+    p_app = sub.add_parser("approve", help="Governor 审批缝隙：批准项目记忆提升（promotion）")
+    p_app.add_argument("--run", required=True)
+    p_app.add_argument("--note", required=True)
+    p_gov = sub.add_parser("govern", help="Governor 冲突仲裁：升级态归因与裁决")
+    p_gov.add_argument("--run", required=True)
+    p_gov.add_argument("--class", dest="class_", required=True)
+    p_gov.add_argument("--decision", required=True, choices=["requeue", "accept", "close"])
+    p_gov.add_argument("--note", required=True)
+    p_list = sub.add_parser("list", help="跨批列出 relay-runs 状态（多批连续运行可读）")
+    p_list.add_argument("--root", default=None)
     args = ap_cli.parse_args(argv)
-    handlers = {"init": cmd_init, "tick": cmd_tick, "status": cmd_status, "run-verifier": cmd_run_verifier}
+    handlers = {"init": cmd_init, "tick": cmd_tick, "status": cmd_status, "run-verifier": cmd_run_verifier,
+                "approve": cmd_approve, "govern": cmd_govern, "list": cmd_list}
     return handlers[args.cmd](args)
 
 

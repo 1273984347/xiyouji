@@ -1,6 +1,6 @@
-# Agent 接力协议（Lv.4-1 手动接力 → Lv.4-2 协同协议化）
+# Agent 接力协议（Lv.4-1 → Lv.4-2 → Lv.4-3 小规模集群与治理）
 
-> 轨标：治理协议 · 建立：W1484（Lv.4-1）· 扩展：W1485（Lv.4-2）
+> 轨标：治理协议 · 建立：W1484（Lv.4-1）· 扩展：W1485（Lv.4-2）· 扩展：W1488（Lv.4-3）
 > 定位：**三角色 + 三契约 + 手动触发调度器**的最小接力协议——审查只产出 findings，修复只消费 findings 出补丁，复验只跑 Harness 出 verdict；调度器只做三件事（选角色 / 传契约 / 记录状态），不调用模型、不自动派活。不扩角色、不做集群。
 > 入口：[docs/agent/README.md](README.md) · 门禁语义：[gates.md](gates.md) · 产物样例：[relay-runs/W1484/](relay-runs/W1484/)
 
@@ -101,8 +101,43 @@ run 目录文件：`plan.json`（调度输入：task/batch/scope/verify_commands
 - 实证 run：`docs/agent/relay-runs/W1484-swap/`（plan → init → tick → tick --fix-applied → `run-verifier` 实跑 `agent_validate --gate a11y` PASS/0 + `pytest test_a11y_audit` 63 passed → tick DONE）。同一 `verification.v1` 契约下认定一致，状态机到达 `status=done`。
 - 可换边界：任意角色只要产出符合对应 schema 的文件即可接入；`agent_relay.py` 不为具体模型/实现写特例（脚本化 verifier 是首个非 Agent 实现）。
 
-## 七、非目标（Lv.4-2 明确不做·留给 Lv.4-3 及以后）
+## 七、Lv.4-3 小规模集群 + 治理（固定四角色 + System Governor）
 
-- 不做自动调度器/守护进程/消息队列/多角色并行（Lv.4-3 小规模集群 + 治理）。
-- 调度器不调用任何模型；模型/Agent 的派发仍由人手动触发。
+### 7.1 四角色固定（不扩到十几个）
+
+| 角色 | 产物 | 只做什么 |
+|---|---|---|
+| 审查 reviewer | findings.v1 | 读代码/证据列缺陷，不改文件 |
+| 修复 fixer | scope 内补丁 | 只消费 findings+handoff 修根因，不重新审计 |
+| 验证 verifier | verification.v1 | 只跑 verify_commands 出 verdict（Agent 或脚本实现） |
+| **沉淀 curator** | **sediment.v1** | 把本轮结果提炼为教训，并把失败归因到 **role / protocol / criterion** 之一；只提 promotion 请求，**不直接改项目记忆** |
+
+`sediment.v1`（`scripts/agent_protocol/sediment.schema.json`）必填：schema/task/batch/role(=curator)/round/created_at/outcome(PASS|FAIL|ESCALATED)/attribution{class,detail}/lessons[{id,summary,carrier(task_only|project_memory,target?)}]/promotion{requested,requires_governor_approval=true}。跨字段不变量：① outcome=PASS ⇒ attribution.class=none；② outcome=FAIL/ESCALATED ⇒ class ∈ role/protocol/criterion 且 detail 非空（**失败必须可归因，不接受「模型今天不行」**）；③ lesson id 唯一；④ promotion.requested=true ⇒ 至少一条 carrier=project_memory。
+
+状态机（Lv.4-3 扩展）：`review → fix → verify → sediment → (approval) → done`；FAIL 在预算内 round+1 回退 reviewer；预算用满/INFRA → `escalated` 等待 Governor 仲裁。
+
+### 7.2 治理三件套（System Governor）
+
+| 治理面 | 机制 |
+|---|---|
+| **审批缝隙**（关键写操作必须人确认） | curator 的 `promotion.requested=true` ⇒ 状态进 `awaiting_governor`（phase=approval），必须由 Governor 执行 `agent_relay.py approve --run <dir> --note "<理由>"` 才可终态；调度器只记录审批，**不写项目记忆**（promotion 落盘仍由 Governor 走批流程） |
+| **成本上限** | `plan.max_rounds`（默认 3）硬上限；VERIFY FAIL 达上限 ⇒ escalated；仲裁 `requeue` 须 Governor 明确加轮（人工承担成本增量） |
+| **冲突仲裁** | 升级态由 Governor 用 `agent_relay.py govern --run <dir> --class role|protocol|criterion --decision requeue|accept|close --note "..."` 裁决；history 记录 class/decision/note（可归因） |
+
+Governor 命令：`approve`（审批 promotion）/`govern`（仲裁升级）/`list`（跨批读所有 run 状态）。人类角色从「编排者」变为 System Governor：定义边界（plan.scope）、审批例外（approve）、处理仲裁（govern）。
+
+### 7.3 跨批连续运行（可读性）
+
+`python scripts/agent_relay.py list` 扫描 `docs/agent/relay-runs/*/state.json`，按 run 输出 batch/status/phase/round/next——多批 run 并在同一根下；每个 run 状态文件隔离（任务记忆互不污染）。
+
+### 7.4 首个四角色真实 run（W1488 · T9）
+
+- run：`docs/agent/relay-runs/W1488-t9/`（plan → review findings → handoff → fix 补丁 → 脚本化 verifier → sediment → Governor approve → done；产物全部过 schema 校验）。
+- 与 `W1484-swap`（Lv.4-2 换实现 run）并存，`agent_relay.py list` 跨批可读（W1484 + W1488）。
+
+## 八、非目标（Lv.4-3 明确不做·留给 Lv.5 及以后）
+
+- 不做自动派活守护进程/消息队列/多模型并行集群（角色固定 4 个，调度仍手动触发）。
+- 调度器不调用任何模型；模型/Agent 的派发仍由人手动触发或由确定性脚本执行明示命令。
 - 不把 schema 校验升格为门禁/CI 阻断（升格须另行审批）。
+- 不碰正文/数据自动修改（Lv.5 议题：先在非生产窄场景自演化，正文/数据永远人工审批）。

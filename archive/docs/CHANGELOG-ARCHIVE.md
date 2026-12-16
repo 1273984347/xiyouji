@@ -25,6 +25,21 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1424（2026-12-07）：暗色门禁覆盖补强批
+
+**本批要点**（W1424 暗色门禁覆盖补强批）：
+
+> **来源**：W1423 推送后复查截图审查，发现暗色门禁「基线 168 页 / 当前 172 页」，用户点名「把 4 页纳入基线；中英不对称口径一起补上」。
+> - **取证方式（省掉本地装 Playwright）**：直接下载该次 CI 的 4 个暗色审计分片产物（172 行实测），从中取那 4 页的行原样补入基线——**基线行必须是实测值而非手填**，否则冻结的就是我以为的现状。
+> - **补基线**：`en/character-{bailongma,bajie,shaseng,tangseng}.html` 四行（errors/低对比/隐藏图形/hOverflow 全零）⇒ 基线 168 → **172**，断言域由 168 提到 **172**（基线 ∩ charts 面 = 全量）。
+> - **可见性口径（本批真正修的东西）**：`check_dark_state_gate.js` 此前对「基线外且零缺陷」的页**完全静默**——既不冻结、也不出现在任何输出。现改为在门禁输出里列名（`NOTE 基线外零缺陷页 N 个…`），且**判据强度不降**：这类页仍受 `new-page` 判据保护，一旦出现任何缺陷立即 FAIL。反证：临时从基线摘掉一页 ⇒ 输出列名、退出码仍 0。
+> - **⚠ 两处自我更正（留痕）**：
+>   ① 我上一轮说这 4 页「没人管」——**说过头了**。读 `compare()` 后发现 `if (!b) { withDefect ⇒ FAIL('new-page') }`：它们一直受缺陷保护，缺的只是「零缺陷时不出声」。
+>   ② 我上一轮说「中文版也没有字面 svg、中英不对称」——**初判不成立**。当时按 `data/character-*.html` 猜文件名，grep 报的是「文件不存在」而非「无 svg」。真正的对应页是 `data/pilgrim-team-*.html`，二者**都在基线内**。即：charts 面按「文件内容含 <svg」选，**与语言无关**；4 页是 EN 站独有页（无 1:1 中文孪生），属历史基线遗漏而非口径排除。
+> - **口径落点**：写进三处正本——`scripts/_render_scope.js`（面定义·附初判不成立留痕）、`scripts/check_dark_state_gate.js`（判定语义）、`.github/workflows/screenshot-review.yml`（编排），避免后人再按文件名/语言推断。
+
+> - **文件**：scripts/output/render-state-audit-baseline.jsonl、scripts/check_dark_state_gate.js、scripts/_render_scope.js、.github/workflows/screenshot-review.yml、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1424_spec.json
+
 ### W1423（2026-12-07）：D4 判据落地批
 
 **本批要点**（W1423 D4 判据落地批）：

@@ -1,0 +1,31 @@
+{
+  "batch": "W1488",
+  "steps": {
+    "refresh": [
+      "docs/agent/relay-runs/INDEX.md",
+      "docs/agent/relay-runs/README.md",
+      "docs/agent/relay-runs/W1488-t9/INDEX.md",
+      "docs/agent/relay-runs/W1488-t9/README.md",
+      "scripts/agent_protocol/INDEX.md",
+      "scripts/agent_protocol/README.md",
+      "scripts/output/INDEX.md",
+      "scripts/output/README.md"
+    ],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "site/data/search-index-docs.js"
+    ],
+    "entrymap": [
+      "scripts/output/entry-map.json"
+    ],
+    "gate": [
+      "scripts/output/_vermilion_solid_cache.json",
+      "site/rss.xml"
+    ]
+  }
+}

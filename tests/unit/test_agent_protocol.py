@@ -213,3 +213,58 @@ def test_verification_infra_dominates():
 def test_self_test_all_green(capsys):
     assert ap.self_test() == 0
     assert "0 FAIL" in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------------------
+# W1488 Lv.4-3 第四契约：sediment.v1（沉淀角色）
+# ---------------------------------------------------------------------------
+
+def test_schema_sediment_loads():
+    assert ap.load_schema("sediment")["title"].startswith("sediment.v1")
+
+
+def test_sediment_valid_passes_and_kind_inferred():
+    doc = ap._sample_sediment(True)
+    assert ap.validate_document("sediment", doc) == []
+    assert ap.infer_kind(doc) == "sediment"
+
+
+def test_sediment_fail_without_attribution_red():
+    doc = ap._sample_sediment(True)
+    doc["outcome"] = "FAIL"
+    doc["attribution"] = {"class": "none", "detail": "x"}
+    assert any("role/protocol/criterion" in e for e in ap.validate_document("sediment", doc))
+    doc["attribution"] = {"class": "role", "detail": " "}
+    assert any("detail" in e for e in ap.validate_document("sediment", doc))
+    doc["attribution"] = {"class": "protocol", "detail": "handoff 缺字段"}
+    assert ap.validate_document("sediment", doc) == []
+
+
+def test_sediment_pass_with_attribution_class_red():
+    doc = ap._sample_sediment(True)
+    doc["attribution"] = {"class": "criterion", "detail": "不应有"}
+    assert any("none" in e for e in ap.validate_document("sediment", doc))
+
+
+def test_sediment_promotion_requires_project_memory_lesson():
+    doc = ap._sample_sediment(True)
+    doc["lessons"] = [{"id": "L-001", "summary": "only task", "carrier": "task_only"}]
+    assert any("project_memory" in e for e in ap.validate_document("sediment", doc))
+
+
+def test_sediment_duplicate_lesson_ids_red():
+    doc = ap._sample_sediment(True)
+    doc["lessons"].append(dict(doc["lessons"][0]))
+    assert any("重复" in e for e in ap.validate_document("sediment", doc))
+
+
+def test_sediment_requires_governor_approval_const_true():
+    doc = ap._sample_sediment(True)
+    doc["promotion"]["requires_governor_approval"] = False
+    assert any("requires_governor_approval" in e for e in ap.validate_document("sediment", doc))
+
+
+def test_sediment_cli_validate(tmp_path):
+    p = tmp_path / "sediment.json"
+    p.write_text(json.dumps(ap._sample_sediment(True), ensure_ascii=False), encoding="utf-8")
+    assert ap.main(["validate", "--file", str(p)]) == 0

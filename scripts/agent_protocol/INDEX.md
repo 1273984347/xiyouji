@@ -10,12 +10,13 @@
 
 - （无）
 
-## 文件（3）
+## 文件（4）
 
 ### 数据与配置
 
 - `findings.schema.json`
 - `handoff.schema.json`
+- `sediment.schema.json`
 - `verification.schema.json`
 
 ---

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sediment.v1",
+  "title": "sediment.v1 — 沉淀 Agent（curator）唯一输出契约（Lv.4-3 第四角色）",
+  "description": "沉淀角色只产出本文件：把本轮结果提炼为可复用教训，并把失败归因到 角色/协议/判据 三类之一。promotion.requested=true 时须 Governor 审批（审批缝隙），调度器不得代写项目记忆。",
+  "type": "object",
+  "required": ["schema", "task", "batch", "role", "round", "outcome", "attribution", "lessons", "promotion", "created_at"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "sediment.v1"},
+    "task": {"type": "string", "minLength": 1},
+    "batch": {"type": "string", "pattern": "^W\\d{4}$"},
+    "role": {"const": "curator"},
+    "round": {"type": "integer", "minimum": 1},
+    "created_at": {"type": "string", "minLength": 10},
+    "outcome": {"type": "string", "enum": ["PASS", "FAIL", "ESCALATED"]},
+    "attribution": {
+      "type": "object",
+      "required": ["class", "detail"],
+      "additionalProperties": false,
+      "properties": {
+        "class": {"type": "string", "enum": ["none", "role", "protocol", "criterion"]},
+        "detail": {"type": "string"}
+      }
+    },
+    "lessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "summary", "carrier"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^L-\\d{3}$"},
+          "summary": {"type": "string", "minLength": 1},
+          "carrier": {"type": "string", "enum": ["task_only", "project_memory"]},
+          "target": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "promotion": {
+      "type": "object",
+      "required": ["requested", "requires_governor_approval"],
+      "additionalProperties": false,
+      "properties": {
+        "requested": {"type": "boolean"},
+        "requires_governor_approval": {"const": true}
+      }
+    }
+  }
+}

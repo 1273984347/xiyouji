@@ -1,0 +1,45 @@
+{
+  "schema": "findings.v1",
+  "task": "T9 治理缺口：closestatus 翻状态同批填 CHANGELOG 版段列（eliminate 每批 preflight 一次假红）",
+  "batch": "W1488",
+  "role": "reviewer",
+  "created_at": "2026-12-17T05:20:00+08:00",
+  "findings": [
+    {
+      "id": "F-001",
+      "gate": "manual",
+      "code": "T9",
+      "file": "scripts/batch_closeout.py",
+      "line": 1324,
+      "precision": "exact",
+      "severity": "P1",
+      "message": "flip_ledger_status_text 翻状态时只改写状态列（cells[idx]），不填「CHANGELOG 版段」列。认领行版段列由 ledger_backfill.py 写成占位「—（待回填）」（台账第 238 行 W1488），翻成「已收官」后版段列仍是占位，下一批 preflight 的 _step_ledger_edition 判据（已收官行版段列必须 fullmatch W\\d{4}）必红一次，T9 缺口未闭合。",
+      "evidence": "scripts/batch_closeout.py:1309-1326：循环只查状态格，1324 仅写 cells[idx] = \" **已收官**（hash 待下批反填%s） \"，全程未触碰版段格（9 格行 split('|') 后 cells[4]）；实测内存翻转 W1488 后行变为「| W1488 | … | —（待回填） | —（待回填） | **已收官**（…） |」，cells[4]='—（待回填）'，按 scripts/preflight_check.py:790-795 逻辑非 W 号即入 bad。台账占位来源见 scripts/ledger_backfill.py:311（第 3、4 列均 PLACEHOLDER_HASH）。",
+      "suggested_action": "flip_ledger_status_text 在翻转状态的同时定位版段列（现行 9 格行的第 4 个数据格；按表头列名或固定位次并兼容 8/9 格尾部差异），当该格为空/破折号占位/含「待回填」时填为 W%d；已非占位（含 W 号或其它有效值）时保持原样不动；只要状态或版段任一发生写入就返回 (new_text, True)，其它列逐字不动。"
+    },
+    {
+      "id": "F-002",
+      "gate": "manual",
+      "code": "T9",
+      "file": "scripts/batch_closeout.py",
+      "line": 1313,
+      "precision": "exact",
+      "severity": "P2",
+      "message": "已收官行的幂等早退分支会跳过版段列补填：若一行状态已是「已收官」但版段列仍是占位（旧版 closestatus 翻转、人工手翻或历史遗留行），flip_ledger_status_text 立即 return text, False，closestatus 永不修复该行，preflight 版段判据对这类行持续判红。",
+      "evidence": "scripts/batch_closeout.py:1311-1313：for j, c in enumerate(cells) 中 _STATUS_CLOSED_RE 命中即 `return text, False`，未检查版段格；而 scripts/preflight_check.py:790-797 对所有 status 含「已收官」的行做 re.fullmatch(r\"W\\d{4}\", edition) 硬判。",
+      "suggested_action": "早退前先检查版段格是否为占位：是则仅补填为 W%d 并返回 (new_text, True)，否则才走原幂等 return text, False；保证既有 test_flip_ledger_idempotent_when_already_closed（版段已是 W 号的旧行）仍零变化，同时能自愈「状态已翻、版段漏填」的行。"
+    },
+    {
+      "id": "F-003",
+      "gate": "manual",
+      "code": "T9",
+      "file": "tests/unit/test_w1447_closestatus.py",
+      "line": 26,
+      "precision": "exact",
+      "severity": "P2",
+      "message": "closestatus 单测缺少 T9 要求的版段列覆盖与负样本：LEDGER 夹具直接把 W1447 的版段列预填为 W1447，掩盖了 flip 不填版段列的缺陷，12 条现有用例全绿也检不出「翻后版段仍占位 ⇒ preflight 版段判据红」；无任何断言要求翻转后版段列变为本行 W 号。",
+      "evidence": "tests/unit/test_w1447_closestatus.py:22-27 夹具 W1447 行为 `| W1447 | 本批 | — | W1447 | 进行中 | a | b |`（版段已填 W1447，非认领行的 `—（待回填）`）；30-34 的 test_flip_ledger_in_progress_to_closed 只断言「**已收官**（hash 待下批反填）」与「进行中」消失，未断言版段列；实际运行 pytest 12 passed，而内存复现 W1488 翻转后版段列仍为 '—（待回填）'。",
+      "suggested_action": "夹具改为认领态占位（W1447 行版段列为 `—（待回填）`）并断言 flip 后该列严格等于 `W1447`、其余列不变；补 W1427 判据负样本：对 flip 输出按 preflight _step_ledger_edition 同款规则（已收官行版段须 fullmatch W\\d{4}）检查，未改版段列时必须判红/失败、改后通过；再补一例「已收官+版段占位」的旧行被 closestatus 补填（对应 F-002）及 8 格/9 格行兼容断言。"
+    }
+  ]
+}

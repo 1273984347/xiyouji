@@ -38,12 +38,14 @@ SCHEMAS = {
     "findings": "findings.schema.json",
     "handoff": "handoff.schema.json",
     "verification": "verification.schema.json",
+    "sediment": "sediment.schema.json",  # W1488 Lv.4-3 第四角色（沉淀 curator）
 }
 # schema 字段 → kind（validate 未显式给 --kind 时据此推断；未知即契约违规）
 SCHEMA_ID_TO_KIND = {
     "findings.v1": "findings",
     "handoff.v1": "handoff",
     "verification.v1": "verification",
+    "sediment.v1": "sediment",
 }
 
 _TYPES = {
@@ -131,41 +133,81 @@ def _validate(node, schema: dict, path: str, errors: list) -> None:
         _validate_object(node, schema, path, errors)
 
 
-def validate_semantics(kind: str, data) -> list:
-    """跨字段不变量（schema 子集表达不了的协议语义）。
-
-    - findings：finding id 不得重复（handoff/verification 按 id 对账，重复即上下文歧义）
-    - verification：总体 verdict 必须与逐 gate verdict 一致（INFRA > FAIL > PASS）；
-      PASS 时 failed_finding_ids 必须为空；FAIL 时必须非空（可回退到审查，不丢上下文）
-    """
+def _sem_findings(data: dict) -> list:
     errs: list = []
-    if not isinstance(data, dict):
-        return errs
-    if kind == "findings" and isinstance(data.get("findings"), list):
+    if isinstance(data.get("findings"), list):
         ids = [f.get("id") for f in data["findings"] if isinstance(f, dict) and "id" in f]
         dup = sorted({i for i in ids if ids.count(i) > 1})
         if dup:
             errs.append("$.findings: finding id 重复 %r（对账需唯一）" % dup)
-    if kind == "verification":
-        verdict = data.get("verdict")
-        failed = data.get("failed_finding_ids")
-        gates = data.get("gates")
-        if isinstance(gates, list):
-            gv = [g.get("verdict") for g in gates if isinstance(g, dict)]
-            if "INFRA" in gv:
-                expected = "INFRA"
-            elif "FAIL" in gv:
-                expected = "FAIL"
-            else:
-                expected = "PASS"
-            if verdict != expected:
-                errs.append("$.verdict: 总体 verdict=%r 与逐 gate verdict %r 不一致（应为 %s）"
-                            % (verdict, gv, expected))
-        if verdict == "PASS" and failed:
-            errs.append("$.failed_finding_ids: verdict=PASS 时必须为空")
-        if verdict == "FAIL" and not failed:
-            errs.append("$.failed_finding_ids: verdict=FAIL 时不得为空（失败必须可回退到审查）")
     return errs
+
+
+def _sem_verification(data: dict) -> list:
+    errs: list = []
+    verdict = data.get("verdict")
+    failed = data.get("failed_finding_ids")
+    gates = data.get("gates")
+    if isinstance(gates, list):
+        gv = [g.get("verdict") for g in gates if isinstance(g, dict)]
+        if "INFRA" in gv:
+            expected = "INFRA"
+        elif "FAIL" in gv:
+            expected = "FAIL"
+        else:
+            expected = "PASS"
+        if verdict != expected:
+            errs.append("$.verdict: 总体 verdict=%r 与逐 gate verdict %r 不一致（应为 %s）"
+                        % (verdict, gv, expected))
+    if verdict == "PASS" and failed:
+        errs.append("$.failed_finding_ids: verdict=PASS 时必须为空")
+    if verdict == "FAIL" and not failed:
+        errs.append("$.failed_finding_ids: verdict=FAIL 时不得为空（失败必须可回退到审查）")
+    return errs
+
+
+def _sem_sediment(data: dict) -> list:
+    """沉淀契约不变量：失败必须归因到 角色/协议/判据；提项目记忆必须有 project_memory 教训。"""
+    errs: list = []
+    outcome = data.get("outcome")
+    attr = data.get("attribution") if isinstance(data.get("attribution"), dict) else {}
+    cls = attr.get("class")
+    detail = str(attr.get("detail", "")).strip()
+    if outcome == "PASS":
+        if cls != "none":
+            errs.append("$.attribution.class: outcome=PASS 时应为 none（实际 %r）" % cls)
+    elif outcome in ("FAIL", "ESCALATED"):
+        if cls not in ("role", "protocol", "criterion"):
+            errs.append("$.attribution.class: outcome=%s 必须归因到 role/protocol/criterion（实际 %r）"
+                        % (outcome, cls))
+        if not detail:
+            errs.append("$.attribution.detail: 失败归因（%s）时 detail 不得为空" % cls)
+    lessons = data.get("lessons")
+    if isinstance(lessons, list):
+        ids = [x.get("id") for x in lessons if isinstance(x, dict) and "id" in x]
+        dup = sorted({i for i in ids if ids.count(i) > 1})
+        if dup:
+            errs.append("$.lessons: lesson id 重复 %r" % dup)
+        promo = data.get("promotion") if isinstance(data.get("promotion"), dict) else {}
+        has_project = any(isinstance(x, dict) and x.get("carrier") == "project_memory" for x in lessons)
+        if promo.get("requested") is True and not has_project:
+            errs.append("$.promotion.requested=true 时 lessons 至少一条 carrier=project_memory")
+    return errs
+
+
+_SEMANTICS = {
+    "findings": _sem_findings,
+    "verification": _sem_verification,
+    "sediment": _sem_sediment,
+}
+
+
+def validate_semantics(kind: str, data) -> list:
+    """跨字段不变量（schema 子集表达不了的协议语义；按 kind 分派到各 _sem_*）。"""
+    if not isinstance(data, dict):
+        return []
+    fn = _SEMANTICS.get(kind)
+    return fn(data) if fn else []
 
 
 def validate_document(kind: str, data) -> list:
@@ -273,6 +315,28 @@ def _sample_verification(ok: bool = True) -> dict:
     return doc
 
 
+def _sample_sediment(ok: bool = True) -> dict:
+    doc = {
+        "schema": "sediment.v1",
+        "task": "T7 L-26 a11y 对比度判据根修",
+        "batch": "W1484",
+        "role": "curator",
+        "round": 1,
+        "created_at": "2026-12-17T02:30:00+08:00",
+        "outcome": "PASS",
+        "attribution": {"class": "none", "detail": "round 1 一次通过"},
+        "lessons": [
+            {"id": "L-001", "summary": "行号取真实源码位置而非常量 0", "carrier": "project_memory",
+             "target": "pitfalls"},
+            {"id": "L-002", "summary": "F-003 @media 嵌套块另行登记 T10", "carrier": "task_only"},
+        ],
+        "promotion": {"requested": True, "requires_governor_approval": True},
+    }
+    if not ok:
+        doc["schema"] = "sediment.v0"
+    return doc
+
+
 def self_test() -> int:
     cases = [
         ("T1 findings 正例通过", _sample_findings(True), "findings", 0),
@@ -323,7 +387,24 @@ def self_test() -> int:
     ok12 = any("重复" in e for e in validate_document("findings", dupf))
     print("%s  T12 findings id 重复必红" % ("PASS" if ok12 else "FAIL"))
     failed += 0 if ok12 else 1
-    print("---- %d 例，%d FAIL ----" % (len(cases) + 6, failed))
+    # W1488 Lv.4-3 第四契约 sediment.v1：正例通过 + 失败无归因必红 + 提项目记忆无载体必红
+    sed = _sample_sediment(True)
+    ok13 = validate_document("sediment", sed) == []
+    print("%s  T13 sediment 正例通过" % ("PASS" if ok13 else "FAIL"))
+    failed += 0 if ok13 else 1
+    bad_sed = _sample_sediment(True)
+    bad_sed["outcome"] = "FAIL"
+    bad_sed["attribution"] = {"class": "none", "detail": ""}
+    ok14 = bool(validate_document("sediment", bad_sed))
+    print("%s  T14 sediment 失败未归因必红" % ("PASS" if ok14 else "FAIL"))
+    failed += 0 if ok14 else 1
+    bad_sed2 = _sample_sediment(True)
+    bad_sed2["lessons"] = [{"id": "L-001", "summary": "只留任务记忆", "carrier": "task_only"}]
+    bad_sed2["promotion"] = {"requested": True, "requires_governor_approval": True}
+    ok15 = bool(validate_document("sediment", bad_sed2))
+    print("%s  T15 sediment 提项目记忆须有 project_memory 教训" % ("PASS" if ok15 else "FAIL"))
+    failed += 0 if ok15 else 1
+    print("---- %d 例，%d FAIL ----" % (len(cases) + 9, failed))
     return 0 if failed == 0 else 1
 
 

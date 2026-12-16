@@ -1291,37 +1291,77 @@ def _step_gate(a, batch):
 # ===== W1447/E-311①：收官三处翻转（纯函数可单测） =====
 
 _STATUS_CLOSED_RE = r"^\s*(\*\*)?(?:已收官|已闭环|已合并)"
+_LEDGER_EDITION_COL = 4          # 含首尾竖线 split("|") 后的位次：| '' | W# | 主题 | commit | 版段 | 状态 |
+
+
+def _ledger_edition_col(lines):
+    """版段列位次（含首尾竖线的 split("|") 位次）：优先按表头含「CHANGELOG/版段」的格定位，缺省 4。
+
+    现行 9 格行与旧 7 格行（及其 8/9 段尾部变体）的版段列均在 cells[4]；按表头定位防列序漂移。
+    """
+    for ln in lines:
+        if "|" not in ln or "CHANGELOG" not in ln or "版段" not in ln:
+            continue
+        for j, c in enumerate(ln.split("|")):
+            if "版段" in c:
+                return j
+    return _LEDGER_EDITION_COL
+
+
+def _is_edition_placeholder(cell):
+    """版段格是否占位：空 / 纯破折号（—·–·- 等）/ 含「待回填」。"""
+    s = cell.strip()
+    if not s or "待回填" in s:
+        return True
+    return all(ch in "-—–−─━" for ch in s)
+
+
+def _classify_row_status(cells):
+    """定位 W 行状态格：返回 (kind, idx)，kind ∈ {"closed", "open", None}。按原扫描序先命中先生效。"""
+    import re as _re
+    for j, c in enumerate(cells):
+        if _re.match(_STATUS_CLOSED_RE, c):
+            return "closed", j
+        if _re.match(r"^\s*在途", c) or "进行中" in c:
+            return "open", j
+    return None, None
 
 
 def flip_ledger_status_text(text, w):
-    """把 W<w> 行状态列由「进行中/在途」翻为「**已收官**（hash 待下批反填）」。
+    """把 W<w> 行状态列由「进行中/在途」翻为「**已收官**（hash 待下批反填）」，同批补齐版段列。
 
     E-311 纪律①：状态必须在收官当批翻（hash 自指不可知 ⇒ 留空待下批 backfill）。
-    **只动状态列**（W1289 教训：终态结论/备注不丢）。幂等：已收官 ⇒ 零变化。
-    返回 (new_text, changed)。纯函数。
+    T9/W1427：版段列若为占位（空/破折号/含「待回填」）⇒ 同批填成本行 W 号（`W<w>`）；已非占位保持原样。
+    已收官行（幂等分支）：版段仍占位 ⇒ 只补版段并报 changed=True（自愈旧行）；版段已是有效值 ⇒ 零变化。
+    其余列逐字不动（W1289 教训：终态结论/备注不丢）。返回 (new_text, changed)。纯函数。
     """
     import re as _re
     lines = text.split("\n")
+    ed_idx = _ledger_edition_col(lines)
     for i, line in enumerate(lines):
         m = _re.match(r"^\|\s*W(\d{3,4})\s*\|", line)
         if not m or int(m.group(1)) != w:
             continue
         cells = line.split("|")
-        idx = None
-        for j, c in enumerate(cells):
-            if _re.match(_STATUS_CLOSED_RE, c):
-                return text, False              # 幂等：已收官
-            if _re.match(r"^\s*在途", c) or "进行中" in c:
-                idx = j
-                break
-        if idx is None:
+        kind, st_idx = _classify_row_status(cells)
+        fill = (ed_idx < len(cells) and ed_idx != st_idx
+                and _is_edition_placeholder(cells[ed_idx]))
+        if kind == "closed":
+            if not fill:
+                return text, False              # 幂等：已收官且版段已有效
+            cells[ed_idx] = " W%d " % w
+            lines[i] = "|".join(cells)
+            return "\n".join(lines), True       # 自愈：只补版段，状态等其余列逐字不动
+        if kind != "open":
             continue
         # **W1451**：保留原状态里的括号注记（如「进行中（Backlog 对账已执行）」的事件 token）
         # ——否则每次对账批翻转后 token 丢失，W1021 触发器下批又点名，形成「对账-丢失-再点名」循环。
-        orig = cells[idx]
+        orig = cells[st_idx]
         m2 = _re.search(r"（([^）]*)）", orig)
         extra = "·" + m2.group(1).strip() if (m2 and m2.group(1).strip()) else ""
-        cells[idx] = " **已收官**（hash 待下批反填%s） " % extra
+        cells[st_idx] = " **已收官**（hash 待下批反填%s） " % extra
+        if fill:
+            cells[ed_idx] = " W%d " % w
         lines[i] = "|".join(cells)
         return "\n".join(lines), True
     return text, False

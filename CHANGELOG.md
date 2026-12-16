@@ -1,3 +1,14 @@
+### W1488（2026-12-17）：Lv.4-3 小规模集群与治理（四角色 + 审批缝隙 + 仲裁 + T9 首跑）
+
+> **来源**：用户令「开始」——先落地依赖修复（W1487）后开 Lv.4-3 固定四角色 + System Governor 治理；并把 T9 作为首个四角色真实 run 跑通。
+> - **第四角色沉淀（sediment.v1）**：`scripts/agent_protocol/sediment.schema.json`；`agent_protocol.py` 注册第四契约 + `_sem_sediment` 不变量（PASS⇒attribution=none；FAIL/ESCALATED⇒归因 role/protocol/criterion 且 detail 非空；lesson id 唯一；promotion.requested⇒至少一条 carrier=project_memory）；self-test 15/15、test_agent_protocol 33 passed。
+> - **治理三件套（System Governor）**：① 审批缝隙——sediment.promotion.requested⇒phase=approval/status=awaiting_governor，须 `approve --run --note` 才终态，调度器只记录不写项目记忆；② 成本上限——max_rounds 用满升级，仲裁 requeue 须 Governor 明确；③ 冲突仲裁——`govern --run --class role|protocol|criterion --decision requeue|accept|close --note`，history 记录归因与裁决；`list` 跨批读所有 run。test_agent_relay 19→26 passed。
+> - **首个四角色真实 run（T9·docs/agent/relay-runs/W1488-t9/）**：审查 Agent 产出 F-001/F-002/F-003（closestatus 翻状态不填 CHANGELOG 版段列/已收官早退漏补/夹具预填掩盖）→ 修复 Agent 只改 scope 内两文件（scripts/batch_closeout.py 版段列同批补填+自愈占位旧行；tests/unit/test_w1447_closestatus.py 12→32 passed）→ 脚本化 verifier PASS（pytest count 32）→ 沉淀 Agent sediment.v1（PASS·4 lessons·promotion requested）→ Governor approve → done。TODOS 销 T9；`agent_relay.py list` 跨批可读（W1484-swap + W1488-t9）。
+> - **文档**：docs/agent/agent-relay-protocol.md 增 §七 Lv.4-3（四角色表/sediment 契约/治理三件套/跨批/首个 run）与 §八 非目标。
+> - **验证**：agent_protocol --self-test 15/15 + agent_relay --self-test 7/7 + test_agent_relay 26 / test_agent_protocol 33 / test_w1447_closestatus 32 passed + 五件 run 产物 validate OK + 全量门禁见收官提交验证栏。
+> - **文件**：scripts/agent_protocol/sediment.schema.json、scripts/agent_protocol.py、scripts/agent_relay.py、scripts/batch_closeout.py、tests/unit/test_agent_protocol.py、tests/unit/test_agent_relay.py、tests/unit/test_w1447_closestatus.py、docs/agent/agent-relay-protocol.md、docs/agent/relay-runs/W1488-t9/plan.json、docs/agent/relay-runs/W1488-t9/state.json、docs/agent/relay-runs/W1488-t9/findings.json、docs/agent/relay-runs/W1488-t9/handoff-review-to-fix.json、docs/agent/relay-runs/W1488-t9/handoff-fix-to-verify.json、docs/agent/relay-runs/W1488-t9/verification.json、docs/agent/relay-runs/W1488-t9/sediment.json、TODOS.md、HANDOVER.md、archive/docs/W批次编号对账表-ARCHIVE.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md
+> - **状态**：已落地（认领登记 W1488·待提交）。
+
 ### W1487（2026-12-17）：依赖安全修复：落地 vite critical 的 lockfile-only 升版
 
 > **来源**：W1486 推送后 Dependency Audit 红（runner 实跑检出 xiyouji-agent-web `vite@8.3.x` critical ×1；自动 `npm audit fix` 生成分支 `chore/dep-audit-49890800583` 因仓库禁 Actions 开 PR 未合入）——用户令「开始」落地依赖修复。
@@ -198,7 +209,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1487），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1488），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -902,22 +913,6 @@
 > - **顺手修漂移**：`verify_delivery --scope docs` 报入口索引与实况不一致（W1422 新增归档脚本后未重生成）⇒ 跑 `gen_entry_map.py` 归位。
 
 > - **文件**：docs/00-导读/遗留总账.md、scripts/output/entry-map.json、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1425_spec.json
-
-
-### W1424（2026-12-07）：暗色门禁覆盖补强批
-
-**本批要点**（W1424 暗色门禁覆盖补强批）：
-
-> **来源**：W1423 推送后复查截图审查，发现暗色门禁「基线 168 页 / 当前 172 页」，用户点名「把 4 页纳入基线；中英不对称口径一起补上」。
-> - **取证方式（省掉本地装 Playwright）**：直接下载该次 CI 的 4 个暗色审计分片产物（172 行实测），从中取那 4 页的行原样补入基线——**基线行必须是实测值而非手填**，否则冻结的就是我以为的现状。
-> - **补基线**：`en/character-{bailongma,bajie,shaseng,tangseng}.html` 四行（errors/低对比/隐藏图形/hOverflow 全零）⇒ 基线 168 → **172**，断言域由 168 提到 **172**（基线 ∩ charts 面 = 全量）。
-> - **可见性口径（本批真正修的东西）**：`check_dark_state_gate.js` 此前对「基线外且零缺陷」的页**完全静默**——既不冻结、也不出现在任何输出。现改为在门禁输出里列名（`NOTE 基线外零缺陷页 N 个…`），且**判据强度不降**：这类页仍受 `new-page` 判据保护，一旦出现任何缺陷立即 FAIL。反证：临时从基线摘掉一页 ⇒ 输出列名、退出码仍 0。
-> - **⚠ 两处自我更正（留痕）**：
->   ① 我上一轮说这 4 页「没人管」——**说过头了**。读 `compare()` 后发现 `if (!b) { withDefect ⇒ FAIL('new-page') }`：它们一直受缺陷保护，缺的只是「零缺陷时不出声」。
->   ② 我上一轮说「中文版也没有字面 svg、中英不对称」——**初判不成立**。当时按 `data/character-*.html` 猜文件名，grep 报的是「文件不存在」而非「无 svg」。真正的对应页是 `data/pilgrim-team-*.html`，二者**都在基线内**。即：charts 面按「文件内容含 <svg」选，**与语言无关**；4 页是 EN 站独有页（无 1:1 中文孪生），属历史基线遗漏而非口径排除。
-> - **口径落点**：写进三处正本——`scripts/_render_scope.js`（面定义·附初判不成立留痕）、`scripts/check_dark_state_gate.js`（判定语义）、`.github/workflows/screenshot-review.yml`（编排），避免后人再按文件名/语言推断。
-
-> - **文件**：scripts/output/render-state-audit-baseline.jsonl、scripts/check_dark_state_gate.js、scripts/_render_scope.js、.github/workflows/screenshot-review.yml、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1424_spec.json
 
 
 # 更新日志
