@@ -1,3 +1,50 @@
+## W1487 依赖安全修复：落地 vite critical 的 lockfile-only 升版（2026-12-17）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1487 | 链内产物自动登记（W1448） |
+| archive/docs/（5 件） | W1487 | resume 自动登记（W1450） |
+| docs/（1 件） | W1487 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1487 | W1487 认领行 |
+| docs/11-方案报告/（1 件） | W1487 | 链内产物自动登记（W1448） |
+| scripts/（1 件） | W1487 | 链内产物自动登记（W1448） |
+| scripts/output/（10 件） | W1487 | 本批 spec |
+| site/（2 件） | W1487 | 链内产物自动登记（W1448） |
+| site/data/（2 件） | W1487 | 链内产物自动登记（W1448） |
+| tests/unit/（2 件） | W1487 | 链内产物自动登记（W1448） |
+| xiyouji-agent-web/（1 件） | W1487 | vite 8.3.x→8.4.4 及传递依赖（critical 1→0·lock |
+| xiyouji-desktop/（1 件） | W1487 | semver 7.8.5→7.8.6（lockfile-only·moderat |
+| TODOS.md | W1487 | 在途登记 W1487 |
+| HANDOVER.md | W1487 | 当前在途 W1487 |
+| CHANGELOG.md | W1487 | 本批变更记录 |
+| README.md | W1487 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1487 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1487 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1487 | 链内产物自动登记（W1448） |
+| pytest.ini | W1487 | 链内产物自动登记（W1448） |## W1487 依赖安全修复：落地 vite critical 的 lockfile-only 升版（2026-12-17）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1487 | 链内产物自动登记（W1448） |
+| docs/（1 件） | W1487 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1487 | W1487 认领行 |
+| docs/11-方案报告/（1 件） | W1487 | 链内产物自动登记（W1448） |
+| scripts/（1 件） | W1487 | 链内产物自动登记（W1448） |
+| scripts/output/（10 件） | W1487 | 本批 spec |
+| site/（2 件） | W1487 | 链内产物自动登记（W1448） |
+| site/data/（2 件） | W1487 | 链内产物自动登记（W1448） |
+| tests/unit/（2 件） | W1487 | 链内产物自动登记（W1448） |
+| xiyouji-agent-web/（1 件） | W1487 | vite 8.3.x→8.4.4 及传递依赖（critical 1→0·lock |
+| xiyouji-desktop/（1 件） | W1487 | semver 7.8.5→7.8.6（lockfile-only·moderat |
+| TODOS.md | W1487 | 在途登记 W1487 |
+| HANDOVER.md | W1487 | 当前在途 W1487 |
+| CHANGELOG.md | W1487 | 本批变更记录 |
+| README.md | W1487 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1487 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1487 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1487 | 链内产物自动登记（W1448） |
+| pytest.ini | W1487 | 链内产物自动登记（W1448） |
+
 ## W1486 T10 清偿：CSS 嵌套 at-rule 解析（2026-12-17）
 
 | 文件 | W | 说明 |
@@ -1221,24 +1268,5 @@
 | scripts/output/（1 件） | W1424 | 补入 4 个 EN 独有图表页实测行（168→172·均零缺陷） |
 | HANDOVER.md | W1424 | 续接面与级联 |
 | TODOS.md | W1424 | 续接面与级联 |
-
-## W1423 D4 判据落地批（2026-12-07）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| archive/scripts/（1 件） | W1423 | 级联/索引/统计再产 |
-| docs/00-导读/（2 件） | W1423 | 认领登记 + 回窗 |
-| docs/11-方案报告/（1 件） | W1423 | R-2 报批材料与落地状态 + 度量口径更正 |
-| docs/agent/（1 件） | W1423 | 第 12 槽描述扩间距判据（含允许值现读设计） |
-| scripts/（1 件） | W1423 | W1423 扩间距裸值判据（_space_fails·允许值现读 tokens. |
-| scripts/output/（1 件） | W1423 | 级联/索引/统计再产 |
-| site/（4 件） | W1423 | 孤值归并或令牌传播重灌 |
-| site/data/（6 件） | W1423 | 孤值归并或令牌传播重灌 |
-| site/en/（7 件） | W1423 | 孤值归并或令牌传播重灌 |
-| site/reader/（635 件） | W1423 | 孤值归并或令牌传播重灌 |
-| tests/unit/（1 件） | W1423 | 适配 PageStats 属性访问 + 3 例间距判据单测 |
-| DESIGN.md | W1423 | §4A.9 档数 13→19 + 补机器判据条 |
-| HANDOVER.md | W1423 | 续接面与级联 |
-| TODOS.md | W1423 | 续接面与级联 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

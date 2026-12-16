@@ -1,3 +1,13 @@
+### W1487（2026-12-17）：依赖安全修复：落地 vite critical 的 lockfile-only 升版
+
+> **来源**：W1486 推送后 Dependency Audit 红（runner 实跑检出 xiyouji-agent-web `vite@8.3.x` critical ×1；自动 `npm audit fix` 生成分支 `chore/dep-audit-49890800583` 因仓库禁 Actions 开 PR 未合入）——用户令「开始」落地依赖修复。
+> - **并入自动修复分支两个 lockfile（3ae4572be·lockfile-only·不改 package.json·不跨 major）**：`xiyouji-agent-web/package-lock.json`（vite 8.3.x→8.4.4 及 rolldown/oxc 传递依赖升级，critical 1→0）+ `xiyouji-desktop/package-lock.json`（semver 7.8.5→7.8.6）。
+> - **CI 修前/修后实跑 JSON**：before totals critical 1 / moderate 6 / high 0；after critical 0 / moderate 6（moderate 不阻断）。
+> - **验证**：两 lockfile JSON 可解析 + 实读 vite=8.4.4 / semver=7.8.6；推送后 CI（含 Dependency Audit）见推送结果；全量门禁见收官提交验证栏。
+> - **遗留（待用户改仓库设置）**：Settings → Actions → General → Allow GitHub Actions to create and approve pull requests 仍关闭 ⇒ 下次再检出 high/critical 时自动修复分支仍会开 PR 失败（需开启或继续人工落 lockfile）。
+> - **文件**：xiyouji-agent-web/package-lock.json、xiyouji-desktop/package-lock.json、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1487_spec.json
+> - **状态**：已落地（认领登记 W1487·待提交）。
+
 ### W1486（2026-12-17）：T10 清偿：CSS 嵌套 at-rule 解析（@media 断点内低对比规则不漏检）
 
 > **来源**：用户确认建议——先开独立小批清偿 T10——F-003：`_extract_css_rules` 不解析 `@media` 嵌套块·W1484 审查发现登记，再做 Lv.4-3。
@@ -188,7 +198,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1486），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1487），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -908,21 +918,6 @@
 > - **口径落点**：写进三处正本——`scripts/_render_scope.js`（面定义·附初判不成立留痕）、`scripts/check_dark_state_gate.js`（判定语义）、`.github/workflows/screenshot-review.yml`（编排），避免后人再按文件名/语言推断。
 
 > - **文件**：scripts/output/render-state-audit-baseline.jsonl、scripts/check_dark_state_gate.js、scripts/_render_scope.js、.github/workflows/screenshot-review.yml、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1424_spec.json
-
-
-### W1423（2026-12-07）：D4 判据落地批
-
-**本批要点**（W1423 D4 判据落地批）：
-
-> **来源**：用户点名「D4 判据先立，按第 12 槽同法报批」，并在「15 处 >15px 孤值」上裁决「补 6 档全部令牌化」。
-> - **报批（R-2）**：照 R-1 同法——判定对象、五类允许形态（令牌 / 算式函数 / 1–15px 微调 / 负值 / 0）、形态豁免性质、180 天复核、退出条件、owner、落点第 12 槽（不新开槽，避免 84→85 槽数级联）。
-> - **关键设计**：**允许值从 `site/tokens.css` 现读**，不硬编码 ⇒ 加档即自动生效、判据与令牌表永不脱钩。这是本批最值得复用的手法。
-> - **补 6 档**：`--sp-34/38/42/50/56/90`（各仅 2–4 处，孤值），使判据**从首日起零裸值**，无需存量基线——这是与 R-1 唯一处置差异；归并 15 处后生效。
-> - **实测**：全站 **裸间距 0 · FAIL 0**；`--self-test` **10/10**；pytest 9 passed；度量 流式 17 / 微调 387 / 负值 62。
-> - **⚠ 度量口径更正（我报批数有误）**：报批时给「流式 1,841 / 微调 410 / 负值 62」，落地后判据实测「流式 17 / 微调 387 / 负值 62」。根因是报批数取自 `inline_css --force` **重灌前**口径——那批 `clamp(44px,7vw,72px)` 当时被计为私有块，重灌后回到共享层不再计入。**判据口径（私有块 ∧ 非公共层）才正确**，结论：流式豁免类实际规模远小于预估。
-> - **过程中两次自查纠错**：① 判据首版把 `_space_fails(s, …)` 放在块循环外、传入整页 HTML ⇒ 把共享层算进私有面，误报 3 页 `104px`；改按块调用后归零。② 自测用例 `18px` 本就是令牌，换成 17px 才构成真负样本——**判据的负样本必须选「确实非法」的值，否则测的是自己的疏忽**。
-
-> - **文件**：scripts/check_token_coverage.py、tests/unit/test_w1276_token_scope.py、site/tokens.css、DESIGN.md、docs/agent/gates.md、docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1423_spec.json；另 site 侧改动页逐件见 spec
 
 
 # 更新日志
