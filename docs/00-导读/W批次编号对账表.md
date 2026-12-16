@@ -235,4 +235,4 @@
 | W1481 | J1 裁决批：C1/C6 现行 W 匹配改锚（首条匹配被历史行致盲的根治）+ 多行守卫 + README 历史抬头行迁出 | eb8bf4e791341e983f51583c1c228ac71a397df1 | W1481 | **已收官**（git 反填·认领·未收官） | 本会话（W1481） | — | 本会话（W1481） | — |
 | W1482 | 计数链清偿批：协议边界速查 A4/A5 与新Agent启动Prompt a1_a6_docs 三处漂移订正（preflight N1/N5 WARN 清零） | 314ab2d11 | W1482 | **已收官**（314ab2d11·git 反填·共 1 笔·P-43-01） | 本会话（W1482） | — | 本会话（W1482） | — |
 | W1483 | Harness 队列③：归因合格判定批（28 场景回放·D1-D6 后复测）+ CSP adapter 扩面（若判定合格） | d0a24a36a | W1483 | **已收官**（d0a24a36a·git 反填·共 1 笔·P-43-01） | 本会话（W1483） | — | 本会话（W1483） | — |
-| W1484 | Lv.4-1 双Agent手动接力：三 schema（findings/handoff/verification）+ 协议校验器 + 真实任务 T7 跑通（审查→修复→复验） | —（待回填） | —（待回填） | **已收官**（hash 待下批反填·认领·未收官） | 本会话（W1484） | — | 本会话（W1484） | scripts/a11y_audit.py · tests/unit/test_a11y_audit.py · docs/agent/agent-relay-protocol.md · scripts/agent_protocol.py |
+| W1484 | Lv.4-1 双Agent手动接力：三 schema（findings/handoff/verification）+ 协议校验器 + 真实任务 T7 跑通（审查→修复→复验） | 989d2d2e6 | W1484 | **已收官**（989d2d2e6·git 反填·共 1 笔·P-43-01） | 本会话（W1484） | — | 本会话（W1484） | scripts/a11y_audit.py · tests/unit/test_a11y_audit.py · docs/agent/agent-relay-protocol.md · scripts/agent_protocol.py |
