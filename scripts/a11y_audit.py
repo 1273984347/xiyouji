@@ -260,24 +260,53 @@ def _finding(file_path, line, rule_id, severity, message, evidence):
 
 
 # ---------- CSS 工具 ----------
-def _extract_css_rules(css_text):
-    """从 CSS 文本提取 [(selector, decls)]，跳过 @-规则与注释"""
-    css = re.sub(r"/\*.*?\*/", "", css_text, flags=re.DOTALL)
-    rules = []
-    pos = 0
+# 分组 at-rule：块体里是普通选择器规则（可嵌套），需下钻解析；其余 @-规则（@keyframes /
+# @font-face / @page 等）块体是帧/描述符而非选择器规则，整体跳过（W1486 T10 根修）。
+_GROUP_AT_RULE_RE = re.compile(r"^@(media|supports|layer|container|document)\b", re.I)
+
+
+def _find_matching_brace(css, open_idx):
+    """从 open_idx 处的 `{` 起按花括号深度配对返回对应 `}` 下标（-1=未闭合）。"""
+    depth = 0
+    for i in range(open_idx, len(css)):
+        ch = css[i]
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return i
+    return -1
+
+
+def _collect_css_rules(css, start, end, rules):
+    """在 css[start:end] 内按括号配对提取规则，分组 at-rule 递归下钻。
+
+    rules 追加 (selector, decls, line_offset) —— line_offset 为规则选择器在 css 内的
+    0-based 行偏移（css 须已把注释替换为等量换行以保偏移）。
+    """
+    pos = start
     while True:
-        bo = css.find("{", pos)
+        bo = css.find("{", pos, end)
         if bo == -1:
-            break
-        bc = css.find("}", bo)
-        if bc == -1:
-            break
-        selector = css[pos:bo].strip()
-        decls = css[bo + 1:bc]
-        if selector and "@" not in selector:
-            rules.append((selector, decls))
+            return
+        bc = _find_matching_brace(css, bo)
+        if bc == -1 or bc >= end:
+            return
+        raw_selector = css[pos:bo]
+        selector = raw_selector.strip()
+        if selector.startswith("@"):
+            if _GROUP_AT_RULE_RE.match(selector):
+                _collect_css_rules(css, bo + 1, bc, rules)
+        elif selector:
+            lead = len(raw_selector) - len(raw_selector.lstrip())
+            rules.append((selector, css[bo + 1:bc], css.count("\n", 0, pos + lead)))
         pos = bc + 1
-    return rules
+
+
+def _extract_css_rules(css_text):
+    """从 CSS 文本提取 [(selector, decls)]；@media/@supports 等嵌套块内规则一并提取。"""
+    return [(sel, decls) for sel, decls, _line in _extract_css_rules_with_lines(css_text)]
 
 
 def _extract_css_size(style_text, prop):
@@ -487,8 +516,8 @@ def rule_1_keyboard_navigation(html_content, file_path):
 def _extract_css_rules_with_lines(css_text):
     """E2-2 专用：规则解析同 _extract_css_rules，额外返回规则在 CSS 文本内的 0-based 行偏移。
 
-    不改共享 _extract_css_rules 的签名与（不解析 @media 嵌套块的）语义——F-003 另单处理。
-    注释先替换为等量换行，保证行偏移与源码一致。
+    W1486（T10）起与共享 `_extract_css_rules` 共用同一嵌套解析器 `_collect_css_rules`
+    （@media/@supports 等分组 at-rule 下钻；@keyframes 等跳过）；注释替换为等量换行保偏移。
     返回 [(selector, decls, line_offset)]。
     """
     css = re.sub(
@@ -498,23 +527,7 @@ def _extract_css_rules_with_lines(css_text):
         flags=re.DOTALL,
     )
     rules = []
-    pos = 0
-    while True:
-        bo = css.find("{", pos)
-        if bo == -1:
-            break
-        bc = css.find("}", bo)
-        if bc == -1:
-            break
-        raw_selector = css[pos:bo]
-        selector = raw_selector.strip()
-        decls = css[bo + 1:bc]
-        if selector and "@" not in selector:
-            lead = len(raw_selector) - len(raw_selector.lstrip())
-            sel_start = pos + lead
-            line_offset = css.count("\n", 0, sel_start)
-            rules.append((selector, decls, line_offset))
-        pos = bc + 1
+    _collect_css_rules(css, 0, len(css), rules)
     return rules
 
 

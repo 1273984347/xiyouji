@@ -1,3 +1,14 @@
+### W1486（2026-12-17）：T10 清偿：CSS 嵌套 at-rule 解析（@media 断点内低对比规则不漏检）
+
+> **来源**：用户确认建议——先开独立小批清偿 T10——F-003：`_extract_css_rules` 不解析 `@media` 嵌套块·W1484 审查发现登记，再做 Lv.4-3。
+> - **根修（scripts/a11y_audit.py）**：新增共享解析核心 `_collect_css_rules` + `_find_matching_brace`（按花括号深度配对）；分组 at-rule（@media/@supports/@layer/@container/@document）递归下钻并保序产出内层规则；@keyframes/@font-face/@page 等跳过块体（不产出伪选择器）；`_extract_css_rules` 与 `_extract_css_rules_with_lines` 共用同一核心（消除双解析器漂移·注释等量换行保行偏移）。
+> - **回归**：5 例新增——@media 内低对比必红且 line=5 / 两层嵌套 @media+@supports 必红 / @media 内高对比不误报 / @keyframes 跳过且同级规则保留 / 共享 `_extract_css_rules` 输出内层规则；test_a11y_audit 63→68 passed。
+> - **全站误报核验**：改动前后全站 a11y findings 12481→12481，逐条 (rule,severity,file,line,message) 集合对拍 added 0 / removed 0；Harness a11y PASS/0。
+> - **收尾**：TODOS 销 T10；台账行归档 W1426-W1427。
+> - **验证**：pytest test_a11y_audit 68 passed + ruff 通过 + Harness a11y PASS/0 + 全站对拍零差异 + 全量门禁见收官提交验证栏。
+> - **文件**：scripts/a11y_audit.py、tests/unit/test_a11y_audit.py、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1486_spec.json
+> - **状态**：已落地（认领登记 W1486·待提交）。
+
 ### W1485（2026-12-17）：Lv.4-2 协同协议化（调度器三件事 + 记忆分区 + 换实现接力）
 
 > **来源**：用户确认上批建议——先确认 CI 全绿（W1484 推送 `256f7382a` 后 7 条 workflow 全 success）再开 Lv.4-2 协同协议化；T10 不并入（独立小批）。
@@ -177,7 +188,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1485），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1486），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -912,21 +923,6 @@
 > - **过程中两次自查纠错**：① 判据首版把 `_space_fails(s, …)` 放在块循环外、传入整页 HTML ⇒ 把共享层算进私有面，误报 3 页 `104px`；改按块调用后归零。② 自测用例 `18px` 本就是令牌，换成 17px 才构成真负样本——**判据的负样本必须选「确实非法」的值，否则测的是自己的疏忽**。
 
 > - **文件**：scripts/check_token_coverage.py、tests/unit/test_w1276_token_scope.py、site/tokens.css、DESIGN.md、docs/agent/gates.md、docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1423_spec.json；另 site 侧改动页逐件见 spec
-
-
-### W1422（2026-12-07）：D4 第三步 手写页间距归并批
-
-**本批要点**（W1422 D4 第三步·手写页间距归并批）：
-
-> **来源**：用户点名「先做第 3 步，把 5390 处归并」，并在「1,199 处非档值怎么处置」上裁决「补 8 档再归并」。
-> - **口径订正**：W1415 记的「5,390 处」漏统 `padding-top` / `margin-bottom` 等**单边属性**；全量实为 **8,073 处 / 238 页**。
-> - **再补 8 档**：`--sp-22 / 26 / 28 / 30 / 36 / 44 / 60 / 72`。依据是 `44px`(231) `72px`(228) `28px`(147) `22px`(83) `60px`(59) 等为版面留白与节距，属系统性取值；值命名空间插档零成本，纯加法、零视觉。
-> - **归并 5,760 处（71%）**：单值精确等值替换，**零视觉变化**（令牌定义即该 px 值）；238 页；脚本幂等（复跑 0 处）；结构平衡通过。
-> - **残留 2,313 处，三分类均有意保留**：① 流式函数留白 **1,841**（`clamp(min, vw, max)` / `min()` / `max()` / `calc()`——响应式留白随视口变化，与固定刻度不同范畴）；② 微调值 **410**（`1px`126 / `5px`72 / `3px`63 / `7px`46 / `9px`45 / `15px`39 为主——边框补偿与光学配平，随字号行高等比例变）；③ 负值 **62**（`margin:-Npx`，令牌只定义正值）。
-> - **差点重演的一次回归**：映射后两处**自含页**引用了尚未定义的新令牌 ⇒ `var()` 无效 ⇒ 间距归零。`_template.html` 有 INLINED 副本，跑 `inline_css --force` 即修复；`404.html` 不参与分发，按 W1273/W1416 先例补 `--sp-16/18/28` 页内副本。**复检「逐令牌定义存在性」= 0 页缺口**（这一检法是 W1419 那次的教训：宽松 grep 会把 `--space-*` 定义误当 `--sp-*` 已定义）。
-> - **未立判据**：D4 的增量门禁（禁止新写裸间距）尚未落——现状只有「口径写进 §4A.9」这一层人与训练，无机器拦截。要立须按第 12 槽同法报批（含残留三分类的形态豁免）。
-
-> - **文件**：site/tokens.css、DESIGN.md、docs/00-导读/design.md、site/404.html、docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1422_spec.json；另 site 侧 238 页（归并所在页，逐件见 spec）
 
 
 # 更新日志

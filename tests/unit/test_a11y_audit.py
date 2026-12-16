@@ -236,6 +236,73 @@ def test_rule_2_inline_style_var_still_skipped():
 
 
 # ---------------------------------------------------------------------------
+# 规则 2 嵌套块回归（W1486 / T10 / F-003）：@media 等分组 at-rule 下钻解析
+# ---------------------------------------------------------------------------
+
+def test_rule_2_media_query_low_contrast_red():
+    """@media 断点内低对比规则必红，行号 == 规则实际所在行"""
+    text = "\n".join([
+        "<!DOCTYPE html>",  # 1
+        "<html><head>",  # 2
+        "<style>",  # 3
+        "@media (max-width: 600px) {",  # 4
+        "  .low { color: #aaaaaa; background-color: #cccccc; }",  # 5
+        "}",  # 6
+        "</style></head><body></body></html>",  # 7
+    ])
+    findings = a11y_audit.rule_2_color_contrast(text, Path("media.html"))
+    assert len(findings) == 1
+    f = findings[0]
+    assert f["rule_id"] == "E2-2" and f["severity"] == a11y_audit.Severity.P1
+    assert ".low" in f["message"]
+    assert f["line"] == 5
+
+
+def test_rule_2_nested_media_supports_red():
+    """@media 内再嵌 @supports：两层嵌套仍能检出内层规则"""
+    text = (
+        "<style>\n"
+        "@media (min-width: 900px) {\n"
+        "  @supports (display: grid) {\n"
+        "    .low { color: #888888; background-color: #999999; }\n"
+        "  }\n"
+        "}\n"
+        "</style>"
+    )
+    findings = a11y_audit.rule_2_color_contrast(text, Path("nested.html"))
+    assert len(findings) == 1 and ".low" in findings[0]["message"]
+    assert findings[0]["line"] == 4
+
+
+def test_rule_2_media_query_high_contrast_no_finding():
+    """@media 内高对比规则不应误报"""
+    text = (
+        "<style>\n"
+        "@media (max-width: 600px) {\n"
+        "  .ok { color: #000000; background-color: #ffffff; }\n"
+        "}\n"
+        "</style>"
+    )
+    assert a11y_audit.rule_2_color_contrast(text, Path("media_ok.html")) == []
+
+
+def test_extract_css_rules_keyframes_skipped_sibling_kept():
+    """@keyframes 的 from/to 帧不是选择器规则应跳过；同级普通规则保留"""
+    css = "@keyframes fade { from { opacity: 0; } to { opacity: 1; } } .ok { color:#000; background:#fff; }"
+    rules = a11y_audit._extract_css_rules(css)
+    assert [sel for sel, _decls in rules] == [".ok"]
+
+
+def test_extract_css_rules_media_returns_inner_rules():
+    """共享 _extract_css_rules 对 @media 输出内层选择器与声明（修复前整段丢弃）"""
+    css = "@media (max-width: 600px) { .low { color: #aaaaaa; background-color: #cccccc; } }"
+    rules = a11y_audit._extract_css_rules(css)
+    assert len(rules) == 1
+    sel, decls = rules[0]
+    assert sel == ".low" and "#aaaaaa" in decls
+
+
+# ---------------------------------------------------------------------------
 # 规则 3：ARIA 标签 + label 关联
 # ---------------------------------------------------------------------------
 
