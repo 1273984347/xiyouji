@@ -25,6 +25,20 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1421（2026-12-07）：Security 收尾批
+
+**本批要点**（W1421 Security 收尾批）：
+
+> **来源**：W1420 推送后 `Security` 仍红，查明除已修的 pip 面外还有两项：npm 侧 `dompurify` 高危、品牌字面量守卫 10 处存量命中；另查出**该守卫从未接入本地提交面**（只在 CI 跑）。
+> - **① npm 高危修复**：`xiyouji-agent-web` 直依赖 `dompurify` 由 `^3.4.17`（锁 3.4.17）升至 `^3.5.1`（锁 3.5.1）。advisory 覆盖 `<=3.4.18`（GHSA-qm7q-q8h9-jg8q / GHSA-hrxw-jjj6-2g2j）；升版后 `npm audit --omit=dev --audit-level=high` = **0 vulnerabilities**。package.json 范围同步上调，防后续安装回退到高危版。
+> - **② 品牌守卫改判据（用户批准的基线豁免）**：原判据要求「全仓明文零命中（含 archive）」，而 10 处存量全在**禁改面**（CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec）——零命中与禁改不可同时成立。改为「**存量基线 + 零新增**」：按「文件 + 归一化整行」sha1 指纹放行存量（10 条），基线外任何命中照旧判红；**换一句话写同一个词会判红**（基线不是文件白名单，自测有专门一例守这点）。
+> - **③ 守卫上提进提交面（结构性根因）**：此前该守卫**只在 CI security.yml 跑**⇒ W1412 写下那批文本时本地全绿，攒 18 笔才在推送时红。`.githooks/pre-commit` 增设第 3 步（fail-closed：退出码 1=有新增命中 / 2=判据未执行，两者皆拦），后续步骤重编号 4/5/6。
+> - **实测三连**：`--self-test` **67/67**（新增 4 例基线分流与指纹敏感性）；全仓扫描「零新增 + 存量 10」退出码 0；**注入一行新命中后退出码 1**（钩子拦截有效性反证）；`sh -n .githooks/pre-commit` 语法通过。
+> - **自指违规留痕**：改守卫时我在自测里直接写了明文字面量，被守卫自己判红——违反其纪律①「字面量不得在本文件明文出现」。改为从解码结果运行时派生后归零。**守卫抓到自己的作者，说明这道防线是活的。**
+> - **未做**：未为守卫新开 verify 槽（改钩子面避免 84→85 槽数级联）；未动禁改面 10 处文本（基线登记而非改写）。
+
+> - **文件**：xiyouji-agent-web/package.json、xiyouji-agent-web/package-lock.json、scripts/check_no_brand_refs.py、scripts/output/_brand_refs_baseline.json、.githooks/pre-commit、docs/agent/gates.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1421_spec.json
+
 ### W1420（2026-12-07）：Security 依赖漏洞修复批
 
 **本批要点**（W1420 Security 依赖漏洞修复批）：

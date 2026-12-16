@@ -1,3 +1,14 @@
+### W1485（2026-12-17）：Lv.4-2 协同协议化（调度器三件事 + 记忆分区 + 换实现接力）
+
+> **来源**：用户确认上批建议——先确认 CI 全绿（W1484 推送 `256f7382a` 后 7 条 workflow 全 success）再开 Lv.4-2 协同协议化；T10 不并入（独立小批）。
+> - **调度器 `scripts/agent_relay.py`（手动触发·只做三件事）**：选角色（phase→next_role）/ 传契约（findings 过校验后生成 handoff.v1）/ 记录状态（state.json：round/phase/status/next_role/max_rounds/history+sha256）；状态机 review→fix→verify→done，FAIL 自动 round+1 回退 reviewer，max_rounds 用满或 verdict=INFRA 升级 human（Governor 仲裁）。`resolve_run` 强制 run 目录落在 `docs/agent/relay-runs/` 内。自测 7/7 + 单测 19 passed。
+> - **记忆分区**：任务记忆=run 目录（一次性产物）；项目记忆=AGENTS/RULES/pitfalls/CHANGELOG 等治理载体（仅 Governor 按批流程沉淀）。单测断言调度器全程只写 run 目录（run 外文件字节不变）。
+> - **换实现实测（Lv.4-2 通关判据）**：三份 v1 schema 与 `agent_protocol.py` 零改动；verifier 由 W1484 的 LLM Agent 换成确定性脚本 `agent_relay.py run-verifier`，在 `docs/agent/relay-runs/W1484-swap/` 复跑同一 T7 输入：a11y Harness PASS/0 + test_a11y_audit 63 例通过 → verification.v1 PASS、状态机 DONE。
+> - **文档**：docs/agent/agent-relay-protocol.md 增 §六（调度器/治理三件套/记忆分区/换实现实测）与 §七 非目标（不做自动派活/集群）。
+> - **验证**：agent_relay --self-test 7/7 + test_agent_relay 19 例全绿 + 换实现实测 PASS + 全量门禁见收官提交验证栏。
+> - **文件**：scripts/agent_relay.py、tests/unit/test_agent_relay.py、docs/agent/agent-relay-protocol.md、docs/agent/relay-runs/W1484-swap/plan.json、docs/agent/relay-runs/W1484-swap/state.json、docs/agent/relay-runs/W1484-swap/findings.json、docs/agent/relay-runs/W1484-swap/handoff-review-to-fix.json、docs/agent/relay-runs/W1484-swap/handoff-fix-to-verify.json、docs/agent/relay-runs/W1484-swap/verification.json、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+> - **状态**：已落地（认领登记 W1485·待提交）。
+
 ### W1484（2026-12-17）：Lv.4-1 双Agent手动接力（三 schema + 协议校验 + T7 真实任务跑通）
 
 > **来源**：用户 2026-12-17 路线图指令——Lv.3 已收口，下一批只做 Lv.4-1 双Agent手动接力（审查→修复→复验·手动触发）；先定义三个最小 schema，不扩角色，不做自动调度，跑通一次真实任务后停下汇报。
@@ -166,7 +177,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1484），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1485），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -916,21 +927,6 @@
 > - **未立判据**：D4 的增量门禁（禁止新写裸间距）尚未落——现状只有「口径写进 §4A.9」这一层人与训练，无机器拦截。要立须按第 12 槽同法报批（含残留三分类的形态豁免）。
 
 > - **文件**：site/tokens.css、DESIGN.md、docs/00-导读/design.md、site/404.html、docs/11-方案报告/审查与评审/全站设计一致性体检报告-2026-12-06.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1422_spec.json；另 site 侧 238 页（归并所在页，逐件见 spec）
-
-
-### W1421（2026-12-07）：Security 收尾批
-
-**本批要点**（W1421 Security 收尾批）：
-
-> **来源**：W1420 推送后 `Security` 仍红，查明除已修的 pip 面外还有两项：npm 侧 `dompurify` 高危、品牌字面量守卫 10 处存量命中；另查出**该守卫从未接入本地提交面**（只在 CI 跑）。
-> - **① npm 高危修复**：`xiyouji-agent-web` 直依赖 `dompurify` 由 `^3.4.17`（锁 3.4.17）升至 `^3.5.1`（锁 3.5.1）。advisory 覆盖 `<=3.4.18`（GHSA-qm7q-q8h9-jg8q / GHSA-hrxw-jjj6-2g2j）；升版后 `npm audit --omit=dev --audit-level=high` = **0 vulnerabilities**。package.json 范围同步上调，防后续安装回退到高危版。
-> - **② 品牌守卫改判据（用户批准的基线豁免）**：原判据要求「全仓明文零命中（含 archive）」，而 10 处存量全在**禁改面**（CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec）——零命中与禁改不可同时成立。改为「**存量基线 + 零新增**」：按「文件 + 归一化整行」sha1 指纹放行存量（10 条），基线外任何命中照旧判红；**换一句话写同一个词会判红**（基线不是文件白名单，自测有专门一例守这点）。
-> - **③ 守卫上提进提交面（结构性根因）**：此前该守卫**只在 CI security.yml 跑**⇒ W1412 写下那批文本时本地全绿，攒 18 笔才在推送时红。`.githooks/pre-commit` 增设第 3 步（fail-closed：退出码 1=有新增命中 / 2=判据未执行，两者皆拦），后续步骤重编号 4/5/6。
-> - **实测三连**：`--self-test` **67/67**（新增 4 例基线分流与指纹敏感性）；全仓扫描「零新增 + 存量 10」退出码 0；**注入一行新命中后退出码 1**（钩子拦截有效性反证）；`sh -n .githooks/pre-commit` 语法通过。
-> - **自指违规留痕**：改守卫时我在自测里直接写了明文字面量，被守卫自己判红——违反其纪律①「字面量不得在本文件明文出现」。改为从解码结果运行时派生后归零。**守卫抓到自己的作者，说明这道防线是活的。**
-> - **未做**：未为守卫新开 verify 槽（改钩子面避免 84→85 槽数级联）；未动禁改面 10 处文本（基线登记而非改写）。
-
-> - **文件**：xiyouji-agent-web/package.json、xiyouji-agent-web/package-lock.json、scripts/check_no_brand_refs.py、scripts/output/_brand_refs_baseline.json、.githooks/pre-commit、docs/agent/gates.md、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1421_spec.json
 
 
 # 更新日志

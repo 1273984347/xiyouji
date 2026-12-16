@@ -1,0 +1,47 @@
+{
+  "schema": "relay-state.v1",
+  "task": "T7 清偿 L-26（换实现复跑：reviewer/fixer 沿用 W1484 Agent 产物，verifier 换脚本实现）",
+  "batch": "W1484",
+  "round": 1,
+  "phase": "done",
+  "status": "done",
+  "next_role": "none",
+  "max_rounds": 3,
+  "history": [
+    {
+      "at": "2026-12-17T02:10:13+08:00",
+      "round": 1,
+      "event": "findings_accepted",
+      "artifact": "docs/agent/relay-runs/W1484-swap/findings.json",
+      "sha256": "54693da2ff56aa068f2dfc862a5718d0e86e0b06fcab6edf5175e8d805984b81"
+    },
+    {
+      "at": "2026-12-17T02:10:13+08:00",
+      "round": 1,
+      "event": "handoff_issued",
+      "artifact": "docs/agent/relay-runs/W1484-swap/handoff-review-to-fix.json",
+      "sha256": "84ecb719cb22a0c43d5aa819d26764b5a893dd8de34d3aae53bd72005f7f966c"
+    },
+    {
+      "at": "2026-12-17T02:10:13+08:00",
+      "round": 1,
+      "event": "fix_applied",
+      "artifact": null,
+      "sha256": null
+    },
+    {
+      "at": "2026-12-17T02:10:13+08:00",
+      "round": 1,
+      "event": "handoff_issued",
+      "artifact": "docs/agent/relay-runs/W1484-swap/handoff-fix-to-verify.json",
+      "sha256": "e10feed322a8b6ed20f66196359465df60315dd715c197e57940ddabd69e0b8b"
+    },
+    {
+      "at": "2026-12-17T02:10:55+08:00",
+      "round": 1,
+      "event": "verification_pass",
+      "artifact": "docs/agent/relay-runs/W1484-swap/verification.json",
+      "sha256": "908abdc7b9cec0b2591d2e6f54a6aadd187fa6c2ca82fdfddcc91c8b9bd01979"
+    }
+  ]
+}

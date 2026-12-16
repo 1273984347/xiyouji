@@ -147,7 +147,7 @@
 
 > **📖 阅读契约（W707）**：普通读者通读「普通读者专区」；Agent/开发者只读「开发者/维护者专区」与「AI 生成说明」。先读「是什么/为什么」（下一行），再按路径深入。
 >
-> **当前批次 W1484（2026-12-17）**：Lv.4-1 双Agent手动接力跑通：findings/handoff/verification 三 schema + 协议校验器 + 真实任务 T7 清偿 L-26 审查→修复→复验 PASS·A1-A6<!--doc-sync:exempt--><!--doc-sync:exempt-->
+> **当前批次 W1485（2026-12-17）**：Lv.4-2 协同协议化：agent_relay 调度器选角色传契约记录状态 + 任务记忆与项目记忆分区 + verifier 换脚本实现仍按 v1 协议跑通·A1-A6<!--doc-sync:exempt--><!--doc-sync:exempt-->
 >
 > **版本号说明（W711 方案 D 起）**：本项目的批次编号为 **W###**（单调递增·永不复用·唯一对账键），`v2.3` 为内容阶段标签（定性·无 patch 位·不适用 SemVer）；W710 及更早的历史版本号 `vX.Y.Z` 保留原文。判断「这批改了什么」看 [CHANGELOG.md](CHANGELOG.md) 顶段。
 >

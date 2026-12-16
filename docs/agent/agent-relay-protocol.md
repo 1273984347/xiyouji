@@ -1,7 +1,7 @@
-# Agent 接力协议（Lv.4-1 · 手动调度）
+# Agent 接力协议（Lv.4-1 手动接力 → Lv.4-2 协同协议化）
 
-> 轨标：治理协议（Lv.4-1 产出）· 建立：W1484（2026-12-17）
-> 定位：**三角色 + 三契约 + 人工调度**的最小接力协议——审查只产出 findings，修复只消费 findings 出补丁，复验只跑 Harness 出 verdict。不扩角色、不做自动调度、不做集群。
+> 轨标：治理协议 · 建立：W1484（Lv.4-1）· 扩展：W1485（Lv.4-2）
+> 定位：**三角色 + 三契约 + 手动触发调度器**的最小接力协议——审查只产出 findings，修复只消费 findings 出补丁，复验只跑 Harness 出 verdict；调度器只做三件事（选角色 / 传契约 / 记录状态），不调用模型、不自动派活。不扩角色、不做集群。
 > 入口：[docs/agent/README.md](README.md) · 门禁语义：[gates.md](gates.md) · 产物样例：[relay-runs/W1484/](relay-runs/W1484/)
 
 ## 一、角色与边界（固定三角色，Lv.4-1 不加人）
@@ -12,7 +12,7 @@
 | 修复 fixer | 代码/测试补丁（受 handoff.scope.files 限定） | 消费 findings 与 handoff，按 finding 逐条修根因并补回归测试 | 不重新审计扩范围；不改 scope 之外文件 |
 | 复验 verifier | `verification.json`（verification.v1） | 只执行 handoff.verify_commands（`agent_validate` Harness + 预设验收命令），记录逐 gate verdict/exit/count 与 failed_finding_ids | 不判断「应该改什么」；不改代码 |
 
-调度者（Lv.4-1 = 人工/主会话手动触发）：选角色、传契约、记录状态（写 handoff.json），不做自动编排。
+调度者（人/主会话手动触发）：Lv.4-1 手工写 handoff；Lv.4-2 起由 `scripts/agent_relay.py` 把「选角色 / 传契约 / 记录状态」机械化，但仍**手动触发**（无守护进程/无自动派 Agent）。
 
 ## 二、三份最小 Schema（scripts/agent_protocol/*.schema.json）
 
@@ -63,8 +63,46 @@ python scripts/agent_protocol.py --self-test
   4. 复验 Agent（只跑 verify_commands）：`agent_validate --gate a11y --json` exit 0 / PASS / count 0；`pytest tests/unit/test_a11y_audit.py -q` exit 0 / 63 passed → `verification.verdict=PASS`、`failed_finding_ids=[]`。
 - 失败回环路径本轮未触发（一次 PASS）；回退语义由校验器不变量 ③④ 与负样本单测锁定（FAIL 必填 failed_finding_ids 且必须回审查/修复，不甩锅）。
 
-## 六、非目标（Lv.4-1 明确不做·留给 Lv.4-2/Lv.4-3）
+## 六、Lv.4-2 调度器（`scripts/agent_relay.py`·手动触发·只做三件事）
 
-- 不做自动调度器、不做消息队列、不做多角色并行（Lv.4-2 协同协议化 / Lv.4-3 小规模集群）。
-- 不做记忆层（任务记忆 vs 项目记忆）——Lv.4-2 议题。
-- 不把 schema 校验升格为门禁/CI 阻断（本批只做协议与校验器；升格须另行审批）。
+### 6.1 三件事与状态机
+
+- **选角色**：按 `state.json` 的 `phase` 决定 next_role（reviewer / fixer / verifier / human）。
+- **传契约**：上游产物过 schema 校验后，调度器生成 `handoff.v1`（review→fix、fix→verify）写入 run 目录，不手写。
+- **记录状态**：维护 `state.json`（`relay-state.v1`：round / phase / status / next_role / max_rounds / history），每次推进追加 history（event + artifact + sha256）。
+
+```text
+init: plan.json → state(round=1, phase=review, next=reviewer)
+tick(phase=review)  : findings 合规 → 生成 handoff-review-to-fix → phase=fix
+tick(phase=fix)     : --fix-applied 且 --changed ⊆ scope.files → 生成 handoff-fix-to-verify → phase=verify
+tick(phase=verify)  : verification.v1 合规 → PASS:done / FAIL:round+1 回退 reviewer / 预算满或 INFRA:升级 human
+```
+
+run 目录文件：`plan.json`（调度输入：task/batch/scope/verify_commands/max_rounds/allowed_finding_ids）、`state.json`、各轮产物；round 1 命名 `findings.json` 等，round r>1 用 `-r{r}` 后缀。
+
+### 6.2 治理三件套（对应 Lv.4-2 Boss）
+
+| Boss | 处置 |
+|---|---|
+| 协调地狱 | 单一状态机 + run 目录内状态文件；人只读 `state.json` / 触发 `tick`，不靠会话记忆 |
+| 责任不清 | 角色↔产物一一对应（reviewer→findings / fixer→scope 内补丁 / verifier→verification）；FAIL 由 `failed_finding_ids` 整单回退 reviewer，不互相甩锅 |
+| 成本爆炸 | `plan.max_rounds`（默认 3）硬上限；用满仍 FAIL ⇒ `status=escalated`、`next=human`（System Governor 仲裁）；INFRA 不耗轮次直接升级 |
+
+### 6.3 记忆分区（任务记忆 vs 项目记忆）
+
+- **任务记忆**＝run 目录（`docs/agent/relay-runs/<run>/`）内全部文件：一次性，只在本次任务有效；调度器 `resolve_run` 强制 run 目录 commonpath 落在 `docs/agent/relay-runs/` 之内，**机器保证调度器只写任务记忆**。
+- **项目记忆**＝AGENTS / RULES / pitfalls / CHANGELOG / 遗留总账 / 协议本体等治理载体：只有 Governor（人）按批次流程沉淀，禁止把一次性任务上下文写进长期规则。
+- 提升条件：只有被复用的教训才由 Governor 提炼并落到项目内载体（坑表/方法论/CHANGELOG）。
+
+### 6.4 换实现实测（Lv.4-2 通关判据）
+
+- 协议不变：三份 v1 schema 与 `agent_protocol.py` 零改动。
+- 换角色实现：verifier 从 **LLM Agent**（W1484 实跑）换成 **确定性脚本** `agent_relay.py run-verifier`（只读 handoff.verify_commands → 子进程跑命令 → 写 verification.v1）；reviewer/fixer 沿用 W1484 Agent 产物。
+- 实证 run：`docs/agent/relay-runs/W1484-swap/`（plan → init → tick → tick --fix-applied → `run-verifier` 实跑 `agent_validate --gate a11y` PASS/0 + `pytest test_a11y_audit` 63 passed → tick DONE）。同一 `verification.v1` 契约下认定一致，状态机到达 `status=done`。
+- 可换边界：任意角色只要产出符合对应 schema 的文件即可接入；`agent_relay.py` 不为具体模型/实现写特例（脚本化 verifier 是首个非 Agent 实现）。
+
+## 七、非目标（Lv.4-2 明确不做·留给 Lv.4-3 及以后）
+
+- 不做自动调度器/守护进程/消息队列/多角色并行（Lv.4-3 小规模集群 + 治理）。
+- 调度器不调用任何模型；模型/Agent 的派发仍由人手动触发。
+- 不把 schema 校验升格为门禁/CI 阻断（升格须另行审批）。

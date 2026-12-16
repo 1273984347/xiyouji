@@ -10,12 +10,13 @@
 
 - （无）
 
-## 文件（205）
+## 文件（206）
 
 ### Python 脚本
 
 - `test_a11y_audit.py`
 - `test_agent_protocol.py`
+- `test_agent_relay.py`
 - `test_agent_validate.py`
 - `test_agents_tail_anchor.py`
 - `test_archive_health.py`

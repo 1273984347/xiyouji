@@ -1,0 +1,45 @@
+{
+  "schema": "findings.v1",
+  "task": "T7 清偿 L-26：a11y_audit.py E2-2 对比度判据行号硬编码 0 + 仅认 CSS 规则形态",
+  "batch": "W1484",
+  "role": "reviewer",
+  "created_at": "2026-12-17T10:00:00+08:00",
+  "findings": [
+    {
+      "id": "F-001",
+      "gate": "a11y",
+      "code": "E2-2",
+      "file": "scripts/a11y_audit.py",
+      "line": 530,
+      "precision": "exact",
+      "severity": "P1",
+      "message": "E2-2 对比度 finding 的 line 硬编码为 0，且 style 块起始行被丢弃。rule_2_color_contrast 在 line 493 用 `[css for _, css in parser.style_blocks]` 丢弃了 parser 已记录在 A11yHTMLParser.style_blocks 中的起始行，line 530 又以字面量 0 调用 _finding；结果所有 E2-2 finding 的 line 恒为 0，超出 findings.v1 的 line minimum≥1，harness 信封按 falsy 处理永远到不了 exact，同时 _snippet(line 0) 恒返回空串导致证据无源行可复核。",
+      "evidence": "scripts/a11y_audit.py:530 `file_path, 0, R_CONTRAST, sev,`；:493 `css_blocks = [css for _, css in parser.style_blocks]`；:195 `self.style_blocks = []  # list[(start_line, css_text)]`；:207 `self._style_start = line`；:218 `self.style_blocks.append((self._style_start, \"\".join(self._style_buf)))`；:242-243 `_snippet` 对 `line_num <= 0` 返回 \"\"。实测：对含 `.low { color: #aaaaaa; background-color: #cccccc; }`（style 块起始行=1、规则在第 2 行）的 HTML 调用 rule_2_color_contrast，返回 finding 的 line=0、severity=P1，`_snippet(html, 0)` 为 ''。",
+      "suggested_action": "让 _extract_css_rules 一并返回每条规则在 CSS 文本内的起始行偏移（或由调用方按 `decls`/规则起点在 css_text 中数换行），rule_2 遍历时携带 style 块起始行 + 块内偏移（内联 style 则用所属元素的 el.line，来自 A11yElement.line），以真实行号调用 _finding；note: 同文件其它规则也存在 line=0（如 638/718/740/786/1251/1268/1336/1381/1703/2056/2382/2389 行），不在 L-26 范围，仅备注不并入本单。"
+    },
+    {
+      "id": "F-002",
+      "gate": "a11y",
+      "code": "E2-2",
+      "file": "scripts/a11y_audit.py",
+      "line": 496,
+      "precision": "exact",
+      "severity": "P1",
+      "message": "E2-2 对 style 属性中的裸声明完全不可见（假阴性）。rule_2 把元素内联 `style` 属性原样 append 进 css_blocks（line 494-496），但随后对 css_blocks 统一调用 _extract_css_rules（line 499），而 _extract_css_rules 只在 css.find('{')/find('}') 成功时才产出 (selector, decls)，裸声明（`color: ...; background-color: ...;`）没有花括号，循环首个 find('{') 即 -1 直接 break，返回空列表；因此 `style=\"color:#aaaaaa; background-color:#cccccc\"` 这种真实低对比度写法 0 命中，对比度判据只覆盖 CSS 规则形态。",
+      "evidence": "scripts/a11y_audit.py:494-499 `for el in parser.elements: if \"style\" in el.attrs and el.attrs[\"style\"]: css_blocks.append(el.attrs[\"style\"])\\n for css in css_blocks: for selector, decls in _extract_css_rules(css):`；:269-272 `bo = css.find(\"{\", pos); if bo == -1: break`。实测：rule_2_color_contrast('<html><body><p style=\"color: #aaaaaa; background-color: #cccccc;\">bare</p></body></html>', Path('t2.html')) 返回 []；同色值放入 style 块规则则命中 P1。",
+      "suggested_action": "将 style 块规则与内联 style 裸声明分开处理：内联 style 走独立的声明解析分支（按 `;` 拆 key:value，直接复用现有 color/background 取值与比值判断），finding 行号取该元素的 el.line，evidence 标明来自内联 style（如 selector 用 `<p style>` 或元素定位），不要复用 _extract_css_rules 的 `{...}` 解析；同时补负样本单测：裸声明低对比必红且 line≥1，裸声明高对比不红。"
+    },
+    {
+      "id": "F-003",
+      "gate": "a11y",
+      "code": "E2-2",
+      "file": "scripts/a11y_audit.py",
+      "line": 277,
+      "precision": "exact",
+      "severity": "P2",
+      "message": "_extract_css_rules 无法解析嵌套在 @-规则（如 @media）内部的规则，导致响应式断点内的低对比度样式整体漏检。函数按第一个 `{` 匹配第一个 `}` 后，若 selector 含 `@` 就整段跳过，然后 pos 直接跳到内层规则的 `}` 之后，把 @media 块及其中的所有选择器规则全部丢弃（而非只跳过 at-rule 外壳、继续解析内层块）；外层剩余字符也无规则形态，整个 @media 内容 0 输出。",
+      "evidence": "scripts/a11y_audit.py:268-279 `while True: bo = css.find(\"{\", pos)... bc = css.find(\"}\", bo)... selector = css[pos:bo].strip()... if selector and \"@\" not in selector: rules.append((selector, decls)); pos = bc + 1`。实测：`<style>\\n@media (max-width: 600px) {\\n .low { color: #aaaaaa; background-color: #cccccc; }\\n}\\n</style>` 下 `_extract_css_rules` 返回 []，rule_2_color_contrast 返回 []；把同一规则移出 @media 则命中 P1。",
+      "suggested_action": "让 _extract_css_rules 识别嵌套块：遇到带 `{` 的 at-rule（如 @media/@supports）时下钻解析其块内规则并保留外层条件（或至少不因 `@` 跳过内层选择器），同时保证花括号配对扫描而非首个 `}` 截断；补一条 @media 内低对比规则必红的单测。"
+    }
+  ]
+}
