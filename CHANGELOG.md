@@ -1,3 +1,14 @@
+### W1499（2026-12-18）：T1 版本演变补遗外证补强：五条证据分级 + 学术索引链接 + 限度
+
+> **来源**：用户 2026-12-18 令「版本补遗那条也一起先做，外证补强」。
+> - **外证补强（单文档）**：`docs/04-文化与历史背景/版本演变补遗-平话层.md` 7.7→11.8KB：新增 §五 外证链「五条证据 × 三级可信度」表（诗话/杨景贤杂剧/永乐大典卷13139/朴通事谚解/明代简本）与结论——A 级直接文本·同时代引文，B 级近时段文学文本，C 级后世简本与研究推论；明示「能证明什么 / 不能证明什么」。
+> - **学术索引落链**：V02（取经诗话）、V03（杨景贤杂剧）、A01（鲁迅）、A02（胡适）、A04（郑振铎·层累演化）、A10（蔡铁鹰·成书研究/诗话年代新考）、T10（中野美代子·元代泼猴形态列为一家之说待证）全部指向 `source/引用与网络解读/学术论文索引.md`；明示残文/转引/未定谳/一家之说四类限度。
+> - **元信息块补齐**：新增 生成来源：人工撰写 / 生成模型：DeepSeek-V4.1-Flash / 生成日期：2026-12-18；check_frontmatter --file 通过。
+> - **三检实证**：check_citations --file 100%（4 条规范引文 + 1 条归属对白·原有引文未改）；check_glossary --file PASS（补规范词「孙悟空」）；check_frontmatter PASS。
+> - **验证**：docs 门禁与全量门禁见收官提交验证栏。
+> - **文件**：HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、docs/04-文化与历史背景/版本演变补遗-平话层.md、scripts/output/_w1499_spec.json、CHANGELOG.md
+> - **状态**：已落地（认领登记 W1499·待提交）。
+
 ### W1498（2026-12-18）：T1 市井单文档提质：引文/史料限度/信息层/女性边缘/互链
 
 > **来源**：用户 2026-12-18 令「T1 先开市井单文档提质小批」。
@@ -317,7 +328,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1498），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1499），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -861,18 +872,6 @@
 > - **对抗审查回批（W1400 触发·本批派发）**：H1 报告投影漏 `rel3dPerf`（声明≠落地）→ 补投影 + T14 自测；H2 定向截图 zh/en 同名页落盘互相覆盖 → `batch_screenshots.js` 同名时加目录前缀消歧（非同名页文件名不变）；H3 EN 页仍是被 W1435 漏掉的旧实现（逐节点几何 + 单体 init）→ 本批同步 W1435 修法并纳入双页判据；M2 收窄阈值 60% 过宽 → 改 160 成本对拍；M3 loaders 扫描误把 `site/data/*.js` 文档提及与 `site/js/` 自引用当加载器 → 排除数据件与全前缀自引用；M4 only 清单重复与 `_template/_shell` → 去重并排除。
 > - **预期收益**：静态 JS 类批次的截图审查由全量（约 1000s）降为定向（分钟级）；全量触发条件（workflow/审查脚本/站点页变更）不变。
 > - **文件**：site/data/character-relationship-3d.html、site/en/character-relationship-3d.html、tests/unit/test_w1436_rel3d_scale_cap.py、scripts/check_chart_values.js、scripts/check_screenshot_scope.py、scripts/batch_screenshots.js、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1436_spec.json
-
-
-### W1435（2026-12-08）：3D 页 TBT 稳定化批
-
-**本批要点**（W1435 3D 页 TBT 稳定化批）：
-
-> **来源**：W1434 推送后 Lighthouse CI 红 —— `character-relationship-3d.html` 的 TBT 三次中位 1378.5 / 1197.5 / 970.5ms（预算 900ms，W557 已单独定档）。
-> - **先取证（排除 W1434 关联）**：该页 **0 个 `<text>` 且不引入 `label-contrast.js`**；上一轮 CI 同页 TBT=0ms，属软件渲染路径差异。
-> - **复现（SwiftShader + 4x CPU 节流 = Lighthouse desktop 口径）**：本机 TBT **636–699ms**（单次长任务 ~700–750ms）；CPU 采样无 JS 热点（`(program)` 9.5%、其余全 idle）；两个实验变体（球体分段 32×32→8×6、去掉 22 张标签纹理）**均无稳定改善** ⇒ 主导是「init 同步单体长任务 + 首帧渲染的浏览器内部成本（着色器编译/纹理上传）」而非几何量。
-> - **修法**：① 共享单位几何（`SphereGeometry(1,32,32)` / `RingGeometry(1.4,1.6,32)` 各一份，按 `radius` 缩放——顶点数与逐节点建几何等价）；② 材质按阵营共享（`GROUP_COLORS.map` 球体/光环各 5 份）；③ **分片构建**（每批 6 节点，节点/建边/首帧三处 `await nextFrame()` 让出主线程）；④ 选中态先克隆材质再改 `emissive`（否则同阵营节点会一起高亮）。
-> - **预算口径**：**不放宽 900ms**（W557 定档维持），以结构修法换余量；推送后以 Lighthouse 复核为准。
-> - **文件**：site/data/character-relationship-3d.html、tests/unit/test_w1435_rel3d_chunking.py、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1435_spec.json
 
 
 # 更新日志
