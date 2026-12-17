@@ -1,0 +1,63 @@
+{
+  "schema": "selfheal.v1",
+  "scenario": "internal-relative-links",
+  "scope": "docs/S4-学术投稿/02-大纲与规划",
+  "observed_at": "2026-12-17T19:21:01+08:00",
+  "broken_found": [
+    {
+      "file": "docs/S4-学术投稿/02-大纲与规划/设计方向-大纲.md",
+      "line": 4,
+      "target": "同方向文献调研-设计方向-古典文学可视化本土美学.md"
+    },
+    {
+      "file": "docs/S4-学术投稿/02-大纲与规划/设计方向-大纲.md",
+      "line": 8,
+      "target": "同方向文献调研-设计方向-古典文学可视化本土美学.md"
+    },
+    {
+      "file": "docs/S4-学术投稿/02-大纲与规划/设计方向-大纲.md",
+      "line": 246,
+      "target": "同方向文献调研-设计方向-古典文学可视化本土美学.md"
+    }
+  ],
+  "diagnoses": [
+    {
+      "file": "docs/S4-学术投稿/02-大纲与规划/设计方向-大纲.md",
+      "line": 4,
+      "old_target": "同方向文献调研-设计方向-古典文学可视化本土美学.md",
+      "new_target": "../05-投稿/装饰投稿/同方向文献调研-设计方向-古典文学可视化本土美学.md",
+      "resolved_candidate": "docs/S4-学术投稿/05-投稿/装饰投稿/同方向文献调研-设计方向-古典文学可视化本土美学.md",
+      "rule": "unique-basename"
+    },
+    {
+      "file": "docs/S4-学术投稿/02-大纲与规划/设计方向-大纲.md",
+      "line": 8,
+      "old_target": "同方向文献调研-设计方向-古典文学可视化本土美学.md",
+      "new_target": "../05-投稿/装饰投稿/同方向文献调研-设计方向-古典文学可视化本土美学.md",
+      "resolved_candidate": "docs/S4-学术投稿/05-投稿/装饰投稿/同方向文献调研-设计方向-古典文学可视化本土美学.md",
+      "rule": "unique-basename"
+    },
+    {
+      "file": "docs/S4-学术投稿/02-大纲与规划/设计方向-大纲.md",
+      "line": 246,
+      "old_target": "同方向文献调研-设计方向-古典文学可视化本土美学.md",
+      "new_target": "../05-投稿/装饰投稿/同方向文献调研-设计方向-古典文学可视化本土美学.md",
+      "resolved_candidate": "docs/S4-学术投稿/05-投稿/装饰投稿/同方向文献调研-设计方向-古典文学可视化本土美学.md",
+      "rule": "unique-basename"
+    }
+  ],
+  "unresolved": [],
+  "patch_ref": "candidate.patch",
+  "patch_sha256": "6626bb6bfaf0d81df6f33f14a5149828913bb2b5f498f601025984d74300c46c",
+  "policy": {
+    "non_production_assets": true,
+    "allowed_roots": [
+      "docs/11-方案报告",
+      "docs/agent",
+      "docs/10-方法论沉淀",
+      "docs/S4-学术投稿/06-文献",
+      "docs/S4-学术投稿/02-大纲与规划"
+    ]
+  },
+  "status": "candidate_pending_approval"
+}

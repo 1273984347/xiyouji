@@ -10,10 +10,12 @@
 
 - （无）
 
-## 文件（3）
+## 文件（5）
 
 ### 数据与配置
 
+- `applied.json`
+- `approve.json`
 - `report.json`
 - `verify.json`
 

@@ -1,3 +1,13 @@
+### W1490（2026-12-17）：Lv.5-1 落地 06-文献候选 + 扩面 02-大纲与规划（3 断链实测候选）
+
+> **来源**：用户令「可以，先批准并落地 06-文献 这段；扩到 02-大纲与规划，实测 3 条断链」——Lv.5-1 候选回路首次走完「审批缝隙→apply」并扩窄场景。
+> - **06-文献候选落地（审批缝隙实证）**：Governor `approve --note`（`approve.json`·patch_sha256=`e92471e9…`）→ `apply`（`applied.json`）→ `docs/S4-学术投稿/06-文献/PDF/INDEX.md` 4 处相对链接修正，范围内断链 4→0。**边界披露**：该文件位于 `.gitignore` 排除的 `docs/S4-学术投稿/`（本地学术投稿材料），apply 只改本地文件、无 Git diff/不可由 CI 部署；审计产物入库 `docs/agent/relay-runs/W1489-selfheal/`。
+> - **扩面 `02-大纲与规划`（实测 3 条断链）**：`ALLOWED_ROOTS` 增 `docs/S4-学术投稿/02-大纲与规划`；观察 3 条断链（`设计方向-大纲.md` 三处 `同方向文献调研-设计方向-古典文学可视化本土美学.md` 缺 `../05-投稿/装饰投稿/` 层级）→ 诊断 3/3 唯一 → 候选 patch 3 行 → verify PASS（`broken_before=3→broken_after=0`、`git apply --check=true`、policy 0 错）；产物 `docs/agent/relay-runs/W1490-selfheal/`；状态 `candidate_pending_approval`，源文件未改等待 Governor 审批。
+> - **文档/单测**：`docs/agent/agent-relay-protocol.md` §9.3 更新（落地记录/扩面候选/S4 目录 gitignore 边界）；`test_selfheal_loop.py` scope 断言加 02；self-test 4/4、单测 10 passed、ruff 通过。
+> - **验证**：pytest test_selfheal_loop 10 passed + verify_delivery docs 通过 + 全量门禁见收官提交验证栏。
+> - **文件**：scripts/selfheal_loop.py、tests/unit/test_selfheal_loop.py、docs/agent/agent-relay-protocol.md、docs/agent/relay-runs/W1489-selfheal/approve.json、docs/agent/relay-runs/W1489-selfheal/applied.json、docs/agent/relay-runs/W1490-selfheal/report.json、docs/agent/relay-runs/W1490-selfheal/candidate.patch、docs/agent/relay-runs/W1490-selfheal/verify.json、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、scripts/output/_w1490_spec.json
+> - **状态**：已落地（认领登记 W1490·待提交）；02-大纲候选待 Governor 审批。
+
 ### W1489（2026-12-17）：Lv.5-1 非生产窄场景自修正（相对链接候选 patch + 人工审批缝隙）
 
 > **来源**：用户令「开 Lv.5-1，先选窄场景跑通一次候选 patch」——Lv.5-1 非生产窄场景自修正，只跑候选 patch，部署前保留人工审批缝隙；同批确认并删除远端已完成合入的 dep-audit 分支。
@@ -221,7 +231,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1489），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1490），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -897,21 +907,6 @@
 > - **本批自伤与修复**：判据首版签名为 `(ledger, problems)`，而主流程的 `ledger` 是解析后的 **dict** ⇒ `.split` 抛 AttributeError，**preflight 直接中断**（判据写了但静默失效）。改为函数内自读原文 + 不可读即 fail-closed。
 
 > - **文件**：docs/00-导读/文档规范.md、docs/00-导读/遗留总账.md、docs/00-导读/W批次编号对账表.md、scripts/preflight_check.py、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1427_spec.json
-
-
-### W1426（2026-12-07）：交接三层单一职责批
-
-**本批要点**（W1426 交接三层单一职责批）：
-
-> **来源**：用户 2026-12-07 追问「遗留总账难道不是已经被 TODOS 和 HANDOVER 冲突了吗？进行中的任务和后续要进行的任务必须写进 HANDOVER 和 TODOS，严格避免突然中断任务后不能随时继续接手」。
-> - **取证结论：冲突成立，且是两层**。① 总账原文自称「全仓未清偿项的**唯一可见账本**」，而其「计划批次」列实际承载「下一批做什么」⇒ 与 TODOS 队列职责重叠；② **文档规范 §3 的角色表根本没有 TODOS 和总账两行** ⇒ 职责边界无权威定义（这才是根子）。
-> - **补角色表**：§3 增 `TODOS.md`（在途与后续任务的唯一队列·完成即删·禁写结论）与 `遗留总账.md`（跨批欠账与清偿证据的唯一账本·**禁承载在途步骤**·计划批次只填 W 号或「未排期」）两行。
-> - **新增 §3.1**：三层职责表（HANDOVER＝状态与断点／TODOS＝队列与步骤／总账＝欠账与证据）+ **四条硬规则**——① 在途须两处同步且编号集合相等；② 接手顺序 HANDOVER→TODOS→总账；③ 交接面引用的 `L-xx` 必须真实存在；④ 总账未闭合项必须在 TODOS 出现。
-> - **机器判据**：`preflight_check` 新增 `_step_legacy_links`（规则 3/4 硬判）。**双向反证均判红**：注入不存在的 L 号 ⇒ 「悬空引用」；总账加未闭合项而 TODOS 不提 ⇒ 「账本沉底」。未闭合面按**章节**判定（实测：按行内「已闭合」字样去猜，会把已清偿表里无状态列的 L-21 误算成未闭合）。
-> - **自家判据抓到自家作者**：我在 TODOS 判据行里为说明测试写了假 L 号，被判据当场判红 ⇒ 规则补一句「**包括举例与测试说明**也不得写不存在的 L 号」，写法改为「一个不存在的 L 号」。
-> - **顺带**：台账 61 段超体积窗 ⇒ 按既定工具 `archive_ledger_rows.py` 迁出最老 2 行（W1366–W1367）入归档，正本回到 59 行——不手删。
-
-> - **文件**：docs/00-导读/文档规范.md、docs/00-导读/遗留总账.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、TODOS.md、HANDOVER.md、scripts/preflight_check.py、CHANGELOG.md、scripts/output/_w1426_spec.json
 
 
 # 更新日志

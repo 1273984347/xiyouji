@@ -1,0 +1,7 @@
+{
+  "schema": "selfheal-approval.v1",
+  "approved_by": "human-governor",
+  "note": "批准修复 06-文献/PDF/INDEX.md 相对链接（用户 2026-12-17 令）",
+  "patch_sha256": "e92471e9719fd0c1811110c7ee0d137e6c48c1a76ccb052822f2bb9e343041b2",
+  "approved_at": "2026-12-17T19:20:38+08:00"
+}

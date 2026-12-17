@@ -165,11 +165,11 @@ Governor 命令：`approve`（审批 promotion）/`govern`（仲裁升级）/`li
 
 `apply` 后仍需正常批流程：`verify_delivery` → 提交/推送（部署在批次门禁与 Governor 手中，脚本不提交不推送）。
 
-### 9.3 首次真实窄场景候选（W1489 · 待人工审批）
+### 9.3 真实窄场景候选记录
 
-- scope：`docs/S4-学术投稿/06-文献`（文献索引，非正文）；观察 **4 条断链**（`PDF/INDEX.md` 中 3× `00-文献清单.md` 与 1× `../04-文献研究/…` 相对路径层级错误）→ 诊断 4/4 唯一同名可解 → 候选 patch 4 行链接修正。
-- 验证：`broken_before=4 → broken_after=0`、`git apply --check=true`、策略错误 0、`verdict=PASS`；产物在 `docs/agent/relay-runs/W1489-selfheal/`（`candidate.patch` / `report.json` / `verify.json`）。
-- **状态**：`candidate_pending_approval` —— 源文件未改（范围内仍 4 条断链）；等待 Governor（人）审批后再 `apply` 并走批门禁部署。
+- **首次候选（W1489 → W1490 落地）**：scope `docs/S4-学术投稿/06-文献`；观察 **4 条断链**（`PDF/INDEX.md` 中 3× `00-文献清单.md` 与 1× `../04-文献研究/…` 相对路径层级错误）→ 诊断 4/4 唯一 → 候选 patch 4 行；`verify` PASS（4→0、apply --check、policy 0 错）；W1490 Governor 审批（`approve.json`）后 `apply`（`applied.json`），范围内断链归零。
+- **扩面候选（W1490 · 待审批）**：ALLOWED_ROOTS 增 `docs/S4-学术投稿/02-大纲与规划`；scope `docs/S4-学术投稿/02-大纲与规划`；观察 **3 条断链**（`设计方向-大纲.md` 中 3 处 `同方向文献调研-设计方向-古典文学可视化本土美学.md` 应指向 `../05-投稿/装饰投稿/`）→ 诊断 3/3 唯一 → `verify` PASS（3→0、apply --check、policy 0 错）；产物 `docs/agent/relay-runs/W1490-selfheal/`；状态 `candidate_pending_approval`，源文件未改。
+- **边界说明（S4 目录性质）**：`docs/S4-学术投稿/` 在 `.gitignore` 内（本地学术投稿材料，不入 Git）⇒ 该目录的候选 apply 只改本地文件、不产生 Git diff/不可由 CI 部署；回路产物（report/verify/candidate.patch/approve/applied）落在 `docs/agent/relay-runs/` 入库留痕。
 
 ### 9.4 非目标（Lv.5-1 边界）
 

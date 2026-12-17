@@ -8,8 +8,8 @@
   "make": 12,
   "script": 64,
   "test": 44,
-  "doc": 5,
-  "none": 27
+  "doc": 3,
+  "none": 29
  },
  "rows": [
   {
@@ -1936,7 +1936,7 @@
   },
   {
    "script": "scripts/check_icon_fields.py",
-   "cat": "doc",
+   "cat": "none",
    "gate_slots": 0,
    "ci": [],
    "hook": [],
@@ -1947,9 +1947,7 @@
     "check_emoji_icons.py",
     "check_script_coverage.py"
    ],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/check_index_health.py",
@@ -3377,6 +3375,8 @@
     "docs/agent/relay-runs/W1488-t9/README.md",
     "docs/agent/relay-runs/W1489-selfheal/INDEX.md",
     "docs/agent/relay-runs/W1489-selfheal/README.md",
+    "docs/agent/relay-runs/W1490-selfheal/INDEX.md",
+    "docs/agent/relay-runs/W1490-selfheal/README.md",
     "docs/superpowers/INDEX.md",
     "docs/superpowers/README.md",
     "docs/superpowers/plans/INDEX.md",
@@ -3755,8 +3755,7 @@
     "check_script_coverage.py"
    ],
    "docs": [
-    "DESIGN.md",
-    "docs/00-导读/W批次编号对账表.md"
+    "DESIGN.md"
    ]
   },
   {
@@ -3989,7 +3988,7 @@
   },
   {
    "script": "scripts/patch_ratio.py",
-   "cat": "doc",
+   "cat": "none",
    "gate_slots": 0,
    "ci": [],
    "hook": [],
@@ -3997,9 +3996,7 @@
    "make": [],
    "tests": [],
    "weak_refs": [],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/perf_monitor.py",
@@ -4399,9 +4396,7 @@
    "weak_refs": [
     "check_script_coverage.py"
    ],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/sec002_negative_probe.py",

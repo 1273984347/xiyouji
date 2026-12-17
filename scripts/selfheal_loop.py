@@ -10,7 +10,7 @@
 
 ## 硬边界（Lv.5-1 用户令：别碰正文/数据）
 
-- 允许根：`docs/11-方案报告`、`docs/agent`、`docs/10-方法论沉淀`、`docs/S4-学术投稿/06-文献`（治理/报告/文献索引类非正文资产）。
+- 允许根：`docs/11-方案报告`、`docs/agent`、`docs/10-方法论沉淀`、`docs/S4-学术投稿/06-文献`、`docs/S4-学术投稿/02-大纲与规划`（治理/报告/文献索引/大纲规划类非正文资产）。
 - 禁止面：`docs/01-`~`docs/06-`（解读正文）、`dataset/`、`site/`、`source/` 一律拒改（policy 断言）。
 - 审批缝隙：`apply` 必须同时存在 `verify.json`(PASS) + `approve.json`（Governor 显式审批且
   patch sha256 对得上）；本脚本自身不调用 `approve`/`apply`，部署仍走批次门禁与人工提交。
@@ -41,7 +41,7 @@ ROOT = os.path.dirname(HERE)
 RELAY_ROOT = os.path.join(ROOT, "docs", "agent", "relay-runs")
 SCENARIO = "internal-relative-links"
 SCHEMA = "selfheal.v1"
-ALLOWED_ROOTS = ("docs/11-方案报告", "docs/agent", "docs/10-方法论沉淀", "docs/S4-学术投稿/06-文献")
+ALLOWED_ROOTS = ("docs/11-方案报告", "docs/agent", "docs/10-方法论沉淀", "docs/S4-学术投稿/06-文献", "docs/S4-学术投稿/02-大纲与规划")
 FORBIDDEN_PREFIXES = (
     "docs/01-", "docs/02-", "docs/03-", "docs/04-", "docs/05-", "docs/06-",
     "dataset/", "site/", "source/", "archive/",

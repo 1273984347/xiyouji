@@ -64,6 +64,7 @@ def test_scan_only_real_relative_links(repo_and_out):
 def test_scope_allowed_and_forbidden():
     assert sh.scope_allowed("D:/x", "docs/S4-学术投稿/06-文献")
     assert sh.scope_allowed("D:/x", "docs/S4-学术投稿/06-文献/PDF")
+    assert sh.scope_allowed("D:/x", "docs/S4-学术投稿/02-大纲与规划")
     assert not sh.scope_allowed("D:/x", "docs/S4-学术投稿/05-投稿")
     assert not sh.scope_allowed("D:/x", "docs/03-主题与情节专题")
     assert not sh.scope_allowed("D:/x", "../outside")
