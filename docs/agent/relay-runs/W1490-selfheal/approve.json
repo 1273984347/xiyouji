@@ -1,0 +1,7 @@
+{
+  "schema": "selfheal-approval.v1",
+  "approved_by": "human-governor",
+  "note": "批准修复 02-大纲与规划/设计方向-大纲.md 相对链接（用户 2026-12-17 令）",
+  "patch_sha256": "6626bb6bfaf0d81df6f33f14a5149828913bb2b5f498f601025984d74300c46c",
+  "approved_at": "2026-12-17T20:55:27+08:00"
+}

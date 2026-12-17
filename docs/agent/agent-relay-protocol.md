@@ -168,8 +168,8 @@ Governor 命令：`approve`（审批 promotion）/`govern`（仲裁升级）/`li
 ### 9.3 真实窄场景候选记录
 
 - **首次候选（W1489 → W1490 落地）**：scope `docs/S4-学术投稿/06-文献`；观察 **4 条断链**（`PDF/INDEX.md` 中 3× `00-文献清单.md` 与 1× `../04-文献研究/…` 相对路径层级错误）→ 诊断 4/4 唯一 → 候选 patch 4 行；`verify` PASS（4→0、apply --check、policy 0 错）；W1490 Governor 审批（`approve.json`）后 `apply`（`applied.json`），范围内断链归零。
-- **扩面候选（W1490 · 待审批）**：ALLOWED_ROOTS 增 `docs/S4-学术投稿/02-大纲与规划`；scope `docs/S4-学术投稿/02-大纲与规划`；观察 **3 条断链**（`设计方向-大纲.md` 中 3 处 `同方向文献调研-设计方向-古典文学可视化本土美学.md` 应指向 `../05-投稿/装饰投稿/`）→ 诊断 3/3 唯一 → `verify` PASS（3→0、apply --check、policy 0 错）；产物 `docs/agent/relay-runs/W1490-selfheal/`；状态 `candidate_pending_approval`，源文件未改。
-- **边界说明（S4 目录性质）**：`docs/S4-学术投稿/` 在 `.gitignore` 内（本地学术投稿材料，不入 Git）⇒ 该目录的候选 apply 只改本地文件、不产生 Git diff/不可由 CI 部署；回路产物（report/verify/candidate.patch/approve/applied）落在 `docs/agent/relay-runs/` 入库留痕。
+- **扩面候选（W1490 产出 → W1491 落地）**：ALLOWED_ROOTS 增 `docs/S4-学术投稿/02-大纲与规划`；scope `docs/S4-学术投稿/02-大纲与规划`；观察 **3 条断链**（`设计方向-大纲.md` 中 3 处 `同方向文献调研-设计方向-古典文学可视化本土美学.md` 应指向 `../05-投稿/装饰投稿/`）→ 诊断 3/3 唯一 → `verify` PASS（3→0、apply --check、policy 0 错）；产物 `docs/agent/relay-runs/W1490-selfheal/`；W1491 Governor `approve --note` 后 `apply`（`approve.json` / `applied.json`），范围内断链 3→0。
+- **边界说明（S4 目录性质 · W1491 更新）**：`docs/S4-学术投稿/` 是**本地学术投稿材料**——由**目录内独立本地 Git 仓**（`docs/S4-学术投稿/.git`，**不配置任何 remote**、历史仅本地）纳管（565+ 文件、`__pycache__`/`*.pyc` 不入库）；父仓库 `.gitignore` 仍整目录忽略（`git ls-files docs/S4-学术投稿` = 0），因此**公开 GitHub 仓库零暴露**，S4 的 apply 也不会产生父仓 Git diff / 不经 CI 部署。审计留痕仍落父仓 `docs/agent/relay-runs/`（`report/verify/candidate.patch/approve/applied`）。若日后需公开 S4，须 Governor 单独决策并审查脱敏，不属于自修正回路权限。
 
 ### 9.4 非目标（Lv.5-1 边界）
 
