@@ -54,6 +54,18 @@ def _run_dir(repo: Path) -> Path:
     return repo / "docs" / "agent" / "relay-runs" / "W1489-test"
 
 
+def test_allowed_roots_frozen():
+    """W1493 扩面冻结守卫：允许根固定 5 条；变更须 Governor 审批并同步改本断言。"""
+    assert sh.ALLOWED_ROOTS == (
+        "docs/11-方案报告",
+        "docs/agent",
+        "docs/10-方法论沉淀",
+        "docs/S4-学术投稿/06-文献",
+        "docs/S4-学术投稿/02-大纲与规划",
+    )
+    assert not sh.scope_allowed("D:/x", "docs/S4-学术投稿/05-投稿")
+
+
 def test_scan_only_real_relative_links(repo_and_out):
     repo = repo_and_out
     broken = sh.scan_broken(str(repo), "docs/S4-学术投稿/06-文献")

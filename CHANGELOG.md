@@ -1,3 +1,13 @@
+### W1493（2026-12-17）：停 Lv.5-1 扩面 + Lv.5-2 受控扩面设计草案 + T8 清偿
+
+> **来源**：用户令「先按你说的，把 Lv.5-1 扩面停掉，转入 Lv.5-2 设计；T8 也一起顺带处理掉」。
+> - **Lv.5-1 扩面冻结**：协议 §9.4 写明 `ALLOWED_ROOTS` 冻结于现有 5 条（11-方案报告 / agent / 10-方法论沉淀 / S4-06-文献 / S4-02-大纲与规划），不再新增；05-投稿等 32 条多候选/缺目标断链留人工。守卫=`test_allowed_roots_frozen`（精确比对 5 态 + 05 仍拒，改动需 Governor 审批同步改断言），test_selfheal_loop 10→11 passed。
+> - **Lv.5-2 设计草案（协议 §十·只设计未实施）**：三待决问题显式推荐——D1 公开站页面/正文永久排除；D2 双轨提升（A 轨 tracked 文档走批门禁，B 轨 local-only S4 本地仓）；D3 一类一入审批制；最小实施包=允许根最小权限（docs/agent 黑名单排除治理本体）+ manifest 多候选一次审批 + 回滚判据 + 观察指标停线（同类 10 次 ≥2 误报自动停线）；§10.4 列 3 项拍板清单；TODOS 登记 T11 待拍板后另批实施。
+> - **T8 治理订正**：W1482 现役段 L-25 闭合重落表述改为「首落失败（锚点缺「当前抬头区」）·W1482 重落并留痕（对照=后台 stdout AssertionError 留痕）」，去除「refreshartifacts restore 吞失 / 待专项取证」误归因；TODOS 销 T8。
+> - **验证**：selfheal 单测 11 passed + ruff 通过 + CHANGELOG 负向巡检无旧失真词 + 全量门禁见收官提交验证栏。
+> - **文件**：CHANGELOG.md、docs/agent/agent-relay-protocol.md、scripts/selfheal_loop.py、tests/unit/test_selfheal_loop.py、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1493_spec.json、README.md
+> - **状态**：已落地（认领登记 W1493·待提交）；Lv.5-2 实施待 Governor 拍板三问。
+
 ### W1492（2026-12-17）：CI 红根修：治理门禁台账路径判据去磁盘兜底 + 登记改 tracked 路径
 
 > **来源**：W1491 推送后 CI 唯一 FAIL——`verify_delivery` 治理文档契约判台账 W1491 文件清单含 `docs/S4-学术投稿/.git`（ignored 本地目录·CI 克隆无此路径）；本地因磁盘存在检查放行（本地绿 CI 红）。
@@ -109,7 +119,7 @@
 
 > **来源**：W1480 验收观察遗留的预存在漂移（preflight N1/N5 WARN 三处）——用户令「按顺序开始」的队列第 ② 项。W1481 收官后接续开批。
 > - **四处数字订正（事实源=磁盘实算与 stats.json）**：① `docs/00-导读/协议边界速查.md` docs/03 行 A4 209→210（W1477 补《五行理论》后磁盘实算）；② 同文件 docs/04 行 A5 42→44（W1473/W1476 两专题入库后）；③④ `docs/00-导读/新Agent启动Prompt.md` 两处 A1-A6 总数 629→632。订正后 `check_gov_doc_claims.py` 实跑 N1/N5 全「一致」零 FAIL（preflight N1/N5 WARN 清零）。
-> - **L-25 闭合重落**：W1481 批内完成的 L-25 闭合编辑（header 计数 3→1 + 状态✅）被收官链 refreshartifacts 采样 restore 吞失（38 次「restored 1 file(s)」波及非页面文件的嫌疑·待专项取证）——本批重落并留痕。至此 L-25/25a 闭环、未清偿余 L-26 一项（TODOS §二 T7 在案）。
+> - **L-25 闭合重落**：W1481 批内完成的 L-25 闭合编辑（header 计数 3→1 + 状态✅）首落失败（锚点缺「当前抬头区」）·W1482 重落并留痕（对照=后台 stdout AssertionError 留痕）。至此 L-25/25a 闭环、未清偿余 L-26 一项（TODOS §二 T7 在案）。
 > - **登记义务**：W1480 状态列补 token「对抗审查已派发」（W1481 批内已落·触发器由 40 批硬拦清为距上次 1 批）；W1480 版段列补 W1480（W1427）。
 > - **遗留候选（须用户批准·不擅动）**：协议边界速查/启动 Prompt 计数 marker 化 + 挂 C5b 对账面（自动跟随·须改判据面）；check_gov_doc_claims 升格判红挂槽（其 docstring 自述升格需用户批准）。
 > - **验证**：check_gov_doc_claims 0 FAIL（N1/N5 一致）· preflight PASS · 全量门禁见收官提交验证栏。
@@ -252,7 +262,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1492），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1493），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -879,22 +889,6 @@
 > - **本批自伤与根修（release_prep）**：spec 预检把 W728 判「未登记」——`load_registry` 只读两本归档正册，拆册（`CHANGELOG-ARCHIVE-tier2-W673-W813.md` 等）不在读取面，与 W1145 第 31 槽 C4 的归档分册缺陷同型。根修＝归档路径改 glob `CHANGELOG-ARCHIVE*.md`，补 1 例分册登记单测。
 
 > - **文件**：docs/INDEX.md、docs/11-方案报告/README.md、docs/superpowers/plans/INDEX.md、scripts/check_batch_naming.py、scripts/release_prep.py、tests/unit/test_release_prep.py、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1430_spec.json
-
-
-### W1429（2026-12-07）：批次命名 v2 P1 迁移批
-
-**本批要点**（W1429 批次命名 v2 P1 迁移批）：
-
-> **来源**：W1428 裁决的分批迁移 P1（tests / scripts 根），用户 2026-12-07 选定「不推送，先开 P1」。
-> - **迁移面（3 件·全部只是 3 位号）**：`test_w851_j1_name_audit.py` → `test_w0851_…`、`test_w851_visual_regression_probe.py` → `test_w0851_…`、`test_w266_e2e_extended.js` → `test_w0266_…`；均 `git mv` 保留历史。
-> - **引用面同步**：`.github/workflows/ci.yml` 两处注释（全仓唯一 @playwright/test 引用点）、`.github/workflows/README.md` 的 D-02 排除说明、`tests/{e2e,unit}/INDEX.md` 与 `scripts/ENTRY-MAP.md` + `entry-map.json`（生成器再生）、`pitfalls-topics/css-visual.md` 的 E-260 证据指针。
-> - **刻意不改**：`docs/11-方案报告` 的历史报告与 `scripts/output/_w*_spec.json` 历史批 spec 里的旧文件名——它们是时点快照（同 CHANGELOG 历史段纪律），改名会让「当时的取证」失真；`archive/**` 依旧永久豁免。
-> - **判据复核**：`check_batch_naming.py --full` 的 tests 族违规 **3 → 0**，全仓 202 → 199；其余族未动。
-> - **测试面**：`pytest tests/unit -q` = pytest 1938 passed（4 skipped）。
-> - **判据脚本自身**：自检里那条合成用例原借用真实旧路径，改为明确合成的 `test_w266_legacy.js`，避免「示例随真文件改名而失效」。
-> - **本批自伤与根修（chain_sync / batch_closeout）**：收官链 sync 步对本批 rename 的旧名跑 `git add` ⇒ rc=128，而旧实现只打印 rc 不判、随后仍打印 OK（**暂存静默失败**）。根修两层：① `chain_sync` 暂存前剔除工作树已不存在的旧名（`missing_paths`）＋ `git add` 非 0 即 FAIL；② **`batch_closeout` 的 sync 步原把判定复刻了一份**（修了 chain_sync 仍走旧行为）⇒ 改为直接委托 `chain_sync.main` 单源。补 2 例单测（旧名跳过 / rc≠0 必红）。
-
-> - **文件**：tests/unit/test_w0851_j1_name_audit.py、tests/unit/test_w0851_visual_regression_probe.py、tests/e2e/test_w0266_e2e_extended.js、.github/workflows/ci.yml、.github/workflows/README.md、tests/e2e/INDEX.md、tests/unit/INDEX.md、scripts/ENTRY-MAP.md、scripts/output/entry-map.json、docs/agent/pitfalls-topics/css-visual.md、scripts/check_batch_naming.py、scripts/chain_sync.py、scripts/batch_closeout.py、tests/unit/test_chain_sync.py、docs/00-导读/项目说明.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1429_spec.json
 
 
 # 更新日志

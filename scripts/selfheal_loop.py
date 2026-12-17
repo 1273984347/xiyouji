@@ -41,6 +41,8 @@ ROOT = os.path.dirname(HERE)
 RELAY_ROOT = os.path.join(ROOT, "docs", "agent", "relay-runs")
 SCENARIO = "internal-relative-links"
 SCHEMA = "selfheal.v1"
+# W1493（用户 2026-12-17 令）扩面冻结：允许根固定为下列 5 条，不再新增；新增根/新诊断类别须走
+# Lv.5-2 设计审批（协议 §十）并同步修订冻结守卫单测（tests/unit/test_selfheal_loop.py）。
 ALLOWED_ROOTS = ("docs/11-方案报告", "docs/agent", "docs/10-方法论沉淀", "docs/S4-学术投稿/06-文献", "docs/S4-学术投稿/02-大纲与规划")
 FORBIDDEN_PREFIXES = (
     "docs/01-", "docs/02-", "docs/03-", "docs/04-", "docs/05-", "docs/06-",

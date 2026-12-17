@@ -2668,3 +2668,8 @@
 ```text
 2026-12-17（W1487）依赖安全修复：并入自动修复分支两个 lockfile（agent-web vite 8.4.4 critical 0 / desktop semver 7.8.6）
 ```
+以下为 AGENTS.md 版本脚注早期条目（W1488-W1488）段的原文（单行沿革链·W1493 起级联自动滚动迁入·grep 查勿通读）：
+
+```text
+2026-12-17（W1488）Lv.4-3 集群治理：sediment.v1 沉淀角色 + approve 审批缝隙 + govern 仲裁 + 成本上限；首个四角色 run 清偿 T9
+```

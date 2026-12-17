@@ -25,6 +25,21 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1429（2026-12-07）：批次命名 v2 P1 迁移批
+
+**本批要点**（W1429 批次命名 v2 P1 迁移批）：
+
+> **来源**：W1428 裁决的分批迁移 P1（tests / scripts 根），用户 2026-12-07 选定「不推送，先开 P1」。
+> - **迁移面（3 件·全部只是 3 位号）**：`test_w851_j1_name_audit.py` → `test_w0851_…`、`test_w851_visual_regression_probe.py` → `test_w0851_…`、`test_w266_e2e_extended.js` → `test_w0266_…`；均 `git mv` 保留历史。
+> - **引用面同步**：`.github/workflows/ci.yml` 两处注释（全仓唯一 @playwright/test 引用点）、`.github/workflows/README.md` 的 D-02 排除说明、`tests/{e2e,unit}/INDEX.md` 与 `scripts/ENTRY-MAP.md` + `entry-map.json`（生成器再生）、`pitfalls-topics/css-visual.md` 的 E-260 证据指针。
+> - **刻意不改**：`docs/11-方案报告` 的历史报告与 `scripts/output/_w*_spec.json` 历史批 spec 里的旧文件名——它们是时点快照（同 CHANGELOG 历史段纪律），改名会让「当时的取证」失真；`archive/**` 依旧永久豁免。
+> - **判据复核**：`check_batch_naming.py --full` 的 tests 族违规 **3 → 0**，全仓 202 → 199；其余族未动。
+> - **测试面**：`pytest tests/unit -q` = pytest 1938 passed（4 skipped）。
+> - **判据脚本自身**：自检里那条合成用例原借用真实旧路径，改为明确合成的 `test_w266_legacy.js`，避免「示例随真文件改名而失效」。
+> - **本批自伤与根修（chain_sync / batch_closeout）**：收官链 sync 步对本批 rename 的旧名跑 `git add` ⇒ rc=128，而旧实现只打印 rc 不判、随后仍打印 OK（**暂存静默失败**）。根修两层：① `chain_sync` 暂存前剔除工作树已不存在的旧名（`missing_paths`）＋ `git add` 非 0 即 FAIL；② **`batch_closeout` 的 sync 步原把判定复刻了一份**（修了 chain_sync 仍走旧行为）⇒ 改为直接委托 `chain_sync.main` 单源。补 2 例单测（旧名跳过 / rc≠0 必红）。
+
+> - **文件**：tests/unit/test_w0851_j1_name_audit.py、tests/unit/test_w0851_visual_regression_probe.py、tests/e2e/test_w0266_e2e_extended.js、.github/workflows/ci.yml、.github/workflows/README.md、tests/e2e/INDEX.md、tests/unit/INDEX.md、scripts/ENTRY-MAP.md、scripts/output/entry-map.json、docs/agent/pitfalls-topics/css-visual.md、scripts/check_batch_naming.py、scripts/chain_sync.py、scripts/batch_closeout.py、tests/unit/test_chain_sync.py、docs/00-导读/项目说明.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1429_spec.json
+
 ### W1428（2026-12-07）：批次命名 v2 规范 P0 批
 
 **本批要点**（W1428 批次命名 v2 规范 P0 批）：
