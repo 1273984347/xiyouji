@@ -1544,7 +1544,6 @@
    ],
    "weak_refs": [],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/10-方法论沉淀/批次交付流水线.md"
    ]
   },
@@ -1894,7 +1893,8 @@
    "by_script": [],
    "make": [],
    "tests": [
-    "tests/test_verify_delivery_version.py"
+    "tests/test_verify_delivery_version.py",
+    "tests/unit/test_check_governance_docs.py"
    ],
    "weak_refs": [
     "verify_delivery.py"

@@ -153,7 +153,9 @@ def ledger_file_list_issues(ledger_text, tracked, archive_bases):
         if len(cells) < 9:
             continue
         for p in _strict_path_tokens(cells[-1]):
-            if p in tracked or os.path.isdir(os.path.join(ROOT, p)):
+            # 只认 git 索引内路径（W1492 去磁盘兜底）：ignored/local-only 目录在本机存在但 CI 克隆没有，
+            # 放行 os.path.isdir 会造成「本地绿、CI 红」。archive 迁移形态仍按 basename 放行。
+            if p in tracked:
                 continue
             if os.path.basename(p) in archive_bases:
                 continue
@@ -346,6 +348,8 @@ def _self_test():
         _row % "package-lock.json · scripts/output/_w900_batch*.json · DESIGN §4A.9", tracked, arch)))
     cases.append(("T12 archive 迁移形态放行", not ledger_file_list_issues(
         _row % "scripts/_moved_probe.py", tracked, arch)))
+    cases.append(("T13 未追踪实存路径必红（无磁盘兜底·防本地绿 CI 红）", bool(ledger_file_list_issues(
+        _row % "scripts/check_governance_docs.py", set(), arch))))
 
     ok_all = True
     for name, ok in cases:

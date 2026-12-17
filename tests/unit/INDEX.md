@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（207）
+## 文件（208）
 
 ### Python 脚本
 
@@ -44,6 +44,7 @@
 - `test_check_chart_design_parity.py`
 - `test_check_data_copy_chain.py`
 - `test_check_db_schema.py`
+- `test_check_governance_docs.py`
 - `test_check_interaction_binding.py`
 - `test_check_no_goatcounter.py`
 - `test_check_no_hardcoded_endpoint.py`

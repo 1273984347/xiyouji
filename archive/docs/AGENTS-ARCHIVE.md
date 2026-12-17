@@ -2663,3 +2663,8 @@
 ```text
 2026-12-17（W1486）T10 清偿：CSS 嵌套 at-rule 解析（@media/@supports 下钻·@keyframes 跳过·行偏移保留）；全站 a11y 零差异；T10 已销
 ```
+以下为 AGENTS.md 版本脚注早期条目（W1487-W1487）段的原文（单行沿革链·W1492 起级联自动滚动迁入·grep 查勿通读）：
+
+```text
+2026-12-17（W1487）依赖安全修复：并入自动修复分支两个 lockfile（agent-web vite 8.4.4 critical 0 / desktop semver 7.8.6）
+```

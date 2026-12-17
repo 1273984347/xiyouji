@@ -1,3 +1,14 @@
+### W1492（2026-12-17）：CI 红根修：治理门禁台账路径判据去磁盘兜底 + 登记改 tracked 路径
+
+> **来源**：W1491 推送后 CI 唯一 FAIL——`verify_delivery` 治理文档契约判台账 W1491 文件清单含 `docs/S4-学术投稿/.git`（ignored 本地目录·CI 克隆无此路径）；本地因磁盘存在检查放行（本地绿 CI 红）。
+> - **根因修（scripts/check_governance_docs.py）**：`ledger_file_list_issues` 去掉 `os.path.isdir` 兜底，只认 git 索引 tracked 路径（archive 迁移形态仍按 basename 放行）；新增自测 T13「未追踪实存路径必红」。原因：父仓登记是公开/CI 契约面，local-only 目录本机存在但 CI 不存在，磁盘兜底必然造成本地通过而 CI 失败。
+> - **登记改正**：台账 W1491 文件清单 `docs/S4-学术投稿/.git` → `docs/agent/relay-runs/W1490-selfheal/applied.json`；W1490 文件清单 `docs/S4-学术投稿/06-文献/PDF/INDEX.md`（仅靠 basename 豁免）→ `docs/agent/relay-runs/W1490-selfheal/report.json`（均 tracked）。
+> - **机器判据固化**：新增 tests/unit/test_check_governance_docs.py 6 例——幽灵必红 / tracked 放行 / **磁盘实存但未 tracked 必红** / archive basename 放行 / 裸基名注记忽略 / 真实台账按真实 tracked+archive 输入零 FAIL。
+> - **载体落仓**：docs/agent/agent-relay-protocol.md §9.3 增父仓登记纪律（S4 本地-only 路径只进本地嵌套仓，不进父仓台账/CHANGELOG/门禁登记）。
+> - **验证**：governance self-test 13/13 + pytest test_check_governance_docs 6 passed + ruff 通过 + 全量门禁与推送 CI 见收官提交验证栏。
+> - **文件**：scripts/check_governance_docs.py、tests/unit/test_check_governance_docs.py、docs/agent/agent-relay-protocol.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1492_spec.json
+> - **状态**：已落地（认领登记 W1492·待提交）。
+
 ### W1491（2026-12-17）：Lv.5-1 落地 02-大纲与规划候选 + S4 本地独立 Git 纳管
 
 > **来源**：用户令「可以，批准并落地 02-大纲与规划这 3 行；恢复推送，CI 7/7 也确认一下；S4 本地目录纳入 Git，不在 GitHub 公开仓库进行公开」。
@@ -241,7 +252,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1491），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1492），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -884,23 +895,6 @@
 > - **本批自伤与根修（chain_sync / batch_closeout）**：收官链 sync 步对本批 rename 的旧名跑 `git add` ⇒ rc=128，而旧实现只打印 rc 不判、随后仍打印 OK（**暂存静默失败**）。根修两层：① `chain_sync` 暂存前剔除工作树已不存在的旧名（`missing_paths`）＋ `git add` 非 0 即 FAIL；② **`batch_closeout` 的 sync 步原把判定复刻了一份**（修了 chain_sync 仍走旧行为）⇒ 改为直接委托 `chain_sync.main` 单源。补 2 例单测（旧名跳过 / rc≠0 必红）。
 
 > - **文件**：tests/unit/test_w0851_j1_name_audit.py、tests/unit/test_w0851_visual_regression_probe.py、tests/e2e/test_w0266_e2e_extended.js、.github/workflows/ci.yml、.github/workflows/README.md、tests/e2e/INDEX.md、tests/unit/INDEX.md、scripts/ENTRY-MAP.md、scripts/output/entry-map.json、docs/agent/pitfalls-topics/css-visual.md、scripts/check_batch_naming.py、scripts/chain_sync.py、scripts/batch_closeout.py、tests/unit/test_chain_sync.py、docs/00-导读/项目说明.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1429_spec.json
-
-
-### W1428（2026-12-07）：批次命名 v2 规范 P0 批
-
-**本批要点**（W1428 批次命名 v2 规范 P0 批）：
-
-> **来源**：用户 2026-12-07 令「本项目是由多 Agent 共同协作的项目，现在首先把文件内关于 W 批次命名的文件进行重新升级优化重命名」。四项形态裁决经用户逐项确认：4 位小写 `w` / docs 批次号前置 / 产物目录即批次（允许平铺两形态）/ archive 永久豁免。
-> - **取证（先量后定）**：`git ls-files` 中含批次号的文件 **2,497 个、793 种形态**——小写 `w` 1,823 个 vs 大写 `W` 650 个；3 位 1,398 个 vs 4 位 1,099 个，实测 `sorted()` 下 `_w997_spec.json` 排在 `_w1002_spec.json` 之后（**字典序 ≠ 号序**）；docs 同目录四种位置并存（`执行前计划-W1040-…` / `W1265-…` / `…报告-W1045.md` / `W761工具链…`）。
-> - **规范落点**：`文档规范` §4.4.1 新增——批次键 `w` + 4 位零填充、按文件族固定位置（docs 首段 / tests `test_w####_` / scripts 根 `w####_` / 产物 `_w####_` 或 `w####/` / 资产 `w####-`）；同时删掉 §4.4 首条重复三遍的句子，并消除与 `项目说明`「文件名关联 W### ID」的互相矛盾（改为指向 §4.4.1）。
-> - **判据脚本**：`scripts/check_batch_naming.py`——默认只查**本批新增/改名**（暂存区 A/R/C + 未跟踪件），`--strict` 判红，`--full` 存量分族审计，`--self-test` 14 例；`archive/**` 永久豁免，`_cascade_files_W####.txt` 等工具产物显式豁免并单列计数（P3 随工具改造收敛）。
-> - **不建基线的理由（对原提案的修正）**：原计划登记 2,497 行冻结基线，实测后改判——基线只会变成维护税，而「增量拦新增 + 全量审计看存量」同样满足只拦新增语义，且存量清单永远反映当下。
-> - **首跑实测**：`--full` 输出 **202 违规 / 7,930 文件**——artifacts 175、docs 19、assets 5、tests 3，其余族 0；工具产物豁免 423 件。该组数字即 P1-P3 的迁移工作量口径（非拍脑袋估计）。
-> - **P0 不挂槽**：本批只报不拦（用户裁决），`verify_delivery` 槽位注册留待 P1 评估——挂槽要同时改槽数、`gates.md`、`AGENTS §4.2` 三方对账，与本批「先立规范」目标不同量级。
-> - **顺带修（预检当场判红的存量债）**：① 台账 W1427 行「CHANGELOG 版段」列仍是 `—（待回填）`（其自身所谓的 42 行回填漏了本行）⇒ 回填为 `W1427`，判据转 OK；② 台账 61 段超体积窗 ⇒ 按 `archive_ledger_rows.py --apply` 迁出 W1368-W1369 两行，正本 59 段。两处均按工具而不是手改。
-> - **未做（明确边界）**：P1-P3 的实际改名本批未动一个存量文件——规范先行的意义就是让后续迁移有判据可依，而不是边改边定规则。
-
-> - **文件**：docs/00-导读/文档规范.md、docs/00-导读/项目说明.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/check_batch_naming.py、tests/unit/test_w1428_batch_naming.py、scripts/output/_w1428_spec.json
 
 
 # 更新日志
