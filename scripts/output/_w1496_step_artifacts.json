@@ -1,0 +1,12 @@
+{
+  "batch": "W1496",
+  "steps": {
+    "entrymap": [
+      "scripts/output/entry-map.json"
+    ],
+    "gate": [
+      "scripts/output/_vermilion_solid_cache.json",
+      "site/rss.xml"
+    ]
+  }
+}

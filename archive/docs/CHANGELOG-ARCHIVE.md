@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1432（2026-12-07）：依赖漏洞处理与推送后自动巡检批
+
+**本批要点**（W1432 依赖漏洞处理与推送后自动巡检批）：
+
+> **来源**：用户 2026-12-07 令「处理 GitHub 提示的依赖漏洞，以后推送完成之后自动处理」。
+> - **修前取证**：GitHub 默认分支面板 32 条（7 moderate / 25 low）；本地实跑 `npm audit`——lighthouse 面 4 moderate、desktop 面 10 moderate（同源于 glob GHSA-c6wh-w8c3-cv3g 链），scripts / agent-web 0，`pip-audit -r` 0。面板数与本地数不一致的原因：Dependabot 异步重算（W1191/W1193 先例）+ 低危计数口径差异。
+> - **修复（零 --force）**：desktop `electron-builder` 26.15.3→26.18.0 + `overrides.glob ^14.0.8`（双形态模块·CJS require 仍可用）；lighthouse `@lhci/cli` 0.16.0→0.16.1 + 同款 glob 覆盖。复审四面**全部 0 条**；`npx lhci --version` / `npx electron-builder --version` / `npm test`（desktop 22 例）均通过。
+> - **自动化**：新增 `scripts/check_dep_vulns.py`（npm ×4 + pip-audit 单入口，high/critical 判红，`--fix` 只改 lockfile）与 `.github/workflows/dependency-audit.yml`（push main 后自动跑：有安全修复面开 draft PR，无修复面登记/追加 issue，每周一兜底）；流水线补第 8 步。
+> - **口径纪律**：告警面板异步重算 ⇒ 清单已修而告警未消时以脚本实跑为准；修复不跨 major，避免为消告警引入行为变更。
+> - **测试面**：`pytest tests/unit/test_w1432_dep_vulns.py + test_w1392_dep_security.py` = 8 passed；`check_action_refs.py` PASS；desktop `npm test` 通过。
+
+> - **文件**：scripts/check_dep_vulns.py、tests/unit/test_w1432_dep_vulns.py、.github/workflows/dependency-audit.yml、.github/workflows/README.md、docs/10-方法论沉淀/批次交付流水线.md、xiyouji-desktop/package.json、xiyouji-desktop/package-lock.json、xiyouji-desktop/tests/updater-config.test.mjs、scripts/lighthouse/package.json、scripts/lighthouse/package-lock.json、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1432_spec.json
+
 ### W1431（2026-12-07）：批次命名 v2 P3 迁移批
 
 **本批要点**（W1431 批次命名 v2 P3 迁移批）：

@@ -1,3 +1,13 @@
+### W1496（2026-12-18）：Backlog 对账（W1476-W1495 WARN 区间）+ 锚点漂移诊断预扫 + T1 市井首选建议
+
+> **来源**：用户 2026-12-18 令「先跑对账，把 WARN 超过 25 批的批列出来；接着做锚点漂移的诊断；T1 先做哪个场景，先别急着扩面」。
+> - **Backlog 对账（W1021 触发器 44 批点名）**：上轮 W1451；**W1476–W1495 共 20 批处于 ≥25 批 WARN 区**（开工 gap=44，本批 gap=45，距 50 批硬拦仅 5 批）。按 git 与测试实况：① 未决待办=0；② **W1473 台账滞留行**（状态进行中/hash 空）经 `ledger_backfill --from-git` 回填 `255f05cbf`/已收官（共 3 笔）；窗口 60 行除本批外全部已收官；③ N1–N5 计数全一致（板块 100/215/210/44/19/44·90 段·84 槽·435 坑·Prompt 632/90/91）；④ §二 陈旧 2 处订正：A3 已完成（W1473/T2 销）标无待办；A5 42→44 篇。HANDOVER 写入对账注记含 token「Backlog 对账已执行」；W1496 台账状态列同步 token。
+> - **锚点漂移诊断预扫（只诊断·未实施）**：协议 §十一 + `docs/agent/relay-runs/W1496-anchor-drift/report.json`；允许根 5 根 470 个 md、1148 条 `#fragment` 链接（同文件 1146/跨文件 2），命中 1116，**断锚 32（2.8%）全部在 docs/11-方案报告**；**27 处高置信唯一候选**（slug 缺编号/空格连字符差异等），**5 处人工不猜**（外部评审#七后续行动、工作复盘 11-27#附录-b、T10 三项开放项、T137#附录、T26#附录-c）。假阳性/风险清单与「一类一入」审批建议见 §11.3/§11.4；本批未改 selfheal_loop，无候选 patch。
+> - **T1 场景建议（显式推荐·不扩面）**：**首选「市井」**（《明代市井百态对照专题》15.8KB/7 H2/引文 12/互链仅 1，四题中最薄且与商业经济/社会风俗/服饰交叉最多；只提质现有文档、不新增专题）；版本演变补遗（平话层 7.7KB）次之但外证要求高；科举（55KB）/海禁（20KB）/卫所（23KB）已较完整排后。已写入 TODOS T1/T12（锚点漂移待批）与 HANDOVER §二。
+> - **验证**：`check_backlog_review.py` 对账后应回「未触发」；preflight N1–N5 一致；全量门禁见收官提交验证栏。
+> - **文件**：HANDOVER.md、docs/agent/agent-relay-protocol.md、docs/agent/relay-runs/W1496-anchor-drift/report.json、TODOS.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、scripts/output/_w1496_spec.json、scripts/output/_w1496_cascade_files.txt
+> - **状态**：已落地（认领登记 W1496·待提交）。
+
 ### W1495（2026-12-17）：Lv.5-2 D2 双轨落地：自动定轨 + 混轨拒绝 + B 轨二次确认
 
 > **来源**：用户 2026-12-17 拍板「三条都同意，按推荐写进 selfheal_loop.py 补测」——D2 双轨细则（协议 §10.7）从说明稿转为已落地。
@@ -286,7 +296,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1495），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1496），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -870,20 +880,6 @@
 > - **测试面**：`pytest tests/unit/test_w1432_dep_vulns.py` 6 passed（新增 hashed 清单覆盖用例）；`check_dep_vulns.py --self-test` 6/6。
 
 > - **文件**：docs/11-方案报告/工作复盘与优化分析报告/工作复盘与优化分析报告-2026-12-08.md、scripts/requirements-hashed.txt、scripts/check_dep_vulns.py、tests/unit/test_w1432_dep_vulns.py、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1433_spec.json
-
-
-### W1432（2026-12-07）：依赖漏洞处理与推送后自动巡检批
-
-**本批要点**（W1432 依赖漏洞处理与推送后自动巡检批）：
-
-> **来源**：用户 2026-12-07 令「处理 GitHub 提示的依赖漏洞，以后推送完成之后自动处理」。
-> - **修前取证**：GitHub 默认分支面板 32 条（7 moderate / 25 low）；本地实跑 `npm audit`——lighthouse 面 4 moderate、desktop 面 10 moderate（同源于 glob GHSA-c6wh-w8c3-cv3g 链），scripts / agent-web 0，`pip-audit -r` 0。面板数与本地数不一致的原因：Dependabot 异步重算（W1191/W1193 先例）+ 低危计数口径差异。
-> - **修复（零 --force）**：desktop `electron-builder` 26.15.3→26.18.0 + `overrides.glob ^14.0.8`（双形态模块·CJS require 仍可用）；lighthouse `@lhci/cli` 0.16.0→0.16.1 + 同款 glob 覆盖。复审四面**全部 0 条**；`npx lhci --version` / `npx electron-builder --version` / `npm test`（desktop 22 例）均通过。
-> - **自动化**：新增 `scripts/check_dep_vulns.py`（npm ×4 + pip-audit 单入口，high/critical 判红，`--fix` 只改 lockfile）与 `.github/workflows/dependency-audit.yml`（push main 后自动跑：有安全修复面开 draft PR，无修复面登记/追加 issue，每周一兜底）；流水线补第 8 步。
-> - **口径纪律**：告警面板异步重算 ⇒ 清单已修而告警未消时以脚本实跑为准；修复不跨 major，避免为消告警引入行为变更。
-> - **测试面**：`pytest tests/unit/test_w1432_dep_vulns.py + test_w1392_dep_security.py` = 8 passed；`check_action_refs.py` PASS；desktop `npm test` 通过。
-
-> - **文件**：scripts/check_dep_vulns.py、tests/unit/test_w1432_dep_vulns.py、.github/workflows/dependency-audit.yml、.github/workflows/README.md、docs/10-方法论沉淀/批次交付流水线.md、xiyouji-desktop/package.json、xiyouji-desktop/package-lock.json、xiyouji-desktop/tests/updater-config.test.mjs、scripts/lighthouse/package.json、scripts/lighthouse/package-lock.json、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1432_spec.json
 
 
 # 更新日志
