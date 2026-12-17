@@ -196,3 +196,148 @@ def test_policy_check_flags_forbidden_target(repo_and_out):
 def test_self_test_green(capsys):
     assert sh.self_test() == 0
     assert "0 FAIL" in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------------------
+# W1494 Lv.5-2 最小包：治理黑名单 / manifest 多候选 / 回滚 / 停线指标
+# ---------------------------------------------------------------------------
+
+def test_governance_blacklist_forbidden_and_scan_skips(repo_and_out):
+    repo = repo_and_out
+    for rel in ("docs/agent/AGENTS.md", "docs/agent/RULES.md", "docs/agent/gates.md",
+                "docs/agent/MAINTAINING.md", "docs/agent/agent-relay-protocol.md",
+                "docs/agent/INDEX.md", "docs/agent/README.md", "docs/agent/pitfalls.md",
+                "docs/agent/pitfalls-topics/css.md", "docs/agent/relay-runs/x/report.json"):
+        assert sh.path_forbidden(rel), rel
+        assert sh.is_governance_path(rel), rel
+    assert not sh.path_forbidden("docs/agent/notes.md")
+    # 治理文件中的断链即便在允许根内也不进入扫描候选
+    (repo / "docs" / "agent" / "RULES.md").write_text("- [坏](不存在.md)\n", encoding="utf-8")
+    (repo / "docs" / "agent" / "notes.md").write_text("- [好](r.md)\n", encoding="utf-8")
+    (repo / "docs" / "11-方案报告" / "r.md").write_text("# r\n", encoding="utf-8")
+    found = sh.scan_broken(str(repo), "docs/agent")
+    assert [b["file"] for b in found] == ["docs/agent/notes.md"]
+
+
+def test_policy_check_rejects_governance_diag(repo_and_out):
+    repo = repo_and_out
+    diags = [{"file": "docs/agent/RULES.md", "line": 1, "old_target": "x.md",
+              "new_target": "x.md", "resolved_candidate": "docs/11-方案报告/r.md"}]
+    errs = sh._policy_check(str(repo), "docs/agent", diags)
+    assert errs and "治理本体" in errs[0]
+
+
+def test_manifest_multi_scope_apply_and_tamper(repo_and_out, capsys):
+    repo = repo_and_out
+    meth = repo / "docs" / "10-方法论沉淀"
+    meth.mkdir(parents=True)
+    (repo / "docs" / "11-方案报告" / "目标二.md").write_text("# 二\n", encoding="utf-8")
+    (meth / "note.md").write_text("- [二](目标二.md)\n", encoding="utf-8")
+    rd = _run_dir(repo)
+    rc = sh.main(["run", "--scope", "docs/S4-学术投稿/06-文献", "--scope", "docs/10-方法论沉淀",
+                  "--run", str(rd), "--root", str(repo)])
+    assert rc == 0
+    capsys.readouterr()
+    manifest = json.loads((rd / "manifest.json").read_text(encoding="utf-8"))
+    report = json.loads((rd / "report.json").read_text(encoding="utf-8"))
+    assert manifest["scopes"] == ["docs/S4-学术投稿/06-文献", "docs/10-方法论沉淀"]
+    assert [f["file"] for f in manifest["files"]] == [
+        "docs/10-方法论沉淀/note.md", "docs/S4-学术投稿/06-文献/PDF/INDEX.md"]
+    assert all(f["sha256_before"] and f["sha256_after"] for f in manifest["files"])
+    assert report["manifest_sha256"] == _sha(rd / "manifest.json")
+    assert sh.main(["approve", "--run", str(rd), "--note", "批准多文件"]) == 0
+    # manifest 被篡改 → apply 拒绝且不改源文件
+    before_note = _sha(meth / "note.md")
+    original = (rd / "manifest.json").read_bytes()
+    (rd / "manifest.json").write_bytes(original + b" ")
+    assert sh.main(["apply", "--run", str(rd), "--root", str(repo)]) == 1
+    assert _sha(meth / "note.md") == before_note
+    (rd / "manifest.json").write_bytes(original)
+    # 恢复后 apply 成功，两文件均修复
+    assert sh.main(["apply", "--run", str(rd), "--root", str(repo)]) == 0
+    assert sh.scan_broken(str(repo), "docs/S4-学术投稿/06-文献") == []
+    assert sh.scan_broken(str(repo), "docs/10-方法论沉淀") == []
+    applied = json.loads((rd / "applied.json").read_text(encoding="utf-8"))
+    assert len(applied["files"]) == 2
+    assert applied["manifest_sha256"] == report["manifest_sha256"]
+
+
+def test_apply_rejects_drifted_source(repo_and_out, capsys):
+    repo = repo_and_out
+    rd = _run_dir(repo)
+    assert sh.main(["run", "--scope", "docs/S4-学术投稿/06-文献", "--run", str(rd),
+                    "--root", str(repo)]) == 0
+    assert sh.main(["approve", "--run", str(rd), "--note", "ok"]) == 0
+    src = repo / "docs" / "S4-学术投稿" / "06-文献" / "PDF" / "INDEX.md"
+    src.write_text(src.read_text(encoding="utf-8") + "\n手工改动\n", encoding="utf-8")
+    before = _sha(src)
+    capsys.readouterr()
+    assert sh.main(["apply", "--run", str(rd), "--root", str(repo)]) == 1
+    assert "漂移" in capsys.readouterr().out and _sha(src) == before
+
+
+def test_revert_restores_bytes_and_logs(repo_and_out, capsys):
+    repo = repo_and_out
+    rd = _run_dir(repo)
+    src = repo / "docs" / "S4-学术投稿" / "06-文献" / "PDF" / "INDEX.md"
+    original = src.read_bytes()
+    assert sh.main(["run", "--scope", "docs/S4-学术投稿/06-文献", "--run", str(rd),
+                    "--root", str(repo)]) == 0
+    assert sh.main(["approve", "--run", str(rd), "--note", "ok"]) == 0
+    assert sh.main(["apply", "--run", str(rd), "--root", str(repo)]) == 0
+    assert src.read_bytes() != original
+    capsys.readouterr()
+    assert sh.main(["revert", "--run", str(rd), "--note", "门禁红回滚", "--root", str(repo)]) == 0
+    assert src.read_bytes() == original
+    reverted = json.loads((rd / "reverted.json").read_text(encoding="utf-8"))
+    assert reverted["reason"] == "门禁红回滚"
+    assert "回滚" in capsys.readouterr().out
+    # 二次回滚拒绝（已回滚）
+    assert sh.main(["revert", "--run", str(rd), "--note", "再滚", "--root", str(repo)]) == 1
+
+
+def test_revert_rejects_drifted_file(repo_and_out, capsys):
+    repo = repo_and_out
+    rd = _run_dir(repo)
+    assert sh.main(["run", "--scope", "docs/S4-学术投稿/06-文献", "--run", str(rd),
+                    "--root", str(repo)]) == 0
+    assert sh.main(["approve", "--run", str(rd), "--note", "ok"]) == 0
+    assert sh.main(["apply", "--run", str(rd), "--root", str(repo)]) == 0
+    src = repo / "docs" / "S4-学术投稿" / "06-文献" / "PDF" / "INDEX.md"
+    src.write_text(src.read_text(encoding="utf-8") + "\n又改了\n", encoding="utf-8")
+    capsys.readouterr()
+    assert sh.main(["revert", "--run", str(rd), "--note", "回滚", "--root", str(repo)]) == 1
+    assert "漂移" in capsys.readouterr().out
+
+
+def test_stopline_triggers_after_two_reverts_in_window(repo_and_out, capsys):
+    repo = repo_and_out
+    relay = repo / "docs" / "agent" / "relay-runs"
+    for i in range(2):
+        rd = relay / ("old-%d" % i)
+        rd.mkdir(parents=True, exist_ok=True)
+        (rd / "report.json").write_text(json.dumps({
+            "scenario": sh.SCENARIO, "observed_at": "2026-12-17T0%d:00:00+08:00" % (i + 1),
+        }), encoding="utf-8")
+        (rd / "reverted.json").write_text(json.dumps({"reason": "误报"}), encoding="utf-8")
+    assert sh.stopline_active(str(repo)) is True
+    assert sh.main(["stats", "--root", str(repo)]) == 0
+    out = capsys.readouterr().out
+    assert "reverted=2" in out and "stopline=active" in out
+    # 停线激活时 run 拒绝新候选
+    assert sh.main(["run", "--scope", "docs/S4-学术投稿/06-文献", "--run", str(_run_dir(repo)),
+                    "--root", str(repo)]) == 1
+    assert "停线激活" in capsys.readouterr().out
+
+
+def test_stopline_clear_with_single_revert(repo_and_out, capsys):
+    repo = repo_and_out
+    rd = repo / "docs" / "agent" / "relay-runs" / "old-0"
+    rd.mkdir(parents=True, exist_ok=True)
+    (rd / "report.json").write_text(json.dumps({
+        "scenario": sh.SCENARIO, "observed_at": "2026-12-17T01:00:00+08:00",
+    }), encoding="utf-8")
+    (rd / "reverted.json").write_text(json.dumps({"reason": "误报"}), encoding="utf-8")
+    assert sh.stopline_active(str(repo)) is False
+    assert sh.main(["stats", "--root", str(repo)]) == 0
+    assert "stopline=clear" in capsys.readouterr().out

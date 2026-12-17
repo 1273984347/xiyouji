@@ -4,7 +4,7 @@
 > 范围=git 跟踪态顶层 `*.py|*.js|*.mjs`（子目录与 gitignore 本地件不在内）；用途=模块 docstring 首行。
 > 场景化路由（要做什么→用哪个）见 [../README.md](../README.md) 场景速查表。
 
-生成时间：2026-12-17 18:52
+生成时间：2026-12-17 23:04
 
 共 **258** 件（门禁与校验 120 · 批次与登记 12 · 统计与对账 3 · 生成与索引 11 · 运维与临时区 1 · 工具 104 · 一次性（下划线前缀） 7）
 
@@ -267,7 +267,7 @@
 | `scan_targets.py` | W941 · UI 图标位 emoji 基准扫描器（机检判据·独立于替换逻辑） |
 | `sec002_negative_probe.py` | SEC-002 精确化判据的负样本自证（W1062 立·W1063 收紧修订）。 |
 | `security_scan.py` | W268 E8 安全深化·本地安全扫描工具 |
-| `selfheal_loop.py` | selfheal_loop.py — Lv.5-1 非生产窄场景自修正回路（候选 patch + 人工审批缝隙）。 |
+| `selfheal_loop.py` | selfheal_loop.py — Lv.5-2 受控扩面最小包（相对链接窄场景 + 最小权限 + manifest 审批 + 回滚 + 指标 |
 | `slice_screenshots.py` | Slice full-page screenshots into fixed-height chunks for pixel-level rev |
 | `source_collate.py` | source_collate.py — 原文考据三方对拍器（S-23·W699）。 |
 | `spot_check_nlp.py` | spot-check character_nlp.py 输出数据。 |

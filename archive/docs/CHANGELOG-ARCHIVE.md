@@ -25,6 +25,20 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1430（2026-12-07）：批次命名 v2 P2 迁移批
+
+**本批要点**（W1430 批次命名 v2 P2 迁移批）：
+
+> **来源**：W1428 裁决的分批迁移 P2（docs / assets / site），用户 2026-12-07 批准 24 条映射。
+> - **迁移面（24 件）**：docs 19（执行前计划 W1040/1042/1043/1045/1046/1047/1049/1051/1069、W761、W1264/W1265/W1266×2/W1273/W1274、W1137、W728、W1045 报告）＋ assets 4（RECEIPT + 三张 plate 预览）＋ site 1（hero 预览）。统一 `w####-` 前缀、全小写，文件名内的日期移入文档头部（逐件复核头部确有日期）。
+> - **引用面**：`docs/INDEX.md`、`docs/11-方案报告/README.md`、`docs/superpowers/plans/INDEX.md` 与三处生成索引；`lint_links` 实测 25,306 链接 0 broken。
+> - **刻意不改**：`CHANGELOG.md` 历史段、`archive/**`、历史批 `scripts/output/_w*_spec.json` 与 `_cascade_files_W*.txt`（时点快照；三条清单曾被抓到改动后已 `git checkout` 还原）。
+> - **判据复核**：`check_batch_naming.py --full` 的 docs 19→0、assets 5→0（site 1 计入 assets），全仓 199→175（余量全在 P3 产物层）。
+> - **门禁面**：第 48 门禁把 9 个改名后的计划件判为「新增·全项符合」；第 6 门禁 0 broken。
+> - **本批自伤与根修（release_prep）**：spec 预检把 W728 判「未登记」——`load_registry` 只读两本归档正册，拆册（`CHANGELOG-ARCHIVE-tier2-W673-W813.md` 等）不在读取面，与 W1145 第 31 槽 C4 的归档分册缺陷同型。根修＝归档路径改 glob `CHANGELOG-ARCHIVE*.md`，补 1 例分册登记单测。
+
+> - **文件**：docs/INDEX.md、docs/11-方案报告/README.md、docs/superpowers/plans/INDEX.md、scripts/check_batch_naming.py、scripts/release_prep.py、tests/unit/test_release_prep.py、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1430_spec.json
+
 ### W1429（2026-12-07）：批次命名 v2 P1 迁移批
 
 **本批要点**（W1429 批次命名 v2 P1 迁移批）：

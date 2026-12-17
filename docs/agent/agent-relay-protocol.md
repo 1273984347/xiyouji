@@ -177,7 +177,7 @@ Governor 命令：`approve`（审批 promotion）/`govern`（仲裁升级）/`li
 - 不改正文/数据/门禁语义/豁免规则；不自动部署；不调模型；不做多场景通用自演化（转 Lv.5-2 设计，见 §十）。
 - **扩面冻结（用户 2026-12-17 令·W1493）**：`ALLOWED_ROOTS` 冻结于现有 5 条（`docs/11-方案报告`、`docs/agent`、`docs/10-方法论沉淀`、`docs/S4-学术投稿/06-文献`、`docs/S4-学术投稿/02-大纲与规划`），不再新增允许根；`05-投稿` 等 32 条多候选/缺失目标断链保持人工处置、不纳入自修正。冻结由 `tests/unit/test_selfheal_loop.py::test_allowed_roots_frozen` 守卫：新增根必须改测试并走 Governor 审批。
 
-## 十、Lv.5-2 设计草案（受控扩面闭环 · W1493 起草 · 待 Governor 拍板·未实施）
+## 十、Lv.5-2 受控扩面闭环（W1493 起草 → W1494 最小包已实施·D2 细则待拍板）
 
 ### 10.1 背景与定位
 
@@ -199,12 +199,39 @@ Governor 命令：`approve`（审批 promotion）/`govern`（仲裁升级）/`li
 3. **机器判据**：policy 黑白名单单测（黑名单路径必拒）；manifest sha 篡改拒绝；回滚路径测试；允许根冻结守卫（已有）。
 4. **观察指标与停线**：记录 候选提出/批准/拒绝数、误报率、门禁回归次数；同一类 10 次候选出现 ≥2 次误报 ⇒ 自动停该诊断类并升级 Governor；任何治理文件命中黑名单 ⇒ 立即停线。
 
-### 10.4 待 Governor 拍板清单（3 项·逐项一句话即可）
+### 10.4 拍板记录（3 项）
 
-1. **D1** 公开站页面/正文永久排除——推荐：同意（§10.2 表）。
-2. **D3/A 轨边界** 允许根 `docs/agent` 收缩为黑名单排除治理文档——推荐：同意（防自修正改协议/门禁本体）。
-3. **实施节奏** Lv.5-2 首包只做治理硬化（最小权限 + manifest + 回滚 + 观察指标），不新增诊断场景——推荐：同意；新场景留待首包观测零误报后再议。
+1. **D1 公开站页面/正文永久排除**——用户 2026-12-17 已同意（✅）。
+2. **D3/A 轨边界 允许根 `docs/agent` 黑名单排除治理文档**——用户 2026-12-17 已同意（✅）。
+3. **实施节奏 首包只做治理硬化（最小权限 + manifest + 回滚 + 观察指标），不新增诊断场景**——用户 2026-12-17 令「先改最小包」（✅ 已按此实施，见 §10.6）。
+4. **D2 双轨落地**——细则见 §10.7，待用户拍板（⏳）。
 
 ### 10.5 非目标（Lv.5-2 边界）
 
 - 不改正文/数据/门禁语义/豁免规则；不接模型；不自动推送/部署；不纳 `05-投稿` 多候选/缺目标断链；不做跨仓库通用自演化。
+
+### 10.6 W1494 最小包实施记录（已落地）
+
+| 项 | 实施 |
+|---|---|
+| 最小权限黑名单 | `AGENT_FORBIDDEN_FILES`(`AGENTS.md`/`RULES.md`/`gates.md`/`MAINTAINING.md`/`agent-relay-protocol.md`/`INDEX.md`/`README.md`) + `pitfalls*` + `relay-runs/**`：`is_governance_path()` 统一拒绝，扫描阶段跳过、`_policy_check` 命中即报错 |
+| manifest 多候选 | `run` 支持多个 `--scope`；`manifest.json`（`selfheal-manifest.v1`）逐文件记 `sha256_before`/`sha256_after`/`edits` 与 `patch_sha256`；`report.json` 记 `manifest_sha256` |
+| 双 sha 审批/应用 | `verify.json`/`approve.json`/`apply` 全链校验 patch+manifest 双 sha；`apply` 前逐文件 before 未漂移，落盘后逐文件 after 不符即自动反打回滚并失败 |
+| 回滚 | `revert --run --note`：校验 current==after → 反打 patch → 校验恢复==before → 写 `reverted.json`；二次/漂移拒绝 |
+| 停线指标 | `stats` 汇总 candidates/applied/reverted/stopline；同一场景最近 10 个候选回滚（误报）≥2 ⇒ `stopline_active` 阻断新 `run`（Governor 复核后处置）；`--self-test` 5/5、`test_selfheal_loop` 19 passed |
+| 边界 | D2 未拍板前不强制分轨；跨 A/B 多 scope 技术上可跑，但审批与落地仍由 Governor 按 §10.7 分轨处理 |
+
+### 10.7 D2 双轨落地细则（说明稿·待拍板）
+
+**分轨判定（不由人挑）**：按路径自动定轨——被父仓 `.gitignore` 忽略（`git check-ignore` 命中）的允许根（当前只有 `docs/S4-学术投稿/*`）走 **B 轨 local-only**；其余 tracked 允许根（`docs/11-方案报告`、`docs/10-方法论沉淀`、`docs/agent` 黑名单外内容文档）走 **A 轨 tracked**。**建议一次 run 不混轨**（A/B 分 run），因为两者审批后的落地动作不同（A 需批门禁+提交推送，B 只本地提交），混轨会让「这个 patch 到底该不该 push」产生歧义。
+
+| 段 | A 轨（tracked 文档） | B 轨（local-only S4） |
+|---|---|---|
+| 观察/候选/verify | `run` 只写 run 目录（入库留痕）；manifest 记 tracked 文件 sha | 同 A；manifest 记本地 S4 文件 sha（父仓无 diff） |
+| 审批 | Governor `approve --note`（双 sha 绑定） | 同 A（Governor 必须知情：CI 无法验证 B 轨文件） |
+| 落盘 | `apply` 改工作区文件 | `apply` 改本地 S4 文件 |
+| 门禁/提交 | 必跑 `verify_delivery.py` 全量 → `safe_commit` → push → CI 7/7；run 目录审计产物与改动同批入库 | 不需要也不产生父仓代码 diff；本地 S4 独立仓（无 remote）提交该改动；父仓只提交 run 目录审计产物 |
+| 失败/门禁红 | `revert --note` 回滚文件并写 `reverted.json`（计停线），按批提交回滚 | `revert --note` 恢复本地文件 + 本地仓反向提交 |
+| 审计与信任边界 | CI 可见、可复核、可自动部署 | 仅本地审批+本地仓记录；永不 push、不进 Pages、不写 S4 路径进父仓台账（W1492 教训） |
+
+- **未决点（请一并拍板）**：①是否同意「一次 run 不混轨 + track 由 `git check-ignore` 自动判定并在 report 标注」；②B 轨落地时是否要求二次确认（`apply --track=b` 或 run 目录预登记 `track: "B"`）以防 Governor 误当 A 轨 push；③A 轨门禁红的 `revert` 是手工命令（本包形态）还是由批脚本自动调用（后续小包）。

@@ -1,3 +1,15 @@
+### W1494（2026-12-17）：Lv.5-2 最小包实施：治理黑名单 + manifest 双 sha 审批 + revert 回滚 + 停线指标
+
+> **来源**：用户 2026-12-17 拍板 D1 同意、D3 同意，「先改最小包」；并追问 D2 双轨如何落地（细则写入 §10.7 待拍板）。
+> - **最小权限黑名单（D3）**：`scripts/selfheal_loop.py` 增 `is_governance_path()`/`AGENT_FORBIDDEN_FILES`/`AGENT_FORBIDDEN_PREFIXES`——`docs/agent` 内 AGENTS/RULES/gates/MAINTAINING/本协议/INDEX/README/pitfalls*/relay-runs 全部禁改，扫描阶段跳过、`_policy_check` 命中即 FAIL。
+> - **manifest 多候选一次审批**：`run` 支持多个 `--scope`；`manifest.json` 逐文件登记 `sha256_before`/`sha256_after` 与逐处 edit；`report/verify/approve/apply` 全链校验 patch+manifest 双 sha；`apply` 前验 before 未漂移、落盘后验 after 不符自动反打回滚并失败。
+> - **回滚与停线指标**：新增 `revert --run --note`（校验 after→反打→校验 before→写 `reverted.json`；二次/漂移拒绝）；新增 `stats` 统计候选/应用/回滚/停线（同场景最近 10 候选误报回滚≥2 ⇒ `stopline_active` 阻断新 `run`，真实仓当前 `candidates=2 applied=2 reverted=0 stopline=clear`）。
+> - **测试**：`--self-test` 5/5；`test_selfheal_loop` 11→19 passed（黑名单扫描跳过/多 scope manifest/篡改拒绝/源漂移拒绝/revert 恢复字节与二次拒绝/停线触发与 clear）；ruff 与复杂度阈值通过。
+> - **D2 双轨细则（§10.7·待拍板）**：按 `git check-ignore` 自动定轨（tracked 允许根=A 轨走批门禁+CI；S4 local-only=B 轨本地独立仓、永不 push）；建议一次 run 不混轨；列 3 项未决点请 Governor 拍板。
+> - **验证**：pytest test_selfheal_loop 19 passed + self-test 5/5 + ruff 通过 + stats 实跑 + 全量门禁见收官提交验证栏。
+> - **文件**：scripts/selfheal_loop.py、tests/unit/test_selfheal_loop.py、docs/agent/agent-relay-protocol.md、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、scripts/output/_w1494_spec.json、README.md
+> - **状态**：已落地（认领登记 W1494·待提交）；D2 待拍板后另批。
+
 ### W1493（2026-12-17）：停 Lv.5-1 扩面 + Lv.5-2 受控扩面设计草案 + T8 清偿
 
 > **来源**：用户令「先按你说的，把 Lv.5-1 扩面停掉，转入 Lv.5-2 设计；T8 也一起顺带处理掉」。
@@ -262,7 +274,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1493），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1494），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -874,21 +886,6 @@
 > - **测试面**：`pytest tests/unit -q` = 1942 passed（4 skipped）；第 42 槽覆盖、第 51 槽提交范围均绿。
 
 > - **文件**：scripts/batch_cascade.py、scripts/chain_sync.py、scripts/utils/gate_common.py、scripts/check_icon_fields.py、scripts/j1_name_audit.py、scripts/scan_targets.py、scripts/stats.py、scripts/patch_ratio.py、scripts/check_vermilion_solid.js、scripts/check_review_trigger.py、scripts/README.md、docs/00-导读/文档规范.md、docs/agent/gates.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1431_spec.json
-
-
-### W1430（2026-12-07）：批次命名 v2 P2 迁移批
-
-**本批要点**（W1430 批次命名 v2 P2 迁移批）：
-
-> **来源**：W1428 裁决的分批迁移 P2（docs / assets / site），用户 2026-12-07 批准 24 条映射。
-> - **迁移面（24 件）**：docs 19（执行前计划 W1040/1042/1043/1045/1046/1047/1049/1051/1069、W761、W1264/W1265/W1266×2/W1273/W1274、W1137、W728、W1045 报告）＋ assets 4（RECEIPT + 三张 plate 预览）＋ site 1（hero 预览）。统一 `w####-` 前缀、全小写，文件名内的日期移入文档头部（逐件复核头部确有日期）。
-> - **引用面**：`docs/INDEX.md`、`docs/11-方案报告/README.md`、`docs/superpowers/plans/INDEX.md` 与三处生成索引；`lint_links` 实测 25,306 链接 0 broken。
-> - **刻意不改**：`CHANGELOG.md` 历史段、`archive/**`、历史批 `scripts/output/_w*_spec.json` 与 `_cascade_files_W*.txt`（时点快照；三条清单曾被抓到改动后已 `git checkout` 还原）。
-> - **判据复核**：`check_batch_naming.py --full` 的 docs 19→0、assets 5→0（site 1 计入 assets），全仓 199→175（余量全在 P3 产物层）。
-> - **门禁面**：第 48 门禁把 9 个改名后的计划件判为「新增·全项符合」；第 6 门禁 0 broken。
-> - **本批自伤与根修（release_prep）**：spec 预检把 W728 判「未登记」——`load_registry` 只读两本归档正册，拆册（`CHANGELOG-ARCHIVE-tier2-W673-W813.md` 等）不在读取面，与 W1145 第 31 槽 C4 的归档分册缺陷同型。根修＝归档路径改 glob `CHANGELOG-ARCHIVE*.md`，补 1 例分册登记单测。
-
-> - **文件**：docs/INDEX.md、docs/11-方案报告/README.md、docs/superpowers/plans/INDEX.md、scripts/check_batch_naming.py、scripts/release_prep.py、tests/unit/test_release_prep.py、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1430_spec.json
 
 
 # 更新日志
