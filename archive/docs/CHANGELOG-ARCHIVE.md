@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1434（2026-12-08）：第 43 槽 CI 红根修批
+
+**本批要点**（W1434 第 43 槽 CI 红根修批）：
+
+> **来源**：CI run `47874781236` 的 Delivery Gate 红 —— `FAIL site/data/character-appearance.html :: PROBE fail:probe-error (regress) page.goto: Timeout 20000ms exceeded`（waitUntil=domcontentloaded，整页重试一次仍失败，整槽 6 FAIL）。
+> - **取证（先证后断）**：本地同页 DCL 0.6s；CDP `Emulation.setCPUThrottlingRate` 实测 **4x → 31.7s / 10x → >60s**（超线性）；CPU 采样（4x·500µs）热点 = `normBox` 40.2% + `coveringShape` 36.6% + `parseColor` 7.8%，全部落在 `site/static/js/label-contrast.js`。
+> - **根因**：该脚本是解析期同步脚本，`apply()` 对每条 `<text>` 重新 `svg.querySelectorAll` 全部图形并逐条 `getComputedStyle + getBBox + getCTM`；该页实测**页级 336 文本 × 909 图形 / 9 个 `<svg>`**（其中 chart-heatmap 单图 253×402 主导），单次 apply ≈ **11.6 万次强制布局读**，慢核 runner 上直接吃掉 20s 导航窗 ⇒ 第 43 槽偶发整槽红（W1367 的「load→domcontentloaded」只是把阈值挪了一次，非根修）。
+> - **修法（判据不变）**：新增 `shapeDescriptors(svg)` 每次 `apply` 按 `<svg>` 采集一次（元素/归一化 bbox/面积/tag/预计算底色），新增 `coveringShapeFrom(descs, textBox)` 承接原判定（面积最小者优先、等面积取先出现、fill/alpha 过滤顺序、椭圆中心、path/polygon 完全包含全部逐条照搬）；`fixText(textEl, descs)` 可复用描述符；public API `coveringShape(svg, textEl, textBox)` 签名与返回值（元素）保持不变。
+> - **验证（全绿）**：① `node scripts/check_chart_values.js --gate` = 228 页 · **0 FAIL** · probe_error 0 页 · 29.0s；② 4x 节流 DCL **31.7s → 1.87s**（10x：>60s → 9.6s；独立复核机 54.7s → ≈2.1s，方向与量级一致）；③ 新旧脚本对拍（route 注入旧文件）character-appearance 336 条 + chart-design 129 条 svg text 的内联 fill/stroke/stroke-width **逐条 0 差异**；④ `node --check` 通过。
+> - **机器判据（铁律 15）**：`tests/unit/test_w1434_label_contrast_cost.py` 5 例钉结构因——图形扫描全文件只允许出现在 `shapeDescriptors` 一处、`coveringShapeFrom` 零布局读、`apply` 必须按 `<svg>` 缓存、导出面 13 键锁定（不测墙钟·抗机器抖动）。
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：site/static/js/label-contrast.js、tests/unit/test_w1434_label_contrast_cost.py、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1434_spec.json
+
 ### W1433（2026-12-08）：复盘与陈旧告警处置批
 
 **本批要点**（W1433 复盘与陈旧告警处置批）：

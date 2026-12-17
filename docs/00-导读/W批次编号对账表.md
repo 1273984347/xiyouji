@@ -177,8 +177,6 @@
 
 
 
-| W1438 | A2b 力导向判据去抖动：sim.tick×20 比较节点坐标（不依赖 rAF/墙钟） | 79e6ae646 | W1438 | **已收官**（79e6ae646·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | tests/e2e/test_site_quality.js | 本会话（W1438） | tests/e2e/test_site_quality.js · TODOS.md · HANDOVER.md · CHANGELOG.md |
-| W1439 | Code scanning 告警清理：4 条 path-injection 根修 + 14 条有据处置 | dd6a43e54 | W1439 | **已收官**（dd6a43e54·git 反填·共 1 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | xiyouji-agent-web/server/engine/tools.ts | 本会话（W1439） | xiyouji-agent-web/server/engine/tools.ts · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1440 | path-injection 守卫收敛：合取守卫改单条件 startsWith + 归一复用同一根（4 条告警复核归零） | ff592809d | W1440 | **已收官**（ff592809d·git 反填·共 3 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | xiyouji-agent-web/server/engine/tools.ts | 本会话（W1440） | xiyouji-agent-web/server/engine/tools.ts · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1441 | 项目口径量化对比报告入库 + 项目说明写入 4 项口径保留（不写零豁免全绿） | 9e167ab9f | W1441 | **已收官**（9e167ab9f·git 反填·共 1 笔·P-43-01·对抗审查已派发） | 本会话（W1441） | — | 本会话（W1441） | docs/11-方案报告/治理与核查/w1441-项目口径量化对比报告.md · docs/00-导读/项目说明.md · docs/00-导读/遗留总账.md |
 | W1442 | P1 安全批 agent-web tools.ts Windows 保护路径 ADS/尾点绕过根修 | da62d64db | W1442 | **已收官**（da62d64db·git 反填·共 1 笔·P-43-01） | 本会话（W1442） | xiyouji-agent-web/server/engine/tools.ts · xiyouji-agent-web/server/engine/tools.test.ts | 本会话（W1442） | xiyouji-agent-web/server/engine/tools.ts · xiyouji-agent-web/server/engine/tools.test.ts · docs/00-导读/遗留总账.md |
@@ -237,3 +235,4 @@
 | W1495 | Lv.5-2 D2 双轨落地：git check-ignore 自动定轨（report/manifest/verify/approve 标注+verify 防篡改）+ 混轨拒绝 + B 轨 apply --track local 二次确认 + 单测 19→23 | 34bec61b3 | W1495 | **已收官**（34bec61b3·git 反填·共 1 笔·P-43-01） | 本会话（W1495） | — | 本会话（W1495） | scripts/selfheal_loop.py · tests/unit/test_selfheal_loop.py · docs/agent/agent-relay-protocol.md |
 | W1496 | Backlog 对账（W1451 后 44 批触发·W1476-W1495 超 25 批 WARN）修复 W1473 滞留行 + 锚点漂移诊断预扫（允许根 32 断锚·27 唯一候选·5 人工）+ T1 场景建议（市井首做） | 49c010124 | W1496 | **已收官**（49c010124·git 反填·共 1 笔·P-43-01·Backlog 对账已执行） | 本会话（W1496） | — | 本会话（W1496） | HANDOVER.md · docs/agent/agent-relay-protocol.md · docs/00-导读/W批次编号对账表.md |
 | W1497 | T12 批准落地：锚点漂移诊断类（同文件 #fragment 高置信唯一）+ 实时候选 32 断锚中处理 27 高置信 + 5 人工留白 | 47b0d94aa | W1497 | **已收官**（47b0d94aa·git 反填·共 1 笔·P-43-01） | 本会话（W1497） | — | 本会话（W1497） | scripts/selfheal_loop.py · tests/unit/test_selfheal_loop.py · docs/agent/agent-relay-protocol.md |
+| W1498 | T1 市井单文档提质：明代市井百态对照专题扩写（新增引文/市井信息层/女性边缘/史料限度 + 专题互链） | —（待回填） | W1498 | **已收官**（hash 待下批反填·认领·未收官） | 本会话（W1498） | — | 本会话（W1498） | docs/04-文化与历史背景/明代市井百态对照专题.md |

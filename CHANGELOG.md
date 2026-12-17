@@ -1,3 +1,13 @@
+### W1498（2026-12-18）：T1 市井单文档提质：引文/史料限度/信息层/女性边缘/互链
+
+> **来源**：用户 2026-12-18 令「T1 先开市井单文档提质小批」。
+> - **单文档提质（不新增专题/不扩面）**：`docs/04-文化与历史背景/明代市井百态对照专题.md` 15.8→22.5KB：新增 4 条精确原文引文（第54/68/88/62回）；新增 §2.5 四家史料互补与盲区表、§3.6 市井信息层（榜文/招子/街谈）、§3.7 市井女性与边缘职业、§六 史料出处/版本与四条限度（笔记非档案/地域偏重/士人视角/时间落差）；§五专题互链 8 处（补商业经济/服饰舆服）；旧六/七节顺延为七/八。
+> - **元信息块补齐**：新增 生成来源：人工撰写 / 生成模型：DeepSeek-V4.1-Flash / 生成日期：2026-12-18（原有核验状态：引文已核验）；`check_frontmatter --file` 通过。
+> - **三检实证**：`check_citations --file` 100%（8 条规范引文 + 2 条归属对白）；`check_glossary --file` PASS（补规范词「玄奘」消除缺词违规）；`check_frontmatter --file` PASS；链接均由 docs 门禁复核。
+> - **验证**：pytest 见全量门禁；docs 门禁与全量门禁见收官提交验证栏。
+> - **文件**：HANDOVER.md、TODOS.md、archive/docs/W批次编号对账表-ARCHIVE.md、docs/00-导读/W批次编号对账表.md、docs/04-文化与历史背景/明代市井百态对照专题.md、scripts/output/_w1498_spec.json、CHANGELOG.md、README.md
+> - **状态**：已落地（认领登记 W1498·待提交）。
+
 ### W1497（2026-12-18）：T12 批准落地：锚点漂移诊断类 + 27 高置信候选处理
 
 > **来源**：用户 2026-12-18 令「T12 批准，先处理 27 处高置信候选」。
@@ -307,7 +317,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1497），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1498），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -863,20 +873,6 @@
 > - **修法**：① 共享单位几何（`SphereGeometry(1,32,32)` / `RingGeometry(1.4,1.6,32)` 各一份，按 `radius` 缩放——顶点数与逐节点建几何等价）；② 材质按阵营共享（`GROUP_COLORS.map` 球体/光环各 5 份）；③ **分片构建**（每批 6 节点，节点/建边/首帧三处 `await nextFrame()` 让出主线程）；④ 选中态先克隆材质再改 `emissive`（否则同阵营节点会一起高亮）。
 > - **预算口径**：**不放宽 900ms**（W557 定档维持），以结构修法换余量；推送后以 Lighthouse 复核为准。
 > - **文件**：site/data/character-relationship-3d.html、tests/unit/test_w1435_rel3d_chunking.py、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1435_spec.json
-
-
-### W1434（2026-12-08）：第 43 槽 CI 红根修批
-
-**本批要点**（W1434 第 43 槽 CI 红根修批）：
-
-> **来源**：CI run `47874781236` 的 Delivery Gate 红 —— `FAIL site/data/character-appearance.html :: PROBE fail:probe-error (regress) page.goto: Timeout 20000ms exceeded`（waitUntil=domcontentloaded，整页重试一次仍失败，整槽 6 FAIL）。
-> - **取证（先证后断）**：本地同页 DCL 0.6s；CDP `Emulation.setCPUThrottlingRate` 实测 **4x → 31.7s / 10x → >60s**（超线性）；CPU 采样（4x·500µs）热点 = `normBox` 40.2% + `coveringShape` 36.6% + `parseColor` 7.8%，全部落在 `site/static/js/label-contrast.js`。
-> - **根因**：该脚本是解析期同步脚本，`apply()` 对每条 `<text>` 重新 `svg.querySelectorAll` 全部图形并逐条 `getComputedStyle + getBBox + getCTM`；该页实测**页级 336 文本 × 909 图形 / 9 个 `<svg>`**（其中 chart-heatmap 单图 253×402 主导），单次 apply ≈ **11.6 万次强制布局读**，慢核 runner 上直接吃掉 20s 导航窗 ⇒ 第 43 槽偶发整槽红（W1367 的「load→domcontentloaded」只是把阈值挪了一次，非根修）。
-> - **修法（判据不变）**：新增 `shapeDescriptors(svg)` 每次 `apply` 按 `<svg>` 采集一次（元素/归一化 bbox/面积/tag/预计算底色），新增 `coveringShapeFrom(descs, textBox)` 承接原判定（面积最小者优先、等面积取先出现、fill/alpha 过滤顺序、椭圆中心、path/polygon 完全包含全部逐条照搬）；`fixText(textEl, descs)` 可复用描述符；public API `coveringShape(svg, textEl, textBox)` 签名与返回值（元素）保持不变。
-> - **验证（全绿）**：① `node scripts/check_chart_values.js --gate` = 228 页 · **0 FAIL** · probe_error 0 页 · 29.0s；② 4x 节流 DCL **31.7s → 1.87s**（10x：>60s → 9.6s；独立复核机 54.7s → ≈2.1s，方向与量级一致）；③ 新旧脚本对拍（route 注入旧文件）character-appearance 336 条 + chart-design 129 条 svg text 的内联 fill/stroke/stroke-width **逐条 0 差异**；④ `node --check` 通过。
-> - **机器判据（铁律 15）**：`tests/unit/test_w1434_label_contrast_cost.py` 5 例钉结构因——图形扫描全文件只允许出现在 `shapeDescriptors` 一处、`coveringShapeFrom` 零布局读、`apply` 必须按 `<svg>` 缓存、导出面 13 键锁定（不测墙钟·抗机器抖动）。
-> - **状态**：已落地（级联+提交后以 gh run list 为准）。
-> - **文件**：site/static/js/label-contrast.js、tests/unit/test_w1434_label_contrast_cost.py、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1434_spec.json
 
 
 # 更新日志
