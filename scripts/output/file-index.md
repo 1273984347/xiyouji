@@ -1,3 +1,48 @@
+## W1497 T12 批准落地：锚点漂移诊断类 + 27 高置信候选处理（2026-12-18）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1497 | 链内产物自动登记（W1448） |
+| archive/docs/（5 件） | W1497 | resume 自动登记（W1450） |
+| docs/（1 件） | W1497 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1497 | W1497 T12 锚点漂移落地：docs/00-导读/W批次编号对账表.md |
+| docs/11-方案报告/（17 件） | W1497 | 锚点漂移修正（27 高置信唯一之一，slug→标题真实锚点） |
+| docs/agent/（12 件） | W1497 | W1497 T12 锚点漂移落地：docs/agent/agent-relay- |
+| scripts/（2 件） | W1497 | W1497 T12 锚点漂移落地：scripts/selfheal_loop.p |
+| scripts/output/（15 件） | W1497 | 本批 spec |
+| site/（2 件） | W1497 | 链内产物自动登记（W1448） |
+| site/data/（3 件） | W1497 | 链内产物自动登记（W1448） |
+| tests/unit/（3 件） | W1497 | W1497 T12 锚点漂移落地：tests/unit/test_selfhea |
+| HANDOVER.md | W1497 | W1497 T12 锚点漂移落地：HANDOVER.md |
+| TODOS.md | W1497 | W1497 T12 锚点漂移落地：TODOS.md |
+| CHANGELOG.md | W1497 | 本批变更记录 |
+| README.md | W1497 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1497 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1497 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1497 | 链内产物自动登记（W1448） |
+| pytest.ini | W1497 | 链内产物自动登记（W1448） |## W1497 T12 批准落地：锚点漂移诊断类 + 27 高置信候选处理（2026-12-18）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1497 | 链内产物自动登记（W1448） |
+| docs/（1 件） | W1497 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1497 | W1497 T12 锚点漂移落地：docs/00-导读/W批次编号对账表.md |
+| docs/11-方案报告/（16 件） | W1497 | 锚点漂移修正（27 高置信唯一之一，slug→标题真实锚点） |
+| docs/agent/（10 件） | W1497 | W1497 T12 锚点漂移落地：docs/agent/agent-relay- |
+| scripts/（2 件） | W1497 | W1497 T12 锚点漂移落地：scripts/selfheal_loop.p |
+| scripts/output/（10 件） | W1497 | 本批 spec |
+| site/（2 件） | W1497 | 链内产物自动登记（W1448） |
+| site/data/（2 件） | W1497 | 链内产物自动登记（W1448） |
+| tests/unit/（3 件） | W1497 | W1497 T12 锚点漂移落地：tests/unit/test_selfhea |
+| HANDOVER.md | W1497 | W1497 T12 锚点漂移落地：HANDOVER.md |
+| TODOS.md | W1497 | W1497 T12 锚点漂移落地：TODOS.md |
+| CHANGELOG.md | W1497 | 本批变更记录 |
+| README.md | W1497 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1497 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1497 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1497 | 链内产物自动登记（W1448） |
+| pytest.ini | W1497 | 链内产物自动登记（W1448） |
+
 ## W1496 Backlog 对账（2026-12-18）
 
 | 文件 | W | 说明 |
@@ -1488,27 +1533,5 @@
 | README.md | W1434 | 级联/索引/统计/探针再产 |
 | STRUCTURE.md | W1434 | 级联/索引/统计/探针再产 |
 | pytest.ini | W1434 | 级联/索引/统计/探针再产 |
-
-## W1433 复盘与陈旧告警处置批（2026-12-08）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| archive/docs/（5 件） | W1433 | 级联/索引/统计/探针再产 |
-| docs/00-导读/（2 件） | W1433 | 复盘与告警处置 |
-| docs/11-方案报告/（4 件） | W1433 | 复盘与告警处置 |
-| scripts/（3 件） | W1433 | 复盘与告警处置 |
-| scripts/output/（16 件） | W1433 | 级联/索引/统计/探针再产 |
-| site/（3 件） | W1433 | 级联/索引/统计/探针再产 |
-| site/data/（2 件） | W1433 | 级联/索引/统计/探针再产 |
-| tests/e2e/（1 件） | W1433 | 级联/索引/统计/探针再产 |
-| tests/unit/（3 件） | W1433 | 复盘与告警处置 |
-| HANDOVER.md | W1433 | 复盘与告警处置 |
-| TODOS.md | W1433 | 复盘与告警处置 |
-| AGENTS.md | W1433 | 级联/索引/统计/探针再产 |
-| CHANGELOG.md | W1433 | 级联/索引/统计/探针再产 |
-| CITATION.cff | W1433 | 级联/索引/统计/探针再产 |
-| README.md | W1433 | 级联/索引/统计/探针再产 |
-| STRUCTURE.md | W1433 | 级联/索引/统计/探针再产 |
-| pytest.ini | W1433 | 级联/索引/统计/探针再产 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

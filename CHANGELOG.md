@@ -1,3 +1,14 @@
+### W1497（2026-12-18）：T12 批准落地：锚点漂移诊断类 + 27 高置信候选处理
+
+> **来源**：用户 2026-12-18 令「T12 批准，先处理 27 处高置信候选」。
+> - **新诊断类落地（一类一入）**：`scripts/selfheal_loop.py` 增 `ANCHOR_SCENARIO=anchor-drift-internal-fragment` 与 `run --scenario anchor-drift`（默认 links 场景语义不变）；`_slug` GitHub 式 heading slug（重复标题 -N）∪ 显式 `<a id/name>`；`scan_anchor_broken`/`diagnose_anchor` 仅高置信唯一（top≥0.75 且 margin≥0.08）出候选，人工不猜；manifest/report/verify/approve 全链 `scenario` 互核；anchor verify 允许已声明 unresolved 集留存（remaining ⊆ declared）。
+> - **真实 run（docs/agent/relay-runs/W1497-anchor-drift/）**：scope `docs/11-方案报告`（A 轨 track=A）；`broken=32 resolved=27 unresolved=5 files=16`；verify PASS `broken_after=5 git_apply_check=true`；Governor approve → apply：27 处锚点修正落入 16 个文档，剩余 5 处人工留白（外部评审 10-17#七后续行动 / 工作复盘 11-27#附录-b / T10 14-三项开放项 / T137#附录 / T26#附录-c）。
+> - **测试**：`--self-test` 6→7/7（+T7 锚点 slug/重复后缀/显式锚）；`test_selfheal_loop` 23→26 passed（锚点扫描跳过合法/显式/代码块；run→verify→approve→apply 修 1 留 1；篡改未声明 unresolved 后 verify 必红）；ruff/复杂度通过。
+> - **文档**：协议 §十一 标题更新为已批落地，§11.4 记批准、实现、真实 run、测试；TODOS 销 T12。
+> - **验证**：pytest test_selfheal_loop 26 passed + self-test 7/7 + 全量门禁见收官提交验证栏。
+> - **文件**：HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、docs/11-方案报告/审查与评审/架构评审报告-2026-10-21.md、docs/11-方案报告/工作复盘与优化分析报告/工作复盘与优化分析报告-2026-10-30.md、docs/11-方案报告/治理与核查/全仓待办计划方案状态核查报告-2026-10-18.md、docs/11-方案报告/计划方案/T10-任务计划执行与经验沉淀报告-2026-10-22.md、docs/11-方案报告/计划方案/T115-任务计划执行与经验沉淀报告-2026-11-19.md、docs/11-方案报告/计划方案/T131-任务计划执行与经验沉淀报告-2026-11-22.md、docs/11-方案报告/计划方案/T135-任务计划执行与经验沉淀报告-2026-11-22.md
+> - **状态**：已落地（认领登记 W1497·待提交）。
+
 ### W1496（2026-12-18）：Backlog 对账（W1476-W1495 WARN 区间）+ 锚点漂移诊断预扫 + T1 市井首选建议
 
 > **来源**：用户 2026-12-18 令「先跑对账，把 WARN 超过 25 批的批列出来；接着做锚点漂移的诊断；T1 先做哪个场景，先别急着扩面」。
@@ -296,7 +307,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1496），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1497），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -866,20 +877,6 @@
 > - **机器判据（铁律 15）**：`tests/unit/test_w1434_label_contrast_cost.py` 5 例钉结构因——图形扫描全文件只允许出现在 `shapeDescriptors` 一处、`coveringShapeFrom` 零布局读、`apply` 必须按 `<svg>` 缓存、导出面 13 键锁定（不测墙钟·抗机器抖动）。
 > - **状态**：已落地（级联+提交后以 gh run list 为准）。
 > - **文件**：site/static/js/label-contrast.js、tests/unit/test_w1434_label_contrast_cost.py、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1434_spec.json
-
-
-### W1433（2026-12-08）：复盘与陈旧告警处置批
-
-**本批要点**（W1433 复盘与陈旧告警处置批）：
-
-> **来源**：用户 2026-12-08 令「排查 GitHub 面板剩余告警的原因」。本批同时认领**复盘批**角色（复盘区间 W1391–W1433·T1/T2/T3 三阈值触发后按 W1164 开批）。
-> - **复盘报告**：`docs/11-方案报告/工作复盘与优化分析报告/工作复盘与优化分析报告-2026-12-08.md`——三条主线（命名 v2 / 依赖治理 / 门禁稳定性）+ 五类结构性教训（双实现、读取面缺口、审计面缺口、外部异步状态、声明≠落地）。
-> - **告警取证（面板 + API + SBOM 三源一致）**：30 条 open 告警**全部**是 `filelock 4.2.10`（manifest 全为 `scripts/requirements-hashed.txt`，25 low + 5 medium）；告警 `created_at`/`updated_at` 均停在 2026-12-06；而仓库与 origin/main 实钉均为 **4.3.3**（W1420 修复），GitHub SBOM 却同时含 4.3.3 与 4.2.10 两节点 ⇒ 判为**依赖图陈旧快照**，非当前依赖树真实漏洞。
-> - **处置**：① `requirements-hashed.txt` 头部加复核注释，触发依赖图重新解析；② `check_dep_vulns.py` 的 Python 面从「只扫 requirements.txt」扩到**两本清单都扫**（本批补的真实审计缺口）；③ 复核 `pip-audit -r` 两清单 0 漏洞、五面巡检 0 条。
-> - **面板处置（本批追加）**：强制重解析后 SBOM 仍保留 `filelock@4.2.10` 幻影节点（依赖图未回收旧版本），经用户裁决对 30 条批量 dismiss（`dismissed_reason=inaccurate`，注释附「实钉 4.3.3 + 本地审计 0」证据）；API 复核 **open 告警 = 0**。
-> - **测试面**：`pytest tests/unit/test_w1432_dep_vulns.py` 6 passed（新增 hashed 清单覆盖用例）；`check_dep_vulns.py --self-test` 6/6。
-
-> - **文件**：docs/11-方案报告/工作复盘与优化分析报告/工作复盘与优化分析报告-2026-12-08.md、scripts/requirements-hashed.txt、scripts/check_dep_vulns.py、tests/unit/test_w1432_dep_vulns.py、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1433_spec.json
 
 
 # 更新日志

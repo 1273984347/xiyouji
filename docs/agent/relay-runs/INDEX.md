@@ -6,7 +6,7 @@
 > 本文件逐条列出 `docs/agent/relay-runs/` 的直属文件与子目录，供检索与盘点使用（自动生成·勿手改）。
 > 目录导读与维护约定见同目录 `README.md`；全仓目录用途见根目录 `STRUCTURE.md`。
 
-## 子目录（6）
+## 子目录（7）
 
 - `W1484/`
 - `W1484-swap/`
@@ -14,6 +14,7 @@
 - `W1489-selfheal/`
 - `W1490-selfheal/`
 - `W1496-anchor-drift/`
+- `W1497-anchor-drift/`
 
 ## 文件（0）
 

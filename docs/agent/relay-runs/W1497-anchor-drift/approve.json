@@ -1,0 +1,10 @@
+{
+  "schema": "selfheal-approval.v2",
+  "approved_by": "human-governor",
+  "note": "T12 批准（用户 2026-12-18 令）：锚点漂移同类落地并处理 27 处高置信候选，5 处人工留白",
+  "track": "A",
+  "scenario": "anchor-drift-internal-fragment",
+  "patch_sha256": "d0d78aed4e273304baafd7d0ec857720f81d0d2e62d027641a18b070309ee078",
+  "manifest_sha256": "e78f51c1ac77a438e527a83d8e772eb13770cc3120323994ce49148b8ad2e119",
+  "approved_at": "2026-12-18T02:01:43+08:00"
+}

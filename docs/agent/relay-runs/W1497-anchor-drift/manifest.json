@@ -1,0 +1,261 @@
+{
+  "schema": "selfheal-manifest.v1",
+  "scenario": "anchor-drift-internal-fragment",
+  "track": "A",
+  "scopes": [
+    "docs/11-方案报告"
+  ],
+  "files": [
+    {
+      "file": "docs/11-方案报告/审查与评审/架构评审报告-2026-10-21.md",
+      "sha256_before": "a72f0cf2f9b78182f1bc96e03e6ff174098f6ca6d58d7a2c423a0cb71eb5b28f",
+      "sha256_after": "9c8505b2801eb96a89626e48685f7c621fc44998497ab4413a4a67f4655cf464",
+      "edits": [
+        {
+          "line": 11,
+          "old_target": "#附录-a复算命令与证据索引",
+          "new_target": "#附录-a-复算命令与证据索引"
+        },
+        {
+          "line": 25,
+          "old_target": "#附录-a复算命令与证据索引",
+          "new_target": "#附录-a-复算命令与证据索引"
+        }
+      ]
+    },
+    {
+      "file": "docs/11-方案报告/工作复盘与优化分析报告/工作复盘与优化分析报告-2026-10-30.md",
+      "sha256_before": "2c06bef7eef46d76cf4ed071146f23cd9a823eb70e1d7d943c1de9821c0693c3",
+      "sha256_after": "2f3868b1de6355dd429eb8c4d1d9e47a3e2afe70e8652562d08fa898b19151e9",
+      "edits": [
+        {
+          "line": 30,
+          "old_target": "#8-经验沉淀",
+          "new_target": "#8-经验沉淀e-表"
+        }
+      ]
+    },
+    {
+      "file": "docs/11-方案报告/治理与核查/全仓待办计划方案状态核查报告-2026-10-18.md",
+      "sha256_before": "d08a06051cd1205cd50db21e01f076ac8ba8c7bd7be0a8b686d3d17e64af250e",
+      "sha256_after": "4462e9d8a1c1488e800b6d8f9f94317c25254778372d2b0cf9e9d965bf6631fc",
+      "edits": [
+        {
+          "line": 17,
+          "old_target": "#五陈滞项与本批修正",
+          "new_target": "#五陈滞项与本批修正5-处"
+        }
+      ]
+    },
+    {
+      "file": "docs/11-方案报告/计划方案/T10-任务计划执行与经验沉淀报告-2026-10-22.md",
+      "sha256_before": "6b64d8356346c08c7269f2e2bcc9af49c0ad2198236e5517361c4333f8d30bc1",
+      "sha256_after": "de97526c63a1f9c5697a6b19fea5719c6d105a1d7a25acff7d1ffd62910e680f",
+      "edits": [
+        {
+          "line": 30,
+          "old_target": "#13-playwright-问题全谱25-项--8-族",
+          "new_target": "#13-playwright-问题全谱31-条--8-族"
+        }
+      ]
+    },
+    {
+      "file": "docs/11-方案报告/计划方案/T115-任务计划执行与经验沉淀报告-2026-11-19.md",
+      "sha256_before": "fd4dcad9ca950e78d6b45883be89f0d0db3dc59dcd089356dafb77de1243a3af",
+      "sha256_after": "fcd35bb80cb9ff7bee8c790ed58afa1b2a61fe89622f4fa5b4bbf9d1a2168ba9",
+      "edits": [
+        {
+          "line": 25,
+          "old_target": "#十经验沉淀",
+          "new_target": "#经验沉淀"
+        }
+      ]
+    },
+    {
+      "file": "docs/11-方案报告/计划方案/T131-任务计划执行与经验沉淀报告-2026-11-22.md",
+      "sha256_before": "3c11d1c12b6cc61fba3b27e21f814097bd01901ac86025801c3467cce3450516",
+      "sha256_after": "86d1d888f0036c0793d7b415505fb32b4d22d3ec9d2a94a688f1ee5b9b2c7d5e",
+      "edits": [
+        {
+          "line": 19,
+          "old_target": "#十w1297-ci-失败实证与本批根治",
+          "new_target": "#十w1297-ci-失败实证与本批w1298根治"
+        }
+      ]
+    },
+    {
+      "file": "docs/11-方案报告/计划方案/T135-任务计划执行与经验沉淀报告-2026-11-22.md",
+      "sha256_before": "4dd6d3d982bad1f385632aca3edf8e6138d7afdb4dc30b80295de0fc79904010",
+      "sha256_after": "879d59feca1882f76a27af5133dc37b80e184884e5e090dd41a146e91ce3981f",
+      "edits": [
+        {
+          "line": 16,
+          "old_target": "#七方案可行性自评a-表",
+          "new_target": "#七方案可行性自评与总体自评结论a-表"
+        }
+      ]
+    },
+    {
+      "file": "docs/11-方案报告/计划方案/T19-任务计划执行与经验沉淀报告-2026-10-25.md",
+      "sha256_before": "0f88459edc4b2365f7d85217c9e4b949b706eba319fb055c6e9d9946b56a174d",
+      "sha256_after": "a866502221be08f1b162ef97a2684f3a9a05027b0f83b02d87aef115e65c853a",
+      "edits": [
+        {
+          "line": 23,
+          "old_target": "#12-最终交付物风险与偏差--决策记录--可行性自评",
+          "new_target": "#12-最终交付物风险与偏差--决策记录--经验沉淀--可行性自评"
+        }
+      ]
+    },
+    {
+      "file": "docs/11-方案报告/计划方案/T20-任务计划执行与经验沉淀报告-2026-10-25.md",
+      "sha256_before": "48925860e5ef317b2e4df6c664c7a1b71e81e4a9712958aada2b0def303bb98f",
+      "sha256_after": "f37d4ca3137bd4daf03a9365d3dba48d70adf01c76d699fbfd60eafef9013231",
+      "edits": [
+        {
+          "line": 23,
+          "old_target": "#12-最终交付物风险与偏差--决策记录--可行性自评",
+          "new_target": "#12-最终交付物风险与偏差--决策记录--经验沉淀"
+        }
+      ]
+    },
+    {
+      "file": "docs/11-方案报告/计划方案/T26-任务计划执行与经验沉淀报告-2026-10-25.md",
+      "sha256_before": "c7477acd97cb5011b1143220a7bc1af38c9542f0e863adf75cd2c0a857ef947a",
+      "sha256_after": "335323f576a35f51595eca86d987cdbcd6a580e4eaa1a4bc06362764b298f27a",
+      "edits": [
+        {
+          "line": 26,
+          "old_target": "#7-经验沉淀",
+          "new_target": "#11-经验沉淀"
+        },
+        {
+          "line": 27,
+          "old_target": "#8-方案可行性自评",
+          "new_target": "#12-方案可行性自评"
+        },
+        {
+          "line": 28,
+          "old_target": "#9-后续行动清单",
+          "new_target": "#13-后续行动清单"
+        }
+      ]
+    },
+    {
+      "file": "docs/11-方案报告/计划方案/w1046-执行前计划-补丁治理与门禁判据加固.md",
+      "sha256_before": "54f29b5254ad0c39fc45ece6586d5165e49c91efb9e95635c162c001b577d8e4",
+      "sha256_after": "103ed1623d7156707af387473b984f2e21161917e9c0080ae566293f5eeca531",
+      "edits": [
+        {
+          "line": 29,
+          "old_target": "#附录-d改造清单总表",
+          "new_target": "#附录-d改造清单总表14-条"
+        }
+      ]
+    },
+    {
+      "file": "docs/11-方案报告/设计与架构方案/可观测性接入选型与决策-2026-11-27.md",
+      "sha256_before": "b1b39be62abc3f42be3a098d9c05b51236e25c571458c3673a37b43ceca1412e",
+      "sha256_after": "1d9f7e6ec9e41aa1d11e2658897751f63a0b792d09aa8cfbf6f0676ec581cf9a",
+      "edits": [
+        {
+          "line": 10,
+          "old_target": "#附录-a复算命令与证据索引",
+          "new_target": "#附录-a-复算命令与证据索引"
+        },
+        {
+          "line": 25,
+          "old_target": "#附录-a复算命令与证据索引",
+          "new_target": "#附录-a-复算命令与证据索引"
+        }
+      ]
+    },
+    {
+      "file": "docs/11-方案报告/设计与架构方案/容量阈值越线处置评估-2026-11-14.md",
+      "sha256_before": "ba699dc4f642749e05d833a7f57ed2f32a403814fdb304f6ec165a1416698234",
+      "sha256_after": "12af52c28aafe7addffafd028d0100a76cb0ec43165e937c4a25d6c967865137",
+      "edits": [
+        {
+          "line": 10,
+          "old_target": "#附录-a复算命令与证据索引",
+          "new_target": "#附录-a-复算命令与证据索引"
+        },
+        {
+          "line": 23,
+          "old_target": "#附录-a复算命令与证据索引",
+          "new_target": "#附录-a-复算命令与证据索引"
+        }
+      ]
+    },
+    {
+      "file": "docs/11-方案报告/设计与架构方案/界面视觉重设计细化规格-v4-2026-10-20.md",
+      "sha256_before": "e4bbfd2896a4668fffc72ea27a7d753e102ff9579db71e5260f4b8d788af625d",
+      "sha256_after": "7647df8fe74ad0aed8e98d62563b3fd6dc670e83566d9a1c79960aed4e20b6bf",
+      "edits": [
+        {
+          "line": 45,
+          "old_target": "#32-裁决-2朱砂实底每页--3-处",
+          "new_target": "#32-裁决-2朱砂实底每页-3-处"
+        }
+      ]
+    },
+    {
+      "file": "docs/11-方案报告/设计与架构方案/系统架构方案-分层模块与部署-2026-10-20.md",
+      "sha256_before": "589d693d4477da0060405b5434dca25eb7b00750e27ef256f03bd02b146a5524",
+      "sha256_after": "7bfbbd1adab36d06bec820fec0232dc3c97a2eea925c5939d9e5b60077bf3cf7",
+      "edits": [
+        {
+          "line": 12,
+          "old_target": "#附录-a复算命令与证据索引",
+          "new_target": "#附录-a-复算命令与证据索引"
+        },
+        {
+          "line": 31,
+          "old_target": "#附录-a复算命令与证据索引",
+          "new_target": "#附录-a-复算命令与证据索引"
+        }
+      ]
+    },
+    {
+      "file": "docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md",
+      "sha256_before": "1beb8cbd09229ecec4475de6e769cbbcb4f2353024a71b43e441e65199deb1db",
+      "sha256_after": "fab720ee3d1ad4e0a7287d6e7760690e0c06bbbd6ea0bc8c2cf6337dd968ce4c",
+      "edits": [
+        {
+          "line": 12,
+          "old_target": "#附录-b复算命令与证据索引",
+          "new_target": "#附录-b-复算命令与证据索引"
+        },
+        {
+          "line": 30,
+          "old_target": "#13-风险登记与未决项",
+          "new_target": "#13-风险登记与裁决落档"
+        },
+        {
+          "line": 32,
+          "old_target": "#附录-a架构图三形态与派生规则",
+          "new_target": "#附录-a-架构图三形态与派生规则"
+        },
+        {
+          "line": 33,
+          "old_target": "#附录-b复算命令与证据索引",
+          "new_target": "#附录-b-复算命令与证据索引"
+        },
+        {
+          "line": 220,
+          "old_target": "#附录-a架构图三形态与派生规则",
+          "new_target": "#附录-a-架构图三形态与派生规则"
+        },
+        {
+          "line": 1105,
+          "old_target": "#附录-a架构图三形态与派生规则",
+          "new_target": "#附录-a-架构图三形态与派生规则"
+        }
+      ]
+    }
+  ],
+  "findings_total": 27,
+  "patch_ref": "candidate.patch",
+  "patch_sha256": "d0d78aed4e273304baafd7d0ec857720f81d0d2e62d027641a18b070309ee078",
+  "created_at": "2026-12-18T02:01:38+08:00"
+}

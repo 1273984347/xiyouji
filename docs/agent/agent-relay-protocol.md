@@ -243,7 +243,7 @@ Governor 命令：`approve`（审批 promotion）/`govern`（仲裁升级）/`li
 - **B 轨命令序列**：`run --scope docs/S4-学术投稿/06-文献`（track=B）→ `verify` → `approve --note` → `apply --track local` → 本地 S4 独立仓提交（无 remote）；父仓只提交 run 审计产物；门禁/误报 `revert --note`。
 
 
-## 十一、锚点漂移诊断预扫（W1496·候选诊断类·只诊断未实施·待 Governor 批准）
+## 十一、锚点漂移诊断预扫（W1496 预扫 → W1497 用户批准并落地同文件高置信类）
 
 ### 11.1 口径与范围
 
@@ -275,8 +275,9 @@ Governor 命令：`approve`（审批 promotion）/`govern`（仲裁升级）/`li
 4. 公开面边界沿用 §10.2 D1：`site/` 页面不纳入；`docs/11-方案报告` 属 A 轨（tracked），B 轨 S4 目前 0 断锚。
 5. 站点外链/HTML 页面与 CSV/JSON 索引不在本类范围（不做跨类型推断）。
 
-### 11.4 一类一入审批建议（待 Governor 拍板）
+### 11.4 一类一入审批与 W1497 落地记录（已批·已落地）
 
-- 建议**批准的范围**：只做「允许根内同文件 `#fragment` 断锚」诊断类；首批仅收「高置信唯一候选 27 处」（可先对 `docs/11-方案报告` 单 scope 生成候选，仍走 approve→apply→批门禁）；人工 5 处不猜。
-- 落地件须含：判据规则（slug+编号前缀剥离/标题后缀容差）、必红样本（旧标题/编号错位/空格连字符缺失）、必绿样本（正确锚点/外链/代码块/重复标题 `-N`/显式 `<a id>`）、假阳性预扫报告（本 §11）、影响目录清单（仅 `docs/11-方案报告` 32/1148）。
-- **本批不实施**；待用户一句批准后再开小批改 `selfheal_loop.py`（新增 `--diagnosis anchor-drift` 开关或独立场景名，不动现有 link 场景语义）。
+- **批准（用户 2026-12-18 令「T12 批准，先处理 27 处高置信候选」）**：只做「允许根内同文件 `#fragment` 断锚」；首批仅收高置信唯一（top 相似度 ≥0.75 且领先 ≥0.08）；人工 5 处不猜。
+- **落地件（W1497）**：`scripts/selfheal_loop.py` 新增场景常量 `ANCHOR_SCENARIO="anchor-drift-internal-fragment"` 与 `--scenario anchor-drift`（默认仍 `links`，旧场景语义不动）；`_slug` GitHub 式 heading slug（重复标题 `-N`）∪ 显式 `<a id/name>`；`scan_anchor_broken` / `diagnose_anchor`；manifest/report/verify/approve 全链记录 `scenario` 并互核；anchor verify 允许**已声明 unresolved 集**留存（`remaining ⊆ declared`，其余必零），防吞人工项；apply/revert/track/停线沿用原机制。
+- **真实 run（`docs/agent/relay-runs/W1497-anchor-drift/`）**：scope `docs/11-方案报告`（A 轨）；`broken=32 resolved=27 unresolved=5 files=16`；verify `PASS broken_after=5 git_apply_check=True`；Governor `approve --note "T12 批准…"` → `apply`；27 处锚点修正落入 16 个文档，剩余 5 处人工留白（外部评审 10-17#七后续行动 / 工作复盘 11-27#附录-b / T10 14-三项开放项 / T137#附录 / T26#附录-c）。
+- **测试**：`--self-test` 6→**7/7**（+T7 锚点 slug/重复后缀/显式锚）；`test_selfheal_loop` 23→**26 passed**（新增：锚点扫描跳过合法/显式/代码块；run→verify PASS→approve→apply 修 1 留 1；篡改未声明 unresolved 后 verify 必红）。

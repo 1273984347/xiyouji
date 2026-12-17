@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1433（2026-12-08）：复盘与陈旧告警处置批
+
+**本批要点**（W1433 复盘与陈旧告警处置批）：
+
+> **来源**：用户 2026-12-08 令「排查 GitHub 面板剩余告警的原因」。本批同时认领**复盘批**角色（复盘区间 W1391–W1433·T1/T2/T3 三阈值触发后按 W1164 开批）。
+> - **复盘报告**：`docs/11-方案报告/工作复盘与优化分析报告/工作复盘与优化分析报告-2026-12-08.md`——三条主线（命名 v2 / 依赖治理 / 门禁稳定性）+ 五类结构性教训（双实现、读取面缺口、审计面缺口、外部异步状态、声明≠落地）。
+> - **告警取证（面板 + API + SBOM 三源一致）**：30 条 open 告警**全部**是 `filelock 4.2.10`（manifest 全为 `scripts/requirements-hashed.txt`，25 low + 5 medium）；告警 `created_at`/`updated_at` 均停在 2026-12-06；而仓库与 origin/main 实钉均为 **4.3.3**（W1420 修复），GitHub SBOM 却同时含 4.3.3 与 4.2.10 两节点 ⇒ 判为**依赖图陈旧快照**，非当前依赖树真实漏洞。
+> - **处置**：① `requirements-hashed.txt` 头部加复核注释，触发依赖图重新解析；② `check_dep_vulns.py` 的 Python 面从「只扫 requirements.txt」扩到**两本清单都扫**（本批补的真实审计缺口）；③ 复核 `pip-audit -r` 两清单 0 漏洞、五面巡检 0 条。
+> - **面板处置（本批追加）**：强制重解析后 SBOM 仍保留 `filelock@4.2.10` 幻影节点（依赖图未回收旧版本），经用户裁决对 30 条批量 dismiss（`dismissed_reason=inaccurate`，注释附「实钉 4.3.3 + 本地审计 0」证据）；API 复核 **open 告警 = 0**。
+> - **测试面**：`pytest tests/unit/test_w1432_dep_vulns.py` 6 passed（新增 hashed 清单覆盖用例）；`check_dep_vulns.py --self-test` 6/6。
+
+> - **文件**：docs/11-方案报告/工作复盘与优化分析报告/工作复盘与优化分析报告-2026-12-08.md、scripts/requirements-hashed.txt、scripts/check_dep_vulns.py、tests/unit/test_w1432_dep_vulns.py、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1433_spec.json
+
 ### W1432（2026-12-07）：依赖漏洞处理与推送后自动巡检批
 
 **本批要点**（W1432 依赖漏洞处理与推送后自动巡检批）：

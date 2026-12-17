@@ -433,3 +433,80 @@ def test_track_tampered_in_report_rejected(repo_and_out, capsys):
     assert sh.main(["verify", "--run", str(rd), "--root", str(repo)]) == 1
     verify = json.loads((rd / "verify.json").read_text(encoding="utf-8"))
     assert any("track" in e for e in verify["policy_errors"])
+
+
+# ---------------------------------------------------------------------------
+# W1497 T12：锚点漂移诊断类（同文件 #fragment · 高置信唯一才修 · 人工留白）
+# ---------------------------------------------------------------------------
+
+def _write_anchor_fixture(repo: Path) -> Path:
+    p = repo / "docs" / "11-方案报告" / "anchor.md"
+    p.write_text(
+        "# 根\n"
+        "## 附录 A 复算命令\n"
+        "- [ok](#附录-a-复算命令)\n"
+        "- [bad](#附录-a复算命令)\n"
+        "- [manual](#毫无关系zzz)\n"
+        "<a id=\"explicit\"></a>\n"
+        "- [e](#explicit)\n"
+        "```\n- [code](#不存在)\n```\n",
+        encoding="utf-8",
+    )
+    return p
+
+
+def test_anchor_scan_skips_ok_explicit_code_and_finds_two(repo_and_out):
+    repo = repo_and_out
+    _write_anchor_fixture(repo)
+    broken = sh.scan_anchor_broken(str(repo), "docs/11-方案报告")
+    assert [(b["line"], b["target"]) for b in broken] == [
+        (4, "#附录-a复算命令"), (5, "#毫无关系zzz")]
+    diags, unresolved = sh.diagnose_anchor(str(repo), broken)
+    assert len(diags) == 1 and diags[0]["new_target"] == "#附录-a-复算命令"
+    assert diags[0]["rule"] == "unique-anchor-slug"
+    assert len(unresolved) == 1 and unresolved[0]["target"] == "#毫无关系zzz"
+
+
+def test_anchor_run_verify_approve_apply(repo_and_out, capsys):
+    repo = repo_and_out
+    src = _write_anchor_fixture(repo)
+    before = src.read_bytes()
+    rd = _run_dir(repo)
+    rc = sh.main(["run", "--scenario", "anchor-drift", "--scope", "docs/11-方案报告",
+                  "--run", str(rd), "--root", str(repo)])
+    assert rc == 0
+    out = capsys.readouterr().out
+    assert "OBSERVE track=A broken=2 resolved=1 unresolved=1" in out
+    assert "scenario=anchor-drift-internal-fragment" in out and "VERIFY PASS" in out
+    report = json.loads((rd / "report.json").read_text(encoding="utf-8"))
+    verify = json.loads((rd / "verify.json").read_text(encoding="utf-8"))
+    assert report["scenario"] == sh.ANCHOR_SCENARIO and verify["scenario"] == sh.ANCHOR_SCENARIO
+    assert (verify["verdict"], verify["broken_before"], verify["broken_after"], verify["unresolved"]) == ("PASS", 2, 1, 1)
+    assert src.read_bytes() == before, "候选阶段不得改源文件"
+    assert sh.main(["approve", "--run", str(rd), "--note", "T12 批准高置信锚点"]) == 0
+    assert sh.main(["apply", "--run", str(rd), "--root", str(repo)]) == 0
+    txt = src.read_text(encoding="utf-8")
+    assert "- [bad](#附录-a-复算命令)" in txt, "高置信唯一应被修正到正确 slug"
+    assert "- [bad](#附录-a复算命令)" not in txt, "旧错 slug 应消失"
+    assert "[ok](#附录-a-复算命令)" in txt and "[e](#explicit)" in txt
+    after = sh.scan_anchor_broken(str(repo), "docs/11-方案报告")
+    assert [b["target"] for b in after] == ["#毫无关系zzz"], "人工 1 处应保留"
+    # verify 前 apply：patch 校验链完整
+    applied = json.loads((rd / "applied.json").read_text(encoding="utf-8"))
+    assert applied["files"] and applied["files"][0]["file"] == "docs/11-方案报告/anchor.md"
+
+
+def test_anchor_verify_rejects_undeclared_leftover(repo_and_out, capsys):
+    repo = repo_and_out
+    _write_anchor_fixture(repo)
+    rd = _run_dir(repo)
+    assert sh.main(["run", "--scenario", "anchor-drift", "--scope", "docs/11-方案报告",
+                    "--run", str(rd), "--root", str(repo)]) == 0
+    report_path = rd / "report.json"
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report["unresolved"] = []  # 抹掉已声明的人工留白
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    capsys.readouterr()
+    assert sh.main(["verify", "--run", str(rd), "--root", str(repo)]) == 1
+    verify = json.loads((rd / "verify.json").read_text(encoding="utf-8"))
+    assert verify["verdict"] == "FAIL" and verify["broken_after"] == 1

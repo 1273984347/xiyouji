@@ -1,0 +1,18 @@
+{
+  "schema": "selfheal-verify.v2",
+  "scenario": "anchor-drift-internal-fragment",
+  "scope": "docs/11-方案报告",
+  "scopes": [
+    "docs/11-方案报告"
+  ],
+  "track": "A",
+  "patch_sha256": "d0d78aed4e273304baafd7d0ec857720f81d0d2e62d027641a18b070309ee078",
+  "manifest_sha256": "e78f51c1ac77a438e527a83d8e772eb13770cc3120323994ce49148b8ad2e119",
+  "broken_before": 32,
+  "broken_after": 5,
+  "unresolved": 5,
+  "git_apply_check": true,
+  "policy_errors": [],
+  "verdict": "PASS",
+  "verified_at": "2026-12-18T02:01:39+08:00"
+}

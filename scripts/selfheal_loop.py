@@ -49,11 +49,13 @@ import os
 import re
 import subprocess
 import sys
+import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 RELAY_ROOT = os.path.join(ROOT, "docs", "agent", "relay-runs")
 SCENARIO = "internal-relative-links"
+ANCHOR_SCENARIO = "anchor-drift-internal-fragment"
 SCHEMA = "selfheal.v2"
 MANIFEST_SCHEMA = "selfheal-manifest.v1"
 # W1493（用户 2026-12-17 令）扩面冻结：允许根固定为下列 5 条，不再新增；新增根/新诊断类别须走
@@ -73,6 +75,10 @@ AGENT_FORBIDDEN_PREFIXES = ("docs/agent/relay-runs/", "docs/agent/pitfalls-topic
 FENCE_RE = re.compile(r"```.*?```", re.S)
 INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$", re.M)
+EXPLICIT_ANCHOR_RE = re.compile(r"<a\s+[^>]*(?:name|id)=[\"']([^\"']+)[\"']", re.I)
+ANCHOR_MIN_SCORE = 0.75
+ANCHOR_MIN_MARGIN = 0.08
 PATCH_FILE = "candidate.patch"
 MANIFEST_FILE = "manifest.json"
 REPORT_FILE = "report.json"
@@ -211,6 +217,83 @@ def scan_broken(repo_root: str, scope_rel: str, overrides: dict | None = None) -
     return broken
 
 
+
+def _slug(text: str) -> str:
+    """GitHub 式 heading slug（小写/去标点/空格→-；CJK 保留）。"""
+    t = re.sub(r"<[^>\n]+>", "", text).strip().lower()
+    t = re.sub(r"[^\w\-\u4e00-\u9fff ]", "", t)
+    return t.replace(" ", "-")
+
+
+def _anchor_set(text: str) -> set:
+    """标题 slug（重复标题补 -N）∪ 显式 <a id/name>。"""
+    out: set = set()
+    seen: dict = {}
+    for m in HEADING_RE.finditer(text):
+        base = _slug(m.group(2))
+        n = seen.get(base, 0)
+        seen[base] = n + 1
+        out.add(base if n == 0 else "%s-%d" % (base, n))
+    out.update(EXPLICIT_ANCHOR_RE.findall(text))
+    return out
+
+
+def scan_anchor_broken(repo_root: str, scope_rel: str, overrides: dict | None = None) -> list:
+    """观察（anchor-drift 场景）：同文件 #fragment 指向不存在的标题锚点。"""
+    broken = []
+    overrides = overrides or {}
+    for rel, full in _iter_scope_files(repo_root, scope_rel):
+        txt = overrides.get(rel)
+        if txt is None:
+            with open(full, encoding="utf-8") as fh:
+                txt = fh.read()
+        masked = _mask_code(txt)
+        anchors = _anchor_set(txt)
+        low = {a.lower() for a in anchors}
+        for m in LINK_RE.finditer(masked):
+            u = m.group(1).strip()
+            if not u.startswith("#") or len(u) < 2:
+                continue
+            frag = urllib.parse.unquote(u[1:])
+            if frag in anchors or frag.lower() in low:
+                continue
+            line = masked.count("\n", 0, m.start()) + 1
+            broken.append({"file": rel, "line": line, "target": u, "fragment": frag})
+    return broken
+
+
+def _anchor_candidates(repo_root: str, rel: str, fragment: str) -> list:
+    path = os.path.join(repo_root, rel)
+    with open(path, encoding="utf-8") as fh:
+        anchors = sorted(_anchor_set(fh.read()))
+    cands = difflib.get_close_matches(fragment, anchors, n=3, cutoff=0.45)
+    scored = []
+    for c in cands:
+        scored.append((round(difflib.SequenceMatcher(None, fragment, c).ratio(), 4), c))
+    return sorted(scored, reverse=True)
+
+
+def diagnose_anchor(repo_root: str, broken: list) -> tuple:
+    """诊断（anchor-drift 场景）：仅高置信唯一 slug 出候选；其余 unresolved 不猜。"""
+    diags, unresolved = [], []
+    for b in broken:
+        scored = _anchor_candidates(repo_root, b["file"], b["fragment"])
+        top = scored[0][0] if scored else 0.0
+        margin = (scored[0][0] - scored[1][0]) if len(scored) > 1 else 1.0
+        if scored and top >= ANCHOR_MIN_SCORE and margin >= ANCHOR_MIN_MARGIN:
+            diags.append({
+                "file": b["file"], "line": b["line"], "old_target": b["target"],
+                "new_target": "#" + scored[0][1], "resolved_candidate": b["file"],
+                "rule": "unique-anchor-slug", "old_fragment": b["fragment"],
+                "new_fragment": scored[0][1], "score": round(top, 3),
+            })
+        else:
+            unresolved.append({
+                "file": b["file"], "line": b["line"], "target": b["target"],
+                "fragment": b["fragment"], "candidates": [c for _sc, c in scored],
+            })
+    return diags, unresolved
+
 def _basename_candidates(repo_root: str, target: str) -> list:
     name = os.path.basename(target.split("#", 1)[0].split("?", 1)[0])
     hits = []
@@ -299,7 +382,7 @@ def _scopes_from_args(args) -> list:
 
 
 def _build_manifest(repo: str, scopes: list, overrides: dict, diags: list,
-                    patch_sha: str, track: str) -> dict:
+                    patch_sha: str, track: str, scenario: str) -> dict:
     files = []
     for rel in sorted(overrides):
         rel_edits = [{"line": d["line"], "old_target": d["old_target"], "new_target": d["new_target"]}
@@ -311,7 +394,7 @@ def _build_manifest(repo: str, scopes: list, overrides: dict, diags: list,
             "edits": rel_edits,
         })
     return {
-        "schema": MANIFEST_SCHEMA, "scenario": SCENARIO, "track": track, "scopes": scopes,
+        "schema": MANIFEST_SCHEMA, "scenario": scenario, "track": track, "scopes": scopes,
         "files": files, "findings_total": len(diags), "patch_ref": PATCH_FILE,
         "patch_sha256": patch_sha, "created_at": _now(),
     }
@@ -376,9 +459,12 @@ def _recent_candidates(repo: str) -> list:
     return runs
 
 
-def stopline_active(repo: str) -> bool:
-    """停线判据：同一场景最近 10 个候选中回滚（误报）≥2 即激活。"""
-    recent = [r for r in _recent_candidates(repo) if r["scenario"] == SCENARIO][-STOPLINE_WINDOW:]
+def stopline_active(repo: str, scenario: str | None = None) -> bool:
+    """停线判据：同一场景最近 10 个候选中回滚（误报）≥2 即激活；scenario=None 聚合全部。"""
+    runs = _recent_candidates(repo)
+    if scenario is not None:
+        runs = [r for r in runs if r["scenario"] == scenario]
+    recent = runs[-STOPLINE_WINDOW:]
     return sum(1 for r in recent if r["reverted"]) >= STOPLINE_MAX_FALSE_POSITIVE
 
 
@@ -389,7 +475,8 @@ def cmd_run(args) -> int:
     if os.path.commonpath([os.path.realpath(run_dir), relay_root]) != relay_root:
         print("FAIL  run 目录必须位于 docs/agent/relay-runs/ 内（任务记忆边界）")
         return 1
-    if stopline_active(repo):
+    scenario = ANCHOR_SCENARIO if getattr(args, "scenario", "links") == "anchor-drift" else SCENARIO
+    if stopline_active(repo, scenario):
         print("FAIL  停线激活：最近 %d 个候选误报回溯 ≥%d（stats 可查），须 Governor 复核后处置"
               % (STOPLINE_WINDOW, STOPLINE_MAX_FALSE_POSITIVE))
         return 1
@@ -406,19 +493,25 @@ def cmd_run(args) -> int:
     os.makedirs(run_dir, exist_ok=True)
     broken = []
     for sc in scopes:
-        broken.extend(scan_broken(repo, sc))
-    diags, unresolved = diagnose(repo, broken)
+        if scenario == ANCHOR_SCENARIO:
+            broken.extend(scan_anchor_broken(repo, sc))
+        else:
+            broken.extend(scan_broken(repo, sc))
+    if scenario == ANCHOR_SCENARIO:
+        diags, unresolved = diagnose_anchor(repo, broken)
+    else:
+        diags, unresolved = diagnose(repo, broken)
     overrides = _apply_diags_virtual(repo, diags)
     patch = build_patch(repo, overrides)
     patch_path = os.path.join(run_dir, PATCH_FILE)
     with open(patch_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(patch)
     patch_sha = _sha256(patch_path)
-    manifest = _build_manifest(repo, scopes, overrides, diags, patch_sha, track)
+    manifest = _build_manifest(repo, scopes, overrides, diags, patch_sha, track, scenario)
     manifest_path = os.path.join(run_dir, MANIFEST_FILE)
     _write_json(manifest_path, manifest)
     report = {
-        "schema": SCHEMA, "scenario": SCENARIO, "track": track, "scope": scopes[0], "scopes": scopes,
+        "schema": SCHEMA, "scenario": scenario, "track": track, "scope": scopes[0], "scopes": scopes,
         "observed_at": _now(), "broken_found": broken, "diagnoses": diags, "unresolved": unresolved,
         "patch_ref": PATCH_FILE, "patch_sha256": patch_sha,
         "manifest_ref": MANIFEST_FILE, "manifest_sha256": _sha256(manifest_path),
@@ -427,13 +520,37 @@ def cmd_run(args) -> int:
         "status": "candidate_pending_approval",
     }
     _write_json(os.path.join(run_dir, REPORT_FILE), report)
-    print("OBSERVE track=%s broken=%d resolved=%d unresolved=%d files=%d"
-          % (track, len(broken), len(diags), len(unresolved), len(manifest["files"])))
+    print("OBSERVE track=%s broken=%d resolved=%d unresolved=%d files=%d scenario=%s"
+          % (track, len(broken), len(diags), len(unresolved), len(manifest["files"]), scenario))
     for d in diags:
         print("  FIX %s:%s %s -> %s" % (d["file"], d["line"], d["old_target"], d["new_target"]))
     if args.no_verify:
         return 0
     return cmd_verify(argparse.Namespace(run=run_dir, root=repo))
+
+
+def _verify_remaining(repo: str, scenario: str, scopes: list, overrides: dict) -> list:
+    remaining = []
+    for sc in scopes:
+        if scenario == ANCHOR_SCENARIO:
+            remaining.extend(scan_anchor_broken(repo, sc, overrides))
+        else:
+            remaining.extend(scan_broken(repo, sc, overrides))
+    return remaining
+
+
+def _verify_verdict(scenario: str, report: dict, errs: list, remaining: list) -> tuple:
+    if scenario == ANCHOR_SCENARIO:
+        declared = {(u.get("file"), u.get("line"), u.get("target"))
+                    for u in report.get("unresolved", [])}
+        leftover = set() if remaining == ["<skipped>"] else {
+            (r["file"], r["line"], r["target"]) for r in remaining}
+        ok = remaining != ["<skipped>"] and leftover <= declared
+    else:
+        ok = not remaining and not report.get("unresolved")
+    verdict = "PASS" if (not errs and ok) else "FAIL"
+    after_count = len(remaining) if remaining != ["<skipped>"] else -1
+    return verdict, after_count
 
 
 def cmd_verify(args) -> int:
@@ -454,6 +571,9 @@ def cmd_verify(args) -> int:
         errs.append("manifest.json 与 report 登记的 sha256 不一致")
     if manifest.get("patch_sha256") != report.get("patch_sha256"):
         errs.append("manifest.patch_sha256 与 report 不一致")
+    scenario = report.get("scenario", SCENARIO)
+    if manifest.get("scenario") != scenario:
+        errs.append("manifest.scenario 与 report 不一致")
     scopes = report.get("scopes", [report.get("scope")])
     track = report.get("track")
     if manifest.get("track") != track:
@@ -469,21 +589,17 @@ def cmd_verify(args) -> int:
         overrides = _apply_diags_virtual(repo, report["diagnoses"])
     except (ValueError, OSError) as exc:
         errs.append(str(exc))
-    remaining = ["<skipped>"]
-    if not errs:
-        remaining = []
-        for sc in scopes:
-            remaining.extend(scan_broken(repo, sc, overrides))
+    remaining = ["<skipped>"] if errs else _verify_remaining(repo, scenario, scopes, overrides)
     rc, msg = _git_apply_check(repo, patch_path)
     if rc != 0:
         errs.append("git apply --check 失败：%s" % msg)
-    verdict = "PASS" if (not errs and not remaining and not report.get("unresolved")) else "FAIL"
+    verdict, after_count = _verify_verdict(scenario, report, errs, remaining)
     doc = {
-        "schema": "selfheal-verify.v2", "scenario": SCENARIO, "scope": report.get("scope"),
+        "schema": "selfheal-verify.v2", "scenario": scenario, "scope": report.get("scope"),
         "scopes": scopes, "track": track, "patch_sha256": report.get("patch_sha256"),
         "manifest_sha256": report.get("manifest_sha256"),
         "broken_before": len(report.get("broken_found", [])),
-        "broken_after": len(remaining) if remaining != ["<skipped>"] else -1,
+        "broken_after": after_count,
         "unresolved": len(report.get("unresolved", [])), "git_apply_check": rc == 0,
         "policy_errors": errs, "verdict": verdict, "verified_at": _now(),
     }
@@ -507,6 +623,7 @@ def cmd_approve(args) -> int:
     patch_path = os.path.join(run_dir, PATCH_FILE)
     manifest_path = os.path.join(run_dir, MANIFEST_FILE)
     ok = (verify.get("verdict") == "PASS"
+          and verify.get("scenario") == report.get("scenario")
           and verify.get("track") == report.get("track")
           and verify.get("patch_sha256") == report.get("patch_sha256")
           and verify.get("manifest_sha256") == report.get("manifest_sha256")
@@ -517,7 +634,7 @@ def cmd_approve(args) -> int:
         return 1
     _write_json(os.path.join(run_dir, APPROVE_FILE), {
         "schema": "selfheal-approval.v2", "approved_by": "human-governor", "note": note,
-        "track": report.get("track"),
+        "track": report.get("track"), "scenario": report.get("scenario"),
         "patch_sha256": report["patch_sha256"], "manifest_sha256": report["manifest_sha256"],
         "approved_at": _now(),
     })
@@ -549,8 +666,9 @@ def cmd_apply(args) -> int:
         print("FAIL  审批/验证/清单 sha 不一致，拒绝 apply")
         return 1
     if (manifest.get("patch_sha256") != report["patch_sha256"]
-            or manifest.get("track") != report.get("track")):
-        print("FAIL  manifest 与 report 的 patch/track 不一致，拒绝 apply")
+            or manifest.get("track") != report.get("track")
+            or manifest.get("scenario") != report.get("scenario")):
+        print("FAIL  manifest 与 report 的 patch/track/scenario 不一致，拒绝 apply")
         return 1
     errs = _manifest_file_errors(repo, manifest, "before")
     if errs:
@@ -667,6 +785,8 @@ def self_test() -> int:
         cases.append(("T6 双轨判定（非仓兜底：11 方案=A / S4=B）",
                       track_of(td, "docs/11-方案报告") == "A"
                       and track_of(td, "docs/S4-学术投稿/06-文献") == "B"))
+        anc = _anchor_set("# 一、标题\n## 附录 A 复算\n## Dup\n## Dup\n<a id=\"x\"></a>")
+        cases.append(("T7 锚点 slug/重复后缀/显式锚", anc >= {"一标题", "附录-a-复算", "dup", "dup-1", "x"}))
     for label, ok in cases:
         print("%s  %s" % ("PASS" if ok else "FAIL", label))
         failed += 0 if ok else 1
@@ -682,6 +802,8 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p_run = sub.add_parser("run", help="观察→诊断→生成 manifest+候选 patch→验证（不 apply）")
     p_run.add_argument("--scope", required=True, action="append")
+    p_run.add_argument("--scenario", choices=["links", "anchor-drift"], default="links",
+                       help="诊断场景：links=相对链接（默认）；anchor-drift=同文件锚点漂移")
     p_run.add_argument("--run", required=True)
     p_run.add_argument("--root", default=None)
     p_run.add_argument("--no-verify", action="store_true")

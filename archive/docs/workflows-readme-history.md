@@ -304,3 +304,4 @@
 + W1494 Lv.5-2 最小包：治理本体黑名单 + manifest 多候选双 sha 审批 + apply 校验自动回滚 + revert 回滚留痕 + stats 停线指标，D2 双轨细则待拍板·无 workflow 结构改动）。
 + W1495 Lv.5-2 D2 双轨落地：git check-ignore 自动定轨并四处标注 + 混轨拒绝 + B 轨 apply --track local 二次确认，单测 23 passed·无 workflow 结构改动）。
 + W1496 Backlog 对账 44 批触发并修 W1473 滞留行与计数链，锚点漂移预扫 32 断锚 27 唯一候选待批，T1 首选市井不扩面·无 workflow 结构改动）。
++ W1497 T12 批准落地：selfheal_loop 增 anchor-drift 场景，真实候选 27 处高置信锚点修正落 16 文件并留 5 处人工·无 workflow 结构改动）。
