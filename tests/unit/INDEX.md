@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（206）
+## 文件（207）
 
 ### Python 脚本
 
@@ -109,6 +109,7 @@
 - `test_safe_commit_expect_spec.py`
 - `test_script_hygiene.py`
 - `test_security_scan.py`
+- `test_selfheal_loop.py`
 - `test_slice_screenshots.py`
 - `test_stats_sync.py`
 - `test_status_z_parse.py`

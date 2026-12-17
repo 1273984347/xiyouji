@@ -296,3 +296,4 @@
 + W1486 T10 清偿：a11y CSS 规则解析支持 @media/@supports 嵌套 at-rule 下钻 @keyframes 跳过·无 workflow 结构改动）。
 + W1487 依赖安全修复：并入 CI 自动修复分支两 lockfile，agent-web vite 8.4.4 critical 0 + desktop semver 7.8.6·无 workflow 结构改动）。
 + W1488 Lv.4-3 小规模集群与治理：第四角色沉淀 sediment.v1 + 审批缝隙 approve + 冲突仲裁 govern + 成本上限 + T9 首跑·无 workflow 结构改动）。
++ W1489 Lv.5-1 窄场景自修正：相对链接断链观察→诊断→候选 patch→验证→审批缝隙，首次候选 4 断链待审批·无 workflow 结构改动）。

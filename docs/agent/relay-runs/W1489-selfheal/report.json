@@ -1,0 +1,75 @@
+{
+  "schema": "selfheal.v1",
+  "scenario": "internal-relative-links",
+  "scope": "docs/S4-学术投稿/06-文献",
+  "observed_at": "2026-12-17T18:50:08+08:00",
+  "broken_found": [
+    {
+      "file": "docs/S4-学术投稿/06-文献/PDF/INDEX.md",
+      "line": 3,
+      "target": "00-文献清单.md"
+    },
+    {
+      "file": "docs/S4-学术投稿/06-文献/PDF/INDEX.md",
+      "line": 9,
+      "target": "00-文献清单.md"
+    },
+    {
+      "file": "docs/S4-学术投稿/06-文献/PDF/INDEX.md",
+      "line": 10,
+      "target": "../04-文献研究/文献综述地图-2026-10-07.md"
+    },
+    {
+      "file": "docs/S4-学术投稿/06-文献/PDF/INDEX.md",
+      "line": 30,
+      "target": "00-文献清单.md"
+    }
+  ],
+  "diagnoses": [
+    {
+      "file": "docs/S4-学术投稿/06-文献/PDF/INDEX.md",
+      "line": 3,
+      "old_target": "00-文献清单.md",
+      "new_target": "../00-文献清单.md",
+      "resolved_candidate": "docs/S4-学术投稿/06-文献/00-文献清单.md",
+      "rule": "unique-basename"
+    },
+    {
+      "file": "docs/S4-学术投稿/06-文献/PDF/INDEX.md",
+      "line": 9,
+      "old_target": "00-文献清单.md",
+      "new_target": "../00-文献清单.md",
+      "resolved_candidate": "docs/S4-学术投稿/06-文献/00-文献清单.md",
+      "rule": "unique-basename"
+    },
+    {
+      "file": "docs/S4-学术投稿/06-文献/PDF/INDEX.md",
+      "line": 10,
+      "old_target": "../04-文献研究/文献综述地图-2026-10-07.md",
+      "new_target": "../../04-文献研究/文献综述地图-2026-10-07.md",
+      "resolved_candidate": "docs/S4-学术投稿/04-文献研究/文献综述地图-2026-10-07.md",
+      "rule": "unique-basename"
+    },
+    {
+      "file": "docs/S4-学术投稿/06-文献/PDF/INDEX.md",
+      "line": 30,
+      "old_target": "00-文献清单.md",
+      "new_target": "../00-文献清单.md",
+      "resolved_candidate": "docs/S4-学术投稿/06-文献/00-文献清单.md",
+      "rule": "unique-basename"
+    }
+  ],
+  "unresolved": [],
+  "patch_ref": "candidate.patch",
+  "patch_sha256": "e92471e9719fd0c1811110c7ee0d137e6c48c1a76ccb052822f2bb9e343041b2",
+  "policy": {
+    "non_production_assets": true,
+    "allowed_roots": [
+      "docs/11-方案报告",
+      "docs/agent",
+      "docs/10-方法论沉淀",
+      "docs/S4-学术投稿/06-文献"
+    ]
+  },
+  "status": "candidate_pending_approval"
+}

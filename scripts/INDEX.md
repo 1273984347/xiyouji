@@ -52,7 +52,7 @@
 - `rag/`
 - `utils/`
 
-## 文件（267）
+## 文件（268）
 
 ### Markdown 文档
 
@@ -272,6 +272,7 @@
 - `scan_targets.py`
 - `sec002_negative_probe.py`
 - `security_scan.py`
+- `selfheal_loop.py`
 - `slice_screenshots.py`
 - `source_collate.py`
 - `spot_check_nlp.py`

@@ -1,3 +1,15 @@
+### W1489（2026-12-17）：Lv.5-1 非生产窄场景自修正（相对链接候选 patch + 人工审批缝隙）
+
+> **来源**：用户令「开 Lv.5-1，先选窄场景跑通一次候选 patch」——Lv.5-1 非生产窄场景自修正，只跑候选 patch，部署前保留人工审批缝隙；同批确认并删除远端已完成合入的 dep-audit 分支。
+> - **回路 `scripts/selfheal_loop.py`**：五段固定——观察（只扫允许根内 .md/.html 相对链接·代码块/行内代码遮蔽）→ 诊断（docs/ 下同名文件唯一才出修法·0/多候选 unresolved 不猜）→ 生成候选 patch（unified diff·只写 run 目录）→ Harness 验证（策略检查 + 内存打补丁后断链归零 + `git apply --check`）→ 提交候选待 Governor 审批。`approve` 记录人工审批，`apply` 须 verify PASS + approve 且 patch sha256 一致；未审批前源文件逐字节不变。self-test 4/4 + 单测 10 passed。
+> - **首次真实窄场景（docs/S4-学术投稿/06-文献·非正文文献索引）**：观察 4 条断链（`PDF/INDEX.md` 3× `00-文献清单.md` 与 1× `../04-文献研究/…` 相对层级错误）→ 诊断 4/4 唯一 → 候选 patch 4 行修正 → verify `broken_before=4 / broken_after=0`、`git apply --check=true`、policy 0 错、`verdict=PASS`；产物 `docs/agent/relay-runs/W1489-selfheal/`；状态 `candidate_pending_approval`，源文件未改（范围内仍 4 断链）。
+> - **边界（Lv.5-1 用户令：别碰正文/数据）**：允许根仅 docs/11-方案报告、docs/agent、docs/10-方法论沉淀、docs/S4-学术投稿/06-文献；正文 docs/01-06、dataset/、site/、source/、archive/ 在 `path_forbidden` 硬拒；不自动部署、不提交、不调用模型。
+> - **文档**：docs/agent/agent-relay-protocol.md 增 §九 Lv.5-1 五段回路/命令/首次候选/非目标。
+> - **分支清理**：确认 `chore/dep-audit-49890800583` 的两个 lockfile blob 与 main 完全一致（`67a767b1b`/`bf89e958e`）、无关联 PR、仅多两个一次性 dep-audit JSON；已删除远端分支，无影响。
+> - **验证**：selfheal_loop --self-test 4/4 + pytest test_selfheal_loop 10 passed + ruff 通过 + 真实候选 verify PASS（源文件零改动）+ 全量门禁见收官提交验证栏。
+> - **文件**：scripts/selfheal_loop.py、tests/unit/test_selfheal_loop.py、docs/agent/agent-relay-protocol.md、docs/agent/relay-runs/W1489-selfheal/report.json、docs/agent/relay-runs/W1489-selfheal/candidate.patch、docs/agent/relay-runs/W1489-selfheal/verify.json、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1489_spec.json
+> - **状态**：已落地（认领登记 W1489·待提交）；候选 patch 待 Governor 审批后另走 apply。
+
 ### W1488（2026-12-17）：Lv.4-3 小规模集群与治理（四角色 + 审批缝隙 + 仲裁 + T9 首跑）
 
 > **来源**：用户令「开始」——先落地依赖修复（W1487）后开 Lv.4-3 固定四角色 + System Governor 治理；并把 T9 作为首个四角色真实 run 跑通。
@@ -209,7 +221,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1488），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1489），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -900,19 +912,6 @@
 > - **顺带**：台账 61 段超体积窗 ⇒ 按既定工具 `archive_ledger_rows.py` 迁出最老 2 行（W1366–W1367）入归档，正本回到 59 行——不手删。
 
 > - **文件**：docs/00-导读/文档规范.md、docs/00-导读/遗留总账.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、TODOS.md、HANDOVER.md、scripts/preflight_check.py、CHANGELOG.md、scripts/output/_w1426_spec.json
-
-
-### W1425（2026-12-07）：暗色基线遗漏登记批
-
-**本批要点**（W1425 暗色基线遗漏登记批）：
-
-> **来源**：用户点名「中英那 4 页单独列一份，标上历史基线遗漏」。
-> - **落点决策**：不新造游离文档，而是进 `docs/00-导读/遗留总账.md`（全仓未清偿/已清偿的唯一账本）——避免文档膨胀，且天然落在第 31 槽 C4-h「新 P2 须认账」的判据面上。
-> - **两条产出**：① 已清偿表加 **L-21**（暗色基线历史遗漏·W1424 清偿·机器证据＝基线 172=当前 172、NOTE 基线外零缺陷页 0）；② **附录 A**「暗色基线历史遗漏明细」——自成一节、可单独阅读或整块转交，含 4 页逐行明细、遗漏性质、补入方式（取 CI 实测行不手填）、常驻复核口径、再犯防线。
-> - **口径写死在附录里**：这 4 页是 **EN 独有页**（无 1:1 中文孪生），其指向的中文页 `data/pilgrim-team-*.html` 本就在基线内 ⇒ **「中文页被排除」不成立**；charts 面按「文件内容含 `<svg`」选取，与语言无关。初判不成立的过程（把 grep「文件不存在」当成「内容无 svg」）一并留痕，防后人重犯。
-> - **顺手修漂移**：`verify_delivery --scope docs` 报入口索引与实况不一致（W1422 新增归档脚本后未重生成）⇒ 跑 `gen_entry_map.py` 归位。
-
-> - **文件**：docs/00-导读/遗留总账.md、scripts/output/entry-map.json、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1425_spec.json
 
 
 # 更新日志

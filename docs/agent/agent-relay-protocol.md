@@ -1,6 +1,6 @@
-# Agent 接力协议（Lv.4-1 → Lv.4-2 → Lv.4-3 小规模集群与治理）
+# Agent 接力协议（Lv.4-1 → Lv.4-2 → Lv.4-3 集群治理 → Lv.5-1 窄场景自修正）
 
-> 轨标：治理协议 · 建立：W1484（Lv.4-1）· 扩展：W1485（Lv.4-2）· 扩展：W1488（Lv.4-3）
+> 轨标：治理协议 · 建立：W1484（Lv.4-1）· 扩展：W1485（Lv.4-2）· 扩展：W1488（Lv.4-3）· 扩展：W1489（Lv.5-1）
 > 定位：**三角色 + 三契约 + 手动触发调度器**的最小接力协议——审查只产出 findings，修复只消费 findings 出补丁，复验只跑 Harness 出 verdict；调度器只做三件事（选角色 / 传契约 / 记录状态），不调用模型、不自动派活。不扩角色、不做集群。
 > 入口：[docs/agent/README.md](README.md) · 门禁语义：[gates.md](gates.md) · 产物样例：[relay-runs/W1484/](relay-runs/W1484/)
 
@@ -141,3 +141,36 @@ Governor 命令：`approve`（审批 promotion）/`govern`（仲裁升级）/`li
 - 调度器不调用任何模型；模型/Agent 的派发仍由人手动触发或由确定性脚本执行明示命令。
 - 不把 schema 校验升格为门禁/CI 阻断（升格须另行审批）。
 - 不碰正文/数据自动修改（Lv.5 议题：先在非生产窄场景自演化，正文/数据永远人工审批）。
+
+## 九、Lv.5-1 非生产窄场景自修正（`scripts/selfheal_loop.py`·候选 patch + 人工审批缝隙）
+
+> 只做**一个窄场景**：治理/文献索引类非正文目录内的**相对链接断链**（目标为 `.md`/`.html`）。正文（docs/01-06）、数据（dataset/）、站点（site/）永不自动改。
+
+### 9.1 五段回路（观察 → 诊断 → 候选 → 验证 → 提交待批）
+
+| 段 | 机制 | 写盘边界 |
+|---|---|---|
+| 观察 | `scan_broken()`：只扫允许根内 `.md/.html`，代码块/行内代码遮蔽后匹配相对链接，目标不存在即断链 | 只读 |
+| 诊断 | `diagnose()`：按**同名文件在 docs/ 下唯一**才生成修法（重算相对路径）；0 或多候选 → `unresolved` 不猜 | 只读 |
+| 生成候选 | `build_patch()` 产出 unified diff `candidate.patch` + `report.json` | 只写 run 目录（`docs/agent/relay-runs/<run>/`） |
+| Harness 验证 | `verify`：策略检查（允许根/禁止面）+ 内存打补丁后范围内断链归零 + `git apply --check` → `verify.json`（PASS/FAIL） | 只写 run 目录 |
+| 审批缝隙 | 默认 `status=candidate_pending_approval`；`apply` 必须有 `verify.json`(PASS) + `approve.json`（Governor 显式 `approve --note` 且 patch sha256 一致）；否则拒绝 | 未审批前源文件逐字节不变 |
+
+### 9.2 命令（手动触发）
+
+    python scripts/selfheal_loop.py run --scope docs/S4-学术投稿/06-文献 --run docs/agent/relay-runs/W1489-selfheal
+    python scripts/selfheal_loop.py verify --run docs/agent/relay-runs/W1489-selfheal
+    python scripts/selfheal_loop.py approve --run docs/agent/relay-runs/W1489-selfheal --note "<Governor 理由>"
+    python scripts/selfheal_loop.py apply --run docs/agent/relay-runs/W1489-selfheal
+
+`apply` 后仍需正常批流程：`verify_delivery` → 提交/推送（部署在批次门禁与 Governor 手中，脚本不提交不推送）。
+
+### 9.3 首次真实窄场景候选（W1489 · 待人工审批）
+
+- scope：`docs/S4-学术投稿/06-文献`（文献索引，非正文）；观察 **4 条断链**（`PDF/INDEX.md` 中 3× `00-文献清单.md` 与 1× `../04-文献研究/…` 相对路径层级错误）→ 诊断 4/4 唯一同名可解 → 候选 patch 4 行链接修正。
+- 验证：`broken_before=4 → broken_after=0`、`git apply --check=true`、策略错误 0、`verdict=PASS`；产物在 `docs/agent/relay-runs/W1489-selfheal/`（`candidate.patch` / `report.json` / `verify.json`）。
+- **状态**：`candidate_pending_approval` —— 源文件未改（范围内仍 4 条断链）；等待 Governor（人）审批后再 `apply` 并走批门禁部署。
+
+### 9.4 非目标（Lv.5-1 边界）
+
+- 不改正文/数据/门禁语义/豁免规则；不自动部署；不调模型；不做多场景通用自演化（留 Lv.5-2 扩大闭环时另议）。

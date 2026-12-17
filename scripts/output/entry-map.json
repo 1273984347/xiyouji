@@ -1,13 +1,13 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 256,
+ "total_scripts": 257,
  "by_category": {
   "gate": 77,
   "ci": 28,
   "hook": 0,
   "make": 12,
   "script": 64,
-  "test": 43,
+  "test": 44,
   "doc": 5,
   "none": 27
  },
@@ -3375,6 +3375,8 @@
     "docs/agent/relay-runs/W1484/README.md",
     "docs/agent/relay-runs/W1488-t9/INDEX.md",
     "docs/agent/relay-runs/W1488-t9/README.md",
+    "docs/agent/relay-runs/W1489-selfheal/INDEX.md",
+    "docs/agent/relay-runs/W1489-selfheal/README.md",
     "docs/superpowers/INDEX.md",
     "docs/superpowers/README.md",
     "docs/superpowers/plans/INDEX.md",
@@ -4438,6 +4440,23 @@
    "docs": [
     "docs/00-导读/文档规范.md",
     "docs/superpowers/plans/w0728-code-refactor.md"
+   ]
+  },
+  {
+   "script": "scripts/selfheal_loop.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_selfheal_loop.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/agent/agent-relay-protocol.md"
    ]
   },
   {
