@@ -59,7 +59,10 @@
     "| site/data/search-index-docs.js | W1499 | 链内产物自动登记（W1448） |",
     "| site/rss.xml | W1499 | 链内产物自动登记（W1448） |",
     "| site/sitemap.xml | W1499 | 链内产物自动登记（W1448） |",
-    "| tests/e2e/INDEX.md | W1499 | 链内产物自动登记（W1448） |"
+    "| tests/e2e/INDEX.md | W1499 | 链内产物自动登记（W1448） |",
+    "| scripts/output/_w1167_nav_plan.json | W1499 | reader 重建导航注入计划（生成物） |",
+    "| site/reader/culture/版本演变补遗-平话层.html | W1499 | reader 产物同步（W1499 外证补强内容） |",
+    "| site/reader/culture/明代市井百态对照专题.html | W1499 | reader 产物同步（W1498 市井提质内容） |"
   ],
   "chain_artifacts": [
     ".github/workflows/README.md",
