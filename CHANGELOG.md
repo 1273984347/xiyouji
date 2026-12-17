@@ -1,3 +1,14 @@
+### W1501（2026-12-18）：T1 海禁单文档提质：精确引文/视角盲区/信息层/边缘人群/限度/术语与元信息
+
+> **来源**：用户 2026-12-18 令「开海禁小批，第二批就按这个来」——T1 海禁单文档提质（不新增专题、不扩 T1 名单，第二批卫所按同标准）。
+> - **命令单篇提质（20.4→28.7KB）**：`docs/04-文化与历史背景/明代海禁政策对照专题.md`——新增精确原文引文 4 条（第1回海外傲来国/第2回飘过东西洋/第49回老鼋驮渡/第98回无底船渡海，均语料精确子串）；新增 §2.5 四家研究视角互补与盲区、§3.5 海禁信息层（文牒/法旨/船引/禁令）、§4.4 海禁边缘人群（渔民/私商/假倭）、§七 史料出处与研究限度（四条限度）、§八 关键术语表 13 条（含孙悟空/玄奘）、§九 关联文档补海外贸易/社会风俗；旧七→九，旧引文与正文未改。
+> - **元信息块补齐**：生成来源 人工撰写 / 生成模型 DeepSeek-V4.1-Flash / 生成日期 2026-12-18。
+> - **三检实证**：`check_citations --file` 8 条规范引文命中率 100%；`check_glossary --file` PASS（补规范词 孙悟空/玄奘）；`check_frontmatter --file` PASS；reader 页同步重建（site/reader/culture/明代海禁政策对照专题.html）。
+> - **T1 进度**：市井 W1498 ✅ / 版本补遗 W1499 ✅ / 海禁 W1501 ✅；下一批卫所按同标准（TODOS T1 已记）。
+> - **验证**：pytest 与 docs 门禁见收官提交验证栏。
+> - **文件**：docs/04-文化与历史背景/明代海禁政策对照专题.md、site/reader/culture/明代海禁政策对照专题.html、scripts/output/_w1167_nav_plan.json、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、scripts/output/_w1501_spec.json
+> - **状态**：已落地（认领登记 W1501·待提交）。
+
 ### W1500（2026-12-18）：T12 人工 5 处锚点收口：目录锚点/文字对齐 4 处 + T137 附录补齐
 
 > **来源**：用户 2026-12-18 对 T12 人工 5 处清单逐条确认「1–5 都同意」——只改 5 个报告的目录行，正文标题不动。
@@ -338,7 +349,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1500），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1501），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -855,19 +866,6 @@
 > - **根因**：A2b 原判据 = 两次采样（间隔 700ms）比较 `.star-node` 的 DOM transform；但无头/后台页的 `requestAnimationFrame` 会被浏览器冻结，d3-force 的 tick 停走 ⇒ 两次读数相同 ⇒ 误判红（与内容无关，docs-only 提交也可复现）。
 > - **修法（判据强度不降）**：改为直接推进页面已暴露的 `window.__heroStarMap.sim`：`alpha(0.9)` + `tick()`×20，比较**仿真节点坐标** `sim.nodes()[0].x/y` 前后值。注意 `sim.tick()` 只保证推进仿真、不保证派发 tick 事件，故不能用 DOM transform 判定。
 > - **文件**：tests/e2e/test_site_quality.js、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1438_spec.json
-
-
-### W1437（2026-12-08）：静态 JS scope 收窄小批验证
-
-**本批要点**（W1437 静态 JS scope 收窄小批验证）：
-
-> **来源**：用户 2026-12-08 令「先跑一轮小批测试验证算法」——W1436 上线的静态 JS 引用页收窄此前只经自测（label-contrast → 108 页定向），未见 CI 实测。
-> - **改动（零行为）**：site/static/js/label-contrast.js 仅在 shapeDescriptors 注释补一条边界说明（apply 期间布局位移时缓存短暂过期，下一轮 200ms 节流重算自愈）——不改任何逻辑、不改任何页面内联脚本。
-> - **验证目的**：Screenshot Review 的 Determine screenshot scope 应判 **scope=targeted**、changed_names ≈ 106 页（全量 HTML 875），墙钟预期从全量 967s 降到约 570s（模型：初始开销 94s + gates 0.597s/页×108 + batch 2.86s/页×110 + slice 缩放）。
-> - **实测补盲（本批真实产出）**：用本批改动面预判时发现收窄规则**从未能触发**——`archive/docs/archive-log.jsonl` 不在任何非可视化前缀里、`site/rss.xml` 按 `site/*` 兜底成 full。已在 `check_screenshot_scope.py` 补 `archive/` 前缀与 `NONVISUAL_SITE_FILES`（rss/sitemap/robots），并加 4 条自测；复判本批 = **scope=targeted · 106 页**。
-> - **判据**：CI 全绿且 scope=targeted；墙钟对照 967s（全量）与 570s（模型）；若回退 full 须在结论里写明触发条件（引用页>160 / loaders 命中 / 混合改动）。
-> - **实测结果（补记 2026-12-08·推送后回读）**：Screenshot Review **967s → 381s（−586s·−60.6%）**；分步 Chart render gates **522s → 76s（−446s）**、batch screenshots 266s → 213s、slice 85s → 5s、固定开销 ≈94s 不变；同一轮 CI 332s → 283s、Security 202s → 157s、Lighthouse 217s → 224s；七项工作流全 success。结论：`scope=targeted` · 106 页生效，实测优于模型预估 ≈570s（模型高估 batch/slice 单价）。
-> - **文件**：site/static/js/label-contrast.js、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1437_spec.json
 
 
 # 更新日志
