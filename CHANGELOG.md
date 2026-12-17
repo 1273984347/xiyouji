@@ -1,3 +1,13 @@
+### W1500（2026-12-18）：T12 人工 5 处锚点收口：目录锚点/文字对齐 4 处 + T137 附录补齐
+
+> **来源**：用户 2026-12-18 对 T12 人工 5 处清单逐条确认「1–5 都同意」——只改 5 个报告的目录行，正文标题不动。
+> - **5 处目录项处置**：① 外部评审 10-17:19 `#七后续行动` → `#七后续行动w776-全部执行完毕` 并同步文字；② 工作复盘 11-27:24 → `#附录-b-区间批次清单26-批主题分组` 并同步文字；③ T10:31 → `#14-开放项的收敛建议5-条开放条目--3-个根因含实证修正`，旧目录「三项开放项」为陈旧文案，同步为「5 条开放条目 / 3 个根因·含实证修正」；④ T137:20 `[附录](#附录)` 全文件无对应标题或内容 → 删除死项后第 48 门禁报 C03「附录」新增缺失（模板 §4.2 要求附录；原仅靠 TOC 字面占位）→ 按模板补齐**真实附录「附录：复核命令与证据索引」**（仅汇编正文已引用的 4 条复核入口：回填单测/`is-ancestor` 逐行核验/全量门禁/台账回填工具 + 证据位置，不新增结论）并补有效锚点；⑤ T26:31 → `#附录-c术语表` 并删去不存在的「保留项清单」文案。
+> - **复扫与门禁**：`scan_anchor_broken(docs/11-方案报告)` = 0（W1497 修复 27 处 + 本批人工 5 处收口完成）；`check_plan_template --gate` 0 FAIL（T137 补附录后三文件全 PASS）；`selfheal_loop --self-test` 7/7。
+> - **载体**：`docs/agent/agent-relay-protocol.md` §11.4 回填 W1500 处置依据（含 T137 补实附录与 T26 无清单证据）。
+> - **验证**：docs 门禁与全量门禁见收官提交验证栏。
+> - **文件**：docs/11-方案报告/审查与评审/外部评审回应与逐项核查报告-2026-10-17.md、docs/11-方案报告/工作复盘与优化分析报告/工作复盘与优化分析报告-2026-11-27.md、docs/11-方案报告/计划方案/T10-任务计划执行与经验沉淀报告-2026-10-22.md、docs/11-方案报告/计划方案/T137-任务计划执行与经验沉淀报告-2026-11-23.md、docs/11-方案报告/计划方案/T26-任务计划执行与经验沉淀报告-2026-10-25.md、docs/agent/agent-relay-protocol.md、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、scripts/output/_w1500_spec.json、scripts/output/_w1500_cascade_files.txt
+> - **状态**：已落地（认领登记 W1500·待提交）。
+
 ### W1499（2026-12-18）：T1 版本演变补遗外证补强：五条证据分级 + 学术索引链接 + 限度
 
 > **来源**：用户 2026-12-18 令「版本补遗那条也一起先做，外证补强」。
@@ -328,7 +338,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1499），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1500），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -858,20 +868,6 @@
 > - **判据**：CI 全绿且 scope=targeted；墙钟对照 967s（全量）与 570s（模型）；若回退 full 须在结论里写明触发条件（引用页>160 / loaders 命中 / 混合改动）。
 > - **实测结果（补记 2026-12-08·推送后回读）**：Screenshot Review **967s → 381s（−586s·−60.6%）**；分步 Chart render gates **522s → 76s（−446s）**、batch screenshots 266s → 213s、slice 85s → 5s、固定开销 ≈94s 不变；同一轮 CI 332s → 283s、Security 202s → 157s、Lighthouse 217s → 224s；七项工作流全 success。结论：`scope=targeted` · 106 页生效，实测优于模型预估 ≈570s（模型高估 batch/slice 单价）。
 > - **文件**：site/static/js/label-contrast.js、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1437_spec.json
-
-
-### W1436（2026-12-08）：3D 页判据加固与 CI 提速批
-
-**本批要点**（W1436 3D 页判据加固与 CI 提速批）：
-
-> **来源**：用户 2026-12-08 令「都做了，并优化 CI 时间效率」——承接 W1435 复盘的三项加固建议。
-> - **加固一（规模上限·双页）**：`tests/unit/test_w1436_rel3d_scale_cap.py` 钉 nodes ≤ 33 / links ≤ 48（现状 22/32 的 1.5 倍），**zh + EN 双页同判**；计数口径改为「id 紧跟 name / source 紧跟 target」结构判据，跨多行展开与单行紧凑两种数据格式。
-> - **加固二（首帧埋点进报告）**：双页加 `rel3d-init-start` / `rel3d-init-built` / `rel3d-first-frame` 三 mark 与 `window.__rel3dPerf`；第 43 槽 `probeInPage` 回读、`projectPage` 投影落盘 `chart-values-report.json`（自测 T14 锁字段），摘要行打印实测读数（本机：zh init=71ms/firstFrame=123ms · EN 65/122ms）。仅观测不判红。
-> - **加固三（预算维持）**：Lighthouse 3D 页 TBT 预算保持 900ms 不放宽。
-> - **CI 提速**：`check_screenshot_scope.py` 新增静态 JS 引用页收窄——W1435 实证仅 `label-contrast.js` 变更就触发全量（Chart render gates 523s + batch screenshots 320s），而该脚本仅约 106/875 页引用。三条保守回退：引用页 0 / 他处 JS 出现该脚本名 / 引用页 > **160**（按 gates 0.60s + batch 3.44s 的成本对拍，平衡点 ≈209，取 160 留边距）。
-> - **对抗审查回批（W1400 触发·本批派发）**：H1 报告投影漏 `rel3dPerf`（声明≠落地）→ 补投影 + T14 自测；H2 定向截图 zh/en 同名页落盘互相覆盖 → `batch_screenshots.js` 同名时加目录前缀消歧（非同名页文件名不变）；H3 EN 页仍是被 W1435 漏掉的旧实现（逐节点几何 + 单体 init）→ 本批同步 W1435 修法并纳入双页判据；M2 收窄阈值 60% 过宽 → 改 160 成本对拍；M3 loaders 扫描误把 `site/data/*.js` 文档提及与 `site/js/` 自引用当加载器 → 排除数据件与全前缀自引用；M4 only 清单重复与 `_template/_shell` → 去重并排除。
-> - **预期收益**：静态 JS 类批次的截图审查由全量（约 1000s）降为定向（分钟级）；全量触发条件（workflow/审查脚本/站点页变更）不变。
-> - **文件**：site/data/character-relationship-3d.html、site/en/character-relationship-3d.html、tests/unit/test_w1436_rel3d_scale_cap.py、scripts/check_chart_values.js、scripts/check_screenshot_scope.py、scripts/batch_screenshots.js、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1436_spec.json
 
 
 # 更新日志

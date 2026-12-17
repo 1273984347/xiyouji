@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1436（2026-12-08）：3D 页判据加固与 CI 提速批
+
+**本批要点**（W1436 3D 页判据加固与 CI 提速批）：
+
+> **来源**：用户 2026-12-08 令「都做了，并优化 CI 时间效率」——承接 W1435 复盘的三项加固建议。
+> - **加固一（规模上限·双页）**：`tests/unit/test_w1436_rel3d_scale_cap.py` 钉 nodes ≤ 33 / links ≤ 48（现状 22/32 的 1.5 倍），**zh + EN 双页同判**；计数口径改为「id 紧跟 name / source 紧跟 target」结构判据，跨多行展开与单行紧凑两种数据格式。
+> - **加固二（首帧埋点进报告）**：双页加 `rel3d-init-start` / `rel3d-init-built` / `rel3d-first-frame` 三 mark 与 `window.__rel3dPerf`；第 43 槽 `probeInPage` 回读、`projectPage` 投影落盘 `chart-values-report.json`（自测 T14 锁字段），摘要行打印实测读数（本机：zh init=71ms/firstFrame=123ms · EN 65/122ms）。仅观测不判红。
+> - **加固三（预算维持）**：Lighthouse 3D 页 TBT 预算保持 900ms 不放宽。
+> - **CI 提速**：`check_screenshot_scope.py` 新增静态 JS 引用页收窄——W1435 实证仅 `label-contrast.js` 变更就触发全量（Chart render gates 523s + batch screenshots 320s），而该脚本仅约 106/875 页引用。三条保守回退：引用页 0 / 他处 JS 出现该脚本名 / 引用页 > **160**（按 gates 0.60s + batch 3.44s 的成本对拍，平衡点 ≈209，取 160 留边距）。
+> - **对抗审查回批（W1400 触发·本批派发）**：H1 报告投影漏 `rel3dPerf`（声明≠落地）→ 补投影 + T14 自测；H2 定向截图 zh/en 同名页落盘互相覆盖 → `batch_screenshots.js` 同名时加目录前缀消歧（非同名页文件名不变）；H3 EN 页仍是被 W1435 漏掉的旧实现（逐节点几何 + 单体 init）→ 本批同步 W1435 修法并纳入双页判据；M2 收窄阈值 60% 过宽 → 改 160 成本对拍；M3 loaders 扫描误把 `site/data/*.js` 文档提及与 `site/js/` 自引用当加载器 → 排除数据件与全前缀自引用；M4 only 清单重复与 `_template/_shell` → 去重并排除。
+> - **预期收益**：静态 JS 类批次的截图审查由全量（约 1000s）降为定向（分钟级）；全量触发条件（workflow/审查脚本/站点页变更）不变。
+> - **文件**：site/data/character-relationship-3d.html、site/en/character-relationship-3d.html、tests/unit/test_w1436_rel3d_scale_cap.py、scripts/check_chart_values.js、scripts/check_screenshot_scope.py、scripts/batch_screenshots.js、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1436_spec.json
+
 ### W1435（2026-12-08）：3D 页 TBT 稳定化批
 
 **本批要点**（W1435 3D 页 TBT 稳定化批）：

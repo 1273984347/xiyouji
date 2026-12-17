@@ -177,8 +177,6 @@
 
 
 
-| W1440 | path-injection 守卫收敛：合取守卫改单条件 startsWith + 归一复用同一根（4 条告警复核归零） | ff592809d | W1440 | **已收官**（ff592809d·git 反填·共 3 笔·P-43-01） | ROGSTRIX@xiyouji-9b5369 | xiyouji-agent-web/server/engine/tools.ts | 本会话（W1440） | xiyouji-agent-web/server/engine/tools.ts · TODOS.md · HANDOVER.md · CHANGELOG.md |
-| W1441 | 项目口径量化对比报告入库 + 项目说明写入 4 项口径保留（不写零豁免全绿） | 9e167ab9f | W1441 | **已收官**（9e167ab9f·git 反填·共 1 笔·P-43-01·对抗审查已派发） | 本会话（W1441） | — | 本会话（W1441） | docs/11-方案报告/治理与核查/w1441-项目口径量化对比报告.md · docs/00-导读/项目说明.md · docs/00-导读/遗留总账.md |
 | W1442 | P1 安全批 agent-web tools.ts Windows 保护路径 ADS/尾点绕过根修 | da62d64db | W1442 | **已收官**（da62d64db·git 反填·共 1 笔·P-43-01） | 本会话（W1442） | xiyouji-agent-web/server/engine/tools.ts · xiyouji-agent-web/server/engine/tools.test.ts | 本会话（W1442） | xiyouji-agent-web/server/engine/tools.ts · xiyouji-agent-web/server/engine/tools.test.ts · docs/00-导读/遗留总账.md |
 | W1443 | P2 三项清偿：铁律数声明与判据根修 / 台账幽灵文件 / stats-index 表格断裂 | 0a21fd276 | W1443 | **已收官**（0a21fd276·git 反填·共 1 笔·P-43-01） | 本会话（W1443） | AGENTS.md · CLAUDE.md · scripts/check_claude_md.py · scripts/stats.py | 本会话（W1443） | AGENTS.md · CLAUDE.md · scripts/check_claude_md.py · docs/00-导读/W批次编号对账表.md · scripts/stats.py · scripts/output/stats-index.md · docs/00-导读/遗留总账.md |
 | W1444 | 台账文件清单实存性判据（L-23 残余根修） | 792d62832 | W1444 | **已收官**（792d62832·git 反填·共 1 笔·P-43-01） | 本会话（W1444） | scripts/check_governance_docs.py | 本会话（W1444） | scripts/check_governance_docs.py · docs/00-导读/W批次编号对账表.md |
@@ -237,3 +235,4 @@
 | W1497 | T12 批准落地：锚点漂移诊断类（同文件 #fragment 高置信唯一）+ 实时候选 32 断锚中处理 27 高置信 + 5 人工留白 | 47b0d94aa | W1497 | **已收官**（47b0d94aa·git 反填·共 1 笔·P-43-01） | 本会话（W1497） | — | 本会话（W1497） | scripts/selfheal_loop.py · tests/unit/test_selfheal_loop.py · docs/agent/agent-relay-protocol.md |
 | W1498 | T1 市井单文档提质：明代市井百态对照专题扩写（新增引文/市井信息层/女性边缘/史料限度 + 专题互链） | 42da0d4cd | W1498 | **已收官**（42da0d4cd·git 反填·共 1 笔·P-43-01） | 本会话（W1498） | — | 本会话（W1498） | docs/04-文化与历史背景/明代市井百态对照专题.md |
 | W1499 | T1 版本演变补遗外证补强：新增五条外证分级表 + 学术索引链接（V02/V03/A01/A02/A04/A10/T10）+ 限度声明 | 3a638c398 | W1499 | **已收官**（3a638c398·git 反填·共 1 笔·P-43-01） | 本会话（W1499） | — | 本会话（W1499） | docs/04-文化与历史背景/版本演变补遗-平话层.md |
+| W1500 | T12 人工 5 处锚点收口：TOC 锚点/目录文字与标题对齐 4 处 + T137 补真实附录（第 48 门禁 C03 根修） + 协议 §11.4 回填（docs/11-方案报告 断锚 5→0） | —（待回填） | W1500 | **已收官**（hash 待下批反填·认领·未收官） | 本会话（W1500） | — | 本会话（W1500） | docs/11-方案报告/审查与评审/外部评审回应与逐项核查报告-2026-10-17.md · docs/11-方案报告/工作复盘与优化分析报告/工作复盘与优化分析报告-2026-11-27.md · docs/11-方案报告/计划方案/T10-任务计划执行与经验沉淀报告-2026-10-22.md · docs/11-方案报告/计划方案/T137-任务计划执行与经验沉淀报告-2026-11-23.md · docs/11-方案报告/计划方案/T26-任务计划执行与经验沉淀报告-2026-10-25.md · docs/agent/agent-relay-protocol.md |
