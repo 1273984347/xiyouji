@@ -21,6 +21,10 @@ Governor 审批（绑定 patch + manifest 双 sha）→ apply → 批门禁/提�
   落盘后逐文件比对 after（不符即自动反打回滚并失败）；`revert --note` 逆向恢复并写 `reverted.json`。
 - **停线指标**：`stats` 汇总候选/通过/审批/应用/回滚；同一场景最近 10 个候选中回滚（误报）≥2
   ⇒ `stopline_active` 为真，`run` 拒绝新候选（需 Governor 复核后人工处置）。
+- **D2 双轨（W1495 · 用户 2026-12-17 三条同意）**：轨由 `git check-ignore` 自动判定并记入
+  `report/manifest/verify/approve`（A=tracked 走批门禁+CI；B=gitignored local-only 如 S4，本地仓
+  提交、永不 push）；**一次 run 混轨拒绝**；B 轨 `apply` 必须 `--track B`（或 `--track local`）
+  二次确认；A 轨门禁红仍由人工 `revert --run --note` 回滚（不自动批调用）。
 - 审批缝隙：`apply` 必须同时存在 `verify.json`(PASS) + `approve.json`（Governor 显式审批且双 sha
   对得上）；本脚本自身不调用 `approve`/`apply`，部署仍走批次门禁与人工提交。
 
@@ -157,6 +161,20 @@ def path_forbidden(rel: str) -> bool:
     return is_governance_path(rel)
 
 
+def _git_ignored(repo_root: str, rel: str) -> bool:
+    """git check-ignore：0=ignored→B 轨；1=tracked→A 轨；其他错误按 S4 路径约定 fail-closed 归 B。"""
+    p = subprocess.run(["git", "check-ignore", "-q", "--", rel], cwd=repo_root,
+                       capture_output=True)
+    if p.returncode in (0, 1):
+        return p.returncode == 0
+    return _posix(os.path.normpath(rel)).startswith("docs/S4-学术投稿/")
+
+
+def track_of(repo_root: str, scope_rel: str) -> str:
+    """W1495 D2 双轨：A=tracked 文档（走批门禁+CI）；B=gitignored local-only（如 S4·永不 push）。"""
+    return "B" if _git_ignored(repo_root, scope_rel) else "A"
+
+
 def _iter_scope_files(repo_root: str, scope_rel: str):
     top = os.path.join(repo_root, scope_rel)
     for dirpath, _dirs, files in os.walk(top):
@@ -281,7 +299,7 @@ def _scopes_from_args(args) -> list:
 
 
 def _build_manifest(repo: str, scopes: list, overrides: dict, diags: list,
-                    patch_sha: str) -> dict:
+                    patch_sha: str, track: str) -> dict:
     files = []
     for rel in sorted(overrides):
         rel_edits = [{"line": d["line"], "old_target": d["old_target"], "new_target": d["new_target"]}
@@ -293,7 +311,7 @@ def _build_manifest(repo: str, scopes: list, overrides: dict, diags: list,
             "edits": rel_edits,
         })
     return {
-        "schema": MANIFEST_SCHEMA, "scenario": SCENARIO, "scopes": scopes,
+        "schema": MANIFEST_SCHEMA, "scenario": SCENARIO, "track": track, "scopes": scopes,
         "files": files, "findings_total": len(diags), "patch_ref": PATCH_FILE,
         "patch_sha256": patch_sha, "created_at": _now(),
     }
@@ -323,8 +341,10 @@ def _sha_chain_ok(report: dict, verify: dict, approve: dict, manifest_path: str,
                   patch_path: str) -> bool:
     p_sha = report.get("patch_sha256")
     m_sha = report.get("manifest_sha256")
+    track = report.get("track")
     return bool(
-        p_sha and m_sha
+        p_sha and m_sha and track
+        and verify.get("track") == track and approve.get("track") == track
         and verify.get("verdict") == "PASS"
         and verify.get("patch_sha256") == p_sha and verify.get("manifest_sha256") == m_sha
         and approve.get("patch_sha256") == p_sha and approve.get("manifest_sha256") == m_sha
@@ -378,6 +398,11 @@ def cmd_run(args) -> int:
         if not scope_allowed(repo, sc):
             print("FAIL  scope 越出 Lv.5-1 允许根（%s）：%s" % ("/".join(ALLOWED_ROOTS), sc))
             return 1
+    tracks = sorted({track_of(repo, sc) for sc in scopes})
+    if len(tracks) > 1:
+        print("FAIL  混轨禁止：一次 run 只能单轨（A=tracked / B=local-only），当前跨 %s" % "/".join(tracks))
+        return 1
+    track = tracks[0]
     os.makedirs(run_dir, exist_ok=True)
     broken = []
     for sc in scopes:
@@ -389,11 +414,11 @@ def cmd_run(args) -> int:
     with open(patch_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(patch)
     patch_sha = _sha256(patch_path)
-    manifest = _build_manifest(repo, scopes, overrides, diags, patch_sha)
+    manifest = _build_manifest(repo, scopes, overrides, diags, patch_sha, track)
     manifest_path = os.path.join(run_dir, MANIFEST_FILE)
     _write_json(manifest_path, manifest)
     report = {
-        "schema": SCHEMA, "scenario": SCENARIO, "scope": scopes[0], "scopes": scopes,
+        "schema": SCHEMA, "scenario": SCENARIO, "track": track, "scope": scopes[0], "scopes": scopes,
         "observed_at": _now(), "broken_found": broken, "diagnoses": diags, "unresolved": unresolved,
         "patch_ref": PATCH_FILE, "patch_sha256": patch_sha,
         "manifest_ref": MANIFEST_FILE, "manifest_sha256": _sha256(manifest_path),
@@ -402,8 +427,8 @@ def cmd_run(args) -> int:
         "status": "candidate_pending_approval",
     }
     _write_json(os.path.join(run_dir, REPORT_FILE), report)
-    print("OBSERVE broken=%d resolved=%d unresolved=%d files=%d"
-          % (len(broken), len(diags), len(unresolved), len(manifest["files"])))
+    print("OBSERVE track=%s broken=%d resolved=%d unresolved=%d files=%d"
+          % (track, len(broken), len(diags), len(unresolved), len(manifest["files"])))
     for d in diags:
         print("  FIX %s:%s %s -> %s" % (d["file"], d["line"], d["old_target"], d["new_target"]))
     if args.no_verify:
@@ -430,6 +455,12 @@ def cmd_verify(args) -> int:
     if manifest.get("patch_sha256") != report.get("patch_sha256"):
         errs.append("manifest.patch_sha256 与 report 不一致")
     scopes = report.get("scopes", [report.get("scope")])
+    track = report.get("track")
+    if manifest.get("track") != track:
+        errs.append("manifest.track 与 report 不一致")
+    for sc in scopes:
+        if track_of(repo, sc) != track:
+            errs.append("track 漂移/伪造：%s 当前轨 %s ≠ report %s" % (sc, track_of(repo, sc), track))
     for sc in scopes:
         errs.extend(_policy_check(repo, sc, report.get("diagnoses", [])))
     errs.extend(_manifest_file_errors(repo, manifest, "before"))
@@ -449,7 +480,7 @@ def cmd_verify(args) -> int:
     verdict = "PASS" if (not errs and not remaining and not report.get("unresolved")) else "FAIL"
     doc = {
         "schema": "selfheal-verify.v2", "scenario": SCENARIO, "scope": report.get("scope"),
-        "scopes": scopes, "patch_sha256": report.get("patch_sha256"),
+        "scopes": scopes, "track": track, "patch_sha256": report.get("patch_sha256"),
         "manifest_sha256": report.get("manifest_sha256"),
         "broken_before": len(report.get("broken_found", [])),
         "broken_after": len(remaining) if remaining != ["<skipped>"] else -1,
@@ -476,6 +507,7 @@ def cmd_approve(args) -> int:
     patch_path = os.path.join(run_dir, PATCH_FILE)
     manifest_path = os.path.join(run_dir, MANIFEST_FILE)
     ok = (verify.get("verdict") == "PASS"
+          and verify.get("track") == report.get("track")
           and verify.get("patch_sha256") == report.get("patch_sha256")
           and verify.get("manifest_sha256") == report.get("manifest_sha256")
           and os.path.isfile(patch_path) and _sha256(patch_path) == report.get("patch_sha256")
@@ -485,6 +517,7 @@ def cmd_approve(args) -> int:
         return 1
     _write_json(os.path.join(run_dir, APPROVE_FILE), {
         "schema": "selfheal-approval.v2", "approved_by": "human-governor", "note": note,
+        "track": report.get("track"),
         "patch_sha256": report["patch_sha256"], "manifest_sha256": report["manifest_sha256"],
         "approved_at": _now(),
     })
@@ -503,11 +536,21 @@ def cmd_apply(args) -> int:
         return 1
     patch_path = os.path.join(run_dir, PATCH_FILE)
     manifest_path = os.path.join(run_dir, MANIFEST_FILE)
+    chosen = getattr(args, "track", None)
+    if chosen == "local":
+        chosen = "B"
+    if chosen and chosen != report.get("track"):
+        print("FAIL  --track=%s 与候选轨 %s 不一致" % (chosen, report.get("track")))
+        return 1
+    if report.get("track") == "B" and chosen != "B":
+        print("FAIL  B 轨（local-only）apply 需二次确认：--track B（或 --track local）")
+        return 1
     if not _sha_chain_ok(report, verify, approve, manifest_path, patch_path):
         print("FAIL  审批/验证/清单 sha 不一致，拒绝 apply")
         return 1
-    if manifest.get("patch_sha256") != report["patch_sha256"]:
-        print("FAIL  manifest 与 report 的 patch sha 不一致，拒绝 apply")
+    if (manifest.get("patch_sha256") != report["patch_sha256"]
+            or manifest.get("track") != report.get("track")):
+        print("FAIL  manifest 与 report 的 patch/track 不一致，拒绝 apply")
         return 1
     errs = _manifest_file_errors(repo, manifest, "before")
     if errs:
@@ -621,6 +664,9 @@ def self_test() -> int:
         diags, unresolved = diagnose(td, broken)
         cases.append(("T5 唯一同名诊断", len(diags) == 1 and not unresolved
                       and diags[0]["new_target"] == "../../03-主题/目标.md"))
+        cases.append(("T6 双轨判定（非仓兜底：11 方案=A / S4=B）",
+                      track_of(td, "docs/11-方案报告") == "A"
+                      and track_of(td, "docs/S4-学术投稿/06-文献") == "B"))
     for label, ok in cases:
         print("%s  %s" % ("PASS" if ok else "FAIL", label))
         failed += 0 if ok else 1
@@ -651,6 +697,8 @@ def main(argv=None) -> int:
     p_ver_root.add_argument("--root", default=None)
     p_ap = sub.add_parser("apply", help="仅当 verify PASS + 审批 + 双 sha 一致时应用 manifest")
     p_ap.add_argument("--run", required=True)
+    p_ap.add_argument("--track", choices=["A", "B", "local"], default=None,
+                      help="D2 轨确认：B 轨（local-only）必须 --track B|local 二次确认")
     p_ap.add_argument("--root", default=None)
     p_st = sub.add_parser("stats", help="观察指标：候选/应用/回滚与停线状态")
     p_st.add_argument("--root", default=None)

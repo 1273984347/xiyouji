@@ -117,7 +117,7 @@ def test_run_generates_verified_candidate_without_touching_source(repo_and_out, 
     assert rc == 0
     assert _sha(src) == before, "候选阶段不得改源文件"
     out = capsys.readouterr().out
-    assert "OBSERVE broken=2 resolved=2" in out and "VERIFY PASS" in out
+    assert "OBSERVE track=A broken=2 resolved=2" in out and "VERIFY PASS" in out
     report = json.loads((_run_dir(repo) / "report.json").read_text(encoding="utf-8"))
     verify = json.loads((_run_dir(repo) / "verify.json").read_text(encoding="utf-8"))
     assert report["status"] == "candidate_pending_approval"
@@ -341,3 +341,95 @@ def test_stopline_clear_with_single_revert(repo_and_out, capsys):
     assert sh.stopline_active(str(repo)) is False
     assert sh.main(["stats", "--root", str(repo)]) == 0
     assert "stopline=clear" in capsys.readouterr().out
+
+# ---------------------------------------------------------------------------
+# W1495 D2 双轨：git check-ignore 自动定轨 / 混轨拒绝 / B 轨 apply 二次确认
+# ---------------------------------------------------------------------------
+
+def _ignore_s4(repo: Path) -> None:
+    (repo / ".gitignore").write_text("docs/S4-学术投稿/\n", encoding="utf-8")
+
+
+def test_track_detection_auto_and_mixed_scope_refused(repo_and_out, capsys):
+    repo = repo_and_out
+    (repo / "docs" / "10-方法论沉淀").mkdir(parents=True)
+    # 无 .gitignore 时 S4 视为 tracked（A）；写入 ignore 后 S4→B，普通文档根仍 A
+    assert sh.track_of(str(repo), "docs/S4-学术投稿/06-文献") == "A"
+    _ignore_s4(repo)
+    assert sh.track_of(str(repo), "docs/S4-学术投稿/06-文献") == "B"
+    assert sh.track_of(str(repo), "docs/S4-学术投稿/02-大纲与规划") == "B"
+    assert sh.track_of(str(repo), "docs/11-方案报告") == "A"
+    assert sh.track_of(str(repo), "docs/10-方法论沉淀") == "A"
+    capsys.readouterr()
+    rc = sh.main(["run", "--scope", "docs/S4-学术投稿/06-文献", "--scope", "docs/10-方法论沉淀",
+                  "--run", str(_run_dir(repo)), "--root", str(repo)])
+    assert rc == 1
+    out = capsys.readouterr().out
+    assert "混轨禁止" in out and "A/B" in out
+
+
+def test_b_track_requires_secondary_confirmation_on_apply(repo_and_out, capsys):
+    repo = repo_and_out
+    _ignore_s4(repo)
+    rd = _run_dir(repo)
+    src = repo / "docs" / "S4-学术投稿" / "06-文献" / "PDF" / "INDEX.md"
+    before = _sha(src)
+    rc = sh.main(["run", "--scope", "docs/S4-学术投稿/06-文献", "--run", str(rd), "--root", str(repo)])
+    assert rc == 0
+    out = capsys.readouterr().out
+    assert "OBSERVE track=B" in out
+    report = json.loads((rd / "report.json").read_text(encoding="utf-8"))
+    manifest = json.loads((rd / "manifest.json").read_text(encoding="utf-8"))
+    verify = json.loads((rd / "verify.json").read_text(encoding="utf-8"))
+    assert (report["track"], manifest["track"], verify["track"]) == ("B", "B", "B")
+    assert sh.main(["approve", "--run", str(rd), "--note", "批准 B 轨"]) == 0
+    approve = json.loads((rd / "approve.json").read_text(encoding="utf-8"))
+    assert approve["track"] == "B"
+    # 缺 --track / --track A 均拒绝且源文件不变
+    capsys.readouterr()
+    assert sh.main(["apply", "--run", str(rd), "--root", str(repo)]) == 1
+    assert "二次确认" in capsys.readouterr().out and _sha(src) == before
+    assert sh.main(["apply", "--run", str(rd), "--track", "A", "--root", str(repo)]) == 1
+    assert "不一致" in capsys.readouterr().out and _sha(src) == before
+    # --track local 等值 B：二次确认通过，落盘成功
+    assert sh.main(["apply", "--run", str(rd), "--track", "local", "--root", str(repo)]) == 0
+    assert _sha(src) != before
+    assert sh.scan_broken(str(repo), "docs/S4-学术投稿/06-文献") == []
+
+
+def test_a_track_apply_and_wrong_track_flag_refused(repo_and_out, capsys):
+    repo = repo_and_out
+    _ignore_s4(repo)
+    base = repo / "docs" / "11-方案报告"
+    (base / "target").mkdir(parents=True, exist_ok=True)
+    (base / "target" / "目标.md").write_text("# 目标\n", encoding="utf-8")
+    (base / "a.md").write_text("- [目标](目标.md)\n", encoding="utf-8")
+    rd = _run_dir(repo)
+    rc = sh.main(["run", "--scope", "docs/11-方案报告", "--run", str(rd), "--root", str(repo)])
+    assert rc == 0
+    assert "OBSERVE track=A" in capsys.readouterr().out
+    report = json.loads((rd / "report.json").read_text(encoding="utf-8"))
+    assert report["track"] == "A"
+    assert sh.main(["approve", "--run", str(rd), "--note", "批准 A 轨"]) == 0
+    # 传 B/local 视为轨不符拒绝
+    assert sh.main(["apply", "--run", str(rd), "--track", "B", "--root", str(repo)]) == 1
+    assert "不一致" in capsys.readouterr().out
+    # A 轨无需二次确认，直接 apply 成功
+    assert sh.main(["apply", "--run", str(rd), "--root", str(repo)]) == 0
+    assert "[目标](target/目标.md)" in (base / "a.md").read_text(encoding="utf-8")
+
+
+def test_track_tampered_in_report_rejected(repo_and_out, capsys):
+    repo = repo_and_out
+    rd = _run_dir(repo)
+    rc = sh.main(["run", "--scope", "docs/S4-学术投稿/06-文献", "--run", str(rd), "--root", str(repo)])
+    assert rc == 0
+    # 当前 S4 未 ignore（track=A）；把 report/manifest/approve 轨改成 B 模拟伪造
+    report = json.loads((rd / "report.json").read_text(encoding="utf-8"))
+    assert report["track"] == "A"
+    report["track"] = "B"
+    (rd / "report.json").write_text(json.dumps(report), encoding="utf-8")
+    capsys.readouterr()
+    assert sh.main(["verify", "--run", str(rd), "--root", str(repo)]) == 1
+    verify = json.loads((rd / "verify.json").read_text(encoding="utf-8"))
+    assert any("track" in e for e in verify["policy_errors"])

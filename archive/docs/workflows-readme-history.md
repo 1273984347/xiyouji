@@ -302,3 +302,4 @@
 + W1492 CI 红根修：台账文件清单判据只认 git tracked 路径并固化负例单测，W1490/W1491 登记改用 tracked 路径·无 workflow 结构改动）。
 + W1493 Lv.5-1 扩面冻结并加守卫单测 + Lv.5-2 受控扩面闭环设计草案：三问推荐、最小包、拍板清单 + W1482 失真表述订正·无 workflow 结构改动）。
 + W1494 Lv.5-2 最小包：治理本体黑名单 + manifest 多候选双 sha 审批 + apply 校验自动回滚 + revert 回滚留痕 + stats 停线指标，D2 双轨细则待拍板·无 workflow 结构改动）。
++ W1495 Lv.5-2 D2 双轨落地：git check-ignore 自动定轨并四处标注 + 混轨拒绝 + B 轨 apply --track local 二次确认，单测 23 passed·无 workflow 结构改动）。

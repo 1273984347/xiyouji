@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1431（2026-12-07）：批次命名 v2 P3 迁移批
+
+**本批要点**（W1431 批次命名 v2 P3 迁移批）：
+
+> **来源**：W1428 裁决的分批迁移 P3（产物层），用户 2026-12-07 令「开始 P3」。
+> - **迁移面（175 件）**：174 件为 3 位号补零（`_w736_spec.json` → `_w0736_spec.json` 等），1 件为位置与大小写双错（`svg_text_contrast_remaining_W1283.json` → `_w1283_svg_text_contrast_remaining.json`）；全部 `git mv` 保留历史。
+> - **活引用同步（46 处 / 14 件）**：icon 白名单（check_icon_fields / stats / patch_ratio）、j1 审计输出、scan_targets 默认输出、朱砂豁免册与自检临时名、文档规范与 gates 的判据锚点、STRUCTURE 与两处部署 README。
+> - **生成器收敛（单源）**：新增 `utils/gate_common.manifest_relpath`，`batch_cascade` 与 `chain_sync` 共用，级别清单自 W1431 起吐 `scripts/output/_w####_cascade_files.txt`；W1431 前的 426 件历史清单冻结豁免（不改写历史）。
+> - **判据复核**：`check_batch_naming.py --full` artifacts 175→0，全仓 **0 违规 / 7,938 文件**（426 件历史清单按豁免单列）。
+> - **测试面**：`pytest tests/unit -q` = 1942 passed（4 skipped）；第 42 槽覆盖、第 51 槽提交范围均绿。
+
+> - **文件**：scripts/batch_cascade.py、scripts/chain_sync.py、scripts/utils/gate_common.py、scripts/check_icon_fields.py、scripts/j1_name_audit.py、scripts/scan_targets.py、scripts/stats.py、scripts/patch_ratio.py、scripts/check_vermilion_solid.js、scripts/check_review_trigger.py、scripts/README.md、docs/00-导读/文档规范.md、docs/agent/gates.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1431_spec.json
+
 ### W1430（2026-12-07）：批次命名 v2 P2 迁移批
 
 **本批要点**（W1430 批次命名 v2 P2 迁移批）：

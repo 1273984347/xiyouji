@@ -1,3 +1,15 @@
+### W1495（2026-12-17）：Lv.5-2 D2 双轨落地：自动定轨 + 混轨拒绝 + B 轨二次确认
+
+> **来源**：用户 2026-12-17 拍板「三条都同意，按推荐写进 selfheal_loop.py 补测」——D2 双轨细则（协议 §10.7）从说明稿转为已落地。
+> - **自动定轨**：`track_of()` 用 `git check-ignore` 判 A（tracked 文档）/B（gitignored local-only 如 S4），非 git 环境按 S4 路径约定 fail-closed 归 B；`track` 写入 `report.json`/`manifest.json`/`verify.json`/`approve.json` 四处并跨文件一致校验；`verify` 另核当前轨与 report 一致（篡改 track 必拒）。
+> - **混轨拒绝**：`run` 对全部 `--scope` 求轨集合，跨 A/B 直接 FAIL「混轨禁止」（一次 run 只允许单轨）。
+> - **B 轨二次确认**：`apply` 对 track=B 必须 `--track B` 或 `--track local`（等价）；不传报「二次确认」拒绝、传错轨报「不一致」拒绝，源文件均保持不变；A 轨无需二次确认，错传 B 也拒绝。
+> - **门禁红回滚维持人工**：`revert --run <run> --note`（不自动批调用）——按第三条推荐已同意。
+> - **测试与协议**：`test_selfheal_loop` 19→**23 passed**（新增自动定轨与混轨拒绝 / B 轨二次确认与 `--track local` / A 轨错传拒绝 / track 篡改 verify 必拒）；`--self-test` 6/6；协议 §10.4 D2=✅、§10.6 增实施行、§10.7 改「已拍板·已落地」并补 A/B 命令序列；TODOS 销 T11。
+> - **验证**：pytest test_selfheal_loop 23 passed + self-test 6/6 + ruff/复杂度通过 + 全量门禁见收官提交验证栏。
+> - **文件**：scripts/selfheal_loop.py、tests/unit/test_selfheal_loop.py、docs/agent/agent-relay-protocol.md、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1495_spec.json
+> - **状态**：已落地（认领登记 W1495·待提交）。
+
 ### W1494（2026-12-17）：Lv.5-2 最小包实施：治理黑名单 + manifest 双 sha 审批 + revert 回滚 + 停线指标
 
 > **来源**：用户 2026-12-17 拍板 D1 同意、D3 同意，「先改最小包」；并追问 D2 双轨如何落地（细则写入 §10.7 待拍板）。
@@ -274,7 +286,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1494），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1495），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -872,20 +884,6 @@
 > - **测试面**：`pytest tests/unit/test_w1432_dep_vulns.py + test_w1392_dep_security.py` = 8 passed；`check_action_refs.py` PASS；desktop `npm test` 通过。
 
 > - **文件**：scripts/check_dep_vulns.py、tests/unit/test_w1432_dep_vulns.py、.github/workflows/dependency-audit.yml、.github/workflows/README.md、docs/10-方法论沉淀/批次交付流水线.md、xiyouji-desktop/package.json、xiyouji-desktop/package-lock.json、xiyouji-desktop/tests/updater-config.test.mjs、scripts/lighthouse/package.json、scripts/lighthouse/package-lock.json、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1432_spec.json
-
-
-### W1431（2026-12-07）：批次命名 v2 P3 迁移批
-
-**本批要点**（W1431 批次命名 v2 P3 迁移批）：
-
-> **来源**：W1428 裁决的分批迁移 P3（产物层），用户 2026-12-07 令「开始 P3」。
-> - **迁移面（175 件）**：174 件为 3 位号补零（`_w736_spec.json` → `_w0736_spec.json` 等），1 件为位置与大小写双错（`svg_text_contrast_remaining_W1283.json` → `_w1283_svg_text_contrast_remaining.json`）；全部 `git mv` 保留历史。
-> - **活引用同步（46 处 / 14 件）**：icon 白名单（check_icon_fields / stats / patch_ratio）、j1 审计输出、scan_targets 默认输出、朱砂豁免册与自检临时名、文档规范与 gates 的判据锚点、STRUCTURE 与两处部署 README。
-> - **生成器收敛（单源）**：新增 `utils/gate_common.manifest_relpath`，`batch_cascade` 与 `chain_sync` 共用，级别清单自 W1431 起吐 `scripts/output/_w####_cascade_files.txt`；W1431 前的 426 件历史清单冻结豁免（不改写历史）。
-> - **判据复核**：`check_batch_naming.py --full` artifacts 175→0，全仓 **0 违规 / 7,938 文件**（426 件历史清单按豁免单列）。
-> - **测试面**：`pytest tests/unit -q` = 1942 passed（4 skipped）；第 42 槽覆盖、第 51 槽提交范围均绿。
-
-> - **文件**：scripts/batch_cascade.py、scripts/chain_sync.py、scripts/utils/gate_common.py、scripts/check_icon_fields.py、scripts/j1_name_audit.py、scripts/scan_targets.py、scripts/stats.py、scripts/patch_ratio.py、scripts/check_vermilion_solid.js、scripts/check_review_trigger.py、scripts/README.md、docs/00-导读/文档规范.md、docs/agent/gates.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1431_spec.json
 
 
 # 更新日志
