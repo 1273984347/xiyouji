@@ -236,4 +236,4 @@
 | W1504 | pitfalls 补 2 条坑（reader 全量重建抹 CSP / 生成物 RSS 未暂存 C4-f·W1503 实证） | 4cb48d849 | W1504 | **已收官**（4cb48d849·git 反填·共 1 笔·P-43-01） | 本会话（W1504） | — | 本会话（W1504） | pitfalls.md · docs/agent/pitfalls-topics/git-concurrency.md · docs/agent/pitfalls-topics/flow-collab.md · TODOS.md · HANDOVER.md |
 | W1505 | T3 引用缺口清单：双轴扫描工具与取证报告（链接口径与结构化实体口径甄别） | 477ddcdcd | W1505 | **已收官**（477ddcdcd·git 反填·共 1 笔·P-43-01） | 本会话（W1505） | — | 本会话（W1505） | TODOS.md · HANDOVER.md · docs/11-方案报告/计划方案 |
 | W1506 | T3 销号：TODOS 删除 T3 行（引用缺口清单归零判据满足），结论落 HANDOVER/CHANGELOG | b36d48d69 | W1506 | **已收官**（b36d48d69·git 反填·共 1 笔·P-43-01） | 本会话（W1506） | — | 本会话（W1506） | TODOS.md · HANDOVER.md |
-| W1507 | T2 销号：删除 TODOS §二 T2 行（已完成·W1473 查证），结论落 HANDOVER/CHANGELOG | —（待回填） | W1507 | **已收官**（hash 待下批反填·认领·未收官） | 本会话（W1507） | — | 本会话（W1507） | TODOS.md · HANDOVER.md |
+| W1507 | T2 销号：删除 TODOS §二 T2 行（已完成·W1473 查证），结论落 HANDOVER/CHANGELOG | b0a385d62 | W1507 | **已收官**（b0a385d62·git 反填·共 1 笔·P-43-01） | 本会话（W1507） | — | 本会话（W1507） | TODOS.md · HANDOVER.md |
