@@ -1,0 +1,38 @@
+{
+  "batch": "W1503",
+  "steps": {
+    "cascade": [],
+    "archive": [],
+    "rebuild": [],
+    "precheck": [],
+    "selfref": [],
+    "add": [],
+    "pycompile": [],
+    "backfill": [],
+    "refresh": [
+      "scripts/output/INDEX.md",
+      "scripts/output/README.md"
+    ],
+    "stats": [],
+    "versions": [],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "site/sitemap.xml"
+    ],
+    "entrymap": [],
+    "docnums": [],
+    "regsurface": [],
+    "mutation": [],
+    "csp": [],
+    "cspcheck": [],
+    "sync": [],
+    "gate": [
+      "site/rss.xml"
+    ]
+  }
+}

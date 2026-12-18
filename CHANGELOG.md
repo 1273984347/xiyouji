@@ -1,3 +1,14 @@
+### W1503（2026-12-18）：T1 科举轻整理 + T1 销号
+
+> **来源**：用户 2026-12-18 令「就按你说的，科举那格先轻整理，把 T1 销号」——按既定口径对科举只做轻整理并销号 T1。
+> - **科举轻整理（55.4→58.2KB）**：`docs/04-文化与历史背景/明代科举制度对照专题.md`——补元信息块 v2 三行（生成来源/生成模型/生成日期）；§八 关键术语表补规范词孙悟空、玄奘两行（术语门禁从 FAIL 转 PASS）；新增 §十 史料出处与研究限度（四家现代二手研究非一手档案·明代科举原始依据·时段差异·层级地域差异·方法边界四条限度）。4 条原文引文与正文各节一律不动，严守「轻整理」不扩面。
+> - **三检实证**：`check_citations --file` 4 条规范引文 100%、`check_glossary --file` PASS（补规范词后）、`check_frontmatter --file` PASS（元信息 v2）；占位符残留扫描 0。
+> - **T1 销号**：明代社会史四篇（市井 W1498 / 海禁 W1501 / 卫所 W1502 / 科举 W1503）+ 版本演变补遗（W1499）五篇全部收官；TODOS.md §二 T1 行删除，HANDOVER §二 A5 标注「T1 五篇提质 W1503 全部收官销号」。不新增专题只提质的既定口径维持。
+> - **reader 同步**：科举 reader 页按新源重建，CSP/导航/RSS 链按序重跑，无关页零漂移。
+> - **验证**：pytest 与全量门禁见收官提交验证栏。
+> - **文件**：docs/04-文化与历史背景/明代科举制度对照专题.md、site/reader/culture/明代科举制度对照专题.html、scripts/output/_w1167_nav_plan.json、site/rss.xml、TODOS.md、HANDOVER.md、scripts/output/_w1503_spec.json
+> - **状态**：已落地（认领登记 W1503·待提交）。
+
 ### W1502（2026-12-18）：T1 卫所单文档提质 + 海禁引文复核订正
 
 > **来源**：用户 2026-12-18 令「开卫所小批；海禁这批的引用再核一遍，别漏了」——T1 卫所单文档提质，并逐条复核 W1501 海禁引文。
@@ -360,7 +371,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1502），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1503），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -856,17 +867,6 @@
 >   - `run_command` 的脚本 realpath 越界判据同改单条件（原合同形态，同族风险一并收敛）。
 > - **判据**：推送后 CodeQL 重扫 `code-scanning/alerts?state=open` = 0；若 4 条仍 open，按 false positive 附守卫证据（归一 + 单条件断言 + 163 测试）处置。
 > - **文件**：xiyouji-agent-web/server/engine/tools.ts、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1440_spec.json、scripts/output/_w1440_cascade_files.txt
-
-
-### W1439（2026-12-08）：Code scanning 告警清理
-
-**本批要点**（W1439 Code scanning 告警清理）：
-
-> **来源**：用户 2026-12-08 令「清理 Code scanning 告警」——开放 18 条（6 error / 12 warning）。
-> - **根修（4 条 error·js/path-injection）**：`xiyouji-agent-web/server/engine/tools.ts`。原守卫用 `toRelPosix(rel).startsWith("..")`，CodeQL 不视为屏障 ⇒ 在 guardPath 解析处与 3 个 fs sink 前补**规范形态**断言（`target !== root && !target.startsWith(root + path.sep)`），语义等价 + 纵深防御。验证：agent-web 服务端测试 **163 pass / 0 fail**。
-> - **有据处置（14 条）**：#143 used-in-tests（测试断言）；#142/#141 won't-fix（小游戏装饰性随机）；#136–#133 won't-fix（docs/ 设计样板页，非部署面、数据为页内常量）；#132 won't-fix（样板自查 emoji 正则有意宽区间）；#131/#130/#129/#128 won't-fix（本地审计工具，输入为受信仓库 HTML，非清洗器）；#127 won't-fix（直推 main + 三重闸门，分支保护会阻断交付路径）；#63 false-positive（glob 全锁 14.0.8 ≥ 修复版 14.0.6，Scorecard 为修复前快照）。
-> - **判据**：推送后 CodeQL 重扫 ⇒ `code-scanning/alerts?state=open` 应为 0；若 4 条 path-injection 未自动关闭，按 false-positive 附守卫证据再处置。
-> - **文件**：xiyouji-agent-web/server/engine/tools.ts、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1439_spec.json
 
 
 # 更新日志

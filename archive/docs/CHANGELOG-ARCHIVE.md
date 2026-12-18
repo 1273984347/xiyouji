@@ -25,6 +25,16 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1439（2026-12-08）：Code scanning 告警清理
+
+**本批要点**（W1439 Code scanning 告警清理）：
+
+> **来源**：用户 2026-12-08 令「清理 Code scanning 告警」——开放 18 条（6 error / 12 warning）。
+> - **根修（4 条 error·js/path-injection）**：`xiyouji-agent-web/server/engine/tools.ts`。原守卫用 `toRelPosix(rel).startsWith("..")`，CodeQL 不视为屏障 ⇒ 在 guardPath 解析处与 3 个 fs sink 前补**规范形态**断言（`target !== root && !target.startsWith(root + path.sep)`），语义等价 + 纵深防御。验证：agent-web 服务端测试 **163 pass / 0 fail**。
+> - **有据处置（14 条）**：#143 used-in-tests（测试断言）；#142/#141 won't-fix（小游戏装饰性随机）；#136–#133 won't-fix（docs/ 设计样板页，非部署面、数据为页内常量）；#132 won't-fix（样板自查 emoji 正则有意宽区间）；#131/#130/#129/#128 won't-fix（本地审计工具，输入为受信仓库 HTML，非清洗器）；#127 won't-fix（直推 main + 三重闸门，分支保护会阻断交付路径）；#63 false-positive（glob 全锁 14.0.8 ≥ 修复版 14.0.6，Scorecard 为修复前快照）。
+> - **判据**：推送后 CodeQL 重扫 ⇒ `code-scanning/alerts?state=open` 应为 0；若 4 条 path-injection 未自动关闭，按 false-positive 附守卫证据再处置。
+> - **文件**：xiyouji-agent-web/server/engine/tools.ts、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1439_spec.json
+
 ### W1438（2026-12-08）：A2b 力导向判据去抖动
 
 **本批要点**（W1438 A2b 力导向判据去抖动）：
