@@ -1,3 +1,53 @@
+## W1509 lint 信号恢复：ESLint 配置修复 + tests ruff 清偿（2026-12-19）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（2 件） | W1509 | code-quality job 的 ruff 检查面扩到 scripts/ t |
+| archive/docs/（6 件） | W1509 | 台账行归档 |
+| docs/（1 件） | W1509 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1509 | W1509 认领行 |
+| docs/11-方案报告/（3 件） | W1509 | 链内产物自动登记（W1448） |
+| scripts/（2 件） | W1509 | 链内产物自动登记（W1448） |
+| scripts/output/（18 件） | W1509 | 本批 spec |
+| site/（4 件） | W1509 | 链内产物自动登记（W1448） |
+| site/data/（3 件） | W1509 | 链内产物自动登记（W1448） |
+| tests/e2e/（1 件） | W1509 | 链内产物自动登记（W1448） |
+| tests/unit/（5 件） | W1509 | 移除多余 UTF-8 编码声明（UP009） |
+| eslint.config.mjs | W1509 | 补齐 ignores（归档/临时/子项目/生成物/第三方库）、ecmaVersion 2022、标准浏览器全局与页内注入全局文件组，npx eslint . 0 error |
+| Makefile | W1509 | lint 目标 ruff 参数扩到 scripts/ tests/ mcp-server/ |
+| TODOS.md | W1509 | 在途登记 W1509 + 进度更新 |
+| HANDOVER.md | W1509 | 当前在途 W1509 |
+| CHANGELOG.md | W1509 | 本批变更记录 |
+| pytest.ini | W1509 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1509 | 链内产物自动登记（W1448） |
+| README.md | W1509 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1509 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1509 | 链内产物自动登记（W1448） |## W1509 lint 信号恢复：ESLint 配置修复 + tests ruff 清偿（2026-12-19）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（2 件） | W1509 | code-quality job 的 ruff 检查面扩到 scripts/ t |
+| archive/docs/（6 件） | W1509 | 台账行归档 |
+| docs/（1 件） | W1509 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1509 | W1509 认领行 |
+| docs/11-方案报告/（3 件） | W1509 | 链内产物自动登记（W1448） |
+| scripts/（2 件） | W1509 | 链内产物自动登记（W1448） |
+| scripts/output/（18 件） | W1509 | 本批 spec |
+| site/（4 件） | W1509 | 链内产物自动登记（W1448） |
+| site/data/（3 件） | W1509 | 链内产物自动登记（W1448） |
+| tests/e2e/（1 件） | W1509 | 链内产物自动登记（W1448） |
+| tests/unit/（5 件） | W1509 | 移除多余 UTF-8 编码声明（UP009） |
+| eslint.config.mjs | W1509 | 补齐 ignores（归档/临时/子项目/生成物/第三方库）、ecmaVersion 2022、标准浏览器全局与页内注入全局文件组，npx eslint . 0 error |
+| Makefile | W1509 | lint 目标 ruff 参数扩到 scripts/ tests/ mcp-server/ |
+| TODOS.md | W1509 | 在途登记 W1509 + 进度更新 |
+| HANDOVER.md | W1509 | 当前在途 W1509 |
+| CHANGELOG.md | W1509 | 本批变更记录 |
+| pytest.ini | W1509 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1509 | 链内产物自动登记（W1448） |
+| README.md | W1509 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1509 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1509 | 链内产物自动登记（W1448） |
+
 ## W1508 Lv.4-2 协议字面对齐：trace_id 可选字段 / blocked 语义映射 / 成本上限三档（2026-12-19）
 
 | 文件 | W | 说明 |
@@ -1798,17 +1848,5 @@
 | TODOS.md | W1446 | 在途登记 W1446 |
 | HANDOVER.md | W1446 | 当前在途 W1446 |
 | CHANGELOG.md | W1446 | 本批变更记录 |
-
-## W1445 极限目标提示词改写模板落盘 + 坑表 434 条二犯分层诊断（2026-12-09）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| docs/00-导读/（1 件） | W1445 | 认领行 W1445 + 腾窗迁出 W1385-W1386 |
-| docs/10-方法论沉淀/（2 件） | W1445 | 极限压测型/全局诊断型提示词的本仓改写法（两套模板 + 填空对照 + 跨项目适配 |
-| docs/11-方案报告/（2 件） | W1445 | 434 条坑三层分层 + 14 条复发梯队 + 37 条可机检清单与实施顺序 |
-| scripts/output/（1 件） | W1445 | 本批 spec |
-| TODOS.md | W1445 | 在途登记 W1445 |
-| HANDOVER.md | W1445 | 当前在途 W1445 |
-| CHANGELOG.md | W1445 | 本批变更记录 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

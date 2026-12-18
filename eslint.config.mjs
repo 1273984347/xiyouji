@@ -83,6 +83,30 @@ const browserGlobals = {
   WebGL2RenderingContext: 'readonly',
   SVGSVGElement: 'readonly',
   Worker: 'readonly',
+  // W1509：存量 JS 已使用但白名单漏列的浏览器标准 API（补齐后 no-undef 归零）
+  atob: 'readonly',
+  DecompressionStream: 'readonly',
+  Response: 'readonly',
+  NodeFilter: 'readonly',
+  DOMPoint: 'readonly',
+};
+
+// W1509：页内注入全局——这些名字不是模块定义，而由页面内联数据/全局或 page.evaluate
+// 执行上下文提供（chart-a11y 读 EMBEDDED_DATA/__lastData；e2e 与探针脚本在页内取
+// d3/scene 等）。只在对应文件组启用，不放宽到全仓。
+const pageInjectedGlobals = {
+  EMBEDDED_DATA: 'readonly',
+  __lastData: 'readonly',
+  d3: 'readonly',
+  scene: 'readonly',
+  renderer: 'readonly',
+  nodes: 'readonly',
+  setStage: 'readonly',
+  setChapter: 'readonly',
+  startPlayback: 'readonly',
+  playTimer: 'readonly',
+  currentChapter: 'readonly',
+  enterNeighborhood: 'readonly',
 };
 
 const nodeGlobals = {
@@ -119,7 +143,7 @@ export default [
     // 默认：本仓自写 JS（CommonJS / 浏览器脚本）
     files: ['**/*.js'],
     languageOptions: {
-      ecmaVersion: 2021,
+      ecmaVersion: 2022,
       sourceType: 'commonjs',
       globals: { ...browserGlobals, ...nodeGlobals },
     },
@@ -133,7 +157,8 @@ export default [
     // ESM 文件（含本配置文件自身）
     files: ['**/*.mjs'],
     languageOptions: {
-      ecmaVersion: 2021,
+      // W1509：2021 → 2022——scripts/gen_compliance_migration.mjs 使用顶层 await
+      ecmaVersion: 2022,
       sourceType: 'module',
       globals: { ...browserGlobals, ...nodeGlobals },
     },
@@ -141,6 +166,19 @@ export default [
       'no-unused-vars': 'warn',
       'no-undef': 'error',
       'no-console': 'off',
+    },
+  },
+  {
+    // W1509：页内注入全局按文件组启用（不污染全仓白名单）
+    files: [
+      'site/static/js/chart-a11y.js',
+      'tests/e2e/test_site_quality.js',
+      'tests/e2e/test_visualization_assertions.js',
+      'scripts/check_chart_values.js',
+      'scripts/check_screenshot_gates.js',
+    ],
+    languageOptions: {
+      globals: pageInjectedGlobals,
     },
   },
   {
@@ -161,12 +199,24 @@ export default [
       'scripts/_*.js',
       // 生成物
       'scripts/output/**',
-      // 子项目：xiyouji-agent-web 有独立工具链
+      // W1509：生成物——搜索索引三件（scripts/_gen_search_index.py 产出）
+      'site/data/search-index-docs.js',
+      'site/data/search-index-zh.js',
+      'site/en/search-index-en.js',
+      // W1509：归档/历史与本地临时产物（与 pyproject.toml ruff extend-exclude 口径对齐）
+      'archive/**',
+      'tmpe/**',
+      'spark-output/**',
+      // 子项目：xiyouji-agent-web / xiyouji-desktop 有独立工具链与测试面
       'xiyouji-agent-web/**',
-      // 第三方自托管库
+      'xiyouji-desktop/**',
+      // 第三方自托管库（W1509：补齐 gsap/ScrollTrigger 与 GoatCounter 官方脚本）
       'site/static/js/d3.v7.min.js',
       'site/static/js/three.r128.min.js',
       'site/static/js/d3-sankey.min.js',
+      'site/static/js/gsap.min.js',
+      'site/static/js/ScrollTrigger.min.js',
+      'site/static/js/goatcounter.js',
       'hyperframes/**',
     ],
   },

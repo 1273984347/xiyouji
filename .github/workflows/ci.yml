@@ -368,7 +368,8 @@ jobs:
           # W400 修复：移除 black --check 步骤 —— 存量 123/128 脚本从未 black 格式化，
           # 该门禁自建置起从未通过（CI 此前仅 pull_request 触发，从未运行）。
           # 保留 ruff（E/F/W/I/UP/B 语义检查）作为代码质量门禁，格式统一由 ruff format 负责。
-          command: ruff check scripts/
+          # W1509：检查面由 scripts/ 扩到 scripts/ tests/ mcp-server/（此前 tests 面 3 条存量漏检）。
+          command: ruff check scripts/ tests/ mcp-server/
 
       - name: Run inline JS syntax check (batch, W422)
         run: python scripts/check_js_syntax.py --all

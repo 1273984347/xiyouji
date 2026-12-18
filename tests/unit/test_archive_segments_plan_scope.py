@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """W1292 回归锁：archive_segments.plan() 的 moved_ws 口径必须与实际迁出块同源。
 
 病根：末尾文件级块沉在段区中间时，其后的段**不在迁出块内**（迁出块止于 tail_start），

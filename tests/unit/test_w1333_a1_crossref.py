@@ -45,7 +45,6 @@ def test_no_dead_links():
 def test_idempotent():
     pages = load_pages()
     for pg in pages[:5]:
-        prev = None
         line = build_line(pg, None, None)
         if line is None:
             continue

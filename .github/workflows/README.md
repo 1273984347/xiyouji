@@ -1,6 +1,6 @@
 # CI/CD 工作流说明
 
-> **W234-E1 CI/CD 化 → W399/W400/W401/W410/W411/W412/W413/W414/W415/W416/W417/W418/W419/W420/W421/W422/W423/W424/W425/W426 → W450-W1508** — 西游记解读项目（`D:\xiyouji`，W1508）的 GitHub Actions 工作流层。
+> **W234-E1 CI/CD 化 → W399/W400/W401/W410/W411/W412/W413/W414/W415/W416/W417/W418/W419/W420/W421/W422/W423/W424/W425/W426 → W450-W1509** — 西游记解读项目（`D:\xiyouji`，W1509）的 GitHub Actions 工作流层。
 > **W1255**：横幅图上题识 209 页（figure 内加小号短题名 + 朱砂落款·页内私有样式·无 workflow 文件改动，CI 全量验证涵盖）。
 > **W1256**：横幅裁白（撤销 W1255 图上题识·209 页裁去左侧约 1/3 素绢留白·CSS 裁切·12 张资产零改动·无 workflow 文件改动，CI 全量验证涵盖）。
 > **W1257**：og 分享图接缝像素级修复（og-03 / og-12 两文件羽化·q=100 重编码·无 workflow 文件改动，CI 全量验证涵盖）。
@@ -23,7 +23,7 @@
 > **W421**：Screenshot Review 提速优化（改动范围判定：页脚/文档-only 跳过·site/data 变更定向截图·static/脚本/workflow 变更全量·schedule/dispatch 恒全量 + batch_screenshots.js --only-pages + Playwright 浏览器缓存 + checkout fetch-depth 0）。
 > **W420**：A1 内容质量深化（深度解读 100/100 补全 + 56 回元数据补齐 + 99 回导航错链修复·无 workflow 文件改动，CI 全量验证涵盖）。
 > **W419**：修复 A1 深度解读 SD 错位（22 篇 SD 编号≠真实回号归位·40-72 回全覆盖·源文件 24 篇元数据/H1/关联行修正·第 56 回补写 SD101·无 workflow 文件改动，CI 全量验证涵盖）。
-> **W450-W1508**：verify 门禁体系扩展（区间号滚动推进自本行；逐批明细自 W1157 起追加 [archive/docs/workflows-readme-history.md](../../archive/docs/workflows-readme-history.md)，原单行累计已拆档）。
+> **W450-W1509**：verify 门禁体系扩展（区间号滚动推进自本行；逐批明细自 W1157 起追加 [archive/docs/workflows-readme-history.md](../../archive/docs/workflows-readme-history.md)，原单行累计已拆档）。
 
 ## 1. 工作流列表
 
@@ -77,7 +77,7 @@
 
 ### Job 5 · `code-quality`（ruff）
 
-- **流程**：`ruff check scripts/`
+- **流程**：`ruff check scripts/ tests/ mcp-server/`（W1509 扩面：原仅 `scripts/`，tests 面 3 条存量漏检已同批清偿）
 - **W400 配置**：pyproject.toml `extend-exclude` 跳过 `_` 前缀一次性脚本 + `scripts/audit/archive`（与 security_scan.py 跳过逻辑一致）；全局忽略 UP031（printf 风格非错误）
 - **W400 移除 black --check**：存量 123/128 脚本从未 black 格式化，门禁从未通过；保留 ruff 语义门禁，格式统一由 ruff format 负责
 
@@ -164,8 +164,8 @@
 # a11y 审查（Windows 用 py，CI 用 python）
 py scripts/a11y_audit.py --dir site --quiet
 
-# ruff 检查（必须与本仓库 pyproject.toml 一致，跳过 _ 前缀脚本）
-ruff check scripts/
+# ruff 检查（必须与本仓库 pyproject.toml 一致，跳过 _ 前缀脚本；W1509 起含 tests/ 与 mcp-server/）
+ruff check scripts/ tests/ mcp-server/
 
 # 安全扫描（XSS high 归零验证）
 python scripts/security_scan.py --all --no-headers --no-sri --no-pip-audit

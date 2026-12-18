@@ -50,7 +50,7 @@ audit: ## 表格无容器扫描 + JS 语法检查 + SVG 负宽度检查（dry-ru
 
 lint: ## ruff + eslint（如配置存在）— 跨平台兼容
 	@echo "==> lint: ruff + eslint"
-	@python -c "import shutil,sys,subprocess; rc=0; exec('''for t in ['ruff','eslint']:\n p=shutil.which(t)\n if p:\n  args=[t]+(['check','scripts/'] if t=='ruff' else ['.'])\n  r=subprocess.run(args)\n  rc=rc or r.returncode\n else:\n  print(f'  [skip] {t} 未安装')\n'''); sys.exit(rc)"
+	@python -c "import shutil,sys,subprocess; rc=0; exec('''for t in ['ruff','eslint']:\n p=shutil.which(t)\n if p:\n  args=[t]+(['check','scripts/','tests/','mcp-server/'] if t=='ruff' else ['.'])\n  r=subprocess.run(args)\n  rc=rc or r.returncode\n else:\n  print(f'  [skip] {t} 未安装')\n'''); sys.exit(rc)"
 	@echo "==> lint 完成"
 
 lfs-text-purity: ## LFS 文本纯净性门禁（索引 blob 口径·文本文件不得被 LFS 托管）

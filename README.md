@@ -147,7 +147,7 @@
 
 > **📖 阅读契约（W707）**：普通读者通读「普通读者专区」；Agent/开发者只读「开发者/维护者专区」与「AI 生成说明」。先读「是什么/为什么」（下一行），再按路径深入。
 >
-> **当前批次 W1508（2026-12-19）**：Lv.4-2 协议字面对齐小批：四契约加可选 trace_id 并贯通 state 与 handoff 与脚本化 verifier，补 blocked 语义映射与 max_tokens 与 max_minutes 成本上限三档，单测新增 21 例，端到端实跑通过·A1-A6<!--doc-sync:exempt--><!--doc-sync:exempt-->
+> **当前批次 W1509（2026-12-19）**：存量代码体检首批：ESLint 配置补齐忽略面与语言版本后全量 0 error，tests 3 条 ruff 存量清零并把 ruff 检查面扩到 tests 与 mcp-server·A1-A6<!--doc-sync:exempt--><!--doc-sync:exempt-->
 >
 > **版本号说明（W711 方案 D 起）**：本项目的批次编号为 **W###**（单调递增·永不复用·唯一对账键），`v2.3` 为内容阶段标签（定性·无 patch 位·不适用 SemVer）；W710 及更早的历史版本号 `vX.Y.Z` 保留原文。判断「这批改了什么」看 [CHANGELOG.md](CHANGELOG.md) 顶段。
 >
