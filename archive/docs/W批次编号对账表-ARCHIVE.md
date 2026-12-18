@@ -1464,3 +1464,6 @@
 | W1442 | P1 安全批 agent-web tools.ts Windows 保护路径 ADS/尾点绕过根修 | da62d64db | W1442 | **已收官**（da62d64db·git 反填·共 1 笔·P-43-01） | 本会话（W1442） | xiyouji-agent-web/server/engine/tools.ts · xiyouji-agent-web/server/engine/tools.test.ts | 本会话（W1442） | xiyouji-agent-web/server/engine/tools.ts · xiyouji-agent-web/server/engine/tools.test.ts · docs/00-导读/遗留总账.md |
 - 2026-12-18（修剪迁入 1 行·W1443-W1443·号序切分）
 | W1443 | P2 三项清偿：铁律数声明与判据根修 / 台账幽灵文件 / stats-index 表格断裂 | 0a21fd276 | W1443 | **已收官**（0a21fd276·git 反填·共 1 笔·P-43-01） | 本会话（W1443） | AGENTS.md · CLAUDE.md · scripts/check_claude_md.py · scripts/stats.py | 本会话（W1443） | AGENTS.md · CLAUDE.md · scripts/check_claude_md.py · docs/00-导读/W批次编号对账表.md · scripts/stats.py · scripts/output/stats-index.md · docs/00-导读/遗留总账.md |
+- 2026-12-18（修剪迁入 2 行·W1444-W1445·号序切分）
+| W1444 | 台账文件清单实存性判据（L-23 残余根修） | 792d62832 | W1444 | **已收官**（792d62832·git 反填·共 1 笔·P-43-01） | 本会话（W1444） | scripts/check_governance_docs.py | 本会话（W1444） | scripts/check_governance_docs.py · docs/00-导读/W批次编号对账表.md |
+| W1445 | 极限目标提示词改写模板落盘 + 坑表 434 条二犯分层诊断 | 0c6e6f404 | W1445 | **已收官**（0c6e6f404·git 反填·共 1 笔·P-43-01） | 本会话（W1445） | docs/10-方法论沉淀/极限目标提示词改写模板.md | 本会话（W1445） | docs/10-方法论沉淀/极限目标提示词改写模板.md · docs/10-方法论沉淀/README.md · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |

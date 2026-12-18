@@ -177,8 +177,6 @@
 
 
 
-| W1444 | 台账文件清单实存性判据（L-23 残余根修） | 792d62832 | W1444 | **已收官**（792d62832·git 反填·共 1 笔·P-43-01） | 本会话（W1444） | scripts/check_governance_docs.py | 本会话（W1444） | scripts/check_governance_docs.py · docs/00-导读/W批次编号对账表.md |
-| W1445 | 极限目标提示词改写模板落盘 + 坑表 434 条二犯分层诊断 | 0c6e6f404 | W1445 | **已收官**（0c6e6f404·git 反填·共 1 笔·P-43-01） | 本会话（W1445） | docs/10-方法论沉淀/极限目标提示词改写模板.md | 本会话（W1445） | docs/10-方法论沉淀/极限目标提示词改写模板.md · docs/10-方法论沉淀/README.md · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1446 | CSP 增量判据应动面语义提取（第 56 槽触发面收窄） | 49640472c | W1446 | **已收官**（49640472c·git 反填·共 1 笔·P-43-01） | 本会话（W1446） | scripts/check_csp_drift.py | 本会话（W1446） | scripts/check_csp_drift.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1447 | 收官状态自动翻转（E-311① 落地·每批恒 1 笔） | 8788ffb630546c1c2ddfebbafb87d44ece1eee56 | W1447 | **已收官**（8788ffb63·git 反填·共 1 笔·P-43-01） | 本会话（W1447） | scripts/batch_closeout.py | 本会话（W1447） | scripts/batch_closeout.py · tests/unit/test_w1447_closestatus.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1448 | 链内产物自动登记（判据从人工清单换成步骤副作用） | 4bc55938450cc6509df11121b08d32e6e951ff8b | W1448 | **已收官**（git 反填） | 本会话（W1448） | scripts/chain_sync.py | 本会话（W1448） | scripts/chain_sync.py · scripts/batch_closeout.py · tests/unit/test_w1448_chain_autoreg.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
@@ -237,3 +235,4 @@
 | W1501 | T1 海禁单文档提质：明代海禁政策对照专题补精确引文/四家史料互补盲区/史料出处与限度/索引落链/术语与元信息 + 互链；卫所按同标准排下一批 | a7062584d | W1501 | **已收官**（a7062584d·git 反填·共 1 笔·P-43-01） | 本会话（W1501） | — | 本会话（W1501） | docs/04-文化与历史背景/明代海禁政策对照专题.md |
 | W1502 | T1 卫所单文档提质：明代卫所制度对照专题补精确引文/四家视角盲区/军情信息层/卫所边缘人群/史料限度/术语表/互链/元信息 + 海禁引文复核记录 | 77a8cabb0 | W1502 | **已收官**（77a8cabb0·git 反填·共 1 笔·P-43-01） | 本会话（W1502） | — | 本会话（W1502） | docs/04-文化与历史背景/明代卫所制度对照专题.md |
 | W1503 | T1 科举轻整理（元信息v2/术语规范词孙悟空/史料限度）+ T1 销号 | 53d9dd2fe | W1503 | **已收官**（53d9dd2fe·git 反填·共 1 笔·P-43-01） | 本会话（W1503） | — | 本会话（W1503） | docs/04-文化与历史背景/明代科举制度对照专题.md · TODOS.md · HANDOVER.md |
+| W1504 | pitfalls 补 2 条坑（reader 全量重建抹 CSP / 生成物 RSS 未暂存 C4-f·W1503 实证） | —（待回填） | W1504 | **已收官**（hash 待下批反填·认领·未收官） | 本会话（W1504） | — | 本会话（W1504） | pitfalls.md · docs/agent/pitfalls-topics/git-concurrency.md · docs/agent/pitfalls-topics/flow-collab.md · TODOS.md · HANDOVER.md |

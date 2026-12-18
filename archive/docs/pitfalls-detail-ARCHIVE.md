@@ -1590,3 +1590,11 @@ E-305
     ③ `test_w1141_gate_mount` + `test_check_placeholder_hash_carrier::test_declaration_surfaces_in_sync` —— W1376 往 gates.md「判据变异测试台」节写入的 7 条建议项用 `N. **` 编号形态，混进测试的「编号条目实数」计数正则（`^\d+\. \*\*`：84 真槽 + 7 建议项 = 91 ≠ H1 声明 84）；修 = 建议项改无序 `- **` 形态（内容零改动·计数面归纯·H1 与条目数回到同源 84）+ 顺手修同节字面 `\n\n` 粘连缺陷（第 7 条被塞进第 8 条行内）。「编号列表」形态在共享文档里是**计数契约的语法**——非注册表内容禁用该形态。
     ④ `docs/00-导读/文档规范.md`「现役 89 段」→ 90（verify 实数·N2 WARN 同源面）。
   - ⇒ **纪律**：① cascade manifest 自 add 后才允许链内 refresh 跑；② spec.file_index_rows 收官链开跑前定稿，链后增补 = 该件对链内扫描器不存在；③ 「链内绿 / HEAD 红」分歧先查「产物是否在 gate 之后才进暂存」；④ pre_push_gate 的 pytest 面 = `pytest tests -q`（全树），跳跑它 = 把 required check 的债推给 CI——W1385 实证长期跳跑积成 11 红、main required check failure。
+
+#### E-329（原文全量·W1504 新增）
+
+- **reader 全量重建工具的「非交互参数」不是空操作——`build_reader.py --help` 未被识别会照常重建 639 页并抹掉注入块，重建链必须以 generate_csp 收尾**（W1504 实证·E-329·跨项目通用·与 E-322「注入器重建洗掉邻居块」同族的「工具接口静默执行」族）：W1503 为查用法执行 `python scripts/build_reader.py --help`，脚本未解析 `--help` ⇒ 直接跑完 639 页全量重建，且把产物 `meta CSP` 里的 GoatCounter 回传域 `connect-src https://1273984347.goatcounter.com` 抹掉（638 个无关页 diff 各 1 行），git status 一度 644 件。`build_reader.py` 收尾会重跑 nav/analytics 注入（E-322），CSP 注入在其后——正确顺序 `build_reader → generate_csp → gen_rss`；重跑 generate_csp 后 638 页回归干净，只剩目标页 diff。⇒ 纪律：① 生成器类脚本的 `--help` 先确认是 argparse 解析还是裸执行——先看源码有无 `ArgumentParser`/`--help` 分支，想当然传「可读参数」等价于发出一次全量写操作；② 凡「重建会重写注入块」的工具，误触发后必须按固定顺序重跑下游注入（reader→CSP→RSS），并用 git status 件数确认副作用面收敛；③ 大范围意外 diff 先判断「是不是被误触发的全量重建」——按 diff 形态（每页仅一行 meta 变化）比逐页排查更快定位。详见归档 E-329
+
+#### E-330（原文全量·W1504 新增）
+
+- **收官链 chain_sync 只补暂存「sync 之前已脏」的件——后步（gate 的 regen/gen_rss）再改写的已登记产物残留未暂存，第 31 槽 C4-f 红；提交前必须按 diff 全量补 add**（W1504 实证·E-330·跨项目通用·与 E-324「manifest 链后增补逃过链内门禁」同族的「链后写入盲区」族）：W1503 收官链全绿后 `site/rss.xml` 仍以「工作树未提交残留（漏 add）」触发 C4-f——步产物 `_w1503_step_artifacts.json` 显示它在 gate 步才变脏（sync 步的 chain_sync 取数面 `stable_paths(spec, dirty)` 只认调用当时已脏的路径），而 gate 内 regen 会跑 gen_rss 重写它；`safe_commit --expect-spec` 的「索引⊆spec」校验不替你补 add。手动 `git add site/rss.xml` 后归零。⇒ 纪律：① 收官链的「全绿」只到 gate 那一刻，链尾 regen 可能再生产物，提交前用 `git status --short` 对账，凡「已登记但工作树残留」的件逐个补 add；② 区分 C4-f 两类红——「路径不在 spec」（真代提风险）与「路径已登记但工作树残留」（链后写入），后者补 add 即可、不必改门禁；③ 生成器在 gate 步重写的面（RSS / stats / 探针报告）是老盲区，收官后 status 非空不要当噪音跳过。详见归档 E-330

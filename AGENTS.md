@@ -36,7 +36,7 @@
 | 文件 | 何时读 | 回答什么 |
 |---|---|---|
 | docs/agent/gates.md | **任何写操作或提交前 → 先跑 verify_delivery.py（退出码非 0 即阻断），红时查对应槽条目** | 门禁触发条件 + 失败处置（薄说明层·判定逻辑在门禁脚本本体） |
-| pitfalls.md | 门禁红 / 同类二犯 / 批量改动前 | 435<!--stats:pitfalls_total--> 条坑位判据（**索引壳=仓库根 pitfalls.md**·E-NN 反查表；**六主题正本在 docs/agent/pitfalls-topics/**；docs/agent/pitfalls.md 为二级跳转壳勿读）·六主题：CSS / 视觉渲染（91<!--stats:pitfalls_css-->）·JS / CSP / 运行时（14<!--stats:pitfalls_js-->）·git / 提交 / 并发（42<!--stats:pitfalls_git-->）·级联 / CHANGELOG（31<!--stats:pitfalls_cascade-->）·数据 / 内容可信度（28<!--stats:pitfalls_data-->）·流程 / 协作 / 取证（229<!--stats:pitfalls_flow-->）·叙事细节在归档 |
+| pitfalls.md | 门禁红 / 同类二犯 / 批量改动前 | 437<!--stats:pitfalls_total--> 条坑位判据（**索引壳=仓库根 pitfalls.md**·E-NN 反查表；**六主题正本在 docs/agent/pitfalls-topics/**；docs/agent/pitfalls.md 为二级跳转壳勿读）·六主题：CSS / 视觉渲染（91<!--stats:pitfalls_css-->）·JS / CSP / 运行时（14<!--stats:pitfalls_js-->）·git / 提交 / 并发（43<!--stats:pitfalls_git-->）·级联 / CHANGELOG（31<!--stats:pitfalls_cascade-->）·数据 / 内容可信度（28<!--stats:pitfalls_data-->）·流程 / 协作 / 取证（230<!--stats:pitfalls_flow-->）·叙事细节在归档 |
 | archive/docs/pitfalls-detail-ARCHIVE.md | 需要坑位条目全文时 | 叙事/实证细节（#### E-NN 锚·只增不改） |
 | docs/10-方法论沉淀/批次交付流水线.md | 批次收官 / 推送前 | 全链 7 步 + 失败模式速查 + 收官链时间纪律 |
 | docs/agent/MAINTAINING.md | **改 AGENTS/pitfalls/gates 等治理文件前** | 维护契约全文：退役三标准 / 添加前四问 / 体积预算 / 局部化预留形态 |
@@ -76,4 +76,4 @@ Windows 单机的解释器三语境 / 编码 / heredoc / curl / 路径等环境�
 2. 每批核心 2 同步（CHANGELOG + HANDOVER）·批次经台账认领·提交一律 safe_commit（防代提）。
 3. 有复用价值的教训落 pitfalls（16-⑥ 载体铁则）·同类两犯的纪律**上提本文件铁律区**（上提后在坑条目预防段标注）。
 
-*本文件由 AGENTS 通读项目后生成于 2026-08-16（v2.3.73 W458）；W458-W707 沿革已迁 [archive/docs/AGENTS-ARCHIVE.md](archive/docs/AGENTS-ARCHIVE.md)（W709 建·W1498-W1498 级联自动滚动·脚注保留最近 5 条·每条 ≤120 字·日期阿拉伯形态·grep 查勿通读）；2026-12-18（W1499）T1 版本补遗外证补强：平话层新增五条证据×三级可信度、七处学术索引链接与限度，三检通过；2026-12-18（W1500）T12 人工 5 处锚点收口：目录对齐 4 处 + T137 死项删除，docs/11 断锚归零；2026-12-18（W1501）T1 海禁单文档提质：明代海禁政策对照专题扩至 28.7KB（4 新引文/视角盲区/信息层/边缘人群/限度/术语表/互链 6），三检通过；下一批卫所；2026-12-18（W1502）T1 卫所单文档提质（23.1→31.8KB，4 新引文/视角盲区/信息层/边缘人群/限度/术语表/互链）；海禁 8 引文复核 8/8 并订正第 1 回空格；2026-12-18（W1503）T1 科举轻整理（55.4→58.2KB，元信息 v2 三行/术语规范词孙悟空·玄奘/§十 史料出处与研究限度，引文不动，三检全过）；T1 五篇提质全部收官销号。如与上述权威文档冲突，以权威文档为准。*
+*本文件由 AGENTS 通读项目后生成于 2026-08-16（v2.3.73 W458）；W458-W707 沿革已迁 [archive/docs/AGENTS-ARCHIVE.md](archive/docs/AGENTS-ARCHIVE.md)（W709 建·W1499-W1499 级联自动滚动·脚注保留最近 5 条·每条 ≤120 字·日期阿拉伯形态·grep 查勿通读）；2026-12-18（W1500）T12 人工 5 处锚点收口：目录对齐 4 处 + T137 死项删除，docs/11 断锚归零；2026-12-18（W1501）T1 海禁单文档提质：明代海禁政策对照专题扩至 28.7KB（4 新引文/视角盲区/信息层/边缘人群/限度/术语表/互链 6），三检通过；下一批卫所；2026-12-18（W1502）T1 卫所单文档提质（23.1→31.8KB，4 新引文/视角盲区/信息层/边缘人群/限度/术语表/互链）；海禁 8 引文复核 8/8 并订正第 1 回空格；2026-12-18（W1503）T1 科举轻整理（55.4→58.2KB，元信息 v2 三行/术语规范词孙悟空·玄奘/§十 史料出处与研究限度，引文不动，三检全过）；T1 五篇提质全部收官销号；2026-12-18（W1504）pitfalls 补两条坑：E-329 reader 全量重建抹 CSP、E-330 收官链 RSS 未暂存 C4-f，三载体落仓，计数 435 至 437。如与上述权威文档冲突，以权威文档为准。*

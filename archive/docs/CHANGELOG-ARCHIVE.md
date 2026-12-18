@@ -25,6 +25,20 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1440（2026-12-08）：path-injection 守卫收敛（CodeQL 可判形态）
+
+**本批要点**（W1440 path-injection 守卫收敛）：
+
+> **来源**：W1439 推送（`c2cf932f2`）后 CodeQL 重扫仍在 4 条 `js/path-injection`（#137–#140·error）上判红。取证：W1439 补的守卫是 `x !== root && !x.startsWith(root + sep)`——其「继续执行」路径等价于 `x === root || startsWith(...)`（析取），CodeQL 的路径净化器只认单条件形态，故合取不构成屏障。另：sink 侧复检的基准 `_root = fs.realpathSync(cwd)` 与 `guardPath` 内部的根是两次独立解析，静态分析也无法证明同源。
+> - **根修**：`xiyouji-agent-web/server/engine/tools.ts`
+>   - `createToolset` 一次解析 `root`（realpath）与 `rootPrefix`（root + 分隔符），`guardPath(root, …)`、`glob`/`grep`/`run_command`/`noteSessionWrite` 全部复用同一基准（不再各自 `realpathSync(cwd)`）。
+>   - `guardPath` 收敛为「`path.resolve` 归一 → 单条件 `startsWith(rootPrefix)` → `realpath` 归一（存在跟随真实路径·不存在取最深已存在祖先续接）→ 单条件复检」。语义同时收紧：恰好等于根目录本身（目录）不再放行。
+>   - 受保护路径**首检**前移到归一之前——保证「受保护路径」拒绝理由先于 ENOENT（T1.8 回归守住）；真实路径复检（W1153 #28）保留。
+>   - 跨平台片段判定：`rel` 先按 `[\\/]` 拆段，任一段为 `..` 即拒绝——Windows 形态 `..\..\x` 在 POSIX 上只是文件名（`path.resolve` 不归一），CI Linux 侧 T1.1c 即因原 `relPosix.startsWith("..")` 判据被移除而判红；现按平台无关口径在归一前拦下。
+>   - `run_command` 的脚本 realpath 越界判据同改单条件（原合同形态，同族风险一并收敛）。
+> - **判据**：推送后 CodeQL 重扫 `code-scanning/alerts?state=open` = 0；若 4 条仍 open，按 false positive 附守卫证据（归一 + 单条件断言 + 163 测试）处置。
+> - **文件**：xiyouji-agent-web/server/engine/tools.ts、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1440_spec.json、scripts/output/_w1440_cascade_files.txt
+
 ### W1439（2026-12-08）：Code scanning 告警清理
 
 **本批要点**（W1439 Code scanning 告警清理）：

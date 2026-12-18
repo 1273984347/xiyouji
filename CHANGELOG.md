@@ -1,3 +1,14 @@
+### W1504（2026-12-18）：pitfalls 补 2 条坑（reader 全量重建抹 CSP / RSS 未暂存 C4-f）
+
+> **来源**：用户 2026-12-18 令「按你说的，把第 1、3 条补进 pitfalls.md」——承接 W1503 收官报告里两条过程坑的落仓建议。
+> - **E-329（→flow-collab）**：`build_reader.py --help` 未被 argparse 解析 ⇒ 照常全量重建 639 页并抹掉 CSP 的 GoatCounter connect-src（638 无关页各 1 行 diff）；纪律=先用源码确认工具的 --help 是否真解析，重建链固定 reader→generate_csp→gen_rss，用 git status 件数确认副作用收敛。
+> - **E-330（→git-concurrency）**：收官链 chain_sync 只补暂存 sync 前已脏的件，gate 步 regen 再改写的 `site/rss.xml` 残留未暂存 ⇒ 第 31 槽 C4-f 红；纪律=提交前 git status 对账补 add，区分「路径不在 spec」与「已登记但残留」两类 C4-f。
+> - **三载体落仓**：两条各入门题正本（判据层）+ 归档 pitfalls-detail-ARCHIVE（叙事层·E-329/E-330 逐字镜像）+ 根 pitfalls.md E-NN 反查表（分组计数 flow 174→175 / git 20→21）；stats sweep 把坑位总数 435→437、分项 git 42→43 / flow 229→230 同步到 AGENTS/HANDOVER/SKILL 等标记面。
+> - **判据实证**：check_pitfalls_split C1–C7 全过（反查表覆盖 291 本体号零遗漏零多余·C5 零信息丢失）、check_pitfall_id_unique 新增 2 条零重号。
+> - **验证**：pytest 与门禁见收官提交验证栏。
+> - **文件**：docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、archive/docs/pitfalls-detail-ARCHIVE.md、pitfalls.md、TODOS.md、HANDOVER.md、scripts/output/_w1504_spec.json
+> - **状态**：已落地（认领登记 W1504·待提交）。
+
 ### W1503（2026-12-18）：T1 科举轻整理 + T1 销号
 
 > **来源**：用户 2026-12-18 令「就按你说的，科举那格先轻整理，把 T1 销号」——按既定口径对科举只做轻整理并销号 T1。
@@ -371,7 +382,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1503），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1504），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -852,21 +863,6 @@
 > - **声明与实况不符项**（对抗审查回报）：① 台账 W1436 关键文件列登记 `scripts/check_rel3d_perf.js`，实测该路径 HEAD 与全历史均不存在 ⇒ L-23；② HANDOVER 曾写「待推送后复核 CodeQL」，实测 GitHub API open=0 ⇒ 本批订正。无 P0；规模口径 629/90/434/84 全链一致，W1396–W1440 CHANGELOG 45 段 == 台账 45 行无跳号。
 > - **对抗审查发现（编号化入账·C4-h）**：P1 一项（Windows 保护路径经 ADS/尾点绕过·agent-web tools.ts·L-21）+ P2 三项（铁律数声明 24 实为 25·L-22 / 台账 W1436 幽灵文件·L-23 / stats-index 表格断裂·L-24）——P1 涉另一产品线安全码，须用户拍板开工；三项 P2 与 P1 均已登记遗留总账，未在本批擅自扩大范围。
 > - **文件**：docs/11-方案报告/治理与核查/w1441-项目口径量化对比报告.md、docs/11-方案报告/README.md、docs/00-导读/项目说明.md、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1441_spec.json
-
-
-### W1440（2026-12-08）：path-injection 守卫收敛（CodeQL 可判形态）
-
-**本批要点**（W1440 path-injection 守卫收敛）：
-
-> **来源**：W1439 推送（`c2cf932f2`）后 CodeQL 重扫仍在 4 条 `js/path-injection`（#137–#140·error）上判红。取证：W1439 补的守卫是 `x !== root && !x.startsWith(root + sep)`——其「继续执行」路径等价于 `x === root || startsWith(...)`（析取），CodeQL 的路径净化器只认单条件形态，故合取不构成屏障。另：sink 侧复检的基准 `_root = fs.realpathSync(cwd)` 与 `guardPath` 内部的根是两次独立解析，静态分析也无法证明同源。
-> - **根修**：`xiyouji-agent-web/server/engine/tools.ts`
->   - `createToolset` 一次解析 `root`（realpath）与 `rootPrefix`（root + 分隔符），`guardPath(root, …)`、`glob`/`grep`/`run_command`/`noteSessionWrite` 全部复用同一基准（不再各自 `realpathSync(cwd)`）。
->   - `guardPath` 收敛为「`path.resolve` 归一 → 单条件 `startsWith(rootPrefix)` → `realpath` 归一（存在跟随真实路径·不存在取最深已存在祖先续接）→ 单条件复检」。语义同时收紧：恰好等于根目录本身（目录）不再放行。
->   - 受保护路径**首检**前移到归一之前——保证「受保护路径」拒绝理由先于 ENOENT（T1.8 回归守住）；真实路径复检（W1153 #28）保留。
->   - 跨平台片段判定：`rel` 先按 `[\\/]` 拆段，任一段为 `..` 即拒绝——Windows 形态 `..\..\x` 在 POSIX 上只是文件名（`path.resolve` 不归一），CI Linux 侧 T1.1c 即因原 `relPosix.startsWith("..")` 判据被移除而判红；现按平台无关口径在归一前拦下。
->   - `run_command` 的脚本 realpath 越界判据同改单条件（原合同形态，同族风险一并收敛）。
-> - **判据**：推送后 CodeQL 重扫 `code-scanning/alerts?state=open` = 0；若 4 条仍 open，按 false positive 附守卫证据（归一 + 单条件断言 + 163 测试）处置。
-> - **文件**：xiyouji-agent-web/server/engine/tools.ts、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1440_spec.json、scripts/output/_w1440_cascade_files.txt
 
 
 # 更新日志

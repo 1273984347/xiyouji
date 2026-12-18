@@ -1,3 +1,39 @@
+## W1504 pitfalls 补 2 条坑（2026-12-18）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .agent/skills/（1 件） | W1504 | stats sweep 坑位计数同步（437） |
+| archive/docs/（2 件） | W1504 | 归档叙事 E-329/E-330 两段（原文全量·逐字镜像） |
+| docs/00-导读/（1 件） | W1504 | W1504 认领行 + 行归档 |
+| docs/11-方案报告/（2 件） | W1504 | stats sweep 计数同步 |
+| docs/agent/（7 件） | W1504 | E-329：build_reader --help 全量重建抹 CSP（工具非交 |
+| scripts/output/（8 件） | W1504 | 本批 spec |
+| tests/unit/（2 件） | W1504 | 链内产物自动登记（W1448） |
+| pitfalls.md | W1504 | 索引壳反查表补 E-329/E-330 + 分组计数 174→175 / 20→21 |
+| TODOS.md | W1504 | 在途登记 W1504 |
+| HANDOVER.md | W1504 | 当前在途 W1504 |
+| CHANGELOG.md | W1504 | 本批变更记录 |
+| AGENTS.md | W1504 | stats sweep 坑位计数同步（437） |
+| STRUCTURE.md | W1504 | stats sweep 坑位计数同步（437） |
+| pytest.ini | W1504 | 链内产物自动登记（W1448） |## W1504 pitfalls 补 2 条坑（2026-12-18）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .agent/skills/（1 件） | W1504 | stats sweep 坑位计数同步（437） |
+| archive/docs/（2 件） | W1504 | 归档叙事 E-329/E-330 两段（原文全量·逐字镜像） |
+| docs/00-导读/（1 件） | W1504 | W1504 认领行 + 行归档 |
+| docs/11-方案报告/（2 件） | W1504 | stats sweep 计数同步 |
+| docs/agent/（7 件） | W1504 | E-329：build_reader --help 全量重建抹 CSP（工具非交 |
+| scripts/output/（8 件） | W1504 | 本批 spec |
+| tests/unit/（2 件） | W1504 | 链内产物自动登记（W1448） |
+| pitfalls.md | W1504 | 索引壳反查表补 E-329/E-330 + 分组计数 174→175 / 20→21 |
+| TODOS.md | W1504 | 在途登记 W1504 |
+| HANDOVER.md | W1504 | 当前在途 W1504 |
+| CHANGELOG.md | W1504 | 本批变更记录 |
+| AGENTS.md | W1504 | stats sweep 坑位计数同步（437） |
+| STRUCTURE.md | W1504 | stats sweep 坑位计数同步（437） |
+| pytest.ini | W1504 | 链内产物自动登记（W1448） |
+
 ## W1503 T1 科举轻整理 + T1 销号（2026-12-18）
 
 | 文件 | W | 说明 |
@@ -1646,27 +1682,5 @@
 | HANDOVER.md | W1441 | 当前在途 W1441 |
 | CHANGELOG.md | W1441 | 本批变更记录 |
 | pytest.ini | W1441 | 必刷面再产 |
-
-## W1440 path-injection 守卫收敛（2026-12-08）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1440 | 级联/索引/统计/探针再产 |
-| archive/docs/（6 件） | W1440 | 级联/索引/统计/探针再产 |
-| docs/00-导读/（2 件） | W1440 | path-injection 守卫收敛 |
-| docs/11-方案报告/（1 件） | W1440 | 必刷面再产 |
-| scripts/output/（13 件） | W1440 | 本批 spec |
-| site/（3 件） | W1440 | 级联/索引/统计/探针再产 |
-| site/data/（2 件） | W1440 | 级联/索引/统计/探针再产 |
-| tests/unit/（2 件） | W1440 | 必刷面再产 |
-| xiyouji-agent-web/server/（1 件） | W1440 | 守卫收敛：归一 + 单条件 startsWith（根/前缀一次解析复用） |
-| TODOS.md | W1440 | path-injection 守卫收敛 |
-| HANDOVER.md | W1440 | path-injection 守卫收敛 |
-| CHANGELOG.md | W1440 | path-injection 守卫收敛 |
-| pytest.ini | W1440 | 必刷面再产 |
-| AGENTS.md | W1440 | 级联/索引/统计/探针再产 |
-| CITATION.cff | W1440 | 级联/索引/统计/探针再产 |
-| README.md | W1440 | 级联/索引/统计/探针再产 |
-| STRUCTURE.md | W1440 | 级联/索引/统计/探针再产 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

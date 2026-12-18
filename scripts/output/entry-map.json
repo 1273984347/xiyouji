@@ -631,6 +631,7 @@
    ],
    "docs": [
     "DESIGN.md",
+    "docs/agent/pitfalls-topics/flow-collab.md",
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
    ]
   },
