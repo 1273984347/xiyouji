@@ -71,14 +71,17 @@ python scripts/agent_protocol.py --self-test
 - **传契约**：上游产物过 schema 校验后，调度器生成 `handoff.v1`（review→fix、fix→verify）写入 run 目录，不手写。
 - **记录状态**：维护 `state.json`（`relay-state.v1`：round / phase / status / next_role / max_rounds / history），每次推进追加 history（event + artifact + sha256）。
 
+**trace_id（链路追踪 ID·W1508 补齐）**：四契约（findings / handoff / verification / sediment）均含**可选** `trace_id` 字段。派生规则＝plan 显式 `trace_id` 优先，否则缺省 `<batch>:<task>`；`state.json` 落 `trace_id`，调度器生成的 handoff 与脚本化 verifier 的 verification 写同一值。**产物若携带 `trace_id` 必须与 state 一致，否则 tick 必红**（跨角色链路可追溯）；旧产物不带该字段仍然过校验（可选字段，不得破坏既有产物兼容）。
+
 ```text
 init: plan.json → state(round=1, phase=review, next=reviewer)
 tick(phase=review)  : findings 合规 → 生成 handoff-review-to-fix → phase=fix
 tick(phase=fix)     : --fix-applied 且 --changed ⊆ scope.files → 生成 handoff-fix-to-verify → phase=verify
 tick(phase=verify)  : verification.v1 合规 → PASS:done / FAIL:round+1 回退 reviewer / 预算满或 INFRA:升级 human
+tick(任意 phase)    : --tokens-used 累计超 max_tokens 或墙钟超 max_minutes → escalated（先于阶段推进判定）
 ```
 
-run 目录文件：`plan.json`（调度输入：task/batch/scope/verify_commands/max_rounds/allowed_finding_ids）、`state.json`、各轮产物；round 1 命名 `findings.json` 等，round r>1 用 `-r{r}` 后缀。
+run 目录文件：`plan.json`（调度输入：task/batch/scope/verify_commands/max_rounds/max_tokens/max_minutes/trace_id/allowed_finding_ids）、`state.json`、各轮产物；round 1 命名 `findings.json` 等，round r>1 用 `-r{r}` 后缀。
 
 ### 6.2 治理三件套（对应 Lv.4-2 Boss）
 
@@ -88,11 +91,18 @@ run 目录文件：`plan.json`（调度输入：task/batch/scope/verify_commands
 | 责任不清 | 角色↔产物一一对应（reviewer→findings / fixer→scope 内补丁 / verifier→verification）；FAIL 由 `failed_finding_ids` 整单回退 reviewer，不互相甩锅 |
 | 成本爆炸 | `plan.max_rounds`（默认 3）硬上限；用满仍 FAIL ⇒ `status=escalated`、`next=human`（System Governor 仲裁）；INFRA 不耗轮次直接升级 |
 
+**成本上限三档（W1508 补齐）**：`max_rounds`（轮次，默认 3）＋ `max_tokens`（token 预算）＋ `max_minutes`（墙钟分钟）。后两者为**可选**，plan 给出即生效、缺省不设限（既有行为零变化）。
+- `max_tokens` 的计量面是**手工上报**：`tick --tokens-used <n>` 累计写入 `state.tokens_used`——本仓调度器**不调用模型**，无自动 token 计量面，故取「声明上限 + 人工/外层上报累计」形态；若要自动计量须先有调用层。
+- 任一上限触顶 ⇒ `status=escalated`、`phase=escalated_to_human`、`next_role=human`，history 记 `budget_exceeded`；**此后 tick 幂等拒推进**（不静默绿、不无限重试），须经 Governor 仲裁（`govern`）才可继续。
+
+**状态名映射（blocked ≡ 现有实现）**：外部框架常用的 `blocked` 在本实现拆为两个语义更细的终态——**`escalated`**（预算用尽 / INFRA / 需人仲裁）与 **`awaiting_governor`**（等待 Governor 审批缝隙放行，如项目记忆提升）。两者对上层都是「停等人」，与 `blocked` 等价；**状态值不改名**（避免既有 run 产物与脚本兼容面破裂），仅在此处给出语义映射。
+
 ### 6.3 记忆分区（任务记忆 vs 项目记忆）
 
 - **任务记忆**＝run 目录（`docs/agent/relay-runs/<run>/`）内全部文件：一次性，只在本次任务有效；调度器 `resolve_run` 强制 run 目录 commonpath 落在 `docs/agent/relay-runs/` 之内，**机器保证调度器只写任务记忆**。
 - **项目记忆**＝AGENTS / RULES / pitfalls / CHANGELOG / 遗留总账 / 协议本体等治理载体：只有 Governor（人）按批次流程沉淀，禁止把一次性任务上下文写进长期规则。
 - 提升条件：只有被复用的教训才由 Governor 提炼并落到项目内载体（坑表/方法论/CHANGELOG）。
+- **TTL 现状说明（W1508 如实标注）**：任务记忆的「一次性」目前由**约定 + 目录边界**保证（run 目录不入长期载体、产物不跨批复用），**尚未有强制 TTL 字段或自动清理机制**。若将来要机器强制 TTL（按时间或轮次自动清理 run 目录），需另开批并同步 `resolve_run` 的边界判据——本批不扩面。
 
 ### 6.4 换实现实测（Lv.4-2 通关判据）
 

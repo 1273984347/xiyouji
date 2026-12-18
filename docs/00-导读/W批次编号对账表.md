@@ -177,8 +177,6 @@
 
 
 
-| W1448 | 链内产物自动登记（判据从人工清单换成步骤副作用） | 4bc55938450cc6509df11121b08d32e6e951ff8b | W1448 | **已收官**（git 反填） | 本会话（W1448） | scripts/chain_sync.py | 本会话（W1448） | scripts/chain_sync.py · scripts/batch_closeout.py · tests/unit/test_w1448_chain_autoreg.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
-| W1449 | backfill 清占位标记 + SSH 通道入 §八 + touches 入口归一 | 350eb5031c4d9633b973493be3f2d6cb27b3f17c | W1449 | **已收官**（git 反填） | 本会话（W1449） | scripts/preflight_check.py | 本会话（W1449） | scripts/preflight_check.py · scripts/ledger_backfill.py · tests/unit/test_preflight_touches.py · tests/unit/test_w1449_backfill_marker.py · docs/agent/MAINTAINING.md · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1450 | 清单命名根修 + touches 通配与无斜杠目录补漏 + 历史行订正 | 967837dcbe0cc3472020988f65e8d20bbc915fb9 | W1450 | **已收官**（git 反填） | 本会话（W1450） | scripts/batch_closeout.py | 本会话（W1450） | scripts/batch_closeout.py · scripts/preflight_check.py · tests/unit/test_preflight_touches.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1451 | git/并发面收尾：登记面归一 + 分派逻辑可测化 + Backlog 对账 | be54d7433311c92e481525e799eb625c399e01f1 | W1451 | **已收官**（git 反填·Backlog 对账已执行） | 本会话（W1451） | scripts/preflight_check.py | 本会话（W1451） | scripts/preflight_check.py · tests/unit/test_preflight_touches.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1452 | 级联面收尾（一）：各步产物面预注册表搭建 | 2cf695e223321357dc802e10316147f43573b778 | W1452 | **已收官**（git 反填） | 本会话（W1452） | scripts/batch_closeout.py | 本会话（W1452） | scripts/batch_closeout.py · scripts/output/closeout_step_artifacts.json · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
@@ -237,3 +235,4 @@
 | W1505 | T3 引用缺口清单：双轴扫描工具与取证报告（链接口径与结构化实体口径甄别） | 477ddcdcd | W1505 | **已收官**（477ddcdcd·git 反填·共 1 笔·P-43-01） | 本会话（W1505） | — | 本会话（W1505） | TODOS.md · HANDOVER.md · docs/11-方案报告/计划方案 |
 | W1506 | T3 销号：TODOS 删除 T3 行（引用缺口清单归零判据满足），结论落 HANDOVER/CHANGELOG | b36d48d69 | W1506 | **已收官**（b36d48d69·git 反填·共 1 笔·P-43-01） | 本会话（W1506） | — | 本会话（W1506） | TODOS.md · HANDOVER.md |
 | W1507 | T2 销号：删除 TODOS §二 T2 行（已完成·W1473 查证），结论落 HANDOVER/CHANGELOG | b0a385d62 | W1507 | **已收官**（b0a385d62·git 反填·共 1 笔·P-43-01） | 本会话（W1507） | — | 本会话（W1507） | TODOS.md · HANDOVER.md |
+| W1508 | Lv.4-2 字面对齐小批：trace_id 可选字段 + blocked 语义映射 + max_tokens/max_minutes 预算（只列改动面与判据，待用户确认后施工） | —（待回填） | W1508 | **已收官**（hash 待下批反填·认领·未收官） | 本会话（W1508） | — | 本会话（W1508） | scripts/agent_protocol/*.schema.json · scripts/agent_relay.py · docs/agent/agent-relay-protocol.md · TODOS.md · HANDOVER.md |

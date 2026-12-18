@@ -315,3 +315,4 @@
 + W1505 T3 引用缺口清单：新增可复算双轴扫描工具与清单报告，链路轴 1025 目标 0 真缺口、结构化实体轴 3 候选甄别后 0 缺口，W1477 五行理论缺口已闭合·无 workflow 结构改动）。
 + W1506 T3 销号：引用缺口清单判据已满足，W1505 双轴扫描 A 轴 1026 目标 0 真缺口、B 轴 3 候选甄别后 0 缺口，TODOS 删除 T3 行，结论落 HANDOVER/CHANGELOG·无 workflow 结构改动）。
 + W1507 T2 销号：T2 已完成，W1473 查证原型对照、女性专题与五众关系网络三项全齐，TODOS 删除 T2 行，结论落 HANDOVER/CHANGELOG·无 workflow 结构改动）。
++ W1508 Lv.4-2 协议字面对齐小批：四契约加可选 trace_id 并贯通 state 与 handoff 与脚本化 verifier，补 blocked 语义映射与 max_tokens 与 max_minutes 成本上限三档，单测新增 21 例，端到端实跑通过·无 workflow 结构改动）。

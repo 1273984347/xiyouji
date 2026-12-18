@@ -268,3 +268,32 @@ def test_sediment_cli_validate(tmp_path):
     p = tmp_path / "sediment.json"
     p.write_text(json.dumps(ap._sample_sediment(True), ensure_ascii=False), encoding="utf-8")
     assert ap.main(["validate", "--file", str(p)]) == 0
+
+
+# ---------------------------------------------------------------------------
+# W1508 · trace_id 可选字段：四契约一致，带/不带均可过，非串必拒
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("kind", ["findings", "handoff", "verification", "sediment"])
+def test_trace_id_optional_absent_still_passes(kind):
+    """旧产物不带 trace_id 仍须过（可选字段，不得破坏既有产物兼容）。"""
+    doc = getattr(ap, "_sample_%s" % kind)(True)
+    assert "trace_id" not in doc
+    assert ap.validate_document(kind, doc) == []
+
+
+@pytest.mark.parametrize("kind", ["findings", "handoff", "verification", "sediment"])
+def test_trace_id_present_valid_passes(kind):
+    doc = getattr(ap, "_sample_%s" % kind)(True)
+    doc["trace_id"] = "W1508:task-x"
+    assert ap.validate_document(kind, doc) == []
+
+
+@pytest.mark.parametrize("kind", ["findings", "handoff", "verification", "sediment"])
+def test_trace_id_non_string_or_empty_red(kind):
+    doc = getattr(ap, "_sample_%s" % kind)(True)
+    doc["trace_id"] = 123
+    assert ap.validate_document(kind, doc) != []
+    doc2 = getattr(ap, "_sample_%s" % kind)(True)
+    doc2["trace_id"] = ""
+    assert ap.validate_document(kind, doc2) != []

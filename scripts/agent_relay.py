@@ -74,6 +74,41 @@ def _now() -> str:
     return datetime.datetime.now().astimezone().replace(microsecond=0).isoformat()
 
 
+def _derive_trace_id(plan: dict[str, object]) -> str:
+    """trace_id：plan 显式优先；否则 <batch>:<task> 派生（任务记忆内可追溯）。"""
+    tid = plan.get("trace_id")
+    if isinstance(tid, str) and tid.strip():
+        return tid.strip()
+    return "%s:%s" % (plan.get("batch", ""), plan.get("task", ""))
+
+
+def _check_trace_id(doc: dict[str, object], state: dict[str, object]) -> None:
+    """产物若携带 trace_id 必须与 state 一致（跨角色链路可追溯；未携带＝兼容旧产物）。"""
+    tid = doc.get("trace_id")
+    if tid and state.get("trace_id") and tid != state["trace_id"]:
+        raise ValueError("trace_id 不一致：产物 %s ≠ state %s" % (tid, state["trace_id"]))
+
+
+def _budget_exceeded(state: dict[str, object]) -> str | None:
+    """预算上限检查：max_tokens（--tokens-used 累计上报）与 max_minutes（墙钟）。"""
+    mt = state.get("max_tokens")
+    used = state.get("tokens_used", 0)
+    if isinstance(mt, int) and isinstance(used, int) and used > mt:
+        return "tokens_used %s > max_tokens %s" % (used, mt)
+    mm = state.get("max_minutes")
+    started = state.get("created_at")
+    if isinstance(mm, (int, float)) and isinstance(started, str) and started:
+        try:
+            t0 = datetime.datetime.fromisoformat(started)
+        except ValueError:
+            t0 = None
+        if t0 is not None:
+            elapsed = (datetime.datetime.now().astimezone() - t0).total_seconds() / 60.0
+            if elapsed > float(mm):
+                return "elapsed %.1fmin > max_minutes %s" % (elapsed, mm)
+    return None
+
+
 def _sha256(path: str) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as fh:
@@ -131,6 +166,15 @@ def validate_plan(plan) -> list:
     mr = plan.get("max_rounds", DEFAULT_MAX_ROUNDS)
     if not isinstance(mr, int) or isinstance(mr, bool) or mr < 1:
         errs.append("plan.max_rounds 须为 ≥1 的整数")
+    tid = plan.get("trace_id")
+    if tid is not None and (not isinstance(tid, str) or not tid.strip()):
+        errs.append("plan.trace_id 若给出须为非空字符串")
+    mt = plan.get("max_tokens")
+    if mt is not None and (not isinstance(mt, int) or isinstance(mt, bool) or mt < 1):
+        errs.append("plan.max_tokens 若给出须为 ≥1 的整数")
+    mm = plan.get("max_minutes")
+    if mm is not None and (not isinstance(mm, (int, float)) or isinstance(mm, bool) or mm < 1):
+        errs.append("plan.max_minutes 若给出须为 ≥1 的数")
     allowed = plan.get("allowed_finding_ids")
     if allowed is not None and (not isinstance(allowed, list) or not all(isinstance(x, str) for x in allowed)):
         errs.append("plan.allowed_finding_ids 若给出须为字符串数组")
@@ -138,7 +182,7 @@ def validate_plan(plan) -> list:
 
 
 def _new_state(plan: dict) -> dict:
-    return {
+    state = {
         "schema": STATE_SCHEMA,
         "task": plan["task"],
         "batch": plan["batch"],
@@ -147,8 +191,16 @@ def _new_state(plan: dict) -> dict:
         "status": "active",
         "next_role": "reviewer",
         "max_rounds": int(plan.get("max_rounds", DEFAULT_MAX_ROUNDS)),
+        "trace_id": _derive_trace_id(plan),
+        "tokens_used": 0,
+        "created_at": _now(),
         "history": [],
     }
+    if plan.get("max_tokens") is not None:
+        state["max_tokens"] = int(plan["max_tokens"])
+    if plan.get("max_minutes") is not None:
+        state["max_minutes"] = plan["max_minutes"]
+    return state
 
 
 def _history_append(state: dict, event: str, artifact: str | None = None, digest: str | None = None) -> None:
@@ -187,6 +239,7 @@ def _ensure_handoff(run: str, plan: dict, state: dict, stage: str) -> str:
             "context": plan.get("context", ""),
             "state": {"review": "done", "fix": "in_progress", "verify": "pending"},
             "created_at": _now(),
+            "trace_id": state.get("trace_id") or _derive_trace_id(plan),
         }
     else:
         handoff = {
@@ -203,6 +256,7 @@ def _ensure_handoff(run: str, plan: dict, state: dict, stage: str) -> str:
             "context": plan.get("context", ""),
             "state": {"review": "done", "fix": "done", "verify": "in_progress"},
             "created_at": _now(),
+            "trace_id": state.get("trace_id") or _derive_trace_id(plan),
         }
     errs = ap.validate_document("handoff", handoff)
     if errs:
@@ -228,6 +282,7 @@ def _tick_review(run: str, plan: dict, state: dict) -> str:
     errs = ap.validate_file(fpath, "findings")[0]
     if errs:
         raise ValueError("findings 违约：%s" % "; ".join(errs))
+    _check_trace_id(_read_json(fpath), state)
     hpath = _ensure_handoff(run, plan, state, "review_to_fix")
     _history_append(state, "findings_accepted", _rel(fpath), _sha256(fpath))
     _history_append(state, "handoff_issued", _rel(hpath), _sha256(hpath))
@@ -295,6 +350,7 @@ def _tick_verify(run: str, plan: dict, state: dict) -> str:
     errs = ap.validate_document("verification", doc)
     if errs:
         raise ValueError("verification 违约：%s" % "; ".join(errs))
+    _check_trace_id(doc, state)
     allowed = set(_current_finding_ids(run, state["round"]))
     extra = [i for i in doc["failed_finding_ids"] if i not in allowed]
     if extra:
@@ -310,6 +366,7 @@ def _tick_sediment(run: str, plan: dict, state: dict) -> str:
     if errs:
         raise ValueError("sediment 违约：%s" % "; ".join(errs))
     doc = _read_json(spath)
+    _check_trace_id(doc, state)
     if doc.get("outcome") != "PASS":
         raise ValueError("本轮 verification=PASS，sediment.outcome 应为 PASS（实际 %r）" % doc.get("outcome"))
     _history_append(state, "sediment_accepted", _rel(spath), _sha256(spath))
@@ -375,6 +432,22 @@ def cmd_tick(args) -> int:
     if state.get("status") in ("done", "escalated", "closed"):
         print("OK    %s（终态，幂等）" % state["status"])
         return 0
+    # 成本上限：token 累计上报（手工计量面）→ 超限即升级，不静默绿、不无限重试
+    tokens_used = getattr(args, "tokens_used", None)
+    if tokens_used is not None:
+        if tokens_used < 0:
+            print("FAIL  --tokens-used 须为 ≥0 的整数")
+            return 1
+        state["tokens_used"] = int(state.get("tokens_used", 0)) + int(tokens_used)
+    over = _budget_exceeded(state)
+    if over:
+        _history_append(state, "budget_exceeded", None, over)
+        state["status"] = "escalated"
+        state["phase"] = "escalated_to_human"
+        state["next_role"] = "human"
+        _write_json(state_path, state)
+        print("ESCALATE 成本上限超限（%s）-> Governor 仲裁" % over)
+        return 0
     try:
         if state.get("phase") not in _VALID_PHASES:
             raise ValueError("未知 phase：%r" % state.get("phase"))
@@ -396,6 +469,9 @@ def cmd_status(args) -> int:
     state = _read_json(state_path)
     print("round=%s/%s phase=%s status=%s next=%s" % (
         state["round"], state["max_rounds"], state["phase"], state["status"], state["next_role"]))
+    print("trace_id=%s tokens_used=%s max_tokens=%s max_minutes=%s" % (
+        state.get("trace_id", "-"), state.get("tokens_used", 0),
+        state.get("max_tokens", "-"), state.get("max_minutes", "-")))
     return 0
 
 
@@ -552,6 +628,7 @@ def _verification_doc(plan: dict, run: str, rnd: int, results: list) -> dict:
         "schema": "verification.v1",
         "task": plan["task"],
         "batch": plan["batch"],
+        "trace_id": _derive_trace_id(plan),
         "role": "verifier",
         "round": rnd,
         "ran_at": now,
@@ -650,6 +727,8 @@ def main(argv=None) -> int:
     p_tick.add_argument("--run", required=True)
     p_tick.add_argument("--fix-applied", action="store_true", help="fixer 补丁已落盘（手动确认）")
     p_tick.add_argument("--changed", default="", help="补丁文件清单（逗号分隔，校验 ⊆ scope.files）")
+    p_tick.add_argument("--tokens-used", type=int, default=None,
+                        help="本次累计已用 token（手工上报；累计值写入 state.tokens_used，超 max_tokens 即升级）")
     p_status = sub.add_parser("status", help="查看当前状态")
     p_status.add_argument("--run", required=True)
     p_ver = sub.add_parser("run-verifier", help="换实现：脚本化 verifier（只跑 verify_commands）")

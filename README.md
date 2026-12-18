@@ -147,7 +147,7 @@
 
 > **📖 阅读契约（W707）**：普通读者通读「普通读者专区」；Agent/开发者只读「开发者/维护者专区」与「AI 生成说明」。先读「是什么/为什么」（下一行），再按路径深入。
 >
-> **当前批次 W1507（2026-12-18）**：T2 销号：T2 已完成，W1473 查证原型对照、女性专题与五众关系网络三项全齐，TODOS 删除 T2 行，结论落 HANDOVER/CHANGELOG·A1-A6<!--doc-sync:exempt--><!--doc-sync:exempt-->
+> **当前批次 W1508（2026-12-19）**：Lv.4-2 协议字面对齐小批：四契约加可选 trace_id 并贯通 state 与 handoff 与脚本化 verifier，补 blocked 语义映射与 max_tokens 与 max_minutes 成本上限三档，单测新增 21 例，端到端实跑通过·A1-A6<!--doc-sync:exempt--><!--doc-sync:exempt-->
 >
 > **版本号说明（W711 方案 D 起）**：本项目的批次编号为 **W###**（单调递增·永不复用·唯一对账键），`v2.3` 为内容阶段标签（定性·无 patch 位·不适用 SemVer）；W710 及更早的历史版本号 `vX.Y.Z` 保留原文。判断「这批改了什么」看 [CHANGELOG.md](CHANGELOG.md) 顶段。
 >

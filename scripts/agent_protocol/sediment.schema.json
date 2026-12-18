@@ -10,6 +10,7 @@
     "schema": {"const": "sediment.v1"},
     "task": {"type": "string", "minLength": 1},
     "batch": {"type": "string", "pattern": "^W\\d{4}$"},
+    "trace_id": {"type": "string", "minLength": 1},
     "role": {"const": "curator"},
     "round": {"type": "integer", "minimum": 1},
     "created_at": {"type": "string", "minLength": 10},

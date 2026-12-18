@@ -1,3 +1,53 @@
+## W1508 Lv.4-2 协议字面对齐：trace_id 可选字段 / blocked 语义映射 / 成本上限三档（2026-12-19）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1508 | 链内产物自动登记（W1448） |
+| archive/docs/（6 件） | W1508 | 台账行归档 |
+| docs/（1 件） | W1508 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1508 | W1508 认领行 |
+| docs/11-方案报告/（3 件） | W1508 | 链内产物自动登记（W1448） |
+| docs/agent/（1 件） | W1508 | §6.1 补 trace_id 定义与派生、§6.2 补成本上限三档与 bloc |
+| scripts/（3 件） | W1508 | 新增 _derive_trace_id/_check_trace_id/_bud |
+| scripts/agent_protocol/（4 件） | W1508 | 新增可选 trace_id 字段（最小 +1 行，不改 required 与枚举 |
+| scripts/output/（20 件） | W1508 | 本批 spec |
+| site/（4 件） | W1508 | 链内产物自动登记（W1448） |
+| site/data/（3 件） | W1508 | 链内产物自动登记（W1448） |
+| tests/e2e/（1 件） | W1508 | 链内产物自动登记（W1448） |
+| tests/unit/（4 件） | W1508 | 新增 trace_id 可选性单测 12 例（四契约带/不带/非串必拒） |
+| TODOS.md | W1508 | 在途登记 W1508 + 进度更新 |
+| HANDOVER.md | W1508 | 当前在途 W1508 |
+| CHANGELOG.md | W1508 | 本批变更记录 |
+| pytest.ini | W1508 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1508 | 链内产物自动登记（W1448） |
+| README.md | W1508 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1508 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1508 | 链内产物自动登记（W1448） |## W1508 Lv.4-2 协议字面对齐：trace_id 可选字段 / blocked 语义映射 / 成本上限三档（2026-12-19）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1508 | 链内产物自动登记（W1448） |
+| archive/docs/（6 件） | W1508 | 台账行归档 |
+| docs/（1 件） | W1508 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1508 | W1508 认领行 |
+| docs/11-方案报告/（3 件） | W1508 | 链内产物自动登记（W1448） |
+| docs/agent/（1 件） | W1508 | §6.1 补 trace_id 定义与派生、§6.2 补成本上限三档与 bloc |
+| scripts/（3 件） | W1508 | 新增 _derive_trace_id/_check_trace_id/_bud |
+| scripts/agent_protocol/（4 件） | W1508 | 新增可选 trace_id 字段（最小 +1 行，不改 required 与枚举 |
+| scripts/output/（20 件） | W1508 | 本批 spec |
+| site/（4 件） | W1508 | 链内产物自动登记（W1448） |
+| site/data/（3 件） | W1508 | 链内产物自动登记（W1448） |
+| tests/e2e/（1 件） | W1508 | 链内产物自动登记（W1448） |
+| tests/unit/（4 件） | W1508 | 新增 trace_id 可选性单测 12 例（四契约带/不带/非串必拒） |
+| TODOS.md | W1508 | 在途登记 W1508 + 进度更新 |
+| HANDOVER.md | W1508 | 当前在途 W1508 |
+| CHANGELOG.md | W1508 | 本批变更记录 |
+| pytest.ini | W1508 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1508 | 链内产物自动登记（W1448） |
+| README.md | W1508 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1508 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1508 | 链内产物自动登记（W1448） |
+
 ## W1507 T2 销号（2026-12-18）
 
 | 文件 | W | 说明 |
@@ -1760,19 +1810,5 @@
 | TODOS.md | W1445 | 在途登记 W1445 |
 | HANDOVER.md | W1445 | 当前在途 W1445 |
 | CHANGELOG.md | W1445 | 本批变更记录 |
-
-## W1444 台账文件清单实存性判据（2026-12-08）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| docs/00-导读/（1 件） | W1444 | W1410 改名遗留订正 + 认领行 |
-| docs/11-方案报告/（1 件） | W1444 | 必刷面再产 |
-| scripts/（1 件） | W1444 | 第 9 项台账文件清单实存性判据 + T9-T12 自测 |
-| scripts/output/（5 件） | W1444 | 本批 spec |
-| tests/unit/（2 件） | W1444 | 必刷面再产 |
-| TODOS.md | W1444 | 在途登记 W1444 |
-| HANDOVER.md | W1444 | 当前在途 W1444 |
-| CHANGELOG.md | W1444 | 本批变更记录 |
-| pytest.ini | W1444 | 必刷面再产 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

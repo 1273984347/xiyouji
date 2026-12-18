@@ -1,3 +1,14 @@
+### W1508（2026-12-19）：Lv.4-2 协议字面对齐：trace_id 可选字段 / blocked 语义映射 / 成本上限三档
+
+> **来源**：用户 2026-12-19 令「可以，开工 sediment 也一起列进去」——对 Lv.4-2 外部框架字面差异做最小字面对齐批。
+> - **trace_id 贯通**：四契约（findings / handoff / verification / sediment）各加**可选** `trace_id`（各 +1 行，不动 required 与枚举，旧产物零破坏）；`scripts/agent_relay.py` 新增 `_derive_trace_id`（plan 显式优先，否则 `<batch>:<task>` 派生）、`_check_trace_id`（产物携带时必须与 state 一致，否则 tick 必红）、`_budget_exceeded`；`validate_plan` 增三个可选字段校验；`state.json` 落 trace_id / tokens_used / created_at / max_tokens / max_minutes；调度器生成的 handoff 与脚本化 verifier 的 verification 写同一 trace_id。
+> - **成本上限三档**：`max_rounds`（轮次，默认 3）＋ `max_tokens`（token 预算，手工上报面 `tick --tokens-used <n>` 累计）＋ `max_minutes`（墙钟分钟）——后两者可选，plan 给出即生效、缺省不设限（既有行为零变化）。任一触顶 ⇒ `status=escalated`、`phase=escalated_to_human`、`next_role=human`、history 记 `budget_exceeded`，此后 tick 幂等拒推进（不静默绿、不无限重试），须经 Governor 仲裁。**口径如实标注**：本仓调度器不调用模型、无自动 token 计量面，`max_tokens` 取「声明上限 + 外层上报累计」形态。
+> - **blocked 语义映射**：外部框架的 `blocked` 在本实现拆为 `escalated`（预算用尽 / INFRA / 需人仲裁）与 `awaiting_governor`（等待审批缝隙放行）两个语义更细的终态；两者对上层都是「停等人」故与 blocked 等价，**状态值不改名**（保既有 run 产物与脚本兼容面），仅在协议文档给出映射。任务记忆 TTL 现状如实标注为「约定 + 目录边界保证，尚无强制 TTL 字段或自动清理」——不虚报已实现。
+> - **验证**：单测新增 21 例（协议 12：四契约带/不带/非串必拒；调度 9：派生/显式/非法 plan/产物与 state 不一致必红/token 超限升级/分钟超限/无预算回归/status 展示/脚本化 verifier 带 trace_id）⇒ 协议+调度 59 → 80 passed；既有 13 件 relay-runs 产物复验 0 FAIL（无 trace_id 的旧产物全过）；端到端实跑 trace_id 贯通 + 预算超限升级；mypy 零新增错误（36 基线持平）、ruff 全过、guardrails 通过。
+> - **验证**：pytest 与全量门禁见收官提交验证栏。
+> - **文件**：scripts/agent_protocol/findings.schema.json、scripts/agent_protocol/handoff.schema.json、scripts/agent_protocol/verification.schema.json、scripts/agent_protocol/sediment.schema.json、scripts/agent_relay.py、docs/agent/agent-relay-protocol.md、tests/unit/test_agent_protocol.py、tests/unit/test_agent_relay.py、TODOS.md、HANDOVER.md、scripts/output/_w1508_spec.json
+> - **状态**：已落地（认领登记 W1508·待提交）。
+
 ### W1507（2026-12-18）：T2 销号（TODOS 删 T2 行 + 结论落 HANDOVER/CHANGELOG）
 
 > **来源**：用户 2026-12-18 令「把 T2 也一起销号」——销号 T2（A3 人物分析深化）。
@@ -414,7 +425,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1507），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1508），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -847,17 +858,6 @@
 > - **W1444 遗留判据根修**（本批 gate 暴露·E-233 归因先回基线）：`check_governance_docs._strict_path_tokens` 第 131 行剥离注记正则 `（[^）]*）` 的字符类未排除换行 ⇒ 被判跨行改写候选（基线外新增 1 处；该文件本批未改、末次改动为 W1444 提交，故属存量红——W1444 验收只跑 verify 未跑 pytest）。修法＝字符类补 `\n` 排除（语义等价：输入本就是台账格单行文本，把隐含假设显式化），**非加基线**（不触 16⑦）⇒ 跨行门禁 0 FAIL（新增 0 处）、governance 自测 12/12、`test_cross_line_rewrite` 9 passed。
 > - **不做**：337 条「其余」不硬塞门禁（多数为协作纪律，机检化产假红反而降门禁可信度）；不新增豁免或基线；本批不改产品代码。
 > - **文件**：docs/10-方法论沉淀/极限目标提示词改写模板.md、docs/11-方案报告/治理与核查/w1445-坑表二犯分层诊断.md、docs/10-方法论沉淀/README.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1444（2026-12-08）：台账文件清单实存性判据（L-23 残余根修）
-
-**本批要点**（W1444 台账文件清单实存性判据）：
-
-> **来源**：W1443 收官注记的残余——L-23 只改正了 W1436 单行，台账文件清单列仍无「实存性」机器判据（check_folder_docs 管目录 INDEX.md，不管台账）。用户 2026-12-08 指令「把 L-23 那个残余判据也一起修了」。
-> - **存量普查（决定口径）**：严格路径形态下正本失配仅 1 项（W1410 登记 test_chart_values_workers.py，实为 test_w1410_chart_workers.py 的批次命名 v2 改名遗留）；归档 8 项属禁改历史（铁律 8），不纳入判据。⇒ 可零基线落地，无需新增豁免。
-> - **判据设计（防假红三原则）**：① 只扫正本（归档禁改，扫它只能靠基线豁免，违背豁免只减不增）；② 只认严格路径形态（含 `/`、无通配符、无 `§`、无空格、首段属已知顶层目录、basename 含扩展名）——台账允许裸基名简写与散文注记，判了就是一片假红；③ 三类放行：git tracked、磁盘目录、archive 下有同名件（归档迁移形态）。
-> - **挂载**：check_governance_docs.py 第 9 项（治理契约槽·不新增门禁槽，避免五处同改）；纯函数 ledger_file_list_issues 可注入自测。
-> - **文件**：scripts/check_governance_docs.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

@@ -493,3 +493,119 @@ def test_list_reports_multiple_batch_runs(run_dir, capsys):
     assert ar.main(["list"]) == 0
     out = capsys.readouterr().out
     assert "W1484" in out and "W1485" in out and "2 个 run" in out
+
+
+# ---------------------------------------------------------------------------
+# W1508 · Lv.4-2 字面对齐：trace_id 链路一致性 + 成本上限（max_tokens / max_minutes）
+# ---------------------------------------------------------------------------
+
+def test_state_trace_id_derived_and_handoff_carries_it(run_dir):
+    """plan 未给 trace_id 时按 <batch>:<task> 派生；handoff 与 state 一致。"""
+    assert ar.main(["init", "--run", str(run_dir)]) == 0
+    st = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+    assert st["trace_id"] == "W1485:T7 L-26 复验"
+    _w(run_dir / "findings.json", _findings())
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    h = json.loads((run_dir / "handoff-review-to-fix.json").read_text(encoding="utf-8"))
+    assert h["trace_id"] == st["trace_id"]
+    assert agent_protocol.validate_document("handoff", h) == []
+
+
+def test_plan_explicit_trace_id_wins(run_dir):
+    _w(run_dir / "plan.json", _plan(trace_id="trace-abc-123"))
+    assert ar.main(["init", "--run", str(run_dir)]) == 0
+    st = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+    assert st["trace_id"] == "trace-abc-123"
+
+
+def test_plan_invalid_trace_id_and_budget_rejected(run_dir):
+    _w(run_dir / "plan.json", _plan(trace_id="   "))
+    assert ar.main(["init", "--run", str(run_dir)]) == 1
+    _w(run_dir / "plan.json", _plan(max_tokens=0))
+    assert ar.main(["init", "--run", str(run_dir)]) == 1
+    _w(run_dir / "plan.json", _plan(max_minutes=0))
+    assert ar.main(["init", "--run", str(run_dir)]) == 1
+    _w(run_dir / "plan.json", _plan(max_tokens="many"))
+    assert ar.main(["init", "--run", str(run_dir)]) == 1
+    assert not (run_dir / "state.json").exists()
+
+
+def test_trace_id_mismatch_between_artifact_and_state_fails(run_dir):
+    """findings 携带的 trace_id 与 state 不一致 ⇒ 必红（跨角色链路可追溯）。"""
+    assert ar.main(["init", "--run", str(run_dir)]) == 0
+    f = _findings()
+    f["trace_id"] = "someone-elses-trace"
+    _w(run_dir / "findings.json", f)
+    assert ar.main(["tick", "--run", str(run_dir)]) == 1
+    st = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+    assert st["phase"] == "review"  # 未推进
+
+
+def test_tokens_budget_exceeded_escalates_and_blocks_progress(run_dir, capsys):
+    """token 超 max_tokens ⇒ escalated + history 记 budget_exceeded；再 tick 不推进。"""
+    _w(run_dir / "plan.json", _plan(max_tokens=100))
+    assert ar.main(["init", "--run", str(run_dir)]) == 0
+    _w(run_dir / "findings.json", _findings())
+    assert ar.main(["tick", "--run", str(run_dir), "--tokens-used", "60"]) == 0
+    st = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+    assert st["tokens_used"] == 60 and st["status"] == "active"
+
+    assert ar.main(["tick", "--run", str(run_dir), "--tokens-used", "60"]) == 0
+    out = capsys.readouterr().out
+    assert "ESCALATE" in out and "max_tokens" in out
+    st = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+    assert (st["status"], st["phase"], st["next_role"]) == ("escalated", "escalated_to_human", "human")
+    assert st["tokens_used"] == 120
+    assert any(e["event"] == "budget_exceeded" for e in st["history"])
+
+    # 终态幂等：再 tick 不推进、不静默绿
+    assert ar.main(["tick", "--run", str(run_dir), "--tokens-used", "1"]) == 0
+    assert "escalated" in capsys.readouterr().out
+    st2 = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+    assert st2["tokens_used"] == 120  # 终态不再累计
+
+
+def test_minutes_budget_exceeded_escalates(run_dir, capsys):
+    """max_minutes 用墙钟：把 state.created_at 推到过去 ⇒ 超限升级。"""
+    _w(run_dir / "plan.json", _plan(max_minutes=1))
+    assert ar.main(["init", "--run", str(run_dir)]) == 0
+    st = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+    st["created_at"] = "2026-01-01T00:00:00+08:00"
+    _w(run_dir / "state.json", st)
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    out = capsys.readouterr().out
+    assert "ESCALATE" in out and "max_minutes" in out
+    st2 = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+    assert st2["status"] == "escalated"
+
+
+def test_no_budget_configured_regression_unchanged(run_dir, capsys):
+    """未设预算时行为与既有回归一致：正常推进、无 budget_exceeded。"""
+    assert ar.main(["init", "--run", str(run_dir)]) == 0
+    _w(run_dir / "findings.json", _findings())
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    assert "NEXT fixer" in capsys.readouterr().out
+    st = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+    assert st["status"] == "active" and st["phase"] == "fix"
+    assert not any(e["event"] == "budget_exceeded" for e in st["history"])
+
+
+def test_status_shows_trace_id_and_budget(run_dir, capsys):
+    _w(run_dir / "plan.json", _plan(max_tokens=500, max_minutes=30))
+    assert ar.main(["init", "--run", str(run_dir)]) == 0
+    capsys.readouterr()
+    assert ar.main(["status", "--run", str(run_dir)]) == 0
+    out = capsys.readouterr().out
+    assert "trace_id=" in out and "max_tokens=500" in out and "max_minutes=30" in out
+
+
+def test_scripted_verifier_output_carries_trace_id(run_dir):
+    """脚本化 verifier（换实现）产出的 verification.json 带同一 trace_id。"""
+    assert ar.main(["init", "--run", str(run_dir)]) == 0
+    _w(run_dir / "findings.json", _findings())
+    assert ar.main(["tick", "--run", str(run_dir)]) == 0
+    assert ar.main(["tick", "--run", str(run_dir), "--fix-applied"]) == 0
+    doc, vpath = ar.run_verifier(str(run_dir), runner=lambda cmd, root: (0, "OK", ""))
+    st = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+    assert doc["trace_id"] == st["trace_id"]
+    assert agent_protocol.validate_document("verification", doc) == []
