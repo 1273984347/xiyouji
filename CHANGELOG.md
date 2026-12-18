@@ -1,3 +1,14 @@
+### W1506（2026-12-18）：T3 销号（TODOS 删 T3 行 + 结论落 HANDOVER/CHANGELOG）
+
+> **来源**：用户 2026-12-18 令「T3 销号，把 TODOS.md §二 删除」——销号 T3（A4 按需补缺）。
+> - **判据复核**：T3 判据「引用缺口清单归零；不批量扩容」——W1505 双轴扫描已证明归零（A 轴链路 1026 被引用目标 **0 真缺口**、B 轴结构化实体 3 候选甄别后 0 缺口，唯一历史缺口《五行理论》W1477 已补）；本批未新增任何专题，判据满足。
+> - **TODOS 删行**：`TODOS.md` §二 待办表删除 T3 行（grep 计数 0），「最后更新」行更新为 W1506 在途；其余 T2（已完成）/T4/T5/T6 不动。
+> - **结论落盘**：`HANDOVER.md` §二 A4 行注记「T3 已于 W1506 销号（W1505 双轴扫描 0 缺口，无需补篇；工具 `scripts/check_reference_gaps.py` 可复算）」，并写当前进度与 §二 结论；CHANGELOG 本段。
+> - **顺带根修（gate 拦截·W1472 冒烟端口）**：本批 gate 失败于 `test_deploy_smoke_runs_on_one_page`——`scripts/deploy_smoke.js` `listen(0)` 的临时端口撞 Chromium 禁用端口 5061（`net::ERR_UNSAFE_PORT`）；根修=脚本加 `UNSAFE_PORTS`（Chromium kRestrictedPorts）撞端口即 close 重听（≤8 次），`tests/unit/test_w1472_deploy_smoke.py` 加守卫断言防回归（node --check 与单测通过）。
+> - **验证**：全量门禁与 pytest 见收官提交验证栏。
+> - **文件**：TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、scripts/output/_w1506_spec.json、scripts/deploy_smoke.js、tests/unit/test_w1472_deploy_smoke.py
+> - **状态**：已落地（认领登记 W1506·待提交）。
+
 ### W1505（2026-12-18）：T3 引用缺口清单双轴扫描工具与报告
 
 > **来源**：用户 2026-12-18 令「就按 T3 走，先出引用缺口清单」——T3 按需补缺的取证前置。
@@ -393,7 +404,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1505），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1506），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -849,18 +860,6 @@
 > - **L-24 索引表格断裂根修**：`stats.py render_index` 原把字段语义注插在 Markdown 表头分隔行与数据行之间致渲染断裂；注移到表格前，重渲染 `stats-index.md` 表格连续。
 > - **残余**：台账文件清单列无「实存性」机器判据（check_folder_docs 管目录 INDEX.md 不管台账）——本批按委托字面范围改正单行，未新增门禁槽。
 > - **文件**：AGENTS.md、CLAUDE.md、scripts/check_claude_md.py、docs/00-导读/W批次编号对账表.md、scripts/stats.py、scripts/output/stats-index.md、TODOS.md、HANDOVER.md、docs/00-导读/遗留总账.md
-
-
-### W1442（2026-12-08）：P1 安全批 agent-web tools.ts Windows 保护路径绕过根修
-
-**本批要点**（W1442 P1 安全批 agent-web tools.ts Windows 保护路径绕过根修）：
-
-> **来源**：W1441 对抗审查 P1（L-21）——隔离 temp 实测 write_file `.env:secret` / `verify_delivery.py:secret` / `verify_delivery.py.` 返回「已写入」且 read_file 读回 PWN，主文件未变（ADS 不入 git）⇒ 黑名单读+写双面语义被破。用户 2026-12-08 拍板开工。
-> - **根因**：DENY 正则以 `$`/`.` 收尾按可见文件名匹配，而 Windows 文件系统按归一后名字访问（ADS 冒号、尾点/空格静默归一）⇒ 判据与访问面脱节。非黑名单漏项，属结构性成因。
-> - **根修（非补丁加补丁）**：`guardPath` 入口新增 `hasIllegalPathSegment` 形态守卫，拒绝 rel 任一段含冒号（ADS/盘符）或尾随点/空格；W1440 的单条件 startsWith 判据与 dual checkProtected 不动（CodeQL 可判形态保留）。三处读写 sink（read_file/write_file/edit_file）全部经 guardPath，覆盖完整。
-> - **回归锁**：tools.test.ts 新增 T1.3c-f 四条负向单测（ADS 读/写、尾点读/写·主文件 sha256 不变 + 不回泄 sentinel）。tools 专项 55 pass / server 套件 167 pass / tsc -b 绿（SKIP 为既有 PG 不可达与本机建链权限）。
-> - **独立复现**：隔离 temp 重跑审查者 PWN 场景，四例全部 REJECTED 且主文件内容保持 ORIGINAL。
-> - **文件**：xiyouji-agent-web/server/engine/tools.ts、xiyouji-agent-web/server/engine/tools.test.ts、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/遗留总账.md
 
 
 # 更新日志

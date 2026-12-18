@@ -56,31 +56,53 @@ function parseArgs(argv) {
   return out;
 }
 
+// Chromium 禁止导航到的端口（net::ERR_UNSAFE_PORT）——系统临时端口偶尔命中
+// （W1506 实证：本机临时端口落到 5061 ⇒ page.goto 报 net::ERR_UNSAFE_PORT）。
+// 来源：Chromium net/base/port_util.cc kRestrictedPorts。
+const UNSAFE_PORTS = new Set([
+  1, 7, 9, 11, 13, 15, 17, 19, 20, 21, 22, 23, 25, 37, 42, 43, 53, 69, 77, 79, 87, 95,
+  101, 102, 103, 104, 109, 110, 111, 113, 115, 117, 119, 123, 135, 137, 139, 143, 161,
+  179, 389, 427, 465, 512, 513, 514, 515, 526, 530, 531, 532, 540, 548, 554, 556, 563,
+  587, 601, 636, 989, 990, 993, 995, 1719, 1720, 1723, 2049, 3659, 4045, 5060, 5061,
+  6000, 6566, 6665, 6666, 6667, 6668, 6669, 6697, 10080,
+]);
+
 /** 起 Node 内置静态服务（监听 127.0.0.1 随机端口）·返回 { server, base }。 */
 function startStaticServer(docRoot) {
-  return new Promise((resolve, reject) => {
-    const server = http.createServer((req, res) => {
-      const rel = decodeURIComponent((req.url || '/').split('?')[0]).replace(/^\/+/, '');
-      const file = path.join(docRoot, rel);
-      // 目录穿越防护
-      if (!file.startsWith(docRoot)) {
-        res.writeHead(403).end('forbidden');
+  const makeServer = () => http.createServer((req, res) => {
+    const rel = decodeURIComponent((req.url || '/').split('?')[0]).replace(/^\/+/, '');
+    const file = path.join(docRoot, rel);
+    // 目录穿越防护
+    if (!file.startsWith(docRoot)) {
+      res.writeHead(403).end('forbidden');
+      return;
+    }
+    fs.stat(file, (err, st) => {
+      if (err || !st.isFile()) {
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('not found');
         return;
       }
-      fs.stat(file, (err, st) => {
-        if (err || !st.isFile()) {
-          res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('not found');
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+      fs.createReadStream(file).pipe(res);
+    });
+  });
+  return new Promise((resolve, reject) => {
+    let tries = 0;
+    const listen = () => {
+      const server = makeServer();
+      server.on('error', reject);
+      server.listen(0, '127.0.0.1', () => {
+        const { port } = server.address();
+        if (UNSAFE_PORTS.has(port) && tries < 8) {
+          // 临时端口撞 Chromium 禁用端口：关掉重听，不把环境端口问题报成页面失败
+          tries += 1;
+          server.close(() => listen());
           return;
         }
-        res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' });
-        fs.createReadStream(file).pipe(res);
+        resolve({ server, base: `http://127.0.0.1:${port}/` });
       });
-    });
-    server.on('error', reject);
-    server.listen(0, '127.0.0.1', () => {
-      const { port } = server.address();
-      resolve({ server, base: `http://127.0.0.1:${port}/` });
-    });
+    };
+    listen();
   });
 }
 

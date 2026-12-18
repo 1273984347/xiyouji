@@ -1467,3 +1467,6 @@
 - 2026-12-18（修剪迁入 2 行·W1444-W1445·号序切分）
 | W1444 | 台账文件清单实存性判据（L-23 残余根修） | 792d62832 | W1444 | **已收官**（792d62832·git 反填·共 1 笔·P-43-01） | 本会话（W1444） | scripts/check_governance_docs.py | 本会话（W1444） | scripts/check_governance_docs.py · docs/00-导读/W批次编号对账表.md |
 | W1445 | 极限目标提示词改写模板落盘 + 坑表 434 条二犯分层诊断 | 0c6e6f404 | W1445 | **已收官**（0c6e6f404·git 反填·共 1 笔·P-43-01） | 本会话（W1445） | docs/10-方法论沉淀/极限目标提示词改写模板.md | 本会话（W1445） | docs/10-方法论沉淀/极限目标提示词改写模板.md · docs/10-方法论沉淀/README.md · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+- 2026-12-18（修剪迁入 2 行·W1446-W1447·号序切分）
+| W1446 | CSP 增量判据应动面语义提取（第 56 槽触发面收窄） | 49640472c | W1446 | **已收官**（49640472c·git 反填·共 1 笔·P-43-01） | 本会话（W1446） | scripts/check_csp_drift.py | 本会话（W1446） | scripts/check_csp_drift.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+| W1447 | 收官状态自动翻转（E-311① 落地·每批恒 1 笔） | 8788ffb630546c1c2ddfebbafb87d44ece1eee56 | W1447 | **已收官**（8788ffb63·git 反填·共 1 笔·P-43-01） | 本会话（W1447） | scripts/batch_closeout.py | 本会话（W1447） | scripts/batch_closeout.py · tests/unit/test_w1447_closestatus.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |

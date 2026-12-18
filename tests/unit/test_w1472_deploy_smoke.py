@@ -34,6 +34,14 @@ def test_deploy_smoke_starts_its_own_server():
     assert "--pages" in src, "缺 --pages（收尾链只跑受影响面）"
 
 
+def test_deploy_smoke_avoids_chromium_unsafe_ports():
+    """随机端口必须避开 Chromium 禁用端口（net::ERR_UNSAFE_PORT·W1506 实证 5061）。"""
+    src = SCRIPT.read_text(encoding="utf-8")
+    assert "UNSAFE_PORTS" in src and "ERR_UNSAFE_PORT" in src, "缺不安全端口避让说明/常量"
+    assert "5061" in src, "禁用端口表缺 5061（W1506 实证命中端口）"
+    assert re.search(r"UNSAFE_PORTS\.has\(port\)", src), "未在 listen 回调里对端口做避让判定"
+
+
 def test_deploy_smoke_default_pages_all_exist():
     """默认抽样面的每一页必须在 site/ 下实存——清单漂移会让冒烟假红或漏面。"""
     src = SCRIPT.read_text(encoding="utf-8")

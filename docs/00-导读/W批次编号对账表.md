@@ -177,8 +177,6 @@
 
 
 
-| W1446 | CSP 增量判据应动面语义提取（第 56 槽触发面收窄） | 49640472c | W1446 | **已收官**（49640472c·git 反填·共 1 笔·P-43-01） | 本会话（W1446） | scripts/check_csp_drift.py | 本会话（W1446） | scripts/check_csp_drift.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
-| W1447 | 收官状态自动翻转（E-311① 落地·每批恒 1 笔） | 8788ffb630546c1c2ddfebbafb87d44ece1eee56 | W1447 | **已收官**（8788ffb63·git 反填·共 1 笔·P-43-01） | 本会话（W1447） | scripts/batch_closeout.py | 本会话（W1447） | scripts/batch_closeout.py · tests/unit/test_w1447_closestatus.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1448 | 链内产物自动登记（判据从人工清单换成步骤副作用） | 4bc55938450cc6509df11121b08d32e6e951ff8b | W1448 | **已收官**（git 反填） | 本会话（W1448） | scripts/chain_sync.py | 本会话（W1448） | scripts/chain_sync.py · scripts/batch_closeout.py · tests/unit/test_w1448_chain_autoreg.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1449 | backfill 清占位标记 + SSH 通道入 §八 + touches 入口归一 | 350eb5031c4d9633b973493be3f2d6cb27b3f17c | W1449 | **已收官**（git 反填） | 本会话（W1449） | scripts/preflight_check.py | 本会话（W1449） | scripts/preflight_check.py · scripts/ledger_backfill.py · tests/unit/test_preflight_touches.py · tests/unit/test_w1449_backfill_marker.py · docs/agent/MAINTAINING.md · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1450 | 清单命名根修 + touches 通配与无斜杠目录补漏 + 历史行订正 | 967837dcbe0cc3472020988f65e8d20bbc915fb9 | W1450 | **已收官**（git 反填） | 本会话（W1450） | scripts/batch_closeout.py | 本会话（W1450） | scripts/batch_closeout.py · scripts/preflight_check.py · tests/unit/test_preflight_touches.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
@@ -237,3 +235,4 @@
 | W1503 | T1 科举轻整理（元信息v2/术语规范词孙悟空/史料限度）+ T1 销号 | 53d9dd2fe | W1503 | **已收官**（53d9dd2fe·git 反填·共 1 笔·P-43-01） | 本会话（W1503） | — | 本会话（W1503） | docs/04-文化与历史背景/明代科举制度对照专题.md · TODOS.md · HANDOVER.md |
 | W1504 | pitfalls 补 2 条坑（reader 全量重建抹 CSP / 生成物 RSS 未暂存 C4-f·W1503 实证） | 4cb48d849 | W1504 | **已收官**（4cb48d849·git 反填·共 1 笔·P-43-01） | 本会话（W1504） | — | 本会话（W1504） | pitfalls.md · docs/agent/pitfalls-topics/git-concurrency.md · docs/agent/pitfalls-topics/flow-collab.md · TODOS.md · HANDOVER.md |
 | W1505 | T3 引用缺口清单：双轴扫描工具与取证报告（链接口径与结构化实体口径甄别） | 477ddcdcd | W1505 | **已收官**（477ddcdcd·git 反填·共 1 笔·P-43-01） | 本会话（W1505） | — | 本会话（W1505） | TODOS.md · HANDOVER.md · docs/11-方案报告/计划方案 |
+| W1506 | T3 销号：TODOS 删除 T3 行（引用缺口清单归零判据满足），结论落 HANDOVER/CHANGELOG | —（待回填） | W1506 | **已收官**（hash 待下批反填·认领·未收官） | 本会话（W1506） | — | 本会话（W1506） | TODOS.md · HANDOVER.md |

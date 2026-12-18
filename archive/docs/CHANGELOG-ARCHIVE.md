@@ -25,6 +25,17 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1442（2026-12-08）：P1 安全批 agent-web tools.ts Windows 保护路径绕过根修
+
+**本批要点**（W1442 P1 安全批 agent-web tools.ts Windows 保护路径绕过根修）：
+
+> **来源**：W1441 对抗审查 P1（L-21）——隔离 temp 实测 write_file `.env:secret` / `verify_delivery.py:secret` / `verify_delivery.py.` 返回「已写入」且 read_file 读回 PWN，主文件未变（ADS 不入 git）⇒ 黑名单读+写双面语义被破。用户 2026-12-08 拍板开工。
+> - **根因**：DENY 正则以 `$`/`.` 收尾按可见文件名匹配，而 Windows 文件系统按归一后名字访问（ADS 冒号、尾点/空格静默归一）⇒ 判据与访问面脱节。非黑名单漏项，属结构性成因。
+> - **根修（非补丁加补丁）**：`guardPath` 入口新增 `hasIllegalPathSegment` 形态守卫，拒绝 rel 任一段含冒号（ADS/盘符）或尾随点/空格；W1440 的单条件 startsWith 判据与 dual checkProtected 不动（CodeQL 可判形态保留）。三处读写 sink（read_file/write_file/edit_file）全部经 guardPath，覆盖完整。
+> - **回归锁**：tools.test.ts 新增 T1.3c-f 四条负向单测（ADS 读/写、尾点读/写·主文件 sha256 不变 + 不回泄 sentinel）。tools 专项 55 pass / server 套件 167 pass / tsc -b 绿（SKIP 为既有 PG 不可达与本机建链权限）。
+> - **独立复现**：隔离 temp 重跑审查者 PWN 场景，四例全部 REJECTED 且主文件内容保持 ORIGINAL。
+> - **文件**：xiyouji-agent-web/server/engine/tools.ts、xiyouji-agent-web/server/engine/tools.test.ts、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/遗留总账.md
+
 ### W1441（2026-12-08）：项目口径量化对比报告入库 + 项目说明 4 项口径保留
 
 **本批要点**（W1441 项目口径量化对比报告入库 + 项目说明 4 项口径保留）：
