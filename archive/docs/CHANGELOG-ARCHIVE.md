@@ -25,6 +25,15 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1438（2026-12-08）：A2b 力导向判据去抖动
+
+**本批要点**（W1438 A2b 力导向判据去抖动）：
+
+> **来源**：W1437 补记轮（docs-only）CI 红 —— `E2E Interaction` 的 `A2b 力导向在动 (["translate(40,545)","translate(40,545)"])`。
+> - **根因**：A2b 原判据 = 两次采样（间隔 700ms）比较 `.star-node` 的 DOM transform；但无头/后台页的 `requestAnimationFrame` 会被浏览器冻结，d3-force 的 tick 停走 ⇒ 两次读数相同 ⇒ 误判红（与内容无关，docs-only 提交也可复现）。
+> - **修法（判据强度不降）**：改为直接推进页面已暴露的 `window.__heroStarMap.sim`：`alpha(0.9)` + `tick()`×20，比较**仿真节点坐标** `sim.nodes()[0].x/y` 前后值。注意 `sim.tick()` 只保证推进仿真、不保证派发 tick 事件，故不能用 DOM transform 判定。
+> - **文件**：tests/e2e/test_site_quality.js、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1438_spec.json
+
 ### W1437（2026-12-08）：静态 JS scope 收窄小批验证
 
 **本批要点**（W1437 静态 JS scope 收窄小批验证）：

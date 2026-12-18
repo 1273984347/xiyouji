@@ -1462,3 +1462,5 @@
 | W1441 | 项目口径量化对比报告入库 + 项目说明写入 4 项口径保留（不写零豁免全绿） | 9e167ab9f | W1441 | **已收官**（9e167ab9f·git 反填·共 1 笔·P-43-01·对抗审查已派发） | 本会话（W1441） | — | 本会话（W1441） | docs/11-方案报告/治理与核查/w1441-项目口径量化对比报告.md · docs/00-导读/项目说明.md · docs/00-导读/遗留总账.md |
 - 2026-12-18（修剪迁入 1 行·W1442-W1442·号序切分）
 | W1442 | P1 安全批 agent-web tools.ts Windows 保护路径 ADS/尾点绕过根修 | da62d64db | W1442 | **已收官**（da62d64db·git 反填·共 1 笔·P-43-01） | 本会话（W1442） | xiyouji-agent-web/server/engine/tools.ts · xiyouji-agent-web/server/engine/tools.test.ts | 本会话（W1442） | xiyouji-agent-web/server/engine/tools.ts · xiyouji-agent-web/server/engine/tools.test.ts · docs/00-导读/遗留总账.md |
+- 2026-12-18（修剪迁入 1 行·W1443-W1443·号序切分）
+| W1443 | P2 三项清偿：铁律数声明与判据根修 / 台账幽灵文件 / stats-index 表格断裂 | 0a21fd276 | W1443 | **已收官**（0a21fd276·git 反填·共 1 笔·P-43-01） | 本会话（W1443） | AGENTS.md · CLAUDE.md · scripts/check_claude_md.py · scripts/stats.py | 本会话（W1443） | AGENTS.md · CLAUDE.md · scripts/check_claude_md.py · docs/00-导读/W批次编号对账表.md · scripts/stats.py · scripts/output/stats-index.md · docs/00-导读/遗留总账.md |

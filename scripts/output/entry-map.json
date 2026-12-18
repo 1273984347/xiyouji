@@ -1134,9 +1134,7 @@
     "check_script_coverage.py",
     "verify_delivery.py"
    ],
-   "docs": [
-    "docs/00-导读/W批次编号对账表.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/check_commit_scope.py",
@@ -4563,7 +4561,6 @@
     "verify_delivery.py"
    ],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/文档规范.md",
     "docs/00-导读/遗留总账.md",
     "docs/agent/batch-closeout-checklist.md",

@@ -1,3 +1,14 @@
+### W1502（2026-12-18）：T1 卫所单文档提质 + 海禁引文复核订正
+
+> **来源**：用户 2026-12-18 令「开卫所小批；海禁这批的引用再核一遍，别漏了」——T1 卫所单文档提质，并逐条复核 W1501 海禁引文。
+> - **卫所单篇提质（23.1→31.8KB）**：`docs/04-文化与历史背景/明代卫所制度对照专题.md`——新增精确原文引文 4 条（第5回十万天兵/天罗地网、第6回梅山草头神·听调不听宣、第8回卷帘大将贬罚、第19回天蓬总督水兵，均核对语料与分回去空白归一精确）；新增 §2.5 四家军事史家视角互补与盲区、§3.5 卫所信息层（军册/调令/军法/粮饷）、§4.4 卫所边缘人群（军户/逃军/家丁）、§七 史料出处与研究限度（四条）、§八 关键术语表 14 条（含孙悟空/玄奘）、§九 关联文档补海禁/盐法开中；旧七→九，旧引文与正文未改；元信息补齐。
+> - **海禁引文复核（W1501）**：逐条重核 8 条 `> 原文引文`——对 `dataset/text-search.json` 与 `source/原文/分回/` 去空白归一后 8/8 双命中，无错回次、无漏引；发现第 1 回原引文写「鸿 蒙判后而成」多一空格（语料规范形为「鸿蒙」），本批订正为「鸿蒙判后而成」。
+> - **三检实证**：卫所 `check_citations --file` 8 条规范引文 + 1 归属对白 100%、`check_glossary --file` PASS、`check_frontmatter --file` PASS；海禁 `check_citations --file` 8 条 100%；两页 reader 同步重建。
+> - **T1 进度**：市井✅ · 版本补遗✅ · 海禁✅ · 卫所✅；科举只轻整理，版本系其余不动。
+> - **验证**：pytest 与 docs 门禁见收官提交验证栏。
+> - **文件**：docs/04-文化与历史背景/明代卫所制度对照专题.md、docs/04-文化与历史背景/明代海禁政策对照专题.md、site/reader/culture/明代卫所制度对照专题.html、site/reader/culture/明代海禁政策对照专题.html、scripts/output/_w1167_nav_plan.json、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、scripts/output/_w1502_spec.json、README.md
+> - **状态**：已落地（认领登记 W1502·待提交）。
+
 ### W1501（2026-12-18）：T1 海禁单文档提质：精确引文/视角盲区/信息层/边缘人群/限度/术语与元信息
 
 > **来源**：用户 2026-12-18 令「开海禁小批，第二批就按这个来」——T1 海禁单文档提质（不新增专题、不扩 T1 名单，第二批卫所按同标准）。
@@ -349,7 +360,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1501），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1502），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -856,16 +867,6 @@
 > - **有据处置（14 条）**：#143 used-in-tests（测试断言）；#142/#141 won't-fix（小游戏装饰性随机）；#136–#133 won't-fix（docs/ 设计样板页，非部署面、数据为页内常量）；#132 won't-fix（样板自查 emoji 正则有意宽区间）；#131/#130/#129/#128 won't-fix（本地审计工具，输入为受信仓库 HTML，非清洗器）；#127 won't-fix（直推 main + 三重闸门，分支保护会阻断交付路径）；#63 false-positive（glob 全锁 14.0.8 ≥ 修复版 14.0.6，Scorecard 为修复前快照）。
 > - **判据**：推送后 CodeQL 重扫 ⇒ `code-scanning/alerts?state=open` 应为 0；若 4 条 path-injection 未自动关闭，按 false-positive 附守卫证据再处置。
 > - **文件**：xiyouji-agent-web/server/engine/tools.ts、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1439_spec.json
-
-
-### W1438（2026-12-08）：A2b 力导向判据去抖动
-
-**本批要点**（W1438 A2b 力导向判据去抖动）：
-
-> **来源**：W1437 补记轮（docs-only）CI 红 —— `E2E Interaction` 的 `A2b 力导向在动 (["translate(40,545)","translate(40,545)"])`。
-> - **根因**：A2b 原判据 = 两次采样（间隔 700ms）比较 `.star-node` 的 DOM transform；但无头/后台页的 `requestAnimationFrame` 会被浏览器冻结，d3-force 的 tick 停走 ⇒ 两次读数相同 ⇒ 误判红（与内容无关，docs-only 提交也可复现）。
-> - **修法（判据强度不降）**：改为直接推进页面已暴露的 `window.__heroStarMap.sim`：`alpha(0.9)` + `tick()`×20，比较**仿真节点坐标** `sim.nodes()[0].x/y` 前后值。注意 `sim.tick()` 只保证推进仿真、不保证派发 tick 事件，故不能用 DOM transform 判定。
-> - **文件**：tests/e2e/test_site_quality.js、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1438_spec.json
 
 
 # 更新日志
