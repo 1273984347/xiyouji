@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（208）
+## 文件（209）
 
 ### Python 脚本
 
@@ -53,6 +53,7 @@
 - `test_check_placeholder_hash_carrier.py`
 - `test_check_plan_template.py`
 - `test_check_public_repo_secrets.py`
+- `test_check_reference_gaps.py`
 - `test_check_refresh_order.py`
 - `test_check_script_coverage.py`
 - `test_check_search_index_fresh.py`

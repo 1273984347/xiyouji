@@ -52,7 +52,7 @@
 - `rag/`
 - `utils/`
 
-## 文件（268）
+## 文件（269）
 
 ### Markdown 文档
 
@@ -181,6 +181,7 @@
 - `check_public_repo_secrets.py`
 - `check_reader_integrity.py`
 - `check_reader_rss_fresh.py`
+- `check_reference_gaps.py`
 - `check_refresh_order.py`
 - `check_registration_surface.py`
 - `check_repo_layout.py`

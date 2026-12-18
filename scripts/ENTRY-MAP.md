@@ -5,7 +5,7 @@
 >
 > 数据源：`verify_delivery.py` 的 `Gate(script=…)` 注册 · `.github/workflows/*.yml` · `.githooks/*` · `Makefile` 目标 · `scripts/` 内其他脚本正文中的文件名引用 · `tests/` 单测引用 · `docs/` 与根级治理文档中的 `scripts/<name>`（排除 `archive/`、`CHANGELOG.md`、`scripts/output/`）。
 >
-> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **257** 个。
+> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **258** 个。
 
 ## 摘要
 
@@ -16,7 +16,7 @@
 | 钩子 | 0 | 由 git 钩子调用、且未挂门禁 |
 | Makefile 目标 | 12 | 无门禁/CI/钩子入口，由 Makefile 目标触发（人工 `make <目标>`） |
 | 脚本互调 | 64 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
-| 单测覆盖 | 44 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
+| 单测覆盖 | 45 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
 | 文档指令 | 3 | 只在文档里出现，靠文档中的命令人工触发 |
 | 无入口 | 29 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
 
@@ -233,7 +233,7 @@
 | `scripts/w1167_nav_inject.py` | `agent_start.py`、`check_nav_parity.py`（另 2 处） |
 | `scripts/w1327_related_links.py` | `check_batch_naming.py` |
 
-## 单测覆盖（44）
+## 单测覆盖（45）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -251,6 +251,7 @@
 | `scripts/check_path_form.py` | `tests/unit/test_check_path_form.py` |
 | `scripts/check_pitfalls_split.py` | `tests/unit/test_pitfalls_split.py` |
 | `scripts/check_public_repo_secrets.py` | `tests/unit/test_check_public_repo_secrets.py`、`tests/unit/test_w1468_scan_coverage.py` |
+| `scripts/check_reference_gaps.py` | `tests/unit/test_check_reference_gaps.py` |
 | `scripts/check_refresh_order.py` | `tests/unit/test_check_refresh_order.py` |
 | `scripts/check_segment_gaps.py` | `tests/unit/test_w1127_closeout_tools.py`、`tests/unit/test_w1230_execution_faces.py` |
 | `scripts/color_delta_guard.py` | `tests/unit/test_w1103_color_delta_guard.py`、`tests/unit/test_w1230_execution_faces.py` |

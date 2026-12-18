@@ -1,13 +1,13 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 257,
+ "total_scripts": 258,
  "by_category": {
   "gate": 77,
   "ci": 28,
   "hook": 0,
   "make": 12,
   "script": 64,
-  "test": 44,
+  "test": 45,
   "doc": 3,
   "none": 29
  },
@@ -2497,6 +2497,20 @@
    "docs": []
   },
   {
+   "script": "scripts/check_reference_gaps.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_check_reference_gaps.py"
+   ],
+   "weak_refs": [],
+   "docs": []
+  },
+  {
    "script": "scripts/check_refresh_order.py",
    "cat": "test",
    "gate_slots": 0,
@@ -3871,6 +3885,7 @@
     "tests/unit/test_lint_links_refactor.py"
    ],
    "weak_refs": [
+    "check_reference_gaps.py",
     "gen_folder_docs.py",
     "verify_delivery.py",
     "worktree_rehearse.py"
