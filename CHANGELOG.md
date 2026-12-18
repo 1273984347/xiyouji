@@ -1,3 +1,13 @@
+### W1507（2026-12-18）：T2 销号（TODOS 删 T2 行 + 结论落 HANDOVER/CHANGELOG）
+
+> **来源**：用户 2026-12-18 令「把 T2 也一起销号」——销号 T2（A3 人物分析深化）。
+> - **判据复核**：T2 行已标「**已完成（W1473 查证·2026-12-14）**：原型对照 5 篇（W294 王阳明↔唐僧 / W295 张居正↔玉帝 / W296 海瑞↔悟空 / W376 李贽↔悟空 / W377 严嵩↔牛魔王）· 女性专题 5 组 20+ 篇（铁扇 4 / 白骨 4 / 女儿国 3 / 蜘蛛精 5 / 观音 4）· 五众 23 篇 + 五众关系网络 | ✅ 三项全齐（原挂「待做」是欠账·W1473 已销）」；HANDOVER §二 A3 已注「已完成（T2 已销·W1473 查证）⇒ 无待办」。本批仅清账（删 TODOS 表格行），未改任何内容产物。
+> - **TODOS 删行**：`TODOS.md` §二 待办表删除 T2 行（grep 计数 0），「最后更新」行更新为 W1507 在途；其余 T4/T5/T6 不动。
+> - **结论落盘**：`HANDOVER.md` §二 A3 行补注「TODOS §二 T2 表格行已于 W1507 删除」，并写当前进度与 §二 结论；CHANGELOG 本段。
+> - **验证**：全量门禁与 pytest 见收官提交验证栏。
+> - **文件**：TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、scripts/output/_w1507_spec.json
+> - **状态**：已落地（认领登记 W1507·待提交）。
+
 ### W1506（2026-12-18）：T3 销号（TODOS 删 T3 行 + 结论落 HANDOVER/CHANGELOG）
 
 > **来源**：用户 2026-12-18 令「T3 销号，把 TODOS.md §二 删除」——销号 T3（A4 按需补缺）。
@@ -404,7 +414,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1506），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1507），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -848,18 +858,6 @@
 > - **判据设计（防假红三原则）**：① 只扫正本（归档禁改，扫它只能靠基线豁免，违背豁免只减不增）；② 只认严格路径形态（含 `/`、无通配符、无 `§`、无空格、首段属已知顶层目录、basename 含扩展名）——台账允许裸基名简写与散文注记，判了就是一片假红；③ 三类放行：git tracked、磁盘目录、archive 下有同名件（归档迁移形态）。
 > - **挂载**：check_governance_docs.py 第 9 项（治理契约槽·不新增门禁槽，避免五处同改）；纯函数 ledger_file_list_issues 可注入自测。
 > - **文件**：scripts/check_governance_docs.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1443（2026-12-08）：P2 三项清偿：铁律数判据根修 / 台账幽灵文件 / stats-index 表格断裂
-
-**本批要点**（W1443 P2 三项清偿）：
-
-> **来源**：W1441 对抗审查 P2 三项（L-22/L-23/L-24·用户 2026-12-08 指令「一起开起来」）。
-> - **L-22 铁律数假绿根修**：AGENTS 头部与 CLAUDE 导入说明写铁律 24 条，正文实有第 25 条；`check_claude_md.py` 的 C4 按设计跳过 `>` 引用行故无人校验声明数 ⇒ 新增 C6 判据「两处头部声明数 == AGENTS 正文实列数」，两处数字订正为 25；自测加 T8/T9 负样本（CLAUDE 声明错 / AGENTS 声明错均判红），并修复陈旧 T1 干净输入用例（原缺 @AGENTS.md 导入行常年 FAIL）⇒ self-test 9/9 全过。
-> - **L-23 台账幽灵文件**：W1436 行文件清单列登记 `scripts/check_rel3d_perf.js`（HEAD 与全历史均不存在），改为实存 `tests/unit/test_w1436_rel3d_scale_cap.py`（git cat-file 三件实存验证）。
-> - **L-24 索引表格断裂根修**：`stats.py render_index` 原把字段语义注插在 Markdown 表头分隔行与数据行之间致渲染断裂；注移到表格前，重渲染 `stats-index.md` 表格连续。
-> - **残余**：台账文件清单列无「实存性」机器判据（check_folder_docs 管目录 INDEX.md 不管台账）——本批按委托字面范围改正单行，未新增门禁槽。
-> - **文件**：AGENTS.md、CLAUDE.md、scripts/check_claude_md.py、docs/00-导读/W批次编号对账表.md、scripts/stats.py、scripts/output/stats-index.md、TODOS.md、HANDOVER.md、docs/00-导读/遗留总账.md
 
 
 # 更新日志
