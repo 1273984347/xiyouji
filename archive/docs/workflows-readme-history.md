@@ -321,3 +321,4 @@
 + W1511 存量去重与桌面单测小批：inject 脚本共享注入器、freeze_gate 基线加载去重、桌面 paths/logger 纯函数单测 6 例·无 workflow 结构改动）。
 + W1512 存量收尾批：搜索语料载荷拆分至独立 text-search-corpus.js，tests 辅助函数收敛 _helpers，桌面 semver 覆盖修复 Dependabot #113·无 workflow 结构改动）。
 + W1513 对抗审查回批：W1480 后 32 批派发只读审查确认无 P0/P1，P2 两项当批修并入账 L-28/L-29，P3 甄别留痕，并删除 TODOS T4 治理移植待办·无 workflow 结构改动）。
++ W1514 对抗审查模板迭代机械化：新增 --emit-prompt 动态上下文生成 + 校准戳机器对拍 20 WARN/40 FAIL + 审查未回写与缺失校验 + 模板契约回写 + 单测·无 workflow 结构改动）。

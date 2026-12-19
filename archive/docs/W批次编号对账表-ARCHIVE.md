@@ -1480,3 +1480,6 @@
 | W1452 | 级联面收尾（一）：各步产物面预注册表搭建 | 2cf695e223321357dc802e10316147f43573b778 | W1452 | **已收官**（git 反填） | 本会话（W1452） | scripts/batch_closeout.py | 本会话（W1452） | scripts/batch_closeout.py · scripts/output/closeout_step_artifacts.json · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 - 2026-12-19（修剪迁入 1 行·W1453-W1453·号序切分）
 | W1453 | 级联 6 条全部落地（#11–#16：版本坑 / 落盘∩add / 行尾 / 登记面 / 注释特征串 / 开批预约） | bd0ea5d868e4d6b37514a868603fdb0c87b51d64 | W1453 | **已收官**（git 反填） | 本会话（W1453） | scripts/batch_closeout.py | 本会话（W1453） | scripts/preflight_check.py · scripts/batch_closeout.py · scripts/bump_version.py · tests/unit/test_w1453_cascade_guards.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+- 2026-12-19（修剪迁入 2 行·W1454-W1455·号序切分）
+| W1454 | 流程协作面（一）：#20–#25 六条存量守卫 | 799bc1e280d8ed8f21284448637637b58735046b | W1454 | **已收官**（git 反填） | 本会话（W1454） | tests/unit/test_w1454_process_guards.py | 本会话（W1454） | tests/unit/test_w1454_process_guards.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+| W1455 | 流程协作面（二）：取号口径根修 + 占号位置 + 级联幂等 + 钩子生效 | 295dbeb83bac3b03c66b03718cfda6e325e7acd4 | W1455 | **已收官**（git 反填） | 本会话（W1455） | scripts/reserve_w.py | 本会话（W1455） | scripts/reserve_w.py · tests/unit/test_w1455_mechanism_guards.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |

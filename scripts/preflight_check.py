@@ -937,6 +937,10 @@ def _step_audit_trigger(problems):
             print("FAIL  对抗审查超阈 1 倍（W1164 硬拦）——先按 adversarial-audit-prompt 派发 subagent"
                   "（登记行写 token「对抗审查已派发」）再开新批")
             problems.append("对抗审查触发器超阈 1 倍（W1164 硬拦·清偿=派发+token）")
+        if _cat.calibration_hard_triggered(_lt, _la):
+            print("FAIL  对抗审查模板校准超阈 1 倍（W1514 硬拦）——复核 docs/agent/adversarial-audit-prompt.md"
+                  " 检查项并更新「上次校准：W####」，再开新批")
+            problems.append("对抗审查模板校准超阈 1 倍（W1514 硬拦·清偿=复核模板并刷新校准戳）")
     except Exception as _exc3:  # noqa: BLE001 — 提示位故障留痕不阻断
         print(f"WARN  对抗审查触发器不可用（{_exc3}）——本回合跳过（禁静默）")
 

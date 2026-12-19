@@ -1,3 +1,13 @@
+### W1514（2026-12-19）：对抗审查模板迭代机械化：动态上下文生成 + 校准戳门禁
+
+> **来源**：用户 2026-12-19 提问「现在这个模板有没有迭代优化的功能？能不能根据项目的进展进行同步的更新」并选择「开新批全做（推荐）」——把对抗审查模板从静态人工回写升级为「稳定骨架 + 动态上下文 + 机器保鲜」。
+> - **动态上下文生成（--emit-prompt）**：`scripts/check_audit_trigger.py` 新增 `--emit-prompt`，替换模板三个占位符 `{{AUDIT_SCOPE}}` / `{{BATCH_CLAIMS}}` / `{{CHANGED_SCOPE}}`——审查区间/上次审查与 hash/校准戳/在途派发批/当前规模（读 stats.json：门禁槽 84、坑位 437、pytest 收集 2537、可视化页 90、HTML 页 878）；上次审查以来已收官各批声明（CHANGELOG 标题+首条，缺段回退台账描述）；声明改动文件（各批 CHANGELOG 文件行 ∪ 在途台账 touches）。模板正文只留稳定通用检查项，不再手抄当期事实。
+> - **校准戳机器对拍**：`calibration_evaluate` 解析模板头部「上次校准：W####」——`maxW − 校准W ≥ 20` WARN、`≥ 40` preflight FAIL（与审查触发器同阈值）；最近带 token 的审查批晚于校准戳（审查后未回写）亦 WARN；戳缺失/不可解析 WARN fail-closed。preflight `_step_audit_trigger` 接入硬拦；`notice_lines` 输出校准行。契约改为每次审查回批都刷新校准戳（无新增也写复核批号）。
+> - **模板回写**：`docs/agent/adversarial-audit-prompt.md` 校准戳 W1513 → W1514；头部说明 `--emit-prompt` 生成方式；正文换三个占位符；收尾义务第 7 条与「模板自身的维护」补机器保鲜契约（不再只说「≥20 批应复核」）。
+> - **验证（全绿）**：`ruff check scripts/check_audit_trigger.py scripts/preflight_check.py tests/unit/test_audit_trigger.py` 通过；`check_audit_trigger.py --self-test` 通过（新增校准戳五态与 emit-prompt 占位符自证）；`tests/unit/test_audit_trigger.py` 10 → 16 例通过；相关单测子集 42 例通过；`--emit-prompt` 实跑生成完整 prompt 无残余占位符；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1514·待提交）。
+> - **文件**：scripts/check_audit_trigger.py、scripts/preflight_check.py、tests/unit/test_audit_trigger.py、docs/agent/adversarial-audit-prompt.md、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、scripts/output/_w1514_spec.json
+
 ### W1513（2026-12-19）：对抗审查派发 + TODOS 删除 T4 治理移植
 
 > **来源**：用户 2026-12-19 令「把 T4 治理移植从 TODOS 里面删除；开 W1513 对抗审查」——按 `docs/agent/adversarial-audit-prompt.md` 模板派发只读 general-purpose subagent 审查 W1480 后 32 批（重点 W1509-W1512），并同批删除 TODOS §二 T4 行。
@@ -477,7 +487,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1513），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1514），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -830,18 +840,6 @@
 > - **④ Backlog 对账**（preflight 硬拦：触发器距 W1400 已 50 批）：未决待办 **0 条**（§四 `- [ ]` 计数 0）· 台账在窗 60 行**非收官 0 行** · 计数链一致（`pitfalls_total` 434 = 六主题实算；`gate_count` 84 槽口径与 verify 90 段口径各自成立）。注记写入 HANDOVER §四，token「Backlog 对账已执行」写入台账 W1451 状态列，触发器实测归零（距上次 0 批）。
 > - **改动分级**：登记面归一为判据语义强化（修假红，识别面正确化）；分派可测化为等价重构 + 测试补面。
 > - **文件**：scripts/preflight_check.py、tests/unit/test_preflight_touches.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1450（2026-12-10）：清单命名根修 + touches 通配与无斜杠目录补漏 + 历史行订正
-
-**本批要点**（W1450 三项遗留）：
-
-> **来源**：用户 2026-12-10 指令「下批先做遗留两件，manifest 命名那条；W1447 那行也一起订正了；补负样本自测先跑一下，看还有没有漏判」。
-> - **① 清单命名根修**（`scripts/batch_closeout.py`）：`_run_cascade` 旧实现本地拼 `_cascade_files_%s.txt % batch`（**老命名**），与实际 `_w<号>_cascade_files.txt` 不符 ⇒ `os.path.isfile` 恒假 ⇒ **W1385 那条「cascade 落盘即自 add manifest」18 批从未执行过**，一直靠 `chain_sync` 补 add 兜住（潜伏缺陷）。修法：命名走 `gate_common.manifest_relpath`（与 chain_sync 同一事实源），并加**模块级契约断言** `manifest_relpath('W1449') == 'scripts/output/_w1449_cascade_files.txt'`——本地拼接一旦分叉即启动炸，不再给静默失效留路径。未落盘时改打 NOTE（非静默跳过）。
-> - **② touches 补漏（先探测再修）**：按用户要求先跑真实链路探测（`_split_touches` → `touches_conflict`）15 例，实证残余漏判 **3 处**：裸通配 `**/*.py`、中间通配 `scripts/**/x.py`（通配语义完全未实现，走字面比较恒不命中）、无尾斜杠目录 `docs/a`（`_dir_base` 只认 `X/` 与 `X/**`）。修法：新增 `_glob_hit`（`**`→`.*` 跨目录、`*`→`[^/]*` 单段、`?`→`[^/]`，`re.escape` 后按序替换）+ `_prefix_hit` 在 `_dir_base` 为 None 时把 token 本身当目录候选（只匹配 `tok + "/"` 前缀 ⇒ 兄弟 `docs/ab.py` 不误伤）。修后探测 **15/15 全过**。
-> - **③ 历史行订正**：台账 W1447 状态列「（hash 待下批反填）」→「（8788ffb63·git 反填·共 1 笔·P-43-01）」——它的 hash 由 W1448 填、当时尚无 W1449 的占位清理逻辑，属历史残留。
-> - **改动分级**：touches 为判据语义强化（识别面扩大=强度↑）；清单命名为缺陷根修 + 契约断言。
-> - **文件**：scripts/batch_closeout.py、scripts/preflight_check.py、tests/unit/test_preflight_touches.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

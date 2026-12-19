@@ -25,6 +25,17 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1450（2026-12-10）：清单命名根修 + touches 通配与无斜杠目录补漏 + 历史行订正
+
+**本批要点**（W1450 三项遗留）：
+
+> **来源**：用户 2026-12-10 指令「下批先做遗留两件，manifest 命名那条；W1447 那行也一起订正了；补负样本自测先跑一下，看还有没有漏判」。
+> - **① 清单命名根修**（`scripts/batch_closeout.py`）：`_run_cascade` 旧实现本地拼 `_cascade_files_%s.txt % batch`（**老命名**），与实际 `_w<号>_cascade_files.txt` 不符 ⇒ `os.path.isfile` 恒假 ⇒ **W1385 那条「cascade 落盘即自 add manifest」18 批从未执行过**，一直靠 `chain_sync` 补 add 兜住（潜伏缺陷）。修法：命名走 `gate_common.manifest_relpath`（与 chain_sync 同一事实源），并加**模块级契约断言** `manifest_relpath('W1449') == 'scripts/output/_w1449_cascade_files.txt'`——本地拼接一旦分叉即启动炸，不再给静默失效留路径。未落盘时改打 NOTE（非静默跳过）。
+> - **② touches 补漏（先探测再修）**：按用户要求先跑真实链路探测（`_split_touches` → `touches_conflict`）15 例，实证残余漏判 **3 处**：裸通配 `**/*.py`、中间通配 `scripts/**/x.py`（通配语义完全未实现，走字面比较恒不命中）、无尾斜杠目录 `docs/a`（`_dir_base` 只认 `X/` 与 `X/**`）。修法：新增 `_glob_hit`（`**`→`.*` 跨目录、`*`→`[^/]*` 单段、`?`→`[^/]`，`re.escape` 后按序替换）+ `_prefix_hit` 在 `_dir_base` 为 None 时把 token 本身当目录候选（只匹配 `tok + "/"` 前缀 ⇒ 兄弟 `docs/ab.py` 不误伤）。修后探测 **15/15 全过**。
+> - **③ 历史行订正**：台账 W1447 状态列「（hash 待下批反填）」→「（8788ffb63·git 反填·共 1 笔·P-43-01）」——它的 hash 由 W1448 填、当时尚无 W1449 的占位清理逻辑，属历史残留。
+> - **改动分级**：touches 为判据语义强化（识别面扩大=强度↑）；清单命名为缺陷根修 + 契约断言。
+> - **文件**：scripts/batch_closeout.py、scripts/preflight_check.py、tests/unit/test_preflight_touches.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
 ### W1449（2026-12-10）：三项收尾：backfill 占位清理 / SSH 通道入仓 / touches 入口归一
 
 **本批要点**（W1449 三项收尾）：

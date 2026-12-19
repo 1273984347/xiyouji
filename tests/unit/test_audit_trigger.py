@@ -7,8 +7,12 @@
 
 运行：py -m pytest tests/unit/test_audit_trigger.py -v
 """
+import os
+import subprocess
 import sys
 from pathlib import Path
+
+import pytest
 
 SCRIPTS_DIR = Path(__file__).resolve().parent.parent.parent / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
@@ -88,7 +92,81 @@ def test_archive_ledger_token_counts():
 
 
 def test_self_test_cli_passes():
-    import subprocess
     r = subprocess.run([sys.executable, str(SCRIPTS_DIR / "check_audit_trigger.py"), "--self-test"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+# ---------------------------------------------------------------------------
+# W1514：模板校准戳门禁 + --emit-prompt 动态上下文
+# ---------------------------------------------------------------------------
+
+
+def test_template_calibration_parse_and_thresholds():
+    tpl = "> **上次校准：W1000**\n"
+    assert cat.parse_template_calibration(tpl) == 1000
+    assert cat.parse_template_calibration("没有戳") is None
+
+    trig, hard, _ = cat.calibration_evaluate(
+        ledger(token_at=1000, start=1000, upto=1019), "", tpl)
+    assert trig is False and hard is False
+
+    trig, hard, lines = cat.calibration_evaluate(
+        ledger(token_at=1000, start=1000, upto=1020), "", tpl)
+    assert trig is True and hard is False
+    assert any("校准滞后" in x and "20 批" in x for x in lines), lines
+
+    trig, hard, _ = cat.calibration_evaluate(
+        ledger(token_at=1000, start=1000, upto=1040), "", tpl)
+    assert trig is True and hard is True
+
+
+def test_template_calibration_missing_is_warn_fail_closed_not_hard():
+    trig, hard, lines = cat.calibration_evaluate(
+        ledger(token_at=1000, upto=1005, start=1000), "", "")
+    assert trig is True and hard is False
+    assert any("缺失" in x for x in lines), lines
+
+
+def test_template_calibration_audit_after_calibration_warns_unrefreshed():
+    """审查批已回写（token max > 校准戳）→ 即使批次差 <20 也 WARN 提醒刷新戳。"""
+    text = ledger(start=1001, upto=1015,
+                  extra=["| W1005 | 常规批 | a | b | 已收官（%s） | s | x |" % TOKEN])
+    trig, hard, lines = cat.calibration_evaluate(text, "", "上次校准：W1002")
+    assert trig is True and hard is False
+    assert any("未随审查回写" in x for x in lines), lines
+
+
+def test_build_prompt_fills_scope_claims_and_changed_files():
+    template = "SCOPE\n{{AUDIT_SCOPE}}\nCLAIMS\n{{BATCH_CLAIMS}}\nCHANGED\n{{CHANGED_SCOPE}}\n"
+    text = ledger(token_at=1000, start=1000, upto=1002)
+    text += "\n| W1003 | 在途派发批 | a | b | 在途（认领·未收官） | s | scripts/new_tool.py |"
+    changelog = (
+        "### W1001（2026-01-01）：批次一\n\n> - **来源**：x\n> - **文件**：scripts/a.py、tests/a.py\n\n"
+        "### W1002（2026-01-02）：批次二\n\n> - **文件**：scripts/b.py\n"
+    )
+    out = cat.build_prompt(template, text, "", changelog,
+                           {"gate_count": 84, "pytest_collected": 2537})
+    assert "{{" not in out
+    assert "当前台账 max W：W1003" in out
+    assert "上次对抗审查：W1000" in out
+    assert "- W1001：批次一" in out and "- W1002：批次二" in out
+    assert "scripts/a.py" in out and "scripts/b.py" in out and "scripts/new_tool.py" in out
+    assert "门禁槽 84" in out and "pytest 收集 2537" in out
+    assert "在途/派发批：W1003" in out
+
+
+def test_build_prompt_rejects_template_without_placeholders():
+    with pytest.raises(ValueError):
+        cat.build_prompt("无占位符", ledger(token_at=1000, start=1000, upto=1002))
+
+
+def test_emit_prompt_cli_real_repo():
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    r = subprocess.run([sys.executable, str(SCRIPTS_DIR / "check_audit_trigger.py"), "--emit-prompt"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       timeout=120, env=env)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "{{" not in r.stdout
+    assert "当前台账 max W" in r.stdout
+    assert "生成来源：scripts/check_audit_trigger.py --emit-prompt" in r.stdout
