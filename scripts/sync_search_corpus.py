@@ -123,7 +123,9 @@ def sync(root: Path = ROOT, check: bool = False) -> tuple[bool, str]:
     corpus_path = root / CORPUS_REL
     old_text = corpus_path.read_text(encoding="utf-8") if corpus_path.exists() else ""
     new_text = render_corpus(encode_payload(chapters))
-    changed = decode_payload(old_text) != expected or old_text != new_text
+    # 跨平台 zlib 实现差异由「解码后逐条对拍」吸收（--check 不比字节·W1512 CI 实证）：
+    # 只判「解码内容 vs 权威 JSON」与「头注释是否最新」；合法但字节不同的 gzip 流不判漂移。
+    changed = decode_payload(old_text) != expected or not old_text.startswith(_header())
     if changed and not check:
         corpus_path.parent.mkdir(parents=True, exist_ok=True)
         corpus_path.write_text(new_text, encoding="utf-8", newline="")

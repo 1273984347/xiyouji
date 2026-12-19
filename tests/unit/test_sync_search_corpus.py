@@ -14,6 +14,8 @@ W1512（存量 P2-3）：载荷从 `text-search-app.js` 拆至独立生成物 `t
   - 载荷损坏 → check 判差异（并可由 sync 修复）
   - 真实仓树零漂移 + 拆分形态锁（app 无载荷声明且 < 100KB，corpus 可解码）
 """
+import base64
+import gzip
 import json
 import sys
 from pathlib import Path
@@ -118,6 +120,24 @@ def test_corrupt_payload_detected_and_repairable(tmp_path):
     assert sync_search_corpus.sync(tmp_path, check=True)[0] is True, "损坏载荷必须判差异（fail-closed）"
     assert sync_search_corpus.sync(tmp_path)[0] is True
     assert sync_search_corpus.sync(tmp_path, check=True)[0] is False
+
+
+def test_check_ignores_cross_platform_zlib_byte_difference(tmp_path):
+    """跨平台 zlib 字节差异（压缩级别/mtime 不同但解码等价）不得判漂移（W1512 CI 回归锁）。"""
+    texts = ["正文%d" % i for i in range(100)]
+    _mk_root(tmp_path, texts)
+    chapters = [
+        {"num": i + 1, "title": "题%d" % (i + 1),
+         "fullTitle": "第%d回 题%d" % (i + 1, i + 1), "text": texts[i]}
+        for i in range(100)
+    ]
+    raw = json.dumps(chapters, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    alt_b64 = base64.b64encode(gzip.compress(raw, compresslevel=1, mtime=123)).decode("ascii")
+    corpus_path = tmp_path / sync_search_corpus.CORPUS_REL
+    corpus_path.write_text(sync_search_corpus.render_corpus(alt_b64), encoding="utf-8")
+    assert sync_search_corpus.decode_payload(corpus_path.read_text(encoding="utf-8")) == _expected(texts)
+    assert sync_search_corpus.sync(tmp_path, check=True)[0] is False, \
+        "解码等价时不得判漂移（check 不比字节·跨平台 zlib 差异必须被吸收）"
 
 
 def test_real_tree_no_drift():
