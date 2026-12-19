@@ -25,6 +25,17 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1452（2026-12-10）：级联面收尾（一）：各步产物面预注册表搭建
+
+**本批要点**（W1452 级联面收尾（一）：预注册表）：
+
+> **来源**：用户 2026-12-10 指令「下一批做级联 6 条；先跑一遍各步产物面清单，把预注册表搭起来」。级联 6 条 = W1445 分层诊断 #11–#16；其中 #12「级联落盘 ∩ 已 add 集合相等」是其余五条的共同夹具基础，故先做它。
+> - **根因**：三次实证靠人工预登记仍漏（W1445 漏 32 件 / W1446 漏 27 件 / W1447 预登记了 27 件仍漏 8 件），每批多跑一轮 5–7 分钟 resume。**不是人记不住，而是链内各步的产物面是隐式的**——没人知道自己改了哪些面，只能等 `chain_sync` 报越界再回补。
+> - **修法（把隐式面显式化）**：① `batch_closeout` 主循环逐步记录 `before/after` 差集 → `_dump_step_artifacts` 落 `scripts/output/_w<号>_step_artifacts.json`（每步改了哪些面，实测数据）；② 从实测提炼「每批都在」的面写 `scripts/output/closeout_step_artifacts.json` 的 `stable_union`（页脚页 / 版本面四文档 / archive 快照 / 索引与统计产物 / rss / 探针报告）；③ `_step_sync` 新增 `_load_prereg_artifacts()`——读表并入 `chain_artifacts`，**开工前就知道要登记什么**，不必等越界报警。
+> - **与 W1448 的关系**：W1448 解决「链内产物事后自动登记」，本批解决「开工前预先知面」。两者互补：前者兜住漏登记，后者减少越界轮次。
+> - **改动分级**：收官链工具语义强化（新增记录 + 读表），未改任何门禁判据强度。
+> - **文件**：scripts/batch_closeout.py、scripts/output/closeout_step_artifacts.json、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
 ### W1451（2026-12-10）：git/并发面收尾：登记面归一 + 分派逻辑可测化 + Backlog 对账
 
 **本批要点**（W1451 git/并发面收尾）：

@@ -2783,3 +2783,8 @@
 ```text
 2026-12-19（W1510）agent-web 测试与清理：权限桥单测 11 例、useChat 行为测试 7 例，删两个死错误类与未引用 PermissionDialog
 ```
+以下为 AGENTS.md 版本脚注早期条目（W1511-W1511）段的原文（单行沿革链·W1516 起级联自动滚动迁入·grep 查勿通读）：
+
+```text
+2026-12-19（W1511）存量去重与桌面单测：inject 共享注入器与 freeze_gate 基线 helper 去重，桌面 paths/logger 单测 6 例通过
+```

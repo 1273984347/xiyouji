@@ -851,7 +851,10 @@
    ],
    "docs": [
     "docs/00-导读/W批次编号对账表.md",
-    "docs/agent/adversarial-audit-prompt.md"
+    "docs/agent/adversarial-audit-prompt.md",
+    "docs/agent/closeout-agent-prompt.md",
+    "docs/agent/reconcile-agent-prompt.md",
+    "docs/agent/text-audit-agent-prompt.md"
    ]
   },
   {

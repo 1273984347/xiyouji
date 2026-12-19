@@ -1,3 +1,12 @@
+### W1516（2026-12-19）：角色模板同族机械化：校准戳 + 动态上下文生成
+
+> **来源**：用户 2026-12-19 选择「1+4」（复盘批 + 模板同族机械化）——承接 W1514 对抗审查模板迭代机械化，把 closeout/reconcile/text-audit 三份角色职责书纳入同一「校准戳 + 动态上下文」轨道。
+> - **三模板回写**：`docs/agent/closeout-agent-prompt.md`、`docs/agent/reconcile-agent-prompt.md`、`docs/agent/text-audit-agent-prompt.md` 各加头部校准戳 W1516 与生成方式说明；正文改占位符（closeout：BATCH_W/SPEC_PATH/CASCADE_FILES/PIPELINE_CONTEXT，并修正旧模板 `_cascade_files_<批次号>` 文件名漂移为 `_w####_cascade_files.txt`；reconcile：RECONCILE_CONTEXT/RECONCILE_TARGETS；text-audit：TEXT_AUDIT_CONTEXT/TARGET_FILES）。
+> - **check_audit_trigger 扩展**：`template_texts_for_preflight` 扫描对抗审查模板与三份角色模板；`calibration_evaluate` 逐模板对拍（20 WARN/40 FAIL/缺失 fail-closed），`notice_lines` 与 `calibration_hard_triggered` 全扫（preflight 自动接线）；新增 `--emit-role-prompt {closeout,reconcile,text-audit}`：closeout 自动填当前台账 max W 与 spec/级联清单路径及存在性，reconcile 填登记面快照与 `--targets`，text-audit 缺省取在途台账文档面或 `--files`；`build_role_prompt` 为纯函数（单轮替换 + 未识别占位符 fail-closed）。
+> - **验证（全绿）**：`ruff check scripts/check_audit_trigger.py tests/unit/test_audit_trigger.py` 通过；`check_audit_trigger.py --self-test` 通过（新增角色模板三态）；`tests/unit/test_audit_trigger.py` 17 → 23 例通过；guardrails 通过；三角色 `--emit-role-prompt` 实跑 0 残余占位符；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1516·待提交）。
+> - **文件**：scripts/check_audit_trigger.py、tests/unit/test_audit_trigger.py、docs/agent/closeout-agent-prompt.md、docs/agent/reconcile-agent-prompt.md、docs/agent/text-audit-agent-prompt.md、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、scripts/output/_w1516_spec.json
+
 ### W1515（2026-12-19）：第 161 期工作复盘与优化分析报告（覆盖 W1481-W1514）
 
 > **来源**：用户 2026-12-19 选择「1+4」（复盘批 + 模板同族机械化）——本批认领**复盘批**角色，按 `check_review_trigger.py` 触发清单（T1 距上篇复盘 3 天 ≥ 3 天、T2 上篇复盘后 34 批 ≥ 30 批）产出最新一期（第 161 期）工作复盘，T1/T2 清偿。
@@ -497,7 +506,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1515），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1516），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -824,18 +833,6 @@
 > - **#16 开批先预约**：新增 `reservation_issues(reserved, self_num)` 纯函数 + `read_reservations()`（读 `tmpe/_w_reservations.json`·TTL 24h），接入 preflight；表缺失/过期 ⇒ NOTE「不可判」而非 FAIL（CI 无表）。
 > - **改动分级**：#11 为缺陷根修（禁改档的「语义强化 + 负样本自测」）；#12/#14/#16 为判据新增（接进门禁）；#13/#15 为存量守卫（不改判据强度）。
 > - **文件**：scripts/preflight_check.py、scripts/batch_closeout.py、scripts/bump_version.py、tests/unit/test_w1453_cascade_guards.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1452（2026-12-10）：级联面收尾（一）：各步产物面预注册表搭建
-
-**本批要点**（W1452 级联面收尾（一）：预注册表）：
-
-> **来源**：用户 2026-12-10 指令「下一批做级联 6 条；先跑一遍各步产物面清单，把预注册表搭起来」。级联 6 条 = W1445 分层诊断 #11–#16；其中 #12「级联落盘 ∩ 已 add 集合相等」是其余五条的共同夹具基础，故先做它。
-> - **根因**：三次实证靠人工预登记仍漏（W1445 漏 32 件 / W1446 漏 27 件 / W1447 预登记了 27 件仍漏 8 件），每批多跑一轮 5–7 分钟 resume。**不是人记不住，而是链内各步的产物面是隐式的**——没人知道自己改了哪些面，只能等 `chain_sync` 报越界再回补。
-> - **修法（把隐式面显式化）**：① `batch_closeout` 主循环逐步记录 `before/after` 差集 → `_dump_step_artifacts` 落 `scripts/output/_w<号>_step_artifacts.json`（每步改了哪些面，实测数据）；② 从实测提炼「每批都在」的面写 `scripts/output/closeout_step_artifacts.json` 的 `stable_union`（页脚页 / 版本面四文档 / archive 快照 / 索引与统计产物 / rss / 探针报告）；③ `_step_sync` 新增 `_load_prereg_artifacts()`——读表并入 `chain_artifacts`，**开工前就知道要登记什么**，不必等越界报警。
-> - **与 W1448 的关系**：W1448 解决「链内产物事后自动登记」，本批解决「开工前预先知面」。两者互补：前者兜住漏登记，后者减少越界轮次。
-> - **改动分级**：收官链工具语义强化（新增记录 + 读表），未改任何门禁判据强度。
-> - **文件**：scripts/batch_closeout.py、scripts/output/closeout_step_artifacts.json、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

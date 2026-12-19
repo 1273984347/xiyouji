@@ -184,3 +184,60 @@ def test_emit_prompt_cli_real_repo():
     assert "{{" not in r.stdout
     assert "当前台账 max W" in r.stdout
     assert "生成来源：scripts/check_audit_trigger.py --emit-prompt" in r.stdout
+
+
+# ---------------------------------------------------------------------------
+# W1516：角色模板同族机械化（校准戳 + --emit-role-prompt）
+# ---------------------------------------------------------------------------
+
+
+def test_build_role_prompt_closeout_fills_batch_and_paths():
+    text = ledger(token_at=1000, start=1000, upto=1002)
+    text += "\n| W1003 | 在途派发批 | a | b | 在途（认领·未收官） | s | docs/a.md · scripts/x.py |"
+    tpl = "批 {{BATCH_W}} spec {{SPEC_PATH}} cascade {{CASCADE_FILES}}\n{{PIPELINE_CONTEXT}}"
+    out = cat.build_role_prompt("closeout", tpl, text)
+    assert "{{" not in out
+    assert "W1003" in out and "_w1003_spec.json" in out and "_w1003_cascade_files.txt" in out
+
+
+def test_build_role_prompt_reconcile_injects_context_and_targets():
+    text = ledger(token_at=1000, start=1000, upto=1002)
+    text += "\n| W1003 | 在途派发批 | a | b | 在途（认领·未收官） | s | x |"
+    out = cat.build_role_prompt(
+        "reconcile", "{{RECONCILE_CONTEXT}}\n{{RECONCILE_TARGETS}}", text, targets="BL-1 原文")
+    assert "{{" not in out
+    assert "在途批次：W1003" in out and "BL-1 原文" in out
+
+
+def test_build_role_prompt_text_audit_auto_picks_inflight_docs():
+    text = ledger(token_at=1000, start=1000, upto=1002)
+    text += "\n| W1003 | 在途派发批 | a | b | 在途（认领·未收官） | s | docs/a.md · scripts/x.py |"
+    out = cat.build_role_prompt("text-audit", "{{TEXT_AUDIT_CONTEXT}}\n{{TARGET_FILES}}", text)
+    assert "docs/a.md" in out and "scripts/x.py" not in out
+    assert cat.build_role_prompt("text-audit", "{{TARGET_FILES}}", text, files="docs/b.md") == "docs/b.md"
+
+
+def test_build_role_prompt_rejects_unknown_placeholder_and_role():
+    with pytest.raises(ValueError):
+        cat.build_role_prompt("closeout", "{{UNKNOWN}}", ledger(token_at=1000, start=1000, upto=1002))
+    with pytest.raises(ValueError):
+        cat.build_role_prompt("other", "x", "")
+
+
+def test_all_role_templates_have_calibration_stamp():
+    root = Path(__file__).resolve().parent.parent.parent
+    for rel in (cat.TEMPLATE_REL,) + tuple(cat.ROLE_TEMPLATES.values()):
+        text = (root / rel).read_text(encoding="utf-8")
+        assert cat.parse_template_calibration(text) is not None, rel
+
+
+def test_emit_role_prompt_cli_real_repo():
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    r = subprocess.run([sys.executable, str(SCRIPTS_DIR / "check_audit_trigger.py"),
+                        "--emit-role-prompt", "closeout"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       timeout=120, env=env)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "{{" not in r.stdout
+    assert "scripts/output/_w" in r.stdout
+    assert "级联清单" in r.stdout

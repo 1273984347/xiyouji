@@ -57,6 +57,12 @@ THRESHOLD = 20
 TOKEN = "对抗审查已派发"     # 事件 token（派发会话登记时写入认领行任意格）
 LEGACY_WORD = "对抗式审查"   # 泛词——只用于「疑似未打标」提示，不计为事件
 TEMPLATE_REL = os.path.join("docs", "agent", "adversarial-audit-prompt.md")
+ROLE_TEMPLATES = {
+    "closeout": os.path.join("docs", "agent", "closeout-agent-prompt.md"),
+    "reconcile": os.path.join("docs", "agent", "reconcile-agent-prompt.md"),
+    "text-audit": os.path.join("docs", "agent", "text-audit-agent-prompt.md"),
+}
+_ROLE_PH_RE = re.compile(r"\{\{([A-Z_]+)\}\}")
 CALIB_RE = re.compile(r"上次校准[：:]\s*W(\d{3,4})")
 PH_SCOPE = "{{AUDIT_SCOPE}}"
 PH_CLAIMS = "{{BATCH_CLAIMS}}"
@@ -199,12 +205,35 @@ def template_text_for_preflight():
         return ""
 
 
+def template_texts_for_preflight():
+    """全部同族模板正文 → [(rel, text)]（缺失按空串→校准判定 fail-closed WARN·W1516）。"""
+    out = []
+    for rel in (TEMPLATE_REL,) + tuple(ROLE_TEMPLATES.values()):
+        try:
+            with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+                out.append((rel, f.read()))
+        except OSError:
+            out.append((rel, ""))
+    return out
+
+
+def _label_calibration_lines(rel, lines):
+    if rel == TEMPLATE_REL:
+        return lines
+    name = os.path.basename(rel)
+    return ["%s：%s" % (name, line.replace("对抗审查模板", "角色模板")) for line in lines]
+
+
 def calibration_hard_triggered(ledger_text, archive_text="", template_text=None):
-    """模板校准滞后 ≥ 2×阈值 → preflight FAIL 判据（W1514）。"""
-    if template_text is None:
-        template_text = template_text_for_preflight()
-    _triggered, hard, _lines = calibration_evaluate(ledger_text, archive_text, template_text)
-    return hard
+    """模板校准滞后 ≥ 2×阈值 → preflight FAIL 判据（W1514 单模板 / W1516 同族全扫）。"""
+    if template_text is not None:
+        _triggered, hard, _lines = calibration_evaluate(ledger_text, archive_text, template_text)
+        return hard
+    for _rel, text in template_texts_for_preflight():
+        _triggered, hard, _lines = calibration_evaluate(ledger_text, archive_text, text)
+        if hard:
+            return True
+    return False
 
 
 def _clip(text, limit=220):
@@ -440,6 +469,92 @@ def ledger_text_for_preflight():
     return text, archived
 
 
+def _w_label(w):
+    return "W%d" % w if w else "不可判定"
+
+
+def _repo_exists(rel):
+    return "存在" if os.path.exists(os.path.join(ROOT, rel)) else "尚未生成"
+
+
+def _closeout_values(snap, ledger_text, batch_w):
+    max_w = snap["max_w"]
+    suffix = "w%d" % max_w if max_w else "w####"
+    spec_rel = "scripts/output/_%s_spec.json" % suffix
+    cascade_rel = "scripts/output/_%s_cascade_files.txt" % suffix
+    live = {r["w"]: r for r in parse_ledger(ledger_text)["rows"]}
+    status = (live.get(max_w) or {}).get("status") or "无"
+    ctx = "\n".join([
+        "- 当前台账 max W：%s（状态：%s）" % (batch_w, status),
+        "- spec：%s（%s）" % (spec_rel, _repo_exists(spec_rel)),
+        "- 级联清单：%s（%s）" % (cascade_rel, _repo_exists(cascade_rel)),
+    ])
+    return {"BATCH_W": batch_w, "SPEC_PATH": spec_rel, "CASCADE_FILES": cascade_rel, "PIPELINE_CONTEXT": ctx}
+
+
+def _reconcile_values(snap, ledger_text, targets):
+    live = parse_ledger(ledger_text)["rows"]
+    inflight = [r for r in live if (r.get("status") or "").startswith("在途")]
+    ctx = "\n".join([
+        "- 当前台账 max W：%s" % _w_label(snap["max_w"]),
+        "- 在途批次：%s" % ("、".join("W%d" % r["w"] for r in inflight) or "无"),
+        "- 正本登记行数：%d" % len(live),
+    ])
+    target = (targets or "").strip() or "（请派发人补充待核对条目原文）"
+    return {"RECONCILE_CONTEXT": ctx, "RECONCILE_TARGETS": target}
+
+
+def _text_audit_values(snap, ledger_text, files):
+    live = parse_ledger(ledger_text)["rows"]
+    auto_docs = []
+    for row in live:
+        if not (row.get("status") or "").startswith("在途"):
+            continue
+        for p in sorted(row.get("touches") or []):
+            if p.endswith(".md") and p not in _PLACEHOLDER_TOUCHES and p not in auto_docs:
+                auto_docs.append(p)
+    targets = (files or "").strip() or ("、".join(auto_docs) if auto_docs else "（请派发人补充待诊断文件清单）")
+    ctx = "\n".join([
+        "- 当前台账 max W：%s" % _w_label(snap["max_w"]),
+        "- 在途批次文档面：%s" % ("、".join(auto_docs) if auto_docs else "无（可显式传 --files）"),
+    ])
+    return {"TEXT_AUDIT_CONTEXT": ctx, "TARGET_FILES": targets}
+
+
+def build_role_prompt(role, template_text, ledger_text, archive_text="", targets="", files=""):
+    """角色模板占位符注入（W1516·纯函数·单测可注入）。"""
+    if role not in ROLE_TEMPLATES:
+        raise ValueError("未知角色模板：%s" % role)
+    snap = _ledger_snapshot(ledger_text, archive_text)
+    batch_w = "W%d" % snap["max_w"] if snap["max_w"] else "（台账不可判定）"
+    if role == "closeout":
+        repl = _closeout_values(snap, ledger_text, batch_w)
+    elif role == "reconcile":
+        repl = _reconcile_values(snap, ledger_text, targets)
+    else:
+        repl = _text_audit_values(snap, ledger_text, files)
+    out = _ROLE_PH_RE.sub(lambda m: repl.get(m.group(1), m.group(0)), template_text)
+    left = sorted(set(_ROLE_PH_RE.findall(out)))
+    if left:
+        raise ValueError("角色模板存在未识别占位符：%s" % "、".join(left))
+    return out
+
+
+def build_role_prompt_from_repo(role, targets="", files=""):
+    """读仓内角色模板/台账 → 生成派发 prompt（--emit-role-prompt 入口·W1516）。"""
+    rel = ROLE_TEMPLATES.get(role)
+    if not rel:
+        raise ValueError("未知角色模板：%s" % role)
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+        template_text = f.read()
+    ledger_text = open(os.path.join(ROOT, LEDGER_REL), encoding="utf-8", newline="").read()
+    try:
+        archive_text = open(os.path.join(ROOT, ARCHIVE_LEDGER_REL), encoding="utf-8", newline="").read()
+    except OSError:
+        archive_text = ""
+    return build_role_prompt(role, template_text, ledger_text, archive_text, targets, files)
+
+
 def notice_lines():
     """preflight 提示位入口。"""
     try:
@@ -451,8 +566,10 @@ def notice_lines():
     except OSError:
         archived = ""   # 归档缺失不阻断：正本判据仍成立，只是少了历史行
     _, lines = evaluate(text, archived)
-    _trig, _hard, cal_lines = calibration_evaluate(text, archived, template_text_for_preflight())
-    return lines + cal_lines
+    for _rel, _tpl in template_texts_for_preflight():
+        _trig, _hard, cal_lines = calibration_evaluate(text, archived, _tpl)
+        lines.extend(_label_calibration_lines(_rel, cal_lines))
+    return lines
 
 
 def _self_test_t6_b2_max(rows):
@@ -546,6 +663,24 @@ def _self_test_prompt_build(rows):
     return fails
 
 
+def _self_test_role_prompts(rows):
+    """W1516 角色模板同族注入三态（closeout/reconcile/text-audit）。"""
+    fails = []
+    led = (rows(token_at=1000, start=1000, upto=1002)
+           + "\n| W1003 | 在途批 | a | b | 在途（认领·未收官） | s | docs/a.md · scripts/x.py |")
+    tpl = "批 {{BATCH_W}} spec {{SPEC_PATH}} cascade {{CASCADE_FILES}}\n{{PIPELINE_CONTEXT}}"
+    out = build_role_prompt("closeout", tpl, led)
+    if "{{" in out or "W1003" not in out or "_w1003_spec.json" not in out or "_w1003_cascade_files.txt" not in out:
+        fails.append("T16 closeout 角色模板注入不完整：%s" % out)
+    out2 = build_role_prompt("reconcile", "{{RECONCILE_CONTEXT}}\n{{RECONCILE_TARGETS}}", led, targets="BL-1 原文")
+    if "{{" in out2 or "BL-1 原文" not in out2 or "在途批次：W1003" not in out2:
+        fails.append("T17 reconcile 角色模板注入不完整：%s" % out2)
+    out3 = build_role_prompt("text-audit", "{{TEXT_AUDIT_CONTEXT}}\n{{TARGET_FILES}}", led)
+    if "{{" in out3 or "docs/a.md" not in out3:
+        fails.append("T18 text-audit 角色模板注入不完整：%s" % out3)
+    return fails
+
+
 def _self_test() -> int:
     """七态自证：阈值两侧 / 不可判定 / 散文豁免 / B1 字样不重置 / B2 取 max 不取文件序 / 疑似提示。"""
     fails = []
@@ -610,6 +745,7 @@ def _self_test() -> int:
     # W1514 模板校准戳与 --emit-prompt（抽 helper 控复杂度·同 W1161 先例）
     fails.extend(_self_test_calibration(rows))
     fails.extend(_self_test_prompt_build(rows))
+    fails.extend(_self_test_role_prompts(rows))
 
     print()
     # W1164 hard 判据双态锁（独立断言·不进 fails 主链）
@@ -621,7 +757,7 @@ def _self_test() -> int:
         print("自测 %d 项不一致：%s" % (len(fails), fails))
         return 1
     print("自测通过：阈值两侧/不可判定/散文豁免/B1 字样不重置/B1b 主题列不算/B2 取 max/归档同扫/同批 八态"
-          "+hard 双态+校准戳五态+emit-prompt 占位符（判据可证伪）")
+          "+hard 双态+校准戳五态+emit-prompt 占位符+角色模板三态（判据可证伪）")
     return 0
 
 
@@ -630,6 +766,10 @@ def main() -> int:
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--emit-prompt", action="store_true",
                     help="按模板生成含当期上下文的派发 prompt（stdout·W1514）")
+    ap.add_argument("--emit-role-prompt", choices=sorted(ROLE_TEMPLATES),
+                    help="生成角色模板派发 prompt（closeout/reconcile/text-audit·W1516）")
+    ap.add_argument("--targets", default="", help="--emit-role-prompt reconcile 的待核对条目原文")
+    ap.add_argument("--files", default="", help="--emit-role-prompt text-audit 的目标文件清单（缺省取在途台账文档面）")
     args = ap.parse_args()
     if args.self_test:
         return _self_test()
@@ -638,6 +778,13 @@ def main() -> int:
             print(build_prompt_from_repo())
         except (OSError, ValueError) as exc:
             print("FAIL  生成派发 prompt 失败：%s" % exc, file=sys.stderr)
+            return 1
+        return 0
+    if args.emit_role_prompt:
+        try:
+            print(build_role_prompt_from_repo(args.emit_role_prompt, args.targets, args.files))
+        except (OSError, ValueError) as exc:
+            print("FAIL  生成角色模板 prompt 失败：%s" % exc, file=sys.stderr)
             return 1
         return 0
     for line in notice_lines():

@@ -1,5 +1,6 @@
 # 收官官职责书（沙悟净位 · W1035 建）
 
+> **上次校准：W1516**（同族模板机器对拍：`check_audit_trigger.py` 扫描本戳 ≥20 批 WARN / ≥40 批 preflight FAIL；派发 prompt 用 `python scripts/check_audit_trigger.py --emit-role-prompt closeout` 自动填充占位符）
 > **何时用**：批次提交前，把「验与补」外包给 subagent 时派发本职责书。
 > **编制位出处**：《取经编制表》§2 甲组 · **沙悟净 · 收官官**（回目锚点 22 · 29 · 100）。
 
@@ -30,15 +31,18 @@
 ## 可粘贴 prompt
 
 ```text
-你是收官官（沙悟净位），对 D:\xiyouji 的 <批次号> 做收官验收。**只读不改**：
+你是收官官（沙悟净位），对 D:\xiyouji 的 {{BATCH_W}} 做收官验收。**只读不改**：
 不修改任何文件、不 git add、不 git commit。你的产出是**报告**，不是修复。
+
+## 当前上下文（自动生成）
+{{PIPELINE_CONTEXT}}
 
 ## 你的职责
 把这一批「收干净」——只做验与补的判断，不做施工。
 
 ## 必做（逐条给结果）
 1. **全量门禁**：`python scripts/verify_delivery.py`，抄录汇总行与每个 FAIL 的原文（不要只写「N 项 FAIL」）。
-2. **指针面核对**：读 `scripts/output/_<批次号>_spec.json` 与 `scripts/output/_cascade_files_<批次号>.txt`，
+2. **指针面核对**：读 `{{SPEC_PATH}}` 与 `{{CASCADE_FILES}}`，
    逐条核对版段与版本指针是否已同步到本批。（数量以**当次级联输出**为准，不要照抄历史数字。）
 3. **计数一致性**：`python scripts/check_doc_sync.py`（含 C5e 坑表分项五处对账）。
 4. **台账**：`docs/00-导读/W批次编号对账表.md` 里本批行的「状态」是否与实况相符（已收官 / 在途）；
