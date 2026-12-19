@@ -10,12 +10,13 @@
 
 - （无）
 
-## 文件（7）
+## 文件（8）
 
 ### JavaScript / TypeScript
 
 - `useAgents.ts`
 - `useChat.streaming.test.ts`
+- `useChat.test.tsx`
 - `useChat.ts`
 - `useModels.ts`
 - `useSessions.test.tsx`

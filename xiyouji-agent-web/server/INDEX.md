@@ -12,7 +12,7 @@
 - `engine/`
 - `storage/`
 
-## 文件（33）
+## 文件（34）
 
 ### JavaScript / TypeScript
 
@@ -35,6 +35,7 @@
 - `metrics.test.ts`
 - `metrics.ts`
 - `middleware.ts`
+- `permissions.test.ts`
 - `permissions.ts`
 - `requestId.ts`
 - `retrieval.routes.ts`

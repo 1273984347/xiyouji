@@ -1,3 +1,13 @@
+### W1510（2026-12-19）：agent-web 权限桥单测 + useChat 行为测试 + 死代码清理
+
+> **来源**：用户 2026-12-19 令「按优先级顺序开工处理」——落地 2026-12-19 全仓体检报告 P1-3 与 P1-4（agent-web 测试与死代码清理）。
+> - **权限桥单测与超时可注入（P1-3）**：`server/permissions.ts` 新增 `permissionTimeoutMs` 可注入项（缺省仍 `PERMISSION_TIMEOUT` 5 分钟），并在响应与断开 reject 与超时三路清理定时器；新增 `server/permissions.test.ts` 11 例覆盖四模式矩阵（read 全放行 与 plan 拒绝 与 acceptEdits 写自动放行与命令询问 与 bypass 直通）、审计留痕与 `deniedToolUseIds`、挂起表与原型污染键防护、`handlePermissionResponse` allow 与 deny 与未知 id 404、超时 deny、断开 reject、未知工具按 command 最保守；`package.json` 的 test:server 纳入该文件。
+> - **死代码清理**：`server/errors.ts` 删除全仓零引用的 `UnauthorizedError` 与 `ConflictError` 两个错误类；删除未被任何组件引用且仍使用 PascalCase 旧工具名的 `src/components/PermissionDialog.tsx`（现行权限 UI 为 `InlinePermissionCard`，W1150 已改引擎真名）。
+> - **useChat 行为测试（P1-4）**：新增 `src/hooks/useChat.test.tsx` 7 例（成功流 init 与 text 与 done 状态机、SSE error 文本块、无终止事件提前断开提示、permission_request 到 allow 与 deny 回执及失败保留卡片、handleStop 真正 abort）。
+> - **验证（全绿）**：权限桥 11/11；useChat 7/7；agent-web server 178 passed / 4 skipped；client 67 passed；`tsc -b` 通过；`npx eslint .` 0 error；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1510·待提交）。
+> - **文件**：xiyouji-agent-web/server/permissions.ts、xiyouji-agent-web/server/permissions.test.ts、xiyouji-agent-web/server/errors.ts、xiyouji-agent-web/package.json、xiyouji-agent-web/src/hooks/useChat.test.tsx、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1510_spec.json
+
 ### W1509（2026-12-19）：lint 信号恢复：ESLint 配置修复 + tests ruff 清偿
 
 > **来源**：用户 2026-12-19 令「按优先级顺序开工处理」——落地 2026-12-19 全仓体检报告 P1-1 与 P1-2（lint 信号恢复首批）。
@@ -434,7 +444,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1509），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1510），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -837,21 +847,6 @@
 > - **hash 处置**：状态翻「**已收官**（hash 待下批反填）」，hash 列留 `—`——由下一批 `backfill` 步反填（v2 本就「排除本批」，正是为本步设计）。
 > - **改动分级**：收官链工具语义强化（非门禁豁免/基线新增），配纯函数单测 10 例。
 > - **文件**：scripts/batch_closeout.py、tests/unit/test_w1447_closestatus.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1446（2026-12-09）：CSP 增量判据应动面语义提取（第 56 槽触发面收窄）
-
-**本批要点**（W1446 CSP 增量判据应动面语义提取）：
-
-> **来源**：用户 2026-12-09 引用 W1445 诊断报告第 1 条——「把 #5/#7/#9 合并成一条内联脚本 ↔ CSP 哈希一致性增量判据，收窄触发面」。挑选依据是复发次数最高（E-302 第三次复发，W1073/W1084/W1286 三次实证）。
-> - **取证（决定性）**：第 56 槽的「应动面」在 CI 浅克隆下取 `scripts/output/_w<批号>_spec.json` 的 `file_index_rows`（W1110 两轮收官笔修的产物）。但该解析是**表格首格 + `endswith(".html")`**：
->   - 全量普查 100+ 份 spec / 35907 条 file_index_rows ⇒ **36 条 site 页被静默漏**，三形态：`| site/index.html（页脚批次链） |`（括号注记）/ `| site/data/*.html（87 页） |`（通配清单）/ `| site/index.html 等 12 页 |`（中文后缀）；
->   - 影响面：9 个 spec、累计补回 **231 页**（去重）；其中 **W885 单批 229 页**（`site/data/*.html` + `site/en/*.html` 通配，该批「内联副本补 .hero-ornament 规则」恰是内联样式面）⇒ 该批第 56 槽实际一页未判；
->   - 第二处静默：`spec_pages, _why = spec_changed_pages()` 的**原因被丢弃** ⇒ 应动面为 0 时开发者看不到，判据「绿」与「没判」不可区分。
-> - **根因判定**：不是「CSP 判据缺失」，而是**判据的输入面依赖人工清单的书写形态**（E-25「登记面不是事实源」的同族）——判据存在、在链上、口径正确，但拿不到该判的页。补铁律（铁律 3 早已明写）无效，只有把输入面做成**语义提取**才行。
-> - **修法**（`scripts/check_csp_drift.py`）：① 新增纯函数 `_extract_spec_pages(rows)`——按 `site/[^\s|`（）()]*?\.html` 语义提取，三形态全覆盖；② 通配项按磁盘展开（方向=宁可多判不可漏判，多判出的页未漂移自然不红）；③ **只扫清单前两格**（描述列的提及不等于本批改动·E-25）；④ 已删除页存在性过滤；⑤ `spec_changed_pages` 的 reason 不再丢弃，`changed_pages` 返回 `(pages, notes)` 并在 gate 输出打印；⑥ 应动面为 0 时显式 NOTE（不再与「通过」不可区分）。
-> - **改动分级**：属 §11.2「语义强化=可做+负样本自测」档（非放宽判据、未新增豁免/基线）。
-> - **文件**：scripts/check_csp_drift.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

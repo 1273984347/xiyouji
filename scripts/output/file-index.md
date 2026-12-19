@@ -1,3 +1,55 @@
+## W1510 agent-web 权限桥单测 + useChat 行为测试 + 死代码清理（2026-12-19）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1510 | 链内产物自动登记（W1448） |
+| archive/docs/（6 件） | W1510 | 台账行归档（W1450-W1451 迁出） |
+| docs/（1 件） | W1510 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1510 | W1510 认领行与台账腾窗 |
+| docs/11-方案报告/（3 件） | W1510 | 链内产物自动登记（W1448） |
+| scripts/（2 件） | W1510 | 链内产物自动登记（W1448） |
+| scripts/output/（18 件） | W1510 | 本批 spec |
+| site/（4 件） | W1510 | 链内产物自动登记（W1448） |
+| site/data/（3 件） | W1510 | 链内产物自动登记（W1448） |
+| tests/e2e/（1 件） | W1510 | 链内产物自动登记（W1448） |
+| tests/unit/（2 件） | W1510 | 链内产物自动登记（W1448） |
+| xiyouji-agent-web/（1 件） | W1510 | test:server 纳入 server/permissions.test.t |
+| xiyouji-agent-web/server/（3 件） | W1510 | 新增 permissionTimeoutMs 可注入项并在响应/断开/超时三路清 |
+| xiyouji-agent-web/src/（3 件） | W1510 | 新增 useChat 行为测试 7 例（流式状态机/错误/断开/权限回执/停止  |
+| TODOS.md | W1510 | 在途登记 W1510 + 进度更新 |
+| HANDOVER.md | W1510 | 当前在途 W1510 |
+| CHANGELOG.md | W1510 | 本批变更记录 |
+| pytest.ini | W1510 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1510 | 链内产物自动登记（W1448） |
+| README.md | W1510 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1510 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1510 | 链内产物自动登记（W1448） |## W1510 agent-web 权限桥单测 + useChat 行为测试 + 死代码清理（2026-12-19）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1510 | 链内产物自动登记（W1448） |
+| archive/docs/（6 件） | W1510 | 台账行归档（W1450-W1451 迁出） |
+| docs/（1 件） | W1510 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1510 | W1510 认领行与台账腾窗 |
+| docs/11-方案报告/（3 件） | W1510 | 链内产物自动登记（W1448） |
+| scripts/（2 件） | W1510 | 链内产物自动登记（W1448） |
+| scripts/output/（18 件） | W1510 | 本批 spec |
+| site/（4 件） | W1510 | 链内产物自动登记（W1448） |
+| site/data/（3 件） | W1510 | 链内产物自动登记（W1448） |
+| tests/e2e/（1 件） | W1510 | 链内产物自动登记（W1448） |
+| tests/unit/（2 件） | W1510 | 链内产物自动登记（W1448） |
+| xiyouji-agent-web/（1 件） | W1510 | test:server 纳入 server/permissions.test.t |
+| xiyouji-agent-web/server/（3 件） | W1510 | 新增 permissionTimeoutMs 可注入项并在响应/断开/超时三路清 |
+| xiyouji-agent-web/src/（3 件） | W1510 | 新增 useChat 行为测试 7 例（流式状态机/错误/断开/权限回执/停止  |
+| TODOS.md | W1510 | 在途登记 W1510 + 进度更新 |
+| HANDOVER.md | W1510 | 当前在途 W1510 |
+| CHANGELOG.md | W1510 | 本批变更记录 |
+| pytest.ini | W1510 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1510 | 链内产物自动登记（W1448） |
+| README.md | W1510 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1510 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1510 | 链内产物自动登记（W1448） |
+
 ## W1509 lint 信号恢复：ESLint 配置修复 + tests ruff 清偿（2026-12-19）
 
 | 文件 | W | 说明 |
@@ -1837,16 +1889,5 @@
 | CITATION.cff | W1447 | 级联/刷新产物再产 |
 | README.md | W1447 | 级联/刷新产物再产 |
 | STRUCTURE.md | W1447 | 级联/刷新产物再产 |
-
-## W1446 CSP 增量判据应动面语义提取（2026-12-09）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| docs/00-导读/（1 件） | W1446 | 认领行 W1446 |
-| scripts/（1 件） | W1446 | `_extract_spec_pages` 语义提取 + 通配展开 + 前两格限 |
-| scripts/output/（1 件） | W1446 | 本批 spec |
-| TODOS.md | W1446 | 在途登记 W1446 |
-| HANDOVER.md | W1446 | 当前在途 W1446 |
-| CHANGELOG.md | W1446 | 本批变更记录 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

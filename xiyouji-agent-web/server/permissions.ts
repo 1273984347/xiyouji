@@ -60,6 +60,8 @@ export interface PermissionBrokerDeps {
   emitPermissionRequest: (payload: PermissionRequestPayload) => void;
   /** W752：被拒绝的工具调用 id 集合——agent-loop 对拒绝回执 isError 恒 false，需借此区分「权限拒绝」与「执行成功」。 */
   deniedToolUseIds: Set<string>;
+  /** W1510：权限等待超时（毫秒）·默认 PERMISSION_TIMEOUT（5 分钟）·测试可注入小值。 */
+  permissionTimeoutMs?: number;
 }
 
 /**
@@ -68,6 +70,10 @@ export interface PermissionBrokerDeps {
  */
 export function createPermissionBroker(deps: PermissionBrokerDeps): CanUseTool {
   const { sessionId, permissionMode, store, emitPermissionRequest, deniedToolUseIds } = deps;
+  const timeoutMs =
+    typeof deps.permissionTimeoutMs === "number" && deps.permissionTimeoutMs > 0
+      ? deps.permissionTimeoutMs
+      : PERMISSION_TIMEOUT;
 
   return async (toolName, input, options) => {
     logger.info("工具请求", { tool: toolName });
@@ -118,11 +124,25 @@ export function createPermissionBroker(deps: PermissionBrokerDeps): CanUseTool {
 
     // 创建 Promise 等待用户响应
     return new Promise<PermissionDecision>((resolve, reject) => {
+      // W1510：定时器随结算清理——用户响应 / 断开 reject / 超时三路都不留 5 分钟悬空 timer
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const clearTimer = () => {
+        if (timer !== undefined) {
+          clearTimeout(timer);
+          timer = undefined;
+        }
+      };
       // 前端许可（/api/permission-response 以单参调用）与超时两条出口都经 audited 留痕
-      const settle = (decision: PermissionDecision, why = "前端许可决策") => resolve(audited(decision, why));
+      const settle = (decision: PermissionDecision, why = "前端许可决策") => {
+        clearTimer();
+        resolve(audited(decision, why));
+      };
       const pending: PendingPermission = {
         resolve: settle,
-        reject,
+        reject: (error: Error) => {
+          clearTimer();
+          reject(error);
+        },
         toolName,
         input,
         sessionId,
@@ -132,14 +152,15 @@ export function createPermissionBroker(deps: PermissionBrokerDeps): CanUseTool {
       const reqKey = store.safeKey(requestId);
       if (reqKey) store.map[reqKey] = pending;
 
-      // 设置超时
-      setTimeout(() => {
+      // 设置超时（W1510：时长可由 deps.permissionTimeoutMs 注入）
+      timer = setTimeout(() => {
+        timer = undefined;
         if (reqKey && store.map[reqKey] !== undefined) {
           delete store.map[reqKey];
           logger.warn("权限请求超时", { request_id: requestId, tool: toolName });
           settle({ behavior: "deny", message: "权限请求超时" }, "权限请求超时");
         }
-      }, PERMISSION_TIMEOUT);
+      }, timeoutMs);
     });
   };
 }

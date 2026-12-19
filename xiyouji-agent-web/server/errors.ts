@@ -84,24 +84,10 @@ export class ValidationError extends AppError {
   }
 }
 
-/** 未认证（401）——缺失或错误的共享 token。 */
-export class UnauthorizedError extends AppError {
-  constructor(message = "未授权：请求缺少有效的访问凭据") {
-    super(message, "UNAUTHORIZED", 401);
-  }
-}
-
 /** 已认证但无权限（403）。 */
 export class ForbiddenError extends AppError {
   constructor(message = "无权访问该资源") {
     super(message, "FORBIDDEN", 403);
-  }
-}
-
-/** 与既有资源冲突（409）。 */
-export class ConflictError extends AppError {
-  constructor(message = "与既有资源冲突") {
-    super(message, "CONFLICT", 409);
   }
 }
 

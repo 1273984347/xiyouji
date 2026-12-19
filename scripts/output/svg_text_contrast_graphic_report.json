@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T23:34:41.148Z",
+ "generated_at": "2026-12-19T00:18:11.092Z",
  "threshold": 3,
  "scope": "all",
  "bg_mode": "graphic",
@@ -191,9 +191,9 @@
   "curated.html": "5925d7ff6241",
   "dashboard.html": "a3bedf5addf8",
   "guide.html": "390e5f94b0cc",
-  "dukou-engine.html": "832a566915a4",
-  "index.html": "a4ae2a887c9e",
-  "data/cross-time-danmaku.html": "50567e93de4e"
+  "dukou-engine.html": "16c2e9cbc07a",
+  "data/cross-time-danmaku.html": "07c6f7f7014c",
+  "index.html": "5fa8b82490f2"
  },
  "by_page": {}
 }

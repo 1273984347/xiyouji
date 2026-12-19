@@ -147,7 +147,7 @@
 
 > **📖 阅读契约（W707）**：普通读者通读「普通读者专区」；Agent/开发者只读「开发者/维护者专区」与「AI 生成说明」。先读「是什么/为什么」（下一行），再按路径深入。
 >
-> **当前批次 W1509（2026-12-19）**：存量代码体检首批：ESLint 配置补齐忽略面与语言版本后全量 0 error，tests 3 条 ruff 存量清零并把 ruff 检查面扩到 tests 与 mcp-server·A1-A6<!--doc-sync:exempt--><!--doc-sync:exempt-->
+> **当前批次 W1510（2026-12-19）**：agent-web 测试与死代码清理批：权限桥单测与注入式超时、useChat 行为测试、两个死错误类与未引用 PermissionDialog 组件删除·A1-A6<!--doc-sync:exempt--><!--doc-sync:exempt-->
 >
 > **版本号说明（W711 方案 D 起）**：本项目的批次编号为 **W###**（单调递增·永不复用·唯一对账键），`v2.3` 为内容阶段标签（定性·无 patch 位·不适用 SemVer）；W710 及更早的历史版本号 `vX.Y.Z` 保留原文。判断「这批改了什么」看 [CHANGELOG.md](CHANGELOG.md) 顶段。
 >

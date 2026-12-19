@@ -10,7 +10,7 @@
 
 - `toolCalls/`
 
-## 文件（13）
+## 文件（12）
 
 ### JavaScript / TypeScript
 
@@ -22,7 +22,6 @@
 - `InlinePermissionCard.tsx`
 - `NewChatDialog.tsx`
 - `NewChatView.tsx`
-- `PermissionDialog.tsx`
 - `SettingsPage.tsx`
 - `Sidebar.tsx`
 - `ToolCallsCollapse.tsx`
