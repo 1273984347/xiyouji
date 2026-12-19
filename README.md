@@ -147,7 +147,7 @@
 
 > **📖 阅读契约（W707）**：普通读者通读「普通读者专区」；Agent/开发者只读「开发者/维护者专区」与「AI 生成说明」。先读「是什么/为什么」（下一行），再按路径深入。
 >
-> **当前批次 W1511（2026-12-19）**：存量去重与桌面单测小批：inject 脚本共享注入器、freeze_gate 基线加载去重、桌面 paths/logger 纯函数单测 6 例·A1-A6<!--doc-sync:exempt--><!--doc-sync:exempt-->
+> **当前批次 W1512（2026-12-19）**：存量收尾批：搜索语料载荷拆分至独立 text-search-corpus.js，tests 辅助函数收敛 _helpers，桌面 semver 覆盖修复 Dependabot #113·A1-A6<!--doc-sync:exempt--><!--doc-sync:exempt-->
 >
 > **版本号说明（W711 方案 D 起）**：本项目的批次编号为 **W###**（单调递增·永不复用·唯一对账键），`v2.3` 为内容阶段标签（定性·无 patch 位·不适用 SemVer）；W710 及更早的历史版本号 `vX.Y.Z` 保留原文。判断「这批改了什么」看 [CHANGELOG.md](CHANGELOG.md) 顶段。
 >

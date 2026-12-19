@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（19）
+## 文件（20）
 
 ### JavaScript / TypeScript
 
@@ -31,6 +31,7 @@
 - `recent.js`
 - `stats.js`
 - `text-search-app.js`
+- `text-search-corpus.js`
 - `three.r128.min.js`
 - `vis-tools.js`
 

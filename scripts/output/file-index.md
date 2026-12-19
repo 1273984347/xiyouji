@@ -1,3 +1,57 @@
+## W1512 存量收尾批：搜索载荷拆分 + tests 辅助去重 + 桌面 semver 安全覆盖（2026-12-19）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1512 | 链内产物自动登记（W1448） |
+| archive/docs/（6 件） | W1512 | 台账行归档（W1453 迁出） |
+| docs/（1 件） | W1512 | 链内产物自动登记（W1448） |
+| docs/00-导读/（3 件） | W1512 | 语料容器补 text-search-corpus.js |
+| docs/11-方案报告/（3 件） | W1512 | 链内产物自动登记（W1448） |
+| scripts/（5 件） | W1512 | 改写为只拥有独立生成物 text-search-corpus.js；移除 app |
+| scripts/output/（18 件） | W1512 | 本批 spec |
+| site/（4 件） | W1512 | 链内产物自动登记（W1448） |
+| site/data/（4 件） | W1512 | loader 改为 corpus → app 顺序动态注入；说明文案同步；CSP |
+| site/en/（1 件） | W1512 | loader 改为 corpus → app 顺序动态注入；说明文案同步；CSP |
+| site/static/（2 件） | W1512 | 新增生成物：语料载荷 1,253,440 B（头注释 + EMBEDDED_CO |
+| tests/e2e/（1 件） | W1512 | 链内产物自动登记（W1448） |
+| tests/unit/（10 件） | W1512 | 7 例更新新路径 + 拆分形态锁（app 无载荷声明且 <100KB） |
+| xiyouji-desktop/（2 件） | W1512 | overrides 新增 semver@>=7.0.0 <7.8.6: ^7.8 |
+| eslint.config.mjs | W1512 | 忽略生成物 corpus 文件；text-search-app.js 组补 EMBEDDED_CORPUS_GZ_B64 全局 |
+| TODOS.md | W1512 | 在途登记 W1512 + 进度更新 |
+| HANDOVER.md | W1512 | 当前在途 W1512 |
+| CHANGELOG.md | W1512 | 本批变更记录 |
+| pytest.ini | W1512 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1512 | 链内产物自动登记（W1448） |
+| README.md | W1512 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1512 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1512 | 链内产物自动登记（W1448） |## W1512 存量收尾批：搜索载荷拆分 + tests 辅助去重 + 桌面 semver 安全覆盖（2026-12-19）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1512 | 链内产物自动登记（W1448） |
+| archive/docs/（6 件） | W1512 | 台账行归档（W1453 迁出） |
+| docs/（1 件） | W1512 | 链内产物自动登记（W1448） |
+| docs/00-导读/（3 件） | W1512 | 语料容器补 text-search-corpus.js |
+| docs/11-方案报告/（3 件） | W1512 | 链内产物自动登记（W1448） |
+| scripts/（5 件） | W1512 | 改写为只拥有独立生成物 text-search-corpus.js；移除 app |
+| scripts/output/（18 件） | W1512 | 本批 spec |
+| site/（4 件） | W1512 | 链内产物自动登记（W1448） |
+| site/data/（4 件） | W1512 | loader 改为 corpus → app 顺序动态注入；说明文案同步；CSP |
+| site/en/（1 件） | W1512 | loader 改为 corpus → app 顺序动态注入；说明文案同步；CSP |
+| site/static/（2 件） | W1512 | 新增生成物：语料载荷 1,253,440 B（头注释 + EMBEDDED_CO |
+| tests/e2e/（1 件） | W1512 | 链内产物自动登记（W1448） |
+| tests/unit/（10 件） | W1512 | 7 例更新新路径 + 拆分形态锁（app 无载荷声明且 <100KB） |
+| xiyouji-desktop/（2 件） | W1512 | overrides 新增 semver@>=7.0.0 <7.8.6: ^7.8 |
+| eslint.config.mjs | W1512 | 忽略生成物 corpus 文件；text-search-app.js 组补 EMBEDDED_CORPUS_GZ_B64 全局 |
+| TODOS.md | W1512 | 在途登记 W1512 + 进度更新 |
+| HANDOVER.md | W1512 | 当前在途 W1512 |
+| CHANGELOG.md | W1512 | 本批变更记录 |
+| pytest.ini | W1512 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1512 | 链内产物自动登记（W1448） |
+| README.md | W1512 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1512 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1512 | 链内产物自动登记（W1448） |
+
 ## W1511 存量去重与桌面单测小批（2026-12-19）
 
 | 文件 | W | 说明 |
@@ -1909,17 +1963,5 @@
 | TODOS.md | W1449 | 在途登记 |
 | HANDOVER.md | W1449 | 当前在途 |
 | CHANGELOG.md | W1449 | 本批变更记录 |
-
-## W1448 链内产物自动登记（2026-12-10）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| docs/00-导读/（1 件） | W1448 | 认领行 W1448 |
-| scripts/（2 件） | W1448 | plan 增 chain_artifacts（命中转 to_register）+ |
-| scripts/output/（1 件） | W1448 | 本批 spec |
-| tests/unit/（1 件） | W1448 | 6 例单测（链内转登记 / 链外仍拦 / 不重复 / 无集合 / rename  |
-| TODOS.md | W1448 | 在途登记 |
-| HANDOVER.md | W1448 | 当前在途 |
-| CHANGELOG.md | W1448 | 本批变更记录 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

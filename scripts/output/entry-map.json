@@ -541,7 +541,6 @@
    ],
    "docs": [
     "AGENTS.md",
-    "docs/00-导读/W批次编号对账表.md",
     "docs/agent/periodic-ops-checklist.md",
     "docs/agent/pitfalls-topics/flow-collab.md"
    ]
@@ -666,7 +665,6 @@
     "check_index_health.py"
    ],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/文档规范.md",
     "docs/00-导读/统计口径说明.md",
     "docs/agent/pitfalls-topics/git-concurrency.md",
@@ -905,7 +903,9 @@
     "tests/unit/test_w1457_remaining_guards.py"
    ],
    "weak_refs": [],
-   "docs": []
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
   },
   {
    "script": "scripts/check_cascade_line_anchor.py",
@@ -4671,7 +4671,9 @@
    "weak_refs": [
     "check_script_coverage.py"
    ],
-   "docs": []
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
   },
   {
    "script": "scripts/tmpe_tidy.py",

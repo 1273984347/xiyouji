@@ -16,7 +16,6 @@ chart-design 是同一页的中英两版（site/data/chart-design.html 与 site/
   P5 负样本自证：把 EN 侧文本抽掉契约标记后，契约判据必须报缺（防口径放宽致假绿）
 """
 
-import subprocess
 import sys
 from pathlib import Path
 
@@ -25,18 +24,13 @@ SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 import check_chart_design_parity as par  # noqa: E402
+from _helpers import run_gate  # noqa: E402
 
 GATE = SCRIPTS / "check_chart_design_parity.py"
 
 
 def _run(*args, timeout=120):
-    return subprocess.run(
-        [sys.executable, str(GATE), *args],
-        capture_output=True,
-        text=True,
-        timeout=timeout,
-        cwd=str(ROOT),
-    )
+    return run_gate(GATE, ROOT, *args, timeout=timeout)
 
 
 def test_p1_live_tree_passes():

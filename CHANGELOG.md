@@ -1,3 +1,13 @@
+### W1512（2026-12-19）：存量收尾批：搜索载荷拆分 + tests 辅助去重 + 桌面 semver 安全覆盖
+
+> **来源**：用户 2026-12-19 令「继续处理 P2-3 和 P2-4；GitHub 仍提示 1 条 moderate 依赖告警也一块处理了」——落地全仓体检报告 P2-3 与 P2-4 并清零 Dependabot #113。
+> - **P2-3 搜索语料载荷拆离**：`scripts/sync_search_corpus.py` 改写为只拥有独立生成物 `site/static/js/text-search-corpus.js`（1,253,440 B：头注释 + `EMBEDDED_CORPUS_GZ_B64` 单串）；`site/static/js/text-search-app.js` 删去单行 1,252,758 字符载荷与旧生成块（1,271,328 B → 18,658 B 仅剩检索逻辑），`decodeCorpus()` 增加载荷缺失守卫；`site/data/text-search.html` 与 `site/en/text-search.html` 两页 loader 改为 load 后按 corpus → app 顺序动态注入（classic script 共享全局词法绑定），说明文案同步，`generate_csp.py` 重算 2 页内联哈希（877 页/916 哈希 0 漂移）；`check_capacity_budget.py` 的 #4 站内搜索自有字节统计纳入 corpus 文件（字节总量守恒，不计入则成指标搬家），`check_embedded_stale_markers.py` 的 708441 回归防扫描面纳入 corpus；`docs/00-导读/统计口径说明.md` 语料容器补 corpus；`tests/unit/test_sync_search_corpus.py` 7 例覆盖新路径与拆分形态锁；实跑 Playwright file:// 冒烟：中英两页均 `__xySearchReady=true`、chapters=100、pageerror=0、1280/390 宽度无横向溢出。
+> - **P2-4 tests 小工具去重**：新增 `tests/unit/_helpers.py`（`find_repo_root` 与 `run_gate` 与 `assert_cli_check_pass`），收敛 `test_check_path_form.py` 与 `test_check_refresh_order.py` 的 `_repo_root` 重复、`test_check_chart_data.py` 与 `test_check_chart_design_parity.py` 的 `_run` 重复、`test_w1327_related_links.py` 与 `test_w1330_dashboard_interactions.py` 的 `test_cli_check_pass` 重复；无测试删减，受影响目标集 66 例通过与 1 例跳过。
+> - **桌面端 Dependabot #113 依赖修复**：告警根因为 `semver` ReDoS（GHSA-rfgr-cjwv-66j6·影响 >=7.0.0 <7.8.6·6 个 moderate 传递链：electron-builder/app-builder-lib/dmg-builder/electron-builder-squirrel-windows/electron-updater/semver）；`xiyouji-desktop/package.json` 的 overrides 新增 `semver@>=7.0.0 <7.8.6: ^7.8.6`（不动 semver 5.x/6.x 旧依赖），`npm install --package-lock-only` 更新 `package-lock.json`（根 semver → 7.8.6、移除两处嵌套 7.7.4），`npm audit` 由 6 moderate 清零为 **0 vulnerabilities**；`node --test` 39/39 通过。
+> - **验证（全绿）**：ruff check scripts tests mcp-server All checks passed；npx eslint . 0 error；sync_search_corpus.py --check OK；generate_csp.py --check 877 页 0 漂移；目标 pytest 集 66 例通过 1 例跳过 + 容量脚本测试 5 例通过 + 陈旧标记 self-test 通过；桌面 node --test 39 例通过；npm audit 0 漏洞；浏览器冒烟两页就绪无溢出；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1512·待提交）。
+> - **文件**：scripts/sync_search_corpus.py、site/static/js/text-search-corpus.js、site/static/js/text-search-app.js、site/data/text-search.html、site/en/text-search.html、scripts/check_capacity_budget.py、scripts/check_embedded_stale_markers.py、eslint.config.mjs、docs/00-导读/统计口径说明.md、tests/unit/test_sync_search_corpus.py、tests/unit/_helpers.py、tests/unit/test_check_chart_data.py、tests/unit/test_check_chart_design_parity.py、tests/unit/test_check_path_form.py、tests/unit/test_check_refresh_order.py、tests/unit/test_w1327_related_links.py、tests/unit/test_w1330_dashboard_interactions.py、xiyouji-desktop/package.json、xiyouji-desktop/package-lock.json、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1512_spec.json
+
 ### W1511（2026-12-19）：存量去重与桌面单测小批
 
 > **来源**：用户 2026-12-19 令「按优先级顺序开工处理」——落地 2026-12-19 全仓体检报告 P2-1 定向去重与 P2-2 桌面纯函数单测。
@@ -454,7 +464,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1511），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1512），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -831,19 +841,6 @@
 > - **③ touches 入口归一**（`scripts/preflight_check.py`）：先做分工核查——上游 `_split_touches` 已处理全角括号注记（W903）、反引号包裹（W934）、多分隔符（W897）、首尾 strip，故带注记与尾空格**在真实链路不达**。仍漏两形态：**反斜杠**（`docs\x\**`，Windows 手写/脚本传入，前缀按 `/` 锚定必失败）与**前导 `./`**（`--touches ./a.py` 与 `a.py` 字面不等）。修法：新增 `norm_touch` 作 `touches_conflict` 入口防御层（剥引号/反斜杠转正斜杠/去前导 `./`/兜底剥尾部注记），匹配用归一形态、**返回原始 token** 供人读；W903 对称前缀语义与「兄弟同名不误报」不变。
 > - **改动分级**：touches 归一为判据语义强化（识别面扩大=强度↑，非放宽）；backfill 清理只动机器自写占位；§八 属环境事实补充。
 > - **文件**：scripts/preflight_check.py、scripts/ledger_backfill.py、tests/unit/test_preflight_touches.py、tests/unit/test_w1449_backfill_marker.py、docs/agent/MAINTAINING.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1448（2026-12-10）：链内产物自动登记（判据从人工清单换成步骤副作用）
-
-**本批要点**（W1448 链内产物自动登记）：
-
-> **来源**：用户 2026-12-10 批准「自动登记只对 git 已跟踪文件生效、全新文件仍 fail-closed」的边界后开工。
-> - **取证（三次实证）**：`chain_sync` 对「不在 spec 登记面内的脏件」fail-closed，而级联各步每批都改产物 ⇒ 靠人工预登记永远补不全：W1445 漏 32 件、W1446 漏 27 件、W1447 **预登记了 27 件仍漏 8 件**（台账腾窗归档件 / 两份方案报告版本行 / pytest.ini / stats 生成件 / tests 索引）。每次都要人工补 spec 再 `--resume-from sync`，实测 5–7 分钟一轮。
-> - **根因**：判据的输入面是**人工维护的清单**（与 W1446 CSP 应动面同型）——清单漏一项，判据就把链内产物当成「他方在途件」拦下。
-> - **修法（判据换成事实）**：`batch_closeout` 主循环**逐步快照** `git status --porcelain`，某步「执行前不在、执行后存在」的路径即该步产物，累积成 `_chain_artifacts`，在 `sync` 步注入 `spec.chain_artifacts`；`chain_sync.plan` 把命中者转入 `to_register` 自动追加 `file_index_rows` 并暂存。⇒ 链内产物自动进登记面，**链外脏件（开工前就在树里的 / 并行会话的）仍 fail-closed**——防代提边界不变。
-> - **resume 场景**：前几步没跑 ⇒ 无逐步快照 ⇒ fallback 到「**已跟踪**的脏件」（`git ls-files` 交集）；**未跟踪新文件不进**，与批准边界一致。
-> - **改动分级**：收官链工具语义强化（非门禁豁免/基线新增），配纯函数单测。
-> - **文件**：scripts/chain_sync.py、scripts/batch_closeout.py、tests/unit/test_w1448_chain_autoreg.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

@@ -41,7 +41,7 @@ MARKERS = [
     ("13维叙事学网络", "W676 改名 16d 回归防·汉字形态（W695 review 补·narratology-13d 在改名后已空转）", ["site/**/*.html"]),
     ("词牌分布", "W676 诗词类别分布措辞回归防", SITE_ALL),
     ("21 位说话者", "W691 说话者 23 位回归防", SITE_ALL),
-    ("708441", "W691 语料总量 719752 回归防", SITE_ALL + ["site/static/js/text-search-app.js"]),
+    ("708441", "W691 语料总量 719752 回归防", SITE_ALL + ["site/static/js/text-search-app.js", "site/static/js/text-search-corpus.js"]),
 ]
 
 

@@ -21,7 +21,7 @@
      Length -Sum）。120 MB 按 120*1024*1024 = 125829120 B 判定。
   # 4 站内搜索脚本 > 3 MB
      口径：站内搜索功能所加载的自有脚本（排除第三方库 .min.js）——当前为四件：
-     site/static/js/text-search-app.js（语料压缩载荷 + app）、
+     site/static/js/text-search-app.js（检索逻辑）与 text-search-corpus.js（语料载荷·W1512 拆离）、
      site/data/search-index-docs.js（docs/reader 共享索引·W1317 去重后的唯一副本）、
      site/data/search-index-zh.js 与 site/en/search-index-en.js（本语言页面条目）。
      取其字节数之和。3 MB = 3*1024*1024 = 3145728 B。
@@ -125,6 +125,7 @@ BUSINESS_TABLES = ("sessions", "messages", "feedback")
 # （去重后的唯一副本），压缩语料/去重前后均按全量求和比对。
 SEARCH_SCRIPT_PATTERNS = (
     os.path.join("site", "static", "js", "text-search-app.js"),
+    os.path.join("site", "static", "js", "text-search-corpus.js"),
     os.path.join("site", "js", "text-search-app.js"),
     os.path.join("site", "data", "search-index-docs.js"),
     os.path.join("site", "data", "search-index-zh.js"),
@@ -324,7 +325,7 @@ def measure_4_search_script() -> dict:
             found.append({"file": rel_path(p), "bytes": size})
             total += size
     if not found:
-        return row(4, None, "site/static/js/text-search-app.js（站内搜索自有脚本）",
+        return row(4, None, "site/static/js/text-search-app.js 与 text-search-corpus.js（站内搜索自有脚本）",
                    note="未找到站内搜索脚本，无法实算")
     return row(4, total,
                "站内搜索自有脚本字节（排除第三方 .min.js）",

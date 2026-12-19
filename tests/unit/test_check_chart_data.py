@@ -16,7 +16,6 @@ W1341 图表选型审查实证：雷达族 27 页在用，却不在 DESIGN §4B 
   P5 self-test：脚本内置 10 例全过
 """
 
-import subprocess
 import sys
 from pathlib import Path
 
@@ -25,6 +24,7 @@ SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 import check_chart_data as ccd  # noqa: E402
+from _helpers import run_gate  # noqa: E402
 
 GATE = SCRIPTS / "check_chart_data.py"
 
@@ -34,13 +34,7 @@ META_OVER = '<!-- chart-radar-meta: axes=12 series=9 -->'
 
 
 def _run(*args, timeout=180):
-    return subprocess.run(
-        [sys.executable, str(GATE), *args],
-        capture_output=True,
-        text=True,
-        timeout=timeout,
-        cwd=str(ROOT),
-    )
+    return run_gate(GATE, ROOT, *args, timeout=timeout)
 
 
 def _design(tmp_path, body):

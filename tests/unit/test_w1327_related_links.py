@@ -19,7 +19,6 @@ r"""W1327/W1328 专项测试：scripts/w1327_related_links.py（页脚同类关�
   G8 CLI --check 在真实仓库为 PASS
 """
 
-import subprocess
 import sys
 from pathlib import Path
 
@@ -28,6 +27,7 @@ SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 import w1327_related_links as rl  # noqa: E402
+from _helpers import assert_cli_check_pass  # noqa: E402
 
 SCRIPT = SCRIPTS / "w1327_related_links.py"
 
@@ -141,9 +141,4 @@ def test_title_rejects_garbage_falls_back_to_h1():
 
 
 def test_cli_check_pass():
-    r = subprocess.run(
-        [sys.executable, str(SCRIPT), "--check"],
-        cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace",
-    )
-    assert r.returncode == 0, (r.stdout or "")[-1200:]
-    assert "CHECK PASS" in r.stdout
+    assert_cli_check_pass(SCRIPT, ROOT)

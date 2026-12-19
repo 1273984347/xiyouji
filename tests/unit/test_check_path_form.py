@@ -14,19 +14,9 @@ import sys
 from pathlib import Path
 
 import pytest
+from _helpers import find_repo_root
 
-
-def _repo_root() -> Path:
-    """向上找仓库根（pytest.ini 或 .git）。固定层数会在 tests/unit/ 与 .workbuddy/pending/tests/  # brand-ban 历史留痕（W1386 豁免登记）
-    两种深度下取到不同目录（A 组 #2：原 parents[3] 迁到 tests/unit 后指向 D:////）。"""
-    here = Path(__file__).resolve()
-    for p in here.parents:
-        if (p / "pytest.ini").exists() or (p / ".git").exists():
-            return p
-    raise AssertionError("找不到仓库根（向上未发现 pytest.ini / .git）：%s" % here)
-
-
-ROOT = _repo_root()
+ROOT = find_repo_root()
 
 
 # 第 42 槽（check_script_coverage）的覆盖判据有一条兼容分支：

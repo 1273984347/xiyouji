@@ -319,3 +319,4 @@
 + W1509 存量代码体检首批：ESLint 配置补齐忽略面与语言版本后全量 0 error，tests 3 条 ruff 存量清零并把 ruff 检查面扩到 tests 与 mcp-server·无 workflow 结构改动）。
 + W1510 agent-web 测试与死代码清理批：权限桥单测与注入式超时、useChat 行为测试、两个死错误类与未引用 PermissionDialog 组件删除·无 workflow 结构改动）。
 + W1511 存量去重与桌面单测小批：inject 脚本共享注入器、freeze_gate 基线加载去重、桌面 paths/logger 纯函数单测 6 例·无 workflow 结构改动）。
++ W1512 存量收尾批：搜索语料载荷拆分至独立 text-search-corpus.js，tests 辅助函数收敛 _helpers，桌面 semver 覆盖修复 Dependabot #113·无 workflow 结构改动）。

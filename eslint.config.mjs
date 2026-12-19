@@ -96,6 +96,7 @@ const browserGlobals = {
 // d3/scene 等）。只在对应文件组启用，不放宽到全仓。
 const pageInjectedGlobals = {
   EMBEDDED_DATA: 'readonly',
+  EMBEDDED_CORPUS_GZ_B64: 'readonly',
   __lastData: 'readonly',
   d3: 'readonly',
   scene: 'readonly',
@@ -172,6 +173,7 @@ export default [
     // W1509：页内注入全局按文件组启用（不污染全仓白名单）
     files: [
       'site/static/js/chart-a11y.js',
+      'site/static/js/text-search-app.js',
       'tests/e2e/test_site_quality.js',
       'tests/e2e/test_visualization_assertions.js',
       'scripts/check_chart_values.js',
@@ -203,6 +205,8 @@ export default [
       'site/data/search-index-docs.js',
       'site/data/search-index-zh.js',
       'site/en/search-index-en.js',
+      // W1512：生成物——站内搜索语料载荷（scripts/sync_search_corpus.py 产出·禁手改）
+      'site/static/js/text-search-corpus.js',
       // W1509：归档/历史与本地临时产物（与 pyproject.toml ruff extend-exclude 口径对齐）
       'archive/**',
       'tmpe/**',

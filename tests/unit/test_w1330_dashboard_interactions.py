@@ -18,7 +18,6 @@ r"""W1330 专项测试：看板交互二期（搜索深链 / 最近浏览 / 回�
   G5 CLI --check 在真实仓库 PASS
 """
 
-import subprocess
 import sys
 from pathlib import Path
 
@@ -27,6 +26,7 @@ SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 import w1330_recent_inject  # noqa: E402
+from _helpers import assert_cli_check_pass  # noqa: E402
 from w1330_recent_inject import MARK, TAG, process  # noqa: E402
 
 SCRIPT = SCRIPTS / "w1330_recent_inject.py"
@@ -79,9 +79,4 @@ def test_process_fail_closed_without_body():
 
 
 def test_cli_check_pass():
-    r = subprocess.run(
-        [sys.executable, str(SCRIPT), "--check"],
-        cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace",
-    )
-    assert r.returncode == 0, (r.stdout or "")[-1200:]
-    assert "CHECK PASS" in r.stdout
+    assert_cli_check_pass(SCRIPT, ROOT)
