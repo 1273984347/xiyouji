@@ -25,6 +25,19 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1451（2026-12-10）：git/并发面收尾：登记面归一 + 分派逻辑可测化 + Backlog 对账
+
+**本批要点**（W1451 git/并发面收尾）：
+
+> **来源**：用户 2026-12-10 指令「按你说的，下一批做 git/并发 主题的收尾；先跑一下 tests/unit -k 看看现在缺哪些模块」。
+> - **覆盖盘点先行**：`pytest tests/unit -k "touches or reject or commit_scope or chain_sync or ledger"` 命中 166/2009；逐函数对照发现三处空白——`_is_register_surface` **零测试**、`rejection_pairs` 只测「排除本批」一例、「硬面拒绝 vs 登记面仅 NOTE」的分派逻辑埋在 `main` 里无法测。
+> - **① 登记面识别补归一**（`_is_register_surface`）：探测实证 `./docs/00-导读/W批次编号对账表.md` 与反斜杠形态返回 False（应为 True）⇒ 本批若这样声明写台账面，会被判硬面 ⇒ 与任何在途批的台账声明相撞即 **误拒开工**（假红，阻断并行）。修法：入口先 `norm_touch`（与 W1449/W1450 同族——**判据消费的是归一后的语义形态，不是字面**）。
+> - **② 分派逻辑可测化**：新增纯函数 `classify_touch_hits(inflight, mine, self_num)` → `(mine_hard, mine_reg, bad, reg_hits)`，把 W935 判据 E 的两层语义（登记面每批必写 ⇒ 只 NOTE 不拒绝；其余硬面照旧拒绝）从 `main` 抽出；`main` 只消费结果。行为等价重构，无判据强度变化。
+> - **③ 负样本 13 例**：登记面归一 7（台账/README/反引号/前导点/反斜杠/近名不误判/非登记面）+ 分派 6（硬面必拒 / 登记面只 NOTE / 混合声明分流 / 排除本批 / 多批并发 / 无交集不恒红）。`test_preflight_touches.py` 38 → **51 passed**。
+> - **④ Backlog 对账**（preflight 硬拦：触发器距 W1400 已 50 批）：未决待办 **0 条**（§四 `- [ ]` 计数 0）· 台账在窗 60 行**非收官 0 行** · 计数链一致（`pitfalls_total` 434 = 六主题实算；`gate_count` 84 槽口径与 verify 90 段口径各自成立）。注记写入 HANDOVER §四，token「Backlog 对账已执行」写入台账 W1451 状态列，触发器实测归零（距上次 0 批）。
+> - **改动分级**：登记面归一为判据语义强化（修假红，识别面正确化）；分派可测化为等价重构 + 测试补面。
+> - **文件**：scripts/preflight_check.py、tests/unit/test_preflight_touches.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
 ### W1450（2026-12-10）：清单命名根修 + touches 通配与无斜杠目录补漏 + 历史行订正
 
 **本批要点**（W1450 三项遗留）：

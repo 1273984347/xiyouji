@@ -322,3 +322,4 @@
 + W1512 存量收尾批：搜索语料载荷拆分至独立 text-search-corpus.js，tests 辅助函数收敛 _helpers，桌面 semver 覆盖修复 Dependabot #113·无 workflow 结构改动）。
 + W1513 对抗审查回批：W1480 后 32 批派发只读审查确认无 P0/P1，P2 两项当批修并入账 L-28/L-29，P3 甄别留痕，并删除 TODOS T4 治理移植待办·无 workflow 结构改动）。
 + W1514 对抗审查模板迭代机械化：新增 --emit-prompt 动态上下文生成 + 校准戳机器对拍 20 WARN/40 FAIL + 审查未回写与缺失校验 + 模板契约回写 + 单测·无 workflow 结构改动）。
++ W1515 最新一期工作复盘与优化分析报告：覆盖 W1481-W1514 共 34 批，清偿复盘触发器 T1/T2，汇总 Harness Lv.4-5、内容提质与存量体检治理主线·无 workflow 结构改动）。

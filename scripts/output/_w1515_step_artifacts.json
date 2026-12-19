@@ -1,0 +1,14 @@
+{
+  "batch": "W1515",
+  "steps": {
+    "regsurface": [],
+    "mutation": [],
+    "csp": [],
+    "cspcheck": [],
+    "sync": [],
+    "gate": [
+      "scripts/output/_vermilion_solid_cache.json",
+      "site/rss.xml"
+    ]
+  }
+}

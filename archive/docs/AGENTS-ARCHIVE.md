@@ -2778,3 +2778,8 @@
 ```text
 2026-12-19（W1509）lint 信号恢复：ESLint 配置补齐后全量 0 error，tests 三条 ruff 清零并把检查面扩到 tests 与 mcp-server
 ```
+以下为 AGENTS.md 版本脚注早期条目（W1510-W1510）段的原文（单行沿革链·W1515 起级联自动滚动迁入·grep 查勿通读）：
+
+```text
+2026-12-19（W1510）agent-web 测试与清理：权限桥单测 11 例、useChat 行为测试 7 例，删两个死错误类与未引用 PermissionDialog
+```
