@@ -1,4 +1,4 @@
-# 交付门禁体系全量定义（84 槽 · L2 主题层 · W709 自 AGENTS §4.2 迁入·W713 补正第 41 槽归组与标题同步·W751 补第 42 槽·W753 补第 43 槽·W768 补第 44 槽·W780 补第 45 槽·W809 补第 46 槽·W849 补第 47 槽·W860 补第 48 槽·W883 补第 49 槽·W961 补第 50 槽·W1045 补第 51/52 槽入标题并订正槽数 50 → 52·W1110 补第 54/55/56 槽并订正槽数 53 → 56·W1165 补第 64 槽并订正槽数·W1167 补第 65/66 槽并订正槽数 64 → 66·W1168 补第 67 槽并订正槽数 66 → 67·W1170 补第 68 槽·W1178 补第 69 槽并订正槽数 68 → 69·W1208 补第 70 槽并订正槽数 69 → 70·W1210 补第 71 槽并订正槽数 70 → 71·W1232 补第 72/73/74 槽并订正槽数 71 → 74·W1266 补第 82/83 槽并订正槽数 81 → 83·W1336 补第 84 槽并订正槽数 83 → 84）
+# 交付门禁体系全量定义（85 槽 · L2 主题层 · W709 自 AGENTS §4.2 迁入·W713 补正第 41 槽归组与标题同步·W751 补第 42 槽·W753 补第 43 槽·W768 补第 44 槽·W780 补第 45 槽·W809 补第 46 槽·W849 补第 47 槽·W860 补第 48 槽·W883 补第 49 槽·W961 补第 50 槽·W1045 补第 51/52 槽入标题并订正槽数 50 → 52·W1110 补第 54/55/56 槽并订正槽数 53 → 56·W1165 补第 64 槽并订正槽数·W1167 补第 65/66 槽并订正槽数 64 → 66·W1168 补第 67 槽并订正槽数 66 → 67·W1170 补第 68 槽·W1178 补第 69 槽并订正槽数 68 → 69·W1208 补第 70 槽并订正槽数 69 → 70·W1210 补第 71 槽并订正槽数 70 → 71·W1232 补第 72/73/74 槽并订正槽数 71 → 74·W1266 补第 82/83 槽并订正槽数 81 → 83·W1336 补第 84 槽并订正槽数 83 → 84·W1518 补第 85 槽并订正槽数 84 → 85）
 
 > **📖 阅读契约（W709）**：查表型——改 site/、加门禁、动 verify_delivery.py 时按编号查；每条含完整口径与历史实证；编号与 AGENTS §4.2 摘要一一对应。
 > **何时读**：门禁失败要懂原因 / 新增门禁要挂槽 / 复核某条防线范围。**读完你应该能**：说出任一槽位拦什么、豁免与基线在哪。
@@ -25,7 +25,7 @@
 | **L1 快检** | 文档面门禁（`--scope docs`） | `py -3 scripts/verify_delivery.py --scope docs` | L0 | L1 快检 |
 | **L2 同步** | stats / docs_index / rebuild_section / folder_docs / search_index / CSP | 各重建脚本（见 RULES.md §1.5 表） | L1 | — （stock 无独立层） |
 | **L3 渲染与探针** | 探针三件（body/graphic 对比度 + 渲染档案） | `node scripts/svg_text_contrast_probe.js …` · `_w1266_render_legend.py` | L2 | L2 渲染 |
-| **L4 全量 verify** | 84 槽全量（`--scope full`） | `py -3 scripts/verify_delivery.py --scope full` | L3 | L3–L6 打包 |
+| **L4 全量 verify** | 85 槽全量（`--scope full`） | `py -3 scripts/verify_delivery.py --scope full` | L3 | L3–L6 打包 |
 | **L5 单测** | pytest tests/unit（含 W1461/W1474 判据、C7 体积窗） | `py -3 -m pytest tests/unit -q` | L4 | L7–L8 打包 |
 | **L6 CI 预演** | `ci_sim`（重生成、两个口径探针、工作树干净断言） | `py -3 scripts/ci_sim.py` | L5 | L9–L10 打包 |
 
@@ -39,7 +39,7 @@
 
 ### 4.2 交付门禁体系（verify_delivery.py，pre-commit 强制）
 
-> **pre-commit 钩子链（`.githooks/pre-commit`·W1397 根修后为唯一权威提交门禁）**：① gitleaks 敏感信息拦截（不可用则显式 WARN）→ ② `verify_delivery.py --scope auto`（下列 1–84 槽）→ **③ `check_no_brand_refs.py` 品牌字面量守卫（W1421 上提·fail-closed：退出码 1=有新增命中 / 2=判据未执行，两者皆拦）** → ④ 提交前三问提醒 → ⑤ 领先未推送提醒 → ⑥ 残留件计数。
+> **pre-commit 钩子链（`.githooks/pre-commit`·W1397 根修后为唯一权威提交门禁）**：① gitleaks 敏感信息拦截（不可用则显式 WARN）→ ② `verify_delivery.py --scope auto`（下列 1–85 槽）→ **③ `check_no_brand_refs.py` 品牌字面量守卫（W1421 上提·fail-closed：退出码 1=有新增命中 / 2=判据未执行，两者皆拦）** → ④ 提交前三问提醒 → ⑤ 领先未推送提醒 → ⑥ 残留件计数。
 > **为什么 ③ 要上提（W1421 实证）**：该守卫此前**只在 CI `security.yml` 跑**，本地提交面不跑 ⇒ W1412 在 CHANGELOG/归档/台账/spec 写下宿主机品牌字面量时本地全绿，攒 18 笔后才在推送时判红。「判据存在但不在提交面」等于拦不住，与「把纪律变成提交前判据」的取向相悖。
 > **存量基线**：`scripts/output/_brand_refs_baseline.json`（10 条·禁改面历史文献：CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec）。判据仍是**零新增**——按「文件 + 归一化整行」指纹放行，换一句话写同一个词照样判红（基线不是文件白名单）。
 
@@ -297,6 +297,8 @@ localStorage 置主题而样板只认 prefers-color-scheme 媒体查询 ⇒ 「�
 83. **SVG 标签裁切与重叠**（check_chart_label_clipping.py + chart_label_clipping_probe.js·W1266·批二新增）——量测：每个 svg text 的屏幕包围盒 vs **所属 svg 的视窗（元素内容盒）**（UA 默认 `svg:root{overflow:hidden}` ⇒ 真实裁剪线在**内容盒**·非 border box）⇒ 越界 > **1.5px** 判裁切；同容器内两两相交 ≥ **4px²** 且交集/较小者 > **0.30** 判重叠；**窄口径（左+右）与宽口径（四向）双口径并列**（两者都对·差别在判据宽窄·非误差）；svg 视窗宽 < **200px** 不参与；**豁免须显式登记**（`chart-label-clipping-exemptions.txt`·有意裁剪须登记）；**三基准并排输出**（视窗 / border box / viewBox 映射矩形）⇒ 防「基准对照形同虚设」的假对照。基线冻结 + `--strict` + 探针报告缺失或零命中 ⇒ fail-closed。汇总行恒为 `---- 第 83 门禁 SVG 标签裁切与重叠：N FAIL ----`。
 
 84. **归档覆盖（T5/T6）**（check_archive_health.py --gate·W1336·用户 2026-11-27 批准升为阻断）——判据两条：**T5 覆盖完备性**——台账（正本 + 台账归档）里**声明已收官/已闭环/已落地/已推送**的 W 号，必须在 CHANGELOG 正本或 CHANGELOG 家族任一归档卷找到段；行内自述「作废 / 在途 / 待批次落段 / 合并段 / 追记 / 收编 / 占位空号 / 让号」属合法无段；无法自述的历史缺口须在 `archive/docs/ARCHIVE-T5-EXEMPTIONS.md` 登记核实动作与结论（**禁止为让门禁变绿而加行**）；同家族内一号多卷 = 重复 FAIL。**T6 总量**——`archive/docs/` 递归字节合计 ≤ 12MB。口径边界：T1b（tier2 单卷破 1MB）/ T2（归档 scripts 台账对账）/ T3（冷存储标注）仍属报告面不进本槽，避免门禁长期常红。汇总行恒为 `---- 归档覆盖门禁（T5/T6）：N FAIL ----`。卷谱系与真实区间看 `archive/docs/ARCHIVE-MANIFEST.md`（gen_archive_manifest.py --check 对拍）。
+
+85. **人物出场双源同步**（check_character_appearance_sync.py·W1518·S-24 家族化补对）——`scripts/B_人物/character_appearance.py` 为确定性词频统计：重跑生成器得当前真值 JSON，与 `site/data/character-appearance.html` 的 `EMBEDDED_DATA` 逐顶层键全量比对（`total_chapters` / `chapter_labels` / `characters` / `ranking` / `matrix` / `appear_in_chapters`），以重跑产物而非 gitignored 本地 JSON 为基准使 CI 可复现；漂移即 FAIL（exit 1），页面缺失/未闭合/JSON 不可解析 fail-closed。**恒跑**：读页面并重跑生成器 ⇒ 登记 site 轨 scope（`SCOPE_SITE_SECTIONS`）。**留痕**：`--self-test` 两负样本（标量/列表漂移）；汇总行恒为 `---- 第 85 门禁 人物出场双源同步：漂移 N 项 ----`；单测 `tests/unit/test_check_character_appearance_sync.py`。
 ---
 
 ---

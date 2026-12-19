@@ -52,7 +52,7 @@
 - `rag/`
 - `utils/`
 
-## 文件（270）
+## 文件（271）
 
 ### Markdown 文档
 
@@ -100,6 +100,7 @@
 - `check_capacity_budget.py`
 - `check_cascade_line_anchor.py`
 - `check_chapter_stats_sync.py`
+- `check_character_appearance_sync.py`
 - `check_chart_colorblind.py`
 - `check_chart_content_completeness.py`
 - `check_chart_data.py`

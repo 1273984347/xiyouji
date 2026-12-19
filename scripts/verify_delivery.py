@@ -152,6 +152,7 @@ EXPECTED_SECTION_NAMES = [
     "图表内容完备度",  # W1266：第 82 槽·恒跑——图表内容层四项（来源标注/结论段/tooltip/图例·存量冻结）·秒级
     "SVG标签裁切",  # W1266：第 83 槽·恒跑——SVG 标签裁切与重叠（四向越界 + 同容器重叠·窄宽双口径·采信探针报告）·秒级
     "归档覆盖",  # W1336：第 84 槽·恒跑——T5 覆盖完备性（台账收官号须有段）+ T6 archive/docs 总量
+    "人物出场双源",  # W1518：第 85 槽——character_appearance 重跑真值 ↔ 页面 EMBEDDED 全量对拍
 ]
 
 # ---- scope 分级（W698·用户裁决「动工」，P2-2 落地）：pre-commit 按变更路径跑受影响门禁子集 ----
@@ -208,6 +209,7 @@ SCOPE_SITE_SECTIONS = {
     "内嵌残留",
     "时间线双源",
     "chapter双源",
+    "人物出场双源",
     "可视化数据",
     "英文站",
     "文档口径",
@@ -403,6 +405,8 @@ ARCHIVE_DOCS = [
     os.path.join("archive", "docs", "CHANGELOG-ARCHIVE-tier2.md"),
     # W995：tier2 按 W 段拆分约定（主人授权）——范围命名件逐件登记（§11.2 tier2 须登记条款）
     os.path.join("archive", "docs", "CHANGELOG-ARCHIVE-tier2-W400-W559.md"),
+    os.path.join("archive", "docs", "CHANGELOG-ARCHIVE-tier2-W951-W1000.md"),
+    os.path.join("archive", "docs", "CHANGELOG-ARCHIVE-tier2-W1001-W1151.md"),
     os.path.join("archive", "docs", "file-index-ARCHIVE.md"),
     os.path.join("archive", "docs", "file-index-ARCHIVE-tier2.md"),
     os.path.join("archive", "docs", "HANDOVER-ARCHIVE.md"),
@@ -1556,6 +1560,19 @@ _STRICT_GATES = [
         marker_msg="归档覆盖槽输出缺汇总行（疑似未真正执行·防静默跳过）: %r",
         ok_msg="归档覆盖门禁通过（%s）",
         ok_line=-1,
+    ),
+    # W1518：第 85 槽 人物出场双源（S-24 家族化补对·character_appearance 重跑真值 ↔ 页面 EMBEDDED）。
+    # 与第 40 槽同族：重跑确定性分析器为真值，使校验器在 CI 可复现；漂移即 FAIL。
+    _StrictGate(
+        section="人物出场双源",
+        script="check_character_appearance_sync.py",
+        timeout=300,
+        marker="---- 第 85 门禁 人物出场双源同步：",
+        crash_msg="人物出场双源门禁执行异常（第 85 槽·crash 即拦）: %s",
+        fail_msg="人物出场双源漂移",
+        marker_msg="人物出场双源门禁输出缺汇总行（疑似未真正执行·防静默跳过）：%r",
+        ok_msg="人物出场双源门禁通过（%s）",
+        ok_line=-2,
     ),
 ]
 # ---- 注册表派生与一致性防线（W781 R-1·挂槽「五处同改」收敛）----

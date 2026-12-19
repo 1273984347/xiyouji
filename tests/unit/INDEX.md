@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（212）
+## 文件（213）
 
 ### Python 脚本
 
@@ -41,6 +41,7 @@
 - `test_chart_content_completeness.py`
 - `test_chart_label_clipping.py`
 - `test_chart_render_probe.py`
+- `test_check_character_appearance_sync.py`
 - `test_check_chart_data.py`
 - `test_check_chart_design_parity.py`
 - `test_check_data_copy_chain.py`

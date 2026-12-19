@@ -1486,3 +1486,6 @@
 - 2026-12-19（修剪迁入 2 行·W1456-W1457·号序切分）
 | W1456 | 流程协作面（三）：七条收尾（改动集含已提交 + 六条守卫） | d58c3a3f771b65cc4bd3b42d24e87966ac9d3663 | W1456 | **已收官**（git 反填） | 本会话（W1456） | scripts/guardrails/check_changed.sh | 本会话（W1456） | scripts/guardrails/check_changed.sh · tests/unit/test_w1456_process_guards3.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1457 | B 类收尾：数据可信度 3 + CSS 视觉 4 + JS CSP 5（10 组判据） | faf445ce711848e70f4b4c8fbda6924402c458cd | W1457 | **已收官**（git 反填） | 本会话（W1457） | tests/unit/test_w1457_remaining_guards.py | 本会话（W1457） | tests/unit/test_w1457_remaining_guards.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+- 2026-12-20（修剪迁入 2 行·W1458-W1459·号序切分）
+| W1458 | 方案：A 类核验 + 形态字段 + C 类可判据挑选 | 53ee6aa92a3f18a0fe2597a0acbbb669f3a133f3 | W1458 | **已收官**（git 反填） | 本会话（W1458） | docs/11-方案报告/治理与核查/w1458-方案-A类核验与形态字段.md | 本会话（W1458） | docs/11-方案报告/治理与核查/w1458-方案-A类核验与形态字段.md · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+| W1459 | A 类 41 条守卫核验（只核验不补测） | 5fdbc19c012f51fe90818237c5ea3b6acf94af80 | W1459 | **已收官**（git 反填） | 本会话（W1459） | docs/11-方案报告/治理与核查/w1459-A类守卫核验表.md | 本会话（W1459） | docs/11-方案报告/治理与核查/w1459-A类守卫核验表.md · docs/11-方案报告/README.md · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |

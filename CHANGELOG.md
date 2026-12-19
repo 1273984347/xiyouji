@@ -1,3 +1,14 @@
+### W1518（2026-12-20）：归档健康清理 + 人物出场双源判据
+
+> **来源**：用户 2026-12-19 选择「四个都做」——本批落地归档健康清理与双源补判据两项：探针实测 CHANGELOG-ARCHIVE 破 1MB 线且 archive README 缺三个段目录组行；双源扫描候选四对中 character_appearance 一对尚无校验器覆盖。
+> - **归档健康清理**：`archive_tier2.py --file changelog --apply` 按 250 号宽范围卷迁出两卷（W951-W1000 与 W1001-W1151），一级归档由 1527KB 回落至 899KB，守恒五道全过；`archive/README.md` 补两卷台账行与 w1331、w1332、w14xx 三个段目录组行；`gen_archive_manifest.py --refresh` 重建 `archive/docs/ARCHIVE-MANIFEST.md` 与 `scripts/output/archive-manifest.json` 并对拍一致；`check_archive_health.py` 实测零待办且 `--gate` 0 FAIL。
+> - **双源补判据**：新增 `scripts/check_character_appearance_sync.py`（重跑 `character_appearance.py` 得真值，与 `site/data/character-appearance.html` 的 EMBEDDED_DATA 逐顶层键全量比对；`--self-test` 覆盖标量与列表漂移负样本），挂载 `verify_delivery.py` 第 85 槽「人物出场双源」并登记 site 轨 scope；`docs/agent/gates.md` 补第 85 条与槽数 84 到 85，`docs/00-导读/文档规范.md` 段数 90 到 91；新增单测四例；`check_dual_source_scan.py` 实测候选四对全覆盖、待定做归零。
+> - **归档滚动根修（W1518 连带）**：`batch_cascade.py` 的 W534 归档检查面改扫 `archive/docs/CHANGELOG-ARCHIVE*.md` 全卷（含新范围卷，W1120 等老段不再漏判）；旧批 spec 重跑若段仅存归档卷则幂等跳过全部级联面（不再误推新段号）；`verify_delivery.py` 的 `ARCHIVE_DOCS` 登记两卷新范围件；`gen_archive_manifest.py --refresh` 重建卷谱系清单并与磁盘对拍一致。
+> - **file-index 粘连根修（W1518 连带）**：`rebuild_section._seg_span` 自 W1474 起把 file-index 段标题 `## W####` 误当文件级分节终点 ⇒ 空段前置整块，W1474-W1517 每批多粘一份重复块（存量 42 段）；修法=边界搜索起点跳过段首行，并清理 file-index 全部历史粘连块（84.6KB 紧缩至约 50KB）；补回归单例钉住「段标题不自匹配 + 二次重建幂等」。
+> - **验证（全绿）**：`check_archive_health.py` 零待办、`--gate` 0 FAIL；`check_character_appearance_sync.py` 零漂移与 `--self-test` 通过；单测四例通过；`check_agents_layers.py --check` 0 FAIL、`check_gov_doc_claims.py` 0 FAIL、`check_script_coverage.py --self-test` 12/12 通过；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1518·待提交）。
+> - **文件**：archive/README.md、archive/docs/CHANGELOG-ARCHIVE.md、archive/docs/CHANGELOG-ARCHIVE-tier2-W951-W1000.md、archive/docs/CHANGELOG-ARCHIVE-tier2-W1001-W1151.md、archive/docs/ARCHIVE-MANIFEST.md、archive/docs/W批次编号对账表-ARCHIVE.md、scripts/output/archive-manifest.json、scripts/check_character_appearance_sync.py、tests/unit/test_check_character_appearance_sync.py、scripts/verify_delivery.py、docs/agent/gates.md、docs/00-导读/文档规范.md、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1518_spec.json、scripts/batch_cascade.py、scripts/output/_w1518_cascade_files.txt
+
 ### W1517（2026-12-19）：周期运维到期机械化：check_periodic_ops + preflight 接线 + PG 演练阻塞登记
 
 > **来源**：用户 2026-12-19 选择「四个都做」——先落地周期运维到期机械化：周期运维清单每月 PG 恢复演练到期 2026-12-14 已逾期而 preflight 无任何提示，本批把到期义务转机器哨并按清单要求在 HANDOVER §零登记阻塞。
@@ -516,7 +527,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1517），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1518），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -812,22 +823,6 @@
 > - **#36 钩子生效性**：`core.hooksPath` 是**仓库本地配置**，每个克隆须一次性 `git config core.hooksPath .githooks`，否则 `pre-commit`/`pre-push` 双闸门不生效、机器约束退化为纪律（E-312·W1288 实证）。判据：未配置 ⇒ `skip`（环境前提而非仓库缺陷，避免 CI 永红）；已配置 ⇒ 必须指向 `.githooks` 且两个钩子文件在位。
 > - **改动分级**：#28 为缺陷根修（取号工具·影响号分配正确性）；其余三条为存量守卫/机制生效性判据。
 > - **文件**：scripts/reserve_w.py、tests/unit/test_w1455_mechanism_guards.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1454（2026-12-11）：流程协作面（一）：#20–#25 六条存量守卫
-
-**本批要点**（W1454 流程协作面（一）：#20–#25）：
-
-> **来源**：用户 2026-12-11 指令「先做流程协作 12 条里的前 6 条」（实际该主题 18 条 #20–#37，取前六）。
-> - **性质**：这六条**现状都已做对**，本批不是新建机制，而是把纪律固化成守卫——防以后改错。盘点结论：#22/#23/#24 现状符合；#21 探针已 fail-closed；#25 self-test 含正例C；#20 门禁引用产物实存。
-> - **#20 假证据检测**：`verify_delivery.py` 里以字面量引用的 `scripts/output/*.json|md` 必须实存——判据读了不存在的产物 ⇒ 结论无据。
-> - **#21 探针 fail-closed**：`_run_refresh_artifacts` 四步探针（graphic/body/渲染两态）任一失败必须 `return False`；守卫断言该函数体内 ≥2 处 `return False` 且有 `except Exception` 留痕（病根形态：采集器不可用时静默 `return 0` ⇒ 链绿但产物陈旧 ⇒ 下轮第 80/82 槽新鲜度判红却归因指向产物而非采集）。
-> - **#22 护栏覆盖默认路径**：扫描 `scripts/guardrails/` 不得存在 `if [[ …force… ]]; then` 形态——关键检查藏进 `--force` 分支等于默认路径无护栏。
-> - **#23 共享机制必须 tracked**：`reserve_w.py` / `gate_common.py` / `chain_sync.py` / `batch_closeout.py` 必须在 git 索引——私有路径（`tmpe/`）不随 clone 走，本地有 ≠ 新克隆有。
-> - **#24 E-05 ROOT 解析层数**：`scripts/check_*.py` 顶层必须有（跨批通用判据在顶层），且 `scripts/<子>/check_*.py` 不得按顶层层数 `dirname(dirname(__file__))` 解析 ROOT（否则 ROOT 指到 `scripts/` ⇒ 路径判据静默错位）。
-> - **#25 E-122 显式值不被吞**：`ledger_backfill` 的「自动取值」与「是否变更」必须分离——断言 self-test 含「正例C（`--from-git` + 显式 `--hash` 必须生效）」并跑通。病根：同一个 `if args.hash is None:` 兼管两件事 ⇒ 显式给了值反而不取自动也不记变更 ⇒ 静默无操作。
-> - **改动分级**：纯新增测试，未改任何生产代码与门禁判据。
-> - **文件**：tests/unit/test_w1454_process_guards.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

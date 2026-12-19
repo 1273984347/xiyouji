@@ -1,9 +1,17 @@
 {
  "families": {
   "changelog": {
-   "covered": 888,
+   "covered": 1064,
    "duplicates": {},
    "volumes": [
+    {
+     "bytes": 496705,
+     "file": "CHANGELOG-ARCHIVE-tier2-W1001-W1151.md",
+     "frozen": false,
+     "segs": 135,
+     "w_max": 1151,
+     "w_min": 1001
+    },
     {
      "bytes": 306173,
      "file": "CHANGELOG-ARCHIVE-tier2-W400-W559.md",
@@ -37,6 +45,14 @@
      "w_min": 875
     },
     {
+     "bytes": 146776,
+     "file": "CHANGELOG-ARCHIVE-tier2-W951-W1000.md",
+     "frozen": false,
+     "segs": 48,
+     "w_max": 1000,
+     "w_min": 951
+    },
+    {
      "bytes": 1044485,
      "file": "CHANGELOG-ARCHIVE-tier2.md",
      "frozen": true,
@@ -45,19 +61,19 @@
      "w_min": 277
     },
     {
-     "bytes": 1014769,
+     "bytes": 923729,
      "file": "CHANGELOG-ARCHIVE.md",
      "frozen": false,
-     "segs": 302,
-     "w_max": 1278,
-     "w_min": 951
+     "segs": 295,
+     "w_max": 1454,
+     "w_min": 1152
     }
    ],
-   "w_max": 1278,
+   "w_max": 1454,
    "w_min": 277
   },
   "file-index": {
-   "covered": 845,
+   "covered": 1021,
    "duplicates": {},
    "volumes": [
     {
@@ -85,15 +101,15 @@
      "w_min": 980
     },
     {
-     "bytes": 392739,
+     "bytes": 737855,
      "file": "file-index-ARCHIVE.md",
      "frozen": false,
-     "segs": 101,
-     "w_max": 1278,
+     "segs": 277,
+     "w_max": 1454,
      "w_min": 1170
     }
    ],
-   "w_max": 1278,
+   "w_max": 1454,
    "w_min": 335
   }
  },
@@ -103,7 +119,7 @@
  ],
  "others": [
   {
-   "bytes": 328201,
+   "bytes": 381342,
    "file": "AGENTS-ARCHIVE.md"
   },
   {
@@ -119,11 +135,11 @@
    "file": "STRUCTURE-ARCHIVE.md"
   },
   {
-   "bytes": 814602,
+   "bytes": 937828,
    "file": "W批次编号对账表-ARCHIVE.md"
   },
   {
-   "bytes": 381080,
+   "bytes": 388131,
    "file": "pitfalls-detail-ARCHIVE.md"
   }
  ],

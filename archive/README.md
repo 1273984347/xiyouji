@@ -90,6 +90,8 @@ archive/
 ---
 | `archive/docs/CHANGELOG-ARCHIVE-tier2-W400-W559.md` | CHANGELOG-ARCHIVE-tier2.md 拆分范围件（W400-W559·144 段·W994 迁入） | W994 迁入 · W995 拆分定形 | 2026-10-28 | tier-2 容器 1044KB 破 1MB·按 W 段拆分（主人授权） |
 | `archive/docs/file-index-ARCHIVE-tier2.md` | file-index-ARCHIVE.md 二级归档（目录节 W031-W048 时代·10 节） | W994 建 | 2026-10-28 | tier-2 容器 1070KB 破 1MB 首建 |
+| `archive/docs/CHANGELOG-ARCHIVE-tier2-W951-W1000.md` | CHANGELOG-ARCHIVE.md 二级归档范围件（W951-W1000·48 段·W1518 迁入） | W1518 | 2026-12-20 | 一级归档 1527KB 破 1MB 触发（archive_tier2.py·守恒五道） |
+| `archive/docs/CHANGELOG-ARCHIVE-tier2-W1001-W1151.md` | CHANGELOG-ARCHIVE.md 二级归档范围件（W1001-W1151·135 段·W1518 迁入） | W1518 | 2026-12-20 | 同上（连续第二轮迁出至一级 899KB） |
 
 ---
 | `archive/scripts/batches/w10xx/_w1005_*.py`（16 件·补登记） | `scripts/_w1005_*.py` 一次性/诊断脚本 | W1006（提交 cf1f1946） | 2026-10-29 | 批次收官归档·**W1014 补登记**（W1006 入库时未追加台账组行·正是 `check_archive_health` T2 只验「段是否被提及」不核段级计数的漏检面·该行已随 W1014 上岗双向对账） |
@@ -121,6 +123,9 @@ archive/
 | `archive/scripts/batches/w1169/`（3 件） | W1169 图表触摸交互批（5 个数据页 tooltip 改 Pointer Events·2026-11-08 归档）的一次性施工脚本 | W1218 | 2026-11-13 | 段目录组行补登记（check_archive_health T2 体检「段目录缺组行」3 项清偿） |
 | `archive/scripts/batches/w1175/`（3 件） | W1175 方案 §7 核验订正批（逐条按仓内证据复算 v5 方案并清偿登记·2026-11-08 归档）的一次性核验脚本 | W1218 | 2026-11-13 | 段目录组行补登记（check_archive_health T2 体检「段目录缺组行」3 项清偿） |
 | `archive/scripts/batches/w1176/`（3 件） | W1176 术语表可视化页批（V2 首批·数据管道根修与孤儿数据落地·2026-11-08 归档）的一次性施工脚本 | W1218 | 2026-11-13 | 段目录组行补登记（check_archive_health T2 体检「段目录缺组行」3 项清偿） |
+| `archive/scripts/batches/w1331/`（3 件） | W1331 竖版图表专项（静态普查/双视口报告合并/T112 视觉遗留核验）的一次性脚本 | W1518 | 2026-12-20 | 段目录组行补登记（check_archive_health T2 体检「段目录缺组行」3 项清偿） |
+| `archive/scripts/batches/w1332/`（2 件） | W1332 暗色对比度专项（探针 + 深底浅字令牌误用根修）的一次性脚本 | W1518 | 2026-12-20 | 段目录组行补登记（同上） |
+| `archive/scripts/batches/w14xx/`（3 件） | W1413/W1415/W1422 设计一致性体检与圆角/间距令牌归并的一次性脚本 | W1518 | 2026-12-20 | 段目录组行补登记（同上） |
 
 ---
 | rchive/scripts/batches/w10xx/_w1016_pick.py（1 件·代收） | scripts/_w1016_pick.py（缺口 68 回角色谱选材一次性件） | W1017 代收 | 2026-10-29 | 并行会话遗留（随 7771c9d3 入库·自称 W1016 而本会话已占该号）；登记 W1017 后其降为历史批滞留，第 42 门禁 C4 判「被四面引用的转正候选超配额」即此件——按 W1013 代收先例入档，其产出 scripts/output/_w1016_pick.json 保留原处（对方数据不丢） |

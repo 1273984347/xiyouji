@@ -12,6 +12,7 @@
 spec 字段见文末说明（JSON）。
 """
 import argparse
+import glob
 import json
 import os
 import re
@@ -247,6 +248,34 @@ def _locate_cl_section(s, batch):
     return start, end
 
 
+def _changelog_archive_texts():
+    """归档 CHANGELOG 全卷文本（一级归档 + tier2 范围卷·W1518 起与 T5 同口径）。"""
+    texts = []
+    pattern = os.path.join(ROOT, "archive", "docs", "CHANGELOG-ARCHIVE*.md")
+    for path in sorted(glob.glob(pattern)):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                texts.append(fh.read())
+        except OSError:
+            continue
+    return texts
+
+
+def _changelog_archive_text():
+    """归档全卷拼接文本（供 W534 承诺检查面用；范围卷 W951-W1151 等亦在内）。"""
+    return "\n".join(_changelog_archive_texts())
+
+
+def _batch_only_in_archive(batch):
+    """本批段是否仅存于归档卷（现役 CHANGELOG 已滚动迁出）⇒ 旧批 spec 重跑幂等跳过。"""
+    with open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8") as fh:
+        current = fh.read()
+    if _locate_cl_section(current, batch) is not None:
+        return False
+    pat = re.compile(r"^### %s（" % re.escape(batch), re.M)
+    return any(pat.search(text) for text in _changelog_archive_texts())
+
+
 def _handover_progress_bounds(s):
     """交接文档「一、当前进度」段的区间（起点=段标题行首·终点=下一 '## ' 章节标题行首）。
 
@@ -461,10 +490,7 @@ def _handover_rotate_oldest(s, ctx, nl, h1pos):
     _cl_pat = rf"^### (?:v[\d.]+（[^）]*）：{oldest_w}\b|{oldest_w}（[^）]*）：)"
     _cl_all = ctx.cl_src
     if not re.search(_cl_pat, _cl_all, re.M):
-        _arch = os.path.join(ROOT, "archive", "docs", "CHANGELOG-ARCHIVE.md")
-        if os.path.exists(_arch):
-            with open(_arch, encoding="utf-8") as _fh:
-                _cl_all = _cl_all + "\n" + _fh.read()
+        _cl_all = _cl_all + "\n" + _changelog_archive_text()
     assert re.search(_cl_pat, _cl_all, re.M), (
         f"CHANGELOG 正本与归档面均无 {oldest_w} 段（W534 契约：删前逐批断言 CHANGELOG 有段）"
     )
@@ -1234,6 +1260,32 @@ def _rotate_only(ctx, apply):
     return 0
 
 
+def _run_light_mode(ctx):
+    """--light 轻量批通道（W1069 三档·W1162 落地）：准入判据 + 四面落段。"""
+    # W1069 三、1 准入硬性判据（防滥用）：--light 触碰面必须 ⊆ md 治理文档——
+    # 暂存/工作树含 scripts/site/图片改动即拒绝（请走全量批）。
+    import subprocess as _sp
+
+    _r_st = _sp.run(["git", "-c", "core.quotepath=false", "status", "--porcelain"],
+                    capture_output=True, text=True, encoding="utf-8",
+                    errors="replace", cwd=ROOT)
+    _bad = sorted({ln[3:].strip().strip('"') for ln in _r_st.stdout.splitlines()
+                   if ln.strip() and ln[3:].strip().strip('"')
+                   and not ln[3:].strip().strip('"').endswith(".md")})
+    if _bad:
+        raise AssertionError(
+            "[LIGHT] 准入判据不满足（W1069 三、1）：触碰面含非 md 文件 %s——请走全量批（去掉 --light）"
+            % "、".join(_bad[:5]))
+    print("[LIGHT] 准入判据通过：触碰面 ⊆ md 治理文档")
+    # W1162 微批轻量通道（W1069 设计·用户 2026-11-07「全都开始做」批准）：
+    # 纯 md 治理文档批只跑 CHANGELOG/三文档/HANDOVER 四面——跳页脚四面
+    # （site 页脚滚动对小批是纯仪式）、workflows 区间、agents 脚注、citation。
+    # 判据不裁剪：verify --scope docs 照跑，CHANGELOG/台账照写（三问与 BOM 等门禁全档生效）。
+    print("[LIGHT] 轻量批：跳页脚四面/workflows/agents 脚注/citation（W1069 三档通道）")
+    _face_file_index(ctx)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--spec", required=True)
@@ -1280,6 +1332,9 @@ def main():
         "head_sentence 禁含全角括号——会破坏下一批「当前 HEAD 句」断言的 [^）]* 匹配（W649 实证：W648 嵌套括号致本批断言 FAIL，交接文档已手工修复）"
     )
     _assert_status_wnum(spec, ctx.batch)  # W956/P-43-05：段状态认领登记 W 号 == 本段号（E-28 防线）
+    if _batch_only_in_archive(ctx.batch):
+        print("[CASCADE] 批次 %s 已归档（归档卷有段·现役已滚动）⇒ 幂等跳过全部级联面" % ctx.batch)
+        return 0
     if args.skip_changelog:
         # 跳过 CHANGELOG 面（W1045 新增）：段由 `backfill_changelog.py --only <W号>` 按号序补
         # （场景：并行批次占号未立段 ⇒ 号段出现缺口·正常级联的「段号必须 == 顶段+1」断言
@@ -1300,28 +1355,7 @@ def main():
     else:
         _face_changelog(ctx)
     if ctx.light:
-        # W1069 三、1 准入硬性判据（防滥用）：--light 触碰面必须 ⊆ md 治理文档——
-        # 暂存/工作树含 scripts/site/图片改动即拒绝（请走全量批）。
-        import subprocess as _sp
-
-        _r_st = _sp.run(["git", "-c", "core.quotepath=false", "status", "--porcelain"],
-                        capture_output=True, text=True, encoding="utf-8",
-                        errors="replace", cwd=ROOT)
-        _bad = sorted({ln[3:].strip().strip('"') for ln in _r_st.stdout.splitlines()
-                       if ln.strip() and ln[3:].strip().strip('"')
-                       and not ln[3:].strip().strip('"').endswith(".md")})
-        if _bad:
-            raise AssertionError(
-                "[LIGHT] 准入判据不满足（W1069 三、1）：触碰面含非 md 文件 %s——请走全量批（去掉 --light）"
-                % "、".join(_bad[:5]))
-        print("[LIGHT] 准入判据通过：触碰面 ⊆ md 治理文档")
-        # W1162 微批轻量通道（W1069 设计·用户 2026-11-07「全都开始做」批准）：
-        # 纯 md 治理文档批只跑 CHANGELOG/三文档/HANDOVER 四面——跳页脚四面
-        # （site 页脚滚动对小批是纯仪式）、workflows 区间、agents 脚注、citation。
-        # 判据不裁剪：verify --scope docs 照跑，CHANGELOG/台账照写（三问与 BOM 等门禁全档生效）。
-        print("[LIGHT] 轻量批：跳页脚四面/workflows/agents 脚注/citation（W1069 三档通道）")
-        _face_file_index(ctx)
-        return
+        return _run_light_mode(ctx)
     _face_three_docs(ctx)
     _face_handover(ctx)
     _face_workflows(ctx)

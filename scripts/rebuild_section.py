@@ -56,9 +56,13 @@ def _seg_span(hits, idx, total_len, text=None):
     start = hits[idx][1]
     end = hits[idx + 1][1] if idx + 1 < len(hits) else total_len
     if text is not None:
-        m = re.search(r"^## ", text[start:end], re.M)
+        # W1518 根修：搜索起点须跳过本段首行——file-index 段标题本身即 `## W#### `，
+        # 从 start 起搜会把自身标题当文件级分节 ⇒ end=start（空段）⇒ 每次重建前置整块造成重复粘连。
+        first_nl = text.find("\n", start)
+        body_start = first_nl + 1 if first_nl != -1 else end
+        m = re.search(r"^## ", text[body_start:end], re.M)
         if m:
-            end = start + m.start()
+            end = body_start + m.start()
     return start, end
 
 
