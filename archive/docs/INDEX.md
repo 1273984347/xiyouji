@@ -15,7 +15,7 @@
 - `w550-shot-review/`
 - `复盘报告/`
 
-## 文件（24）
+## 文件（28）
 
 ### Markdown 文档
 
@@ -31,12 +31,16 @@
 - `CHANGELOG-ARCHIVE-tier2.md`
 - `CHANGELOG-ARCHIVE.md`
 - `HANDOVER-ARCHIVE.md`
+- `RULES-ARCHIVE.md`
 - `STRUCTURE-ARCHIVE.md`
 - `W批次编号对账表-ARCHIVE.md`
+- `batch-closeout-checklist.md`
 - `file-index-ARCHIVE-tier2-W1080-W1151.md`
 - `file-index-ARCHIVE-tier2-W335-W979.md`
 - `file-index-ARCHIVE-tier2.md`
 - `file-index-ARCHIVE.md`
+- `gate-triage-template.md`
+- `parallel-evidence-template.md`
 - `pitfalls-detail-ARCHIVE.md`
 - `w-b-critique.md`
 - `workflows-readme-history.md`

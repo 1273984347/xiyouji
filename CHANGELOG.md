@@ -1,3 +1,16 @@
+### W1520（2026-12-20）：治理精简第一批：RULES 退役迁档 + 退役铁律删除 + 零引用件归档 + CI 收编
+
+> **来源**：用户 2026-12-20 令「治理体系化繁为简，没用的、重复的都删了」——本批为治理精简第一批（Tier1 删冗余），只删零引用/退役面，产品约束机器判据一条不动。
+> - **RULES.md 退役迁档（W1282 决议落地）**：仓库根 RULES.md 迁 archive/docs/RULES-ARCHIVE.md（退役碑注·禁引用）；唯一正本级内容 §1.5「真相源与生成物」表迁 docs/agent/gates.md 同名节；check_repo_layout 白名单、selfheal_loop 治理黑名单与单测、STRUCTURE.md 行、relay-protocol §6.3 项目记忆清单同步去 RULES——「四文档治理体系」收敛为三件（AGENTS/CLAUDE/pitfalls）。
+> - **AGENTS 退役铁律删除**：原 17/18/20-24 七条「已被机械化与流程文档承载」指针铁律按退役三标准 #2/#3 删除（19 禁品牌令与 25 续接可见性保留实质）；铁律数 25→18（32 槽 C6 声明对拍自适通过）；编号不回收、留一行碑注（同 gates.md 第 16 槽退役保留编号先例）；批次交付流水线 §九之二升为唯一承载索引；HANDOVER 三处「铁律 18 三问」改「提交前三问」；MAINTAINING §五标记撤并已执行、§六改口径。
+> - **零引用件归档**：gate-triage-template、parallel-evidence-template、batch-closeout-checklist 三模板（零脚本引用·verify 不查其存在性；puti-shouye SKILL 载体分工表同步删 2 行）与 verify_chapters（无测试无引用的真孤儿）迁 archive；check_crop 初判孤儿后经 tests/ 引用核查（test_w1230_wire_archive.py 专项 import）改判回驻；script-coverage-baseline 删 verify_chapters 行。
+> - **relay-runs 出库**：docs/agent/relay-runs（271KB relay/selfheal 运行态）untrack + gitignore + 本地清理，按需本地重建；agent_relay 全部 61 例单测实测通过（测试用 tmp_path 不读已提交 runs）。
+> - **CI 收编（13 工作流·净删 4 job）**：stale.yml 退役（每日 cron·issue 密度低·队列正本在 TODOS.md）；ci.yml 删 lighthouse-performance job（12→11：性能预算由 perf.yml LHCI 独家承担、a11y 硬门槛由 a11y-audit job 承担）；security.yml 删 npm-audit/pip-audit/csp-check 三 job（8→5：lock 失配由 ci.yml 三处 npm ci 失配即红拦下、存量漏洞由 dependency-audit push+每周承担、PR 变更由 dependency-review 承担、Python 面 pip-audit 与 ci.yml dependency-scan 同口径重复、CSP 提示由 verify 第 8 槽硬门禁覆盖）；ci-sim.yml 去 dev 死触发（W1142 已清 dev 分支）；dependency-audit.yml 注释指向更新；workflows README 行/Job 节/阈值表同步。
+> - **本地卫生（不入库）**：四个工具残留目录删除（其一 132KB 违反铁律 19·最新写入 2026-12-19；其一 5.3MB repowiki 生成物；另两件为空/零引用面；品牌名按守卫口径不点名）；.zcode（现役工具配置）与 .agent（在册 skills）保留；.gitignore 增 docs/agent/relay-runs/ 条目。
+> - **台账腾窗（preflight 前置）**：archive_ledger_rows 迁 W1460-W1461 两行入对账表归档（正本 61 段超窗 60·最小达标迁出）。
+> - **验证（全绿）**：py_compile + ruff 全过；selfheal_loop self-test 7/7 0 FAIL；test_selfheal_loop + test_agent_relay 61 例通过；check_claude_md self-test 9/9 且 32 槽 0 FAIL（铁律数 18 对拍一致）；check_repo_layout 布局 0 违规；四个 workflow YAML 解析通过（ci 11 job / security 5 job / ci-sim 1 job / dependency-audit 1 job）；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1520·待提交）。
+> - **文件**：AGENTS.md、CLAUDE.md、TODOS.md、HANDOVER.md、STRUCTURE.md、docs/agent/gates.md、docs/agent/MAINTAINING.md、docs/agent/agent-relay-protocol.md、docs/10-方法论沉淀/批次交付流水线.md、archive/docs/RULES-ARCHIVE.md、archive/docs/gate-triage-template.md、archive/docs/parallel-evidence-template.md、archive/docs/batch-closeout-checklist.md、archive/scripts/_retired_verify_chapters.py、.github/workflows/ci.yml、.github/workflows/security.yml、.github/workflows/ci-sim.yml、.github/workflows/dependency-audit.yml、.github/workflows/README.md、scripts/check_repo_layout.py、scripts/selfheal_loop.py、tests/unit/test_selfheal_loop.py、scripts/output/script-coverage-baseline.txt、.gitignore、.agent/skills/puti-shouye/SKILL.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、scripts/output/_w1520_spec.json
 ### W1519（2026-12-20）：脚本去重第二批：共享骨架与工具函数收敛
 
 > **来源**：用户 2026-12-19 选择「四个都做」——本批落地第四项「scripts 去重第二批」，清偿存量体检报告 P2-1 余项：三份门禁 CLI 骨架与四对重复工具函数。
@@ -539,7 +552,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1519），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1520），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -806,22 +819,6 @@
 > - **数据 / 可信度 3**：① CHANGELOG 现役段的坑数须等于 `stats.json` 实算（数字现测机器化；实测 `pitfalls_total` 是 dict，取值须走 `.value`）；② `_cite_probe.py` 存在且被执行面调用（引文硬验证轨前提）；③ 部署态冒烟与 `file://` 面**各自**要有产物（不能只覆盖一条）。
 > - **改动分级**：纯新增测试，未改生产代码与门禁判据。
 > - **文件**：tests/unit/test_w1457_remaining_guards.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1456（2026-12-11）：流程协作面（三）：七条收尾（改动集含已提交 + 六条守卫）
-
-**本批要点**（W1456 流程协作面（三）：#26/#27/#31/#32/#33/#34/#37）：
-
-> **来源**：用户 2026-12-11 指令「继续」——完成流程协作面最后七条。
-> - **#37 实测查出 E-323 病根仍在（本批唯一生产缺陷）**：`scripts/guardrails/check_changed.sh` 的改动集 = `git diff --name-only HEAD`（未提交）+ `ls-files --others`（未跟踪），**不含已提交** ⇒ 先提交再跑判据时集合恒空 ⇒ 已提交的新 `.py` 从未过 lint、CI 首红（W1333 实证）。根修：补 `git diff --name-only HEAD~1 HEAD`（覆盖最近一笔已提交，与 `check_changed.ps1` 的 `$up...HEAD` 同口径）。
-> - **#31 已修（W1136 修法在）**：`check_motion_guard.SCRIPT_RE` 用逐字符 `[sS][cC][rR][iI][pP][tT]` 而非 `re.I`——同样大小写无关，且不放松 `\bsrc=` 负向断言。守卫：三种大小写变体都须匹配、带 `src` 外链不得误命中。
-> - **#32 守卫重指向**：`check_no_goatcounter.py` 文件在、含「重指向」沿革（W806 建立 → W1167 重指向为「具名例外面」对账）、且**接在 `.github/workflows/ci.yml:569` 调用**——不是删除也不是加豁免（E-203 正解形态）。
-> - **#33 扫描面**：实测全仓 `scripts/**/*.sh` + `.githooks/**/*.sh` 里 `pip install`/`npm install` 仅 1 处且是错误提示文案（`echo` 装法），无真实未 pin 安装 ⇒ 无 E-218 盲区；守卫断言保持「全仓 shell 无未 pin 安装」。
-> - **#26 高熵夹具**：扫描 `tests/**/*.py` 的 32 位以上高熵字母数字串，排除 sha/hash/样例语境（E-73：合成密钥会被 gitleaks 拦下，须低熵占位或运行时派生）。
-> - **#27 YAML**：`.github/workflows/*.yml` 必须 PyYAML 可解析（冒号陷阱会让 CI 根本不启动）；附带断言「守卫不得有静默跳过分支」。
-> - **#34 回基线纪律**：E-233「门禁红 ≠ 本批引入 ⇒ 先回基线重跑再归因」必须在项目载体（坑表或方法论）里 grep 得到——只存 AI 记忆不算落地（16-⑥）。
-> - **改动分级**：#37 为缺陷根修（改动集判据的覆盖面）；其余六条为存量守卫。
-> - **文件**：scripts/guardrails/check_changed.sh、tests/unit/test_w1456_process_guards3.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

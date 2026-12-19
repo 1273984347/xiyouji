@@ -52,7 +52,7 @@
 - `rag/`
 - `utils/`
 
-## 文件（271）
+## 文件（270）
 
 ### Markdown 文档
 
@@ -287,7 +287,6 @@
 - `tmpe_tidy.py`
 - `tracked_files.py`
 - `validate_en.py`
-- `verify_chapters.py`
 - `verify_delivery.py`
 - `version_surface.py`
 - `visual_regression_probe.py`

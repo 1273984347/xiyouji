@@ -22,7 +22,7 @@
 - `xiyouji-agent-web/`
 - `xiyouji-desktop/`
 
-## 文件（25）
+## 文件（24）
 
 ### Markdown 文档
 
@@ -35,7 +35,6 @@
 - `HANDOVER.md`
 - `LICENSE-CONTENT.md`
 - `README.en.md`
-- `RULES.md`
 - `SECURITY.md`
 - `TODOS.md`
 - `pitfalls.md`

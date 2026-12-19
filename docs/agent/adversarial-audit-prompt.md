@@ -15,7 +15,7 @@
 > **为什么是「一个」subagent**：A–G 七项存在**交叉印证**（例：B 项看到 `i/lf w/crlf`，
 > 才能与 D 项的 `open(...,"w")` 串成「eol 契约背离」这条 P2；拆开则各自只看到一半）。
 > 该并行的是**穷举取证**，不是判断——切分方法与派发骨架见
-> [parallel-evidence-template.md](parallel-evidence-template.md)。
+> [parallel-evidence-template.md](../../archive/docs/parallel-evidence-template.md)（W1520 迁档）。
 
 ## 派发 prompt 模板（复制后把「被审查声明」换成当期实际）
 

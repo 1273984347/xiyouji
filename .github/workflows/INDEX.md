@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（13）
+## 文件（12）
 
 ### 数据与配置
 
@@ -25,7 +25,6 @@
 - `scorecard.yml`
 - `screenshot-review.yml`
 - `security.yml`
-- `stale.yml`
 - `workflow-lint.yml`
 
 ---

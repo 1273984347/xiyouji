@@ -14,7 +14,7 @@ Governor 审批（绑定 patch + manifest 双 sha）→ apply → 批门禁/提�
   `docs/agent`、`docs/10-方法论沉淀`、`docs/S4-学术投稿/06-文献`、`docs/S4-学术投稿/02-大纲与规划`。
 - 禁止面：`docs/01-`~`docs/06-`、`dataset/`、`site/`、`source/`、`archive/` 一律拒改。
 - **Lv.5-2 最小权限（W1494）**：`docs/agent` 内治理本体不得被自修正触碰——黑名单含 `AGENTS.md`、
-  `RULES.md`、`gates.md`、`MAINTAINING.md`、`agent-relay-protocol.md`、`INDEX.md`、`README.md`、
+  `gates.md`、`MAINTAINING.md`、`agent-relay-protocol.md`、`INDEX.md`、`README.md`、
   `pitfalls*`、`relay-runs/**`（`path_forbidden` 统一拒绝，扫描阶段也跳过）。
 - **manifest 多候选一次审批**：`manifest.json` 逐文件记 `sha256_before` / `sha256_after` 与逐处
   edit；`approve` 绑定 `patch_sha256` + `manifest_sha256`；`apply` 校验双 sha + 每文件 before 未漂移，
@@ -67,7 +67,7 @@ FORBIDDEN_PREFIXES = (
 )
 # W1494 最小权限：docs/agent 内治理本体（协议/门禁/坑表/模板/索引/运行产物）永不自动改。
 AGENT_FORBIDDEN_FILES = (
-    "docs/agent/AGENTS.md", "docs/agent/RULES.md", "docs/agent/gates.md",
+    "docs/agent/AGENTS.md", "docs/agent/gates.md",
     "docs/agent/MAINTAINING.md", "docs/agent/agent-relay-protocol.md",
     "docs/agent/INDEX.md", "docs/agent/README.md",
 )
@@ -774,7 +774,7 @@ def self_test() -> int:
              and scope_allowed(td, "docs/agent") and not scope_allowed(td, "docs/03-主题")),
             ("T3 禁止面判定", path_forbidden("docs/03-主题/x.md") and path_forbidden("site/index.html")
              and not path_forbidden("docs/11-方案报告/a/r.md")),
-            ("T4 治理本体黑名单", path_forbidden("docs/agent/RULES.md")
+            ("T4 治理本体黑名单", path_forbidden("docs/agent/gates.md")
              and path_forbidden("docs/agent/pitfalls-topics/css.md")
              and path_forbidden("docs/agent/relay-runs/x/y.json")
              and not path_forbidden("docs/agent/notes.md")),

@@ -1,3 +1,33 @@
+## W1520 治理精简第一批：RULES 退役迁档 + 退役铁律删除 + 零引用件归档 + CI 收编（2026-12-20）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .agent/skills/（1 件） | W1520 | 载体分工表删 gate-triage/closeout-checklist 两行 |
+| .github/workflows/（6 件） | W1520 | 删 lighthouse-performance job（12→11） |
+| archive/（1 件） | W1520 | resume 自动登记（W1450） |
+| archive/docs/（10 件） | W1520 | RULES.md 迁档 + 退役碑注（禁引用·真相源表已迁 gates.md） |
+| archive/scripts/（1 件） | W1520 | 自 scripts/ 迁档 |
+| docs/00-导读/（2 件） | W1520 | W1520 认领行 + W1460-W1461 腾窗迁出 |
+| docs/10-方法论沉淀/（1 件） | W1520 | 占号注释去铁律编号 + 九之二升唯一承载索引 |
+| docs/11-方案报告/（2 件） | W1520 | resume 自动登记（W1450） |
+| docs/agent/（7 件） | W1520 | 迁入真相源与生成物节 + L2 行指针改指本文件 |
+| scripts/（3 件） | W1520 | ROOT_FILES 去 RULES.md + 注释更新 |
+| scripts/output/（6 件） | W1520 | 删 verify_chapters 行（脚本已迁档） |
+| site/（2 件） | W1520 | resume 自动登记（W1450） |
+| site/data/（2 件） | W1520 | resume 自动登记（W1450） |
+| tests/unit/（1 件） | W1520 | 黑名单 fixture 去 RULES 改 MAINTAINING（61 例过） |
+| AGENTS.md | W1520 | 删退役指针铁律 17/18/20-24 + 铁律数 25→18 + 编号碑注 |
+| CLAUDE.md | W1520 | 导入说明铁律数对拍 18 条 |
+| TODOS.md | W1520 | 在途登记 W1520（收官即删） |
+| HANDOVER.md | W1520 | 在途锚点 + 三处铁律 18 三问改提交前三问 |
+| STRUCTURE.md | W1520 | 删 RULES.md 行（四文档收敛三件） |
+| .gitignore | W1520 | 增 docs/agent/relay-runs/ 出库条目 |
+| CHANGELOG.md | W1520 | W1520 版段（级联写） |
+| RULES.md | W1520 | 删除侧：迁 archive/docs/RULES-ARCHIVE.md |
+| CITATION.cff | W1520 | resume 自动登记（W1450） |
+| README.md | W1520 | resume 自动登记（W1450） |
+| pytest.ini | W1520 | resume 自动登记（W1450） |
+
 ## W1519 脚本去重第二批：共享骨架与工具函数收敛（2026-12-20）
 
 | 文件 | W | 说明 |
@@ -1282,17 +1312,5 @@
 | TODOS.md | W1457 | 在途登记 |
 | HANDOVER.md | W1457 | 当前在途 |
 | CHANGELOG.md | W1457 | 本批变更记录 |
-
-## W1456 流程协作面（2026-12-11）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| docs/00-导读/（1 件） | W1456 | 认领行 W1456 |
-| scripts/guardrails/（1 件） | W1456 | 改动集补 `HEAD~1 HEAD`（E-323 根修：覆盖已提交） |
-| scripts/output/（1 件） | W1456 | 本批 spec |
-| tests/unit/（1 件） | W1456 | 9 例（#26/#27×2/#31/#32/#33/#34/#37×2） |
-| TODOS.md | W1456 | 在途登记 |
-| HANDOVER.md | W1456 | 当前在途 |
-| CHANGELOG.md | W1456 | 本批变更记录 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

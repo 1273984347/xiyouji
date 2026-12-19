@@ -1,6 +1,6 @@
 # CI/CD 工作流说明
 
-> **W234-E1 CI/CD 化 → W399/W400/W401/W410/W411/W412/W413/W414/W415/W416/W417/W418/W419/W420/W421/W422/W423/W424/W425/W426 → W450-W1519** — 西游记解读项目（`D:\xiyouji`，W1519）的 GitHub Actions 工作流层。
+> **W234-E1 CI/CD 化 → W399/W400/W401/W410/W411/W412/W413/W414/W415/W416/W417/W418/W419/W420/W421/W422/W423/W424/W425/W426 → W450-W1520** — 西游记解读项目（`D:\xiyouji`，W1520）的 GitHub Actions 工作流层。
 > **W1255**：横幅图上题识 209 页（figure 内加小号短题名 + 朱砂落款·页内私有样式·无 workflow 文件改动，CI 全量验证涵盖）。
 > **W1256**：横幅裁白（撤销 W1255 图上题识·209 页裁去左侧约 1/3 素绢留白·CSS 裁切·12 张资产零改动·无 workflow 文件改动，CI 全量验证涵盖）。
 > **W1257**：og 分享图接缝像素级修复（og-03 / og-12 两文件羽化·q=100 重编码·无 workflow 文件改动，CI 全量验证涵盖）。
@@ -23,27 +23,26 @@
 > **W421**：Screenshot Review 提速优化（改动范围判定：页脚/文档-only 跳过·site/data 变更定向截图·static/脚本/workflow 变更全量·schedule/dispatch 恒全量 + batch_screenshots.js --only-pages + Playwright 浏览器缓存 + checkout fetch-depth 0）。
 > **W420**：A1 内容质量深化（深度解读 100/100 补全 + 56 回元数据补齐 + 99 回导航错链修复·无 workflow 文件改动，CI 全量验证涵盖）。
 > **W419**：修复 A1 深度解读 SD 错位（22 篇 SD 编号≠真实回号归位·40-72 回全覆盖·源文件 24 篇元数据/H1/关联行修正·第 56 回补写 SD101·无 workflow 文件改动，CI 全量验证涵盖）。
-> **W450-W1519**：verify 门禁体系扩展（区间号滚动推进自本行；逐批明细自 W1157 起追加 [archive/docs/workflows-readme-history.md](../../archive/docs/workflows-readme-history.md)，原单行累计已拆档）。
+> **W450-W1520**：verify 门禁体系扩展（区间号滚动推进自本行；逐批明细自 W1157 起追加 [archive/docs/workflows-readme-history.md](../../archive/docs/workflows-readme-history.md)，原单行累计已拆档）。
 
 ## 1. 工作流列表
 
 | 工作流 | 文件 | 触发条件 | 用途 |
 | --- | --- | --- | --- |
-| CI | [`ci.yml`](ci.yml) | `push` main + `pull_request` + `workflow_dispatch` | 12 job 门禁：改动范围判定（W1220·仅 PR 路由）/ 截图存活烟测 / Lighthouse / a11y / dependency / ruff / pytest（三片并行 + 同名聚合·W1220）/ E2E 交互断言 / agent-web 构建 / 交付校验 / desktop 构建 |
-| Security | [`security.yml`](security.yml) | `push` main + `pull_request` | 4 job：npm-audit（scripts/ + agent-web/ 双目录）/ pip-audit / CSP / XSS detect |
+| CI | [`ci.yml`](ci.yml) | `push` main + `pull_request` + `workflow_dispatch` | 11 job 门禁：改动范围判定（W1220·仅 PR 路由）/ 截图存活烟测 / a11y / dependency / ruff / pytest（三片并行 + 同名聚合·W1220）/ E2E 交互断言 / agent-web 构建 / 交付校验 / desktop 构建（W1520 删 lighthouse-performance：性能预算由 perf.yml 独家承担，a11y 硬门槛由 a11y-audit job 承担） |
+| Security | [`security.yml`](security.yml) | `push` main + `pull_request` | 5 job：XSS detect / SEC-002 负样本自证 / brand-refs / CodeQL / dependency-pin（W1520 收编：npm-audit/pip-audit/CSP 三 job 分别由 ci.yml 的 npm ci×3 + dependency-scan、dependency-audit/review、verify 第 8 槽覆盖替代） |
 | Deploy Pages | [`pages.yml`](pages.yml) | `push` main（site/** 变更） | GitHub Pages 部署 `./site`（W401 决策：不采用 build-test-deploy.yml，避免部署竞态·已删除） |
 | Lighthouse CI | [`perf.yml`](perf.yml) | `push` main（site/**）+ `pull_request` + 每周一 + `workflow_dispatch`（W422 补 push：原仅 PR 从不运行·首跑暴露性能债后阈值已校准） | LHCI 性能预算断言（LCP≤5000ms/CLS≤0.3/TBT≤300ms，W424 实测校准） |
 | Screenshot Review | [`screenshot-review.yml`](screenshot-review.yml) | `push` main（site/** 或脚本/workflow 变更）+ `pull_request` + 每周一 + `workflow_dispatch`（W421：页脚/文档-only 跳过·data 页定向截图） | Playwright 截图 + 布局审计 |
 | Dependency Review | [`dependency-review.yml`](dependency-review.yml) | `pull_request`（main·W1137 起 dependabot 退役·人工依赖 PR 仍走本审查） | 依赖变更审查：漏洞/许可证（W683·fail-on-severity=moderate） |
-| Dependency Audit | [`dependency-audit.yml`](dependency-audit.yml) | `push` main + 每周一 06:00（CST）+ `workflow_dispatch`（W1432·用户令「推送后自动处理」） | 推送后依赖巡检与自动处理：npm audit ×4 面 ⇒ 有安全修复面开 PR、无修复面登记 issue（口径 `scripts/check_dep_vulns.py`·high/critical 阻断；Python 面由 Security 的 pip audit 兜底——CI 的 pip 安装须 `--require-hashes`） |
-| Mark Stale | [`stale.yml`](stale.yml) | 每日 01:30 UTC + `workflow_dispatch`（W683） | 陈旧 issue/PR 标记（60 天）与自动关闭（再 14 天·pinned 豁免） |
+| Dependency Audit | [`dependency-audit.yml`](dependency-audit.yml) | `push` main + 每周一 06:00（CST）+ `workflow_dispatch`（W1432·用户令「推送后自动处理」） | 推送后依赖巡检与自动处理：npm audit ×4 面 ⇒ 有安全修复面开 PR、无修复面登记 issue（口径 `scripts/check_dep_vulns.py`·high/critical 阻断；Python 面由 ci.yml dependency-scan job 承担〔W1520 自 Security 收编〕——CI 的 pip 安装须 `--require-hashes`） |
 | OpenSSF Scorecard | [`scorecard.yml`](scorecard.yml) | 每周一 03:00 UTC + `branch_protection_rule` 变更 + `workflow_dispatch`（W683） | OpenSSF 安全评分（SARIF 入 Code scanning + publish_results 徽章） |
 | Release Desktop | [`release.yml`](release.yml) | `push` tag `v*` + `workflow_dispatch` | 三平台桌面安装包构建（Win NSIS / macOS universal dmg+zip / Linux AppImage）并发布 GitHub Release + latest*.yml 自动更新元数据 |
 | Workflow Lint | [`workflow-lint.yml`](workflow-lint.yml) | `push` + `pull_request` + `workflow_dispatch`（**不限定分支**） | 工作流 YAML 可解析性守卫（W833·**独立于 ci.yml**）：W806 同型事故（裸标量值含冒号加空格 → YAML 映射歧义 → 工作流整体不可解析 → run 0 秒失败且 PR 不生成 check）的根修——当时唯一守卫住在 ci.yml 内·与被守卫同生共死·缺陷遂复发；本工作流独立存在，ci.yml 坏掉时仍能照亮问题并指到文件与行 |
 
 > **W400 关键教训**：ci.yml 建置时仅 `pull_request` 触发，但项目工作流是直接 push main（无 PR），**CI 从未真正运行过**。W399 补 push 触发后首次运行暴露全部存量问题。**新 workflow 必须本地语法校验 + 确认触发条件匹配真实开发流。**
 
-## 2. ci.yml 十 job 说明
+## 2. ci.yml 十一 job 说明
 
 ### Job 1 · `pages-smoke`（页面存活烟测）
 
@@ -55,39 +54,31 @@
 - **路径跨平台**：`p.replace(/[\\/]+/g,'/').replace(/^site\//,'')`（Windows 本地与 Linux CI 均可用）
 - **artifact**：`screenshots-${{ github.sha }}`（保留 30 天）；失败时额外上传 `screenshots-diff-${{ github.sha }}`
 
-### Job 2 · `lighthouse-performance`（性能审计）
+### Job 2 · `a11y-audit`（a11y 审查）
 
-- **运行环境**：`ubuntu-latest` + Node 20 + Python 3.12
-- **流程**：启动 static server → `npx lighthouse http://localhost:8000/dashboard.html`（categories: performance/accessibility/best-practices/seo，`--throttling-method=simulate`）
-- **W400 门禁**：**Accessibility ≥ 0.95 硬门槛**；**Performance 降级为 warn**（`< 0.50` 才警告）——dashboard 为内容密集模板大页，CI 实测 0.550、本地 0.730 波动大，且 lantern 对大 DOM 页 FCP/LCP 有已知误差（All Frames not implemented）
-- **性能门禁承担者**：perf.yml（LHCI LCP≤5000ms / CLS≤0.3 / TBT≤300ms 预算断言，W424 实测校准）
-- **artifact**：`lighthouse-report`（保留 30 天）
-
-### Job 3 · `a11y-audit`（a11y 审查，9 矩阵）
-
-- **运行环境**：`matrix.os × matrix.python-version` = 3 OS（ubuntu/windows/macos）× 3 Python（3.10/3.11/3.12）= 9 组合
+- **运行环境**：`ubuntu-latest` + Python 3.12（W1060 用户批准：矩阵 9→1——A11y 审计是 Playwright 页面渲染检查，瓶颈在浏览器版本而非 OS/Python，跨平台矩阵对纯前端审计为伪需求）
 - **流程**：`python scripts/a11y_audit.py --dir site --quiet`（W264-E2 9 规则 WCAG 2.2）
 - **W400 修复**：移除 `cache: pip`——a11y_audit.py 仅用标准库、job 不安装 pip 依赖，缓存目录不存在导致 Post 步骤报 `##[error]` 使 job 失败（windows/ubuntu py3.10-3.11 复现）
-- **artifact**：`a11y-report-${{ matrix.os }}-py${{ matrix.python-version }}`（保留 30 天）
+- **artifact**：`a11y-report`（保留 30 天）
 
-### Job 4 · `dependency-scan`（pip-audit）
+### Job 3 · `dependency-scan`（pip-audit）
 
 - **流程**：`pip-audit -r scripts/requirements-hashed.txt -f json -o pip-audit-report.json`
 - **artifact**：`pip-audit-report`（保留 30 天）
 
-### Job 5 · `code-quality`（ruff）
+### Job 4 · `code-quality`（ruff）
 
 - **流程**：`ruff check scripts/ tests/ mcp-server/`（W1509 扩面：原仅 `scripts/`，tests 面 3 条存量漏检已同批清偿）
 - **W400 配置**：pyproject.toml `extend-exclude` 跳过 `_` 前缀一次性脚本 + `scripts/audit/archive`（与 security_scan.py 跳过逻辑一致）；全局忽略 UP031（printf 风格非错误）
 - **W400 移除 black --check**：存量 123/128 脚本从未 black 格式化，门禁从未通过；保留 ruff 语义门禁，格式统一由 ruff format 负责
 
-### Job 6 · `pytest-unit`（单元测试）
+### Job 5 · `pytest-unit`（单元测试）
 
 - **运行环境**：`ubuntu-latest` + Python 3.12
 - **流程**：`pip install --require-hashes -r scripts/requirements-hashed.txt` → `python -m pytest tests -q`（W401 补齐 + DRL 修复：原 ci.yml 五 job 未覆盖 Python 单元测试；pytest.ini `testpaths=tests` + `--ignore=tests/e2e`，浏览器测试移入 tests/e2e/ 由 screenshots-regression job 覆盖）
 - **本地验证**：`py -3 -m pytest tests -q` → 321 passed（2026-08-09 DRL 修复后实测）
 
-### Job 7 · `agent-web-build`（xiyouji-agent-web 前端构建）
+### Job 6 · `agent-web-build`（xiyouji-agent-web 前端构建）
 
 - **运行环境**：`ubuntu-latest` + Node 20
 - **流程**：`npm --prefix xiyouji-agent-web ci` → `npm run build`（`tsc -b && vite build`，仓库唯一编译目标）
@@ -95,13 +86,13 @@
 - **artifact**：`agent-web-dist-${{ github.sha }}`（保留 30 天）
 - **本地验证**：`npm --prefix xiyouji-agent-web run build` → vite build 成功（7906 modules，2026-08-08 实测）
 
-### Job 8 · `verify-delivery`（交付校验门禁，W424 新增）
+### Job 7 · `verify-delivery`（交付校验门禁，W424 新增）
 
 - **运行环境**：`ubuntu-latest` + Python 3.12 + Node 20
 - **流程**：`pip install --require-hashes -r scripts/requirements-hashed.txt` → `python scripts/run_all.py`（重新生成 scripts/output/data/*.json，生成物未入库）→ `python scripts/verify_delivery.py`——门禁集合以 scripts/verify_delivery.py 现役为准（编号至 27·16/26 预留退役；与本地 pre-commit 同轨，无 workflow 结构改动）
 - **与 pre-commit 的关系**：本地 pre-commit 钩子（手动 .git/hooks/pre-commit + .pre-commit-config.yaml 双轨）已含等价检查；CI 兜底防 `--no-verify` 提交。run_all 的 2 个历史 FAIL（hardships_81/journey_route 缺 --output）已修默认值，34/34 全过。
 
-### Job 9 · `e2e-interaction`（E2E 交互断言，W773 新增）
+### Job 8 · `e2e-interaction`（E2E 交互断言，W773 新增）
 
 - **运行环境**：`ubuntu-latest` + Node 20
 - **背景（T-02 缺陷①）**：`tests/e2e/` 8 个 Playwright JS 套件此前**零 workflow 调用**——本地绿/CI 无运行两侧观察不一致，W674 遗留的 K11 页面回归（reduce 规则误置媒体查询外）因此潜伏 6 周，直到本 job 接线首跑才暴露（中英双页已同修）
@@ -112,7 +103,7 @@
 - **首波范围纪律（D-02）**：只接 1 个套件证「接线可行且 CI 绿」再扩面；`test_graph.js`/`test_newfeatures.js` 需 Express 服务（API_PORT）、`test_w0266_e2e_extended.js` 依赖未声明的 `@playwright/test`，按计划 R-03/R-04 排除出首波；视觉回归套件（test_visual.js·W773 已升级像素判据）**裁决 manual 保留**（W1234：10 页与 screenshot-review 全站截图审查高度重叠·CI 增量分钟收益低；判据稳定且增量明确时再评估接入）
 - **机器防线**：`tests/unit/test_ci_wiring.py` W6 断言锚定本 job 的 `run:` 块（删步骤/改 echo 即红·负样本实测）
 
-### Job 10 · `desktop-build`（桌面版构建回归，W804 新增）
+### Job 9 · `desktop-build`（桌面版构建回归，W804 新增）
 
 - **运行环境**：`ubuntu-latest` + Node 22
 - **流程**：`npm --prefix xiyouji-desktop ci` → `npm run prepare:content` → `npm test`（node --test）→ `npm run pack:dir`（electron-builder `--dir` 只解包不产安装包，验证 asar/extraResources/publish 配置可构建）
@@ -136,8 +127,7 @@
 
 | artifact 名 | 来源 job | 内容 | 保留 |
 | --- | --- | --- | --- |
-| `lighthouse-report` | lighthouse-performance | JSON + HTML 审计报告 | 30 天 |
-| `a11y-report-*` | a11y-audit | a11y Markdown + JSON 报告 | 30 天 |
+| `a11y-report` | a11y-audit | a11y Markdown + JSON 报告 | 30 天 |
 | `pip-audit-report` | dependency-scan | pip 漏洞审计 JSON | 30 天 |
 | `agent-web-dist-${{ github.sha }}` | agent-web-build | xiyouji-agent-web 前端构建产物（dist/） | 30 天 |
 
@@ -145,13 +135,10 @@
 
 | 检查项 | 阈值 | 失败动作 |
 | --- | --- | --- |
-| Lighthouse Accessibility | ≥ 0.95 | ci.yml lighthouse-performance job 失败 |
-| Lighthouse Performance | < 0.50 才 warn | 不阻断（性能门禁移交 perf.yml） |
 | a11y P0 计数 | = 0 | ci.yml a11y-audit job 失败 |
 | ruff | 0 违规（scripts/ 生产脚本） | ci.yml code-quality job 失败 |
 | XSS high 计数 | = 0 | security.yml xss-detect job 失败 |
-| pip-audit | 0 高危（--strict） | security.yml pip-audit job 失败 |
-| npm audit（scripts/ + agent-web/） | 0 high（--omit=dev --audit-level=high） | security.yml npm-audit job 失败 |
+| pip-audit | 0 高危（--strict） | ci.yml dependency-scan job 失败 |
 | LHCI 预算 | LCP≤5000ms / CLS≤0.3 / TBT≤300ms | perf.yml job 失败 |
 | pytest | 0 失败（tests 全量） | ci.yml pytest-unit job 失败 |
 | verify_delivery | 六文档版本 / A4 209 / 范围漂移 / 导航 / 链接 / sitemap / 回退 / 数据漂移 | ci.yml verify-delivery job 失败 |
@@ -176,7 +163,7 @@ py -3 -m pytest tests -q
 # agent-web 前端构建
 npm --prefix xiyouji-agent-web run build
 
-# npm 依赖漏洞审计（scripts/ + agent-web/ 双目录，与 security.yml npm-audit 一致）
+# npm 依赖漏洞审计（scripts/ + agent-web/ 双目录，与 dependency-audit.yml 口径一致）
 npm --prefix scripts audit --omit=dev --audit-level=high
 npm --prefix xiyouji-agent-web audit --omit=dev --audit-level=high
 

@@ -38,7 +38,7 @@ jobs:
           python-version: "3.12"
 
       # Python 面不在此处装 pip-audit：CI 的 pip 安装必须 --require-hashes（Scorecard 口径），
-      # 而 Python 升级要人工定版本；该面由 security.yml 的 pip audit job 兜底。
+      # 而 Python 升级要人工定版本；该面由 ci.yml 的 dependency-scan job 承担（W1520 自 security.yml 收编）。
       - name: 巡检（--strict：high/critical 判红）
         id: audit
         shell: bash

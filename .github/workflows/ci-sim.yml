@@ -12,10 +12,9 @@ name: CI Sim
 
 on:
   pull_request:
-    branches: [main, dev]
-  push:
-    branches: [dev]
+    branches: [main]
   workflow_dispatch:
+  # W1520：原 `push: dev` 触发随 dev 分支清理（W1142）退役——dev 已不存在，触发条件为死配置。
 
 concurrency:
   group: ci-sim-${{ github.ref }}

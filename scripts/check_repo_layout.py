@@ -41,8 +41,8 @@ ROOT_FILES = {
     "CODE_OF_CONDUCT.md", "SECURITY.md", "LICENSE", "LICENSE-CONTENT.md", "CITATION.cff",
     # 任务清单（2026-11-27 用户令·实时更新/完成即删·判据化条目）
     "TODOS.md",
-    # 四文档治理体系（W1157 建·用户令）：RULES=规则入口 / pitfalls=坑表正本（docs/agent/ 留跳转壳）·AGENTS/CLAUDE 既有
-    "RULES.md", "pitfalls.md",
+    # 治理体系（W1157 建·W1520 收敛）：RULES 已撤并迁档（archive/docs/RULES-ARCHIVE.md）·pitfalls=坑表正本（docs/agent/ 留跳转壳）·AGENTS/CLAUDE 既有
+    "pitfalls.md",
     # 工程配置
     "Makefile", "pyproject.toml", "pytest.ini", "mypy.ini", "eslint.config.mjs",
     ".gitignore", ".gitattributes", ".git-blame-ignore-revs", ".pre-commit-config.yaml",

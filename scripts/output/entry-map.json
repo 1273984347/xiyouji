@@ -1,6 +1,6 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 260,
+ "total_scripts": 259,
  "by_category": {
   "gate": 78,
   "ci": 28,
@@ -9,7 +9,7 @@
   "script": 65,
   "test": 45,
   "doc": 5,
-  "none": 27
+  "none": 26
  },
  "rows": [
   {
@@ -115,7 +115,6 @@
    ],
    "docs": [
     "docs/00-导读/文档规范.md",
-    "docs/agent/batch-closeout-checklist.md",
     "docs/agent/gates.md",
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
    ]
@@ -563,7 +562,6 @@
     "pre_release_screenshot.py"
    ],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/agent/pitfalls-topics/js-csp-runtime.md"
    ]
   },
@@ -630,6 +628,7 @@
    ],
    "docs": [
     "DESIGN.md",
+    "docs/agent/gates.md",
     "docs/agent/pitfalls-topics/flow-collab.md",
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
    ]
@@ -1162,7 +1161,9 @@
     "check_script_coverage.py",
     "verify_delivery.py"
    ],
-   "docs": []
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
   },
   {
    "script": "scripts/check_commit_scope.py",
@@ -2241,7 +2242,9 @@
     "check_script_coverage.py",
     "tracked_files.py"
    ],
-   "docs": []
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
   },
   {
    "script": "scripts/check_no_goatcounter.py",
@@ -2621,7 +2624,9 @@
    "weak_refs": [
     "verify_delivery.py"
    ],
-   "docs": []
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
   },
   {
    "script": "scripts/check_review_trigger.py",
@@ -3160,7 +3165,7 @@
    "docs": [
     "docs/00-导读/文档规范.md",
     "docs/INDEX.md",
-    "docs/agent/batch-closeout-checklist.md"
+    "docs/agent/gates.md"
    ]
   },
   {
@@ -3436,26 +3441,9 @@
     "docs/agent-guardrails/README.md",
     "docs/agent/INDEX.md",
     "docs/agent/README.md",
-    "docs/agent/batch-closeout-checklist.md",
     "docs/agent/gates.md",
     "docs/agent/pitfalls-topics/INDEX.md",
     "docs/agent/pitfalls-topics/README.md",
-    "docs/agent/relay-runs/INDEX.md",
-    "docs/agent/relay-runs/README.md",
-    "docs/agent/relay-runs/W1484-swap/INDEX.md",
-    "docs/agent/relay-runs/W1484-swap/README.md",
-    "docs/agent/relay-runs/W1484/INDEX.md",
-    "docs/agent/relay-runs/W1484/README.md",
-    "docs/agent/relay-runs/W1488-t9/INDEX.md",
-    "docs/agent/relay-runs/W1488-t9/README.md",
-    "docs/agent/relay-runs/W1489-selfheal/INDEX.md",
-    "docs/agent/relay-runs/W1489-selfheal/README.md",
-    "docs/agent/relay-runs/W1490-selfheal/INDEX.md",
-    "docs/agent/relay-runs/W1490-selfheal/README.md",
-    "docs/agent/relay-runs/W1496-anchor-drift/INDEX.md",
-    "docs/agent/relay-runs/W1496-anchor-drift/README.md",
-    "docs/agent/relay-runs/W1497-anchor-drift/INDEX.md",
-    "docs/agent/relay-runs/W1497-anchor-drift/README.md",
     "docs/superpowers/INDEX.md",
     "docs/superpowers/README.md",
     "docs/superpowers/plans/INDEX.md",
@@ -3497,7 +3485,9 @@
     "check_script_coverage.py",
     "verify_delivery.py"
    ],
-   "docs": []
+   "docs": [
+    "docs/agent/gates.md"
+   ]
   },
   {
    "script": "scripts/gen_sitemap.py",
@@ -3518,6 +3508,7 @@
     "check_script_coverage.py"
    ],
    "docs": [
+    "docs/agent/gates.md",
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
    ]
   },
@@ -3597,7 +3588,6 @@
     "docs/00-导读/新Agent启动Prompt.md",
     "docs/10-方法论沉淀/前端显示问题诊断SOP.md",
     "docs/agent-guardrails/README.md",
-    "docs/agent/batch-closeout-checklist.md",
     "docs/agent/gates.md",
     "docs/agent/pitfalls-topics/js-csp-runtime.md",
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
@@ -4191,7 +4181,6 @@
    ],
    "docs": [
     "AGENTS.md",
-    "docs/00-导读/W批次编号对账表.md",
     "docs/10-方法论沉淀/批次交付流水线.md",
     "docs/agent/periodic-ops-checklist.md",
     "docs/agent/pitfalls-topics/css-visual.md"
@@ -4251,7 +4240,6 @@
     "docs/10-方法论沉淀/并行Edit竞态问题.md",
     "docs/10-方法论沉淀/批次交付流水线.md",
     "docs/10-方法论沉淀/改动后影响面扫描.md",
-    "docs/agent/batch-closeout-checklist.md",
     "docs/agent/pitfalls-topics/git-concurrency.md",
     "docs/superpowers/plans/2026-10-14-interference-governance-roadmap.md"
    ]
@@ -4278,6 +4266,7 @@
    ],
    "docs": [
     "docs/00-导读/W批次编号对账表.md",
+    "docs/agent/gates.md",
     "docs/agent/pitfalls-topics/cascade-changelog.md"
    ]
   },
@@ -4648,7 +4637,6 @@
    "docs": [
     "docs/00-导读/文档规范.md",
     "docs/00-导读/遗留总账.md",
-    "docs/agent/batch-closeout-checklist.md",
     "docs/agent/gates.md",
     "docs/agent/pitfalls-topics/flow-collab.md"
    ]
@@ -4755,9 +4743,7 @@
     "check_script_coverage.py",
     "gen_tools_inventory.py"
    ],
-   "docs": [
-    "docs/agent/batch-closeout-checklist.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/tracked_files.py",
@@ -4796,20 +4782,6 @@
    "weak_refs": [
     "check_script_coverage.py",
     "verify_delivery.py"
-   ],
-   "docs": []
-  },
-  {
-   "script": "scripts/verify_chapters.py",
-   "cat": "none",
-   "gate_slots": 0,
-   "ci": [],
-   "hook": [],
-   "by_script": [],
-   "make": [],
-   "tests": [],
-   "weak_refs": [
-    "check_script_coverage.py"
    ],
    "docs": []
   },
@@ -4885,7 +4857,6 @@
     "docs/10-方法论沉淀/批次交付流水线.md",
     "docs/agent-guardrails/README.md",
     "docs/agent-guardrails/merge-patch.md",
-    "docs/agent/batch-closeout-checklist.md",
     "docs/agent/closeout-agent-prompt.md",
     "docs/agent/gates.md",
     "docs/agent/periodic-ops-checklist.md",

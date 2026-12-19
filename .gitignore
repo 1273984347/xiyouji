@@ -237,6 +237,9 @@ backups/
 .qoder/
 **/_verify_shots/
 
+# W1520 治理精简：relay 运行态（agent_relay/selfheal 的 run 产物）不入库·按需本地重建
+docs/agent/relay-runs/
+
 # W1277 verify 回放缓存（本机状态文件·不入仓）
 scripts/output/_verify_replay_state.json
 

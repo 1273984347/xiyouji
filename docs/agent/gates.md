@@ -23,7 +23,7 @@
 |---|---|---|---|---|
 | **L0 语法** | py_compile / ruff（.py）；`node --check`（.js） | `py -3 -m py_compile` · `py -3 -m ruff check` · `node --check` | 无 | L0 语法 |
 | **L1 快检** | 文档面门禁（`--scope docs`） | `py -3 scripts/verify_delivery.py --scope docs` | L0 | L1 快检 |
-| **L2 同步** | stats / docs_index / rebuild_section / folder_docs / search_index / CSP | 各重建脚本（见 RULES.md §1.5 表） | L1 | — （stock 无独立层） |
+| **L2 同步** | stats / docs_index / rebuild_section / folder_docs / search_index / CSP | 各重建脚本（见本文件「真相源与生成物」节） | L1 | — （stock 无独立层） |
 | **L3 渲染与探针** | 探针三件（body/graphic 对比度 + 渲染档案） | `node scripts/svg_text_contrast_probe.js …` · `_w1266_render_legend.py` | L2 | L2 渲染 |
 | **L4 全量 verify** | 85 槽全量（`--scope full`） | `py -3 scripts/verify_delivery.py --scope full` | L3 | L3–L6 打包 |
 | **L5 单测** | pytest tests/unit（含 W1461/W1474 判据、C7 体积窗） | `py -3 -m pytest tests/unit -q` | L4 | L7–L8 打包 |
@@ -32,6 +32,31 @@
 **为什么不可跳级**：L1 省掉 → L4 才红（贵）；L2 省掉 → L4 口径块/索引红（连锁）；L3 省掉 → L4 第 80/82 槽判「探针报告陈旧」fail-closed。
 
 **对应关系**：stock-scanner 的 L0–L10 切得更细（分层是它对「大仓 + 多服务」的细粒度）；本仓只有单站单仓，7 层已够——**移植的是「分层 + 不可跳级 + 串行」三条原则**，不是层数。
+
+## 真相源与生成物（W1479 立·W1520 自 RULES.md §1.5 迁入）
+
+> **病根**：改生成物不跑真相源（门禁一跑就红、还得回滚）；或改真相源忘了重建（C4-f 漏 add 判据拦）。
+
+| 是什么 | 真相源 | 生成物 | 重建命令 |
+|---|---|---|---|
+| 文档正文 | `docs/**/*.md` | `site/reader/**/*.html`（+ nav 注入） | `py -3 scripts/build_reader.py` |
+| 文档索引 | `docs/` 目录实存 | `docs/INDEX.md` | `py -3 scripts/docs_index.py` |
+| CHANGELOG 段 | spec `changelog_body` | `CHANGELOG.md` | `py -3 scripts/rebuild_section.py --batch W#### --spec … --apply` |
+| 文件索引 | 仓库实存文件 | `scripts/output/file-index.md` | 同上 |
+| 搜索索引 | `docs/` + `site/` | `site/data/search-index-docs.js` / `search-index-zh.js` / `site/en/search-index-en.js` | `py -3 scripts/_gen_search_index.py` |
+| sitemap | `site/` 页集合 | `site/sitemap.xml` | `py -3 scripts/gen_sitemap.py` |
+| CSP 哈希 | 站点内联脚本 | 各页 CSP meta（`generate_csp.py` 写） | `py -3 scripts/generate_csp.py` |
+| 统计 | 磁盘实算 | `scripts/output/stats.json` | `py -3 scripts/stats.py --w W####` |
+| RSS | reader 页集 | `site/rss.xml` | `py -3 scripts/gen_rss.py` |
+| 归档滚动 | 超限 CHANGELOG 段 | `archive/docs/CHANGELOG-ARCHIVE*.md` | 收官链 `batch_closeout.py` |
+| 对比度探针报告 | 页面渲染结果 | `scripts/output/svg_text_contrast_report.json` / `_graphic_report.json` | `node scripts/svg_text_contrast_probe.js` |
+| 渲染档案 | 页面渲染实况 | `scripts/output/chart-legend-render-audit.json` | `py -3 scripts/output/_w1266_render_legend.py` |
+
+**铁则**（编目形态用连字符——数字编号会被「编号条目数」对拍误计为门禁条目）：
+
+- **生成物一律不手改** —— 改它们 ⇒ 改真相源后重跑对应重建命令。
+- **改真相源 ⇒ 必须重建 + `git add`** —— 忘了重建，第 73 槽（reader/RSS 新鲜度）/ C4-f（漏 add）会判红。
+- **改 `docs/03` `docs/04` 增篇 ⇒ 连带一排**：`stats.py` → `docs_index.py` → `build_reader.py` → `gen_rss.py` → `gen_sitemap.py` → `_gen_search_index.py` → `generate_csp.py` → `gen_folder_docs.py --refresh` → 探针三件（`svg_text_contrast_probe` ×2 + `_w1266_render_legend.py`）。**漏哪个都会在 verify 里红**。
 
 ## 完整定义
 

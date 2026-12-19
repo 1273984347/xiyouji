@@ -13,7 +13,7 @@
 - `batches/`
 - `review-pass3/`
 
-## 文件（50）
+## 文件（51）
 
 ### Python 脚本
 
@@ -48,6 +48,7 @@
 - `_inject_p2_treemaps.py`
 - `_inject_p2c.py`
 - `_perf_edit.py`
+- `_retired_verify_chapters.py`
 - `_scan_sd_anchors.py`
 - `_scan_sd_misplace.py`
 - `_standardize_a5a6.py`

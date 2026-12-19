@@ -6,12 +6,11 @@
 > 本文件逐条列出 `docs/agent/` 的直属文件与子目录，供检索与盘点使用（自动生成·勿手改）。
 > 目录导读与维护约定见同目录 `README.md`；全仓目录用途见根目录 `STRUCTURE.md`。
 
-## 子目录（2）
+## 子目录（1）
 
 - `pitfalls-topics/`
-- `relay-runs/`
 
-## 文件（13）
+## 文件（10）
 
 ### Markdown 文档
 
@@ -19,11 +18,8 @@
 - `adversarial-audit-prompt.md`
 - `agent-relay-protocol.md`
 - `agent-web.md`
-- `batch-closeout-checklist.md`
 - `closeout-agent-prompt.md`
-- `gate-triage-template.md`
 - `gates.md`
-- `parallel-evidence-template.md`
 - `periodic-ops-checklist.md`
 - `pitfalls.md`
 - `reconcile-agent-prompt.md`

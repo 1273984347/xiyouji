@@ -31,6 +31,21 @@
 
 > **2026-12-20（W1335 迁出 135 段·W1001-W1151 至 CHANGELOG-ARCHIVE-tier2-W1001-W1151.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1456（2026-12-11）：流程协作面（三）：七条收尾（改动集含已提交 + 六条守卫）
+
+**本批要点**（W1456 流程协作面（三）：#26/#27/#31/#32/#33/#34/#37）：
+
+> **来源**：用户 2026-12-11 指令「继续」——完成流程协作面最后七条。
+> - **#37 实测查出 E-323 病根仍在（本批唯一生产缺陷）**：`scripts/guardrails/check_changed.sh` 的改动集 = `git diff --name-only HEAD`（未提交）+ `ls-files --others`（未跟踪），**不含已提交** ⇒ 先提交再跑判据时集合恒空 ⇒ 已提交的新 `.py` 从未过 lint、CI 首红（W1333 实证）。根修：补 `git diff --name-only HEAD~1 HEAD`（覆盖最近一笔已提交，与 `check_changed.ps1` 的 `$up...HEAD` 同口径）。
+> - **#31 已修（W1136 修法在）**：`check_motion_guard.SCRIPT_RE` 用逐字符 `[sS][cC][rR][iI][pP][tT]` 而非 `re.I`——同样大小写无关，且不放松 `\bsrc=` 负向断言。守卫：三种大小写变体都须匹配、带 `src` 外链不得误命中。
+> - **#32 守卫重指向**：`check_no_goatcounter.py` 文件在、含「重指向」沿革（W806 建立 → W1167 重指向为「具名例外面」对账）、且**接在 `.github/workflows/ci.yml:569` 调用**——不是删除也不是加豁免（E-203 正解形态）。
+> - **#33 扫描面**：实测全仓 `scripts/**/*.sh` + `.githooks/**/*.sh` 里 `pip install`/`npm install` 仅 1 处且是错误提示文案（`echo` 装法），无真实未 pin 安装 ⇒ 无 E-218 盲区；守卫断言保持「全仓 shell 无未 pin 安装」。
+> - **#26 高熵夹具**：扫描 `tests/**/*.py` 的 32 位以上高熵字母数字串，排除 sha/hash/样例语境（E-73：合成密钥会被 gitleaks 拦下，须低熵占位或运行时派生）。
+> - **#27 YAML**：`.github/workflows/*.yml` 必须 PyYAML 可解析（冒号陷阱会让 CI 根本不启动）；附带断言「守卫不得有静默跳过分支」。
+> - **#34 回基线纪律**：E-233「门禁红 ≠ 本批引入 ⇒ 先回基线重跑再归因」必须在项目载体（坑表或方法论）里 grep 得到——只存 AI 记忆不算落地（16-⑥）。
+> - **改动分级**：#37 为缺陷根修（改动集判据的覆盖面）；其余六条为存量守卫。
+> - **文件**：scripts/guardrails/check_changed.sh、tests/unit/test_w1456_process_guards3.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
 ### W1455（2026-12-11）：流程协作面（二）：取号口径根修 + 占号位置 + 级联幂等 + 钩子生效
 
 **本批要点**（W1455 流程协作面（二）：#28/#29/#30/#36）：

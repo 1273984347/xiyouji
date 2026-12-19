@@ -4,11 +4,11 @@
 > 范围=git 跟踪态顶层 `*.py|*.js|*.mjs`（子目录与 gitignore 本地件不在内）；用途=模块 docstring 首行。
 > 场景化路由（要做什么→用哪个）见 [../README.md](../README.md) 场景速查表。
 
-生成时间：2026-12-20 00:36
+生成时间：2026-12-20 03:13
 
-共 **261** 件（门禁与校验 123 · 批次与登记 12 · 统计与对账 3 · 生成与索引 11 · 运维与临时区 1 · 工具 104 · 一次性（下划线前缀） 7）
+共 **260** 件（门禁与校验 122 · 批次与登记 12 · 统计与对账 3 · 生成与索引 11 · 运维与临时区 1 · 工具 104 · 一次性（下划线前缀） 7）
 
-## 门禁与校验（123）
+## 门禁与校验（122）
 
 | 脚本 | 用途 |
 |:---|:---|
@@ -132,7 +132,6 @@
 | `detect_unwrapped_tables.py` | Detect tables without horizontal scroll wrapper in site/data HTML files. |
 | `lint_links.py` | lint_links.py — 站内/外链校验工具（纯标准库）。 |
 | `validate_en.py` | Validate an EN viz page: chrome CJK must be whitelist-only; script CJK m |
-| `verify_chapters.py` | 验证 text-search.html 100 回文本完整性。 |
 | `verify_delivery.py` | verify_delivery.py — 零依赖交付校验门禁（Senior Developer 设立） |
 | `verify_v2_pages.js` | v2.0 新功能验证：dashboard 全站搜索浮层 + 3 新页面加载 + console 错误检查 |
 

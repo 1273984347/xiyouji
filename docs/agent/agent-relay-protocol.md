@@ -2,7 +2,7 @@
 
 > 轨标：治理协议 · 建立：W1484（Lv.4-1）· 扩展：W1485（Lv.4-2）· 扩展：W1488（Lv.4-3）· 扩展：W1489（Lv.5-1）· 设计：W1493（Lv.5-2 草案）
 > 定位：**三角色 + 三契约 + 手动触发调度器**的最小接力协议——审查只产出 findings，修复只消费 findings 出补丁，复验只跑 Harness 出 verdict；调度器只做三件事（选角色 / 传契约 / 记录状态），不调用模型、不自动派活。不扩角色、不做集群。
-> 入口：[docs/agent/README.md](README.md) · 门禁语义：[gates.md](gates.md) · 产物样例：[relay-runs/W1484/](relay-runs/W1484/)
+> 入口：[docs/agent/README.md](README.md) · 门禁语义：[gates.md](gates.md) · 产物样例：relay-runs 运行态（W1520 起不入库·`docs/agent/relay-runs/`，由 `agent_relay.py` 按需本地重建）
 
 ## 一、角色与边界（固定三角色，Lv.4-1 不加人）
 
@@ -100,7 +100,7 @@ run 目录文件：`plan.json`（调度输入：task/batch/scope/verify_commands
 ### 6.3 记忆分区（任务记忆 vs 项目记忆）
 
 - **任务记忆**＝run 目录（`docs/agent/relay-runs/<run>/`）内全部文件：一次性，只在本次任务有效；调度器 `resolve_run` 强制 run 目录 commonpath 落在 `docs/agent/relay-runs/` 之内，**机器保证调度器只写任务记忆**。
-- **项目记忆**＝AGENTS / RULES / pitfalls / CHANGELOG / 遗留总账 / 协议本体等治理载体：只有 Governor（人）按批次流程沉淀，禁止把一次性任务上下文写进长期规则。
+- **项目记忆**＝AGENTS / pitfalls / CHANGELOG / 遗留总账 / 协议本体等治理载体：只有 Governor（人）按批次流程沉淀，禁止把一次性任务上下文写进长期规则。
 - 提升条件：只有被复用的教训才由 Governor 提炼并落到项目内载体（坑表/方法论/CHANGELOG）。
 - **TTL 现状说明（W1508 如实标注）**：任务记忆的「一次性」目前由**约定 + 目录边界**保证（run 目录不入长期载体、产物不跨批复用），**尚未有强制 TTL 字段或自动清理机制**。若将来要机器强制 TTL（按时间或轮次自动清理 run 目录），需另开批并同步 `resolve_run` 的边界判据——本批不扩面。
 

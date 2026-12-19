@@ -327,3 +327,4 @@
 + W1517 周期运维到期机械化：新增 check_periodic_ops 解析周期清单到期日 + preflight 逾期 WARN/30 天硬拦 + PG 演练逾期阻塞登记 + 单测·无 workflow 结构改动）。
 + W1518 归档健康清理与人物出场双源判据：CHANGELOG-ARCHIVE 二级分卷回落 1MB 线内 + archive README 段目录组行补齐 + 新增第 85 槽 check_character_appearance_sync 与单测·无 workflow 结构改动）。
 + W1519 脚本去重第二批：三份 CLI 骨架接入 cli_main，仓库根查找、台账读取、内容文件枚举与 guardrails 文件扫描收敛到共享实现·无 workflow 结构改动）。
++ W1520 治理精简第一批：RULES 撤并迁档真相源表迁 gates、AGENTS 删七条退役指针铁律、零引用模板与孤儿脚本归档、relay-runs 出库、CI 收编净删四 job、本地工具残留清理·无 workflow 结构改动）。

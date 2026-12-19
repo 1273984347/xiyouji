@@ -256,40 +256,150 @@ def _sync_targets_from_main(wt, wt_real, specs):
     return synced
 
 
-def _sync_untracked_from_main(wt, wt_real):
-    """把主树**新增文件**（未跟踪 + 已暂存未提交）补进副本（W1403 实证）。
-
-    负对照类规格的目标是「登记型文档」（如 scripts/README.md 列出目录下工具），其判据要
-    对照**树里是否存在被登记的文件**。副本基于 HEAD ⇒ 本批新增的未跟踪件在副本里不存在，
-    而目标文档已被同步成「含该行」的现势版 ⇒ 判据报「清单有·树无」⇒ 负对照被误判红
-    （MUT-020 实测 MISMATCH，手工复现却绿——差异就在这一层）。
-    同步面 = `ls-files --others --exclude-standard` ∪ `diff --cached --diff-filter=A`
-    ——后者是 W1403 二次实证补的：本批新件已 `git add`（不在 others 里），而副本基线 HEAD 没有它，
-    同时登记型文档（INDEX/README）被同步成含该行 ⇒ 判据「清单有·树无」⇒ 负对照 MUT-020 被误判红。
-    """
+def _collect_change_paths():
+    """主树相对 HEAD 的差异面 ∪ 未跟踪面（--no-renames 防改名旧侧路径被折叠·W1520）。"""
     paths = set()
     for argv in (["ls-files", "--others", "--exclude-standard"],
-                 ["diff", "--cached", "--name-only", "--diff-filter=A"]):
+                 ["diff", "--name-only", "--no-renames", "HEAD"]):
         out = subprocess.run(
             ["git", "-c", "core.quotepath=false"] + argv,
             cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=False,
         )
         if out.returncode == 0:
             paths.update(x.strip() for x in out.stdout.splitlines() if x.strip())
-    synced = []
+    return paths
+
+
+def _prune_empty_parents(start, wt_real):
+    """镜像删除后自下而上清掉变空的父目录（磁盘空目录会被第 45 槽 C1 判缺两件套）。"""
+    parent = start
+    while parent and os.path.realpath(parent) != wt_real and os.path.isdir(parent)             and not os.listdir(parent):
+        os.rmdir(parent)
+        parent = os.path.dirname(parent)
+
+
+def _mirror_files(paths, wt, wt_real):
+    """逐路径镜像：主树存在则覆盖复制进副本，主树不存在则删副本侧并清空父目录。"""
+    synced, removed = [], 0
     for rel in sorted(paths):
         src = os.path.join(ROOT, rel)
         dst = os.path.join(wt, rel)
-        if not os.path.isfile(src) or not _inside(dst, wt_real):
+        if not _inside(dst, wt_real):
             continue
-        parent = os.path.dirname(dst)
-        if parent and not os.path.isdir(parent):
-            os.makedirs(parent, exist_ok=True)
-        shutil.copyfile(src, dst)
-        synced.append(rel)
+        if os.path.isfile(src):
+            parent = os.path.dirname(dst)
+            if parent and not os.path.isdir(parent):
+                os.makedirs(parent, exist_ok=True)
+            shutil.copyfile(src, dst)
+            synced.append(rel)
+        elif os.path.isfile(dst):
+            os.remove(dst)
+            removed += 1
+            _prune_empty_parents(os.path.dirname(dst), wt_real)
+    if removed:
+        print("[apply] 副本镜像删除 %d 件（主树已删/改名旧侧·W1520）" % removed)
     return synced
 
 
+def _mirror_git_index(wt):
+    """主树 index 文件 → 副本 index（共享对象库·三态同构）。返回 True=已镜像。
+
+    注意：worktree 的 index 物理上位于主仓 .git/worktrees/<名>/index（不在副本目录内），
+    故归属检查对 ROOT 而非副本目录（W1520 实证：对副本目录判会静默跳过）。
+    """
+    idx_main = subprocess.run(["git", "rev-parse", "--git-path", "index"], cwd=ROOT,
+                              capture_output=True, text=True, encoding="utf-8", check=False)
+    idx_wt = subprocess.run(["git", "rev-parse", "--git-path", "index"], cwd=wt,
+                            capture_output=True, text=True, encoding="utf-8", check=False)
+    if idx_main.returncode != 0 or idx_wt.returncode != 0:
+        print("[apply] WARN 副本索引镜像跳过（rev-parse 失败）——索引口径门禁可能误红")
+        return False
+    src_idx = os.path.join(ROOT, idx_main.stdout.strip())
+    dst_idx = idx_wt.stdout.strip()
+    if not (os.path.isfile(src_idx) and os.path.isfile(dst_idx) and _inside(dst_idx, ROOT)
+            and os.path.realpath(dst_idx) != os.path.realpath(src_idx)):
+        print("[apply] WARN 副本索引镜像跳过（路径形态异常）——索引口径门禁可能误红")
+        return False
+    shutil.copyfile(src_idx, dst_idx)
+    print("[apply] 副本索引镜像自主树 index（三态同构·W1520）")
+    return True
+
+
+def _worktree_top_segment_w(wt):
+    """副本 CHANGELOG 顶段 W 号（与 check_commit_scope 同一归属口径的轻量复算）。"""
+    try:
+        with open(os.path.join(wt, "CHANGELOG.md"), encoding="utf-8") as fh:
+            head = fh.read(4000)
+    except OSError:
+        return ""
+    m = re.search(r"^#{2,3}\s+(?:\[?v[0-9.]+\]?\s*[(（]?\s*)?W(\d+)", head, re.M)
+    return m.group(1) if m else ""
+
+
+def _mirror_spec_registration(wt):
+    """副本暂存面补登记进副本 spec（等价收官链 sync 步·第 51 槽负对照前置态·W1520）。
+
+    镜像索引后，副本暂存面（含删除侧/链生成产物）往往超出与副本同步的 spec 快照——主树里
+    这由收官链 sync 步的「补登记」在 gate 前兜住，但 mutation 步排在 sync 之前 ⇒ 副本里
+    第 51 槽会拿「未补登记的 spec」对全量暂存面判红，负对照 MUT-023 被误判红。此处等价
+    模拟补登记；MUT-021 的「spec 外暂存必红」语义不受影响——它变异时新暂存的文件仍不在 rows。
+    """
+    staged = subprocess.run(
+        ["git", "-c", "core.quotepath=false", "diff", "--cached", "--name-only"],
+        cwd=wt, capture_output=True, text=True, encoding="utf-8", check=False)
+    if staged.returncode != 0 or not staged.stdout.strip():
+        return
+    seg = _worktree_top_segment_w(wt)
+    spec_rel = "scripts/output/_w%s_spec.json" % seg if seg else ""
+    spec_path = os.path.join(wt, spec_rel) if spec_rel else ""
+    if not spec_rel or not os.path.isfile(spec_path):
+        print("[apply] NOTE 补登记镜像跳过（副本无 %s）" % (spec_rel or "顶段 spec"))
+        return
+    try:
+        with open(spec_path, encoding="utf-8") as fh:
+            spec = json.load(fh)
+        rows = spec.get("file_index_rows") or []
+        have = set()
+        for r in rows:
+            m = re.match(r"\|\s*([^|]+?)\s*\|", str(r))
+            if m:
+                have.add(m.group(1).strip())
+        extra = [x for x in staged.stdout.splitlines() if x.strip() and x.strip() not in have]
+        if extra:
+            spec["file_index_rows"] = list(rows) + [
+                "| %s | %s | mutation-worktree 镜像补登记（等价收官链 sync 步） |" % (x, seg)
+                for x in extra]
+            with open(spec_path, "w", encoding="utf-8", newline="") as fh:
+                json.dump(spec, fh, ensure_ascii=False, indent=2)
+            print("[apply] 副本 spec 补登记 %d 件（暂存面对齐·等价 sync 步·W1520）" % len(extra))
+    except (ValueError, OSError) as exc:
+        print("[apply] WARN 补登记镜像失败：%s" % str(exc)[:160])
+
+
+def _sync_changes_from_main(wt, wt_real):
+    """把主树相对 HEAD 的**全部差异镜像**进副本（W1520 根修·扩自 W1403 的 _sync_untracked_from_main）。
+
+    负对照类规格的目标是「登记型文档」（如 scripts/README.md 列出目录下工具），其判据要
+    对照**树里是否存在被登记的文件**。副本基于 HEAD ⇒ 主树的未提交差异在副本里不成比例：
+
+    - **只新增不同步删除/改名**：W1403 面向「纯新增批」够用；结构性搬迁批（R+D：脚本/
+      文档迁移、目录出库）会同时改主树的登记型文档（INDEX/README 被 refresh 重生成且带
+      未暂存修改）——副本里 HEAD 的旧登记文档 + 同步进来的新件 + HEAD 独有的旧件三者
+      互相矛盾 ⇒ 门禁报漂移 ⇒ 负对照 MUT-020 被误判红（全量跑必现·单跑复现不出，因为
+      单跑只同步该规格自己的 target，不带全批差异）。
+    - **只镜像文件不镜像索引态**：第 45 槽 C3（gen 系「按 Git 索引收集」）与第 51 槽
+      （暂存集 ⊆ spec 全集）对照的是**副本自己的 git 索引**——HEAD 索引里的旧件仍判
+      「索引有·清单无」。
+    三步解法：① 文件镜像（`--no-renames` 差异面 ∪ 未跟踪面·主树有则复制/无则删除+清空
+    父目录）；② **索引镜像**（主树 index 文件直接复制为副本 index——共享对象库 ⇒
+    staged blob 全部可达；写的是副本自己的 index 路径，不碰主树）；③ **补登记镜像**
+    （副本暂存面 ∖ spec rows 逐件补行，等价主树 sync 步）。不镜像 .gitignore 件（others 已排除）。
+    """
+    synced = _mirror_files(_collect_change_paths(), wt, wt_real)
+    if not _mirror_git_index(wt):
+        return synced
+    _mirror_spec_registration(wt)
+    return synced
 def _apply_one_mutation(wt, wt_real, spec_id, m, backups, results):
     """应用单条变异（原 cmd_apply 内层循环体·W1385 拆出·行为不变）。
 
@@ -462,7 +572,7 @@ def cmd_apply(wt, only, spec_path):
 
     specs = [x for x in load_specs(spec_path) if not only or x["id"] == only]
     synced = _sync_targets_from_main(wt, wt_real, specs)
-    synced += _sync_untracked_from_main(wt, wt_real)
+    synced += _sync_changes_from_main(wt, wt_real)
     if synced:
         print("[apply] 目标面对齐主树现势 %d 件（锚点纪元对齐·W1385）" % len(synced))
 

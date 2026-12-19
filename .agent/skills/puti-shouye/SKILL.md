@@ -69,8 +69,6 @@ grep -n "E-123" pitfalls.md      # 索引壳内含 E-NN → 主题 反查表（�
 | 本 skill | **动手前扫一眼**的 16 条最高频硬判据 |
 | `pitfalls.md` + `docs/agent/pitfalls-topics/` | 437<!--stats:pitfalls_total--> 条完整教训（**唯一权威源**——本位约束：避免双源漂移；前者为索引壳·后者为六主题正本） |
 | `docs/agent/gates.md` | 每一道门禁判什么（判据定义） |
-| `docs/agent/gate-triage-template.md` | 门禁红了**怎么查**（五步法） |
-| `docs/agent/batch-closeout-checklist.md` | 批次收官**按什么顺序做**（9 步） |
 | `docs/agent/closeout-agent-prompt.md` | 沙悟净·收官官（可派发职责书） |
 | `docs/agent/reconcile-agent-prompt.md` | 谛听·对账官（可派发职责书） |
 | `docs/agent/text-audit-agent-prompt.md` | 千里眼·文字取证官（可派发职责书） |

@@ -204,7 +204,7 @@ def test_self_test_green(capsys):
 
 def test_governance_blacklist_forbidden_and_scan_skips(repo_and_out):
     repo = repo_and_out
-    for rel in ("docs/agent/AGENTS.md", "docs/agent/RULES.md", "docs/agent/gates.md",
+    for rel in ("docs/agent/AGENTS.md", "docs/agent/gates.md",
                 "docs/agent/MAINTAINING.md", "docs/agent/agent-relay-protocol.md",
                 "docs/agent/INDEX.md", "docs/agent/README.md", "docs/agent/pitfalls.md",
                 "docs/agent/pitfalls-topics/css.md", "docs/agent/relay-runs/x/report.json"):
@@ -212,7 +212,7 @@ def test_governance_blacklist_forbidden_and_scan_skips(repo_and_out):
         assert sh.is_governance_path(rel), rel
     assert not sh.path_forbidden("docs/agent/notes.md")
     # 治理文件中的断链即便在允许根内也不进入扫描候选
-    (repo / "docs" / "agent" / "RULES.md").write_text("- [坏](不存在.md)\n", encoding="utf-8")
+    (repo / "docs" / "agent" / "MAINTAINING.md").write_text("- [坏](不存在.md)\n", encoding="utf-8")
     (repo / "docs" / "agent" / "notes.md").write_text("- [好](r.md)\n", encoding="utf-8")
     (repo / "docs" / "11-方案报告" / "r.md").write_text("# r\n", encoding="utf-8")
     found = sh.scan_broken(str(repo), "docs/agent")
@@ -221,7 +221,7 @@ def test_governance_blacklist_forbidden_and_scan_skips(repo_and_out):
 
 def test_policy_check_rejects_governance_diag(repo_and_out):
     repo = repo_and_out
-    diags = [{"file": "docs/agent/RULES.md", "line": 1, "old_target": "x.md",
+    diags = [{"file": "docs/agent/MAINTAINING.md", "line": 1, "old_target": "x.md",
               "new_target": "x.md", "resolved_candidate": "docs/11-方案报告/r.md"}]
     errs = sh._policy_check(str(repo), "docs/agent", diags)
     assert errs and "治理本体" in errs[0]
