@@ -962,6 +962,21 @@ def _step_backlog_trigger(problems):
         print(f"WARN  Backlog 对账触发器不可用（{_exc4}）——本回合跳过（禁静默）")
 
 
+def _step_periodic_ops(problems):
+    """5.9) 周期运维到期机器哨（W1517）：逾期 WARN；逾期 ≥30 天 FAIL 硬拦。"""
+    try:
+        import check_periodic_ops as _cpo
+
+        _lines, _hards = _cpo.run_check()
+        for _line in _lines:
+            print(("WARN  " if _line.startswith("⚠") else "NOTE  ") + _line)
+        if _hards:
+            print("FAIL  周期运维义务逾期 ≥30 天（W1517 硬拦）——执行该义务或按清单在 HANDOVER §零登记阻塞")
+            problems.append("周期运维到期超 30 天硬拦（清偿=执行义务或 HANDOVER §零登记）")
+    except Exception as _exc5:  # noqa: BLE001 — 提示位故障留痕不阻断
+        print(f"WARN  周期运维到期检查不可用（{_exc5}）——本回合跳过（禁静默）")
+
+
 def main():
     ap = argparse.ArgumentParser(description="批次开工前置核验（S-33）")
     ap.add_argument("--no-fetch", action="store_true", help="跳过 fetch（离线/已核验时）")
@@ -1043,6 +1058,7 @@ def main():
     _step_gov_claims()
     _step_audit_trigger(problems)
     _step_backlog_trigger(problems)
+    _step_periodic_ops(problems)
 
     print("== 结论 ==")
     if problems:

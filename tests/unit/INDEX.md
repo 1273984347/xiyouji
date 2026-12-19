@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（211）
+## 文件（212）
 
 ### Python 脚本
 
@@ -51,6 +51,7 @@
 - `test_check_no_hardcoded_endpoint.py`
 - `test_check_page_admission.py`
 - `test_check_path_form.py`
+- `test_check_periodic_ops.py`
 - `test_check_placeholder_hash_carrier.py`
 - `test_check_plan_template.py`
 - `test_check_public_repo_secrets.py`

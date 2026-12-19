@@ -4,11 +4,11 @@
 > 范围=git 跟踪态顶层 `*.py|*.js|*.mjs`（子目录与 gitignore 本地件不在内）；用途=模块 docstring 首行。
 > 场景化路由（要做什么→用哪个）见 [../README.md](../README.md) 场景速查表。
 
-生成时间：2026-12-19 16:55
+生成时间：2026-12-20 00:01
 
-共 **259** 件（门禁与校验 121 · 批次与登记 12 · 统计与对账 3 · 生成与索引 11 · 运维与临时区 1 · 工具 104 · 一次性（下划线前缀） 7）
+共 **260** 件（门禁与校验 122 · 批次与登记 12 · 统计与对账 3 · 生成与索引 11 · 运维与临时区 1 · 工具 104 · 一次性（下划线前缀） 7）
 
-## 门禁与校验（121）
+## 门禁与校验（122）
 
 | 脚本 | 用途 |
 |:---|:---|
@@ -98,6 +98,7 @@
 | `check_parser_anchor_coverage.py` | check_parser_anchor_coverage.py — 解析器锚点覆盖面扫描（W965 沉淀·W964 双虫探针常驻化）。 |
 | `check_path_form.py` | 路径形态机检（R-3）。堵住坑表里出现 155 次的「路径形态」类返工。 |
 | `check_perf_shadow.py` | check_perf_shadow.py — 性能影子槽判据件（W849 建立·verify_delivery 第 47 门禁）。 |
+| `check_periodic_ops.py` | check_periodic_ops.py — 周期运维到期机器哨（W1517 建·周期运维清单 W1222 清单的到期面）。 |
 | `check_pitfall_id_unique.py` | check_pitfall_id_unique.py —— 坑表编号唯一性判据（W1106 建）。 |
 | `check_pitfalls_split.py` | check_pitfalls_split.py —— 坑表六主题拆分结构判据（W1290 拆分的结构守卫）。 |
 | `check_placeholder_hash_carrier.py` | check_placeholder_hash_carrier.py — 构建期占位符不得落在 CSP 哈希载体上（第 71 槽 · W1210） |

@@ -1,3 +1,13 @@
+### W1517（2026-12-19）：周期运维到期机械化：check_periodic_ops + preflight 接线 + PG 演练阻塞登记
+
+> **来源**：用户 2026-12-19 选择「四个都做」——先落地周期运维到期机械化：周期运维清单每月 PG 恢复演练到期 2026-12-14 已逾期而 preflight 无任何提示，本批把到期义务转机器哨并按清单要求在 HANDOVER §零登记阻塞。
+> - **新增机器哨**：`scripts/check_periodic_ops.py` 解析 `docs/agent/periodic-ops-checklist.md` 表格「下次到期」列（跳过无日期的事件驱动/随批行）——逾期输出 WARN（到期日/逾期天数/最近执行原文）、逾期 ≥30 天输出 hard 行；表格不可读或无到期行 fail-closed；`--today` 可复算、`--strict` 有逾期即 exit 1、`--self-test` 自证四态。
+> - **preflight 接线**：`_step_periodic_ops` 在 Backlog 触发器后调用——逾期逐行 WARN；逾期 ≥30 天打印 FAIL 并进 problems 硬拦（清偿=执行义务或按清单在 HANDOVER §零登记阻塞）。
+> - **阻塞登记**：HANDOVER §零新增「周期运维阻塞登记」段：本机无 psql/pg_isready/docker 运行时，无法执行 `restore-drill.sh`，待环境具备后补执行并回填清单；周期清单头部加机器哨说明与阻塞登记指针。
+> - **验证（全绿）**：`check_periodic_ops.py --self-test` 通过；`tests/unit/test_check_periodic_ops.py` 6 例通过；实跑 `--today 2026-12-19` 报 PG 演练逾期 WARN；preflight 显示该 WARN 且 PASS；`ruff check` 与 `check_script_coverage.py`（0 FAIL）通过；guardrails 通过；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1517·待提交）。
+> - **文件**：scripts/check_periodic_ops.py、tests/unit/test_check_periodic_ops.py、scripts/preflight_check.py、docs/agent/periodic-ops-checklist.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1517_spec.json
+
 ### W1516（2026-12-19）：角色模板同族机械化：校准戳 + 动态上下文生成
 
 > **来源**：用户 2026-12-19 选择「1+4」（复盘批 + 模板同族机械化）——承接 W1514 对抗审查模板迭代机械化，把 closeout/reconcile/text-audit 三份角色职责书纳入同一「校准戳 + 动态上下文」轨道。
@@ -506,7 +516,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1516），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1517），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -818,21 +828,6 @@
 > - **#25 E-122 显式值不被吞**：`ledger_backfill` 的「自动取值」与「是否变更」必须分离——断言 self-test 含「正例C（`--from-git` + 显式 `--hash` 必须生效）」并跑通。病根：同一个 `if args.hash is None:` 兼管两件事 ⇒ 显式给了值反而不取自动也不记变更 ⇒ 静默无操作。
 > - **改动分级**：纯新增测试，未改任何生产代码与门禁判据。
 > - **文件**：tests/unit/test_w1454_process_guards.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1453（2026-12-11）：级联 6 条全部落地（#11–#16）
-
-**本批要点**（W1453 级联 6 条全部落地）：
-
-> **来源**：用户 2026-12-11 指令「下批全部落地，一次做完六条」（级联清单 = W1445 分层诊断 #11–#16）。
-> - **#11 版本坑（实测发现存量缺陷）**：`bump_version.py` 的 `bump_version_line` 主描述替换**从未生效**——正则 `([：:])\s*W\d{3,4}…` 要求「冒号后直接是 W」，而真实版本行形态是 `> **当前版本**：v2.3.73 W1443 …`（**版本号夹在冒号与 W 之间**）⇒ 恒不匹配 ⇒ 主描述一直靠行尾追加 `+ W###（note）` 兜着（负样本首跑即红）。根修：正则加可选版本段 `(?:v[\d.]+\s*)?` 并保留它。另补 file-index 空壳段存量守卫（表头后无数据行）。
-> - **#12 落盘 ∩ 已 add**：新增 `assert_artifacts_staged(arts)`——`git ls-files` 查索引，链内产物有任何未 add 即 FAIL；接在 `_step_sync` 末尾（refresh/补登记/add 之后），形成**闭环检查**（不管谁 add 的，只要漏了就当场红）。
-> - **#13 行尾**：实测 `git ls-files --eol` 显示 `i/crlf = 0`（仓库定形正确），但 `w/crlf` 101 + `w/mixed` 9（Windows checkout 缓存）。判据取**索引侧** `i/` —— 取 `w/` 侧会把平台缓存问题当仓库缺陷；`--renormalize` 实测只动 1 件（blob 本就 LF）。
-> - **#14 登记面不是事实源**：`_load_prereg_artifacts` 增加磁盘实况校正——表里已不存在的路径不得进 `chain_artifacts`（预注册表本身也是登记面）。
-> - **#15 注释剥离后的识别特征串**：判据已由 W1019/W1224 建于 `check_capacity_budget.INLINED_MARKER_RE`（按 `<!-- INLINED CSS … -->` 标记配对），本批补回归断言：剥离块注释后标记仍可匹配（防「压体积连带删标记」回退）。
-> - **#16 开批先预约**：新增 `reservation_issues(reserved, self_num)` 纯函数 + `read_reservations()`（读 `tmpe/_w_reservations.json`·TTL 24h），接入 preflight；表缺失/过期 ⇒ NOTE「不可判」而非 FAIL（CI 无表）。
-> - **改动分级**：#11 为缺陷根修（禁改档的「语义强化 + 负样本自测」）；#12/#14/#16 为判据新增（接进门禁）；#13/#15 为存量守卫（不改判据强度）。
-> - **文件**：scripts/preflight_check.py、scripts/batch_closeout.py、scripts/bump_version.py、tests/unit/test_w1453_cascade_guards.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

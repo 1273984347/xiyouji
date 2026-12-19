@@ -25,6 +25,20 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1453（2026-12-11）：级联 6 条全部落地（#11–#16）
+
+**本批要点**（W1453 级联 6 条全部落地）：
+
+> **来源**：用户 2026-12-11 指令「下批全部落地，一次做完六条」（级联清单 = W1445 分层诊断 #11–#16）。
+> - **#11 版本坑（实测发现存量缺陷）**：`bump_version.py` 的 `bump_version_line` 主描述替换**从未生效**——正则 `([：:])\s*W\d{3,4}…` 要求「冒号后直接是 W」，而真实版本行形态是 `> **当前版本**：v2.3.73 W1443 …`（**版本号夹在冒号与 W 之间**）⇒ 恒不匹配 ⇒ 主描述一直靠行尾追加 `+ W###（note）` 兜着（负样本首跑即红）。根修：正则加可选版本段 `(?:v[\d.]+\s*)?` 并保留它。另补 file-index 空壳段存量守卫（表头后无数据行）。
+> - **#12 落盘 ∩ 已 add**：新增 `assert_artifacts_staged(arts)`——`git ls-files` 查索引，链内产物有任何未 add 即 FAIL；接在 `_step_sync` 末尾（refresh/补登记/add 之后），形成**闭环检查**（不管谁 add 的，只要漏了就当场红）。
+> - **#13 行尾**：实测 `git ls-files --eol` 显示 `i/crlf = 0`（仓库定形正确），但 `w/crlf` 101 + `w/mixed` 9（Windows checkout 缓存）。判据取**索引侧** `i/` —— 取 `w/` 侧会把平台缓存问题当仓库缺陷；`--renormalize` 实测只动 1 件（blob 本就 LF）。
+> - **#14 登记面不是事实源**：`_load_prereg_artifacts` 增加磁盘实况校正——表里已不存在的路径不得进 `chain_artifacts`（预注册表本身也是登记面）。
+> - **#15 注释剥离后的识别特征串**：判据已由 W1019/W1224 建于 `check_capacity_budget.INLINED_MARKER_RE`（按 `<!-- INLINED CSS … -->` 标记配对），本批补回归断言：剥离块注释后标记仍可匹配（防「压体积连带删标记」回退）。
+> - **#16 开批先预约**：新增 `reservation_issues(reserved, self_num)` 纯函数 + `read_reservations()`（读 `tmpe/_w_reservations.json`·TTL 24h），接入 preflight；表缺失/过期 ⇒ NOTE「不可判」而非 FAIL（CI 无表）。
+> - **改动分级**：#11 为缺陷根修（禁改档的「语义强化 + 负样本自测」）；#12/#14/#16 为判据新增（接进门禁）；#13/#15 为存量守卫（不改判据强度）。
+> - **文件**：scripts/preflight_check.py、scripts/batch_closeout.py、scripts/bump_version.py、tests/unit/test_w1453_cascade_guards.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
 ### W1452（2026-12-10）：级联面收尾（一）：各步产物面预注册表搭建
 
 **本批要点**（W1452 级联面收尾（一）：预注册表）：

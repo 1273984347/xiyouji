@@ -5,7 +5,7 @@
 >
 > 数据源：`verify_delivery.py` 的 `Gate(script=…)` 注册 · `.github/workflows/*.yml` · `.githooks/*` · `Makefile` 目标 · `scripts/` 内其他脚本正文中的文件名引用 · `tests/` 单测引用 · `docs/` 与根级治理文档中的 `scripts/<name>`（排除 `archive/`、`CHANGELOG.md`、`scripts/output/`）。
 >
-> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **258** 个。
+> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **259** 个。
 
 ## 摘要
 
@@ -15,7 +15,7 @@
 | CI 独立 | 28 | 由 .github/workflows 调用、未挂门禁，push 时在 CI 执行 |
 | 钩子 | 0 | 由 git 钩子调用、且未挂门禁 |
 | Makefile 目标 | 12 | 无门禁/CI/钩子入口，由 Makefile 目标触发（人工 `make <目标>`） |
-| 脚本互调 | 64 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
+| 脚本互调 | 65 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
 | 单测覆盖 | 45 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
 | 文档指令 | 5 | 只在文档里出现，靠文档中的命令人工触发 |
 | 无入口 | 27 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
@@ -164,7 +164,7 @@
 | `scripts/pre_push_gate.py` | make `gate` |
 | `scripts/release.py` | make `release` |
 
-## 脚本互调（64）
+## 脚本互调（65）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -197,6 +197,7 @@
 | `scripts/check_gov_doc_claims.py` | `preflight_check.py` |
 | `scripts/check_interaction_binding.py` | `ci_sim.py` |
 | `scripts/check_page_admission.py` | `ci_sim.py` |
+| `scripts/check_periodic_ops.py` | `preflight_check.py` |
 | `scripts/check_registration_surface.py` | `batch_closeout.py` |
 | `scripts/check_review_trigger.py` | `preflight_check.py` |
 | `scripts/doc_areas.py` | `agent_start.py`、`check_doc_sync.py`（另 1 处） |

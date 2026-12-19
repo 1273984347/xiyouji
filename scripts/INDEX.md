@@ -52,7 +52,7 @@
 - `rag/`
 - `utils/`
 
-## 文件（269）
+## 文件（270）
 
 ### Markdown 文档
 
@@ -172,6 +172,7 @@
 - `check_parser_anchor_coverage.py`
 - `check_path_form.py`
 - `check_perf_shadow.py`
+- `check_periodic_ops.py`
 - `check_pitfall_id_unique.py`
 - `check_pitfalls_split.py`
 - `check_placeholder_hash_carrier.py`

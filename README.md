@@ -147,7 +147,7 @@
 
 > **📖 阅读契约（W707）**：普通读者通读「普通读者专区」；Agent/开发者只读「开发者/维护者专区」与「AI 生成说明」。先读「是什么/为什么」（下一行），再按路径深入。
 >
-> **当前批次 W1516（2026-12-19）**：角色模板同族机械化：closeout/reconcile/text-audit 接校准戳与动态上下文生成 --emit-role-prompt + 多模板校准门禁 + 单测·A1-A6<!--doc-sync:exempt--><!--doc-sync:exempt-->
+> **当前批次 W1517（2026-12-19）**：周期运维到期机械化：新增 check_periodic_ops 解析周期清单到期日 + preflight 逾期 WARN/30 天硬拦 + PG 演练逾期阻塞登记 + 单测·A1-A6<!--doc-sync:exempt--><!--doc-sync:exempt-->
 >
 > **版本号说明（W711 方案 D 起）**：本项目的批次编号为 **W###**（单调递增·永不复用·唯一对账键），`v2.3` 为内容阶段标签（定性·无 patch 位·不适用 SemVer）；W710 及更早的历史版本号 `vX.Y.Z` 保留原文。判断「这批改了什么」看 [CHANGELOG.md](CHANGELOG.md) 顶段。
 >
