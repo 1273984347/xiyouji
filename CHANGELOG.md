@@ -1,10 +1,10 @@
 ### W1514（2026-12-19）：对抗审查模板迭代机械化：动态上下文生成 + 校准戳门禁
 
 > **来源**：用户 2026-12-19 提问「现在这个模板有没有迭代优化的功能？能不能根据项目的进展进行同步的更新」并选择「开新批全做（推荐）」——把对抗审查模板从静态人工回写升级为「稳定骨架 + 动态上下文 + 机器保鲜」。
-> - **动态上下文生成（--emit-prompt）**：`scripts/check_audit_trigger.py` 新增 `--emit-prompt`，替换模板三个占位符 `{{AUDIT_SCOPE}}` / `{{BATCH_CLAIMS}}` / `{{CHANGED_SCOPE}}`——审查区间/上次审查与 hash/校准戳/在途派发批/当前规模（读 stats.json：门禁槽 84、坑位 437、pytest 收集 2537、可视化页 90、HTML 页 878）；上次审查以来已收官各批声明（CHANGELOG 标题+首条，缺段回退台账描述）；声明改动文件（各批 CHANGELOG 文件行 ∪ 在途台账 touches）。模板正文只留稳定通用检查项，不再手抄当期事实。
+> - **动态上下文生成（--emit-prompt）**：`scripts/check_audit_trigger.py` 新增 `--emit-prompt`，替换模板三个占位符（AUDIT_SCOPE / BATCH_CLAIMS / CHANGED_SCOPE）——审查区间/上次审查与 hash/校准戳/在途派发批/当前规模（读 stats.json：门禁槽 84、坑位 437、pytest 收集 2537、可视化页 90、HTML 页 878）；上次审查以来已收官各批声明（CHANGELOG 标题+首条，缺段回退台账描述）；声明改动文件（各批 CHANGELOG 文件行 ∪ 在途台账 touches）。模板正文只留稳定通用检查项，不再手抄当期事实。
 > - **校准戳机器对拍**：`calibration_evaluate` 解析模板头部「上次校准：W####」——`maxW − 校准W ≥ 20` WARN、`≥ 40` preflight FAIL（与审查触发器同阈值）；最近带 token 的审查批晚于校准戳（审查后未回写）亦 WARN；戳缺失/不可解析 WARN fail-closed。preflight `_step_audit_trigger` 接入硬拦；`notice_lines` 输出校准行。契约改为每次审查回批都刷新校准戳（无新增也写复核批号）。
 > - **模板回写**：`docs/agent/adversarial-audit-prompt.md` 校准戳 W1513 → W1514；头部说明 `--emit-prompt` 生成方式；正文换三个占位符；收尾义务第 7 条与「模板自身的维护」补机器保鲜契约（不再只说「≥20 批应复核」）。
-> - **验证（全绿）**：`ruff check scripts/check_audit_trigger.py scripts/preflight_check.py tests/unit/test_audit_trigger.py` 通过；`check_audit_trigger.py --self-test` 通过（新增校准戳五态与 emit-prompt 占位符自证）；`tests/unit/test_audit_trigger.py` 10 → 16 例通过；相关单测子集 42 例通过；`--emit-prompt` 实跑生成完整 prompt 无残余占位符；全量 verify 与 pytest 见收官链。
+> - **验证（全绿）**：`ruff check scripts/check_audit_trigger.py scripts/preflight_check.py tests/unit/test_audit_trigger.py` 通过；`check_audit_trigger.py --self-test` 通过（新增校准戳五态与 emit-prompt 占位符自证）；`tests/unit/test_audit_trigger.py` 10 → 17 例通过（含单轮替换防夹带回归锁）；相关单测子集 43 例通过；`--emit-prompt` 实跑生成完整 prompt 无残余占位符；全量 verify 与 pytest 见收官链。
 > - **状态**：已落地（认领登记 W1514·待提交）。
 > - **文件**：scripts/check_audit_trigger.py、scripts/preflight_check.py、tests/unit/test_audit_trigger.py、docs/agent/adversarial-audit-prompt.md、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、scripts/output/_w1514_spec.json
 

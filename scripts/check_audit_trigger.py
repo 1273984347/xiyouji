@@ -62,6 +62,7 @@ PH_SCOPE = "{{AUDIT_SCOPE}}"
 PH_CLAIMS = "{{BATCH_CLAIMS}}"
 PH_CHANGED = "{{CHANGED_SCOPE}}"
 TEMPLATE_PLACEHOLDERS = (PH_SCOPE, PH_CLAIMS, PH_CHANGED)
+_PLACEHOLDER_RE = re.compile(r"\{\{(AUDIT_SCOPE|BATCH_CLAIMS|CHANGED_SCOPE)\}\}")
 _RE_CL_SECTION = re.compile(
     r"^###\s+(?:v\d+\.\d+\.\d+（[^）]*）：\s*W(\d+)|W(\d+)（[^）]*）：)\s*(.*)$"
 )
@@ -402,9 +403,12 @@ def build_prompt(template_text, ledger_text, archive_text="", changelog_text="",
     snap = _ledger_snapshot(ledger_text, archive_text)
     sections = parse_changelog_sections(changelog_text)
     desc_map = _ledger_desc_map(ledger_text)
-    out = template_text.replace(PH_SCOPE, "\n".join(_prompt_scope(snap, template_text, desc_map, stats)))
-    out = out.replace(PH_CLAIMS, "\n".join(_prompt_claim_lines(snap, sections, desc_map)))
-    return out.replace(PH_CHANGED, _changed_text(_changed_paths(snap, sections), snap["last_audit"]))
+    replacements = {
+        "AUDIT_SCOPE": "\n".join(_prompt_scope(snap, template_text, desc_map, stats)),
+        "BATCH_CLAIMS": "\n".join(_prompt_claim_lines(snap, sections, desc_map)),
+        "CHANGED_SCOPE": _changed_text(_changed_paths(snap, sections), snap["last_audit"]),
+    }
+    return _PLACEHOLDER_RE.sub(lambda m: replacements[m.group(1)], template_text)
 
 
 def build_prompt_from_repo():

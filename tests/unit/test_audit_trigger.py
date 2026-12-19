@@ -161,6 +161,20 @@ def test_build_prompt_rejects_template_without_placeholders():
         cat.build_prompt("无占位符", ledger(token_at=1000, start=1000, upto=1002))
 
 
+def test_build_prompt_is_single_pass_claims_keep_literal_placeholders():
+    """W1514 CI 回归：声明正文里提及占位符字面量不得被二次替换（单轮 sub）。"""
+    template = "{{AUDIT_SCOPE}}\n{{BATCH_CLAIMS}}\n{{CHANGED_SCOPE}}"
+    text = ledger(token_at=1000, start=1000, upto=1001)
+    changelog = (
+        "### W1001（2026-01-01）：批次一\n\n"
+        "> - **说明**：模板占位符 {{AUDIT_SCOPE}} 与 {{CHANGED_SCOPE}}\n"
+        "> - **文件**：a.py\n"
+    )
+    out = cat.build_prompt(template, text, "", changelog)
+    assert "模板占位符 {{AUDIT_SCOPE}} 与 {{CHANGED_SCOPE}}" in out
+    assert "当前台账 max W" in out
+
+
 def test_emit_prompt_cli_real_repo():
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     r = subprocess.run([sys.executable, str(SCRIPTS_DIR / "check_audit_trigger.py"), "--emit-prompt"],
