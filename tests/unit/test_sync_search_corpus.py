@@ -122,6 +122,21 @@ def test_corrupt_payload_detected_and_repairable(tmp_path):
     assert sync_search_corpus.sync(tmp_path, check=True)[0] is False
 
 
+def test_trailing_garbage_detected_and_removed(tmp_path):
+    """W1513（对抗审查 P3-1）：载荷可解码但文件尾追加垃圾行 ⇒ 必须判差异并重建清除。"""
+    texts = ["正文%d" % i for i in range(100)]
+    _mk_root(tmp_path, texts)
+    sync_search_corpus.sync(tmp_path)
+    corpus_path = tmp_path / sync_search_corpus.CORPUS_REL
+    corpus_path.write_text(corpus_path.read_text(encoding="utf-8") + "// trailing garbage\n", encoding="utf-8")
+    assert sync_search_corpus.decode_payload(corpus_path.read_text(encoding="utf-8")) == _expected(texts), \
+        "载荷仍可解码（旧判据盲区）"
+    assert sync_search_corpus.sync(tmp_path, check=True)[0] is True, "结构多余行必须判差异"
+    assert sync_search_corpus.sync(tmp_path)[0] is True
+    assert "trailing garbage" not in corpus_path.read_text(encoding="utf-8")
+    assert sync_search_corpus.sync(tmp_path, check=True)[0] is False
+
+
 def test_check_ignores_cross_platform_zlib_byte_difference(tmp_path):
     """跨平台 zlib 字节差异（压缩级别/mtime 不同但解码等价）不得判漂移（W1512 CI 回归锁）。"""
     texts = ["正文%d" % i for i in range(100)]

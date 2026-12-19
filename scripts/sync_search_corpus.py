@@ -47,6 +47,11 @@ _PAYLOAD_RE = re.compile(
     r'^[ \t]*const\s+' + PAYLOAD_CONST + r'\s*=\s*"([^"\n]*)";[ \t]*\n?',
     re.M,
 )
+# W1513（对抗审查 P3-1）：整份 corpus 结构校验——头注释之后必须恰为单条载荷行（可带尾换行），
+# 防止「载荷可解码但文件尾追加垃圾行」被判无差异的窄假绿。
+_PAYLOAD_LINE_RE = re.compile(
+    r'^[ \t]*const\s+' + PAYLOAD_CONST + r'\s*=\s*"([^"\n]*)";[ \t]*\n?\Z'
+)
 
 
 def _header() -> str:
@@ -123,9 +128,15 @@ def sync(root: Path = ROOT, check: bool = False) -> tuple[bool, str]:
     corpus_path = root / CORPUS_REL
     old_text = corpus_path.read_text(encoding="utf-8") if corpus_path.exists() else ""
     new_text = render_corpus(encode_payload(chapters))
+    header = _header()
+    body = old_text[len(header):] if old_text.startswith(header) else ""
     # 跨平台 zlib 实现差异由「解码后逐条对拍」吸收（--check 不比字节·W1512 CI 实证）：
-    # 只判「解码内容 vs 权威 JSON」与「头注释是否最新」；合法但字节不同的 gzip 流不判漂移。
-    changed = decode_payload(old_text) != expected or not old_text.startswith(_header())
+    # 只判「解码内容 vs 权威 JSON」+「头注释是否最新」+「结构是否恰为头+单载荷行」（W1513 补）。
+    changed = (
+        decode_payload(old_text) != expected
+        or not old_text.startswith(header)
+        or not _PAYLOAD_LINE_RE.match(body)
+    )
     if changed and not check:
         corpus_path.parent.mkdir(parents=True, exist_ok=True)
         corpus_path.write_text(new_text, encoding="utf-8", newline="")

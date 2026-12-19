@@ -1,6 +1,6 @@
 # 对抗式审查派发模板（W1000 沉淀 · 触发器 scripts/check_audit_trigger.py）
 
-> **上次校准：W1228**（校准含义见文末「模板自身的维护」；超 20 批未校准应触发复核）
+> **上次校准：W1513**（校准含义见文末「模板自身的维护」；超 20 批未校准应触发复核）
 >
 > **何时用**：触发器 ≥20 批点名时，或重大机制落地后主动派发。派发者 = 任意会话，
 > 被派发者 = subagent（general-purpose），**只读不改**——审查者不修复，修复由派发会话
@@ -30,6 +30,9 @@ B. 守恒对拍：各治理文件正本+归档合看，抽查 5 个迁移样本�
 C. 门禁实跑：verify_delivery --scope docs 与 --scope full、check_doc_size_budget、
    check_gov_doc_claims、check_parser_anchor_coverage、check_doc_sync、各触发器 --self-test
 D. 代码审查（读源码找缺陷·重点边界与并发）：<当期新增/改动的工具清单>
+   **W1513 校准新增**：① 生成物比较判据不得用字节相等替代语义对拍（gzip/zlib 跨平台字节差异曾让
+   W1512 Linux CI 红——只比解码内容+结构，不比压缩字节）；② ignores/白名单不得吞掉子项目源码——
+   实跑 `npx eslint <子项目目录> --no-ignore` 验证无现行掩盖、仅排除 node_modules/dist/generated。
 E. 文档三层一致性：AGENTS 铁律与计数 / CLAUDE.md ≤60 行 / pitfalls 分节计数 / 脚注五态
 F. 同族残留：活性文档「只进不出」症状 / 正本指针目标存在性 /
    **跳号与让号留痕核对**（W1228 校准新增：CHANGELOG 段号序列 vs 台账认领行 vs

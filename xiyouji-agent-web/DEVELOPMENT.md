@@ -41,7 +41,7 @@ web-agent/
 │   │   ├── ChatMessages.tsx   # 消息列表
 │   │   ├── ChatInput.tsx      # 输入框
 │   │   ├── ToolCallsCollapse.tsx  # 工具调用展示
-│   │   ├── PermissionDialog.tsx   # 权限弹窗
+│   │   ├── InlinePermissionCard.tsx # 权限弹窗（会话内嵌卡片）
 │   │   ├── AgentConfigDialog.tsx  # Agent 配置
 │   │   ├── Sidebar.tsx        # 侧边栏
 │   │   ├── Header.tsx         # 顶部栏
@@ -273,7 +273,7 @@ if (data.type === 'permission_request') {
   });
 }
 
-// PermissionDialog.tsx 用户操作
+// InlinePermissionCard.tsx 用户操作
 const handleAllow = async () => {
   await fetch('/api/permission-response', {
     method: 'POST',

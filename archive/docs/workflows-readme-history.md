@@ -320,3 +320,4 @@
 + W1510 agent-web 测试与死代码清理批：权限桥单测与注入式超时、useChat 行为测试、两个死错误类与未引用 PermissionDialog 组件删除·无 workflow 结构改动）。
 + W1511 存量去重与桌面单测小批：inject 脚本共享注入器、freeze_gate 基线加载去重、桌面 paths/logger 纯函数单测 6 例·无 workflow 结构改动）。
 + W1512 存量收尾批：搜索语料载荷拆分至独立 text-search-corpus.js，tests 辅助函数收敛 _helpers，桌面 semver 覆盖修复 Dependabot #113·无 workflow 结构改动）。
++ W1513 对抗审查回批：W1480 后 32 批派发只读审查确认无 P0/P1，P2 两项当批修并入账 L-28/L-29，P3 甄别留痕，并删除 TODOS T4 治理移植待办·无 workflow 结构改动）。

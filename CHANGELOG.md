@@ -1,3 +1,16 @@
+### W1513（2026-12-19）：对抗审查派发 + TODOS 删除 T4 治理移植
+
+> **来源**：用户 2026-12-19 令「把 T4 治理移植从 TODOS 里面删除；开 W1513 对抗审查」——按 `docs/agent/adversarial-audit-prompt.md` 模板派发只读 general-purpose subagent 审查 W1480 后 32 批（重点 W1509-W1512），并同批删除 TODOS §二 T4 行。
+> - **对抗审查判定**：无 P0/P1；W1509-W1512 四批主声明基本属实，门禁、测试与 file:// 浏览器实证大多通过；发现 P2×2 与 P3×6（含 1 条在途提示）。
+> - **P2 当批修（已入遗留总账 L-28/L-29）**：① `docs/00-导读/统计口径说明.md:66,68` 旧口径「三容器 / app 内嵌 / 第 20 门禁即红」改为「权威源与生成物同改（分回 md + json → sync_search_corpus.py 重生 text-search-corpus.js）+ pytest test_real_tree_no_drift 拦截（pre_push_gate 含 pytest）」，语料容器点名 corpus、app 注明仅逻辑；② `xiyouji-agent-web/DEVELOPMENT.md:44,276` 的 PermissionDialog.tsx 改指现行权限 UI 组件 InlinePermissionCard.tsx。
+> - **P3 处置**：P3-1 语料 changed 窄假绿（尾追垃圾行仍判无差异）⇒ `sync_search_corpus.py` 增整份结构校验（头注释 + 恰单条载荷行）并加 trailing garbage 回归锁（sync 测试 9 例）；P3-2 eslint 忽略面偏宽 ⇒ 不再整目录忽略 xiyouji-desktop，仅忽略 node_modules/dist/generated（子项目 --no-ignore 实跑 0 error，`npx eslint .` 0 error）；P3-3 桌面 lock 根 semver 去 dev 标记并 `npm install --ignore-scripts` 同步依赖树（npm audit 0 漏洞、node --test 39/39）；P3-4 EN 检索页失败横幅缺失与 P3-6 html_inject CRLF 写盘属存量既有行为非 W1509-W1512 回归，留痕不改；P3-5 归档健康与周期义务报告项照实留痕（对抗审查 token 在本行台账状态列落「对抗审查已派发」）。
+> - **模板回写**：`docs/agent/adversarial-audit-prompt.md` 校准戳 W1228 → W1513；D 项新增两条：生成物比较判据不得用字节相等替代语义对拍（gzip/zlib 跨平台差异 W1512 CI 实证）；ignores 不得吞子项目源码须以 `--no-ignore` 验证无现行掩盖。
+> - **声明与实况不符项**：① W1512「统计口径说明已补 corpus」·实测 :66 已补但 :68 仍留旧口径（已订正）；② W1510「清理未引用 PermissionDialog」·实测代码与文件已删但 DEVELOPMENT.md 仍当现行组件（已订正）；③ W1512「npm audit 0」·主会话本地实跑 0，本机依赖树同步后复核仍 0。
+> - **TODOS 变更**：按用户令删除 §二 T4（E9 治理移植）行；保留 T5 与 T6。
+> - **验证（全绿）**：`ruff check scripts tests mcp-server` All checks passed；`npx eslint .` 0 error；`sync_search_corpus.py --check` OK；sync 测试 9 例通过；治理文档维护契约 9 项全过；`npm audit` 0 漏洞；桌面 `node --test` 39/39；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1513·待提交）。
+> - **文件**：TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/统计口径说明.md、docs/00-导读/遗留总账.md、docs/agent/adversarial-audit-prompt.md、eslint.config.mjs、scripts/sync_search_corpus.py、tests/unit/test_sync_search_corpus.py、xiyouji-agent-web/DEVELOPMENT.md、xiyouji-desktop/package-lock.json、scripts/output/_w1513_spec.json
+
 ### W1512（2026-12-19）：存量收尾批：搜索载荷拆分 + tests 辅助去重 + 桌面 semver 安全覆盖
 
 > **来源**：用户 2026-12-19 令「继续处理 P2-3 和 P2-4；GitHub 仍提示 1 条 moderate 依赖告警也一块处理了」——落地全仓体检报告 P2-3 与 P2-4 并清零 Dependabot #113。
@@ -464,7 +477,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1512），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1513），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -829,18 +842,6 @@
 > - **③ 历史行订正**：台账 W1447 状态列「（hash 待下批反填）」→「（8788ffb63·git 反填·共 1 笔·P-43-01）」——它的 hash 由 W1448 填、当时尚无 W1449 的占位清理逻辑，属历史残留。
 > - **改动分级**：touches 为判据语义强化（识别面扩大=强度↑）；清单命名为缺陷根修 + 契约断言。
 > - **文件**：scripts/batch_closeout.py、scripts/preflight_check.py、tests/unit/test_preflight_touches.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1449（2026-12-10）：三项收尾：backfill 占位清理 / SSH 通道入仓 / touches 入口归一
-
-**本批要点**（W1449 三项收尾）：
-
-> **来源**：用户 2026-12-10 指令「把 backfill 清掉『待下批反填』那句并入下一批；把 SSH 443 推送通道补进 MAINTAINING.md §八；顺手把 touches 冲突声明和交集拒绝补负样本自测」。
-> - **① backfill 占位清理**（`scripts/ledger_backfill.py`）：W1447 起收官链把状态直接写「**已收官**（hash 待下批反填）」、hash 留空等下批反填；但 `_status_cell` 按 W1289「只动 hash 列」⇒ 填了 hash 后那句占位仍在 ⇒ 台账出现「hash 已填 / 文字仍说待填」的自相矛盾（W1448 收官后实测）。修法：新增纯函数 `clear_pending_hash_marker(cells, changes)`——**仅当本次改了 hash 列**时，把占位短句替换为「git 反填」，其余文字（人写的收官证据）一字不动。
-> - **② SSH 通道入仓**（`docs/agent/MAINTAINING.md` §八）：HTTPS 走本机代理时 `git push` 报 `CONNECT tunnel failed, response 502`（同代理 `curl` 到 GitHub 返 200 ⇒ 不是代理配置错，是 git 的 CONNECT 链路不稳），直连 443 亦不通。唯一可用通道 = SSH over 443：`Host 127.0.0.1` 规则（ssh.github.com:443 + 本仓专用 key）⇒ `ssh -T git@127.0.0.1` 验认证 → `git push git@127.0.0.1:1273984347/xiyouji.git main`；**推非 named remote 不更新 `refs/remotes/origin/main`**（假显示 ahead）⇒ 必须补 `git fetch ... main:refs/remotes/origin/main`。
-> - **③ touches 入口归一**（`scripts/preflight_check.py`）：先做分工核查——上游 `_split_touches` 已处理全角括号注记（W903）、反引号包裹（W934）、多分隔符（W897）、首尾 strip，故带注记与尾空格**在真实链路不达**。仍漏两形态：**反斜杠**（`docs\x\**`，Windows 手写/脚本传入，前缀按 `/` 锚定必失败）与**前导 `./`**（`--touches ./a.py` 与 `a.py` 字面不等）。修法：新增 `norm_touch` 作 `touches_conflict` 入口防御层（剥引号/反斜杠转正斜杠/去前导 `./`/兜底剥尾部注记），匹配用归一形态、**返回原始 token** 供人读；W903 对称前缀语义与「兄弟同名不误报」不变。
-> - **改动分级**：touches 归一为判据语义强化（识别面扩大=强度↑，非放宽）；backfill 清理只动机器自写占位；§八 属环境事实补充。
-> - **文件**：scripts/preflight_check.py、scripts/ledger_backfill.py、tests/unit/test_preflight_touches.py、tests/unit/test_w1449_backfill_marker.py、docs/agent/MAINTAINING.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

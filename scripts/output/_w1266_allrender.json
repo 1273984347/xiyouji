@@ -5352,6 +5352,56 @@
       "basis": "渲染后可见图例 34 项（≥2 ⇒ 多系列且图例齐备）"
     },
     {
+      "page": "site/data/text-search.html",
+      "sha": "7d6619b42669",
+      "static": {
+        "svg": true,
+        "cls": true,
+        "lib": false
+      },
+      "pageVerdict": "env_blocked",
+      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
+      "svgKinds": [
+        {
+          "cls": "si-icon",
+          "id": "",
+          "w": 16,
+          "h": 16,
+          "marks": 2,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "16x16·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "ico",
+          "id": "",
+          "w": 32,
+          "h": 32,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "32x32·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 4,
+      "verdict": "unknown",
+      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
+    },
+    {
       "page": "site/data/theological-intervention-network.html",
       "sha": "3c7e74171491",
       "static": {
@@ -11652,6 +11702,56 @@
       "basis": "渲染后可见图例 34 项（≥2 ⇒ 多系列且图例齐备）"
     },
     {
+      "page": "site/en/text-search.html",
+      "sha": "f0c9976424fe",
+      "static": {
+        "svg": true,
+        "cls": false,
+        "lib": false
+      },
+      "pageVerdict": "no_chart",
+      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
+      "svgKinds": [
+        {
+          "cls": "si-icon",
+          "id": "",
+          "w": 16,
+          "h": 16,
+          "marks": 2,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "16x16·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "ico",
+          "id": "",
+          "w": 32,
+          "h": 32,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "32x32·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        },
+        {
+          "cls": "ic-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 4,
+      "verdict": "nochart",
+      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
+    },
+    {
       "page": "site/en/theological-intervention-network.html",
       "sha": "07cce77d2a8c",
       "static": {
@@ -12193,7 +12293,7 @@
     },
     {
       "page": "site/data/cross-time-danmaku.html",
-      "sha": "7bc3d977bab0",
+      "sha": "70154a1244f8",
       "static": {
         "svg": true,
         "cls": true,
@@ -12283,7 +12383,7 @@
     },
     {
       "page": "site/data/tag-cloud.html",
-      "sha": "8d2d2c110f7b",
+      "sha": "4e2845842d99",
       "static": {
         "svg": false,
         "cls": true,
@@ -12312,58 +12412,8 @@
       "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
     },
     {
-      "page": "site/data/text-search.html",
-      "sha": "7d6619b42669",
-      "static": {
-        "svg": true,
-        "cls": true,
-        "lib": false
-      },
-      "pageVerdict": "env_blocked",
-      "pageBasis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图",
-      "svgKinds": [
-        {
-          "cls": "si-icon",
-          "id": "",
-          "w": 16,
-          "h": 16,
-          "marks": 2,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "16x16·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "ico",
-          "id": "",
-          "w": 32,
-          "h": 32,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "32x32·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 4,
-      "verdict": "unknown",
-      "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
-    },
-    {
       "page": "site/dukou-engine.html",
-      "sha": "8eb2bbc6f7a5",
+      "sha": "23fabf14ebea",
       "static": {
         "svg": true,
         "cls": false,
@@ -12382,7 +12432,7 @@
     },
     {
       "page": "site/index.html",
-      "sha": "b91b9dbc591e",
+      "sha": "be1dec089a6d",
       "static": {
         "svg": true,
         "cls": false,
@@ -12417,56 +12467,6 @@
       "seriesEvidence": 0,
       "seriesDesc": "",
       "consoleErrors": 5,
-      "verdict": "nochart",
-      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
-    },
-    {
-      "page": "site/en/text-search.html",
-      "sha": "f0c9976424fe",
-      "static": {
-        "svg": true,
-        "cls": false,
-        "lib": false
-      },
-      "pageVerdict": "no_chart",
-      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
-      "svgKinds": [
-        {
-          "cls": "si-icon",
-          "id": "",
-          "w": 16,
-          "h": 16,
-          "marks": 2,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "16x16·图元 2·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "ico",
-          "id": "",
-          "w": 32,
-          "h": 32,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "32x32·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        },
-        {
-          "cls": "ic-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 4,
       "verdict": "nochart",
       "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
     }

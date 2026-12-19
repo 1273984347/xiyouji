@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T08:56:09.492Z",
+ "generated_at": "2026-12-19T10:30:44.677Z",
  "threshold": 3,
  "scope": "all",
  "bg_mode": "graphic",
@@ -95,6 +95,7 @@
   "data/six-senses-narratology-network.html": "128657c67b4a",
   "data/social-media.html": "8406c1db012e",
   "data/text-evolution.html": "e8e9ae5fe8a8",
+  "data/text-search.html": "7d6619b42669",
   "data/theological-intervention-network.html": "3c7e74171491",
   "data/timeline.html": "a91060c2c14b",
   "data/underworld-power-network.html": "12af47ac6f1c",
@@ -180,6 +181,7 @@
   "en/six-senses-narratology-network.html": "9c2fddc441df",
   "en/social-media.html": "f759d6bcde88",
   "en/text-evolution.html": "8dbe59e85c53",
+  "en/text-search.html": "f0c9976424fe",
   "en/theological-intervention-network.html": "07cce77d2a8c",
   "en/timeline.html": "01ecb818d22e",
   "en/underworld-power-network.html": "4dd7d51127a7",
@@ -189,11 +191,9 @@
   "curated.html": "5925d7ff6241",
   "dashboard.html": "a3bedf5addf8",
   "guide.html": "390e5f94b0cc",
-  "dukou-engine.html": "8eb2bbc6f7a5",
-  "data/text-search.html": "7d6619b42669",
-  "en/text-search.html": "f0c9976424fe",
-  "data/cross-time-danmaku.html": "7bc3d977bab0",
-  "index.html": "b91b9dbc591e"
+  "dukou-engine.html": "23fabf14ebea",
+  "index.html": "be1dec089a6d",
+  "data/cross-time-danmaku.html": "70154a1244f8"
  },
  "by_page": {}
 }

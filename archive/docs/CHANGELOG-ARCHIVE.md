@@ -25,6 +25,17 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1449（2026-12-10）：三项收尾：backfill 占位清理 / SSH 通道入仓 / touches 入口归一
+
+**本批要点**（W1449 三项收尾）：
+
+> **来源**：用户 2026-12-10 指令「把 backfill 清掉『待下批反填』那句并入下一批；把 SSH 443 推送通道补进 MAINTAINING.md §八；顺手把 touches 冲突声明和交集拒绝补负样本自测」。
+> - **① backfill 占位清理**（`scripts/ledger_backfill.py`）：W1447 起收官链把状态直接写「**已收官**（hash 待下批反填）」、hash 留空等下批反填；但 `_status_cell` 按 W1289「只动 hash 列」⇒ 填了 hash 后那句占位仍在 ⇒ 台账出现「hash 已填 / 文字仍说待填」的自相矛盾（W1448 收官后实测）。修法：新增纯函数 `clear_pending_hash_marker(cells, changes)`——**仅当本次改了 hash 列**时，把占位短句替换为「git 反填」，其余文字（人写的收官证据）一字不动。
+> - **② SSH 通道入仓**（`docs/agent/MAINTAINING.md` §八）：HTTPS 走本机代理时 `git push` 报 `CONNECT tunnel failed, response 502`（同代理 `curl` 到 GitHub 返 200 ⇒ 不是代理配置错，是 git 的 CONNECT 链路不稳），直连 443 亦不通。唯一可用通道 = SSH over 443：`Host 127.0.0.1` 规则（ssh.github.com:443 + 本仓专用 key）⇒ `ssh -T git@127.0.0.1` 验认证 → `git push git@127.0.0.1:1273984347/xiyouji.git main`；**推非 named remote 不更新 `refs/remotes/origin/main`**（假显示 ahead）⇒ 必须补 `git fetch ... main:refs/remotes/origin/main`。
+> - **③ touches 入口归一**（`scripts/preflight_check.py`）：先做分工核查——上游 `_split_touches` 已处理全角括号注记（W903）、反引号包裹（W934）、多分隔符（W897）、首尾 strip，故带注记与尾空格**在真实链路不达**。仍漏两形态：**反斜杠**（`docs\x\**`，Windows 手写/脚本传入，前缀按 `/` 锚定必失败）与**前导 `./`**（`--touches ./a.py` 与 `a.py` 字面不等）。修法：新增 `norm_touch` 作 `touches_conflict` 入口防御层（剥引号/反斜杠转正斜杠/去前导 `./`/兜底剥尾部注记），匹配用归一形态、**返回原始 token** 供人读；W903 对称前缀语义与「兄弟同名不误报」不变。
+> - **改动分级**：touches 归一为判据语义强化（识别面扩大=强度↑，非放宽）；backfill 清理只动机器自写占位；§八 属环境事实补充。
+> - **文件**：scripts/preflight_check.py、scripts/ledger_backfill.py、tests/unit/test_preflight_touches.py、tests/unit/test_w1449_backfill_marker.py、docs/agent/MAINTAINING.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
 ### W1448（2026-12-10）：链内产物自动登记（判据从人工清单换成步骤副作用）
 
 **本批要点**（W1448 链内产物自动登记）：

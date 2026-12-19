@@ -4672,7 +4672,8 @@
     "check_script_coverage.py"
    ],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md"
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/00-导读/统计口径说明.md"
    ]
   },
   {

@@ -211,9 +211,11 @@ export default [
       'archive/**',
       'tmpe/**',
       'spark-output/**',
-      // 子项目：xiyouji-agent-web / xiyouji-desktop 有独立工具链与测试面
+      // 子项目：xiyouji-agent-web 有独立工具链与测试面；xiyouji-desktop 源码纳入根 lint（W1513 收窄）
       'xiyouji-agent-web/**',
-      'xiyouji-desktop/**',
+      'xiyouji-desktop/node_modules/**',
+      'xiyouji-desktop/dist/**',
+      'xiyouji-desktop/generated/**',
       // 第三方自托管库（W1509：补齐 gsap/ScrollTrigger 与 GoatCounter 官方脚本）
       'site/static/js/d3.v7.min.js',
       'site/static/js/three.r128.min.js',

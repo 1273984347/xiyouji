@@ -1,3 +1,57 @@
+## W1513 对抗审查派发 + TODOS 删除 T4 治理移植（2026-12-19）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1513 | 链内产物自动登记（W1448） |
+| archive/docs/（6 件） | W1513 | 链内产物自动登记（W1448） |
+| docs/（1 件） | W1513 | 链内产物自动登记（W1448） |
+| docs/00-导读/（4 件） | W1513 | W1513 认领行与收官状态 token |
+| docs/11-方案报告/（3 件） | W1513 | 链内产物自动登记（W1448） |
+| docs/agent/（1 件） | W1513 | 校准戳 W1228→W1513；D 项新增跨平台语义对拍与 --no-ignor |
+| scripts/（3 件） | W1513 | P3-1：changed 增整份结构校验（头注释 + 单载荷行） |
+| scripts/output/（19 件） | W1513 | 本批 spec |
+| site/（4 件） | W1513 | 链内产物自动登记（W1448） |
+| site/data/（3 件） | W1513 | 链内产物自动登记（W1448） |
+| tests/e2e/（1 件） | W1513 | 链内产物自动登记（W1448） |
+| tests/unit/（3 件） | W1513 | 新增 trailing garbage 回归锁（共 9 例） |
+| xiyouji-agent-web/（1 件） | W1513 | 对抗审查 P2-2：PermissionDialog 两处引用改 InlineP |
+| xiyouji-desktop/（1 件） | W1513 | 根 semver 去 dev 标记（npm install 同步元数据） |
+| TODOS.md | W1513 | 删除 §二 T4 治理移植行 + 在途登记 W1513 + 进度更新 |
+| HANDOVER.md | W1513 | 当前在途 W1513 |
+| eslint.config.mjs | W1513 | 忽略面收窄：xiyouji-desktop 仅忽略 node_modules/dist/generated |
+| CHANGELOG.md | W1513 | 本批变更记录（含声明与实况不符项） |
+| pytest.ini | W1513 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1513 | 链内产物自动登记（W1448） |
+| README.md | W1513 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1513 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1513 | 链内产物自动登记（W1448） |## W1513 对抗审查派发 + TODOS 删除 T4 治理移植（2026-12-19）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1513 | 链内产物自动登记（W1448） |
+| archive/docs/（6 件） | W1513 | 链内产物自动登记（W1448） |
+| docs/（1 件） | W1513 | 链内产物自动登记（W1448） |
+| docs/00-导读/（4 件） | W1513 | W1513 认领行与收官状态 token |
+| docs/11-方案报告/（3 件） | W1513 | 链内产物自动登记（W1448） |
+| docs/agent/（1 件） | W1513 | 校准戳 W1228→W1513；D 项新增跨平台语义对拍与 --no-ignor |
+| scripts/（3 件） | W1513 | P3-1：changed 增整份结构校验（头注释 + 单载荷行） |
+| scripts/output/（19 件） | W1513 | 本批 spec |
+| site/（4 件） | W1513 | 链内产物自动登记（W1448） |
+| site/data/（3 件） | W1513 | 链内产物自动登记（W1448） |
+| tests/e2e/（1 件） | W1513 | 链内产物自动登记（W1448） |
+| tests/unit/（3 件） | W1513 | 新增 trailing garbage 回归锁（共 9 例） |
+| xiyouji-agent-web/（1 件） | W1513 | 对抗审查 P2-2：PermissionDialog 两处引用改 InlineP |
+| xiyouji-desktop/（1 件） | W1513 | 根 semver 去 dev 标记（npm install 同步元数据） |
+| TODOS.md | W1513 | 删除 §二 T4 治理移植行 + 在途登记 W1513 + 进度更新 |
+| HANDOVER.md | W1513 | 当前在途 W1513 |
+| eslint.config.mjs | W1513 | 忽略面收窄：xiyouji-desktop 仅忽略 node_modules/dist/generated |
+| CHANGELOG.md | W1513 | 本批变更记录（含声明与实况不符项） |
+| pytest.ini | W1513 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1513 | 链内产物自动登记（W1448） |
+| README.md | W1513 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1513 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1513 | 链内产物自动登记（W1448） |
+
 ## W1512 存量收尾批：搜索载荷拆分 + tests 辅助去重 + 桌面 semver 安全覆盖（2026-12-19）
 
 | 文件 | W | 说明 |
@@ -1950,18 +2004,5 @@
 | TODOS.md | W1450 | 在途登记 |
 | HANDOVER.md | W1450 | 当前在途 |
 | CHANGELOG.md | W1450 | 本批变更记录 |
-
-## W1449 三项收尾：backfill 占位清理 / SSH 通道入仓 / touches 入口归一（2026-12-10）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| docs/00-导读/（1 件） | W1449 | 认领行 W1449 |
-| docs/agent/（1 件） | W1449 | §八 新增 Git 推送通道条（SSH over 443 + fetch 跟踪引 |
-| scripts/（2 件） | W1449 | `norm_touch` 入口归一 + `touches_conflict` 改 |
-| scripts/output/（1 件） | W1449 | 本批 spec |
-| tests/unit/（2 件） | W1449 | 新增 8 例（六形态归一 / 反斜杠 / 前导点 / 上游分工 / 兄弟不误报  |
-| TODOS.md | W1449 | 在途登记 |
-| HANDOVER.md | W1449 | 当前在途 |
-| CHANGELOG.md | W1449 | 本批变更记录 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。
