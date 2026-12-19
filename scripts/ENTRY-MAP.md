@@ -17,8 +17,8 @@
 | Makefile 目标 | 12 | 无门禁/CI/钩子入口，由 Makefile 目标触发（人工 `make <目标>`） |
 | 脚本互调 | 64 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
 | 单测覆盖 | 45 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
-| 文档指令 | 3 | 只在文档里出现，靠文档中的命令人工触发 |
-| 无入口 | 29 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
+| 文档指令 | 5 | 只在文档里出现，靠文档中的命令人工触发 |
+| 无入口 | 27 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
 
 ### 口径与局限（读表前必看）
 
@@ -283,15 +283,17 @@
 | `scripts/w1331_chart_portrait_probe.py` | `tests/unit/test_w1331_chart_portrait.py` |
 | `scripts/w1333_a1_crossref.py` | `tests/unit/test_w1333_a1_crossref.py` |
 
-## 文档指令（3）
+## 文档指令（5）
 
 | 脚本 | 入口来源 |
 |---|---|
 | `scripts/extract_datasets.js` | `docs/superpowers/plans/2026-09-30-maintenance-backlog-registry.md` |
 | `scripts/gen_og_cover.py` | `docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md` |
+| `scripts/inject_rum.py` | `docs/00-导读/W批次编号对账表.md` |
+| `scripts/inject_visit_log.py` | `docs/00-导读/W批次编号对账表.md` |
 | `scripts/spot_check_nlp.py` | `docs/agent-guardrails/merge-patch.md`、`docs/superpowers/plans/2026-09-30-maintenance-backlog-registry.md` |
 
-## 无入口（29）
+## 无入口（27）
 
 > 五类入口均未命中。多数是一次性/取证脚本，也可能是漏登记的入口——**不要按本表直接删**，先用 `git log -1 -- <路径>` 看它最近被谁改。
 
@@ -299,6 +301,6 @@
 
 `scripts/_check_pipeline_consistency.py`、`scripts/patch_ratio.py`、`scripts/render_classify_probe.js`
 
-**仅被提及、无调用语义（26）**——只在其他脚本的注释/说明里出现，按 STRONG_CTX 判据不算调用：
+**仅被提及、无调用语义（24）**——只在其他脚本的注释/说明里出现，按 STRONG_CTX 判据不算调用：
 
-`scripts/__init__.py`、`scripts/agg_entities.py`、`scripts/archive_file.py`、`scripts/baseline_snapshot.py`、`scripts/bump_footer_version.py`、`scripts/check_content_hygiene.py`、`scripts/check_dual_source_scan.py`、`scripts/check_icon_fields.py`、`scripts/check_parser_anchor_coverage.py`、`scripts/debug_page.js`、`scripts/diagnose_overflow.js`、`scripts/extract_strings.py`、`scripts/icon_probe.js`、`scripts/inject_chart_a11y.py`、`scripts/inject_descriptions.py`、`scripts/inject_rum.py`、`scripts/inject_visit_log.py`、`scripts/optimize-html-size.py`、`scripts/perf_monitor.py`、`scripts/render_check.js`、`scripts/review_sweep.py`、`scripts/source_collate.py`、`scripts/sync_data_json.py`、`scripts/verify_chapters.py`、`scripts/verify_v2_pages.js`、`scripts/worktree_rehearse.py`
+`scripts/__init__.py`、`scripts/agg_entities.py`、`scripts/archive_file.py`、`scripts/baseline_snapshot.py`、`scripts/bump_footer_version.py`、`scripts/check_content_hygiene.py`、`scripts/check_dual_source_scan.py`、`scripts/check_icon_fields.py`、`scripts/check_parser_anchor_coverage.py`、`scripts/debug_page.js`、`scripts/diagnose_overflow.js`、`scripts/extract_strings.py`、`scripts/icon_probe.js`、`scripts/inject_chart_a11y.py`、`scripts/inject_descriptions.py`、`scripts/optimize-html-size.py`、`scripts/perf_monitor.py`、`scripts/render_check.js`、`scripts/review_sweep.py`、`scripts/source_collate.py`、`scripts/sync_data_json.py`、`scripts/verify_chapters.py`、`scripts/verify_v2_pages.js`、`scripts/worktree_rehearse.py`

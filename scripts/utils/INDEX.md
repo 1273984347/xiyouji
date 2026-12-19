@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（7）
+## 文件（8）
 
 ### Python 脚本
 
@@ -19,6 +19,7 @@
 - `analyzer_base.py`
 - `css_public_layer.py`
 - `gate_common.py`
+- `html_inject.py`
 - `path_guard.py`
 - `text_loader.py`
 

@@ -25,6 +25,18 @@
 
 > **2026-11-22（W994 迁出 68 段·W875-W950 至 CHANGELOG-ARCHIVE-tier2.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1447（2026-12-09）：收官状态自动翻转（E-311① 落地·每批恒 1 笔）
+
+**本批要点**（W1447 收官状态自动翻转）：
+
+> **来源**：用户 2026-12-09 引用 W1445 诊断报告第 2 条——「#35 台账状态回填，已有 4 批同时滞后的实证，preflight 在报警，只差自动翻转」。
+> - **取证**：`batch_closeout._run_backfill_prev_hash_v2` 的 `_status_cell` 注释明写「**不自动翻状态列**（避免把真未完成的批次标成已收官）⇒ 仅打印 WARN 提示人工翻」（W1298 保守）。于是每批结构性地欠一笔：状态列与 hash 列都靠人手动补 ⇒ 单独一笔 chore ⇒ pre-push 闸门「本批已推多笔 ⇒ CI 轮数被放大」告警（W1445/W1446 连续两批实证）+ preflight 登记滞后噪声（E-311 原文：4 批同时滞后）。
+> - **根因**：不是「人不记事」，而是**翻转这一步没有机器落点**——它必须在 gate 绿之后、safe_commit 之前完成，而链上没有该位置；且 hash 自指不可知（提交内容含自身 hash）⇒ 状态与 hash 必须分开处置。
+> - **修法**（`scripts/batch_closeout.py`）：新增链尾步 `closestatus`（排在 `gate` 之后，`--skip-gate` 时自动跳过——**门禁未绿不得标已收官**）＋ 三个纯函数：`flip_ledger_status_text`（只动状态列·已收官幂等·hash/备注不碰）/ `clear_todos_active_text`（清 §一 条目块·保留 `> 条目形态` 说明段）/ `clear_handover_inflight_text`（在途归位·保留断点括号）。翻转件 `git add` 后跑一次 docs 面门禁复核，绿才放行；随后由本批 `safe_commit` 一并提交 ⇒ **每批恒 1 笔**。
+> - **hash 处置**：状态翻「**已收官**（hash 待下批反填）」，hash 列留 `—`——由下一批 `backfill` 步反填（v2 本就「排除本批」，正是为本步设计）。
+> - **改动分级**：收官链工具语义强化（非门禁豁免/基线新增），配纯函数单测 10 例。
+> - **文件**：scripts/batch_closeout.py、tests/unit/test_w1447_closestatus.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
 ### W1446（2026-12-09）：CSP 增量判据应动面语义提取（第 56 槽触发面收窄）
 
 **本批要点**（W1446 CSP 增量判据应动面语义提取）：

@@ -45,6 +45,25 @@ def read_baseline(path: Path) -> tuple[set[str], list[str]]:
     return keys, problems
 
 
+def load_baseline_for_gate(baseline_path: Path, report_only: bool, marker: str) -> tuple[set[str], int]:
+    """读取基线并按三档模式处理失败 → (baseline 集合, 退出码；0=可继续，1=门禁 fail-closed)。
+
+    W1511：收敛 check_chart_degrade / check_en_data_source / check_fallback_fidelity 三处
+    逐字重复的基线缺失处理段（NOTE 报告档降级 / FAIL 门禁档拒绝，输出文案逐字不变）。
+    """
+    baseline, problems = read_baseline(baseline_path)
+    if problems:
+        if report_only:
+            for p in problems:
+                print("NOTE " + p + "（报告档不判红）")
+            return set(), 0
+        for p in problems:
+            print("FAIL " + p)
+        print("%s 基线缺失/不可读·fail-closed·拒绝通过 ----" % marker)
+        return set(), 1
+    return baseline, 0
+
+
 def write_baseline(path: Path, keys, header_lines: list[str]) -> int:
     """写基线文件（违例键去重排序）。返回写入条数。"""
     uniq = sorted(set(keys))

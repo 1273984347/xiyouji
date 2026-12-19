@@ -10,10 +10,11 @@
 
 - （无）
 
-## 文件（3）
+## 文件（4）
 
 ### JavaScript / TypeScript
 
+- `paths-logger.test.mjs`
 - `prepare-content.test.mjs`
 - `server.test.mjs`
 - `updater-config.test.mjs`

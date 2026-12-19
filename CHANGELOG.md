@@ -1,3 +1,13 @@
+### W1511（2026-12-19）：存量去重与桌面单测小批
+
+> **来源**：用户 2026-12-19 令「按优先级顺序开工处理」——落地 2026-12-19 全仓体检报告 P2-1 定向去重与 P2-2 桌面纯函数单测。
+> - **inject 共享注入器（P2-1）**：新增 `scripts/utils/html_inject.py`（相对 src 计算 与 幂等跳过 与 head 或 body 回退 与 --check 只读 与 path_guard 写盘守卫 与 统计输出）；`inject_rum.py` 与 `inject_visit_log.py` 由 95 行（80 行重复）收敛为薄入口，CLI 行为与输出文案逐字不变；新增 `tests/unit/test_html_inject.py` 5 例回归锁。
+> - **freeze_gate 基线读取去重（P2-1）**：`scripts/lib/freeze_gate.py` 新增 `load_baseline_for_gate`，收敛 `check_chart_degrade.py` 与 `check_en_data_source.py` 与 `check_fallback_fidelity.py` 三处逐字重复的基线缺失处理段（报告档 NOTE 降级 与 门禁档 FAIL fail-closed，文案逐字不变）；三门禁 `--self-test` 分别 13/13 与 9/9 与 9/9 通过。
+> - **桌面端纯函数单测（P2-2）**：新增 `xiyouji-desktop/tests/paths-logger.test.mjs` 6 例覆盖 `paths.cjs`（开发与打包内容根、content-version 正常与数组/坏 JSON/缺失回落）与 `logger.cjs`（分级落盘与 Error 格式化、二次创建截断、getPath 抛错降级静默）；`node --test` 39/39 通过。
+> - **验证（全绿）**：`ruff check scripts tests mcp-server` All checks passed；新增与相关 pytest 9 例通过；三冻结门禁 self-test 全过；桌面 39 passed；`npx eslint .` 0 error；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1511·待提交）。
+> - **文件**：scripts/utils/html_inject.py、scripts/inject_rum.py、scripts/inject_visit_log.py、tests/unit/test_html_inject.py、scripts/lib/freeze_gate.py、scripts/check_chart_degrade.py、scripts/check_en_data_source.py、scripts/check_fallback_fidelity.py、xiyouji-desktop/tests/paths-logger.test.mjs、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1511_spec.json
+
 ### W1510（2026-12-19）：agent-web 权限桥单测 + useChat 行为测试 + 死代码清理
 
 > **来源**：用户 2026-12-19 令「按优先级顺序开工处理」——落地 2026-12-19 全仓体检报告 P1-3 与 P1-4（agent-web 测试与死代码清理）。
@@ -444,7 +454,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1510），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1511），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -834,19 +844,6 @@
 > - **resume 场景**：前几步没跑 ⇒ 无逐步快照 ⇒ fallback 到「**已跟踪**的脏件」（`git ls-files` 交集）；**未跟踪新文件不进**，与批准边界一致。
 > - **改动分级**：收官链工具语义强化（非门禁豁免/基线新增），配纯函数单测。
 > - **文件**：scripts/chain_sync.py、scripts/batch_closeout.py、tests/unit/test_w1448_chain_autoreg.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1447（2026-12-09）：收官状态自动翻转（E-311① 落地·每批恒 1 笔）
-
-**本批要点**（W1447 收官状态自动翻转）：
-
-> **来源**：用户 2026-12-09 引用 W1445 诊断报告第 2 条——「#35 台账状态回填，已有 4 批同时滞后的实证，preflight 在报警，只差自动翻转」。
-> - **取证**：`batch_closeout._run_backfill_prev_hash_v2` 的 `_status_cell` 注释明写「**不自动翻状态列**（避免把真未完成的批次标成已收官）⇒ 仅打印 WARN 提示人工翻」（W1298 保守）。于是每批结构性地欠一笔：状态列与 hash 列都靠人手动补 ⇒ 单独一笔 chore ⇒ pre-push 闸门「本批已推多笔 ⇒ CI 轮数被放大」告警（W1445/W1446 连续两批实证）+ preflight 登记滞后噪声（E-311 原文：4 批同时滞后）。
-> - **根因**：不是「人不记事」，而是**翻转这一步没有机器落点**——它必须在 gate 绿之后、safe_commit 之前完成，而链上没有该位置；且 hash 自指不可知（提交内容含自身 hash）⇒ 状态与 hash 必须分开处置。
-> - **修法**（`scripts/batch_closeout.py`）：新增链尾步 `closestatus`（排在 `gate` 之后，`--skip-gate` 时自动跳过——**门禁未绿不得标已收官**）＋ 三个纯函数：`flip_ledger_status_text`（只动状态列·已收官幂等·hash/备注不碰）/ `clear_todos_active_text`（清 §一 条目块·保留 `> 条目形态` 说明段）/ `clear_handover_inflight_text`（在途归位·保留断点括号）。翻转件 `git add` 后跑一次 docs 面门禁复核，绿才放行；随后由本批 `safe_commit` 一并提交 ⇒ **每批恒 1 笔**。
-> - **hash 处置**：状态翻「**已收官**（hash 待下批反填）」，hash 列留 `—`——由下一批 `backfill` 步反填（v2 本就「排除本批」，正是为本步设计）。
-> - **改动分级**：收官链工具语义强化（非门禁豁免/基线新增），配纯函数单测 10 例。
-> - **文件**：scripts/batch_closeout.py、tests/unit/test_w1447_closestatus.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

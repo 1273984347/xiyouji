@@ -318,3 +318,4 @@
 + W1508 Lv.4-2 协议字面对齐小批：四契约加可选 trace_id 并贯通 state 与 handoff 与脚本化 verifier，补 blocked 语义映射与 max_tokens 与 max_minutes 成本上限三档，单测新增 21 例，端到端实跑通过·无 workflow 结构改动）。
 + W1509 存量代码体检首批：ESLint 配置补齐忽略面与语言版本后全量 0 error，tests 3 条 ruff 存量清零并把 ruff 检查面扩到 tests 与 mcp-server·无 workflow 结构改动）。
 + W1510 agent-web 测试与死代码清理批：权限桥单测与注入式超时、useChat 行为测试、两个死错误类与未引用 PermissionDialog 组件删除·无 workflow 结构改动）。
++ W1511 存量去重与桌面单测小批：inject 脚本共享注入器、freeze_gate 基线加载去重、桌面 paths/logger 纯函数单测 6 例·无 workflow 结构改动）。

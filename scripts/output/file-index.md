@@ -1,3 +1,55 @@
+## W1511 存量去重与桌面单测小批（2026-12-19）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1511 | 链内产物自动登记（W1448） |
+| archive/docs/（6 件） | W1511 | 台账行归档（W1452 迁出） |
+| docs/（1 件） | W1511 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1511 | W1511 认领行与台账腾窗 |
+| docs/11-方案报告/（3 件） | W1511 | 链内产物自动登记（W1448） |
+| scripts/（7 件） | W1511 | 收敛为薄入口，复用 utils/html_inject.py，CLI 行为与输出 |
+| scripts/lib/（1 件） | W1511 | 新增 load_baseline_for_gate 收敛三处基线缺失处理段 |
+| scripts/output/（18 件） | W1511 | 本批 spec |
+| scripts/utils/（1 件） | W1511 | 新增 HTML 脚本标签注入公共实现（相对 src/幂等/head-body 回 |
+| site/（4 件） | W1511 | 链内产物自动登记（W1448） |
+| site/data/（3 件） | W1511 | 链内产物自动登记（W1448） |
+| tests/e2e/（1 件） | W1511 | 链内产物自动登记（W1448） |
+| tests/unit/（3 件） | W1511 | 新增 5 例回归锁（相对路径/head 与 body 注入/幂等/no-anch |
+| xiyouji-desktop/tests/（2 件） | W1511 | 新增 paths/logger 纯函数单测 6 例 |
+| TODOS.md | W1511 | 在途登记 W1511 + 进度更新 |
+| HANDOVER.md | W1511 | 当前在途 W1511 |
+| CHANGELOG.md | W1511 | 本批变更记录 |
+| pytest.ini | W1511 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1511 | 链内产物自动登记（W1448） |
+| README.md | W1511 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1511 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1511 | 链内产物自动登记（W1448） |## W1511 存量去重与桌面单测小批（2026-12-19）
+
+| 文件 | W | 说明 |
+|---|---|---|
+| .github/workflows/（1 件） | W1511 | 链内产物自动登记（W1448） |
+| archive/docs/（6 件） | W1511 | 台账行归档（W1452 迁出） |
+| docs/（1 件） | W1511 | 链内产物自动登记（W1448） |
+| docs/00-导读/（2 件） | W1511 | W1511 认领行与台账腾窗 |
+| docs/11-方案报告/（3 件） | W1511 | 链内产物自动登记（W1448） |
+| scripts/（7 件） | W1511 | 收敛为薄入口，复用 utils/html_inject.py，CLI 行为与输出 |
+| scripts/lib/（1 件） | W1511 | 新增 load_baseline_for_gate 收敛三处基线缺失处理段 |
+| scripts/output/（18 件） | W1511 | 本批 spec |
+| scripts/utils/（1 件） | W1511 | 新增 HTML 脚本标签注入公共实现（相对 src/幂等/head-body 回 |
+| site/（4 件） | W1511 | 链内产物自动登记（W1448） |
+| site/data/（3 件） | W1511 | 链内产物自动登记（W1448） |
+| tests/e2e/（1 件） | W1511 | 链内产物自动登记（W1448） |
+| tests/unit/（3 件） | W1511 | 新增 5 例回归锁（相对路径/head 与 body 注入/幂等/no-anch |
+| xiyouji-desktop/tests/（2 件） | W1511 | 新增 paths/logger 纯函数单测 6 例 |
+| TODOS.md | W1511 | 在途登记 W1511 + 进度更新 |
+| HANDOVER.md | W1511 | 当前在途 W1511 |
+| CHANGELOG.md | W1511 | 本批变更记录 |
+| pytest.ini | W1511 | 链内产物自动登记（W1448） |
+| CITATION.cff | W1511 | 链内产物自动登记（W1448） |
+| README.md | W1511 | 链内产物自动登记（W1448） |
+| AGENTS.md | W1511 | 链内产物自动登记（W1448） |
+| STRUCTURE.md | W1511 | 链内产物自动登记（W1448） |
+
 ## W1510 agent-web 权限桥单测 + useChat 行为测试 + 死代码清理（2026-12-19）
 
 | 文件 | W | 说明 |
@@ -1869,25 +1921,5 @@
 | TODOS.md | W1448 | 在途登记 |
 | HANDOVER.md | W1448 | 当前在途 |
 | CHANGELOG.md | W1448 | 本批变更记录 |
-
-## W1447 收官状态自动翻转（2026-12-09）
-
-| 文件 | W | 说明 |
-|---|---|---|
-| .github/workflows/（1 件） | W1447 | 级联/刷新产物再产 |
-| archive/docs/（5 件） | W1447 | 级联/刷新产物再产 |
-| docs/00-导读/（2 件） | W1447 | 认领行 W1447 + 收官链状态翻转 |
-| scripts/（1 件） | W1447 | 链尾 closestatus 步 + flip_ledger_status_te |
-| scripts/output/（12 件） | W1447 | 本批 spec |
-| site/（4 件） | W1447 | 页脚版本推进 |
-| site/data/（2 件） | W1447 | 页脚版本推进 |
-| tests/unit/（1 件） | W1447 | 三纯函数 10 例单测（幂等 / 只动状态列 / 说明段保留 / 顺序断言） |
-| TODOS.md | W1447 | 在途登记 → 收官链自动清空 |
-| HANDOVER.md | W1447 | 当前在途 → 收官链自动归位 |
-| CHANGELOG.md | W1447 | 本批变更记录 |
-| AGENTS.md | W1447 | 级联/刷新产物再产 |
-| CITATION.cff | W1447 | 级联/刷新产物再产 |
-| README.md | W1447 | 级联/刷新产物再产 |
-| STRUCTURE.md | W1447 | 级联/刷新产物再产 |
 
 > **维护契约**：本索引按 W 追加登记（每文件 1 行 + 一句摘要），历史段禁改；新增/变更文件必须先有 CHANGELOG 对应 W 段再登记（双索引铁律），禁止无 W 段单独登记。

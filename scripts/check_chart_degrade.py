@@ -198,17 +198,9 @@ def main() -> int:
         print(f"基线已写入 {baseline_path}（{n} 条）")
         return 0
 
-    baseline, problems = freeze_gate.read_baseline(baseline_path)
-    if problems:
-        if report_only:
-            for p in problems:
-                print("NOTE " + p + "（报告档不判红）")
-            baseline = set()
-        else:
-            for p in problems:
-                print("FAIL " + p)
-            print(f"{MARKER} 基线缺失/不可读·fail-closed·拒绝通过 ----")
-            return 1
+    baseline, baseline_rc = freeze_gate.load_baseline_for_gate(baseline_path, report_only, MARKER)
+    if baseline_rc:
+        return baseline_rc
 
     res = freeze_gate.evaluate(viol, baseline, strict=strict)
     for k in res["new_fail"][:20]:
