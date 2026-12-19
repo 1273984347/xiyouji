@@ -10,13 +10,14 @@
 
 - （无）
 
-## 文件（8）
+## 文件（9）
 
 ### Python 脚本
 
 - `api_diff.py`
 - `check_nested_comprehension.py`
 - `check_rewrite_integrity.py`
+- `file_scan.py`
 - `once_call.py`
 - `precommit_entry.py`
 

@@ -1,3 +1,15 @@
+### W1519（2026-12-20）：脚本去重第二批：共享骨架与工具函数收敛
+
+> **来源**：用户 2026-12-19 选择「四个都做」——本批落地第四项「scripts 去重第二批」，清偿存量体检报告 P2-1 余项：三份门禁 CLI 骨架与四对重复工具函数。
+> - **CLI 骨架统一**：`check_csp_drift.py`、`check_css_var_selfref.py`、`check_powershell_parse.py` 删除各自 argparse + 分支 main，改走 `gate_common.cli_main`（`--report` 经 `sys.argv` 探测保留原语义）；七份相关脚本 `--self-test` 修改前后输出逐字一致。
+> - **gate_common 共享工具**：新增 `find_repo_root`（向上找 pytest.ini/.git）、`ledger_text_for_preflight`（台账正本加归档读取）、`CONTENT_DIRS` 与 `iter_content_files`（docs/01-06 内容 md 枚举）；`__all__` 同步登记。
+> - **调用方收敛**：`mutation_lab.py`、`risk_precheck.py`、`gen_entry_map.py`、`build_entry_map.py` 四处 `_find_root` 改调 `find_repo_root`；`check_audit_trigger.py` 与 `check_backlog_review.py` 的 `ledger_text_for_preflight`、`check_frontmatter.py` 与 `check_glossary.py` 的 `iter_content_files` 保留薄包装、逻辑委托共享实现。
+> - **guardrails 文件扫描**：新增 `scripts/guardrails/file_scan.py`（SKIP_DIRS 与 iter_py_files）；`check_nested_comprehension.py` 与 `once_call.py` 保留同名薄包装，行为与输出不变。
+> - **变异规格跟槽（W1519 连带）**：`mutation-specs.json` 的 MUT-009 原改 gates.md 第 84 条编号形态；W1518 补第 85 槽后 84 不再是顶槽，改坏它不改变 max（变异 MUT-009 转绿失守）⇒ 目标改顶槽 85 并同步 `gates.md` 变异表。
+> - **验证（全绿）**：`ruff check` 与 `check_changed.ps1` 全过；七份脚本 `--self-test` 修改前后逐字一致；新增 `tests/unit/test_w1519_script_dedup.py` 五例与既有专项单测 70 例通过；根级脚本导入冒烟 240 通过；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1519·待提交）。
+> - **文件**：scripts/utils/gate_common.py、scripts/check_csp_drift.py、scripts/check_css_var_selfref.py、scripts/check_powershell_parse.py、scripts/mutation_lab.py、scripts/risk_precheck.py、scripts/gen_entry_map.py、scripts/build_entry_map.py、scripts/guardrails/file_scan.py、scripts/guardrails/check_nested_comprehension.py、scripts/guardrails/once_call.py、scripts/check_audit_trigger.py、scripts/check_backlog_review.py、scripts/check_frontmatter.py、scripts/check_glossary.py、tests/unit/test_w1519_script_dedup.py、TODOS.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md、scripts/output/_w1519_spec.json、scripts/output/mutation-specs.json、docs/agent/gates.md、archive/docs/ARCHIVE-MANIFEST.md、scripts/output/archive-manifest.json
+
 ### W1518（2026-12-20）：归档健康清理 + 人物出场双源判据
 
 > **来源**：用户 2026-12-19 选择「四个都做」——本批落地归档健康清理与双源补判据两项：探针实测 CHANGELOG-ARCHIVE 破 1MB 线且 archive README 缺三个段目录组行；双源扫描候选四对中 character_appearance 一对尚无校验器覆盖。
@@ -527,7 +539,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1518），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1519），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -810,19 +822,6 @@
 > - **#34 回基线纪律**：E-233「门禁红 ≠ 本批引入 ⇒ 先回基线重跑再归因」必须在项目载体（坑表或方法论）里 grep 得到——只存 AI 记忆不算落地（16-⑥）。
 > - **改动分级**：#37 为缺陷根修（改动集判据的覆盖面）；其余六条为存量守卫。
 > - **文件**：scripts/guardrails/check_changed.sh、tests/unit/test_w1456_process_guards3.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1455（2026-12-11）：流程协作面（二）：取号口径根修 + 占号位置 + 级联幂等 + 钩子生效
-
-**本批要点**（W1455 流程协作面（二）：#28/#29/#30/#36）：
-
-> **来源**：用户 2026-12-11 指令「推荐下一批做 #28/#29/#30/#36 四条」。
-> - **#28 取号口径（实测查出病根仍在）**：`scripts/reserve_w.py` 的 `W_RE` 是全文 `W(\d{3,4})` ⇒ 台账行**描述里**预写的未来批号（如「下一批 = W9999」）会被计入最大号 ⇒ 取号跳过被提到的号（E-83·W1086 实证）。实测：`"| W1454 | 描述里写了下一批 = W9999 |"` 全文匹配得 `['1454','9999']`。**根修**：改为只认**表格行首** `^\|\s*W(\d{3,4})\s*\|`（`re.M`）；实测新口径只取 `['1454']`，真实台账 `ledger_max()` 仍为 1454（未被污染）。
-> - **#29 占号位置**：① 预约表基准路径 `ROOT` 必须等于 `git rev-parse --show-toplevel`（占号落到仓外会与他人不可见）；② 跨克隆共享面（W1121）必须存在——只写本仓 `tmpe/` 时隔离 clone 各占各的号 ⇒ 撞号（E-128·W1110 实证）。
-> - **#30 级联幂等**：`batch_cascade` 对已落段必须幂等。实测发现其守卫**确实在起作用**——对已落段的 W1454 spec 干跑时拒绝重复插入（「CHANGELOG 已存在 W1454 段但内容与 spec 不一致 ⇒ 拒绝重复插入（防同号双段·不静默留 stale）」）。判据取「不出现『段号应为』这类错误推断」+ 「幂等退出或显式拒绝」二者之一（E-140·W1113 实证）。
-> - **#36 钩子生效性**：`core.hooksPath` 是**仓库本地配置**，每个克隆须一次性 `git config core.hooksPath .githooks`，否则 `pre-commit`/`pre-push` 双闸门不生效、机器约束退化为纪律（E-312·W1288 实证）。判据：未配置 ⇒ `skip`（环境前提而非仓库缺陷，避免 CI 永红）；已配置 ⇒ 必须指向 `.githooks` 且两个钩子文件在位。
-> - **改动分级**：#28 为缺陷根修（取号工具·影响号分配正确性）；其余三条为存量守卫/机制生效性判据。
-> - **文件**：scripts/reserve_w.py、tests/unit/test_w1455_mechanism_guards.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

@@ -147,7 +147,7 @@
 
 > **📖 阅读契约（W707）**：普通读者通读「普通读者专区」；Agent/开发者只读「开发者/维护者专区」与「AI 生成说明」。先读「是什么/为什么」（下一行），再按路径深入。
 >
-> **当前批次 W1518（2026-12-20）**：归档健康清理与人物出场双源判据：CHANGELOG-ARCHIVE 二级分卷回落 1MB 线内 + archive README 段目录组行补齐 + 新增第 85 槽 check_character_appearance_sync 与单测·A1-A6<!--doc-sync:exempt--><!--doc-sync:exempt-->
+> **当前批次 W1519（2026-12-20）**：脚本去重第二批：三份 CLI 骨架接入 cli_main，仓库根查找、台账读取、内容文件枚举与 guardrails 文件扫描收敛到共享实现·A1-A6<!--doc-sync:exempt--><!--doc-sync:exempt-->
 >
 > **版本号说明（W711 方案 D 起）**：本项目的批次编号为 **W###**（单调递增·永不复用·唯一对账键），`v2.3` 为内容阶段标签（定性·无 patch 位·不适用 SemVer）；W710 及更早的历史版本号 `vX.Y.Z` 保留原文。判断「这批改了什么」看 [CHANGELOG.md](CHANGELOG.md) 顶段。
 >

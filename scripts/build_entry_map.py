@@ -21,22 +21,10 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from utils.gate_common import find_repo_root  # noqa: E402
 
-def _find_root(start: str) -> str:
-    """向上找仓库根（pytest.ini 或 .git）。禁用固定层数：本脚本既可能在
-    .workbuddy/pending/checks/（3 层）运行，也可能在 scripts/（1 层）运行，  # brand-ban 历史留痕（W1386 豁免登记）
-    写死层数会在落地后把 ROOT 指到盘根（W1373 实测：入口数 0，扫描路径成了盘根下的 .github）。"""
-    cur = os.path.abspath(start)
-    while True:
-        if os.path.exists(os.path.join(cur, "pytest.ini")) or os.path.isdir(os.path.join(cur, ".git")):
-            return cur
-        parent = os.path.dirname(cur)
-        if parent == cur:
-            return os.path.abspath(start)
-        cur = parent
-
-
-ROOT = _find_root(os.path.dirname(os.path.abspath(__file__)))
+ROOT = find_repo_root(os.path.dirname(os.path.abspath(__file__)))
 CALL_RE = re.compile(r"(?:python3?|py -3(?:\.\d+)?|node)\s+[\"']?(scripts/[\w./-]+\.(?:py|js))")
 # 弱引用：任意位置出现 scripts/xxx.py（变量拼接、npm script、python -m 之外的间接形态）。
 # 单独标记 strength=weak，供消费方按需过滤——它的价值是把覆盖率从 30/102 抬到可用区间，

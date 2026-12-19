@@ -17,16 +17,11 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from utils.gate_common import iter_content_files as _iter_content_files_shared  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASELINE = os.path.join(ROOT, "scripts", "output", "frontmatter-baseline.txt")
-CONTENT_DIRS = [
-    "01-全书逐回解读",
-    "02-人物深度分析",
-    "03-主题与情节专题",
-    "04-文化与历史背景",
-    "05-诗词歌赋",
-    "06-个人随笔",
-]
 STATES = {"未核验", "引文已核验", "专家已核验"}
 
 
@@ -90,13 +85,7 @@ def load_baseline():
 
 
 def iter_content_files():
-    for d in CONTENT_DIRS:
-        dp = os.path.join(ROOT, "docs", d)
-        if not os.path.isdir(dp):
-            continue
-        for fn in sorted(os.listdir(dp)):
-            if fn.endswith(".md") and fn != "README.md":
-                yield os.path.join("docs", d, fn).replace("\\", "/")
+    return _iter_content_files_shared(ROOT)
 
 
 def main():

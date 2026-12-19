@@ -44,6 +44,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_entry_map  # noqa: E402  （同目录，复用其扫描口径）
+from utils.gate_common import find_repo_root  # noqa: E402
 
 MD_PATH = os.path.join("scripts", "ENTRY-MAP.md")
 JSON_PATH = os.path.join("scripts", "output", "entry-map.json")
@@ -97,19 +98,7 @@ CAT_MEANING = {
 }
 
 
-def _find_root(start: str) -> str:
-    """向上找仓库根（pytest.ini 或 .git）。禁用固定层数（同族缺陷见 build_entry_map）。"""
-    cur = os.path.abspath(start)
-    while True:
-        if os.path.exists(os.path.join(cur, "pytest.ini")) or os.path.isdir(os.path.join(cur, ".git")):
-            return cur
-        parent = os.path.dirname(cur)
-        if parent == cur:
-            return os.path.abspath(start)
-        cur = parent
-
-
-ROOT = _find_root(os.path.dirname(os.path.abspath(__file__)))
+ROOT = find_repo_root(os.path.dirname(os.path.abspath(__file__)))
 
 
 def gate_scripts(root: str) -> dict:

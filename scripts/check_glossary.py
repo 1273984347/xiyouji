@@ -19,6 +19,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from utils.gate_common import iter_content_files as _iter_content_files_shared  # noqa: E402
+
 ROOT = os.path.realpath(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GLOSSARY_MD = os.path.join(ROOT, "docs", "00-导读", "术语表.md")
 GLOSSARY_JSON = os.path.join(ROOT, "dataset", "glossary.json")
@@ -32,10 +35,6 @@ def _guarded_write_open(path, *args, **kwargs):
         raise SystemExit("path escapes project root: %s" % path)
     return open(_real, *args, **kwargs)
 VARIANT_GROUP = "一、人物称谓"
-CONTENT_DIRS = [
-    "01-全书逐回解读", "02-人物深度分析", "03-主题与情节专题",
-    "04-文化与历史背景", "05-诗词歌赋", "06-个人随笔",
-]
 
 
 def parse_md(path=None):
@@ -150,13 +149,7 @@ def scan_doc(text, vmap, compounds):
 
 
 def iter_content_files():
-    for d in CONTENT_DIRS:
-        dp = os.path.join(ROOT, "docs", d)
-        if not os.path.isdir(dp):
-            continue
-        for fn in sorted(os.listdir(dp)):
-            if fn.endswith(".md") and fn != "README.md":
-                yield os.path.join("docs", d, fn).replace("\\", "/")
+    return _iter_content_files_shared(ROOT)
 
 
 def all_violations(md):

@@ -31,17 +31,9 @@ import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
 
-SKIP_DIRS = {
-    ".git",
-    "__pycache__",
-    "node_modules",
-    "archive",
-    "tmpe",
-    ".mypy_cache",
-    ".ruff_cache",
-    ".pytest_cache",
-    "dist",
-}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from file_scan import iter_py_files as _iter_py_files_shared  # noqa: E402
+
 # 静态统计必然失真的装饰器：由框架/注解机制代调，不按普通函数计。
 SKIP_DECORATORS = {"property", "cached_property", "fixture", "route", "get", "post", "put", "delete", "patch", "task"}
 
@@ -51,16 +43,7 @@ def repo_root() -> Path:
 
 
 def iter_py_files(targets: list[str]) -> list[Path]:
-    files: list[Path] = []
-    for raw in targets:
-        p = Path(raw)
-        if p.is_file() and p.suffix == ".py":
-            files.append(p.resolve())
-        elif p.is_dir():
-            for f in p.rglob("*.py"):
-                if not any(part in SKIP_DIRS for part in f.parts):
-                    files.append(f.resolve())
-    return sorted(set(files))
+    return _iter_py_files_shared(targets)
 
 
 def default_targets(root: Path) -> list[str]:

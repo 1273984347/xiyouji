@@ -339,7 +339,7 @@ cd ../xiyouji && py -3 scripts/mutation_lab.py --apply --worktree ../xiyouji-mut
 | MUT-006 | 腐蚀插件 | 还原 `""X""` 双引号翻倍 | 红·`硬错误` |
 | MUT-007 | 40 chapter双源 | 内嵌 `total_chapters` 100→99 | 红·`漂移 1 项` |
 | MUT-008 | 46 搜索索引 | 篡改索引条目标题 | 红·`条目数 期望` |
-| MUT-009 | 41 AGENTS分层 | 破坏 gates.md 第 84 条编号形态 | 红·`1 FAIL` |
+| MUT-009 | 41 AGENTS分层 | 破坏 gates.md 第 85 条编号形态 | 红·`1 FAIL` |
 | MUT-010 | 36 孤立选择器 | 注入残缀行 + 下行 `{` | 红·`违例 1 处` |
 | MUT-011 | 34（负对照） | 插入无关 CSS 注释 | **绿** |
 | MUT-012 | 54（负对照） | 新增合法条目（全新 E-401） | **绿** |

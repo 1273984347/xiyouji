@@ -37,10 +37,12 @@ W1108 批把 chart-design 两页 INLINED 副本 `:root` 里的图表令牌定义
 
 from __future__ import annotations
 
-import argparse
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from utils.gate_common import cli_main  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -185,14 +187,7 @@ def _self_test():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="CSS 变量自引用判据（W1110）")
-    ap.add_argument("--gate", action="store_true", help="门禁态（默认行为）")
-    ap.add_argument("--report", action="store_true", help="只报告不判红")
-    ap.add_argument("--self-test", action="store_true", help="注入式负样本自测")
-    args = ap.parse_args()
-    if args.self_test:
-        return _self_test()
-    return run_check(report_only=args.report)
+    return cli_main(lambda: run_check(report_only="--report" in sys.argv), _self_test)
 
 
 if __name__ == "__main__":

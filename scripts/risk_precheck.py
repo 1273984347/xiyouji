@@ -22,21 +22,10 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from utils.gate_common import find_repo_root  # noqa: E402
 
-def _find_root(start: str) -> str:
-    """向上找仓库根（pytest.ini 或 .git）。固定层数在不同落地位置会指错——
-    备件包内是 3 层（checks→pending→.workbuddy→root），落地到 scripts/ 是 1 层。"""  # brand-ban 历史留痕（W1386 豁免登记）
-    cur = os.path.abspath(start)
-    while True:
-        if os.path.exists(os.path.join(cur, "pytest.ini")) or os.path.isdir(os.path.join(cur, ".git")):
-            return cur
-        parent = os.path.dirname(cur)
-        if parent == cur:
-            return os.path.abspath(start)
-        cur = parent
-
-
-ROOT = _find_root(os.path.dirname(os.path.abspath(__file__)))
+ROOT = find_repo_root(os.path.dirname(os.path.abspath(__file__)))
 
 # 规则表：(编号, 级别, 判定正则, 疑似槽位, 一句话理由 + 建议先跑的命令)
 RULES = [

@@ -1,7 +1,7 @@
 {
  "families": {
   "changelog": {
-   "covered": 1064,
+   "covered": 1065,
    "duplicates": {},
    "volumes": [
     {
@@ -61,19 +61,19 @@
      "w_min": 277
     },
     {
-     "bytes": 923729,
+     "bytes": 926008,
      "file": "CHANGELOG-ARCHIVE.md",
      "frozen": false,
-     "segs": 295,
-     "w_max": 1454,
+     "segs": 296,
+     "w_max": 1455,
      "w_min": 1152
     }
    ],
-   "w_max": 1454,
+   "w_max": 1455,
    "w_min": 277
   },
   "file-index": {
-   "covered": 1021,
+   "covered": 1022,
    "duplicates": {},
    "volumes": [
     {
@@ -101,15 +101,15 @@
      "w_min": 980
     },
     {
-     "bytes": 737855,
+     "bytes": 738415,
      "file": "file-index-ARCHIVE.md",
      "frozen": false,
-     "segs": 277,
-     "w_max": 1454,
+     "segs": 278,
+     "w_max": 1455,
      "w_min": 1170
     }
    ],
-   "w_max": 1454,
+   "w_max": 1455,
    "w_min": 335
   }
  },
@@ -119,7 +119,7 @@
  ],
  "others": [
   {
-   "bytes": 381342,
+   "bytes": 381656,
    "file": "AGENTS-ARCHIVE.md"
   },
   {

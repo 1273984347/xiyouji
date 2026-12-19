@@ -1,0 +1,21 @@
+{
+  "batch": "W1519",
+  "steps": {
+    "refresh": [],
+    "stats": [],
+    "versions": [],
+    "refreshartifacts": [],
+    "index": [],
+    "entrymap": [],
+    "docnums": [],
+    "regsurface": [],
+    "mutation": [],
+    "csp": [],
+    "cspcheck": [],
+    "sync": [],
+    "gate": [
+      "scripts/output/_vermilion_solid_cache.json",
+      "site/rss.xml"
+    ]
+  }
+}

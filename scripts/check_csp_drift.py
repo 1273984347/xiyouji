@@ -37,7 +37,6 @@
 
 from __future__ import annotations
 
-import argparse
 import base64
 import glob
 import hashlib
@@ -46,6 +45,9 @@ import os
 import re
 import subprocess
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from utils.gate_common import cli_main  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -428,14 +430,7 @@ def _self_test():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="内联脚本 CSP 零漂移增量判据（第 56 槽）")
-    ap.add_argument("--gate", action="store_true", help="门禁态（默认行为）")
-    ap.add_argument("--report", action="store_true", help="只报告不判红")
-    ap.add_argument("--self-test", action="store_true", help="注入式负样本自测")
-    args = ap.parse_args()
-    if args.self_test:
-        return _self_test()
-    return run_check(report_only=args.report)
+    return cli_main(lambda: run_check(report_only="--report" in sys.argv), _self_test)
 
 
 if __name__ == "__main__":

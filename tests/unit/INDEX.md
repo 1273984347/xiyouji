@@ -10,7 +10,7 @@
 
 - （无）
 
-## 文件（213）
+## 文件（214）
 
 ### Python 脚本
 
@@ -227,6 +227,7 @@
 - `test_w1469_forensics_traps.py`
 - `test_w1472_deploy_smoke.py`
 - `test_w1474_rebuild_segment_boundary.py`
+- `test_w1519_script_dedup.py`
 
 ---
 

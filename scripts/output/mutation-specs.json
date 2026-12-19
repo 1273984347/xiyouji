@@ -165,13 +165,13 @@
         {
           "target": "docs/agent/gates.md",
           "type": "replace_text",
-          "find": "84. **归档覆盖（T5/T6）**",
-          "replace": "84x **归档覆盖（T5/T6）**"
+          "find": "85. **人物出场双源同步**",
+          "replace": "85x **人物出场双源同步**"
         }
       ],
       "expect": "FAIL",
       "expect_marker": "1 FAIL",
-      "note": "破坏 gates.md 的编号条目形态（第 84 条不再被识别）⇒ 两方编号对账失配。风险：门禁清单与实现悄悄脱钩。"
+      "note": "破坏 gates.md 顶槽编号形态（第 85 条不再被识别）⇒ 两方编号对账失配。风险：门禁清单与实现悄悄脱钩。"
     },
     {
       "id": "MUT-010",

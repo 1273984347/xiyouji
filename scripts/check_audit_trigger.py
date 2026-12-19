@@ -52,6 +52,9 @@ from utils.gate_common import (  # noqa: E402
     ROOT,
     parse_ledger,
 )
+from utils.gate_common import (
+    ledger_text_for_preflight as _ledger_text_shared,
+)
 
 THRESHOLD = 20
 TOKEN = "对抗审查已派发"     # 事件 token（派发会话登记时写入认领行任意格）
@@ -461,12 +464,7 @@ def build_prompt_from_repo():
 
 def ledger_text_for_preflight():
     """W1164：hard_triggered 的取数面（正本+归档·与 notice_lines 同源）。归档缺失不阻断。"""
-    text = open(os.path.join(ROOT, LEDGER_REL), encoding="utf-8", newline="").read()
-    try:
-        archived = open(os.path.join(ROOT, ARCHIVE_LEDGER_REL), encoding="utf-8", newline="").read()
-    except OSError:
-        archived = ""
-    return text, archived
+    return _ledger_text_shared()
 
 
 def _w_label(w):

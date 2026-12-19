@@ -112,6 +112,52 @@ ARCHIVE_LEDGER_REL = os.path.join("archive", "docs", "W批次编号对账表-ARC
 #: 消费方：chain_sync（越界脏件面）、ci_sim（主工作树干净判据）、tracked_files（磁盘降级扫描）。
 HOST_DOT_DIRS_KEEP = {".github", ".githooks"}
 
+#: docs/ 内容六板块（元信息块与术语一致性两门禁共用的扫描面·W1519 下沉）
+CONTENT_DIRS = [
+    "01-全书逐回解读",
+    "02-人物深度分析",
+    "03-主题与情节专题",
+    "04-文化与历史背景",
+    "05-诗词歌赋",
+    "06-个人随笔",
+]
+
+
+def find_repo_root(start):
+    """向上找仓库根（pytest.ini 或 .git）；找不到则回退 start 的绝对路径（W1519 下沉）。"""
+    cur = os.path.abspath(start)
+    while True:
+        if os.path.exists(os.path.join(cur, "pytest.ini")) or os.path.isdir(os.path.join(cur, ".git")):
+            return cur
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            return os.path.abspath(start)
+        cur = parent
+
+
+def ledger_text_for_preflight():
+    """台账正本 + 归档文本（W1164 取数面·归档缺失不阻断；W1519 下沉去重）。"""
+    with open(os.path.join(ROOT, LEDGER_REL), encoding="utf-8", newline="") as fh:
+        text = fh.read()
+    try:
+        with open(os.path.join(ROOT, ARCHIVE_LEDGER_REL), encoding="utf-8", newline="") as fh:
+            archived = fh.read()
+    except OSError:
+        archived = ""
+    return text, archived
+
+
+def iter_content_files(root=None):
+    """docs/01-06 内容 md 清单（排除 README.md·仓库相对 posix 路径·W1519 下沉）。"""
+    base = root or ROOT
+    for d in CONTENT_DIRS:
+        dp = os.path.join(base, "docs", d)
+        if not os.path.isdir(dp):
+            continue
+        for fn in sorted(os.listdir(dp)):
+            if fn.endswith(".md") and fn != "README.md":
+                yield os.path.join("docs", d, fn).replace("\\", "/")
+
 
 def is_host_state_path(path):
     """该相对路径是否落在「宿主/工具运行态」的顶层点号目录内（W1408·单一事实源）。
@@ -559,6 +605,7 @@ def cli_main(run_check: Callable[[], int], run_self_test: Callable[[], int]) -> 
 __all__ = [
     "HOST_DOT_DIRS_KEEP",
     "ARCHIVE_LEDGER_REL",
+    "CONTENT_DIRS",
     "INLINED_STYLE_RE",
     "LEDGER_REL",
     "LEDGER_WINDOW",
@@ -572,10 +619,13 @@ __all__ = [
     "SelfTestTally",
     "check_footnote_shape",
     "cli_main",
+    "find_repo_root",
     "footnote_tail_shape_ok",
     "is_host_state_path",
+    "iter_content_files",
     "iter_private_style_blocks",
     "iter_style_blocks",
+    "ledger_text_for_preflight",
     "parse_ledger",
     "read_text",
     "read_text_strict",
