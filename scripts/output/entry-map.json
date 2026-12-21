@@ -3716,6 +3716,7 @@
     "preflight_check.py"
    ],
    "docs": [
+    "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/文档规范.md",
     "docs/10-方法论沉淀/批次交付流水线.md",
     "docs/agent/pitfalls-topics/flow-collab.md"
@@ -4126,6 +4127,7 @@
    ],
    "weak_refs": [],
    "docs": [
+    "docs/00-导读/W批次编号对账表.md",
     "docs/10-方法论沉淀/批次交付流水线.md"
    ]
   },

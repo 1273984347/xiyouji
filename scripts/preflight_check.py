@@ -661,9 +661,8 @@ def _step_hash_unfilled(ledger, committed, self_num):
     hits = find_hash_unfilled(ledger.get("rows", []), committed, self_num)
     for hr in hits:
         _hn, _hfirst = committed.get(hr["w"], [0, ""])
-        print(f"WARN  hash 空缺 W{hr['w']}：台账已收官但 hash 列空缺 · git 已有该 W 提交"
-              f"（{_hn} 笔·首笔 {_hfirst}）⇒ 请按收官流程回填"
-              "（ledger_backfill.py --from-git 可脚本反填·告警不拒绝·不计入退出码）")
+        print(f"NOTE  hash 待反填 W{hr['w']}：git 已有该 W 提交（{_hn} 笔·首笔 {_hfirst}）"
+              "⇒ 下一批收官链 backfill 步自动反填（W1523 起不物理回填·人工核验用 ledger_backfill.py --from-git）")
 
 
 def _step_cascade_lock():

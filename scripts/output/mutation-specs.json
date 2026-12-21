@@ -354,14 +354,14 @@
       "mutations": [
         {
           "type": "replace_text",
-          "target": "docs/agent/gates.md",
-          "find": "（X-3 · W1376 建",
-          "replace": "（X-3 · mut · W1376 建"
+          "target": "HANDOVER.md",
+          "find": "**当前在途 = ",
+          "replace": "**当前在途 = mut "
         }
       ],
       "expect": "PASS",
       "expect_marker": "",
-      "note": "**负对照**：暂存一个**在 spec 内**的文件（gates.md），提交范围门禁必须保持绿。防判据把任何暂存都当「代提」。"
+      "note": "**负对照**：暂存一个**在 spec 内**的文件（HANDOVER.md·core-2 每批必改必在 rows），提交范围门禁必须保持绿。防判据把任何暂存都当「代提」。W1523 起靶文件改 HANDOVER.md——原 gates.md 靶在 autodraft 小批（rows 仅手工件）时不在 spec 内，green 控误红。"
     },
     {
       "id": "MUT-024",

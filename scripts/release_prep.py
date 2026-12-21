@@ -21,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY_FILES = [
@@ -261,12 +262,74 @@ def init_spec(batch, title, out_path):
     return 0
 
 
+def autodraft_rows(batch: str, out_path: str) -> int:
+    """W1523：spec.file_index_rows 从 git 工作树实况自动生成（手工登记税归零）。
+
+    病根：file_index_rows 此前全手工逐件登记——W1520/W1521 两批各登记 283/47 件删除侧，
+    是治理批最大手工税；漏登则第 51 槽（暂存集 ⊆ rows）与 pycompile 迭代红。
+    口径：`git status --porcelain` 的 M/D/R/untracked 全集（不含 tmpe/ 等 ignored），
+    每件一行 `| 路径 | W#### | autodraft：<状态> |`；已有手工行按路径保留其注记
+    （手工注记优先，autodraft 只补缺）。**链内后产生的新产物仍由 sync 步补登记**
+    （本命令是开工/施工期快照，不替代链内机制）。
+    """
+    import subprocess
+
+    root = Path(__file__).resolve().parent.parent
+    spec_file = Path(out_path) if out_path else root / "scripts" / "output" / f"_{batch.lower()}_spec.json"
+    if not spec_file.is_file():
+        print(f"FAIL  spec 不存在：{spec_file}（先 --init）")
+        return 1
+    proc = subprocess.run(
+        ["git", "-c", "core.quotepath=false", "status", "--porcelain"],
+        cwd=root, capture_output=True, text=True, encoding="utf-8", check=False)
+    if proc.returncode != 0:
+        print(f"FAIL  git status 失败：{proc.stderr[:160]}")
+        return 1
+    status_map = {}
+    for ln in proc.stdout.splitlines():
+        if len(ln) < 4:
+            continue
+        st, path = ln[:2], ln[3:].strip().strip('"')
+        if path.endswith("/"):
+            continue
+        status_map.setdefault(path, st)
+    with open(spec_file, encoding="utf-8") as fh:
+        spec = json.load(fh)
+    rows = spec.get("file_index_rows") or []
+    have = set()
+    note_by_path = {}
+    for r in rows:
+        m = re.match(r"\|\s*([^|]+?)\s*\|", str(r))
+        if m:
+            have.add(m.group(1).strip())
+            note_by_path[m.group(1).strip()] = str(r)
+    _w = batch.lstrip("Ww")
+    added = 0
+    for path in sorted(status_map):
+        if path in have:
+            continue
+        st = status_map[path]
+        verb = {"D": "autodraft：删除侧", "A": "autodraft：新增", "M": "autodraft：修改",
+                "R": "autodraft：改名", "??": "autodraft：新增"}.get(st.strip() or "M", "autodraft：%s" % st)
+        rows.append("| %s | W%s | %s |" % (path, _w, verb))
+        have.add(path)
+        added += 1
+    # 手工行注记回填：autodraft 行若已有手工行注记（同路径）则合并——此处手工行已在 have 中跳过
+    spec["file_index_rows"] = rows
+    with open(spec_file, "w", encoding="utf-8", newline="") as fh:
+        json.dump(spec, fh, ensure_ascii=False, indent=2)
+    print(f"OK    autodraft 补登记 {added} 件（工作树实况 {len(status_map)} 件·已有手工行 {len(rows) - added} 行保留）")
+    print("      逐件注记可再手工润色；链内后产生的新产物仍由 sync 步补登记")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description="批次发布预检（S-31）")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--check-spec", metavar="FILE", help="spec JSON 全量四检（含 PRE-25 计数对账·配 --pytest-count）")
     g.add_argument("--check-message", metavar="FILE", help="消息/文本 W### 形态登记核验")
     g.add_argument("--init", metavar="BATCH", help="生成 spec 模板（配合 --title/--out）")
+    g.add_argument("--autodraft-rows", metavar="BATCH", help="W1523：按 git 工作树实况补登记 file_index_rows（配合 --out）")
     ap.add_argument("--title", help="--init 用批次标题")
     ap.add_argument("--out", help="--init 输出路径")
     ap.add_argument("--pytest-count", type=int, default=None,
@@ -276,6 +339,11 @@ def main():
         return check_spec(args.check_spec, args.pytest_count)
     if args.check_message:
         return check_message(args.check_message)
+    if args.autodraft_rows:
+        if not args.out:
+            print("FAIL  --autodraft-rows 需同时给 --out（spec 路径）")
+            return 2
+        return autodraft_rows(args.autodraft_rows, args.out)
     if not args.title or not args.out:
         print("FAIL  --init 需同时给 --title 与 --out")
         return 2
