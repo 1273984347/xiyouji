@@ -21,5 +21,28 @@
     "cspcheck": [],
     "sync": [],
     "gate": []
+  },
+  "step_seconds": {
+    "cascade": 0.0,
+    "archive": 0.0,
+    "rebuild": 0.0,
+    "precheck": 0.0,
+    "selfref": 0.0,
+    "add": 0.0,
+    "pycompile": 0.0,
+    "backfill": 0.2,
+    "stats": 0.0,
+    "versions": 0.0,
+    "refreshartifacts": 0.0,
+    "index": 0.0,
+    "entrymap": 0.0,
+    "docnums": 0.0,
+    "regsurface": 0.0,
+    "mutation": 0.0,
+    "csp": 0.0,
+    "cspcheck": 0.0,
+    "sync": 0.0,
+    "gate": 0.0,
+    "closestatus": 0.0
   }
 }
