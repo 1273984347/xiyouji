@@ -153,7 +153,7 @@ mem-wrap-up Step 4a 协议升级要求文档同步后 Grep spot-check 验证新�
 ### 双索引
 
 - 正向时间线：[../../CHANGELOG.md](../../CHANGELOG.md)（现役窗口随腾窗滚动，以版段首为准）——W086 v2.0.59 文档同步 6 文件落地后 Grep spot-check 验证记录见 [archive/docs/CHANGELOG-ARCHIVE-tier2.md](../../archive/docs/CHANGELOG-ARCHIVE-tier2.md)
-- 反向文件索引：[../../scripts/output/file-index.md](../../scripts/output/file-index.md)（现役窗口随腾窗滚动，以段首为准；更早段见 [archive/docs/file-index-ARCHIVE.md](../../archive/docs/file-index-ARCHIVE.md)）
+- 反向文件索引：../../scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（现役窗口随腾窗滚动，以段首为准；更早段见 [archive/docs/file-index-ARCHIVE.md](../../archive/docs/file-index-ARCHIVE.md)）
 - W235 反向索引：W235-S1 方法论沉淀·时点篇序（历史值；现势以目录 README 为准）
 
 ---

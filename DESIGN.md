@@ -929,5 +929,5 @@ if (!data || data.length === 0) {
 - [site/dashboard.html](site/dashboard.html) — Name That UI 组件落地实例
 - [site/data/cross-time-danmaku.html](site/data/cross-time-danmaku.html) — v0.9.1 创意升级（星图/弹幕/地图）
 - [CHANGELOG.md](CHANGELOG.md) — W010 / W010.1 变更记录
-- [scripts/output/file-index.md](scripts/output/file-index.md) — 反向索引
+- scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log） — 反向索引
 - project_memory.md（Trae memory 项目级设计约定补充，路径见本地 memory 目录）

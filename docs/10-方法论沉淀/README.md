@@ -70,7 +70,7 @@
 
 1. **必读**：[E1铁律.md](E1铁律.md) — 决定如何验证 prior session 报告
 2. **重要**：[Preflight与Subagent模板.md](Preflight与Subagent模板.md) + [多Agent干扰治理与touches纪律.md](多Agent干扰治理与touches纪律.md) — 决定如何派 subagent、如何并行
-3. **参考**：[批次交付流水线.md](批次交付流水线.md) + [file-index.md](../../scripts/output/file-index.md) — 决定如何追溯变更
+3. **参考**：[批次交付流水线.md](批次交付流水线.md) + file-index.md（file-index 已于 W1521 退役·反向检索用 git log） — 决定如何追溯变更
 4. **历史**：[三skill闭环.md](三skill闭环.md)（已归档·勿执行）
 
 ### 方法论作者路径
@@ -132,4 +132,4 @@
 - [../../HANDOVER.md](../../HANDOVER.md)：跨 session 交接（「三、方法论沉淀」= 批次经验权威面）
 - [pitfalls.md（根索引壳）](../../pitfalls.md)：六主题坑位表（W709 起 L2 分层·查坑入口）
 - [../agent/gates.md](../agent/gates.md)：门禁全量定义（槽数以该文件现役条目为准）
-- [../../scripts/output/file-index.md](../../scripts/output/file-index.md)：反向文件索引
+- ../../scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）：反向文件索引

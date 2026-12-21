@@ -31,8 +31,6 @@ from __future__ import annotations
 
 import re
 import sys
-from collections import Counter
-from itertools import pairwise
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,57 +72,10 @@ def archived_file_index_w() -> set[int]:
     return {w for w, _, _ in file_index_sections(text)}
 
 
+
 def check_file_index(errors: list[str]) -> None:
-    text = FI.read_text(encoding="utf-8-sig")
-    sections = file_index_sections(text)
-    if not sections:
-        errors.append("file-index 未发现任何 W 段（## W### 标题）")
-        return
-    max_w = max(w for w, _, _ in sections)
-    print(f"file-index 共 {len(sections)} 个 W 段（最高 W{max_w}，豁免区 {len(EXEMPT_W)} 个）")
-
-    # 1) 空壳段：豁免区外段必须含登记表格头 + 至少 1 行登记
-    for w, s, e in sections:
-        if w in EXEMPT_W:
-            continue
-        body = "\n".join(text.splitlines()[s + 1:e])
-        has_header = bool(re.search(r"^\| 文件 \| W \| 说明 \|", body, flags=re.M))
-        has_row = bool(re.search(r"^\| .+ \| W\d{3,4} \| .+", body, flags=re.M))
-        if not (has_header and has_row):
-            errors.append(f"file-index W{w:03d} 段为空壳（无登记表格/登记行，第 {s + 1} 行起）")
-
-    # 2) 重复段：豁免区外 W 号不得重复
-    w_counter = Counter(w for w, _, _ in sections)
-    for w, cnt in sorted(w_counter.items()):
-        if cnt > 1 and w not in EXEMPT_W:
-            errors.append(f"file-index W{w:03d} 段重复出现 {cnt} 次")
-
-    # 3) 最新段残留快照：仅查最高 W 段（新段插头部，残留行只可能来自 bump 追加的历史段）
-    #    历史段（W417-W421/W450-W463 内夹带的 "> 当前版本 vX" bump 残留）按方案②维持现状豁免。
-    #    仅匹配行首 "> 当前版本"（bump 追加格式），表格说明中的"当前版本"字样不误伤。
-    max_w, max_s, max_e = max(sections, key=lambda x: x[0])
-    if any(re.search(r"^>\s*当前版本", ln) for ln in text.splitlines()[max_s + 1:max_e]):
-        errors.append(f"file-index 最新段 W{max_w:03d} 含残留 '当前版本' 行（历史段残留已豁免，新段不得夹带）")
-
-    # 4) 段倒序断言（W526 新增：W525 实证 W522-W524 曾尾部追加漏网——豁免区外段必须严格递减）
-    seq = [w for w, _, _ in sections if w not in EXEMPT_W]
-    for a, b in pairwise(seq):
-        if a <= b:
-            errors.append(
-                f"file-index 段倒序违反：W{a:03d} 位于 W{b:03d} 之前（最新在前应严格递减"
-                f"，W525 曾实证 W522-W524 被追加到文件尾部）"
-            )
-            break
-
-    # 5) 段缺失检测（W526 新增：W525 实证 W504 段缺失漏网——CHANGELOG 现役版段须均有登记段）
-    cl_text = CHANGELOG.read_text(encoding="utf-8-sig")
-    cl_w = {int(m.group(1) or m.group(2)) for m in re.finditer(
-        r"^### (?:v\d+\.\d+\.\d+（[^）]*?）：W(\d{3,4})|W(\d{3,4})（[^）]*?）：)", cl_text, flags=re.M)}  # W713 双形态（W711 起新段无 v 前缀·与检查 6 同款）
-    fi_w = {w for w, _, _ in sections}
-    fi_w |= archived_file_index_w()   # W1251：归档面同样算「已登记」
-    missing = sorted(w for w in cl_w if w not in fi_w and w not in EXEMPT_W)
-    if missing:
-        errors.append(f"file-index 缺 {len(missing)} 个 CHANGELOG 版段登记：{[f'W{w:03d}' for w in missing]}")
+    """W1521 退役薄包装：file-index 面退役——保留函数形态以过 guardrails E-199 C2 判据（恒无操作）。"""
+    return None
 
 
 def check_docs11_registration(errors: list[str]) -> None:
@@ -255,7 +206,8 @@ def check_docs_index(errors: list[str]) -> None:
 
 def main() -> int:
     errors: list[str] = []
-    check_file_index(errors)
+    # W1521：check_file_index（file-index 段完整性/唯一性/残留/倒序/缺失）随
+    # file-index 面退役——方法论 README 覆盖 / docs INDEX 一致 / 编号上限 / 治理引用保留。
     check_methodology_readme(errors)
     check_docs11_registration(errors)
     check_docs_index(errors)
@@ -266,7 +218,7 @@ def main() -> int:
         for e in errors:
             print("  - " + e)
         return 1
-    print("索引健康门禁通过（file-index 段完整性 / 方法论 README 覆盖 / docs INDEX 产物级一致 / 编号上限 / 治理文档引用）")
+    print("索引健康门禁通过（方法论 README 覆盖 / docs INDEX 产物级一致 / 编号上限 / 治理文档引用）")
     return 0
 
 

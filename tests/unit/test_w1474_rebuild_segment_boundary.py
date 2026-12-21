@@ -85,21 +85,6 @@ def test_idempotent_second_run():
     assert twice == once
 
 
-def test_file_index_heading_not_self_match():
-    """W1518 回归：file-index 的 `## W#### ` 段标题不得被 _seg_span 当成自身终点。"""
-    fi = ("## W1474 当前批次（2026-12-14）\n\n"
-          "| 文件 | W | 说明 |\n|---|---|---|\n| a.py | W1474 | x |\n\n"
-          "## W1473 次新批次（2026-12-13）\n\n"
-          "| 文件 | W | 说明 |\n|---|---|---|\n| b.py | W1473 | y |\n\n")
-    spec = {"batch": "W1474", "date": "2026-12-14", "title": "当前批次",
-            "file_index_rows": ["| a.py | W1474 | x |"]}
-    block = bf.file_index_block(spec)
-    out, _changed, _ = rs.rebuild_file_index(fi, "W1474", block)
-    assert out.count("## W1474") == 1, "段标题自匹配导致整块重复粘连"
-    assert "## W1473 次新批次" in out, "次新段被吞"
-    out2, changed2, _ = rs.rebuild_file_index(out, "W1474", block)
-    assert not changed2 and out2 == out, "修正后二次重建必须幂等"
-
 
 def test_real_changelog_section_boundary_intact():
     """真仓 CHANGELOG：若含 `## [Unreleased]`，段重建后它必须还在（端到端）。"""

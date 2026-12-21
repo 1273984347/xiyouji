@@ -36,14 +36,10 @@ _root = os.path.realpath(ROOT)
 # 处置：**WARN 不阻断**（复盘 S-02 裁定）——漏行的真伪由门禁终裁，此处只求「当批可见」，
 # 避免把「清单维护」变成新的硬阻塞面；但打印必达，且由单测钉住清单与两处产物路径一致。
 REQUIRED_REFRESH_SURFACES = (
-    # refresh 面 5 件（gen_folder_docs --refresh + tools 盘点）
-    "scripts/output/INDEX.md",
-    "scripts/output/README.md",
-    "scripts/output/tools-inventory.md",
-    "tests/unit/INDEX.md",
-    "tests/unit/README.md",
     # stats 纪元面 3 件（W1389 复盘 P-01 点名的漏行三件：数字/口径与 stats 同纪元，
-    #   每批被 stats/verify 静默改写，且**不在** refresh 派生面里 ⇒ 最容易漏登记）
+    #   每批被 stats/verify 静默改写 ⇒ 最容易漏登记）。
+    # W1521：原 refresh 面 5 件（scripts|tests 的 INDEX/README + tools-inventory）随
+    #   目录文档双轨层退役（第 45 槽同批退役）——该清单不再每批改写，登记即失义。
     "pytest.ini",
     "docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md",
     "scripts/output/_vermilion_solid_cache.json",
@@ -225,7 +221,6 @@ class _Ctx:
         self.desc = spec["desc"]
         self.entry = spec["head_entry"]
         # W1114：head_sentence 提升为 ctx 字段（不再让面函数直接摸 ctx.spec）——
-        # 判据 scripts/check_cascade_line_anchor.py 的 _Ctx 替身只带最小字段集，
         # 面函数若新增对 ctx.spec 的直读 ⇒ 替身缺 spec ⇒ AttributeError ⇒ 判据整体失效。
         self.head_sentence = spec.get("head_sentence", "")
         self.new_w = None     # CHANGELOG 面回填：现役段号 + 1
@@ -415,22 +410,6 @@ def _face_changelog(ctx):
     assert out.count(new_title) == 1 and out.count(new_rule) == 1
     ctx.pend.append((p, out, nl))
 
-
-def _face_three_docs(ctx):
-    """README / STRUCTURE / 项目说明 三文档批头版本行。
-
-    **W1114 改为调用共享模块 scripts/version_surface.py**（只引用不复制·避免两份实现漂移）：
-    版本面字面量推进由 version_surface 承担（幂等·已是目标态则零变化·锚点缺失 fail-closed）。
-    """
-    # ---------- README / STRUCTURE / 项目说明 ----------
-    for rel in ("README.md", "STRUCTURE.md", "docs/00-导读/项目说明.md"):
-        # 用**本模块的 load** 读文件 + 把文本交给 version_surface 的纯函数 advance_text：
-        # 判据 check_cascade_line_anchor.py 才能 monkeypatch 本模块 load 注入合成样本
-        # （若版本面模块自己读盘，判据会读到磁盘真实文件 ⇒ 合成样本驱动失效）。
-        s, nl = load(rel)
-        out, _changed = version_surface.advance_text(
-            s, rel, ctx.batch, ctx.date, ctx.desc, ctx.head_sentence)
-        ctx.pend.append((rel, out, nl))
 
 
 def _handover_rotate_oldest(s, ctx, nl, h1pos):
@@ -740,50 +719,6 @@ def _face_handover(ctx):
     ctx.pend.append((p, s, nl))
 
 
-def _face_workflows(ctx):
-    """workflows README 头部区间与里程碑尾标记。
-
-    **W1114**：头部区间（两处「W450-W####」）改由共享模块 version_surface 推进（幂等）；
-    里程碑尾标记是**追加型**内容（每批加一条），仍由本面负责（不属版本面字面量）。
-    **W1157 有界化根修**：里程碑尾标记原追加在 README 门禁体系区间行尾 ⇒ 单行无限累计
-    （实测 27KB 撑爆文件体积，本批已把累计历史拆往归档件）。改为双面——README 保留
-    **有界区间行**（区间号仍由 version_surface 推进·锚点不变故 test_w1114/w1117 语义
-    零变化），逐批明细行改追加 `archive/docs/workflows-readme-history.md`（归档件
-    只增不删·语义合规·台账已登记）。
-    """
-    # ---------- workflows README（有界区间行） ----------
-    p = ".github/workflows/README.md"
-    s, nl = load(p)
-    out, _changed = version_surface.advance_text(
-        s, p, ctx.batch, ctx.date, ctx.desc, ctx.head_sentence)
-    ctx.pend.append((p, out, nl))
-    # ---------- 逐批明细追加面（归档件·行制） ----------
-    ap = "archive/docs/workflows-readme-history.md"
-    s_arch, nl_arch = load(ap)
-    _line = f"+ W{ctx.new_w} {ctx.desc}·无 workflow 结构改动）。"
-    lines = s_arch.splitlines(keepends=True)
-    idx = next((i for i, ln in enumerate(lines)
-                if ln.strip().startswith(f"+ W{ctx.new_w} ")), None)
-    if idx is not None:
-        # W1122 同款幂等：已存在本批行 ⇒ 内容一致则零变化·不一致则替换
-        if lines[idx].strip() != _line.strip():
-            lines[idx] = _line + ("\n" if lines[idx].endswith("\n") else "")
-    else:
-        if lines and not lines[-1].endswith("\n"):
-            lines[-1] += "\n"
-        lines.append(_line + "\n")
-    s_arch = "".join(lines)
-    ctx.pend.append((ap, s_arch, nl_arch))
-
-
-# ---------- 四页脚（W717 锚定·W724 双重缺陷根修+链长治理）：
-# 缺陷一=W717 版回写 mm.group(0) 而 s[at:] 已含该段 → 每批整链复制一遍（W705 错位链自强化页脚版·
-# 六批后 index 重复 182 token/dukou 216·用户浏览器实见）；缺陷二=800 字符窗口截断 mm 致插入点
-# 落 token 中间（「v2.3.28W722」粘连实证）。根修=完整 footer 节点内定位首 token·纯前插不回写·
-# 插入后批次段裁剪至 12 条+尾注（链长治理落地·历史权威在 CHANGELOG 零信息损失）·去重断言。
-_FOOT_RE = re.compile(r"<footer[^>]*>")
-_FOOT_TOKEN = re.compile(r"(?:v[\d.]+(?:\s*·\s*)?)?W\d{3,4}")
-_FOOT_MAX = 12
 
 def _foot_insert(s_html, new_token):
     f = _FOOT_RE.search(s_html)
@@ -852,6 +787,10 @@ def _face_footers(ctx):
         s, _ = load(p)
         ctx.pend.append((p, _foot_upsert(s, ctx.batch, ctx.batch), None))
 
+
+_FOOT_RE = re.compile(r"<footer[^>]*>")
+_FOOT_TOKEN = re.compile(r"(?:v[\d.]+(?:\s*·\s*)?)?W\d{3,4}")
+_FOOT_MAX = 12
 
 _AGENTS_TAIL_BODY = "如与上述权威文档冲突，以权威文档为准。*"
 _AGENTS_TAIL = "。" + _AGENTS_TAIL_BODY  # 逐字形态（向后兼容·precheck 拼装用）
@@ -938,14 +877,6 @@ def _locate_handover_head_entry(s, entry):
     return h0 + span[0], h0 + span[1]
 
 
-def _locate_workflows_marker(s, batch_w, desc):
-    """定位 workflows README 里本批里程碑尾标记的区间。
-
-    W1122（根修 W1117 R-01）：尾标记此前无条件包裹 ⇒ 重跑级联层层累积。
-    """
-    return ci.locate_entry(s, r"\+ W%s %s·无 workflow 结构改动）。"
-                          % (re.escape(str(batch_w)), re.escape(desc)))
-
 
 def locate_agents_tail(s):
     """AGENTS 脚注尾句的唯一匹配（**有无前导句号皆认**）→ match 或 None。
@@ -977,101 +908,6 @@ def _agents_entry_wn(part):
     return int(m.group(1))
 
 
-def _face_agents(ctx):
-    """AGENTS 脚注批次注记 + >5 条滚动迁 ARCHIVE（W721 内建机制）。"""
-    # ---------- AGENTS 脚注 ----------
-    p = "AGENTS.md"
-    s, nl = load(p)
-    tail = _AGENTS_TAIL
-    # W1272：字面 count 断言过脆（要求前导句号逐字存在）·与门禁侧口径不一致 ⇒ 句号一丢
-    # 即静默漂移且写入侧每批收官卡死（W1266 同族复发·本批实证）⇒ 定位改走正则·写入规范化。
-    _m_tail = locate_agents_tail(s)
-    assert _m_tail is not None, "AGENTS 脚注尾锚点异常（尾句须恰好 1 处）"
-    _sep = "" if s[: _m_tail.start()].rstrip().endswith("；") else "；"
-    _note_text = ctx.spec["agents_note"].rstrip("。")  # W972 修：尾句号不剥会拼出「。。」
-    # W1122（根修 W1117 R-01）：脚注条目此前**无条件追加** ⇒ 重跑级联静默重复插同号条目。
-    # 本版：已存在本批条目 ⇒ 内容一致则零变化·不一致则替换（可重跑级联修正）。
-    _spans = _locate_agents_note(s, ctx.batch)
-    if _spans:
-        # W1122（根修 W1117 R-03）：先删**同号重复副本**（从后往前删·区间稳定），
-        # 再校准首个副本内容（重复副本源于旧实现的分号截断缺陷·本版一并订正）。
-        for _st2, _en2 in reversed(_spans[1:]):
-            _cut = _st2
-            _semi = s.rfind("；", 0, _st2)
-            if _semi != -1:
-                _cut = _semi
-            s = s[:_cut] + s[_en2:]
-        _spans = _locate_agents_note(s, ctx.batch)
-        _st, _en = _spans[0]
-        _entry_new = _note_text + "。"
-        if s[_st:_en].strip() != _entry_new.strip():
-            s = s[:_st] + _entry_new + s[_en:]
-    else:
-        # W1122：按批号**升序**插入（脚注条目断言 _nums == sorted(_nums)）——
-        # 原实现恒插在末尾 ⇒ 低号批（并行让号后的常见形态）落段即触发「脚注条目乱序」断言。
-        _fs0 = s.find("*本文件由")
-        assert _fs0 != -1, "AGENTS 脚注起点锚点缺失"
-        _bn = int(str(ctx.batch).lstrip("Ww"))
-        _target = None
-        for _m2 in re.finditer(
-                r"(?:20\d{2}-\d{2}-\d{2}|二〇[一二三四五六七八九〇零十廿卅]+年"
-                r"[一二三四五六七八九〇零十廿卅]+月[一二三四五六七八九〇零十廿卅]+日)"
-                r"（(?:v[\d.]+ )?W(\d{3,4})）", s[_fs0:]):
-            if int(_m2.group(1)) > _bn:
-                _target = _fs0 + _m2.start()
-                break
-        if _target is not None:
-            s = s[:_target] + _note_text + "；" + s[_target:]
-        else:
-            # W1272：规范化写入——条目与尾句之间必带「。」（旧写法在尾句缺前导句号时粘连）
-            s = s[: _m_tail.start()] + compose_agents_entry(_note_text, _sep) + s[_m_tail.end():]
-    # W721 根修（S-29·FAM-14 闭环·W719 R1 制度破约教训）：脚注滚动内建——条目 >5 时最老条迁
-    # ARCHIVE 尾块（第 12 面），指针上界同步；制度自此有执行机制，不再依赖手工 trim（W713/W719 两度）。
-    _fs = s.find("*本文件由")
-    _fline = s[_fs:].split(nl, 1)[0]
-    # W964：切分器双日期形态——阿拉伯（20\d\d-\d\d-\d\d）与中文数字（二〇二六年十月二十日）。
-    # 病根实证：仅认阿拉伯形态时，52 条中文日期条目黏进相邻条目成 67.1KB 巨段，
-    # 切分器恒报 5 条 ⇒ 滚动永不触发（5 不大于 5）⇒「保留最近 5 条」名存实亡。
-    _segs = re.split(
-        r"；(?=(?:20\d{2}-\d{2}-\d{2}|二〇[一二三四五六七八九〇零十廿卅]+年[一二三四五六七八九〇零十廿卅]+月[一二三四五六七八九〇零十廿卅]+日)[（])",
-        _fline)
-    assert _fline.rstrip().endswith(tail) and len(_segs) >= 3, "脚注段解析异常（head/pointer/条目）"
-    _entries = list(_segs[1:])
-    _entries[-1] = _entries[-1][: -len(tail)]
-    if len(_entries) > 5:
-        _nums = [_agents_entry_wn(x) for x in _entries]
-        assert _nums == sorted(_nums), "脚注条目乱序: %s" % _nums
-        _overflow = len(_entries) - 5
-        _move, _keep = _entries[:_overflow], _entries[_overflow:]
-        _lo, _hi = _nums[0], _nums[_overflow - 1]
-        # W759 根修：编号空洞（W750 作废·W752/753 由 W751 并行单写）系永久历史，
-        # 「+1 连续」断言对每次真实滚动必假阳性（W758 实证）——放松为严格递增：
-        # 前序 sorted 断言仍守乱序，本断言拦切分边界重复号（负样本 _w759_negative_check 实测仍红）。
-        assert _agents_entry_wn(_keep[0]) > _hi, "滚动切分乱序（_keep 首条未严格大于 _hi——边界重复号或序错）"
-        _arc = "archive/docs/AGENTS-ARCHIVE.md"
-        _as, _anl = load(_arc)
-        if not _as.endswith(_anl):
-            _as += _anl
-        _as += (
-            "以下为 AGENTS.md 版本脚注早期条目（W%d-W%d）段的原文"
-            "（单行沿革链·W%d 起级联自动滚动迁入·grep 查勿通读）：%s%s```text%s%s%s```%s"
-            % (_lo, _hi, ctx.new_w, _anl, _anl, _anl, "；".join(_move), _anl, _anl)
-        )
-        ctx.pend.append((_arc, _as, _anl))
-        _newline = "；".join([_segs[0].split("；")[0], _segs[0].split("；", 1)[1], *_keep]) + tail
-        # 指针上界刷新（W725 单段化·W759 根修：区间注记就地正则替换——旧实现 strip 后按字面锚
-        # 「W719 续迁 W708-W714·」回插，而现役脚注前缀已漂移为 W713 形态→回插静默失新；
-        # 就地替换 token 保持「仅留最新区间」语义，无 token 时锚「脚注保留最近 5 条」前插）
-        _note = "W%d-W%d 级联自动滚动·" % (_lo, _hi)
-        if re.search(r"W\d{3,4}-W\d{3,4} 级联自动滚动·", _newline):
-            _newline = re.sub(r"(?:W\d{3,4}-W\d{3,4} 级联自动滚动·)+", _note, _newline, count=1)
-        else:
-            assert "脚注保留最近 5 条" in _newline, "指针注记缺位且无插入锚点"
-            _newline = _newline.replace("脚注保留最近 5 条", _note + "脚注保留最近 5 条", 1)
-        assert _newline.endswith(tail) and "；".join(_keep) in _newline
-        s = s[:_fs] + _newline + s[_fs + len(_fline):]
-    ctx.pend.append((p, s, nl))
-
 
 def _face_citation(ctx):
     """CITATION.cff 版本/日期同步（第 10 面）。
@@ -1096,50 +932,6 @@ def _face_citation(ctx):
               % (_cur_w, _mine))
     ctx.pend.append((p, out, nl))
 
-
-def _face_file_index(ctx):
-    """file-index 最新段插入（**幂等**：本批号已立段则不再追加·W1120 根修）。
-
-    W1120 根修（对方 W1121 批实证转交我方）：本面此前**无条件**在「最新段」之前插入
-    ⇒ 当本批号已由补段工具（backfill_changelog）立过段时，会插出**同号双段**
-    （CHANGELOG 面有「batch == 顶段+1」断言挡住 ⇒ 只有 file-index 面漏判）。
-    ⇒ 本批号已立段时：**内容一致 ⇒ 零变化不追加**（幂等）；
-      **内容不一致 ⇒ fail-closed** 并指引用 scripts/rebuild_section.py 重建该段
-      （不静默留 stale 段·不制造同号双段）。
-    """
-    # ---------- file-index ----------
-    p = "scripts/output/file-index.md"
-    s, nl = load(p)
-    batch_w = int(str(ctx.batch).lstrip("Ww"))
-    head = "## {} {}（{}）".format(
-        ctx.batch, re.sub(r"^W\d+\s+", "", ctx.spec["title"].split(" — ")[0].split("（")[0]).strip(), ctx.date)
-    # W1142 立式：登记面自动分组（与 backfill_changelog.file_index_block **同口径**·
-    # 单一原语 batch_spec.fi_group_rows_by_level——spec 恒全量·登记面压缩）
-    # W1309：登记面按**二级目录**聚合（与逐件对账清单解耦·末级目录分组对 406 件分散目录几乎不压缩）
-    import batch_spec as _bs
-    seg_lines = [head, "", "| 文件 | W | 说明 |", "|---|---|---|"] + _bs.fi_group_rows_by_level(ctx.spec["file_index_rows"], ctx.batch, level=2) + ["", ""]
-    rows = nl.join(seg_lines)          # 原生行尾（落盘用）
-    rows_lf = "\n".join(seg_lines)      # 归一形态（与 load() 读出的内存形态一致·供内容判等）
-    # W1120 幂等判定：本批号是否已立段
-    m_exist = None
-    for _m in re.finditer(r"^## (W\d+) ", s, re.M):
-        if int(_m.group(1)[1:]) == batch_w:
-            m_exist = _m
-            break
-    if m_exist is not None:
-        _nxt = re.search(r"^## (W\d+) ", s[m_exist.end():], re.M)
-        _end = m_exist.end() + (_nxt.start() if _nxt else len(s) - m_exist.end())
-        _old = s[m_exist.start():_end]
-        if _old.strip() == rows_lf.strip():
-            print("[FILE-INDEX] W%d 段已存在且内容一致 ⇒ 幂等跳过（不追加·防同号双段）" % batch_w)
-            return
-        raise AssertionError(
-            "file-index 已存在 W%d 段但内容与 spec 不一致 ⇒ 拒绝追加（防同号双段·不静默留 stale）"
-            "——修法=跑 py -3 scripts/rebuild_section.py --batch W%d --spec <spec 路径> --apply 重建该段"
-            % (batch_w, batch_w))
-    mm = re.search(r"## (W\d+) ", s)
-    assert mm, "file-index 未找到最新段"
-    ctx.pend.append((p, s.replace(mm.group(0), rows + mm.group(0), 1), nl))
 
 
 def _apply_pend(pend, batch):
@@ -1281,8 +1073,7 @@ def _run_light_mode(ctx):
     # 纯 md 治理文档批只跑 CHANGELOG/三文档/HANDOVER 四面——跳页脚四面
     # （site 页脚滚动对小批是纯仪式）、workflows 区间、agents 脚注、citation。
     # 判据不裁剪：verify --scope docs 照跑，CHANGELOG/台账照写（三问与 BOM 等门禁全档生效）。
-    print("[LIGHT] 轻量批：跳页脚四面/workflows/agents 脚注/citation（W1069 三档通道）")
-    _face_file_index(ctx)
+    print("[LIGHT] 轻量批：级联面已收敛 4 面（W1521），轻量通道与全量同面")
     return 0
 
 
@@ -1356,16 +1147,17 @@ def main():
         _face_changelog(ctx)
     if ctx.light:
         return _run_light_mode(ctx)
-    _face_three_docs(ctx)
     _face_handover(ctx)
-    _face_workflows(ctx)
+    # W1521 级联面收缩 10→4：CHANGELOG / HANDOVER / 页脚 4 页 / CITATION。
+    # 退役四面（函数体已删，本注释即墓碑）：
+    #   _face_three_docs（README/STRUCTURE/项目说明 版本行）、_face_workflows（workflows README
+    #   头部与里程碑行）、_face_agents（AGENTS 版本脚注滚动）、_face_file_index（file-index 段）
+    # ——四份文件的现役值字面量随级联面收缩冻结为历史快照（对应 verify 23/27 槽同批退役）。
     _face_footers(ctx)
-    _face_agents(ctx)
     _face_citation(ctx)
-    _face_file_index(ctx)
     # ---------- 落盘 ----------
     if not args.apply:
-        print(f"[DRY-RUN] 10 个面断言与改写全部通过：{ctx.batch}（规则 {ctx.new_rule}）。加 --apply 落盘。")
+        print(f"[DRY-RUN] 4 个面断言与改写全部通过：{ctx.batch}（规则 {ctx.new_rule}）。加 --apply 落盘。")
         return 0
     import cascade_lock  # W991：级联运行锁（①层重启·防并行读中态——W971-W989 混行尾假红族根治）
 
@@ -1420,7 +1212,7 @@ def _refresh_window():
     here = os.path.dirname(os.path.abspath(__file__))
     steps = [
         ("segments", [sys.executable, os.path.join(here, "archive_segments.py"),
-                      "--target", "both", "--keep", str(WIN_SEGMENTS), "--apply"]),
+                      "--target", "changelog", "--keep", str(WIN_SEGMENTS), "--apply"]),
         ("ledger", [sys.executable, os.path.join(here, "archive_ledger_rows.py"),
                     "--keep", str(WIN_LEDGER), "--apply"]),
     ]

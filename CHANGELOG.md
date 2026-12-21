@@ -1,3 +1,12 @@
+### W1521（2026-12-21）：治理精简第二批：目录文档层退役 + 级联 10→4 + 六文档收敛核心 2 + 账本合一
+
+> **来源**：用户 2026-12-20 令「治理体系化繁为简，没用的、重复的都删了」——本批为治理精简第二批（Tier2 并），只并重复层/退役冻结面，产品约束机器判据一条不动。
+> - **目录文档双轨层退役（净删 283 件）**：gen_folder_docs/check_folder_docs/gen_tools_inventory 三脚本与 275 件生成 INDEX/README、tools-inventory、根 INDEX.md、file-index.md 出库——逐文件清单与 git ls-files 同源可随时复算，每批 refresh 的机器对拍收益低于流程成本；第 45 槽退役（编号保留碑注）；必刷面 8→3（stats 纪元面保留）；收官链 refresh 步删除；ci_sim GATES 16→15。
+> - **级联面 10→4**：CHANGELOG/HANDOVER/页脚/CITATION 保留；README/STRUCTURE/项目说明 版本行、workflows README、AGENTS 版本脚注、file-index 段四面退役（bump_version/version_surface 同步收面，version_surface 收敛为 CHANGELOG 规则段+CITATION+HANDOVER 三面）；rebuild_section 收敛 CHANGELOG 单面；archive_segments 腾窗目标收敛单面；第 23/27 槽退役（碑注）；六文档同步收敛核心 2（辅助 4 版本行检查退役）；doc-sync C1（README 抬头对拍）退役。
+> - **账本合一（W1411 收敛为单源）**：在途状态唯一落 HANDOVER「当前在途」——TODOS §一「进行中」退役（§二 只留后续队列），第 22 槽检查 8 收敛为「HANDOVER↔台账」两向（新增 HANDOVER 未清反向判据），preflight 第 8 检单源化，closestatus 三处翻转→两处，铁律 25/文档规范 §3.1/流水线 同步改写；parse_todos_active 退役。
+> - **验证（全绿）**：py_compile + ruff 全过；治理契约 self-test 13/13、doc-sync self-test 38/38、version_surface self-test PASS、mutation 36 条规格 0 bad（worktree 镜像三步修复后首跑）；相关单测 42+29+15+10 例全过；check_index_health/治理文档维护契约/布局门禁实测绿；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领 W1521·待提交）。
+> - **文件**：AGENTS.md、TODOS.md、HANDOVER.md、STRUCTURE.md、docs/agent/gates.md、docs/agent/MAINTAINING.md、docs/00-导读/文档规范.md、docs/10-方法论沉淀/批次交付流水线.md、scripts/verify_delivery.py、scripts/batch_cascade.py、scripts/batch_closeout.py、scripts/check_governance_docs.py、scripts/preflight_check.py、scripts/check_doc_sync.py、scripts/check_index_health.py、scripts/rebuild_section.py、scripts/check_doc_size_budget.py、scripts/version_surface.py、scripts/bump_version.py、scripts/archive_segments.py、scripts/check_repo_layout.py、scripts/check_script_coverage.py、scripts/check_lfs_text_purity.py、scripts/agent_start.py、scripts/mutation_lab.py、scripts/ci_sim.py、scripts/utils/gate_common.py、docs/00-导读/项目说明.md、scripts/output/mutation-specs.json、docs/agent/periodic-ops-checklist.md、docs/agent/adversarial-audit-prompt.md、docs/11-方案报告/计划方案/T41-任务计划执行与经验沉淀报告-2026-11-01.md、docs/11-方案报告/计划方案/w1040-执行前计划-任务分级协议入库.md、docs/11-方案报告/设计与架构方案/容量阈值越线处置评估-2026-11-14.md、tests/unit/test_w1391_tool_batch.py、tests/unit/test_w1102_batch_closeout.py、tests/unit/test_w1230_execution_faces.py、tests/unit/test_w1474_rebuild_segment_boundary.py、tests/unit/test_w1114_version_surface.py、tests/unit/test_w1447_closestatus.py、scripts/selfheal_loop.py、CHANGELOG.md、scripts/output/_w1521_spec.json
 ### W1520（2026-12-20）：治理精简第一批：RULES 退役迁档 + 退役铁律删除 + 零引用件归档 + CI 收编
 
 > **来源**：用户 2026-12-20 令「治理体系化繁为简，没用的、重复的都删了」——本批为治理精简第一批（Tier1 删冗余），只删零引用/退役面，产品约束机器判据一条不动。
@@ -552,7 +561,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1520），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 [scripts/output/file-index.md](scripts/output/file-index.md)（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1521），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -806,19 +815,6 @@
 > - **执行批次拆分**：W1459 核验 → W1460 补测 → W1461 形态回填 → W1462 去重与落地；顺序理由与两批压缩方案见 §5。
 > - **改动分级**：纯方案文档，无代码/判据改动。
 > - **文件**：docs/11-方案报告/治理与核查/w1458-方案-A类核验与形态字段.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1457（2026-12-11）：B 类收尾：数据可信度 3 + CSS 视觉 4 + JS CSP 5
-
-**本批要点**（W1457 B 类收尾 12 条 → 10 组判据）：
-
-> **来源**：用户 2026-12-11 指令「做数据可信度 3 条再补 CSS 视觉 4 条；补 CSS 视觉 4 条的断言；JS / CSP 5 条也一起补上」。
-> - **同族合并**：#5 / #7 / #9 三条都在说「内联脚本变了 ⇒ 该页 CSP 哈希必须同步」（E-302 族·三次复发），合并为一组 `test_csp_hash_zero_drift`（直接跑 `generate_csp.py --check` 验零漂移），避免同一判据写三遍。
-> - **CSS / 视觉 4**：① `check_structure` 必须**被执行面调用**（不能只是「有个脚本」）；② tokens 副本新鲜度须有判据在执行面（改 `tokens.css` 后不重跑 `inline_css.py` 会被拦）；③ **E-82 实测形变**——J2 属性集不是数组常量，而是逐条 `computed(sel, prop)` 调用，判据改为断言「**已知局限被显式记录**」（`J2 … 不含 stroke/fill` 那句必须在场），后来人才能判断新属性是否已登记；④ E-280 按 `INLINED CSS` **标记配对**识别（W1020 根修形态）。
-> - **JS / CSP 5**：CSP 零漂移（同族合并）+ 收官链必须跑 `generate_csp.py` **写路径**（断言 `_step_csp` 命令不含 `--check`）+ ML 脚本 import 顺序刻意时须标 `# noqa: I001`（否则 `ruff --fix` 每次都改回去）。
-> - **数据 / 可信度 3**：① CHANGELOG 现役段的坑数须等于 `stats.json` 实算（数字现测机器化；实测 `pitfalls_total` 是 dict，取值须走 `.value`）；② `_cite_probe.py` 存在且被执行面调用（引文硬验证轨前提）；③ 部署态冒烟与 `file://` 面**各自**要有产物（不能只覆盖一条）。
-> - **改动分级**：纯新增测试，未改生产代码与门禁判据。
-> - **文件**：tests/unit/test_w1457_remaining_guards.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

@@ -2,7 +2,7 @@
 
 > 轨标：治理协议 · 建立：W1484（Lv.4-1）· 扩展：W1485（Lv.4-2）· 扩展：W1488（Lv.4-3）· 扩展：W1489（Lv.5-1）· 设计：W1493（Lv.5-2 草案）
 > 定位：**三角色 + 三契约 + 手动触发调度器**的最小接力协议——审查只产出 findings，修复只消费 findings 出补丁，复验只跑 Harness 出 verdict；调度器只做三件事（选角色 / 传契约 / 记录状态），不调用模型、不自动派活。不扩角色、不做集群。
-> 入口：[docs/agent/README.md](README.md) · 门禁语义：[gates.md](gates.md) · 产物样例：relay-runs 运行态（W1520 起不入库·`docs/agent/relay-runs/`，由 `agent_relay.py` 按需本地重建）
+> 入口：docs/agent/（README.md 已随目录文档层退役·W1521）· 门禁语义：[gates.md](gates.md) · 产物样例：relay-runs 运行态（W1520 起不入库·`docs/agent/relay-runs/`，由 `agent_relay.py` 按需本地重建）
 
 ## 一、角色与边界（固定三角色，Lv.4-1 不加人）
 

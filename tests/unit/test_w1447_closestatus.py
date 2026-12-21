@@ -190,39 +190,6 @@ def test_w1427_gate_red_without_edition_fill_green_after_flip(tmp_path, monkeypa
     assert _preflight_edition_problems(tmp_path, monkeypatch, flipped) == []
 
 
-def test_clear_todos_keeps_contract_note():
-    text = (
-        "## 一、进行中\n\n"
-        "> 条目形态（第 22 槽 C8 机检）：`- **W#### 标题**` 打头。\n\n"
-        "- **W1447 本批标题**\n"
-        "  - 已完成：x\n"
-        "  - 当前步骤：y\n\n"
-        "## 一之二、挂起交付\n\n（无）\n"
-    )
-    new, changed = bc.clear_todos_active_text(text, 1447)
-    assert changed is True
-    assert "W1447 本批标题" not in new
-    assert "## 一之二" in new
-    assert "（无——W1447" in new
-
-
-def test_clear_todos_keeps_note_block():
-    text = (
-        "## 一、进行中\n\n"
-        "> 条目形态（第 22 槽 C8 机检）：说明段必须在翻转后保留。\n\n"
-        "- **W1447 x**\n  - 已完成：y\n\n"
-        "## 一之二、挂起交付\n"
-    )
-    new, _ = bc.clear_todos_active_text(text, 1447)
-    assert "> 条目形态" in new, "说明段被误删"
-
-
-def test_clear_todos_other_batch_is_noop():
-    text = "## 一、进行中\n\n> 说明\n\n- **W1448 别批**\n  - 已完成：z\n\n## 一之二、挂起交付\n"
-    new, changed = bc.clear_todos_active_text(text, 1447)
-    assert changed is False
-    assert new == text
-
 
 def test_clear_handover_inflight():
     text = "> **当前在途 = W1447**（2026-12-09 开工：xxx）\n"

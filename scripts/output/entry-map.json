@@ -1,13 +1,13 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 259,
+ "total_scripts": 254,
  "by_category": {
-  "gate": 78,
+  "gate": 76,
   "ci": 28,
   "hook": 0,
   "make": 12,
-  "script": 65,
-  "test": 45,
+  "script": 61,
+  "test": 46,
   "doc": 5,
   "none": 26
  },
@@ -291,8 +291,7 @@
    "tests": [],
    "weak_refs": [
     "batch_cascade.py",
-    "check_script_coverage.py",
-    "gen_tools_inventory.py"
+    "check_script_coverage.py"
    ],
    "docs": []
   },
@@ -310,12 +309,12 @@
    "make": [],
    "tests": [],
    "weak_refs": [
+    "archive_segments.py",
     "batch_cascade.py",
     "batch_closeout.py",
     "check_doc_size_budget.py",
     "check_doc_sync.py",
-    "check_registration_surface.py",
-    "gen_tools_inventory.py"
+    "check_registration_surface.py"
    ],
    "docs": [
     "docs/10-方法论沉淀/归档分卷维护手册.md"
@@ -329,8 +328,7 @@
    "hook": [],
    "by_script": [
     "check_doc_size_budget.py",
-    "preflight_check.py",
-    "rebuild_section.py"
+    "preflight_check.py"
    ],
    "make": [],
    "tests": [
@@ -347,10 +345,10 @@
     "batch_closeout.py",
     "check_doc_size_budget.py",
     "check_script_coverage.py",
-    "gen_tools_inventory.py",
     "verify_delivery.py"
    ],
    "docs": [
+    "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/文档规范.md",
     "docs/10-方法论沉淀/归档分卷维护手册.md"
    ]
@@ -463,7 +461,6 @@
    "by_script": [
     "archive_segments.py",
     "backfill_changelog.py",
-    "check_cascade_line_anchor.py",
     "gen_version_footer.py",
     "preflight_check.py"
    ],
@@ -475,11 +472,9 @@
     "tests/unit/test_batch_spec.py",
     "tests/unit/test_cascade_chain_entry_date_prefix.py",
     "tests/unit/test_cascade_handover_rotate.py",
-    "tests/unit/test_cascade_line_anchor.py",
     "tests/unit/test_cascade_precheck.py",
     "tests/unit/test_milestone_block_regex.py",
     "tests/unit/test_preflight_touches.py",
-    "tests/unit/test_w1120_cascade_file_index_idempotence.py",
     "tests/unit/test_w1122_cascade_idempotence.py",
     "tests/unit/test_w1124_closeout_rebuild.py",
     "tests/unit/test_w1127_closeout_tools.py",
@@ -492,7 +487,6 @@
     "backfill_changelog.py",
     "batch_closeout.py",
     "check_doc_size_budget.py",
-    "gen_tools_inventory.py",
     "preflight_check.py",
     "version_surface.py"
    ],
@@ -540,6 +534,7 @@
    ],
    "docs": [
     "AGENTS.md",
+    "docs/00-导读/W批次编号对账表.md",
     "docs/agent/periodic-ops-checklist.md",
     "docs/agent/pitfalls-topics/flow-collab.md"
    ]
@@ -573,7 +568,6 @@
    "hook": [],
    "by_script": [
     "backfill_changelog.py",
-    "batch_cascade.py",
     "batch_closeout.py",
     "check_commit_scope.py",
     "safe_commit.py"
@@ -649,13 +643,11 @@
   },
   {
    "script": "scripts/bump_version.py",
-   "cat": "script",
+   "cat": "test",
    "gate_slots": 0,
    "ci": [],
    "hook": [],
-   "by_script": [
-    "verify_delivery.py"
-   ],
+   "by_script": [],
    "make": [],
    "tests": [
     "tests/unit/test_w1453_cascade_guards.py"
@@ -664,6 +656,7 @@
     "check_index_health.py"
    ],
    "docs": [
+    "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/文档规范.md",
     "docs/00-导读/统计口径说明.md",
     "docs/agent/pitfalls-topics/git-concurrency.md",
@@ -814,8 +807,7 @@
    "hook": [],
    "by_script": [
     "batch_cascade.py",
-    "gen_archive_manifest.py",
-    "gen_folder_docs.py"
+    "gen_archive_manifest.py"
    ],
    "make": [],
    "tests": [
@@ -913,27 +905,6 @@
    "docs": [
     "docs/00-导读/W批次编号对账表.md"
    ]
-  },
-  {
-   "script": "scripts/check_cascade_line_anchor.py",
-   "cat": "script",
-   "gate_slots": 0,
-   "ci": [],
-   "hook": [],
-   "by_script": [
-    "batch_cascade.py",
-    "version_surface.py"
-   ],
-   "make": [],
-   "tests": [
-    "tests/unit/test_cascade_line_anchor.py",
-    "tests/unit/test_w1230_execution_faces.py"
-   ],
-   "weak_refs": [
-    "batch_cascade.py",
-    "check_script_coverage.py"
-   ],
-   "docs": []
   },
   {
    "script": "scripts/check_chapter_stats_sync.py",
@@ -1709,6 +1680,7 @@
     "verify_delivery.py"
    ],
    "docs": [
+    "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/文档规范.md",
     "docs/10-方法论沉淀/E2文档同步区分历史vs现役.md",
     "docs/agent-guardrails/merge-patch.md",
@@ -1840,27 +1812,6 @@
    "docs": [
     "docs/00-导读/W批次编号对账表.md"
    ]
-  },
-  {
-   "script": "scripts/check_folder_docs.py",
-   "cat": "gate",
-   "gate_slots": 1,
-   "ci": [],
-   "hook": [],
-   "by_script": [
-    "check_lfs_text_purity.py",
-    "ci_sim.py"
-   ],
-   "make": [],
-   "tests": [
-    "tests/unit/test_folder_docs_gate.py"
-   ],
-   "weak_refs": [
-    "check_script_coverage.py",
-    "gen_folder_docs.py",
-    "verify_delivery.py"
-   ],
-   "docs": []
   },
   {
    "script": "scripts/check_frontmatter.py",
@@ -2000,10 +1951,10 @@
    "make": [],
    "tests": [],
    "weak_refs": [
-    "gen_folder_docs.py",
     "verify_delivery.py"
    ],
    "docs": [
+    "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/文档规范.md"
    ]
   },
@@ -2098,8 +2049,7 @@
    "tests": [],
    "weak_refs": [
     "check_corruption.py",
-    "check_js_syntax.js",
-    "gen_tools_inventory.py"
+    "check_js_syntax.js"
    ],
    "docs": [
     "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
@@ -2143,7 +2093,6 @@
    "ci": [],
    "hook": [],
    "by_script": [
-    "check_folder_docs.py",
     "ci_sim.py"
    ],
    "make": [
@@ -2233,9 +2182,7 @@
    "hook": [
     "hook:pre-commit"
    ],
-   "by_script": [
-    "gen_folder_docs.py"
-   ],
+   "by_script": [],
    "make": [],
    "tests": [],
    "weak_refs": [
@@ -2644,8 +2591,7 @@
     "tests/unit/test_w1391_tool_batch.py"
    ],
    "weak_refs": [
-    "check_script_coverage.py",
-    "gen_tools_inventory.py"
+    "check_script_coverage.py"
    ],
    "docs": []
   },
@@ -2913,21 +2859,6 @@
    "docs": []
   },
   {
-   "script": "scripts/check_w_range_literal.py",
-   "cat": "gate",
-   "gate_slots": 1,
-   "ci": [],
-   "hook": [],
-   "by_script": [],
-   "make": [],
-   "tests": [],
-   "weak_refs": [
-    "check_script_coverage.py",
-    "verify_delivery.py"
-   ],
-   "docs": []
-  },
-  {
    "script": "scripts/ci_repair_apt_mirror.py",
    "cat": "ci",
    "gate_slots": 0,
@@ -3158,9 +3089,7 @@
    "weak_refs": [
     "agent_start.py",
     "batch_closeout.py",
-    "check_folder_docs.py",
-    "check_index_health.py",
-    "gen_folder_docs.py"
+    "check_index_health.py"
    ],
    "docs": [
     "docs/00-导读/文档规范.md",
@@ -3298,7 +3227,6 @@
    "tests": [],
    "weak_refs": [
     "check_script_coverage.py",
-    "gen_tools_inventory.py",
     "judge_gate.py"
    ],
    "docs": [
@@ -3403,54 +3331,6 @@
    ]
   },
   {
-   "script": "scripts/gen_folder_docs.py",
-   "cat": "script",
-   "gate_slots": 0,
-   "ci": [],
-   "hook": [],
-   "by_script": [
-    "agent_start.py",
-    "batch_closeout.py",
-    "check_folder_docs.py",
-    "gen_tools_inventory.py",
-    "mutation_lab.py",
-    "verify_delivery.py"
-   ],
-   "make": [],
-   "tests": [
-    "tests/unit/test_folder_docs_gate.py"
-   ],
-   "weak_refs": [
-    "agent_start.py",
-    "check_folder_docs.py",
-    "gen_tools_inventory.py"
-   ],
-   "docs": [
-    "docs/00-导读/INDEX.md",
-    "docs/00-导读/遗留总账.md",
-    "docs/07-学以致用/INDEX.md",
-    "docs/08-提升认知/INDEX.md",
-    "docs/09-精神塑造/INDEX.md",
-    "docs/12-提示词库/INDEX.md",
-    "docs/12-提示词库/README.md",
-    "docs/README.md",
-    "docs/_templates/INDEX.md",
-    "docs/_templates/README.md",
-    "docs/_templates/duipai/INDEX.md",
-    "docs/agent-guardrails/INDEX.md",
-    "docs/agent-guardrails/README.md",
-    "docs/agent/INDEX.md",
-    "docs/agent/README.md",
-    "docs/agent/gates.md",
-    "docs/agent/pitfalls-topics/INDEX.md",
-    "docs/agent/pitfalls-topics/README.md",
-    "docs/superpowers/INDEX.md",
-    "docs/superpowers/README.md",
-    "docs/superpowers/plans/INDEX.md",
-    "docs/superpowers/plans/README.md"
-   ]
-  },
-  {
    "script": "scripts/gen_og_cover.py",
    "cat": "doc",
    "gate_slots": 0,
@@ -3513,26 +3393,6 @@
    ]
   },
   {
-   "script": "scripts/gen_tools_inventory.py",
-   "cat": "script",
-   "gate_slots": 0,
-   "ci": [],
-   "hook": [],
-   "by_script": [
-    "gen_folder_docs.py"
-   ],
-   "make": [],
-   "tests": [
-    "tests/unit/test_tools_inventory.py",
-    "tests/unit/test_w1230_execution_faces.py",
-    "tests/unit/test_w1391_tool_batch.py"
-   ],
-   "weak_refs": [
-    "check_script_coverage.py"
-   ],
-   "docs": []
-  },
-  {
    "script": "scripts/gen_version_footer.py",
    "cat": "make",
    "gate_slots": 0,
@@ -3579,7 +3439,6 @@
     "chart_render_probe.py",
     "check_csp_drift.py",
     "check_placeholder_hash_carrier.py",
-    "gen_tools_inventory.py",
     "verify_delivery.py"
    ],
    "docs": [
@@ -3587,7 +3446,6 @@
     "docs/00-导读/文档规范.md",
     "docs/00-导读/新Agent启动Prompt.md",
     "docs/10-方法论沉淀/前端显示问题诊断SOP.md",
-    "docs/agent-guardrails/README.md",
     "docs/agent/gates.md",
     "docs/agent/pitfalls-topics/js-csp-runtime.md",
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
@@ -3847,8 +3705,7 @@
    "weak_refs": [
     "baseline_snapshot.py",
     "check_script_coverage.py",
-    "fetch_gate_stats.py",
-    "gen_tools_inventory.py"
+    "fetch_gate_stats.py"
    ],
    "docs": [
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
@@ -3878,7 +3735,6 @@
     "agent_validate.py",
     "batch_closeout.py",
     "check_registration_surface.py",
-    "gen_tools_inventory.py",
     "ledger_mutation_test.py",
     "preflight_check.py"
    ],
@@ -3900,7 +3756,6 @@
    ],
    "tests": [],
    "weak_refs": [
-    "gen_tools_inventory.py",
     "ledger_mutation_test.py"
    ],
    "docs": [
@@ -3932,7 +3787,6 @@
    "by_script": [
     "agent_start.py",
     "ci_sim.py",
-    "gen_folder_docs.py",
     "release.py"
    ],
    "make": [
@@ -3943,7 +3797,6 @@
    ],
    "weak_refs": [
     "check_reference_gaps.py",
-    "gen_folder_docs.py",
     "verify_delivery.py",
     "worktree_rehearse.py"
    ],
@@ -4225,7 +4078,6 @@
     "tests/unit/test_w1453_cascade_guards.py"
    ],
    "weak_refs": [
-    "gen_tools_inventory.py",
     "ledger_close_check.py",
     "ledger_mutation_test.py",
     "safe_commit.py"
@@ -4256,7 +4108,6 @@
    ],
    "make": [],
    "tests": [
-    "tests/unit/test_w1120_cascade_file_index_idempotence.py",
     "tests/unit/test_w1120_size_threshold_and_rebuild.py",
     "tests/unit/test_w1124_closeout_rebuild.py",
     "tests/unit/test_w1474_rebuild_segment_boundary.py"
@@ -4283,7 +4134,6 @@
    "tests": [],
    "weak_refs": [
     "gen_entry_map.py",
-    "gen_tools_inventory.py",
     "pre_release_screenshot.py"
    ],
    "docs": []
@@ -4299,9 +4149,7 @@
    "tests": [
     "tests/unit/test_release_prep.py"
    ],
-   "weak_refs": [
-    "gen_tools_inventory.py"
-   ],
+   "weak_refs": [],
    "docs": [
     "docs/10-方法论沉淀/批次交付流水线.md"
    ]
@@ -4631,7 +4479,6 @@
     "check_doc_sync.py",
     "check_stat_events.py",
     "doc_areas.py",
-    "gen_tools_inventory.py",
     "verify_delivery.py"
    ],
    "docs": [
@@ -4740,8 +4587,7 @@
    ],
    "weak_refs": [
     "batch_cascade.py",
-    "check_script_coverage.py",
-    "gen_tools_inventory.py"
+    "check_script_coverage.py"
    ],
    "docs": []
   },
@@ -4754,15 +4600,11 @@
    "by_script": [
     "check_archive_health.py",
     "check_corruption.py",
-    "check_folder_docs.py",
     "docs_index.py",
-    "gen_folder_docs.py",
-    "gen_tools_inventory.py",
     "stats.py"
    ],
    "make": [],
    "tests": [
-    "tests/unit/test_tools_inventory.py",
     "tests/unit/test_tracked_files.py"
    ],
    "weak_refs": [],
@@ -4839,7 +4681,6 @@
     "check_script_coverage.py",
     "doc_areas.py",
     "gen_entry_map.py",
-    "gen_tools_inventory.py",
     "ledger_close_check.py",
     "pre_push_gate.py",
     "safe_commit.py",
@@ -4855,7 +4696,6 @@
     "docs/10-方法论沉淀/人机创意工作流方法论.md",
     "docs/10-方法论沉淀/幂等守卫与判定口径三类自相矛盾根修.md",
     "docs/10-方法论沉淀/批次交付流水线.md",
-    "docs/agent-guardrails/README.md",
     "docs/agent-guardrails/merge-patch.md",
     "docs/agent/closeout-agent-prompt.md",
     "docs/agent/gates.md",
@@ -4918,7 +4758,6 @@
    ],
    "docs": [
     "DESIGN.md",
-    "docs/agent-guardrails/README.md",
     "docs/agent/pitfalls-topics/css-visual.md"
    ]
   },

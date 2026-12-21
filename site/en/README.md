@@ -107,7 +107,7 @@ This subproject creates the 51 files listed above under `site/en/`. It does **no
 - Main dashboard: [`../dashboard.html`](../dashboard.html)
 - Full academic bibliography (55 entries, Chinese): [`../../source/引用与网络解读/学术论文索引.md`](../../source/引用与网络解读/学术论文索引.md)
 - Project changelog: [`../../CHANGELOG.md`](../../CHANGELOG.md)
-- File index: [`../../scripts/output/file-index.md`](../../scripts/output/file-index.md)
+- File index: `../../scripts/output/file-index.md`（file-index 已于 W1521 退役·反向检索用 git log）
 
 ---
 

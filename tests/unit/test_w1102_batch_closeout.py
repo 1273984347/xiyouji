@@ -21,7 +21,6 @@ def test_step_order_puts_csp_last():
     assert order[-2:] == ['sync', 'gate'], order
     assert order.index('csp') > order.index('stats')
     assert order.index('csp') > order.index('index')
-    assert order.index('csp') > order.index('refresh')
 
 
 def test_selfref_step_is_after_precheck_and_before_csp():
@@ -52,31 +51,6 @@ def test_ledger_precheck_blocks_duplicate(tmp_path):
     assert ok is False
     assert any('同号多行' in m for m in msgs)
 
-
-def test_refresh_until_stable_converges(monkeypatch):
-    """refresh 迭代：快照不再变化即判定收敛。"""
-    seq = [['a'], ['a'], ['b'], ['b']]
-    calls = {'n': 0}
-
-    def fake_run(args, cwd=None):
-        if args[1].endswith('gen_folder_docs.py'):
-            calls['n'] += 1
-            return 0, 'ok'
-        return 0, ''
-
-    def fake_snapshot():
-        idx = min(calls['n'], len(seq)) - 1
-        return seq[idx]
-
-    monkeypatch.setattr(bc, 'run', fake_run)
-    # W1455：main 尾部现在还有 closestatus（翻转台账/TODOS/HANDOVER）与 dump（写盘 + 刷新），
-    # 单测必须一并隔离，否则会真改仓库并因 verify 红而 rc=1。
-    monkeypatch.setattr(bc, '_step_closestatus', lambda a, b: True)
-    monkeypatch.setattr(bc, '_dump_step_artifacts', lambda batch, arts: None)
-    monkeypatch.setattr(bc, 'snapshot_index', fake_snapshot)
-    good, logs = bc.refresh_until_stable(max_rounds=4)
-    assert good is True
-    assert any('收敛' in line for line in logs)
 
 
 def test_selfref_precheck_skips_when_judgement_missing(monkeypatch):
@@ -172,7 +146,6 @@ def test_main_executes_steps_in_declared_order(monkeypatch):
         return 0, 'CSP ok'
 
     monkeypatch.setattr(bc, 'run', fake_run)
-    monkeypatch.setattr(bc, 'snapshot_index', lambda: ['x'])
     monkeypatch.setattr(bc, 'precheck_ledger', lambda *a, **k: (True, []))
     monkeypatch.setattr(bc, 'selfref_precheck', lambda: (True, ['通过']))
     # W1298：刷新步（L-01 治本·W1297 引入）会真调 node+playwright 采集器 ⇒ 单测环境
@@ -189,7 +162,6 @@ def test_main_executes_steps_in_declared_order(monkeypatch):
 
     i_arch = first(lambda c: 'archive_segments.py' in c)
     i_add = first(lambda c: c.startswith('git add'))
-    i_ref = first(lambda c: 'gen_folder_docs.py' in c)
     i_doc = first(lambda c: 'docs_index.py' in c)
     i_idx = first(lambda c: '_gen_search_index.py' in c)
     i_stat = first(lambda c: 'stats.py' in c)
@@ -199,7 +171,8 @@ def test_main_executes_steps_in_declared_order(monkeypatch):
     #           且须在 add 之前（腾窗会改 CHANGELOG/file-index ⇒ 先 add 会把迁前态带进提交）
     # W1216：index 步内序对调（docs_index 在前）——搜索索引内嵌 docs/INDEX.md 派生字段，
     #         原序遇新增文档批必留陈旧内嵌 ⇒ 第 46 槽 C2/C3 轮流补红（E-230 同族）
-    assert i_arch < i_add < i_ref < i_stat < i_doc < i_idx < i_csp < i_chk, calls
+    # W1521：refresh 步随目录文档层退役——add 后直接 stats → doc → idx → csp
+    assert i_arch < i_add < i_stat < i_doc < i_idx < i_csp < i_chk, calls
     # W1215：cascade 步声明为链首（本调用无 --spec ⇒ cascade 跳过不经 run() 可见·故只断言声明序）
     assert bc.step_order()[0] == 'cascade', bc.step_order()
     assert bc.step_order()[1] == 'archive', bc.step_order()
@@ -230,7 +203,6 @@ def test_pycompile_step_runs_after_add(monkeypatch):
         return 0, 'ok'
 
     monkeypatch.setattr(bc, 'run', fake_run)
-    monkeypatch.setattr(bc, 'snapshot_index', lambda: ['x'])
     monkeypatch.setitem(bc.STEP_RUNNERS, 'sync', lambda a, b: True)  # W1453：单测隔离
     monkeypatch.setattr(bc, 'precheck_ledger', lambda *a, **k: (True, []))
     monkeypatch.setattr(bc, 'selfref_precheck', lambda: (True, ['通过']))
@@ -266,7 +238,6 @@ def test_dry_run_never_writes(monkeypatch):
         return 0, 'dry ok'
 
     monkeypatch.setattr(bc, 'run', fake_run)
-    monkeypatch.setattr(bc, 'snapshot_index', lambda: ['x'])
     monkeypatch.setattr(bc, 'precheck_ledger', lambda *a, **k: (True, []))
     monkeypatch.setattr(bc, 'selfref_precheck', lambda: (True, ['通过']))
 

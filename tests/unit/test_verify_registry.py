@@ -24,14 +24,15 @@ def test_registry_consistent_as_shipped():
 def test_markers_derived_cover_all_strict_gates():
     needed = {g.section for g in v._STRICT_GATES if getattr(g, "marker", "")}
     assert set(v._GATE_SUMMARY_MARKERS) == needed
-    # W780 回归锚：第 45 槽 marker 必在派生映射（当时手工漏登记即事故原点）
-    assert v._GATE_SUMMARY_MARKERS["目录文档"] == "---- 第 45 门禁 目录文档新鲜度："
+    # W1521：第 45 槽「目录文档」随目录文档层退役（原 W780 回归锚一并退役）。
+    assert "目录文档" not in v._GATE_SUMMARY_MARKERS
 
 
 def test_missing_expected_entry_reds(monkeypatch):
+    # W1521：缺项负样本换用现役面「英文站」（原用第 45 槽·已退役）。
     monkeypatch.setattr(v, "EXPECTED_SECTION_NAMES",
-                        [n for n in v.EXPECTED_SECTION_NAMES if n != "目录文档"])
-    with pytest.raises(AssertionError, match="目录文档"):
+                        [n for n in v.EXPECTED_SECTION_NAMES if n != "英文站"])
+    with pytest.raises(AssertionError, match="英文站"):
         v._assert_registry_consistent()
 
 

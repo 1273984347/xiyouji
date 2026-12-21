@@ -1,4 +1,3 @@
-import io
 import os
 import sys
 
@@ -14,7 +13,11 @@ DESC_SEMI = '含分号的描述；带分号'
 
 
 def _samples(desc):
-    """各版本面点的合成样本（desc 可含「；」·W1117 的修复目标）。"""
+    """各版本面点的合成样本（desc 可含「；」·W1117 的修复目标）。
+
+    W1521：README/STRUCTURE/项目说明/workflows README 四面退役——
+    样本收敛为现役 POINTS 三件（CHANGELOG 编号规则段 / CITATION / HANDOVER）。
+    """
     return {
         'CHANGELOG.md': (
             '# 更新日志\n'
@@ -23,27 +26,7 @@ def _samples(desc):
             '\n'
             '### W0900（2026-01-01）：旧段\n'
         ),
-        'README.md': (
-            '> **当前批次 W0900（2026-01-01）**：' + desc + '·A1-A6<!--doc-sync:exempt-->\n'
-            '# 标题\n'
-            '正文行\n'
-        ),
-        'STRUCTURE.md': (
-            '> 当前批次：W0900（2026-01-01）— ' + desc + '—A1-A6\n'
-            '# 标题\n'
-            '正文行\n'
-        ),
-        'docs/00-导读/项目说明.md': (
-            '> 当前批次 W0900（2026-01-01）：' + desc + '·详细变更见 CHANGELOG\n'
-            '- **当前版本**：W0900（2026-01-01）— ' + desc + '\n'
-            '- **当前阶段**：阶段内容·尾巴\n'
-            '- **关键产出**：产出\n'
-        ),
         'CITATION.cff': 'version: "W0900" # 批次号形态\ndate-released: "2026-01-01"\n',
-        '.github/workflows/README.md': (
-            '> **W234-E1 → W450-W0900** — 西游记解读项目（' + vs.WINPATH + '，W0900）的 GitHub Actions 工作流层。\n'
-            '> **W450-W0900**：verify 门禁体系扩展\n'
-        ),
         'HANDOVER.md': (
             '前文 当前 HEAD = W0900（' + desc + '；详见 CHANGELOG）。\n'
             '## 一、当前进度（W0900 ' + desc + '；更早批次详见 CHANGELOG.md）\n'
@@ -61,8 +44,6 @@ def _advance_all(texts, batch, date, desc):
             out[rel], _c = fn(out[rel], batch)
         elif fn is vs.advance_citation:
             out[rel], _c = fn(out[rel], batch, date)
-        elif fn is vs.advance_workflows_readme:
-            out[rel], _c = fn(out[rel], batch)
         elif fn is vs.advance_handover_current_head:
             out[rel], _c = fn(out[rel], batch, desc)
         elif fn is vs.advance_handover_progress:
@@ -78,7 +59,7 @@ def test_second_pass_is_idempotent_plain_desc():
     once = _advance_all(texts, BATCH, DATE, DESC_PLAIN)
     twice = _advance_all(once, BATCH, DATE, DESC_PLAIN)
     assert once == twice, '第二次推进有内容漂移'
-    assert 'W1117' in once['README.md']
+    assert 'W1117' in once['HANDOVER.md']
 
 
 def test_second_pass_is_idempotent_desc_with_semicolon():
@@ -128,19 +109,25 @@ def test_all_points_are_idempotent_on_every_sample_file():
 #
 # 场景：并行会话乱序合并——对方 W1118 先合入 main，我方 W1117 后落段。
 # 版本面表达「现在是什么」⇒ 只能指向最高号 ⇒ 低号批收官时必须零变化，
-# 否则会把 README/STRUCTURE/项目说明/CITATION/workflows README/HANDOVER/
-# 编号规则段全部回退到低号（与 backfill_changelog.py 的「当前态指向最高号」相悖）。
+# 否则会把现役面全部回退到低号（与 backfill_changelog.py 的「当前态指向最高号」相悖）。
+# W1521：现役面收敛为 CHANGELOG 编号规则段 / CITATION / HANDOVER 三件。
 # ---------------------------------------------------------------------------
 
 
 def test_current_batch_extraction():
     """现役批号提取：命中现役位；旧形态（无 W 号）⇒ None。"""
-    assert vs._current_batch('README.md',
-                             '> **当前批次 W1118（2026-11-04）**：x·A1-A6\n') == 1118
     assert vs._current_batch('CHANGELOG.md', '规则（W001-W1118）\n') == 1118
     assert vs._current_batch('CITATION.cff', 'version: "W1118" # c\n') == 1118
-    assert vs._current_batch('README.md',
-                             '> **当前版本 v2.3.17（2026-01-01）**：x\n') is None
+    assert vs._current_batch('HANDOVER.md',
+                             'xx 当前 HEAD = W1118（x；详见 CHANGELOG）。\n') == 1118
+    assert vs._current_batch('CITATION.cff', 'version: v2.3.17\n') is None
+
+
+def test_retired_faces_absent():
+    """W1521：README/STRUCTURE/项目说明/workflows README 四面退役——不得回流 POINTS。"""
+    rels = {rel for rel, _ in vs.POINTS}
+    assert not rels & {"README.md", "STRUCTURE.md",
+                       "docs/00-导读/项目说明.md", ".github/workflows/README.md"}
 
 
 def test_advance_text_does_not_regress_higher_current_surface():

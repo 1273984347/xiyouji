@@ -329,27 +329,6 @@ def is_inflight_status(status):
     return not re.sub(r"[\s*]+", "", status or "").startswith(DONE_PREFIXES)
 
 
-def parse_todos_active(text):
-    """TODOS.md §一「进行中」的活动批次号集合；段缺失返回 None（由调用方 fail-closed）。
-
-    只认**行首条目行**（``-``/``*`` 列表或 ``|`` 表格·列 0 起）里的 W 号——缩进的说明子行
-    （如 `  - 判据：…W####…`）与「（无——W#### 已于…）」这类叙述行刻意不计，
-    否则「无进行中」的说明文字或判据里的他批号会把已收官批次误判成在途。
-    """
-    m = _TODOS_ACTIVE_SEC_RE.search(text or "")
-    if not m:
-        return None
-    active = set()
-    for ln in m.group(1).splitlines():
-        # **W1472 根修**：原实现扫行首条目的**整行** ⇒ 标题里提到的他批号会被当成在途
-        # （实证：`- **W1472 部署冒烟重建（补 W1471 真缺口）**` ⇒ active={1471,1472}，
-        # 与 HANDOVER 只有 1472 不等 ⇒ 契约恒红，逼人改写条目文字迎合解析器）。
-        # 改为只取**条目开头的批号**（标题号 / 表格首列）；叙述里提到的批号不参与集合。
-        mm = re.match(r"^\s*(?:[-*]\s*(?:\*\*)?|\|\s*)(W\d{3,4})", ln)
-        if mm:
-            active.add(int(mm.group(1)[1:]))
-    return active
-
 
 def parse_handover_inflight(text):
     """HANDOVER.md「当前在途 = 无|W####」锚点 → 批次号集合；无锚点返回 None。"""

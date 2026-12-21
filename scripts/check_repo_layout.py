@@ -10,7 +10,7 @@
 ## 判据（三条）
 
 1. **L1 根目录只放治理与配置**：根下的**文件**必须 ∈ `ROOT_FILES`（白名单含生成物
-   `INDEX.md` 与各类配置）。出现未声明文件 → FAIL（提示该去哪儿：临时件 tmpe/、
+   各类配置）。出现未声明文件 → FAIL（提示该去哪儿：临时件 tmpe/、
    脚本 scripts/、文档 docs/、退役件 archive/）。
 2. **L2 顶层目录必须已声明角色**：顶层目录 ∈ `TOP_DIRS`（前导 `.` 的隐藏目录不计）。
    新增顶层目录 = 必须先在本文件与 `STRUCTURE.md` 声明角色 → 否则 FAIL。
@@ -47,8 +47,6 @@ ROOT_FILES = {
     "Makefile", "pyproject.toml", "pytest.ini", "mypy.ini", "eslint.config.mjs",
     ".gitignore", ".gitattributes", ".git-blame-ignore-revs", ".pre-commit-config.yaml",
     ".env.example",
-    # 生成物（gen_folder_docs）
-    "INDEX.md",
 }
 
 # 顶层目录角色（与 STRUCTURE.md「目录职责」表一一对应）

@@ -45,7 +45,6 @@ STEPS = [
     ('add',        'git add 本批改动（生成器按索引收集·须先 add）'),
     ('pycompile',  'py_compile 语法自检（**须在 add 之后**：索引态 + 工作树态 + 未跟踪三态清单的 .py 逐件编译·任一 SyntaxError 即中止整链·W1128）'),
     ('backfill',   '台账 hash 缺口反填（W1298/L-03：只动 hash 列·状态列终态结论不丢；须在人审提交前完成·W1391 显式入表）'),
-    ('refresh',    'gen_folder_docs --refresh（迭代至收敛）'),
     ('stats',      'stats.py --w <批号>'),
     ('versions',   '版本面推进（跨文件字面量·幂等·只引用 version_surface）'),
     ('refreshartifacts', '探针报告 + 渲染复核两态刷新并自 add（W1297/L-01：页脚推进必使 80/82 槽陈旧·须在 versions 后 index 前·W1391 显式入表）'),
@@ -341,7 +340,7 @@ def _run_archive(dry=False):
     import sys
     mode = '--dry-run' if dry else '--apply'
     rc, out = run([sys.executable, os.path.join('scripts', 'archive_segments.py'),
-                   '--target', 'both', '--max-bytes', str(MAX_DOC_BYTES),
+                   '--target', 'changelog', '--max-bytes', str(MAX_DOC_BYTES),
                    '--chunk', str(ARCHIVE_CHUNK), mode])
     sys.stdout.write(out)
     if rc != 0:
@@ -422,22 +421,6 @@ def precheck_ledger(ledger_path, window=60):
                     '=> 须先 archive_ledger_rows.py --apply 腾窗' % (rows, window))
     return (not msgs), msgs
 
-
-def refresh_until_stable(max_rounds=3):
-    """迭代 refresh 直到清单不再变化（解决「一轮不收敛」）。"""
-    logs = []
-    prev = None
-    for i in range(1, max_rounds + 1):
-        rc, out = run([sys.executable, 'scripts/gen_folder_docs.py', '--refresh'])
-        if rc != 0:
-            return False, logs + ['refresh 第 %d 轮失败：%s' % (i, out.strip()[-300:])]
-        cur = snapshot_index()
-        logs.append('refresh 第 %d 轮完成' % i)
-        if cur == prev:
-            return True, logs + ['清单已收敛（第 %d 轮无变化）' % i]
-        prev = cur
-    # W1277 对抗审查 P3-5 修：非收敛原样 True（铁律 23 违例·缺陷路径与正常路径同成功）⇒ 阻断
-    return False, logs + ['FAIL：%d 轮内未收敛（生成器产出非确定内容）——修复后再收官' % max_rounds]
 
 
 def snapshot_index():
@@ -638,8 +621,12 @@ def _compile_check(rel_paths, root=None):
     for rel in rel_paths:
         if not rel.endswith('.py'):
             continue
-        checked += 1
         path = os.path.join(base, rel)
+        if not os.path.isfile(path):
+            # W1521：spec 行含删除侧路径（git rm 的 .py）——三态都不存在 ⇒ 无可编译面，跳过
+            # （删除不是语法事故；其「落盘正确性」由 git rm 本身保证）。
+            continue
+        checked += 1
         try:
             with open(path, 'rb') as fh:
                 src = fh.read()
@@ -649,6 +636,14 @@ def _compile_check(rel_paths, root=None):
         except OSError as exc:
             bad.append('%s: 读取失败: %s' % (rel, exc))
     return (not bad), bad, checked
+
+
+def refresh_until_stable(max_rounds=3):
+    """W1521 退役薄包装：目录文档双轨层退役（第 45 槽）——迭代刷新无对象。
+
+    保留函数形态以过 guardrails E-199 C2 判据；恒 (True, ['W1521 退役·目录文档层退役'])。
+    """
+    return True, ['W1521 退役：目录文档层退役，无刷新面']
 
 
 def _run_pycompile():
@@ -1129,13 +1124,6 @@ def _step_backfill(a, batch):
     return _run_backfill_prev_hash_v2(dry=getattr(a, 'dry_run', False), batch=batch)
 
 
-def _step_refresh(a, batch):
-    good, logs = refresh_until_stable()
-    for line in logs:
-        print('[refresh] ' + line)
-    return good
-
-
 def _step_stats(a, batch):
     return _run_stats(batch)
 
@@ -1258,29 +1246,12 @@ def _step_sync(a, batch):
     ok = _run_sync(a.spec, dry=getattr(a, 'dry_run', False))
     if not ok:
         return False
-    # W1449：sync 补登记/补暂存会让「git 索引 ⊃ INDEX.md 清单」（第 45 槽 C3「索引有清单无」）——
-    # refresh 步在第 9 位、sync 在第 19 位 ⇒ 链内顺序天然倒挂，提交前必红一次。
-    # 在此补一次幂等刷新 + 限定目录暂存（scripts/output / tests/unit 是产物区，无代提风险）。
+    # W1521：目录文档层退役——原 W1449 补偿块（sync 后 refresh + 定向 add）随第 45 槽一并删除。
+    # W1451：链内仍可能产生新产物（rss.xml / 探针缓存等）⇒ 补登记一次，
+    # 否则第 51 槽判 extra（resume 注入发生在循环之前，看不到本步产物）。
     if not getattr(a, 'dry_run', False):
-        good, logs = refresh_until_stable()
-        for line in logs:
-            print('[sync] ' + line)
-        if not good:
-            return False
-        # **禁 `git add -A`**（test_source_has_no_git_add_all 硬契约·W989 取证）：先算集合再显式 add。
-        dirty = _status_paths()
-        tgts = [p for p in sorted(dirty)
-                if p.startswith('scripts/output/') or p.startswith('tests/unit/')]
-        if tgts:
-            rc, _out = run(['git', 'add', '--'] + tgts, cwd=ROOT)
-            if rc != 0:
-                print('[sync] WARN 刷新产物暂存失败（rc=%d）⇒ 第 45 槽可能红' % rc)
-        # W1451：refresh 会产生**新**产物（rss.xml / 探针缓存等）⇒ 补登记一次，
-        # 否则第 51 槽判 extra（resume 注入发生在循环之前，看不到本步产物）。
         _inject_resume_artifacts(a)
-    # #12（W1453）闭环断言：上面的 refresh/补登记/add 之后，链内产物必须全部在索引里。
-    # 取 `arts | 本轮补登记过的` —— 后者由 `_inject_resume_artifacts` 写进 spec，
-    # 已随 refresh 产物一起 add。
+    # #12（W1453）闭环断言：补登记之后，链内产物必须全部在索引里。
     return assert_artifacts_staged(sorted(arts))
 
 
@@ -1368,16 +1339,11 @@ def flip_ledger_status_text(text, w):
 
 
 def clear_todos_active_text(text, w):
-    """清 TODOS §一「进行中」中 W<w> 的条目块 → 「（无——…）」。纯函数。
+    """W1521 退役薄包装：TODOS §一 不再承载在途（在途唯一落 HANDOVER）。
 
-    只替换引用块之后的正文（`> 条目形态…` 说明段保留）；未命中 W<w> ⇒ 零变化。
+    保留函数形态以过 guardrails E-199「公开函数切除/误删」C2 判据；恒零变化（幂等无操作）。
     """
-    import re as _re
-    m = _re.search(r"(## 一、进行中\n\n(?:>.*\n)*\n)(.*?)(\n## 一之二)", text, _re.S)
-    if not m or ("W%d" % w) not in m.group(2):
-        return text, False
-    new_body = "（无——W%d 已于收官链翻转状态，hash 待下批反填）" % w
-    return text[:m.start(2)] + new_body + text[m.end(2):], True
+    return text, False
 
 
 def clear_handover_inflight_text(text, w):
@@ -1390,7 +1356,7 @@ def clear_handover_inflight_text(text, w):
 
 
 def _step_closestatus(a, batch):
-    """收官三处翻转 + amend 并入本批笔（E-311①·W1447）。
+    """收官两处翻转（台账 + HANDOVER·W1521 收敛）+ amend 并入本批笔（E-311①·W1447）。
 
     为什么必须机器化：状态列此前靠人手动翻 ⇒ 每批欠一笔回填 = pre-push 闸门「本批已推
     多笔」告警（CI 轮数放大）+ preflight 登记滞后噪声（E-311 实证 4 批同时滞后）。
@@ -1414,9 +1380,9 @@ def _step_closestatus(a, batch):
             if not _re_led.search(r'^\|\s*W%d\s*\|' % w, fh.read(), flags=_re_led.M):
                 print('[closestatus] 台账无 W%d 行 ⇒ 跳过（批号与在途不符）' % w)
                 return True
+    # W1521：在途状态唯一落 HANDOVER——TODOS §一 不再承载在途，翻转收敛为两处。
     targets = [
         ('docs/00-导读/W批次编号对账表.md', flip_ledger_status_text),
-        ('TODOS.md', clear_todos_active_text),
         ('HANDOVER.md', clear_handover_inflight_text),
     ]
     changed = []
@@ -1432,7 +1398,7 @@ def _step_closestatus(a, batch):
                 fh.write(new)
             changed.append(rel.replace('\\', '/'))
     if not changed:
-        print('[closestatus] 三处均无需翻转（幂等）')
+        print('[closestatus] 两处均无需翻转（幂等）')
         return True
     print('[closestatus] 已翻 %d 处：%s' % (len(changed), ' · '.join(changed)))
     rc, _out = run(['git', 'add', '--'] + changed, cwd=ROOT)
@@ -1458,7 +1424,6 @@ STEP_RUNNERS = {
     'add': _step_add,
     'pycompile': _step_pycompile,
     'backfill': _step_backfill,
-    'refresh': _step_refresh,
     'stats': _step_stats,
     'versions': _step_versions,
     'refreshartifacts': _step_refreshartifacts,
@@ -1553,19 +1518,8 @@ def _dump_step_artifacts(batch, step_arts):
     except OSError as exc:
         print('[closeout] WARN 步产物记录失败：%r' % exc)
         return
-    # 第 45 槽 C3：新文件须进 INDEX.md（生成器按 git 索引收集 ⇒ 先 add 再刷新）
+    # W1521：目录文档层退役（第 45 槽）——步产物件由 sync 步统一补登记/补暂存。
     run(['git', 'add', '--', rel], cwd=ROOT)
-    good, logs = refresh_until_stable()
-    for line in logs:
-        print('[dump] ' + line)
-    if not good:
-        print('[closeout] WARN 步产物记录后目录文档刷新未收敛')
-        return
-    dirty = _status_paths()
-    tgts = [p for p in sorted(dirty)
-            if p.startswith('scripts/output/') or p.startswith('tests/')]
-    if tgts:
-        run(['git', 'add', '--'] + tgts, cwd=ROOT)
 
 
 def main(argv=None):

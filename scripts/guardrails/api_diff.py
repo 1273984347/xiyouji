@@ -141,16 +141,42 @@ def _raised(fn: ast.FunctionDef | ast.AsyncFunctionDef) -> list[str]:
     return found
 
 
+def _declared_removals() -> set[tuple[str, str]]:
+    """申报退役清单（W1521·与 check_rewrite_integrity 同一 allowlist 文件）。
+
+    E-199 的 C2 与 api_diff 的「删除公开函数」对同一事实源判定：清单内（路径, 函数名）
+    的删除属审批过的退役，降级为报告不判破坏；未申报的删除仍判破坏。
+    """
+    declared: set[tuple[str, str]] = set()
+    allow = Path(__file__).resolve().parent / "rewrite-integrity-allowlist.txt"
+    try:
+        for ln in allow.read_text(encoding="utf-8").splitlines():
+            ln = ln.strip()
+            if not ln or ln.startswith("#"):
+                continue
+            parts = ln.split()
+            if len(parts) >= 2:
+                declared.add((parts[0], parts[1]))
+    except OSError:
+        pass
+    return declared
+
+
 def diff_one(rel: str, base: dict[str, Signature], cur: dict[str, Signature]) -> tuple[list[str], list[str]]:
     lines: list[str] = []
     breaking: list[str] = []
+    declared = _declared_removals()
     for name in sorted(cur.keys() - base.keys()):
         lines.append(f"+ 新增公开函数 {name}({', '.join(p[0] for p in cur[name].params)})")
     for name in sorted(base.keys() - cur.keys()):
         lines.append(f"- 删除公开函数 {name}")
+        if (rel.replace("\\", "/"), name) in declared:
+            lines.append("  · 申报退役（rewrite-integrity-allowlist·W1521）——不判破坏")
+            continue
         breaking.append(name)
     for name in sorted(base.keys() & cur.keys()):
         old, new = base[name], cur[name]
+        declared_now = (rel.replace("\\", "/"), name) in declared
         if old.params != new.params:
             lines.append(f"~ {name}: 参数变化 {_fmt_params(old)} → {_fmt_params(new)}")
             # W1144 根修（铁律 15·判据缺陷修正）：尾部追加**带默认值**的参数 = 向后兼容
@@ -161,18 +187,22 @@ def diff_one(rel: str, base: dict[str, Signature], cur: dict[str, Signature]) ->
                 and new.params[: len(old.params)] == old.params
                 and all(p[2] for p in new.params[len(old.params):])
             )
-            if not tail_added:
+            # W1521：申报清单内的签名变化 = 审批过的退役（降级为报告，不判破坏）。
+            if not tail_added and not declared_now:
                 breaking.append(name)
         if old.returns != new.returns:
             lines.append(f"~ {name}: 返回注解变化 -> {old.returns or 'None'} → -> {new.returns or 'None'}")
-            breaking.append(name)
+            if not declared_now:
+                breaking.append(name)
         added, removed = new.raises - old.raises, old.raises - new.raises
         if added:
             lines.append(f"~ {name}: 新增 raise {', '.join(sorted(added))}")
-            breaking.append(name)
+            if not declared_now:
+                breaking.append(name)
         if removed:
             lines.append(f"~ {name}: 移除 raise {', '.join(sorted(removed))}")
-            breaking.append(name)
+            if not declared_now:
+                breaking.append(name)
     return lines, breaking
 
 

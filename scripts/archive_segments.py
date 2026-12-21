@@ -59,12 +59,8 @@ TARGETS = {
         "re_seg": RE_CL_SEG,
         "arc_mode": "top",
     },
-    "file-index": {
-        "src": os.path.join("scripts", "output", "file-index.md"),
-        "arc": os.path.join("archive", "docs", "file-index-ARCHIVE.md"),  # W1228 修：与 tracked 实名一致（原大写 FILE-INDEX 在 Linux 下解析为另一文件）
-        "re_seg": RE_FI_SEG,
-        "arc_mode": "append",
-    },
+    # W1521：file-index 面随目录文档双轨层退役——腾窗目标收敛为 CHANGELOG 单面；
+    # 台账行窗口仍由 archive_ledger_rows.py 独立承担。
 }
 
 
@@ -524,7 +520,7 @@ def move(target, keep, apply, batch_tag, max_bytes=None, chunk=50, boundary=None
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="治理文档版段滚动归档（W960·默认双窗档：段数窗 + 字节窗先到者为准）")
-    ap.add_argument("--target", choices=["changelog", "file-index", "both"], default="both")
+    ap.add_argument("--target", choices=["changelog"], default="changelog")  # W1521：file-index 面退役（选项保留兼容旧调用，both/changelog 同义）
     ap.add_argument("--keep", type=int, default=None,
                     help="段数档：正本保留段数（显式给定时为纯段数档；不给则默认双窗档）")
     ap.add_argument("--max-bytes", type=int, default=None,
@@ -550,7 +546,7 @@ def main() -> int:
             ap.error("--headroom 必须 >=0 且 < --max-bytes")
         budget = args.max_bytes - args.headroom  # W1340（P0-2）：留水位，不迁到贴线
 
-    faces = [t for t in ("changelog", "file-index") if args.target in (t, "both")]
+    faces = ["changelog"]  # W1521：腾窗目标收敛 CHANGELOG 单面
     results = {}
     if budget is not None:
         ws_all = {t: _face_ws(t) for t in faces}

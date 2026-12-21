@@ -190,7 +190,7 @@ npx lighthouse http://localhost:8000/dashboard.html `
 ## 8. 双索引
 
 - [CHANGELOG.md](../../CHANGELOG.md) — v2.3.99 W500
-- [scripts/output/file-index.md](../../scripts/output/file-index.md) — W234-E1 / W399 / W400 / W401 / W500
+- scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log） — W234-E1 / W399 / W400 / W401 / W500
 
 ## 10. 桌面版发布（W804）
 

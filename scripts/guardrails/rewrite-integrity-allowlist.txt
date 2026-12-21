@@ -1,0 +1,35 @@
+# W1521 治理精简：有意退役的公开函数申报清单（E-199 C2 申报面·用户批准「化繁为简」批次）
+# 形态：相对路径.py  函数名  # 批次 理由；未申报的函数消失仍判红
+scripts/rebuild_section.py  rebuild_file_index  # W1521 治理精简第二批（对象面退役）
+scripts/utils/gate_common.py  parse_todos_active  # W1521 治理精简第二批（对象面退役）
+scripts/version_surface.py  advance_project_note_head  # W1521 治理精简第二批（对象面退役）
+scripts/version_surface.py  advance_project_note_item  # W1521 治理精简第二批（对象面退役）
+scripts/version_surface.py  advance_readme  # W1521 治理精简第二批（对象面退役）
+scripts/version_surface.py  advance_structure  # W1521 治理精简第二批（对象面退役）
+scripts/version_surface.py  advance_workflows_readme  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1102_batch_closeout.py  test_refresh_until_stable_converges  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1114_version_surface.py  test_project_note_two_lines_advanced  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1114_version_surface.py  test_readme_version_line_advanced  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1114_version_surface.py  test_structure_version_line_advanced  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1114_version_surface.py  test_workflows_interval_advanced  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1447_closestatus.py  test_clear_todos_keeps_contract_note  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1447_closestatus.py  test_clear_todos_keeps_note_block  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1447_closestatus.py  test_clear_todos_other_batch_is_noop  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1474_rebuild_segment_boundary.py  test_file_index_heading_not_self_match  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1116_selfcheck_gates.py  test_registration_file_index_missing_red  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1116_selfcheck_gates.py  test_registration_ledger_row_missing_red  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1120_size_threshold_and_rebuild.py  test_boundary_check_flags_misalignment  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1120_size_threshold_and_rebuild.py  test_rebuild_inserts_when_missing  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1120_size_threshold_and_rebuild.py  test_rebuild_only_touches_own_segment  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1122_cascade_idempotence.py  test_agents_face_collapses_duplicated_entries  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1122_cascade_idempotence.py  test_agents_face_inserts_note_in_batch_order  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1122_cascade_idempotence.py  test_agents_face_inserts_note_when_absent  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1122_cascade_idempotence.py  test_agents_face_is_idempotent_on_rerun  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1122_cascade_idempotence.py  test_agents_face_replaces_stale_note  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1122_cascade_idempotence.py  test_agents_face_rerun_does_not_accumulate_entries  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1122_cascade_idempotence.py  test_locate_workflows_marker_finds_batch_marker  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1391_tool_batch.py  test_tools_inventory_regen_is_idempotent  # W1521 治理精简第二批（对象面退役）
+tests/unit/test_w1453_cascade_guards.py  test_file_index_has_no_shell_section  # W1521 治理精简第二批（对象面退役）
+scripts/check_governance_docs.py  resume_visibility_issues  # W1521 治理精简第二批（签名随三方→两向收敛）
+tests/unit/test_w1142_volume_remedies.py  TestArchiveKeepFloor.test_full_migration_blocked  # W1521 治理精简第二批（file-index 腾窗面退役）
+tests/unit/test_w1142_volume_remedies.py  TestArchiveKeepFloor.test_small_migration_passes  # W1521 治理精简第二批（file-index 腾窗面退役）

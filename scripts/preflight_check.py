@@ -741,31 +741,25 @@ def _step_resume_visibility(self_num, problems):
         print("NOTE  续接可见性：未声明 --self，跳过开工登记核对（建议始终带 --self）")
         return
     try:
-        todos = open(os.path.join(ROOT, "TODOS.md"), encoding="utf-8").read()
         hand = open(os.path.join(ROOT, "HANDOVER.md"), encoding="utf-8").read()
     except OSError as exc:
-        print(f"FAIL  续接可见性：TODOS/HANDOVER 不可读（{exc}）")
-        problems.append("续接面不可读（TODOS.md / HANDOVER.md）")
+        print(f"FAIL  续接可见性：HANDOVER 不可读（{exc}）")
+        problems.append("续接面不可读（HANDOVER.md）")
         return
-    active = _gc.parse_todos_active(todos)
+    # W1521：在途状态唯一落 HANDOVER（TODOS 只承载后续队列）——检查收敛为单源。
     inflight = _gc.parse_handover_inflight(hand)
-    issues = []
-    if active is None:
-        issues.append("TODOS.md 缺「## 一、进行中」段")
-    elif self_num not in active:
-        issues.append(f"TODOS.md §一 未登记 W{self_num}（须含 当前步骤/下一步/判据/关键文件）")
     if inflight is None:
-        issues.append("HANDOVER.md 缺「当前在途 = 无|W####」锚点行")
+        issues = ["HANDOVER.md 缺「当前在途 = 无|W####」锚点行"]
     elif self_num not in inflight:
-        issues.append(f"HANDOVER.md「当前在途」未含 W{self_num}")
-    if active is not None and inflight is not None and active != inflight:
-        issues.append(f"TODOS §一 {sorted(active)} ≠ HANDOVER 当前在途 {sorted(inflight)}（两处须同步）")
+        issues = [f"HANDOVER.md「当前在途」未含 W{self_num}"]
+    else:
+        issues = []
     if issues:
         for ln in issues:
             print("FAIL  续接可见性：" + ln)
-        problems.append("续接面未登记/未同步（第 22 槽 C8 同口径）")
+        problems.append("续接面未登记（HANDOVER 单源·W1521 收敛）")
     else:
-        print(f"OK    续接可见性：W{self_num} 已在 TODOS §一 与 HANDOVER「当前在途」同步登记")
+        print(f"OK    续接可见性：W{self_num} 已在 HANDOVER「当前在途」登记")
 
 
 def _step_ledger_edition(problems):

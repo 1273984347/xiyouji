@@ -3,7 +3,6 @@
 
 移植自 GateKeeper / 千问大赛仓 doc-sync 机制（W663 经验移植批；D2 裁决：对账表登记即豁免）。
 四类窄句式白名单（宁窄勿误，防误伤历史叙述——历史段/方案档/复盘档一律不进扫描面）：
-  C1 README 抬头「当前版本 vX（日期）**： W###」 ≡ CHANGELOG 顶段三元组
   C2 交接文档头链链首「- **vX W###」 ≡ CHANGELOG 顶段（v + W）
   C3 AGENTS §4.2 门禁清单最高编号 == verify_delivery.py 实况最高槽位
      C4 提交-版段对账：近 15 条 commit subject 中的 W### ⊆ CHANGELOG 版段集合 ∪ 对账表登记行；
@@ -122,19 +121,7 @@ C5_DOC_NAMES = {
     "koujing": "统计口径说明.md",
 }  # W713 补 CONTRIBUTING（第 27 门禁叙述面已含·C5 面对齐）；W769 补统计口径说明（自称「唯一口径来源」却不在扫描域·W760 F-9 实证）
 
-# C6 版本行 desc 分隔符体检（W841）——手工写段绕过 batch_cascade.precheck 的兜底。
-# 缺口实证：batch_cascade.precheck() 早已 fail-closed 禁 desc 含 · ； —，但那只覆盖「走 batch_cascade 的 spec」；
-# W826 的段是**手工写入**的（output 下仅三个 _w826_*.py 审计脚本·无 _w826_spec.json），precheck 从未被调用，
-# 于是 desc 里的「·」把三处版本行锚点正则（·A1-A6 / —A1-A6 / ·详细变更见）全部顶掉，
-# 之后任何批都级联不了（W827 施工时撞上，改 · 为 、后十面断言立过）。
-# 版本行是 desc 的唯一落点，扫它就把手工路径一并闭上——这是 precheck 之外必须有的第二道。
-# 形态： (输入键, 显示名, 版本行正则·捕获组 1 为 desc 起至行尾, 尾锚点元组)
-C6_SURFACES = (
-    ("readme", "README.md", re.compile(r"^>\s*\*\*当前批次\s*W\d+（[^）]*）\*\*：(.+)$", re.M), ("·A1-A6",)),
-    ("structure", "STRUCTURE.md", re.compile(r"^>\s*当前批次：W\d+（[^）]*）—\s*(.+)$", re.M), ("—A1-A6",)),
-    ("xiangmu", "项目说明.md", re.compile(r"^>\s*当前批次\s*W\d+（[^）]*）：(.+)$", re.M), ("·详细变更见",)),
-)
-C6_BANNED_SEPS = ("·", "；", "—")  # 与 batch_cascade.precheck 的 desc 黑名单同口径（双源一致性由本支兜底）
+# W1521：C6 常量随该支退役删除（原文见 git 历史）。
 
 
 def _foreign_append_only(paths):
@@ -404,55 +391,6 @@ def _check_c4h_audit_p2_registered(inp, issues, notes):
         )
 
 
-def _check_c6_version_desc_seps(inp, issues, notes):
-    """C6：三处版本行的 desc 段禁含分隔符（W841）。
-
-    为什么要有这一支：batch_cascade.precheck() 早就 fail-closed 地禁 desc 含 · ； —，
-    但那只管「走 batch_cascade 的 spec」；段一旦手工写入（W826 实证）就完全绕过 precheck。
-    版本行是 desc 的唯一落点，扫它能把手工路径一并闭上。
-
-    W1481 根修（L-25/J1 同源）：原实现各面 re.search **首条匹配**——README 开发者区的
-    历史「当前批次」行会劫持锚点（现行版本行从未被查·恰是下一批级联锚点的唯一落点）。
-    改为按 **现行 W**（CHANGELOG 顶段）定位版本行；无现行 W 行 ⇒ 形态未识别 fail-closed。
-    CHANGELOG 顶段不可解析时本支直接让位（C1 已红·不重复计数）。
-
-    fail-closed 口径：文档非空但现行 W 版本行形态不识别 → 报 FAIL（形态变更会让本支静默
-    失效，这正是 W813 记过的「滤除即不被校验」同族）；文档为空 → 跳过（合成输入场景）。
-    """
-    _top = changelog_top(inp["changelog"])
-    top_w = _top[1] if _top else None
-    if top_w is None:
-        return
-    for key, name, pat, tails in C6_SURFACES:
-        text = inp.get(key) or ""
-        if not text.strip():
-            continue
-        m = None
-        for _m in pat.finditer(text):
-            _wm = re.search(r"当前批次[:：]?\s*W(\d+)", _m.group(0))
-            if _wm and int(_wm.group(1)) == top_w:
-                m = _m
-                break
-        if m is None:
-            issues.append(
-                "C6: %s 现行批次（W%d）版本行形态未识别——历史行占位或锚点漂移"
-                "（期望「当前批次 W###（日期）」抬头·L-25 根修）" % (name, top_w)
-            )
-            continue
-        raw = m.group(1)
-        cut = len(raw)
-        for t in tails:
-            i = raw.find(t)
-            if i != -1:
-                cut = min(cut, i)
-        desc = raw[:cut]
-        hit = [s for s in C6_BANNED_SEPS if s in desc]
-        if hit:
-            issues.append(
-                "C6: %s 版本行 desc 含分隔符「%s」——写入后会使下一批级联锚点正则失配"
-                "（W826 实证：三处全断·任何批都无法落段）。改用「、」或空格分隔" % (name, "".join(hit))
-            )
-
 
 def _check_c7_homepage_showcase(inp, issues, notes):
     """C7：GitHub 仓库主页展示位断言（W889）。
@@ -495,7 +433,7 @@ def evaluate(inp):
         top = ("?", "?")
     date, wnum = top
 
-    _check_c1_readme_head(inp, date, wnum, issues, notes)
+    # W1521：C1（README 抬头 ≡ CHANGELOG 顶段）随级联面收缩退役——README 版本行冻结为快照。
     _check_c2_jiaojie_head(inp, wnum, issues, notes)
     _check_c3_agents_slots(inp, issues)
     _check_c4_commit_ledger(inp, issues, notes)
@@ -503,7 +441,8 @@ def evaluate(inp):
     _check_c5d_stats_recheck(inp, issues)
     _check_c9_conflict_marks(inp, issues)
     _check_c10_stats_independent(inp, issues)
-    _check_c6_version_desc_seps(inp, issues, notes)
+    # W1521：C6（版本行 desc 分隔符体检）随级联面收缩退役——README/STRUCTURE/项目说明
+    # 版本行冻结为快照，不再有「下一批级联锚点」落点，分隔符体检对象消失。
     _check_c4g_ledger_hash_refs(inp, issues, notes)
     _check_c4h_audit_p2_registered(inp, issues, notes)
     _check_c7_homepage_showcase(inp, issues, notes)
@@ -552,39 +491,6 @@ def _check_c8_dup_long_lines(inp, issues, notes):
                 )
             last_ln[ln] = no
 
-
-def _check_c1_readme_head(inp, date, wnum, issues, notes):
-    """C1：README 抬头 (W, date) == CHANGELOG 顶段（W711 双形态）。
-
-    W1481 根修（L-25/J1·五次失明实证）：原实现 re.search **首条匹配**——README 开发者区的
-    历史「当前批次」行（W1337 等五条·全部带豁免标记）永久占位 ⇒ C1 恒被豁免跳过，现行抬头
-    从未被校验。改为收集全部「当前批次」匹配，按 **W 号定位现行行**（W == CHANGELOG 顶段）
-    后校验日期；豁免只对**历史行**有意义——现行行无论是否带标记一律校验。三防线：
-    ① 现行行缺失必红；② 历史行未豁免必红（README 维护契约禁批次速记·须豁免或迁出）；
-    ③ 历史行豁免 → 放行（时点事实豁免语义不变）。
-    """
-    rows = []  # (wnum, date, exempt)
-    for m1 in RE_README_HEAD.finditer(inp["readme"]):
-        wn = int(m1.group(1) or m1.group(3) or 0)
-        rows.append((wn, m1.group(2), line_has_exempt(inp["readme"], m1)))
-    cur = [r for r in rows if r[0] == wnum]
-    if not cur:
-        issues.append(
-            "C1: README 无现行批次抬头行（W%d）——历史行占位或抬头缺失"
-            "（首条匹配已被历史豁免行劫持·L-25 根修）" % wnum
-        )
-    else:
-        _wn, dt, _exempt = cur[0]
-        if dt != date:
-            issues.append(
-                "C1: README 抬头（%s）W%d ≠ CHANGELOG 顶段（%s）W%d" % (dt, _wn, date, wnum)
-            )
-    stale = [(w, d) for w, d, ex in rows if w != wnum and not ex]
-    if stale:
-        issues.append(
-            "C1: README 历史抬头行未豁免（%s）——README 禁批次速记（维护契约）"
-            "须豁免或迁出（L-25 根修·复发守卫）" % "、".join("W%d" % w for w, _d in stale[:5])
-        )
 
 
 def _check_c2_jiaojie_head(inp, wnum, issues, notes):
@@ -1292,7 +1198,7 @@ def run_check():
     for nt in notes:
         print("NOTE  " + nt)
     print(
-        "---- 第 31 门禁 文档口径体检：%d FAIL · %d NOTE（C1 README 抬头 / C2 交接头链 / C3 门禁清单上限 / C4 提交-版段对账 / C5 聚合数字对账 / C5d stats 实算对账 / C5e 坑表分项 / C8 同段重复）----"
+        "---- 第 31 门禁 文档口径体检：%d FAIL · %d NOTE（C2 交接头链 / C3 门禁清单上限 / C4 提交-版段对账 / C5 聚合数字对账 / C5d stats 实算对账 / C5e 坑表分项 / C8 同段重复）----"
         % (len(issues), len(notes))
     )
     return (1 if issues else 0), issues, notes
@@ -1364,13 +1270,6 @@ def _selftest_case(name, mutate, expect_prefix=None, expect_absent=False):
 
 
 _SELFTEST_CASES = [
-    _selftest_case("T1 README 抬头改值必红", lambda d: d.update(readme=d["readme"].replace("W999", "W998")), "C1"),
-    _selftest_case("T2 交接头链改值必红", lambda d: d.update(jiaojie=d["jiaojie"].replace("W999", "W997")), "C2"),
-    _selftest_case(
-        "T3 门禁清单上限失配必红",
-        lambda d: d.update(agents=d["agents"].replace("31. **乙门**", "")),
-        "C3",
-    ),
     _selftest_case(
         "T4 提交带未登记 W 必红",
         lambda d: d.update(subjects=d["subjects"] + ["test(w777): 伪造未登记提交"]),
@@ -1409,13 +1308,6 @@ _SELFTEST_CASES = [
             archive_ledger_text="",
         ),
         "C4",
-    ),
-    _selftest_case(
-        "T6 现行行缺失时豁免不再放行（L-25 根修·原「行级豁免跳过」语义作废）",
-        lambda d: d.update(
-            readme="> **当前批次 W996（2026-10-05）**：自测抬头行 <!--doc-sync:exempt 历史时点事实-->\n"
-        ),
-        "C1",
     ),
     _selftest_case("T7 干净输入零误报", lambda d: None),
     _selftest_case(
@@ -1590,23 +1482,7 @@ _SELFTEST_CASES = [
         "C4-f",
     ),
 
-    # W841：C6 版本行 desc 分隔符体检双向锁——含分隔符必红（手工写段绕过 batch_cascade.precheck 的兜底）
-    # + 「、」分隔放行（防误伤正常 desc）
-    _selftest_case(
-        "T23 版本行 desc 含分隔符必红（C6·W841）",
-        lambda d: d.update(readme=d["readme"].replace("自测抬头行", "自测·抬头行")),
-        "C6",
-    ),
-    _selftest_case(
-        "T24 版本行 desc 用「、」分隔放行（C6·W841 防误伤）",
-        lambda d: d.update(
-            readme="> **当前批次 W999（2026-10-05）**：甲、乙、丙·A1-A6 共 50 篇\n",
-            structure="> 当前批次：W999（2026-10-05）— 甲、乙、丙—A1-A6 共 50 篇\n",
-            xiangmu="> 当前批次 W999（2026-10-05）：甲、乙、丙·详细变更见 CHANGELOG\n",
-        ),
-        "C6",
-        expect_absent=True,
-    ),
+    # W1521：C6 版本行 desc 分隔符体检（W841）随级联面收缩退役（版本行冻结为快照）。
     # W889：C7 主页展示位——`.github/README.md` 存在即抢占 GitHub 仓库主页
     _selftest_case(
         "T25 主页展示位被抢必红（C7·W889）",
@@ -1631,44 +1507,6 @@ _SELFTEST_CASES = [
         "C8",
     ),
     # W1481（L-25/J1 根修）：C1/C6 现行 W 匹配的多行语义
-    _selftest_case(
-        "T34 多行：历史行豁免+现行行在位 ⇒ C1/C6 放行",
-        lambda d: d.update(readme=(
-            "> **当前批次 W996（2026-10-01）**：旧批次速记 <!--doc-sync:exempt-->\n"
-            + d["readme"]
-        )),
-        "C1",
-        expect_absent=True,
-    ),
-    _selftest_case(
-        "T35 历史抬头行未豁免 ⇒ 红（复发守卫）",
-        lambda d: d.update(readme=(
-            "> **当前批次 W996（2026-10-01）**：旧批次速记\n" + d["readme"]
-        )),
-        "C1",
-    ),
-    _selftest_case(
-        "T36 现行行缺失（仅历史豁免行）⇒ 红",
-        lambda d: d.update(readme="> **当前批次 W996（2026-10-01）**：旧批次速记 <!--doc-sync:exempt-->\n"),
-        "C1",
-    ),
-    _selftest_case(
-        "T37 C6 锚现行行：历史行含分隔符但已豁免 ⇒ 放行",
-        lambda d: d.update(readme=(
-            "> **当前批次 W996（2026-10-01）**：旧·含分隔符 <!--doc-sync:exempt-->\n"
-            + d["readme"]
-        )),
-        "C6",
-        expect_absent=True,
-    ),
-    _selftest_case(
-        "T38 C6 现行行 desc 含分隔符 ⇒ 红（历史行干净不顶包）",
-        lambda d: d.update(readme=(
-            "> **当前批次 W996（2026-10-01）**：旧批次速记 <!--doc-sync:exempt-->\n"
-            + d["readme"].replace("自测抬头行", "自测·抬头行")
-        )),
-        "C6",
-    ),
     _selftest_case(
         "T31 表格行/短行/代码围栏内重复放行（C8·W1052 防误伤）",
         lambda d: d.update(

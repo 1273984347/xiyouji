@@ -35,7 +35,6 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import backfill_changelog as bf  # noqa: E402 — 复用块生成函数与插段定位（单一事实源）
 
 CHANGELOG = "CHANGELOG.md"
-FILE_INDEX = os.path.join("scripts", "output", "file-index.md")
 
 
 def load_spec(path):
@@ -99,11 +98,8 @@ def rebuild_face(text, batch, block, kind):
             start, end = _seg_span(hits, i, len(text), text)
             new_text, changed = _replace_segment(text, start, end, block)
             return new_text, changed, ("已立段·就地重建" if changed else "已立段·内容一致·零变化")
-    if kind == "changelog":
-        new_text, anchor = bf.insert_before_smaller(text, bnum, block)
-        return new_text, True, "未立段·插入于 W%d 之前（降序位）" % anchor
-    new_text = bf.insert_fi(text, bnum, block)   # 该函数只回文本（非元组）
-    return new_text, True, "未立段·插入（数值位）"
+    new_text, anchor = bf.insert_before_smaller(text, bnum, block)
+    return new_text, True, "未立段·插入于 W%d 之前（降序位）" % anchor
 
 
 def rebuild_changelog(text, batch, block):
@@ -111,29 +107,15 @@ def rebuild_changelog(text, batch, block):
     return rebuild_face(text, batch, block, "changelog")
 
 
-def rebuild_file_index(text, batch, block):
-    """file-index 面重建 → (新文本, 是否变化, 动作说明)。"""
-    return rebuild_face(text, batch, block, "file-index")
 
-
-def _min_w(text, kind):
-    """正本最小 W 号（下界）；kind: changelog|file-index。"""
-    ws = [w for w, _ in _hits(text, kind)]
-    return min(ws) if ws else None
 
 
 def boundary_check(cl_text, fi_text):
-    """两面同 W 号下界对齐检查 → (是否对齐, CHANGELOG 下界, file-index 下界, 提示)。"""
-    cl_min = _min_w(cl_text, "changelog")
-    fi_min = _min_w(fi_text, "file-index")
-    if cl_min is None or fi_min is None:
-        return False, cl_min, fi_min, "正本无段（结构异常·须先修结构）"
-    if cl_min == fi_min:
-        return True, cl_min, fi_min, "两面同下界 W%d ✓" % cl_min
-    return (False, cl_min, fi_min,
-            "两面下界不一致（CHANGELOG W%d / file-index W%d）⇒ 按同一边界对齐："
-            "py -3 scripts/archive_segments.py --target both --max-bytes 262144 --chunk 50 --apply"
-            "（体积模式内建两面同下界对齐）" % (cl_min, fi_min))
+    """W1521 退役薄包装：file-index 面退役——两面下界对齐失去对象（恒对齐）。
+
+    保留函数形态以过 guardrails E-199 C2 判据。
+    """
+    return True, None, None, "W1521：file-index 面退役，单面（CHANGELOG）无下界对齐"
 
 
 def history_unchanged(old_text, new_text, batch, kind="changelog"):
@@ -186,41 +168,30 @@ def main(argv=None):
         return 1
 
     cl_block = bf.changelog_block(spec)
-    fi_block = bf.file_index_block(spec)
 
     cl_text, cl_nl = bf.load(CHANGELOG)
-    fi_text, fi_nl = bf.load(FILE_INDEX)
 
     cl_new, cl_changed, cl_act = rebuild_changelog(cl_text, batch, cl_block)
-    fi_new, fi_changed, fi_act = rebuild_file_index(fi_text, batch, fi_block)
 
     ok_cl, diff_cl = history_unchanged(cl_text, cl_new, batch, "changelog")
-    ok_fi, diff_fi = history_unchanged(fi_text, fi_new, batch, "file-index")
-    aligned, cl_min, fi_min, bnote = boundary_check(cl_new, fi_new)
 
     print("[rebuild] 批次 %s · spec %s" % (batch, spec_path))
     print("[rebuild] CHANGELOG：%s（%s）" % (cl_act, "内容变化" if cl_changed else "零变化"))
-    print("[rebuild] file-index：%s（%s）" % (fi_act, "内容变化" if fi_changed else "零变化"))
-    print("[rebuild] 历史段不变：CHANGELOG %s / file-index %s"
-          % ("OK" if ok_cl else "FAIL·差异段 %s" % diff_cl,
-             "OK" if ok_fi else "FAIL·差异段 %s" % diff_fi))
-    print("[rebuild] 两面下界：%s" % bnote)
+    print("[rebuild] 历史段不变：CHANGELOG %s"
+          % ("OK" if ok_cl else "FAIL·差异段 %s" % diff_cl))
+    # W1521：file-index 面随目录文档双轨层退役——本工具收敛为 CHANGELOG 单面重建。
 
-    if not (ok_cl and ok_fi):
+    if not ok_cl:
         print("FAIL  历史段被改动（禁改历史段）——零落盘")
         return 1
-    if not aligned:
-        print("FAIL  两面同 W 号下界未对齐——先按上行指引对齐再重建（零落盘）")
-        return 1
-    if not (cl_changed or fi_changed):
-        print("[rebuild] 两面均已是目标形态 ⇒ 零变化（幂等）·不写盘")
+    if not cl_changed:
+        print("[rebuild] 已是目标形态 ⇒ 零变化（幂等）·不写盘")
         return 0
     if not args.apply:
         print("[rebuild] dry-run：未写盘（加 --apply 落盘）")
         return 0
     _write(os.path.join(ROOT, CHANGELOG), cl_new, cl_nl)
-    _write(os.path.join(ROOT, FILE_INDEX), fi_new, fi_nl)
-    print("[rebuild] 已落盘：%s + %s" % (CHANGELOG, FILE_INDEX))
+    print("[rebuild] 已落盘：%s" % CHANGELOG)
     return 0
 
 

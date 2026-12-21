@@ -13,27 +13,9 @@ DATE = '2026-11-03'
 DESC = '落段收官链加版本面幂等推进步并修交接文档当前 HEAD 句缺失缺陷'
 
 
-def _sample_readme():
-    return '> **当前批次 W1113（2026-11-03）**：旧描述·A1-A6<!--doc-sync:exempt-->'
-
-
-def _sample_structure():
-    return '> 当前批次：W1113（2026-11-03）— 旧描述—A1-A6'
-
-
-def _sample_project_note():
-    return '''> 当前批次 W1113（2026-11-03）：旧描述·详细变更见 CHANGELOG
-- **当前版本**：W1113（2026-11-03）— 旧描述'''
-
-
 def _sample_citation():
     return '''version: "W1113" # 批次号形态
 date-released: "2026-11-03"'''
-
-
-def _sample_workflows():
-    return '''> **W234-E1 → W450-W1113** — 西游记解读项目（''' + vs.WINPATH + '''，W1113）的 GitHub Actions 工作流层。
-> **W450-W1113**：verify 门禁体系扩展'''
 
 
 def _sample_handover():
@@ -41,26 +23,9 @@ def _sample_handover():
 ## 一、当前进度（W1113 旧描述；更早批次详见 CHANGELOG.md）'''
 
 
-def test_readme_version_line_advanced():
-    out, changed = vs.advance_readme(_sample_readme(), BATCH, DATE, DESC)
-    assert changed is True
-    assert '> **当前批次 W1114（2026-11-03）**：' + DESC + '·A1-A6' in out
-    assert '<!--doc-sync:exempt-->' in out, '尾部豁免标记必须保留'
-
-
-def test_structure_version_line_advanced():
-    out, changed = vs.advance_structure(_sample_structure(), BATCH, DATE, DESC)
-    assert changed is True
-    assert '> 当前批次：W1114（2026-11-03）— ' + DESC + '—A1-A6' in out
-
-
-def test_project_note_two_lines_advanced():
-    out, changed = vs.advance_project_note_head(_sample_project_note(), BATCH, DATE, DESC)
-    assert changed is True
-    assert '> 当前批次 W1114（2026-11-03）：' + DESC + '·详细变更见' in out
-    out2, changed2 = vs.advance_project_note_item(out, BATCH, DATE, DESC)
-    assert changed2 is True
-    assert '- **当前版本**：W1114（2026-11-03）— ' + DESC in out2
+def _sample_changelog_rule():
+    return '''## W1113（2026-11-03）：旧批
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1113）。'''
 
 
 def test_citation_advanced():
@@ -70,12 +35,10 @@ def test_citation_advanced():
     assert '# 批次号形态' in out, 'CITATION 行尾注释必须保留'
 
 
-def test_workflows_interval_advanced():
-    out, changed = vs.advance_workflows_readme(_sample_workflows(), BATCH)
+def test_changelog_rule_advanced():
+    out, changed = vs.advance_changelog_rule(_sample_changelog_rule(), BATCH)
     assert changed is True
-    assert 'W450-W1114' in out
-    assert 'W450-WW1114' not in out, '区间号不得出现双 W（纯数字拼接）'
-    assert '，W1114）的 GitHub Actions' in out
+    assert '（W001-W1114）' in out
 
 
 def test_handover_literals_advanced():
@@ -90,10 +53,8 @@ def test_handover_literals_advanced():
 def test_advance_is_idempotent():
     """幂等核心：同一目标推进两次 ⇒ 第二次零变化（rebase/返工可重复跑）。"""
     for fn, args in (
-        (vs.advance_readme, (_sample_readme(), BATCH, DATE, DESC)),
-        (vs.advance_structure, (_sample_structure(), BATCH, DATE, DESC)),
         (vs.advance_citation, (_sample_citation(), BATCH, DATE)),
-        (vs.advance_workflows_readme, (_sample_workflows(), BATCH)),
+        (vs.advance_changelog_rule, (_sample_changelog_rule(), BATCH)),
         (vs.advance_handover_current_head, (_sample_handover(), BATCH, DESC)),
         (vs.advance_handover_progress, (_sample_handover(), BATCH, DESC)),
     ):
@@ -107,10 +68,7 @@ def test_advance_is_idempotent():
 def test_missing_anchor_fails_closed():
     """锚点缺失必须 fail-closed（不得静默当作「已是目标」）。"""
     for fn, args in (
-        (vs.advance_readme, ('无锚点', BATCH, DATE, DESC)),
-        (vs.advance_structure, ('无锚点', BATCH, DATE, DESC)),
         (vs.advance_citation, ('无锚点', BATCH, DATE)),
-        (vs.advance_workflows_readme, ('无锚点', BATCH)),
         (vs.advance_handover_current_head, ('无锚点', BATCH, DESC)),
         (vs.advance_handover_progress, ('无锚点', BATCH, DESC)),
     ):
@@ -119,6 +77,16 @@ def test_missing_anchor_fails_closed():
         except AssertionError:
             continue
         raise AssertionError('%s 锚点缺失未 fail-closed' % fn.__name__)
+
+
+def test_retired_faces_absent_from_points():
+    """W1521：README/STRUCTURE/项目说明/workflows README 四面退役——不得回流 POINTS。"""
+    rels = {rel for rel, _ in vs.POINTS}
+    assert not rels & {"README.md", "STRUCTURE.md",
+                       "docs/00-导读/项目说明.md", ".github/workflows/README.md"}
+    assert not any(hasattr(vs, n) for n in
+                   ("advance_readme", "advance_structure", "advance_project_note_head",
+                    "advance_project_note_item", "advance_workflows_readme"))
 
 
 def test_closeout_steps_put_versions_between_stats_and_csp():
@@ -160,13 +128,12 @@ def test_closeout_main_runs_versions_step(monkeypatch):
     # 单测必须一并隔离，否则会真改仓库并因 verify 红而 rc=1。
     monkeypatch.setattr(bc, '_step_closestatus', lambda a, b: True)
     monkeypatch.setattr(bc, '_dump_step_artifacts', lambda batch, arts: None)
-    monkeypatch.setattr(bc, 'snapshot_index', lambda: ['x'])
     monkeypatch.setitem(bc.STEP_RUNNERS, 'sync', lambda a, b: True)  # W1453：sync 会真跑刷新/断言，单测须隔离
     monkeypatch.setattr(bc, 'precheck_ledger', lambda *a, **k: (True, []))
     monkeypatch.setattr(bc, 'selfref_precheck', lambda: (True, ['通过']))
     monkeypatch.setattr(vs, 'advance_all',
                         lambda batch, date, desc, head_sentence, check=False:
-                        [('README.md', True)])
+                        [('CITATION.cff', True)])
     # W1298：mock 掉刷新步（L-01 治本·W1297 引入·采集器需 playwright·单测环境无）
     monkeypatch.setattr(bc, '_run_refresh_artifacts', lambda **k: True)
     rc = bc.main(['--batch', 'W9999', '--paths', 'a.py'])
@@ -182,7 +149,7 @@ def test_closeout_versions_step_does_final_add(monkeypatch, tmp_path):
     spec.write_text(json.dumps({
         'batch': 'W9999', 'date': '2026-11-03', 'desc': '测试描述',
         'head_sentence': '测试描述',
-        'file_index_rows': ['| README.md | W9999 | x |', '| STRUCTURE.md | W9999 | x |'],
+        'file_index_rows': ['| CITATION.cff | W9999 | x |', '| HANDOVER.md | W9999 | x |'],
     }), encoding='utf-8')
     adds = []
 
@@ -194,11 +161,11 @@ def test_closeout_versions_step_does_final_add(monkeypatch, tmp_path):
     monkeypatch.setattr(bc, 'run', fake_run)
     monkeypatch.setattr(vs, 'advance_all',
                         lambda batch, date, desc, head_sentence, check=False:
-                        [('README.md', True)])
+                        [('CITATION.cff', True)])
     ok = bc._run_versions(str(spec), 'W9999')
     assert ok is True
     assert adds, 'versions 步未做收尾 add'
-    assert 'README.md' in adds[-1] and 'STRUCTURE.md' in adds[-1]
+    assert 'CITATION.cff' in adds[-1] and 'HANDOVER.md' in adds[-1]
 
 
 def test_precheck_ledger_counts_data_rows_only(tmp_path):

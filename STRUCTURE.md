@@ -537,7 +537,7 @@
 
 | **Agent 约束层**（W1077 新增） | `guardrails/` | AI 编码 agent 的改动集检查：`check_changed.ps1/.sh`（入口）+ `once_call.py` / `api_diff.py` / `check_nested_comprehension.py`（子检查）+ `ruff-structure.toml`（结构档阈值）；只扫改动文件，不改变 CI 全仓口径 |
 
-| **目录索引生成**（W779 新增） | `gen_folder_docs.py` | 为在管目录补齐 `INDEX.md`（逐文件清单·机器可读）+ `README.md`（目录导读·人读）；幂等（已存在跳过·大小写不敏感判重防覆写 `INDEX.md`）·自动排除 gitignored 路径、治理树（10-方法论沉淀/11-方案报告/docs 01-06 顶层）与构建产物；`--dry-run`/`--force` |
+| **目录索引生成**（W779 新增·**W1521 退役**） | ~~`gen_folder_docs.py`~~ | 目录文档双轨层随第 45 槽一并退役（清单与 `git ls-files` 同源·每批 refresh 收益低于成本）；275 件生成 INDEX/README 出库，`docs/INDEX.md`（docs_index.py）保留 |
 
 
 

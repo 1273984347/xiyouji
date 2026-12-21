@@ -1,0 +1,9 @@
+{
+  "batch": "W1521",
+  "steps": {
+    "refreshartifacts": [
+      "scripts/output/chart-legend-render-audit.md"
+    ],
+    "gate": []
+  }
+}

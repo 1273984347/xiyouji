@@ -49,7 +49,6 @@ SELF_TEST_SCRIPTS = [
     "check_page_admission.py",
     "check_review_trigger.py",
     "color_delta_guard.py",
-    "gen_tools_inventory.py",
     "obs_sample.py",
     "safe_commit.py",
 ]
@@ -71,7 +70,6 @@ import batch_spec
 import chart_render_probe
 import check_archive_health
 import check_backlog_review
-import check_cascade_line_anchor
 import check_data_copy_chain
 import check_db_schema
 import check_doc_numbers
@@ -87,7 +85,6 @@ import export_design_tokens
 import fixed_ancestor_probe
 import gen_dataset_index
 import gen_sitemap
-import gen_tools_inventory
 import interaction_components
 import interaction_state_probe
 import j1_name_audit
@@ -129,15 +126,15 @@ def test_browser_self_tests_wired_in_ci():
 
 
 def test_import_faces_are_real_modules():
-    """字面导入的 20 件都解析到真实模块且带 docstring（可加载性+自述面双钉）。"""
+    """字面导入的 19 件都解析到真实模块且带 docstring（可加载性+自述面双钉）。"""
     import inspect
     mods = [acceptance_snapshot, archive_segments, audit_repo, batch_closeout, batch_spec,
-            check_cascade_line_anchor, check_doc_numbers, check_registration_surface,
+            check_doc_numbers, check_registration_surface,
             check_segment_gaps, containment_block_scan, export_design_tokens,
             fixed_ancestor_probe, gen_dataset_index, gen_sitemap, interaction_components,
             interaction_state_probe, j1_name_audit, plan_template_review, perf_optimize,
             tmpe_tidy]
-    assert len(mods) == 20
+    assert len(mods) == 19
     for m in mods:
         assert m.__doc__ and m.__doc__.strip(), "%s 缺 docstring" % m.__name__
         assert inspect.ismodule(m)

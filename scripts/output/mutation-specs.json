@@ -225,25 +225,6 @@
       "note": "**负对照**：新增一条用全新编号（E-401）的条目，门禁必须保持绿。防判据把「所有新增」一律当重号，把正常写坑表的动作卡死。"
     },
     {
-      "id": "MUT-013",
-      "slot": 45,
-      "section": "目录文档",
-      "script": "scripts/check_folder_docs.py",
-      "args": [
-        "--gate"
-      ],
-      "mutations": [
-        {
-          "type": "delete_line",
-          "target": "scripts/INDEX.md",
-          "find": "`gen_entry_map.py`"
-        }
-      ],
-      "expect": "FAIL",
-      "expect_marker": "C3 文件清单漂移",
-      "note": "从 INDEX.md 里删掉一条文件条目（磁盘有、清单无）。这就是「目录增删后清单过期」的日常形态，历史 FAIL 频次最高（15 次）。"
-    },
-    {
       "id": "MUT-014",
       "slot": 31,
       "section": "文档口径",
@@ -259,22 +240,6 @@
       "expect": "FAIL",
       "expect_marker": "C5b:",
       "note": "把治理文档里的坑表计数改小 1（标记数字与 stats.json、坑表实测三方不一致）。风险：计数链是「文档说多少」与「实际多少」的唯一对拍面。W1400：find/replace 改用 {{stats:pitfalls_total}} 自校准 Token——原字面量每增一条坑位即失效（维护税）。"
-    },
-    {
-      "id": "MUT-015",
-      "slot": 17,
-      "section": "索引健康",
-      "script": "scripts/check_index_health.py",
-      "mutations": [
-        {
-          "type": "delete_line",
-          "target": "scripts/output/file-index.md",
-          "find": "| 文件 | W | 说明 |"
-        }
-      ],
-      "expect": "FAIL",
-      "expect_marker": "段为空壳",
-      "note": "把文件索引各段的登记表格头删掉（每段只剩标题与数据行 ⇒ has_header 不成立）⇒ 空壳判据必须判红。风险：空壳段让「这一批改了什么」永久失去可追溯性，且肉眼很难发现。W1440：原写法把 find 钉在 W1376 段的具体行（`| docs/agent/（1 件） | W1376` 等 4 行），段随段数窗滚动迁出后即 find_not_matched（W1440 实跑 ran=38 bad=1 实证）——改为删除**段表头**（每段必有·与段号无关），不随窗口滚动漂移。"
     },
     {
       "id": "MUT-016",
@@ -343,26 +308,6 @@
       "expect": "FAIL",
       "expect_marker": "残渣：1 处",
       "note": "在 style 块里插入一条无主选择器残渣（选择器片段没有规则体）。风险：与后续规则拼成永不匹配的复合选择器，样式静默失效。"
-    },
-    {
-      "id": "MUT-020",
-      "slot": 45,
-      "section": "目录文档",
-      "script": "scripts/check_folder_docs.py",
-      "args": [
-        "--gate"
-      ],
-      "mutations": [
-        {
-          "type": "replace_text",
-          "target": "scripts/README.md",
-          "find": "# scripts/",
-          "replace": "# scripts/\n\n> 负对照：README 正文不参与清单校验。"
-        }
-      ],
-      "expect": "PASS",
-      "expect_marker": "",
-      "note": "**负对照**：改人工维护的目录 README（门禁按设计豁免其正文），必须保持绿。防「目录文档门禁」把任何 README 改动都判红。"
     },
     {
       "id": "MUT-021",

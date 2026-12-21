@@ -178,7 +178,6 @@ Catmull-Rom 转三次贝塞尔平滑闭合。笔锋的粗细变化是本轮视�
 ```
 assets/design/
 ├── index.html                 预览页（零外域依赖 · file:// 可开 · 深浅底切换）
-├── INDEX.md                   目录索引（生成件）
 ├── README.md                  本文件（生成件 · 由 tools/build_assets.py 写盘）
 ├── ai-concepts/               AI 概念稿（入库 16 张 · 640×640）
 │   ├── concept-01-ruyi-staff.png · concept-02-ruyi-cloud.png
@@ -189,12 +188,10 @@ assets/design/
 │   ├── c2-07-moon-spade.png · c2-08-itinerary-map.png
 │   ├── c2-09-sinan-compass.png · c2-10-jade-seal.png
 │   ├── c2-11-banana-fan.png · c2-12-bell.png
-│   ├── INDEX.md
 │   └── README.md
 ├── alternatives/              备选方向矢量（浅底版）
 │   ├── e-mark-light.svg · f-mark-light.svg
 │   ├── g-mark-light.svg · i-mark-light.svg
-│   ├── INDEX.md
 │   └── README.md
 ├── logo/                      品牌资产（现行）
 │   ├── logo-mark-light.svg            图形标（山形）矢量源
@@ -203,11 +200,9 @@ assets/design/
 │   ├── current-icon-512.png           现有站点图标（对比用）
 │   ├── favicon-16.png · favicon-32.png · favicon-48.png · favicon.ico
 │   ├── icon-192.png · icon-512.png · icon-maskable-512.png
-│   ├── INDEX.md
 │   └── README.md
 ├── process/                   过程留痕
 │   ├── w0855-receipt.md
-│   ├── INDEX.md
 │   └── README.md
 ├── screenshots/               派生证据截图（源在 tools/）
 │   ├── preview-sheet.png · concept-sheet.png · concept-sheet2.png
@@ -215,7 +210,6 @@ assets/design/
 │   ├── landing-icons.png · logo-lockup-light-preview.png
 │   ├── logo-lockup-light-sub-preview.png · mark-i-check.png
 │   ├── site-home-after.png · full-page-light.png
-│   ├── INDEX.md
 │   └── README.md
 └── tools/                     生成工具（资产的唯一来源）
     ├── brush.py               楔形笔触引擎（中线 + 宽度函数 + 平滑轮廓）
@@ -228,7 +222,6 @@ assets/design/
     ├── gen_concepts.py        概念稿生成与归一
     ├── probe_font.py          字体字形覆盖探针
     ├── concept_args.json · concept_args2.json   AI 概念稿提示词
-    ├── INDEX.md
     └── README.md
 ```
 
@@ -269,7 +262,6 @@ python scripts/preflight_check.py --touches "site/static/icons/,site/manifest.we
 
 **并行协作纪律（W855 批实测 · 三条）**
 
-1. **新增文档有 7 面连带**（报告正文 + 目录索引 + `docs/INDEX.md` + `scripts/output/index.md`
    登记 + stats 三件 + 站内搜索索引两页 + CSP 复算 + 标记面）。
    若把 Logo 设计说明纳入 `docs/` 体系，同样会触发搜索索引与 CSP 面 —— 不能只写正文就提交。
 2. **共享面「丢失更新」**：并行会话整文件写入会**静默覆盖**对方刚写好的台账行

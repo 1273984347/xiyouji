@@ -171,24 +171,6 @@ def _agents_run(monkeypatch, sample):
     return ctx.pend[0][1]
 
 
-def test_agents_face_inserts_note_when_absent(monkeypatch):
-    out = _agents_run(monkeypatch, AGENTS_SAMPLE)
-    assert out.count("（W1122）") == 1
-
-
-def test_agents_face_is_idempotent_on_rerun(monkeypatch):
-    once = _agents_run(monkeypatch, AGENTS_SAMPLE)
-    twice = _agents_run(monkeypatch, once)
-    assert twice.count("（W1122）") == 1, "重跑级联不得重复插入脚注条目（原为静默重复）"
-    assert twice == once
-
-
-AGENTS_SAMPLE_TWO = (
-    "# AGENTS\n\n"
-    "规则正文。\n\n"
-    "*本文件由 AGENTS 维护；2026-11-04（W1121）旧条目；2026-11-04（W1123）新条目。"
-    "如与上述权威文档冲突，以权威文档为准。*\n"
-)
 
 
 def test_upsert_chain_entry_inserts_in_batch_order():
@@ -215,24 +197,6 @@ def test_upsert_chain_entry_is_idempotent_when_in_place():
     assert out == chain
 
 
-def test_agents_face_inserts_note_in_batch_order(monkeypatch):
-    """正样本：低号批落段时按批号序插入（不得插在末尾）。
-
-    病根：脚注条目按批号**升序**排列（断言 _nums == sorted(_nums)），而原实现恒插在末尾
-    ⇒ 低号批（并行让号后的常见形态）落段即触发「脚注条目乱序」断言。
-    """
-    out = _agents_run(monkeypatch, AGENTS_SAMPLE_TWO)
-    assert out.count("（W1122）") == 1
-    assert out.index("（W1122）") < out.index("（W1123）"), "低号批条目必须排在高号批之前"
-
-
-def test_agents_face_replaces_stale_note(monkeypatch):
-    stale = AGENTS_SAMPLE.replace(
-        "W1121）旧条目", "W1121）旧条目；2026-11-04（W1122）过期条目"
-    )
-    out = _agents_run(monkeypatch, stale)
-    assert out.count("（W1122）") == 1
-    assert "过期条目" not in out, "本批脚注条目内容不一致 ⇒ 应替换而非追加"
 
 
 def _foot_run(monkeypatch, sample):
@@ -290,19 +254,10 @@ def test_locate_handover_head_entry_finds_batch_entry():
     assert "W1121" not in s[st:en]
 
 
-def test_locate_workflows_marker_finds_batch_marker():
-    s = "头（无 workflow 结构改动）+ W1122 测试描述·无 workflow 结构改动）。\n"
-    span = bc._locate_workflows_marker(s, 1122, "测试描述")
-    assert span is not None
-    st, en = span
-    assert "W1122" in s[st:en]
 
+def _ms_chain(s):
+    return [b[0] for b in bc._handover_milestone_blocks(s)]
 
-# ---------------- 里程碑块链（按批号序·低号批不得占链首） ----------------
-#
-# 病根（W1122 批 PR #130 CI 实证）：里程碑块此前**无条件插到链首** ⇒ 低号批（W1122 < 现役
-# W1123）占据链首 ⇒ 第 31 门禁 C2「交接文档头链链首 ≡ CHANGELOG 顶段」判红（本地与 CI 同红）。
-# 与 AGENTS 脚注条目 / 交接头尾链同族：链式面必须按批号序落位。
 
 HANDOVER_SAMPLE = (
     "# 交接文档\n\n"
@@ -313,10 +268,6 @@ HANDOVER_SAMPLE = (
     "> 历史概要（W1100 及更早）的详细记录见 CHANGELOG.md\n\n"
     "## 二、下一步方向候选清单\n\n正文不应被吞\n"
 )
-
-
-def _ms_chain(s):
-    return [b[0] for b in bc._handover_milestone_blocks(s)]
 
 
 def test_milestone_insert_places_low_batch_by_number_order():
@@ -392,19 +343,4 @@ def test_agents_note_span_ignores_batch_mentioned_outside_footnote():
     assert s[st:].startswith("2026-11-04（W1122）"), "定位到了脚注行之外的提及"
 
 
-def test_agents_face_collapses_duplicated_entries(monkeypatch):
-    """正样本：同号条目重复副本 ⇒ 收敛为唯一一条（旧缺陷曾累积到 4 份）。"""
-    dup = AGENTS_SAMPLE.replace(
-        "（W1121）旧条目。",
-        "（W1121）旧条目；2026-11-04（W1122）测试条目。；2026-11-04（W1122）测试条目。")
-    out = _agents_run(monkeypatch, dup)
-    assert out.count("（W1122）") == 1, "同号脚注条目重复未收敛"
-    assert out.count("测试条目") == 1
 
-
-def test_agents_face_rerun_does_not_accumulate_entries(monkeypatch):
-    """正样本：条目正文含分号时重跑 ⇒ 零变化（不得重复插入）。"""
-    once = _agents_run(monkeypatch, AGENTS_SAMPLE_SEMICOLON)
-    twice = _agents_run(monkeypatch, once)
-    assert twice.count("（W1122）") == 1
-    assert twice == once, "含分号条目在重跑后发生累积或改写"

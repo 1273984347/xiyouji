@@ -92,16 +92,6 @@ def test_real_tree_within_size_budget():
 
 # ---- 幂等段重建独立入口 ----
 
-def test_rebuild_inserts_when_missing():
-    """未立段 ⇒ 按降序位插入（不得顶置·顶置会破坏段序不变量）。"""
-    cl, changed, action = rs.rebuild_changelog(CL, "W1120", bf.changelog_block(SPEC))
-    assert changed is True
-    assert "未立段" in action
-    assert cl.index("### W1120") < cl.index("### W1119")
-    fi, changed, _ = rs.rebuild_file_index(FI, "W1120", bf.file_index_block(SPEC))
-    assert changed is True
-    assert fi.index("## W1120") < fi.index("## W1119")
-
 
 def test_rebuild_is_idempotent():
     """幂等核心：首跑插入后二次执行必为零变化且文本逐字节相同。"""
@@ -112,15 +102,6 @@ def test_rebuild_is_idempotent():
     assert "零变化" in act2
 
 
-def test_rebuild_only_touches_own_segment():
-    """只动本批段：历史段逐段内容必须一字不变（禁改历史段）。"""
-    cl, _c, _a = rs.rebuild_changelog(CL, "W1120", bf.changelog_block(SPEC))
-    ok, diff = rs.history_unchanged(CL, cl, "W1120", "changelog")
-    assert ok is True, diff
-    fi, _c, _a = rs.rebuild_file_index(FI, "W1120", bf.file_index_block(SPEC))
-    ok, diff = rs.history_unchanged(FI, fi, "W1120", "file-index")
-    assert ok is True, diff
-
 
 def test_history_change_is_detected():
     """负样本：历史段被改动必须被抓（断言可证伪）。"""
@@ -130,12 +111,3 @@ def test_history_change_is_detected():
     assert ok is False and 1118 in diff
 
 
-def test_boundary_check_flags_misalignment():
-    """两面下界不一致必须判为不对齐（边界对齐断言可证伪）。"""
-    ok, cl_min, fi_min, note = rs.boundary_check(CL, FI)
-    assert ok is True and cl_min == fi_min == 1118
-    ok2, _a, _b, note2 = rs.boundary_check(CL, "\n".join([
-        "## W1119 标题（2026-11-04）", "| a | b |", "",
-        "## W1100 标题（2026-11-04）", "| a | b |", "",
-    ]))
-    assert ok2 is False and "下界不一致" in note2

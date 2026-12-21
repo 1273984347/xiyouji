@@ -11,7 +11,6 @@ git add 的 assets/promo 下文本文件都走 LFS clean filter ⇒ 落成 LFS �
 后果链条（本地绿 / CI 红）：
   CI 的 actions/checkout 默认**不拉 LFS 真身** ⇒ 工作树是指针文本
   ⇒ 第 45 槽 parse_index(指针) = None
-  ⇒ C2「INDEX.md 结构不合生成器模板」× 6 目录
   ⇒ Delivery Gate 红 ⇒ required check 未过 ⇒ PR 硬拦。
   本地不红是因为 git lfs checkout 已把工作树恢复成真身 ⇒ 读磁盘永远读不到指针。
 

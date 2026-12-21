@@ -241,7 +241,7 @@ python detect_unwrapped_tables.py   # 静态表格扫描（双轨之二）
 ### 文档索引（双索引可追溯）
 
 - **正向索引（时间线）**：[CHANGELOG.md](CHANGELOG.md) — 按版本记录变更，每版本段标注唯一 W### ID + 四件套（来源/文件/验证/状态；编号上限见现役版段）。历史段归档口径见 CHANGELOG 头部
-- **反向索引（文件）**：[scripts/output/file-index.md](scripts/output/file-index.md) — 给定文件查改过几次、对应哪个 W 条目
+- **反向索引（文件）**：scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log） — 给定文件查改过几次、对应哪个 W 条目
 
 **W### 编号规则**：W001-W099 对应 v0.1-v2.0.72；W100+ 对应 v2.1.0+；新增 W 条目时同步更新两个索引。详细映射见 [CHANGELOG.md](CHANGELOG.md)。
 

@@ -1,7 +1,7 @@
 # 08-提升认知
 
 > 认知框架与思维训练，含元认知地图、反事实训练、角色思维模型。
-> 与 [项目说明](../00-导读/项目说明.md) / [CHANGELOG](../../CHANGELOG.md) / [file-index](../../scripts/output/file-index.md) 配套使用。
+> 与 [项目说明](../00-导读/项目说明.md) / [CHANGELOG](../../CHANGELOG.md) / file-index（file-index 已于 W1521 退役·反向检索用 git log） 配套使用。
 
 ---
 
@@ -15,7 +15,7 @@
 每篇文档元信息区须含：
 
 - 正向：[CHANGELOG.md](../../CHANGELOG.md) 本次 W### ID 段（四件套：来源/文件/验证/状态）
-- 反向：[file-index.md](../../scripts/output/file-index.md) 本文件条目
+- 反向：file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
 
 ## 文档协作
 

@@ -63,7 +63,6 @@ GATES = [
     ("stats 对账", "{py} scripts/stats.py --check"),
     ("文档口径体检(第31槽)", "{py} scripts/check_doc_sync.py --check"),
     ("索引健康(第17槽)", "{py} scripts/check_index_health.py"),
-    ("目录新鲜度(第45槽)", "{py} scripts/check_folder_docs.py --gate"),
     ("计划方案合规(第48槽)", "{py} scripts/check_plan_template.py --gate"),
     ("跨行改写(W1014建)", "{py} scripts/check_cross_line_rewrite.py --gate"),
     ("CSP 零漂移", "{py} scripts/generate_csp.py --check"),

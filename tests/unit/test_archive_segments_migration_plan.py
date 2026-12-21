@@ -91,7 +91,7 @@ def test_plan_align_below_moves_strictly_below_min_w():
 
 def test_repo_faces_align_and_keep_floor():
     """仓内两面正本按体积腾窗后：两面同下界 + 各留 ≥ 20 段（AGENTS 铁律 22）。"""
-    faces = ("changelog", "file-index")
+    faces = ("changelog",)  # W1521：腾窗目标收敛 CHANGELOG 单面
     ws_all, plans = {}, {}
     for t in faces:
         s, _nl = bc.load(A.TARGETS[t]["src"])

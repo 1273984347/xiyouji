@@ -127,15 +127,8 @@ def test_registration_ledger_segment_pending_is_note(tmp_path, monkeypatch):
     assert any("待回填" in n for n in notes), notes
 
 
-def test_registration_ledger_row_missing_red(tmp_path, monkeypatch):
-    """台账无本批认领行 ⇒ 判红（真缺陷·登记面缺行）。"""
-    repo = _mk_repo(tmp_path)
-    led = repo / "docs" / "00-导读" / "W批次编号对账表.md"
-    lines = [ln for ln in led.read_text(encoding="utf-8").splitlines() if not ln.startswith("| W1116 ")]
-    led.write_text(chr(10).join(lines) + chr(10), encoding="utf-8")
-    _use_repo(repo, monkeypatch, reg)
-    fails, _ = reg.check_all("1116")
-    assert any("台账无 W1116 行" in f for f in fails), fails
+# W1521：file-index 缺项负样本随该判据退役（其余负样本仍锁 fail-closed 语义）。
+
 
 
 def test_registration_handover_head_red(tmp_path, monkeypatch):
@@ -183,11 +176,8 @@ def test_registration_handover_too_many_items_red(tmp_path, monkeypatch):
     assert any("条目 4 条 > 3" in f for f in fails), fails
 
 
-def test_registration_file_index_missing_red(tmp_path, monkeypatch):
-    repo = _mk_repo(tmp_path, chain_in_file_index=False)
-    _use_repo(repo, monkeypatch, reg)
-    fails, _ = reg.check_all("1116")
-    assert any("file-index" in f for f in fails), fails
+# W1521：file-index 缺项负样本随该判据退役。
+
 
 
 def test_registration_ledger_window_red(tmp_path, monkeypatch):

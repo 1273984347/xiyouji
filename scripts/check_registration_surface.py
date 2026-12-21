@@ -30,7 +30,6 @@ ROOT = os.environ.get("XIYOUJI_ROOT") or os.path.dirname(os.path.dirname(os.path
 LEDGER = "docs/00-导读/W批次编号对账表.md"
 CHANGELOG = "CHANGELOG.md"
 HANDOVER = "HANDOVER.md"
-FILE_INDEX = "scripts/output/file-index.md"
 WINDOW = 60
 
 
@@ -108,8 +107,8 @@ def _check_handover_chain(top, hov, fails, notes):
     if upd:
         notes.append("HANDOVER 最后更新 %d 处（链首与条目数已核）" % len(upd))
 
-def _check_rule_and_index(top, batch, chg, fidx, fails, notes):
-    """③⑤ 编号规则段上限与 file-index 本批段登记（W1121 结构拆分·行为不变）。"""
+def _check_rule_and_index(top, batch, chg, fails, notes):
+    """③ 编号规则段上限（W1121 结构拆分；⑤ file-index 段登记随目录文档层退役·W1521）。"""
     # ③ CHANGELOG 编号规则段上限
     up = _rule_upper(chg or "")
     if not up:
@@ -119,14 +118,6 @@ def _check_rule_and_index(top, batch, chg, fidx, fails, notes):
     else:
         notes.append("CHANGELOG 编号规则段上限 = W%d" % top)
 
-    # ⑤ file-index 本批段登记
-    if fidx is None:
-        fails.append("file-index 缺失（scripts/output/file-index.md）")
-    elif not re.search(r"^## W%d\s" % int(batch), fidx, re.M):
-        fails.append("file-index 无 W%s 段登记 ⇒ 落段时同步（cascade 级联段面负责）" % batch)
-    else:
-        notes.append("file-index 已含 W%s 段" % batch)
-
 def check_all(batch):
     """返回 (fails, notes)；fails 为可执行改法描述列表。"""
     fails = []
@@ -134,7 +125,6 @@ def check_all(batch):
     chg = _read(CHANGELOG)
     led = _read(LEDGER)
     hov = _read(HANDOVER)
-    fidx = _read(FILE_INDEX)
     row_re = _row_re()
     if row_re is None:
         return ["行解析唯一事实源不可用（scripts/archive_ledger_rows.py 缺失或不可导入）"], notes
@@ -170,7 +160,7 @@ def check_all(batch):
         notes.append("台账正本 %d 数据行 ≤ 窗口 %d" % (n, WINDOW))
 
     _check_handover_chain(top, hov, fails, notes)
-    _check_rule_and_index(top, batch, chg, fidx, fails, notes)
+    _check_rule_and_index(top, batch, chg, fails, notes)
     return fails, notes
 
 

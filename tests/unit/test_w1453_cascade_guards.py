@@ -22,15 +22,6 @@ import bump_version as bv  # noqa: E402
 
 # ---------------- #11：file-index 空壳段 + 版本行结构尾缀 ----------------
 
-def test_file_index_has_no_shell_section():
-    """#11①：file-index.md 任何「## W###」段都不得只有表头与分隔行、没有数据行。"""
-    text = (ROOT / "scripts" / "output" / "file-index.md").read_text(encoding="utf-8")
-    shells = []
-    for m in re.finditer(r"(\| 文件 \| W \| 说明 \|\n\|[-| ]+\|\n)(?!\|)", text):
-        head = text.rfind("\n## ", 0, m.start())
-        shells.append(text[head:head + 50].replace("\n", " "))
-    assert not shells, "file-index 出现空壳段（表头后无数据行）：%s" % shells[:3]
-
 
 def test_bump_version_line_keeps_structural_tail():
     """#11②：版本行替换不得吞掉「）— A1-A6 共 N 篇」这类结构尾缀（W417 实证）。"""

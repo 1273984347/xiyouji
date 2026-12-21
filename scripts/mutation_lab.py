@@ -201,11 +201,7 @@ def cmd_prepare(wt):
     if wt_real == root_real or _inside(root_real, wt_real):
         print("REFUSED --prepare 指向主工作树或其祖先")
         return 2
-    r = subprocess.run([sys.executable, os.path.join(wt, "scripts", "gen_folder_docs.py"), "--refresh"],
-                       cwd=wt, capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=600)
-    if r.returncode != 0:
-        print("FAIL 副本基线刷新失败：" + (r.stdout + r.stderr).strip()[-300:])
-        return 1
+    # W1521：目录文档层退役——副本基线不再刷新 INDEX（镜像/差异由 apply 期同步面承担）。
     for args in (["git", "add", "-A"],
                  ["git", "commit", "--allow-empty", "--no-verify", "-qm", "baseline: mutation check"]):
         # W1392 根修：**空基线合法**。本批不改判据脚本时，副本与 HEAD 无差 ⇒ refresh 也不产生

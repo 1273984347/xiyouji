@@ -70,7 +70,6 @@ assert SEG_WINDOW * SEG_WINDOW_BYTES_FLOOR <= MAX_DOC_BYTES, "段数窗与体积
 
 WINDOWS = {
     os.path.join("CHANGELOG.md"): SEG_WINDOW,
-    os.path.join("scripts", "output", "file-index.md"): SEG_WINDOW,
     os.path.join("docs", "00-导读", "W批次编号对账表.md"): LEDGER_WINDOW,
 }
 # W1278 瘦身治理挂窗（用户批准挂载）：pitfalls/AGENTS 独立字节上限
@@ -162,7 +161,7 @@ def evaluate_sizes(sizes):
             else:
                 fails.append(
                     "体积窗口 C8: %s 正本 %d 字节 > 体积上限 %d 字节"
-                    "——先跑 scripts/archive_segments.py --target both --max-bytes %d --chunk 50 --apply"
+                    "——先跑 scripts/archive_segments.py --target changelog --max-bytes %d --chunk 50 --apply"
                     "归档腾窗（文档规范 §8·W1120 双阈值）"
                     % (rel, n, MAX_DOC_BYTES, MAX_DOC_BYTES))
     return fails

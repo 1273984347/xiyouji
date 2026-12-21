@@ -299,8 +299,6 @@ CHANGE_CHECKLISTS = (
             ("cmd", "py -3 scripts/check_chart_colorblind.py --generate-baseline"),
             ("cmd", "py -3 scripts/check_template_contract.py --target {target}"),
             ("note", "同步 CHANGELOG「全站页数口径」块七个数字 + AGENTS 可视化页计数（第 31 槽 C5/C5b）"),
-            ("note", "先 git add 再跑 gen_folder_docs.py --refresh（第 45 槽按 Git 索引收集，refresh 先于 add 必漏新件）"),
-            ("cmd", "py -3 scripts/gen_folder_docs.py --refresh"),
         ),
     },
     {
@@ -357,11 +355,8 @@ CHANGE_CHECKLISTS = (
             ("cmd", "git add -A -- . ':(exclude).gitignore'"),
             ("cmd", "py -3 scripts/stats.py --w {W}"),
             ("cmd", "py -3 scripts/check_doc_sync.py"),
-            ("cmd", "py -3 scripts/gen_folder_docs.py --refresh"),
             ("cmd", "py -3 scripts/_gen_search_index.py"),
             ("cmd", "py -3 scripts/generate_csp.py"),
-            ("note", "顺序硬约束：`stats.py` 与 `gen_folder_docs.py` 都按 Git 索引收集，新增文件须先 `git add`，"
-                     "否则统计静默不变（W1180 实证：A5 35→36、A1-A6 616→617 在 add 后才生效）"),
             ("note", "新增一篇会令首页 dashboard 的硬编码 KPI 失配（第 68 槽）：同步 site/dashboard.html 的"
                      " A5 卡片值与「A1-A6 共 N 篇文档」段落；元信息块须含生成来源/生成模型/生成日期/核验状态"
                      " 且核验状态为三值枚举（第 18 槽）；docs/INDEX.md 需 docs_index.py 重建（W1180 实证三项全红）"),
@@ -383,7 +378,6 @@ CHANGE_CHECKLISTS = (
             ("cmd", "py -3 scripts/check_doc_sync.py"),
             ("cmd", "py -3 scripts/check_pitfall_id_unique.py"),
             ("cmd", "py -3 scripts/check_agents_layers.py"),
-            ("cmd", "py -3 scripts/gen_folder_docs.py --refresh"),
             ("cmd", "py -3 scripts/_gen_search_index.py"),
             ("cmd", "py -3 scripts/generate_csp.py"),
             ("note", "五处计数链同步：AGENTS §4.3 摘要 / HANDOVER 三件套 / puti-shouye SKILL / pitfalls 段头 /"

@@ -67,11 +67,38 @@ def check_one(path):
         notes.append("NOTE  %s HEAD 无此文件（新增文件·C2 跳过）" % path)
         return fails, notes
     old_defs, _ = module_defs(old)
+    declared = _declared_removals()
     vanished = sorted(n for n in old_defs if n not in cur_defs and not n.startswith("_"))
     for n in vanished:
+        if (path.replace("\\", "/"), n) in declared:
+            notes.append("NOTE  %s 公开函数 %r 属申报退役（allowlist·批次留痕）——C2 放行" % (path, n))
+            continue
         fails.append("C2: %s 公开函数 %r 在 HEAD 存在而当前版消失（切除/误删形态·E-199）——"
-                     "若属有意改名须在提交说明声明" % (path, n))
+                     "若属有意退役须登记 scripts/guardrails/rewrite-integrity-allowlist.txt（路径+函数名+批次+理由）" % (path, n))
     return fails, notes
+
+
+def _declared_removals():
+    """申报退役清单（W1521 根修）：C2 的「有意切除」申报面——E-199 防**误删**，不防**审批过的退役**。
+
+    清单文件与本判据同目录 rewrite-integrity-allowlist.txt：每行
+    `相对路径.py  函数名  # W#### 理由`（空行与 # 注释行跳过）。清单本身入仓可审计；
+    未申报的消失仍按 C2 判红。清单缺失/不可读 ⇒ 空集（判据语义不变，不因基础设施失效放行）。
+    """
+    declared = set()
+    allow = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rewrite-integrity-allowlist.txt")
+    try:
+        with open(allow, encoding="utf-8") as fh:
+            for ln in fh:
+                ln = ln.strip()
+                if not ln or ln.startswith("#"):
+                    continue
+                parts = ln.split()
+                if len(parts) >= 2:
+                    declared.add((parts[0].replace("\\", "/"), parts[1]))
+    except OSError:
+        pass
+    return declared
 
 
 def main(argv):

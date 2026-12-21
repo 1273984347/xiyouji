@@ -231,7 +231,7 @@ The detailed record of convergence rounds lives in the matching W section of [CH
 ### Document Index (two indexes, fully traceable)
 
 - **Forward index (timeline)**: [CHANGELOG.md](CHANGELOG.md) — changes in batch order; every section carries a unique W### ID plus its four-part record (source / files / verification / status). Archiving conventions are described at the head of the CHANGELOG.
-- **Reverse index (by file)**: [scripts/output/file-index.md](scripts/output/file-index.md) — for a given file, how often it changed and against which W entry.
+- **Reverse index (by file)**: scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log） — for a given file, how often it changed and against which W entry.
 
 **W### numbering**: W001–W099 map to v0.1–v2.0.72; W100 and later map to v2.1.0+. New W entries update both indexes. The full mapping lives in [CHANGELOG.md](CHANGELOG.md).
 

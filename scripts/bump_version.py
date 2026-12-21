@@ -34,20 +34,17 @@ _w536_guard_open = make_guard(PROJECT_ROOT)
 _HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(_HERE, ".."))
 HTML = os.path.join(ROOT, "site", "dukou-engine.html")
-AUX_VERSION_DOCS = [
-    "README.md",
-    "STRUCTURE.md",
-    os.path.join("docs", "00-导读", "项目说明.md"),
-]
+# W1521：级联面收缩 10→4——README/STRUCTURE/项目说明/file-index 不再每批推进，
+# 版本行冻结为快照；本工具仅保留页脚 4 页与 CITATION/HANDOVER/CHANGELOG 的存量收敛面。
+AUX_VERSION_DOCS = []
 FILE_INDEX = os.path.join(ROOT, "scripts", "output", "file-index.md")
 
 # W417 增强：W 范围替换 + 页脚 3 个简单页脚同步
-SYNC_DOCS = AUX_VERSION_DOCS + [FILE_INDEX,
-                                os.path.join(ROOT, "HANDOVER.md"),
-                                os.path.join(ROOT, "CHANGELOG.md"),
-                                os.path.join(ROOT, "site", "index.html"),
-                                os.path.join(ROOT, "site", "data", "cross-time-danmaku.html"),
-                                os.path.join(ROOT, "site", "data", "tag-cloud.html")]
+SYNC_DOCS = [os.path.join(ROOT, "HANDOVER.md"),
+                             os.path.join(ROOT, "CHANGELOG.md"),
+                             os.path.join(ROOT, "site", "index.html"),
+                             os.path.join(ROOT, "site", "data", "cross-time-danmaku.html"),
+                             os.path.join(ROOT, "site", "data", "tag-cloud.html")]
 
 
 def _read(p):

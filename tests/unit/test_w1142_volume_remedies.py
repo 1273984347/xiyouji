@@ -86,24 +86,7 @@ class TestArchiveKeepFloor:
         except AssertionError as e:
             return str(e)
 
-    def test_full_migration_blocked(self, monkeypatch):
-        """chunk=50 全迁 30 段 → 剩 1 < 20 ⇒ fail-closed 拦截。"""
-        msg = self._run_move(monkeypatch, chunk=50)
-        assert msg is not None and "保留底线 20" in msg, "负样本未被拦"
 
-    def test_small_migration_passes(self, monkeypatch):
-        """正常量级（迁 5 剩 25）不触发断言——上限设为 25 段体积。"""
-        src = self._segments(30)
-        cap = int(len(src) * 25 / 30) + 10  # 迁出约 5 段后正本即达标
-        monkeypatch.setattr(
-            arcs.bc, "load",
-            lambda rel: ((src, "\n") if rel.endswith("file-index.md")
-                         else ("> 归档时间：2026-01-01\n\n## W900 old\n\n| a | W | x |\n\n", "\n")))
-        try:
-            arcs.move("file-index", None, False, "WTEST", max_bytes=cap, chunk=5)
-            return None
-        except AssertionError as e:
-            return str(e)
 
 
 class TestRowDensity:

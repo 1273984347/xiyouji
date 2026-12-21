@@ -5,18 +5,18 @@
 >
 > 数据源：`verify_delivery.py` 的 `Gate(script=…)` 注册 · `.github/workflows/*.yml` · `.githooks/*` · `Makefile` 目标 · `scripts/` 内其他脚本正文中的文件名引用 · `tests/` 单测引用 · `docs/` 与根级治理文档中的 `scripts/<name>`（排除 `archive/`、`CHANGELOG.md`、`scripts/output/`）。
 >
-> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **259** 个。
+> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **254** 个。
 
 ## 摘要
 
 | 类别 | 脚本数 | 含义 |
 |---|---:|---|
-| 挂门禁 | 78 | 由 verify_delivery.py 注册，跑交付门禁即执行；**改它必须先跑 `--scope docs`** |
+| 挂门禁 | 76 | 由 verify_delivery.py 注册，跑交付门禁即执行；**改它必须先跑 `--scope docs`** |
 | CI 独立 | 28 | 由 .github/workflows 调用、未挂门禁，push 时在 CI 执行 |
 | 钩子 | 0 | 由 git 钩子调用、且未挂门禁 |
 | Makefile 目标 | 12 | 无门禁/CI/钩子入口，由 Makefile 目标触发（人工 `make <目标>`） |
-| 脚本互调 | 65 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
-| 单测覆盖 | 45 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
+| 脚本互调 | 61 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
+| 单测覆盖 | 46 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
 | 文档指令 | 5 | 只在文档里出现，靠文档中的命令人工触发 |
 | 无入口 | 26 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
 
@@ -28,7 +28,7 @@
 - **本表不判断「是否仍在用」**：`无入口` 只是「七个入口面都没有痕迹」，不等于可删——先 `git log -1 -- <路径>` 看最近改动与提交消息。
 - **入口来源只列本类**：一个脚本可能同时被 CI 与文档调用，按优先级只显示命中的最高类别；完整多入口数据见 `scripts/output/entry-map.json` 的 `ci`/`hook`/`make`/`tests`/`docs` 字段。
 
-## 挂门禁（78）
+## 挂门禁（76）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -69,7 +69,6 @@
 | `scripts/check_emoji_icons.py` | verify_delivery.py |
 | `scripts/check_en_data_source.py` | verify_delivery.py |
 | `scripts/check_fallback_fidelity.py` | verify_delivery.py |
-| `scripts/check_folder_docs.py` | verify_delivery.py |
 | `scripts/check_frontmatter.py` | verify_delivery.py |
 | `scripts/check_glossary.py` | verify_delivery.py |
 | `scripts/check_governance_docs.py` | verify_delivery.py |
@@ -106,7 +105,6 @@
 | `scripts/check_token_coverage.py` | verify_delivery.py |
 | `scripts/check_tooltip_spacing.py` | verify_delivery.py |
 | `scripts/check_vermilion_solid.js` | verify_delivery.py |
-| `scripts/check_w_range_literal.py` | verify_delivery.py |
 | `scripts/gen_entry_map.py` | verify_delivery.py |
 | `scripts/generate_csp.py` | verify_delivery.py |
 | `scripts/validate_en.py` | verify_delivery.py |
@@ -165,7 +163,7 @@
 | `scripts/pre_push_gate.py` | make `gate` |
 | `scripts/release.py` | make `release` |
 
-## 脚本互调（65）
+## 脚本互调（61）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -176,22 +174,20 @@
 | `scripts/agent_protocol.py` | `agent_relay.py` |
 | `scripts/agent_validate.py` | `agent_protocol.py`、`agent_relay.py` |
 | `scripts/archive_ledger_rows.py` | `batch_closeout.py`、`check_doc_size_budget.py`（另 1 处） |
-| `scripts/archive_segments.py` | `check_doc_size_budget.py`、`preflight_check.py`（另 1 处） |
+| `scripts/archive_segments.py` | `check_doc_size_budget.py`、`preflight_check.py` |
 | `scripts/archive_tier2.py` | `check_archive_health.py` |
 | `scripts/backfill_changelog.py` | `batch_closeout.py`、`check_segment_gaps.py`（另 1 处） |
-| `scripts/batch_cascade.py` | `archive_segments.py`、`backfill_changelog.py`（另 3 处） |
+| `scripts/batch_cascade.py` | `archive_segments.py`、`backfill_changelog.py`（另 2 处） |
 | `scripts/batch_closeout.py` | `build_entry_map.py`、`pre_push_gate.py` |
-| `scripts/batch_spec.py` | `backfill_changelog.py`、`batch_cascade.py`（另 3 处） |
+| `scripts/batch_spec.py` | `backfill_changelog.py`、`batch_closeout.py`（另 2 处） |
 | `scripts/build_entry_map.py` | `gen_entry_map.py` |
 | `scripts/build_reader.py` | `check_reader_rss_fresh.py` |
-| `scripts/bump_version.py` | `verify_delivery.py` |
 | `scripts/cascade_idempotence.py` | `batch_cascade.py` |
 | `scripts/cascade_lock.py` | `batch_cascade.py`、`preflight_check.py` |
 | `scripts/chain_sync.py` | `batch_closeout.py` |
 | `scripts/chart_label_clipping_probe.js` | `check_chart_label_clipping.py` |
 | `scripts/check_audit_trigger.py` | `preflight_check.py` |
 | `scripts/check_backlog_review.py` | `preflight_check.py` |
-| `scripts/check_cascade_line_anchor.py` | `batch_cascade.py`、`version_surface.py` |
 | `scripts/check_data_copy_chain.py` | `ci_sim.py` |
 | `scripts/check_db_schema.py` | `ci_sim.py` |
 | `scripts/check_doc_numbers.py` | `batch_closeout.py` |
@@ -205,10 +201,8 @@
 | `scripts/export_design_tokens.py` | `check_chart_colorblind.py`、`check_design_doc_drift.py` |
 | `scripts/fetch_gate_stats.py` | `stat_event_probe.py` |
 | `scripts/gen_dataset_index.py` | `check_dataset_manifest.py` |
-| `scripts/gen_folder_docs.py` | `agent_start.py`、`batch_closeout.py`（另 4 处） |
 | `scripts/gen_rss.py` | `check_reader_rss_fresh.py` |
 | `scripts/gen_sitemap.py` | `agent_start.py`、`new_page.py` |
-| `scripts/gen_tools_inventory.py` | `gen_folder_docs.py` |
 | `scripts/inject_seo_head.py` | `agent_start.py`、`new_page.py` |
 | `scripts/inject_service_endpoint.py` | `check_no_hardcoded_endpoint.py`、`generate_csp.py` |
 | `scripts/inline_css.py` | `agent_start.py`、`build_reader.py`（另 3 处） |
@@ -228,14 +222,14 @@
 | `scripts/subject_band.py` | `check_crop.py` |
 | `scripts/sync_search_corpus.py` | `ci_sim.py` |
 | `scripts/tmpe_tidy.py` | `batch_cascade.py` |
-| `scripts/tracked_files.py` | `check_archive_health.py`、`check_corruption.py`（另 5 处） |
+| `scripts/tracked_files.py` | `check_archive_health.py`、`check_corruption.py`（另 2 处） |
 | `scripts/version_surface.py` | `batch_cascade.py`、`batch_closeout.py` |
 | `scripts/w1167_analytics_inject.py` | `check_no_goatcounter.py` |
 | `scripts/w1167_badge_inject.py` | `agent_start.py`、`check_data_badge_coverage.py`（另 1 处） |
 | `scripts/w1167_nav_inject.py` | `agent_start.py`、`check_nav_parity.py`（另 2 处） |
 | `scripts/w1327_related_links.py` | `check_batch_naming.py` |
 
-## 单测覆盖（45）
+## 单测覆盖（46）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -244,6 +238,7 @@
 | `scripts/agent_start.py` | `tests/unit/test_w1104_agent_start_freshness.py` |
 | `scripts/audit_oneoff.py` | `tests/unit/test_audit_oneoff.py` |
 | `scripts/audit_repo.py` | `tests/unit/test_w1149_reader_dataset.py`、`tests/unit/test_w1230_execution_faces.py` |
+| `scripts/bump_version.py` | `tests/unit/test_w1453_cascade_guards.py` |
 | `scripts/check_batch_naming.py` | `tests/unit/test_w1428_batch_naming.py` |
 | `scripts/check_capacity_budget.py` | `tests/unit/test_w1205_batch_scripts.py`、`tests/unit/test_w1453_cascade_guards.py`（另 1 处） |
 | `scripts/check_crop.py` | `tests/unit/test_w1230_wire_archive.py` |

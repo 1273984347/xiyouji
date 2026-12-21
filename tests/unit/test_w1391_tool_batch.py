@@ -3,7 +3,7 @@
 三组锁对应本批三件改动（复盘报告 S-01/S-02 与 lfs 修复方案配套）：
   ① `check_lfs_text_purity._git_bytes` 核 rc —— E-145 同族：包装层不核退出码 ⇒ 判据假绿；
   ② `batch_closeout` 的 STEPS 成为**唯一执行源** + `--resume-from` 按表序切片（S-01）；
-  ③ `batch_cascade` 的必刷面判据 —— refresh 5 件 + stats 纪元面 3 件（S-02）。
+  ③ `batch_cascade` 的必刷面判据 —— stats 纪元面 3 件（S-02·W1521 起 refresh 面随目录文档层退役）。
 
 锁的取向：都锁「判据自己瞎了也必须炸」。②锁集合与顺序双相等（防表/实现再双写），
 ①锁 git 故障时门禁 rc=2 而非 0（防 fail-open 复发）。
@@ -124,14 +124,17 @@ def test_resume_from_rejects_dry_run():
 
 
 def test_required_refresh_surfaces_shape():
-    """清单形态锁：8 件 = refresh 5 + stats 纪元面 3（P-01 点名的三件）。"""
+    """清单形态锁：3 件 = stats 纪元面（W1521 起 refresh 面 5 件随目录文档层退役）。"""
     items = bc_cascade.REQUIRED_REFRESH_SURFACES
-    assert len(items) == 8
+    assert len(items) == 3
     epoch = [p for p in items if p in ("pytest.ini",
                                        "scripts/output/_vermilion_solid_cache.json")]
     assert len(epoch) == 2
     assert any(p.endswith("系统架构方案v2-目标态与落地路线-2026-10-25.md") for p in items)
-    assert "tests/unit/INDEX.md" in items and "scripts/output/tools-inventory.md" in items
+    # W1521 反例锁：目录文档面（INDEX/README/tools-inventory）**不属于**本清单——
+    #   该层已退役，若回流清单即判据瞎（refresh 不再改写它们，登记即失义）
+    assert not [p for p in items if p.endswith(("INDEX.md", "README.md"))
+                or "tools-inventory" in p]
     # 反例锁：stats 三件产物**不属于**本清单（它们是 stats 步无条件产物，漏登记风险低；
     #   首版曾误列为纪元面 ⇒ 判据盯着低危件、放过真高危件）
     assert not [p for p in items if p.startswith("scripts/output/stats")]
@@ -169,31 +172,6 @@ def test_introducing_batch_spec_satisfies_check():
 
 # ===== ⑤ tools-inventory 重写幂等（时间戳入产物 ⇒ 判据不可复现）=====
 
-
-def test_tools_inventory_regen_is_idempotent(tmp_path, monkeypatch):
-    """重写锁：内容未变时 regen 不得重写文件（否则每批留残留 ⇒ C4-f 红 + ci_sim 恒 SKIP）。"""
-    import gen_tools_inventory as gti
-
-    out = tmp_path / "inv.md"
-    monkeypatch.setattr(gti, "OUT", str(out))
-    monkeypatch.setattr(gti, "collect_entries", lambda: [("a.py", '"""工具甲。"""\n')])
-    gti.regen()
-    assert out.is_file()
-    # 把时间戳改成旧值再 regen：若实现仍无条件重写，时间戳会被刷回当前时刻
-    stale = "\n".join(
-        "生成时间：2000-01-01 00:00" if ln.startswith("生成时间：") else ln
-        for ln in out.read_text(encoding="utf-8").splitlines()
-    ) + "\n"
-    out.write_text(stale, encoding="utf-8")
-    gti.regen()
-    assert out.read_text(encoding="utf-8") == stale, "内容未变却被重写（时间戳又前进了）"
-    # 内容变化时必须重写（否则形成「永不更新」的假绿）
-    monkeypatch.setattr(gti, "collect_entries", lambda: [("a.py", '"""工具乙。"""\n')])
-    gti.regen()
-    assert "工具乙" in out.read_text(encoding="utf-8")
-
-
-# ===== ④ 复盘触发器目录面双址（W1391 顺手根修·同属「判据失明」族）=====
 
 
 def test_review_trigger_dir_face_sees_archived_report():

@@ -9,8 +9,8 @@ verify_delivery.py — 零依赖交付校验门禁（Senior Developer 设立）
 
 降级六文档同步（W393）：
   - 核心 2 份（CHANGELOG.md / HANDOVER.md）= 跨 session 连续性真载体，缺失 v/W 仍【阻断】。
-  - 辅助 4 份（README.md / STRUCTURE.md / 项目说明.md / file-index.md）= 每次 W### 的纯手工税，
-    缺失仅【WARN 不阻断】，里程碑时跑 scripts/bump_version.py 一键补齐。
+  - W1521：辅助 4 份的版本行检查随级联面收缩退役（四份文件冻结为快照不再每批推进），
+    仅核心 2 份（CHANGELOG/HANDOVER）保留对拍。
 
 动态期望版本（W518）：六文档同步的期望 v/W 不再锚定 dukou-engine.html 页脚（滞后型
   手工工件，辅助文档升版后必现"不含旧版"噪音 WARN），改为动态取 CHANGELOG 倒序首个
@@ -57,7 +57,7 @@ _RAW_RUN = subprocess.run
 _HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(_HERE, ".."))  # scripts/.. = 项目根 xiyouji
 
-# 降级六文档同步（W393）：核心 2 份硬门禁，辅助 4 份仅 WARN 不阻断
+# 降级六文档同步（W393·W1521 收敛）：核心 2 份硬门禁；辅助 4 份版本行检查退役（冻结快照）
 # W413 修正（2026-08-09）：严格审查后交接文档恢复入库（无敏感内容），恢复为核心硬门禁
 # 门禁段自洽锁声明（VERIFY_SECTIONS·W663/T3）：下方名单 == main() 内阻断门禁段标记，
 # 每段段首 section(name) 上报、收尾断言缺段即红——防「段被删/注释后其余全绿」的假象。
@@ -65,7 +65,6 @@ EXPECTED_SECTION_NAMES = [
     "期望版本",
     "dukou页脚",
     "六文档同步",
-    "旁文档同步",
     "范围漂移",
     "A4计数",
     "A1-A6计数",
@@ -91,7 +90,6 @@ EXPECTED_SECTION_NAMES = [
     "引文核验",
     "图表自洽",
     "数据一致",
-    "W区间字面量",
     "SEOhead",
     "可引用性",
     "设计令牌对账",
@@ -111,7 +109,6 @@ EXPECTED_SECTION_NAMES = [
     "脚本覆盖",
     "可视化数据",
     "英文站",
-    "目录文档",
     "入口索引",
     "搜索索引",
     "性能影子",
@@ -176,7 +173,6 @@ SCOPE_DOCS_SECTIONS = {
     "元信息块",
     "术语一致",
     "引文核验",
-    "W区间字面量",
     "文档口径",
     "CLAUDE速查",
     "搜索索引",
@@ -213,7 +209,6 @@ SCOPE_SITE_SECTIONS = {
     "可视化数据",
     "英文站",
     "文档口径",
-    "W区间字面量",
     "索引健康",
     "治理契约",
     "AGENTS分层",
@@ -228,7 +223,6 @@ _SCOPE_CORE = {  # W713：11 个内联廉价段全集入 core（原仅 4 段·�
     "期望版本",
     "dukou页脚",
     "六文档同步",
-    "旁文档同步",
     "范围漂移",
     "A4计数",
     "A1-A6计数",
@@ -389,7 +383,7 @@ AUX_DOCS = [
     "README.md",
     "STRUCTURE.md",
     os.path.join("docs", "00-导读", "项目说明.md"),
-    os.path.join("scripts", "output", "file-index.md"),
+    # W1521：file-index.md 随目录文档双轨层退役（本体出库·归档面保留可追溯）
 ]
 DOCS = CORE_DOCS + AUX_DOCS
 HTML = os.path.join(ROOT, "site", "dukou-engine.html")
@@ -767,14 +761,9 @@ _SIMPLE_GATES_POST_A11Y = [
         fail_msg="数据内容一致性异常",
         warn_msg="数据内容一致性门禁执行异常（W555）: %s",
     ),
-    _SimpleGate(
-        section="W区间字面量",
-        script="check_w_range_literal.py",
-        timeout=60,
-        ok_msg="W 号区间字面量门禁通过（%s）",
-        fail_msg="W 号区间字面量漂移",
-        warn_msg="W 号区间字面量门禁执行异常（W628）: %s",
-    ),
+    # W1521 退役：第 27 槽「W 区间字面量」随级联面收缩退役（判据脚本同批出库）——
+    # README/STRUCTURE/项目说明/workflows README 不再滚动推进，叙述面 W 区间冻结为快照；
+    # 现役 W 的活面只剩 CHANGELOG 编号规则段（第 17 槽）与 CITATION.cff（级联保留面）。
     _SimpleGate(
         section="SEOhead",
         script="check_seo_head.py",
@@ -968,18 +957,10 @@ _STRICT_GATES = [
         ok_msg="英文站校验通过（%s）",
         ok_line=-1,
     ),
-    _StrictGate(
-        section="目录文档",
-        script="check_folder_docs.py",
-        args=("--gate",),
-        timeout=240,
-        marker="---- 第 45 门禁 目录文档新鲜度：",
-        crash_msg="目录文档新鲜度门禁执行异常（第 45 槽·crash 即拦）: %s",
-        fail_msg="目录文档新鲜度违规（生成清单与磁盘漂移·先 git add 本批新件再重跑 python scripts/gen_folder_docs.py --refresh——生成器按 Git 索引收集·refresh 先于 add 必漏新件（W896 口径·W900/W901 连踩）·人工维护件自动跳过）",
-        marker_msg="目录文档门禁输出缺汇总行（疑似未真正执行·防静默跳过）：%r",
-        ok_msg="目录文档新鲜度通过（%s）",
-        ok_line=-1,
-    ),
+    # W1521 退役：第 45 槽「目录文档新鲜度」随 gen_folder_docs 目录文档
+    # 双轨层一并退役（判据脚本本体同批出库）（治理精简第二批·用户令「化繁为简」）——INDEX.md 逐文件清单与磁盘实况
+    # 本就同源（git ls-files 可随时复算），每批 refresh 的机器对拍收益低于其流程成本；
+    # 槽号 45 保留于 gates.md 碑注（编号不回收·防历史引用错位），verify 实况最高槽位不受影响。
     _StrictGate(
         section="入口索引",
         script="gen_entry_map.py",
@@ -1733,8 +1714,10 @@ def _gate_dukou_footer(ctx):
 
 
 def _gate_six_docs(ctx):
-    """降级六文档同步校验（W393）：核心 2 份缺失 v/W 阻断，辅助 4 份仅 WARN。
+    """降级六文档同步校验（W393·W1521 收敛）：核心 2 份缺失 v/W 阻断。
 
+    W1521：辅助 4 份（README/STRUCTURE/项目说明/file-index）的版本行检查随级联面收缩退役
+    ——四份文件不再每批推进，字面量冻结为快照，对拍语义失效；A4 计数检查独立保留。
     顺带累积 doc_all（六文档全文拼接）供范围漂移段消费。
     """
     ctx.section("六文档同步")
@@ -1742,60 +1725,19 @@ def _gate_six_docs(ctx):
         p = os.path.join(ROOT, d)
         c = _read(p)
         ctx.doc_all += c
-        core = d in CORE_DOCS
+        if d not in CORE_DOCS:
+            ctx.rep.ok("%s 随级联面收缩冻结为快照（W1521·不再对拍版本行）" % d)
+            continue
         if not c:
-            if core:
-                ctx.rep.fail("缺失核心文档: %s" % d)
-            else:
-                ctx.rep.warn("缺失辅助文档（不阻断，可跑 scripts/bump_version.py）: %s" % d)
+            ctx.rep.fail("缺失核心文档: %s" % d)
             continue
         if ctx.ver and ("v" + ctx.ver) not in c:
-            if core:
-                ctx.rep.fail("%s 不含版本 v%s（旧疾风险·核心阻断）" % (d, ctx.ver))
-            else:
-                ctx.rep.warn("%s 不含版本 v%s（辅助文档，跑 scripts/bump_version.py 同步，不阻断）" % (d, ctx.ver))
+            ctx.rep.fail("%s 不含版本 v%s（旧疾风险·核心阻断）" % (d, ctx.ver))
             continue
         if ctx.wnum and ("W" + ctx.wnum) not in c:
-            if core:
-                ctx.rep.fail("%s 不含 W%s 里程碑 token（旧疾风险·核心阻断）" % (d, ctx.wnum))
-            else:
-                ctx.rep.warn(
-                    "%s 不含 W%s 里程碑 token（辅助文档，跑 scripts/bump_version.py 同步，不阻断）" % (d, ctx.wnum)
-                )
+            ctx.rep.fail("%s 不含 W%s 里程碑 token（旧疾风险·核心阻断）" % (d, ctx.wnum))
             continue
         ctx.rep.ok("%s 含 %sW%s" % (d, ("v%s / " % ctx.ver) if ctx.ver else "", ctx.wnum))
-
-
-def _gate_side_docs(ctx):
-    """旁文档同步门禁（W526：workflows/README.md 头部版本行 + 里程碑行上限 == 现役 v/W）。"""
-    ctx.section("旁文档同步")
-    wf = _read(os.path.join(ROOT, ".github", "workflows", "README.md"))
-    if not wf:
-        ctx.rep.fail(".github/workflows/README.md 缺失（旁文档，需人工补回）")
-    else:
-        wf_v, wf_w = parse_footer_version(wf, anchor=r"，(?:v[\d.]+\s+)?W\d+）的 GitHub")
-        if wf_w:
-            if ctx.wnum and int(wf_w) != int(ctx.wnum):
-                ctx.rep.fail(
-                    ".github/workflows/README.md 头部版本 W%s != 现役 W%s"
-                    "（旁文档滞后，W499/W525 两次实证复发）" % (wf_w, ctx.wnum)
-                )
-            else:
-                ctx.rep.ok(
-                    ".github/workflows/README.md 头部版本同步（%sW%s）" % (("v%s " % wf_v) if wf_v else "", wf_w)
-                )
-        else:
-            ctx.rep.fail(".github/workflows/README.md 未解析出头部版本标记（W### 或历史 vX.Y.Z W###）")
-        mw = re.search(r"W450-W(\d{3,4})", wf)
-        if mw:
-            if ctx.wnum and mw.group(1) != ctx.wnum:
-                ctx.rep.fail(
-                    ".github/workflows/README.md 里程碑行上限 W%s != 现役 W%s（里程碑滞后）" % (mw.group(1), ctx.wnum)
-                )
-            else:
-                ctx.rep.ok(".github/workflows/README.md 里程碑行上限 W%s == 现役 W%s" % (mw.group(1), ctx.wnum))
-        else:
-            ctx.rep.fail(".github/workflows/README.md 未找到 W450-W### 里程碑行")
 
 
 def _gate_scope_drift(ctx):
@@ -2214,7 +2156,6 @@ def main():
     _gate_expected_version(ctx)
     _gate_dukou_footer(ctx)
     _gate_six_docs(ctx)
-    _gate_side_docs(ctx)
     _gate_scope_drift(ctx)
     _gate_a4_count(ctx)
     _gate_a1_a6_count(ctx)
