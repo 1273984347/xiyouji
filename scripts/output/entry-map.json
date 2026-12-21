@@ -2023,7 +2023,9 @@
    "by_script": [
     "release.py"
    ],
-   "make": [],
+   "make": [
+    "audit"
+   ],
    "tests": [],
    "weak_refs": [
     "check_corruption.py",
