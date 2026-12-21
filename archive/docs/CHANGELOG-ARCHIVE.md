@@ -31,6 +31,17 @@
 
 > **2026-12-20（W1335 迁出 135 段·W1001-W1151 至 CHANGELOG-ARCHIVE-tier2-W1001-W1151.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1461（2026-12-12）：L48 条目订正 + L23 两处判据化（jscheck 步入推送链）
+
+**本批要点**（W1461：L48 + L23①④）：
+
+> **来源**：用户 2026-12-12 指令「L48 那处正文过时，帮我同步订正；L23 那两处真没锚点，先判据化」。
+> - **L48 条目订正（条目漂移·比幽灵更难发现）**：原条目「W 批次收尾七步清单」成文于 W543（六批 dogfood），而现行收尾链已扩到 **21 步**——锚点还在、描述旧了。订正为「现行 21 步链 + 链后三段」：`batch_closeout.py --spec` 一条命令跑 cascade→…→closestatus 共 21 步；链后三段 = `safe_commit` / `pre_push_gate` / `push + gh run list`。并附**七步映射**（①generate_csp→csp/cspcheck ②ruff→pycompile+guardrails ③verify→gate ④cascade→cascade ⑦文档同步→closestatus；⑤commit -F 与 ⑥push 仍在链外）+ `⇒ **形态**：七步清单只作历史参考，现行以 `step_order()` 为准`。守卫 `test_l48_entry_reflects_current_chain` 断言条目步数与实现一致。
+> - **L23① 验证栏须含证据**：病根 W536 实证——声明先于验证（4 项 FAIL 状态下写「全绿 + 已推送」）。判据：CHANGELOG 现役段的 `**验证**：` 行必须含可核对证据串。**正则可校准**（第一版只认 `passed/EXIT/OK/项/全绿`，把 `self-test 12/12` 与 `636–699ms` 两条真证据误判为「无证据」）⇒ 补 `\d+/\d+` 与 `\d+\s*ms` 两种形态。
+> - **L23④ JS 改动须冒烟（补真缺口）**：`pre_push_gate` 此前**完全不看 .js** ⇒ 该纪律零锚点。新增 `_changed_js()`（三态并集 + `@{u}...HEAD` 未推送范围，与 `_changed_py` 同口径）+ `run_jscheck()`（逐个 `node --check`，无改动 SKIP）+ `STEP_ORDER` 插入 `jscheck`（紧跟 guardrails）⇒ 推送判据 5 步 → **6 步**。**边界诚实标注**：`node --check` 只覆盖语法层，运行时冒烟需各脚本自己的 `--dry-run`/`--self-test`（形态不一，暂不统一跑）。
+> - **改动分级**：1 处推送链加固（新增一步·只增检测）+ 1 处坑表条目订正 + 4 例守卫。
+> - **文件**：scripts/pre_push_gate.py、docs/agent/pitfalls-topics/flow-collab.md、tests/unit/test_w1461_pitfall_backfill.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
 ### W1460（2026-12-12）：A 类补测：13 项处置 + 幽灵补齐 + 3 条判据化
 
 **本批要点**（W1460 A 类补测 13 项）：

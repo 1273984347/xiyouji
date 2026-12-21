@@ -304,7 +304,8 @@
    "by_script": [
     "batch_closeout.py",
     "check_doc_size_budget.py",
-    "check_registration_surface.py"
+    "check_registration_surface.py",
+    "ledger_backfill.py"
    ],
    "make": [],
    "tests": [],
@@ -317,6 +318,7 @@
     "check_registration_surface.py"
    ],
    "docs": [
+    "docs/00-导读/W批次编号对账表.md",
     "docs/10-方法论沉淀/归档分卷维护手册.md"
    ]
   },
@@ -526,7 +528,8 @@
     "tests/unit/test_w1448_chain_autoreg.py",
     "tests/unit/test_w1453_cascade_guards.py",
     "tests/unit/test_w1454_process_guards.py",
-    "tests/unit/test_w1461_pitfall_backfill.py"
+    "tests/unit/test_w1461_pitfall_backfill.py",
+    "tests/unit/test_w1525_closeout_timing.py"
    ],
    "weak_refs": [
     "check_script_coverage.py",
@@ -3708,7 +3711,8 @@
    "tests": [
     "tests/unit/test_ledger_first_hash.py",
     "tests/unit/test_w1449_backfill_marker.py",
-    "tests/unit/test_w1454_process_guards.py"
+    "tests/unit/test_w1454_process_guards.py",
+    "tests/unit/test_w1525_ledger_slide.py"
    ],
    "weak_refs": [
     "agent_validate.py",

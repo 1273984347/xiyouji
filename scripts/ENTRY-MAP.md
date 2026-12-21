@@ -172,7 +172,7 @@
 | `scripts/_render_scope.js` | `check_dark_state_gate.js` |
 | `scripts/agent_protocol.py` | `agent_relay.py` |
 | `scripts/agent_validate.py` | `agent_protocol.py`、`agent_relay.py` |
-| `scripts/archive_ledger_rows.py` | `batch_closeout.py`、`check_doc_size_budget.py`（另 1 处） |
+| `scripts/archive_ledger_rows.py` | `batch_closeout.py`、`check_doc_size_budget.py`（另 2 处） |
 | `scripts/archive_segments.py` | `check_doc_size_budget.py`、`preflight_check.py` |
 | `scripts/archive_tier2.py` | `check_archive_health.py` |
 | `scripts/backfill_changelog.py` | `batch_closeout.py`、`check_segment_gaps.py`（另 1 处） |

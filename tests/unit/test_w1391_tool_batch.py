@@ -109,7 +109,7 @@ def test_main_resume_from_runs_only_suffix(monkeypatch):
     names = bc.step_order()
     monkeypatch.setattr(bc, "STEP_RUNNERS", {n: _rec(n) for n in names})
     monkeypatch.setattr(bc, '_step_closestatus', lambda a, b: True)   # W1455：尾部写盘隔离
-    monkeypatch.setattr(bc, '_dump_step_artifacts', lambda batch, arts: None)
+    monkeypatch.setattr(bc, '_dump_step_artifacts', lambda batch, arts, times=None: None)  # W1525：签名增计时面
     rc = bc.main(["--batch", "W9999", "--resume-from", "versions"])
     assert rc == 0
     assert calls == names[names.index("versions"):]

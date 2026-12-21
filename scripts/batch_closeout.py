@@ -17,6 +17,7 @@ import argparse
 import os
 import subprocess
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # W1315：体积窗/行窗下沉共享层（入口不再兼职常量持有方）
@@ -301,11 +302,11 @@ def _run_rebuild(spec_path, batch, dry=False):
         bnum = int(str(batch).lstrip('Ww'))
         with open(os.path.join(ROOT, 'CHANGELOG.md'), encoding='utf-8') as fh:
             cl_text = fh.read()
-        with open(os.path.join(ROOT, 'scripts', 'output', 'file-index.md'), encoding='utf-8') as fh:
-            fi_text = fh.read()
         cl_has = any(w == bnum for w, _st in bf.segments(cl_text))
-        fi_has = any(int(m.group(1)[1:]) == bnum
-                     for m in bf.RE_FI_SEG.finditer(fi_text))
+        # W1525 根修（W1521 遗留死依赖）：file-index.md 已随第 45 槽退役，但本步仍读它
+        # ⇒ FileNotFoundError 落 except ⇒ **幂等段重建自 W1521 起静默跳过四批**。立段判定
+        # 只看 CHANGELOG 面（现役唯一立段面）。
+        fi_has = False
     except (ImportError, OSError, ValueError) as e:
         print('[rebuild] 立段判定依赖异常（跳过·非阻断）: %s' % e)
         return True
@@ -1486,18 +1487,23 @@ def _inject_resume_artifacts(a):
           % (len(added), added[0]))
 
 
-def _dump_step_artifacts(batch, step_arts):
-    """把「每步产出的文件面」落盘（W1452·预注册表的实测数据源）。
+def _dump_step_artifacts(batch, step_arts, step_times=None):
+    """把「每步产出的文件面 + 各步耗时」落盘（W1452 建·W1525 增计时面）。
 
     为什么需要：三次实证靠人工预登记仍漏（W1445 漏 32 / W1446 漏 27 / W1447 预登记 27 仍漏 8），
     每批多跑一轮 5–7 分钟 resume。根因不是「人记不住」，而是**没人知道自己改了哪些面**——
     链内各步的产物面是隐式的。本函数把它显式化：每步 before/after 差集落盘，
     再从多批实测中提炼「稳定面」写成预注册表，让下一批开工前就知道要登记什么。
+
+    W1525 计时面（step_seconds）：W1523 承诺「各步计时入报告」但计时只活在当日会话
+    （实测 _w1523/_w1524_step_artifacts.json 均为空壳·CHANGELOG 验证栏无数字）⇒ 跨会话
+    即失。各步 monotonic 耗时随本函数落盘 ⇒ 后续「慢步治理」按实测数据立项、不预设立场。
     """
     import json as _json
     rel = 'scripts/output/_%s_step_artifacts.json' % str(batch).lower()
     path = os.path.join(ROOT, rel)
-    # **W1452 修**：合并而非覆盖——`--resume-from gate` 只有 gate 一步的 step_arts，
+    times = dict(step_times or {})
+    # **W1521 修**：合并而非覆盖——`--resume-from gate` 只有 gate 一步的 step_arts，
     # 直接覆盖会把首次全链跑出的步面数据抹成 1 步 0 面（本批实测踩到）。
     if os.path.isfile(path):
         try:
@@ -1506,20 +1512,49 @@ def _dump_step_artifacts(batch, step_arts):
             for k, v in (old.get('steps') or {}).items():
                 if len(v) > len(step_arts.get(k, [])):
                     step_arts[k] = v
+            for k, v in (old.get('step_seconds') or {}).items():
+                times.setdefault(k, v)
         except (OSError, ValueError):
             pass
-    payload = {'batch': batch, 'steps': step_arts}
+    payload = {'batch': batch, 'steps': step_arts, 'step_seconds': times}
     try:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'w', encoding='utf-8', newline='\n') as fh:
             _json.dump(payload, fh, ensure_ascii=False, indent=2)
         total = sum(len(v) for v in step_arts.values())
         print('[closeout] 步产物面已记录：%s（%d 步 / %d 面次）' % (rel, len(step_arts), total))
+        if times:
+            print('[closeout] 各步计时已落盘（W1525）：%s ｜ 合计 %.1fs'
+                  % (' · '.join('%s %.1fs' % (k, times[k]) for k in times), sum(times.values())))
     except OSError as exc:
         print('[closeout] WARN 步产物记录失败：%r' % exc)
         return
     # W1521：目录文档层退役（第 45 槽）——步产物件由 sync 步统一补登记/补暂存。
     run(['git', 'add', '--', rel], cwd=ROOT)
+
+
+def _fmt_step_times(step_times, names):
+    """链内计时汇总行（W1525·纯函数）——resume 跳过的步自动略去，closestatus 恒收尾。"""
+    hit = [n for n in list(names) + ['closestatus'] if n in step_times]
+    if not hit:
+        return ''
+    return ' · '.join('%s %.1fs' % (n, step_times[n]) for n in hit)
+
+
+def _finish_chain(a, batch, names, step_arts, step_times):
+    """链尾三件（W1525 自 main 收拢·消结构档 complex-structure 16>15）：
+    链尾步面落盘 → closestatus 翻转（含计时）→ 计时随翻转落盘 + 汇总打印。
+    返回 closestatus 的 ok（False ⇒ main 打 FAIL 指引并返 1）。"""
+    if not a.dry_run:
+        _dump_step_artifacts(batch, step_arts, step_times)
+    _t0 = time.monotonic()
+    ok = _step_closestatus(a, batch)
+    step_times['closestatus'] = round(time.monotonic() - _t0, 1)
+    if not a.dry_run:
+        _dump_step_artifacts(batch, step_arts, step_times)   # closestatus 计时随链尾落盘
+    print('[closeout] 计时汇总（W1525）：%s ｜ 链内合计 %.1fs'
+          % (_fmt_step_times(step_times, names), sum(step_times.values())))
+    return ok
 
 
 def main(argv=None):
@@ -1560,13 +1595,16 @@ def main(argv=None):
               % (a.resume_from, len(skipped), ' → '.join(skipped) or '无'))
         _inject_resume_artifacts(a)         # W1450：续跑无逐步快照 ⇒ 已跟踪脏件直接补登记
     step_arts = {}
+    step_times = {}                       # W1525：各步耗时（秒·一位小数）——随步面同件落盘
     for name in names:
         # W1452：dump 须在 sync 的 refresh **之前**（否则新文件进不了 INDEX ⇒ 第 45 槽 C3
         # 「索引有清单无」）；resume-from gate 时 sync 不在 names 里 ⇒ 在 gate 前再兜一次。
         if name in ('sync', 'gate') and not a.dry_run:
-            _dump_step_artifacts(batch, step_arts)
+            _dump_step_artifacts(batch, step_arts, step_times)
         before = _status_paths()          # W1448：逐步快照（链内产物判据）
+        _t0 = time.monotonic()            # W1525：逐步计时（链失败时随已落盘步面留档）
         ok = STEP_RUNNERS[name](a, batch)
+        step_times[name] = round(time.monotonic() - _t0, 1)
         after = _status_paths()
         step_arts[name] = sorted(after - before)      # W1452：预注册表的实测数据
         arts = getattr(a, '_chain_artifacts', None)
@@ -1575,18 +1613,16 @@ def main(argv=None):
         arts |= (after - before)
         a._chain_artifacts = arts
         if not ok:
-            print('[closeout] FAIL 步 %s ⇒ 修复后可直接 --resume-from %s 续跑（免整链重跑）'
-                  % (name, name))
+            print('[closeout] FAIL 步 %s（耗时 %.1fs）⇒ 修复后可直接 --resume-from %s 续跑（免整链重跑）'
+                  % (name, step_times[name], name))
             return 1
     if a.dry_run:
         print('[dry-run] 预检通过，未落盘（cascade/archive/rebuild 均以 dry 模式运行）')
         return 0
-    # W1452 链尾：步产物面落盘（幂等；正常已在 sync/gate 前落过）
-    if not a.dry_run:
-        _dump_step_artifacts(batch, step_arts)
     # W1447 链尾：收官三处翻转（不入 STEPS ⇒ 保住「csp/cspcheck 末两步」契约；
-    # 本步只改 markdown，须在 gate 绿之后、safe_commit 之前完成）
-    if not _step_closestatus(a, batch):
+    # 本步只改 markdown，须在 gate 绿之后、safe_commit 之前完成）——W1525 起连同步面
+    # 落盘与计时汇总收拢进 _finish_chain（main 结构档消号）。
+    if not _finish_chain(a, batch, names, step_arts, step_times):
         print('[closeout] FAIL 步 closestatus ⇒ 修复后重跑（可用 --skip-gate 跳过翻转）')
         return 1
     print('---- 收官链完成：顺序 ' + ' -> '.join(names) + ' -> closestatus ----')

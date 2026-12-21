@@ -22,7 +22,7 @@
   # 3) 带基线断言的回填：--expect 给出你**读到**的旧指纹，不一致则拒绝改写
   py -3 scripts/ledger_backfill.py --w W931 --hash … --expect <读到的旧指纹>
 
-  # 4) 追加认领行（纯追加·不改任何既有行）
+  # 4) 追加认领行（纯追加·不改任何既有行；插行前自动腾窗——正本 +1 将超窗时先迁最老行·W1525）
   py -3 scripts/ledger_backfill.py --append-claim --w W931 --desc "…" --session "主会话 2026-10-25" --touches "a.py · b.md"
 
   # 5) 干跑 / 自测
@@ -43,6 +43,9 @@ import tempfile
 from preflight_check import (  # W956/P-43-01：提交识别判据单源（复用 preflight 同一函数）
     git_log_subjects,
     wnum_commit_index,
+)
+from utils.gate_common import (  # W1525：台账行窗常量单源（preflight 5.6/C5·batch_closeout 同源）
+    LEDGER_WINDOW,  # utils 已在本件依赖链上（preflight_check→gate_common）·零新增
 )
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -290,6 +293,35 @@ def cmd_backfill(args, path: str, commit_index=None) -> int:
     return 0
 
 
+def _arc_for(src_path: str):
+    """腾窗迁移目标归档路径（W1525）：真实台账 ⇒ None（move() 默认仓内归档正本）；
+    其它路径（自测临时件） ⇒ 同目录同名「-ARCHIVE.md」——自测零触碰仓内归档。"""
+    if os.path.abspath(src_path) == os.path.abspath(LEDGER):
+        return None
+    return os.path.splitext(src_path)[0] + "-ARCHIVE.md"
+
+
+def slide_window_before_claim(path: str, arc_p=None) -> int:
+    """认领插行前自动腾窗（W1525·开工侧机械减负）。
+
+    病根（流水线自产·W1520/W1522/W1524 三批手工实证）：台账行窗 60（gate_common.
+    LEDGER_WINDOW·check_doc_size_budget C5 硬闸），认领 +1 行即 61 超窗 ⇒ 每批开工
+    都要人在 preflight 前**记得**手工跑 archive_ledger_rows ⇒ 忘记即 preflight 红一轮。
+    ⇒ 固化进认领唯一变更点：行数 +1 将超窗 ⇒ 先按窗口工具默认口径（keep=窗口-1）
+    迁最老行再插行；迁移失败 WARN 不阻断认领（下游 C5 仍是硬闸 ⇒ 退化为原手工路径）。
+    迁移判定/守恒断言（A1-A5·在途不迁·占位 touches 判定）全部单源复用
+    archive_ledger_rows.move——不复制任何逻辑。
+    """
+    import archive_ledger_rows as _alr
+    with open(path, encoding="utf-8", newline="") as f:
+        rows = sum(1 for ln in f if _alr.ROW_RE.match(ln))
+    if rows + 1 <= LEDGER_WINDOW:
+        return 0
+    print("认领前腾窗（W1525）：正本 %d 行 + 认领 1 > 窗口 %d ⇒ 迁最老行（keep=%d）"
+          % (rows, LEDGER_WINDOW, LEDGER_WINDOW - 1))
+    return _alr.move(LEDGER_WINDOW - 1, True, src_p=path, arc_p=arc_p or _arc_for(path))
+
+
 def cmd_append_claim(args, path: str) -> int:
     lines = read_ledger(path)
     if find_row(lines, args.w) >= 0:
@@ -311,6 +343,22 @@ def cmd_append_claim(args, path: str) -> int:
     row = "| W%03d | %s | %s | %s | 在途（认领·未收官） | %s | — | 本会话（W%03d） | %s |" % (
         args.w, args.desc.strip(), PLACEHOLDER_HASH, PLACEHOLDER_HASH,
         args.session.strip(), args.w, args.touches.strip() if args.touches else "—")
+    # W1480 根修：--dry-run 此前只挂在回填路径，append-claim 从不检查 ⇒ 声称「只演练不写盘」
+    # 却真实落盘（2026-12-16 W1480 开批实证：--dry-run 认领后真跑因「已存在」被拒）。
+    # 修法 = 写盘前显式干跑闸；getattr 兼容自测 Namespace（无该属性时按 false）。
+    # W1525：写盘副作用（含认领前腾窗）一律在该闸**之后**——dry-run 零写盘语义不破。
+    if getattr(args, "dry_run", False):
+        print("DRY   只演练不写盘——将追加 W%03d 认领行（纯追加·未改任何既有行）·新行指纹 %s"
+              % (args.w, fingerprint(row)))
+        return 0
+    # W1525：插行前自动腾窗——行数 +1 将超窗 ⇒ 先迁最老行再插（写盘 ⇒ 腾窗后必须重读）。
+    if slide_window_before_claim(path) != 0:
+        print("WARN  认领前腾窗失败（在途行占满窗口？）⇒ 继续认领，下游 check_doc_size_budget "
+              "C5 会拦；转人工：py -3 scripts/archive_ledger_rows.py --apply")
+    lines = read_ledger(path)
+    if find_row(lines, args.w) >= 0:
+        print("FAIL  台账已存在 W%03d 行（腾窗重读后发现·并行认领？）" % args.w)
+        return 1
     # 插入到最后一个 W 行之后（表尾），不改任何既有行
     last = -1
     for i, ln in enumerate(lines):
@@ -320,13 +368,6 @@ def cmd_append_claim(args, path: str) -> int:
         print("FAIL  台账中找不到任何 W 行（结构异常）")
         return 1
     lines.insert(last + 1, row)
-    # W1480 根修：--dry-run 此前只挂在回填路径，append-claim 从不检查 ⇒ 声称「只演练不写盘」
-    # 却真实落盘（2026-12-16 W1480 开批实证：--dry-run 认领后真跑因「已存在」被拒）。
-    # 修法 = 写盘前显式干跑闸；getattr 兼容自测 Namespace（无该属性时按 false）。
-    if getattr(args, "dry_run", False):
-        print("DRY   只演练不写盘——将追加 W%03d 认领行（纯追加·未改任何既有行）·新行指纹 %s"
-              % (args.w, fingerprint(row)))
-        return 0
     write_ledger(path, lines)
     print("OK    已追加 W%03d 认领行（纯追加·未改任何既有行）·新行指纹 %s" % (args.w, fingerprint(row)))
     print("      提交提示：若工作树同时有他方未提交的台账行，用 git update-index --cacheinfo 精确暂存本行，"
@@ -492,6 +533,49 @@ def _st_from_git_precedence(path, fails):
     print("自测通过：%d 条正例断言绿 + %d 条负例断言红 + git 反填纯函数 3 例（判据可证伪）"
           % (_pos, _neg))
 
+def _st_slide_before_claim(fails):
+    """自测组 4（W1525）：认领插行前自动腾窗——满窗认领先迁最老行、窗口内零动作、dry-run 零写盘。"""
+    import archive_ledger_rows as _alr
+    td = tempfile.mkdtemp(prefix="w1525_slide_")
+    _closed = "| W%d | 行%d | h | v | **已收官**（h） | s | t |"
+    # 形态一：59 行（+1 认领 = 60 恰达标）⇒ 不迁移、不建归档
+    sp1 = os.path.join(td, "l1.md")
+    rows1 = [_closed % (900 + i, 900 + i) for i in range(59)]
+    with open(sp1, "w", encoding="utf-8", newline="") as f:
+        f.write("# 台账样本\n\n" + "\n".join(rows1) + "\n")
+    ap1 = os.path.splitext(sp1)[0] + "-ARCHIVE.md"
+    if slide_window_before_claim(sp1) != 0 or os.path.exists(ap1):
+        fails.append("正例5 窗口内认领不应触发迁移")
+    # 形态二：60 行满窗 ⇒ 先迁最老行（W900）再认领 ⇒ 认领后正本恰回窗口 60 行
+    sp2 = os.path.join(td, "l2.md")
+    with open(sp2, "w", encoding="utf-8", newline="") as f:
+        f.write("# 台账样本\n\n" + "\n".join(rows1 + [_closed % (959, 959)]) + "\n")
+    ap2 = os.path.splitext(sp2)[0] + "-ARCHIVE.md"
+    if slide_window_before_claim(sp2) != 0:
+        fails.append("正例6 满窗认领前腾窗应成功")
+    elif sum(1 for ln in read_ledger(sp2) if _alr.ROW_RE.match(ln)) != 59 \
+            or "| W900 " not in open(ap2, encoding="utf-8", newline="").read() \
+            or "| W900 " in "\n".join(read_ledger(sp2)):
+        fails.append("正例6 满窗认领前应迁最老行 W900 入归档")
+    if cmd_append_claim(argparse.Namespace(w=960, desc="腾窗后认领", session="自测",
+                                          touches="x.py", dry_run=False), sp2) != 0:
+        fails.append("正例7 腾窗后认领应成功")
+    else:
+        rows_final = [ln for ln in read_ledger(sp2) if _alr.ROW_RE.match(ln)]
+        if len(rows_final) != 60 or not any(ln.startswith("| W960 ") for ln in rows_final):
+            fails.append("正例7 认领后正本应恰 60 行且含 W960")
+    # 形态三：满窗 dry-run 认领 ⇒ 零写盘（腾窗是写盘副作用 ⇒ 必须在 dry 闸之后）
+    sp3 = os.path.join(td, "l3.md")
+    with open(sp3, "w", encoding="utf-8", newline="") as f:
+        f.write("# 台账样本\n\n" + "\n".join(rows1 + [_closed % (959, 959)]) + "\n")
+    _n_before = len(read_ledger(sp3))
+    if cmd_append_claim(argparse.Namespace(w=960, desc="干跑批", session="自测",
+                                          touches="x.py", dry_run=True), sp3) != 0:
+        fails.append("正例8 满窗 dry-run 认领应成功")
+    elif len(read_ledger(sp3)) != _n_before:
+        fails.append("负例6 dry-run 满窗认领不得写盘（含腾窗）")
+
+
 def _self_test() -> int:
     """自测：正例必绿 + 负例必红（负例红不了 ⇒ 判据无效，不算通过）。"""
     fails = []
@@ -509,6 +593,7 @@ def _self_test() -> int:
     _st_backfill_basic(path, fails)
     _st_compose_git_status(fails)
     _st_from_git_precedence(path, fails)
+    _st_slide_before_claim(fails)
     # W1155（深度审计 #1）：原实现无条件 return 0 ⇒ 自测负例全红仍 SELFTEST_RC=0
     # ⇒ 唯一自测永远绿·判据回归零报警。改按 fails 判（负样本命中即 1）。
     if fails:

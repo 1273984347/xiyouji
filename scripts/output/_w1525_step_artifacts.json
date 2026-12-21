@@ -1,0 +1,45 @@
+{
+  "batch": "W1525",
+  "steps": {
+    "cascade": [
+      "CITATION.cff",
+      "archive/docs/CHANGELOG-ARCHIVE.md",
+      "archive/docs/archive-log.jsonl",
+      "scripts/output/_w1525_cascade_files.txt",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html",
+      "site/index.html"
+    ],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "gate": []
+  },
+  "step_seconds": {
+    "gate": 326.6,
+    "closestatus": 41.7,
+    "cascade": 4.8,
+    "archive": 0.1,
+    "rebuild": 0.1,
+    "precheck": 0.9,
+    "selfref": 0.9,
+    "add": 0.1,
+    "pycompile": 0.2,
+    "backfill": 0.3,
+    "stats": 3.2,
+    "versions": 0.1,
+    "refreshartifacts": 36.3,
+    "index": 67.4,
+    "entrymap": 1.2,
+    "docnums": 0.0,
+    "regsurface": 0.1,
+    "mutation": 58.1,
+    "csp": 0.6,
+    "cspcheck": 0.6,
+    "sync": 0.2
+  }
+}

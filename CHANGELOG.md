@@ -1,9 +1,24 @@
+### W1525（2026-12-22）：批次机械减负三：认领前自动腾窗 + 收官链计时落盘 + HANDOVER 零段指针化 + W1524 叙事回写
+
+> **来源**：用户 2026-12-22 批准四项（①认领前自动腾窗 ②收官链计时落盘 ③HANDOVER §零指针化 ④W1524 叙事回写）——批次机械减负线第三批（单笔模式）。
+> - **① 认领前自动腾窗**：`ledger_backfill.py --append-claim` 插行前自检正本数据行——+1 将超窗（≥60）即按窗口工具默认口径（keep=59）自动迁最老行入归档；迁移判定/守恒断言（A1-A5·在途不迁·占位 touches）单源复用 `archive_ledger_rows.move` 零复制；迁移失败 WARN 不阻断认领（下游 check_doc_size_budget C5 仍是硬闸 ⇒ 退化为原手工路径）⇒ W1520/W1522 形态「preflight 前手工腾窗」退役。回归锁：ledger_backfill 自测组 4（满窗迁最老/窗口内零动作/dry-run 零写盘含腾窗）+ pytest S1-S3。本批 dogfood 未触发属预期——台账开工前实为 59 数据行（此前盘点误计表头行），认领后恰 60=达标；触发域（数据行 ≥60）下一批认领首跑。
+> - **② 收官链计时落盘**：batch_closeout 各步 monotonic 耗时随步面同件落盘 `scripts/output/_w<批号>_step_artifacts.json` 的 `step_seconds` 键（resume 合并语义与步面一致·closestatus 计时随链尾落盘）+ 链尾逐步汇总行——W1523「各步计时入报告」承诺的落盘载体（实测 _w1523/_w1524 两件均空壳·计时只活在当日会话跨会话即失）。「慢步治理」自此按实测立项不预设立场。附带：两处消费方单测 lambda 适配三参签名。
+> - **③ HANDOVER §零指针化**：接手必读段 W402-W459 已处置巨墙（4936 字符）压缩为指针段（682 字符·-86%）——处置史逐批指针 CHANGELOG（按 W 号 grep）+ archive 交接档；保留真阻塞：冻结裁决（W793 单一权威表述原文不动）、周期运维 PG 演练逾期登记（W1517）、读者量回传验证；四段骨架与在途锚（第 22 槽 C8/preflight 第 8 检）不动。
+> - **④ W1524 叙事回写（挂车）**：mutation_lab 根修（`_mirror_git_index` 改 `git add -A`）与台账归档 LF 归一两条补进 CHANGELOG W1524 段与 `_w1524_spec.json` changelog_body（原只在提交信息·doc-sync 口径滞后清偿）。
+> - **附带根修（报告保真）**：`archive_ledger_rows.move` 落盘打印改实参路径——原打 SRC/ARC 常量（自测注入临时路径时输出误导为仓内正本·实测抓到；os.path.relpath 跨盘 C:/D: 即 ValueError 故打原样路径）。
+> - **附带根修（W1521 遗留死依赖）**：rebuild 步立段判定仍读已退役的 file-index.md ⇒ FileNotFoundError 落 except ⇒ 幂等段重建自 W1521 起静默跳过四批；改为只看 CHANGELOG 面（现役唯一立段面）。另 HANDOVER 行级编辑曾落混合行尾（CRLF 基底 + 2 裸 LF）被级联 W706 守卫当场拦下，按台账 write_ledger 主导行尾范式归一——既有守卫有效、未逃逸，不另立坑位。
+> - **验证（全绿）**：ledger_backfill / archive_ledger_rows self-test 0 FAIL；ruff + py_compile 全过；pytest 专项 49 passed（新 6 例 + 邻接回归面）；preflight PASS（台账数据行 60/60 恰达标·腾窗未触发属预期）；verify --scope docs 中途三红均按判据处置（新测试件未暂存→add / stats C5d 漂移→stats.py --w 刷新 / ENTRY-MAP 过期→gen_entry_map）后复跑全绿。全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领 W1525·待提交·单笔模式第三批）。
+> - **文件**：scripts/ledger_backfill.py、scripts/batch_closeout.py、scripts/archive_ledger_rows.py、HANDOVER.md、CHANGELOG.md、docs/10-方法论沉淀/批次交付流水线.md、tests/unit/test_w1525_ledger_slide.py、tests/unit/test_w1525_closeout_timing.py
+
 ### W1524（2026-12-22）：批次机械减负续：C4-f 降级 NOTE + 文件行收敛 + 术语混用路由规则
 
 > **来源**：用户 2026-12-22 批准的中档优化项 ③（C4-f 降级 + 文件行收敛）+ 术语混用路由规则——本批继续实测简化后机器（单笔模式第二批）。
 > - **③ C4-f 降级 NOTE**：入库对账检出能力保留（notes 通道），不再阻断——失效面已被三层覆盖：推前闸门 ci_sim「工作树干净(含未跟踪)」断言（漏 add ⇒ push 必拦·W1522/W1523 各实证一次）+ 第 51 槽（暂存 ⊆ spec rows）+ autodraft（rows 与「文件」行同源于 git 实况）；自测 T17/T18/T19 迁 NOTE 断言清单，T33 退役（检出保留不再阻断），T20 迁 NOTE 通道（扩展名覆盖面回归锁不变）。
 > - **③ CHANGELOG 文件行收敛**：文档规范 §5 改为「只列关键手工件 ≤8 件；全量以 spec.file_index_rows 为准（autodraft）」——本批 CHANGELOG 段即示范形态（文件行 4 件 vs W1520 的 38 件）；gates.md 31 槽压缩行同步 W1524 注。
 > - **术语混用路由规则**：MAINTAINING.md 添加前四问增第 5 问——词表并进第 19 门禁判据（check_glossary.py + dataset/glossary.json），字典并进 schema 校验器；不新建独立词表/字典文件。
+> - **③ mutation_lab 根修（W1525 回写·原只在提交信息）**：`_mirror_git_index` 改 `git add -A`——原 index 文件镜像在主树级联写 CHANGELOG 未暂存时失效（副本索引 CHANGELOG 落旧批 blob ⇒ 归属判定落旧批 ⇒ MUT-023 green 控误红）；改后副本索引 = 镜像后工作树内容。
+> - **③ archive 台账归档 LF 归一（W1525 回写·原只在提交信息）**：`archive_ledger_rows --apply` 追加行曾引入 CRLF 混合，归档行尾归一为 LF（数据面订正）。
 > - **验证（全绿）**：doc-sync self-test 32/32（28 issues + 4 NOTE 断言）；py_compile + ruff 全过；preflight PASS（台账腾窗 W1462-W1463）；全量 verify 与 pytest 见收官链。
 > - **状态**：已落地（认领 W1524·待提交·单笔模式第二批）。
 > - **文件**：scripts/check_doc_sync.py、docs/agent/gates.md、docs/00-导读/文档规范.md、docs/agent/MAINTAINING.md、HANDOVER.md、CHANGELOG.md
@@ -592,7 +607,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1524），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1525），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -786,18 +801,6 @@
 > - **守卫 3 例**：锚点条目须含形态字段**且字段里写出真实锚点名**（不是只写槽号）；降级条目须含「不可机检」；全仓形态字段格式统一且带批次号。
 > - **改动分级**：纯坑表文书回填 + 3 例守卫；无代码与判据强度改动。
 > - **文件**：docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、tests/unit/test_w1462_forms_backfilled.py、scripts/output/_w1462_backfill_forms.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1462_cascade_files.txt
-
-
-### W1461（2026-12-12）：L48 条目订正 + L23 两处判据化（jscheck 步入推送链）
-
-**本批要点**（W1461：L48 + L23①④）：
-
-> **来源**：用户 2026-12-12 指令「L48 那处正文过时，帮我同步订正；L23 那两处真没锚点，先判据化」。
-> - **L48 条目订正（条目漂移·比幽灵更难发现）**：原条目「W 批次收尾七步清单」成文于 W543（六批 dogfood），而现行收尾链已扩到 **21 步**——锚点还在、描述旧了。订正为「现行 21 步链 + 链后三段」：`batch_closeout.py --spec` 一条命令跑 cascade→…→closestatus 共 21 步；链后三段 = `safe_commit` / `pre_push_gate` / `push + gh run list`。并附**七步映射**（①generate_csp→csp/cspcheck ②ruff→pycompile+guardrails ③verify→gate ④cascade→cascade ⑦文档同步→closestatus；⑤commit -F 与 ⑥push 仍在链外）+ `⇒ **形态**：七步清单只作历史参考，现行以 `step_order()` 为准`。守卫 `test_l48_entry_reflects_current_chain` 断言条目步数与实现一致。
-> - **L23① 验证栏须含证据**：病根 W536 实证——声明先于验证（4 项 FAIL 状态下写「全绿 + 已推送」）。判据：CHANGELOG 现役段的 `**验证**：` 行必须含可核对证据串。**正则可校准**（第一版只认 `passed/EXIT/OK/项/全绿`，把 `self-test 12/12` 与 `636–699ms` 两条真证据误判为「无证据」）⇒ 补 `\d+/\d+` 与 `\d+\s*ms` 两种形态。
-> - **L23④ JS 改动须冒烟（补真缺口）**：`pre_push_gate` 此前**完全不看 .js** ⇒ 该纪律零锚点。新增 `_changed_js()`（三态并集 + `@{u}...HEAD` 未推送范围，与 `_changed_py` 同口径）+ `run_jscheck()`（逐个 `node --check`，无改动 SKIP）+ `STEP_ORDER` 插入 `jscheck`（紧跟 guardrails）⇒ 推送判据 5 步 → **6 步**。**边界诚实标注**：`node --check` 只覆盖语法层，运行时冒烟需各脚本自己的 `--dry-run`/`--self-test`（形态不一，暂不统一跑）。
-> - **改动分级**：1 处推送链加固（新增一步·只增检测）+ 1 处坑表条目订正 + 4 例守卫。
-> - **文件**：scripts/pre_push_gate.py、docs/agent/pitfalls-topics/flow-collab.md、tests/unit/test_w1461_pitfall_backfill.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

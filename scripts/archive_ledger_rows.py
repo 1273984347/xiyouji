@@ -171,7 +171,10 @@ def move(keep, apply, src_p=None, arc_p=None):
             f.write(src_text)
         with open(arc_p, "w", encoding="utf-8", newline="") as f:
             f.write(new_arc)
-        print("已落盘 %s + %s" % (SRC, ARC))
+        # W1525 根修（报告保真）：原打印用 SRC/ARC 常量而非实参路径 ⇒ 自测/注入路径时
+        # 输出误导为仓内正本（实测：临时件自测打印「已落盘 docs\00-导读\…」）⇒ 打实参
+        # （不换算相对路径——本机 temp 在 C: 仓在 D:，os.path.relpath 跨盘即 ValueError）。
+        print("已落盘 %s + %s" % (src_p, arc_p))
     return 0
 
 
