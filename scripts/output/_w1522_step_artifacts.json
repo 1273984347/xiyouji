@@ -1,0 +1,46 @@
+{
+  "batch": "W1522",
+  "steps": {
+    "cascade": [
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "archive/docs/CHANGELOG-ARCHIVE.md",
+      "archive/docs/archive-log.jsonl",
+      "scripts/output/_w1522_cascade_files.txt",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html",
+      "site/index.html"
+    ],
+    "archive": [],
+    "rebuild": [],
+    "precheck": [],
+    "selfref": [],
+    "add": [],
+    "pycompile": [],
+    "backfill": [],
+    "stats": [],
+    "versions": [],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/chart-legend-render-audit.md",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "site/sitemap.xml"
+    ],
+    "entrymap": [],
+    "docnums": [],
+    "regsurface": [],
+    "mutation": [],
+    "csp": [],
+    "cspcheck": [],
+    "sync": [],
+    "gate": [
+      "scripts/output/_vermilion_solid_cache.json",
+      "site/rss.xml"
+    ]
+  }
+}

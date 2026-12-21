@@ -1,9 +1,9 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 254,
+ "total_scripts": 253,
  "by_category": {
   "gate": 76,
-  "ci": 28,
+  "ci": 27,
   "hook": 0,
   "make": 12,
   "script": 61,
@@ -2020,39 +2020,18 @@
    "gate_slots": 1,
    "ci": [],
    "hook": [],
-   "by_script": [],
+   "by_script": [
+    "release.py"
+   ],
    "make": [],
    "tests": [],
    "weak_refs": [
-    "check_js_syntax.py",
+    "check_corruption.py",
     "check_script_coverage.py",
     "verify_delivery.py"
    ],
    "docs": [
     "docs/10-方法论沉淀/前端显示问题诊断SOP.md"
-   ]
-  },
-  {
-   "script": "scripts/check_js_syntax.py",
-   "cat": "ci",
-   "gate_slots": 0,
-   "ci": [
-    "ci.yml"
-   ],
-   "hook": [],
-   "by_script": [
-    "release.py"
-   ],
-   "make": [
-    "audit"
-   ],
-   "tests": [],
-   "weak_refs": [
-    "check_corruption.py",
-    "check_js_syntax.js"
-   ],
-   "docs": [
-    "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
    ]
   },
   {
@@ -2610,9 +2589,7 @@
     "check_chart_data.py",
     "verify_delivery.py"
    ],
-   "docs": [
-    "docs/agent/gates.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/check_screenshot_scope.py",
@@ -3976,9 +3953,7 @@
     "check_script_coverage.py",
     "check_stat_events.py"
    ],
-   "docs": [
-    "docs/agent/gates.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/plates_verify.py",
@@ -4445,9 +4420,7 @@
     "tests/unit/test_w1168_stat_events.py"
    ],
    "weak_refs": [],
-   "docs": [
-    "docs/agent/gates.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/stats.py",
@@ -4824,9 +4797,7 @@
     "build_reader.py",
     "check_nav_parity.py"
    ],
-   "docs": [
-    "docs/agent/gates.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/w1327_related_links.py",

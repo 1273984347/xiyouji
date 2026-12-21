@@ -33,3 +33,4 @@ tests/unit/test_w1453_cascade_guards.py  test_file_index_has_no_shell_section  #
 scripts/check_governance_docs.py  resume_visibility_issues  # W1521 治理精简第二批（签名随三方→两向收敛）
 tests/unit/test_w1142_volume_remedies.py  TestArchiveKeepFloor.test_full_migration_blocked  # W1521 治理精简第二批（file-index 腾窗面退役）
 tests/unit/test_w1142_volume_remedies.py  TestArchiveKeepFloor.test_small_migration_passes  # W1521 治理精简第二批（file-index 腾窗面退役）
+scripts/check_doc_sync.py  agents_gate_list_max  # W1522 治理精简第三批（W1279 重锚后无调用方的死函数）

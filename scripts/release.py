@@ -202,7 +202,7 @@ def step5_checklist(target_version: str) -> None:
   python scripts/check_doc_sync.py     # 文档口径体检（与 verify 第 31 槽同源）
   python scripts/stats.py --w <批号>   # 统计计数刷新（sync_docs 已退役·无 --fix 路径）
   python scripts/lint_links.py --all   # 链接校验
-  python scripts/check_js_syntax.py --all  # JS 语法检查
+  node scripts/check_js_syntax.js  # JS 语法检查（W1522 由 py 版收敛）
 """)
 
 

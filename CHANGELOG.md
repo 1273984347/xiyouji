@@ -1,3 +1,14 @@
+### W1522（2026-12-22）：治理精简第三批：gates.md 表格化 + js 语法单实现化 + 申报清单收敛
+
+> **来源**：用户 2026-12-20 令「治理体系化繁为简」第三批（Tier3）——gates.md 表格化 + 同族门禁深并；产品约束机器判据不动。
+> - **gates.md 表格化**：119KB → 58.5KB（-51%）——85 条叙事逐条压缩为单行查表（保留 `N. **名称**` 编号形态·计数/对账/MUT-009 锚点依赖），全文 96KB 迁 archive/docs/gates-detail-ARCHIVE.md（`#### slot-N` 锚）；入口索引无编号段与变异测试台节保留现役；preflight N3（85==85）/治理契约 9 项/41 槽实测全过。
+> - **js 语法检查单实现化**：check_js_syntax.py 退役（每块 spawn node 一次·W457 替换动机），ci.yml code-quality 同名步删除——第 16 槽 check_js_syntax.js（node 单进程批量·876 文件秒级）覆盖同面；release.py/check_corruption.py 指向同步。
+> - **api_diff/E-199 申报清单收敛**：rewrite-integrity-allowlist.txt 升级为双判据共用（C2 删除 + api_diff 删除/签名变化/返回/raise 申报退役降级报告）；TestArchiveKeepFloor 两例点分名修正；resume_visibility_issues 签名变化申报。
+> - **doc-sync 死函数清理**：agents_gate_list_max（W1279 重锚后零调用方）退役并申报。
+> - **台账腾窗**：archive_ledger_rows 迁 W1462-W1463 两行（61 段超 60 窗·最小达标）。
+> - **验证（全绿）**：py_compile + ruff 全过；guardrails 双档（pwsh + strict-api）结论通过；api_diff --strict rc=0；node check_js_syntax 876 文件 OK；第 42 槽覆盖 0 FAIL；治理契约 9 项全过；preflight N2/N3 一致；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领 W1522·待提交）。
+> - **文件**：docs/agent/gates.md、archive/docs/gates-detail-ARCHIVE.md、scripts/check_doc_sync.py、scripts/check_corruption.py、scripts/release.py、.github/workflows/ci.yml、scripts/guardrails/api_diff.py、scripts/guardrails/rewrite-integrity-allowlist.txt、scripts/ENTRY-MAP.md、scripts/output/entry-map.json、HANDOVER.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、CHANGELOG.md、scripts/output/_w1522_spec.json
 ### W1521（2026-12-21）：治理精简第二批：目录文档层退役 + 级联 10→4 + 六文档收敛核心 2 + 账本合一
 
 > **来源**：用户 2026-12-20 令「治理体系化繁为简，没用的、重复的都删了」——本批为治理精简第二批（Tier2 并），只并重复层/退役冻结面，产品约束机器判据一条不动。
@@ -561,7 +572,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1521），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1522），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -801,20 +812,6 @@
 > - **A 类可信度**：约 **68%（28/41）**——比预期好，但仍有 1 条确认幽灵 + 9 条无法核验。
 > - **改动分级**：纯核验报告，无代码/判据改动。补测交 W1460。
 > - **文件**：docs/11-方案报告/治理与核查/w1459-A类守卫核验表.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1458（2026-12-12）：方案：A 类核验 + 形态字段 + C 类可判据挑选
-
-**本批要点**（W1458 方案批·不含代码改动）：
-
-> **来源**：用户 2026-12-12 指令「把 A 类 60 条已守卫的测试补上；给坑表条目加上实测形态字段，先列个方案；C 类里挑几条能直接当判据的」。
-> - **三处口径修正（实测）**：① **A 类实测 41 条而非报告的 60 条**（同一判据重扫），「其余」393 而非 337，总数 434 不变；② **槽位核验必须查实现面**——抽验 74/83/53/80/82 五个槽号，在 `docs/agent/gates.md` 全部找不到，但在 `scripts/verify_delivery.py` 注释里全部存在（gates.md 是薄说明层，槽位唯一事实源是 verify 实跑段）⇒ 若按 gates 核验会得出「13 处幽灵守卫」的假结论；③ **C 类放宽扫描 30 条候选，前 10 条与 B 类重合** ⇒ 坑表存在「同坑多条目」（同一坑的两条不同表述分别落进 B 类与其余），任务 3 的第一步应是去重而非挑判据。
-> - **任务 1（A 类核验）**：不直接「补测试」，先按真/幽灵/弱三档核验 41 条（锚点提取：槽号查 verify／脚本查存在与执行面／测试查 tests/），幽灵与弱项才补测；拆两批（核验批 + 补测批），理由：核验成本低信息量大，能一次性确定「A 类到底有多少幽灵」这个未知量。
-> - **任务 2（形态字段）**：三选项对比后推荐 **B+轻量 C**——只给已落地 41 条回填 `⇒ 形态：<一句话>（带实测批次）`（+2.5KB），不建独立表（`grep "⇒ 形态："` 即可检索）；**明确不做全量 434 条**（337 条不可机检，形态=叙事，且 flow-collab 132KB 会 +18KB 加速触拆）。格式要求：一句话 ≤60 字、必带批次、描述现实写法而非应然。
-> - **任务 3（C 类）**：30 条候选预计 12–18 条与 B 类重合（去重后真新增 12–18），再按「可直接断言 6–10 / 需新探针 3–5 / 伪判据 3–5」分流；抽样 3 条给出可判性判断（「新增门禁须同批接线」高·「共享机制 git tracked」已被 W1454 覆盖·「batch_cascade CRLF 翻倍」成本高于收益）。
-> - **执行批次拆分**：W1459 核验 → W1460 补测 → W1461 形态回填 → W1462 去重与落地；顺序理由与两批压缩方案见 §5。
-> - **改动分级**：纯方案文档，无代码/判据改动。
-> - **文件**：docs/11-方案报告/治理与核查/w1458-方案-A类核验与形态字段.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

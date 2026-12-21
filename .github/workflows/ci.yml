@@ -288,9 +288,8 @@ jobs:
           # W1509：检查面由 scripts/ 扩到 scripts/ tests/ mcp-server/（此前 tests 面 3 条存量漏检）。
           command: ruff check scripts/ tests/ mcp-server/
 
-      - name: Run inline JS syntax check (batch, W422)
-        run: python scripts/check_js_syntax.py --all
-
+      # W1522：内联 JS 语法检查步退役——verify-delivery job 的第 16 槽（check_js_syntax.js·
+      # node 单进程批量）覆盖同面且更快；py 版每块 spawn node 一次（W457 替换动机）。
       - name: Run mypy (report-only, W422)
         # W833：去掉 --non-interactive——mypy ≥ 1.11 起该选项**必须**搭配 --install-types，
         # 单独使用直接在参数解析阶段报错（实测：error: --non-interactive is only supported

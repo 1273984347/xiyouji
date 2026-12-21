@@ -222,15 +222,6 @@ def table_registered_ws(text):
     return ws
 
 
-def agents_gate_list_max(agents_text):
-    """W1279 兼容形态：旧结构（§4.2 摘要）按原解析；地图结构（无 4.2）返回 None——
-    调用方 _check_c3_agents_slots 已改为声明面 = gates.md（W1279 重锚）。"""
-    m = re.search(r"### 4\.2[^\n]*\n(.*?)### 4\.3", agents_text, re.S)
-    if not m:
-        return None
-    nums = [int(x) for x in RE_AGENTS_ITEM.findall(m.group(1))]
-    return max(nums) if nums else None
-
 
 def gates_gate_list_max(gates_text):
     """W1279：声明面 = gates.md 门禁条目 max（RE_AGENTS_ITEM 同 41 槽形态）。"""
