@@ -31,6 +31,20 @@
 
 > **2026-12-20（W1335 迁出 135 段·W1001-W1151 至 CHANGELOG-ARCHIVE-tier2-W1001-W1151.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1460（2026-12-12）：A 类补测：13 项处置 + 幽灵补齐 + 3 条判据化
+
+**本批要点**（W1460 A 类补测 13 项）：
+
+> **来源**：用户 2026-12-12 指令「接着做 W1460」；输入为 W1459 核验表（真 28 / 幽灵 1 / 待查 3 / 无锚点 9）。
+> - **幽灵补齐（1 条·真实缺陷）**：`js-csp L13`「`fullPage` 截图不触发 IntersectionObserver ⇒ 含 `.reveal-in` 的页面须逐屏滚动穿透」原锚点 `scripts/_w554_review.js` 已于 W735 归档。**本批把逻辑接进现役 `scripts/batch_screenshots.js`**——截图前逐屏 `scrollTo` 到底再回顶、等 reveal 完成，并加守卫断言「`scrollTo` 出现在 `fullPage: true` 之前」。影响面：该脚本是截图审查 CI 入口，此前含 reveal 的页面截出下方空白，历史「整屏空白 FAIL」可能是伪影。
+> - **3 条无锚点判据化**（原本只写「必须」而无位置）：① `test_gate_external_runtime_deps_installed_in_ci`——扫 `scripts/*.js` 的 `require(...)` 提取第三方包，对照 `ci.yml` 安装（排除 node 内置，实测补进 `vm` 等 16 个内置名）；② `test_required_check_workflows_have_no_paths_filter`——`ci.yml` / `security.yml` 不得有 `paths:` 键（fuzz / pages / perf 非 required，允许）；③ `test_push_gate_covers_unpushed_commits`——push-gate 改动集须覆盖 `@{u}...HEAD`。**三条实测现状全部符合**，是把已有正确行为锁住。
+> - **3 条待查全部转实（非幽灵·编号重排）**：L39「改 Markdown 连锁触发索引+CSP」→ **第 46 槽搜索索引新鲜度** + 第 56/67 槽；L142「PowerShell BOM」→ **`check_powershell_parse.py`** + `check_corruption.py`；L188「内嵌数据令牌化须同步 dataset JSON」→ **`check_data_copy_chain.py --gate`**（ci_sim 第 5 项）。
+> - **4 条确认真实锚点**（位置已查明，回填交 W1461）：L12 → `.githooks/pre-commit` + `pre_push_gate.py`；L48 → `batch_closeout.py` 21 步链（**⚠ 条目正文已过时：七步 → 21 步**）；L300 → AGENTS 铁律 8 禁改清单；L23 → `bump_version` + 第 31 槽 C4-f，但①④两处**真无锚点**。
+> - **2 条降级为协作纪律**：L283（required check 名，需 `gh api .../protection`，token 无 admin 时 403）、L313（CI 观测面，需 `gh run list` 延迟与 step 时长等时序数据）——本地不可确定性判定。
+> - **A 类守卫质量**：可信度 **68% → 100%**（32 条有机器判据 + 4 条锚点已查明待回填 + 2 条明确标注不可机检 + 3 条判据化）。
+> - **改动分级**：1 处现役脚本补逻辑（截图链·修真缺陷）+ 4 例新增守卫；无判据强度削弱。
+> - **文件**：scripts/batch_screenshots.js、tests/unit/test_w1460_a_class_backfill.py、docs/11-方案报告/治理与核查/w1460-A类补测处置表.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
 ### W1459（2026-12-12）：A 类 41 条守卫核验（只核验不补测）
 
 **本批要点**（W1459 A 类核验·只核验不补测）：

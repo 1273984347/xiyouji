@@ -298,26 +298,19 @@ def _mirror_files(paths, wt, wt_real):
 
 
 def _mirror_git_index(wt):
-    """主树 index 文件 → 副本 index（共享对象库·三态同构）。返回 True=已镜像。
+    """副本工作树 → 副本 index（`git add -A`·W1524 根修替代 W1520 的 index 文件镜像）。
 
-    注意：worktree 的 index 物理上位于主仓 .git/worktrees/<名>/index（不在副本目录内），
-    故归属检查对 ROOT 而非副本目录（W1520 实证：对副本目录判会静默跳过）。
+    W1520 的 index 文件镜像在「主树级联写了 CHANGELOG 但未暂存」时失效——副本索引被
+    设成主树暂存态（CHANGELOG = 旧批 blob），归属判定落旧批 ⇒ MUT-023 green 控误红。
+    根修 = 弃 index 镜像，改 `git add -A` 于副本内：副本索引 = 副本工作树 = 主树镜像内容，
+    三态（index/worktree/HEAD 差异）自然同构。写的是副本自己的 index，不碰主树。
     """
-    idx_main = subprocess.run(["git", "rev-parse", "--git-path", "index"], cwd=ROOT,
-                              capture_output=True, text=True, encoding="utf-8", check=False)
-    idx_wt = subprocess.run(["git", "rev-parse", "--git-path", "index"], cwd=wt,
-                            capture_output=True, text=True, encoding="utf-8", check=False)
-    if idx_main.returncode != 0 or idx_wt.returncode != 0:
-        print("[apply] WARN 副本索引镜像跳过（rev-parse 失败）——索引口径门禁可能误红")
+    r = subprocess.run(["git", "add", "-A"], cwd=wt,
+                       capture_output=True, text=True, encoding="utf-8", check=False)
+    if r.returncode != 0:
+        print("[apply] WARN 副本 git add -A 失败（rc=%d）——索引口径门禁可能误红" % r.returncode)
         return False
-    src_idx = os.path.join(ROOT, idx_main.stdout.strip())
-    dst_idx = idx_wt.stdout.strip()
-    if not (os.path.isfile(src_idx) and os.path.isfile(dst_idx) and _inside(dst_idx, ROOT)
-            and os.path.realpath(dst_idx) != os.path.realpath(src_idx)):
-        print("[apply] WARN 副本索引镜像跳过（路径形态异常）——索引口径门禁可能误红")
-        return False
-    shutil.copyfile(src_idx, dst_idx)
-    print("[apply] 副本索引镜像自主树 index（三态同构·W1520）")
+    print("[apply] 副本索引重建（git add -A·索引 = 镜像后工作树·W1524 根修）")
     return True
 
 

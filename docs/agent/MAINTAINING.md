@@ -31,6 +31,7 @@
 2. 是不是**偶发单次事件**？是 ⇒ 改用 Linter/CI 修复或落 pitfalls 单条，不加。
 3. 是不是**重复上游文档**（README/STRUCTURE/工具文档）？是 ⇒ 加指针，不加正文。
 4. 是不是**与现有规则冲突**？是 ⇒ 先解决冲突，再加。
+5. **术语混用/新术语**（W1524）：走本流程并入既有对应文件——词表并进第 19 门禁判据（check_glossary.py + dataset/glossary.json），字典并进 schema 校验器（dataset schema 字段面）；**不新建独立词表/字典文件**。
 
 ## 四、pitfalls「同类两犯上提」机制
 

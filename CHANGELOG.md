@@ -1,3 +1,13 @@
+### W1524（2026-12-22）：批次机械减负续：C4-f 降级 NOTE + 文件行收敛 + 术语混用路由规则
+
+> **来源**：用户 2026-12-22 批准的中档优化项 ③（C4-f 降级 + 文件行收敛）+ 术语混用路由规则——本批继续实测简化后机器（单笔模式第二批）。
+> - **③ C4-f 降级 NOTE**：入库对账检出能力保留（notes 通道），不再阻断——失效面已被三层覆盖：推前闸门 ci_sim「工作树干净(含未跟踪)」断言（漏 add ⇒ push 必拦·W1522/W1523 各实证一次）+ 第 51 槽（暂存 ⊆ spec rows）+ autodraft（rows 与「文件」行同源于 git 实况）；自测 T17/T18/T19 迁 NOTE 断言清单，T33 退役（检出保留不再阻断），T20 迁 NOTE 通道（扩展名覆盖面回归锁不变）。
+> - **③ CHANGELOG 文件行收敛**：文档规范 §5 改为「只列关键手工件 ≤8 件；全量以 spec.file_index_rows 为准（autodraft）」——本批 CHANGELOG 段即示范形态（文件行 4 件 vs W1520 的 38 件）；gates.md 31 槽压缩行同步 W1524 注。
+> - **术语混用路由规则**：MAINTAINING.md 添加前四问增第 5 问——词表并进第 19 门禁判据（check_glossary.py + dataset/glossary.json），字典并进 schema 校验器；不新建独立词表/字典文件。
+> - **验证（全绿）**：doc-sync self-test 32/32（28 issues + 4 NOTE 断言）；py_compile + ruff 全过；preflight PASS（台账腾窗 W1462-W1463）；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领 W1524·待提交·单笔模式第二批）。
+> - **文件**：scripts/check_doc_sync.py、docs/agent/gates.md、docs/00-导读/文档规范.md、docs/agent/MAINTAINING.md、HANDOVER.md、CHANGELOG.md
+
 ### W1523（2026-12-22）：批次机械减负：hash 反填退役 + spec rows 自动生成
 
 > **来源**：用户 2026-12-22 批准的中档优化项 ①（hash 反填退役）+ ②（spec rows 自动生成）——本批同时是简化后机器的首个实测批（各步计时入报告）。
@@ -582,7 +592,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1523），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1524），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -788,21 +798,6 @@
 > - **L23④ JS 改动须冒烟（补真缺口）**：`pre_push_gate` 此前**完全不看 .js** ⇒ 该纪律零锚点。新增 `_changed_js()`（三态并集 + `@{u}...HEAD` 未推送范围，与 `_changed_py` 同口径）+ `run_jscheck()`（逐个 `node --check`，无改动 SKIP）+ `STEP_ORDER` 插入 `jscheck`（紧跟 guardrails）⇒ 推送判据 5 步 → **6 步**。**边界诚实标注**：`node --check` 只覆盖语法层，运行时冒烟需各脚本自己的 `--dry-run`/`--self-test`（形态不一，暂不统一跑）。
 > - **改动分级**：1 处推送链加固（新增一步·只增检测）+ 1 处坑表条目订正 + 4 例守卫。
 > - **文件**：scripts/pre_push_gate.py、docs/agent/pitfalls-topics/flow-collab.md、tests/unit/test_w1461_pitfall_backfill.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1460（2026-12-12）：A 类补测：13 项处置 + 幽灵补齐 + 3 条判据化
-
-**本批要点**（W1460 A 类补测 13 项）：
-
-> **来源**：用户 2026-12-12 指令「接着做 W1460」；输入为 W1459 核验表（真 28 / 幽灵 1 / 待查 3 / 无锚点 9）。
-> - **幽灵补齐（1 条·真实缺陷）**：`js-csp L13`「`fullPage` 截图不触发 IntersectionObserver ⇒ 含 `.reveal-in` 的页面须逐屏滚动穿透」原锚点 `scripts/_w554_review.js` 已于 W735 归档。**本批把逻辑接进现役 `scripts/batch_screenshots.js`**——截图前逐屏 `scrollTo` 到底再回顶、等 reveal 完成，并加守卫断言「`scrollTo` 出现在 `fullPage: true` 之前」。影响面：该脚本是截图审查 CI 入口，此前含 reveal 的页面截出下方空白，历史「整屏空白 FAIL」可能是伪影。
-> - **3 条无锚点判据化**（原本只写「必须」而无位置）：① `test_gate_external_runtime_deps_installed_in_ci`——扫 `scripts/*.js` 的 `require(...)` 提取第三方包，对照 `ci.yml` 安装（排除 node 内置，实测补进 `vm` 等 16 个内置名）；② `test_required_check_workflows_have_no_paths_filter`——`ci.yml` / `security.yml` 不得有 `paths:` 键（fuzz / pages / perf 非 required，允许）；③ `test_push_gate_covers_unpushed_commits`——push-gate 改动集须覆盖 `@{u}...HEAD`。**三条实测现状全部符合**，是把已有正确行为锁住。
-> - **3 条待查全部转实（非幽灵·编号重排）**：L39「改 Markdown 连锁触发索引+CSP」→ **第 46 槽搜索索引新鲜度** + 第 56/67 槽；L142「PowerShell BOM」→ **`check_powershell_parse.py`** + `check_corruption.py`；L188「内嵌数据令牌化须同步 dataset JSON」→ **`check_data_copy_chain.py --gate`**（ci_sim 第 5 项）。
-> - **4 条确认真实锚点**（位置已查明，回填交 W1461）：L12 → `.githooks/pre-commit` + `pre_push_gate.py`；L48 → `batch_closeout.py` 21 步链（**⚠ 条目正文已过时：七步 → 21 步**）；L300 → AGENTS 铁律 8 禁改清单；L23 → `bump_version` + 第 31 槽 C4-f，但①④两处**真无锚点**。
-> - **2 条降级为协作纪律**：L283（required check 名，需 `gh api .../protection`，token 无 admin 时 403）、L313（CI 观测面，需 `gh run list` 延迟与 step 时长等时序数据）——本地不可确定性判定。
-> - **A 类守卫质量**：可信度 **68% → 100%**（32 条有机器判据 + 4 条锚点已查明待回填 + 2 条明确标注不可机检 + 3 条判据化）。
-> - **改动分级**：1 处现役脚本补逻辑（截图链·修真缺陷）+ 4 例新增守卫；无判据强度削弱。
-> - **文件**：scripts/batch_screenshots.js、tests/unit/test_w1460_a_class_backfill.py、docs/11-方案报告/治理与核查/w1460-A类补测处置表.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

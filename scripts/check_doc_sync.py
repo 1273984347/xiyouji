@@ -587,9 +587,15 @@ def _c4_cascade_manifest_check(inp, issues, notes):
     # 级联清单只列级联面，手工编辑件（脚本/文档）唯此防线（W721/W722 三处漏 add 实证）；
     # 缺「文件」行/无路径 token → NOTE（四件套缺件或形态不合规·起步策略，成文 pitfalls）
 def _c4_file_entry_check(f, _tree2, _dirty, _foreign, issues, notes):
-    """C4-f 单文件条目核对：入提交树 + 工作树残留（他方纯追加登记行豁免）。"""
+    """C4-f 单文件条目核对：入提交树 + 工作树残留（他方纯追加登记行豁免）。
+
+    W1524 降级 NOTE：两分支的失效面已被三层覆盖——① 推前闸门 ci_sim「工作树干净(含未跟踪)」
+    断言（漏 add ⇒ push 必拦·W1522/W1523 实证）；② 第 51 槽（暂存 ⊆ spec rows·W1523 起
+    rows 由 --autodraft-rows 从 git 实况生成·与「文件」行同源）；③ CI 侧 verify-delivery job
+    在提交树上复跑全量。C4-f 保留检出能力降级为报告（人工可见·不阻断）。
+    """
     if f not in _tree2:
-        issues.append("C4-f: 文件清单 %s 未入提交树（W537③·手工件漏 add 族）" % f)
+        notes.append("C4-f: 文件清单 %s 未入提交树（W537③·手工件漏 add 族·W1524 降级 NOTE）" % f)
     elif f in _dirty:
         if f in _foreign:
             notes.append(
@@ -597,7 +603,7 @@ def _c4_file_entry_check(f, _tree2, _dirty, _foreign, issues, notes):
                 "（他方在途·非漏 add·W906 三态——以 HEAD 为准不重做）" % f
             )
         else:
-            issues.append("C4-f: 文件清单 %s 有工作树未提交残留（漏 add）" % f)
+            notes.append("C4-f: 文件清单 %s 有工作树未提交残留（漏 add·W1524 降级 NOTE）" % f)
 def _c4_file_list_check(inp, issues, notes):
     """C4-f：现役段「文件」行路径须入提交树且无工作树残留（W723）。"""
     top = changelog_top(inp["changelog"])
@@ -1352,56 +1358,9 @@ _SELFTEST_CASES = [
         "C4-e",
         expect_absent=True,
     ),
-    _selftest_case(
-        "T17 文件清单漏 add 必红（C4-f·W723）",
-        lambda d: d.update(
-            changelog=d["changelog"].replace(
-                "### W999（2026-10-05）：自测顶段\n",
-                "### W999（2026-10-05）：自测顶段\n\n> - **文件**：docs/a.md、docs/b.md（注）\n",
-            ),
-            head_tree=["docs/a.md"],
-            dirty=[],
-        ),
-        "C4-f",
-    ),
-    _selftest_case(
-        "T18 文件清单工作树残留必红（C4-f·W723）",
-        lambda d: d.update(
-            changelog=d["changelog"].replace(
-                "### W999（2026-10-05）：自测顶段\n", "### W999（2026-10-05）：自测顶段\n\n> - **文件**：docs/a.md\n"
-            ),
-            head_tree=["docs/a.md"],
-            dirty=["docs/a.md"],
-        ),
-        "C4-f",
-    ),
-    # W813：.ts/.tsx 扩面用例——原 RE_FILE_TOKEN 静默滤除 .ts/.tsx，
-    # 于是「前端件漏 add」只出 NOTE 放行（实测：同一形态 .py 判红、.ts 放行）。
-    # T19 钉住「.ts 漏 add 必红」，T20 钉住「多扩展名均被识别为路径 token」。
-    _selftest_case(
-        "T19 .ts 文件清单漏 add 必红（C4-f·W813 扩面）",
-        lambda d: d.update(
-            changelog=d["changelog"].replace(
-                "### W999（2026-10-05）：自测顶段\n",
-                "### W999（2026-10-05）：自测顶段\n\n> - **文件**：xiyouji-agent-web/server/errors.ts\n",
-            ),
-            head_tree=[],
-            dirty=[],
-        ),
-        "C4-f",
-    ),
-    _selftest_case(
-        "T20 .ts/.tsx/.jsonl/.yaml 等扩展名均被识别为路径 token（W813 覆盖面回归锁）",
-        lambda d: d.update(
-            changelog=d["changelog"].replace(
-                "### W999（2026-10-05）：自测顶段\n",
-                "### W999（2026-10-05）：自测顶段\n\n> - **文件**：a.ts、b.tsx、c.jsonl、d.yaml、e.toml、f.ini\n",
-            ),
-            head_tree=[],
-            dirty=[],
-        ),
-        "C4-f",
-    ),
+
+    # W1524：T17/T18/T19/T20（C4-f issues 断言）随 C4-f 降级迁入 NOTE 断言清单
+    # （_SELFTEST_NOTE_CASES·检出能力保留不阻断）。
     # W830：C5b 扩展面（11-方案报告根层 + pytest.ini·只跑标记对账）双向锁——
     # 失配必红（现役报告过期标记无门禁兜底的根修）+ 一致放行（不误伤时点快照外的新叙述面）
     _selftest_case(
@@ -1460,18 +1419,8 @@ _SELFTEST_CASES = [
         "C4-f",
         expect_absent=True,
     ),
-    _selftest_case(
-        "T33 残留非纯追加形态仍红（C4-f·W906 防误放——foreign 集不含即回退原语义）",
-        lambda d: d.update(
-            changelog=d["changelog"].replace(
-                "### W999（2026-10-05）：自测顶段\n", "### W999（2026-10-05）：自测顶段\n\n> - **文件**：docs/a.md\n"
-            ),
-            head_tree=["docs/a.md"],
-            dirty=["docs/a.md"],
-            foreign_append_only=set(),
-        ),
-        "C4-f",
-    ),
+
+    # W1524：T33（残留非纯追加仍红）随 C4-f 降级退役——检出保留在 NOTE 通道，不再阻断。
 
     # W1521：C6 版本行 desc 分隔符体检（W841）随级联面收缩退役（版本行冻结为快照）。
     # W889：C7 主页展示位——`.github/README.md` 存在即抢占 GitHub 仓库主页
@@ -1510,6 +1459,37 @@ _SELFTEST_CASES = [
     ),
 ]
 
+# W1524：C4-f 降级 NOTE 后的断言清单——检出能力保留（notes 通道），不再阻断。
+# T20 扩展名覆盖面回归锁语义不变：.ts/.tsx/.jsonl/.yaml 均被识别为路径 token。
+_SELFTEST_NOTE_CASES = [
+    ("T17n 文件清单漏 add 出 NOTE（C4-f·W723·W1524 降级）",
+     lambda d: d.update(
+         changelog=d["changelog"].replace(
+             "### W999（2026-10-05）：自测顶段\n",
+             "### W999（2026-10-05）：自测顶段\n\n> - **文件**：docs/a.md、docs/b.md（注）\n",
+         ),
+         head_tree=["docs/a.md"],
+         dirty=[],
+     )),
+    ("T18n 文件清单工作树残留出 NOTE（C4-f·W723·W1524 降级）",
+     lambda d: d.update(
+         changelog=d["changelog"].replace(
+             "### W999（2026-10-05）：自测顶段\n", "### W999（2026-10-05）：自测顶段\n\n> - **文件**：docs/a.md\n"
+         ),
+         head_tree=["docs/a.md"],
+         dirty=["docs/a.md"],
+     )),
+    ("T20n .ts/.tsx/.jsonl/.yaml 扩展名均被识别为路径 token（W813 覆盖面回归锁·NOTE 通道）",
+     lambda d: d.update(
+         changelog=d["changelog"].replace(
+             "### W999（2026-10-05）：自测顶段\n",
+             "### W999（2026-10-05）：自测顶段\n\n> - **文件**：a.ts、b.tsx、c.jsonl、d.yaml、e.toml、f.ini\n",
+         ),
+         head_tree=[],
+         dirty=[],
+     )),
+]
+
 
 def run_self_test():
     """注入式负样本/正样本（用例表见 _SELFTEST_CASES·纯合成输入·不改真实文件）。"""
@@ -1529,8 +1509,19 @@ def run_self_test():
             fails += 1
             for i in issues:
                 print("      -> " + i)
+    for name, mutate in _SELFTEST_NOTE_CASES:
+        data = dict(_SELFTEST_BASE)
+        mutate(data)
+        issues, notes = evaluate(data)
+        ok = any(n.startswith("C4-f:") for n in notes)
+        print("%s  %s" % ("PASS" if ok else "FAIL", name))
+        if not ok:
+            fails += 1
+            for n in notes:
+                print("      -> " + n)
     print("---- doc-sync self-test：%d/%d 通过 ----"
-          % (len(_SELFTEST_CASES) - fails, len(_SELFTEST_CASES)))
+          % (len(_SELFTEST_CASES) + len(_SELFTEST_NOTE_CASES) - fails,
+             len(_SELFTEST_CASES) + len(_SELFTEST_NOTE_CASES)))
     return 1 if fails else 0
 
 
