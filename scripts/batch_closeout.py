@@ -677,9 +677,12 @@ def _run_index():
     """index 步：文档索引 + 搜索索引 + sitemap。"""
     # W1154（基础设施审计 §4-3）：index 步补 gen_sitemap——新增页面批次此前靠第 7 槽报红后手工补；幂等生成随批入库
     # W1216 根修（E-230 同族）：内部序对调为 docs_index 在前——搜索索引内嵌 docs/INDEX.md
-    # 派生字段（「doc | docs/ 文档索引」），原序（搜索在前）遇新增文档批必留陈旧内嵌 ⇒
+    # 派生字段（「doc | docs/ 文档索引」），原序（搜索在前）遇新增文档批必留陈旧 ⇒
     # 第 46 槽 C2/C3 轮流补红（W1216 实测：复盘新篇即触发）。
-    for cmd in ('docs_index.py', '_gen_search_index.py', 'gen_sitemap.py'):
+    # W1526 R2（漏三件机理根修）：补 gen_rss——gen_rss 此前不在链内任何步骤，rss 新鲜度
+    # 靠第 73 槽 FAIL 提示人工重跑（W1525 实证：整批无人跑 ⇒ 提交带旧 rss 出门）。rss
+    # 读取 CHANGELOG 现役段，cascade（链首）已插段 ⇒ 此处重生成必含本批条目。
+    for cmd in ('docs_index.py', '_gen_search_index.py', 'gen_sitemap.py', 'gen_rss.py'):
         rc, out = run([sys.executable, 'scripts/' + cmd])
         print('[index] %s -> %s' % (cmd, 'OK' if rc == 0 else 'FAIL'))
         if rc != 0:
@@ -1619,6 +1622,21 @@ def main(argv=None):
     if a.dry_run:
         print('[dry-run] 预检通过，未落盘（cascade/archive/rebuild 均以 dry 模式运行）')
         return 0
+    # W1526 R3（漏三件机理根修·sync2）：gate 期 pytest/regen 会改写已登记产物面
+    # （W1525 实证 rss/vermilion/w9999 三件以 " M"——X=空格——逃过 W1321 分歧守卫
+    # （只拦「已暂存后改写」的 MM）与 C4-f（NOTE）⇒ 索引态提交带旧 blob，chore 追加笔
+    # 才归位）。gate 绿后补一记 chain_sync：重写面补登记+补暂存（fail-closed 同 sync）。
+    before = _status_paths()
+    _t0 = time.monotonic()
+    if not _step_sync(a, batch):
+        print('[closeout] FAIL 步 sync2（gate 后补收）⇒ 修复后 --resume-from gate 续跑')
+        return 1
+    step_times['sync2'] = round(time.monotonic() - _t0, 1)
+    after = _status_paths()
+    step_arts['sync2'] = sorted(after - before)
+    arts = getattr(a, '_chain_artifacts', None) or set()
+    arts |= (after - before)
+    a._chain_artifacts = arts
     # W1447 链尾：收官三处翻转（不入 STEPS ⇒ 保住「csp/cspcheck 末两步」契约；
     # 本步只改 markdown，须在 gate 绿之后、safe_commit 之前完成）——W1525 起连同步面
     # 落盘与计时汇总收拢进 _finish_chain（main 结构档消号）。

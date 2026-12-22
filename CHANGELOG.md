@@ -1,3 +1,14 @@
+### W1526（2026-12-22）：慢步治理：漏三件机理根修 R1-R7 与 E-331 立条 + xdist 并行 + sitemap 单扫根修
+
+> **来源**：用户 2026-12-22 批准四杠杆全做（①verify 并行 ②pytest xdist ③mutation 分桶 ④缓存推广）+ TODOS T7——本批交付 ②④ 与漏三件机理根修，①③ 取得实测定界数据留 T7 续做。
+> - **首步·漏三件机理根因（闭环）**：主笔 1de0aedc4 漏 rss/vermilion/w9999 三件的机理四环（gen_rss 无 argv 守卫被 test_w1232 `--help` 冒烟全量重写真仓 / sync→gate 步序 / 重写面 " M" 逃过 W1321（只拦 MM）与 C4-f（NOTE）/ 索引态提交带旧 blob）——E-330（W1504）同机理二犯（C4-f 降 NOTE 后人工纪律静默失效），**E-331 立条**（正本/归档锚/反查表三面·唯一性 0 FAIL）。
+> - **R1-R7 根修**：① gen_rss argparse 化（--help 真帮助·实测零写盘）② index 步补 gen_rss（rss 成链内产物）③ gate 后 sync2 补收步（chain_sync 二次 --apply·fail-closed）④ test_w1102/test_w1114 dump+sync 隔离 ⑤ 预注册表按近 5 批提交频次重导 46→21 ⑥ 第 73 槽 rss 输入集补 CHANGELOG（盲区：rss 内容陈旧恒不可见）⑦ gen_sitemap 过时注释。另台账腾窗自动迁 W1466（W1525 机制实弹首触发）。
+> - **杠杆 ② pytest xdist（全交付）**：gate pytest 步改单档 `-n auto --dist loadgroup`（按模块聚簇·每模块每 worker 只 import 一次）——两轮实测 2503 passed 7 skipped 精确等价，94.3s/122.9s（机器方差带）vs 串行 171.7s ⇒ **−28%~-45%**；真仓集成测试由 tests/conftest.py serial_repo 标记+R4 隔离；xdist 缺件回退串行（fresh clone 不炸链）；CI 3-shard 矩阵不动。
+> - **杠杆 ④ gen_sitemap 单扫根修（全交付）**：原实现逐页 spawn `git log -1`（878 页 ≈160.9s·index 步 67.4s 的大头）⇒ 一次 `git log --name-only` 全史扫描建映射，**160.9s → 1.2s**，sitemap.xml 逐字节等价+幂等实证（E-201 quotePath 同族坑当场撞并修）。
+> - **杠杆 ①③（实测定界·留 T7 续做）**：verify --scope full --profile 段耗时排行首份全量数据（合计 277.9s：a11y对比 52.0s 18.7% / 可视化数据 46.4s 16.7% / 明暗两态截图差异 22.6s 8.1% / emoji棘轮 14.9s / 文档口径 12.3s / 其余 66 段 74.3s）——并行化需逐段隐依赖普查+编排器改造（禁改清单分级面）；mutation 58.1s 大头=worktree 克隆+36 规格串行，分桶需 per-spec 副本重设计。两项数据齐备，T7 续做。
+> - **验证（全绿）**：ledger_backfill/archive_ledger_rows self-test 0 FAIL；gen_rss --help 零写盘；gen_sitemap 新旧逐字节等价+幂等；check_pitfall_id_unique 0 FAIL（新增 1 条）；xdist 全树两轮 2503 精确等价；preflight PASS；verify --scope docs 全绿（ENTRY-MAP 过期→重生成·正常态）。全量 verify 与 pytest 见收官链（pytest 首次以 xdist 形态入链）。
+> - **状态**：已落地（认领 W1526·待提交·单笔模式）。
+> - **文件**：scripts/batch_closeout.py、scripts/gen_rss.py、scripts/gen_sitemap.py、scripts/pre_push_gate.py、scripts/check_reader_rss_fresh.py、tests/conftest.py、docs/agent/pitfalls-topics/flow-collab.md、pitfalls.md
 ### W1525（2026-12-22）：批次机械减负三：认领前自动腾窗 + 收官链计时落盘 + HANDOVER 零段指针化 + W1524 叙事回写
 
 > **来源**：用户 2026-12-22 批准四项（①认领前自动腾窗 ②收官链计时落盘 ③HANDOVER §零指针化 ④W1524 叙事回写）——批次机械减负线第三批（单笔模式）。
@@ -607,7 +618,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1525），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1526），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -785,22 +796,6 @@
 > - **又一次「按标题写判据必返工」**：E-34 首版把 `datetime.datetime.now()` 判成隐式依赖。这是该模式第五次实证（前四：E-82 / SCRIPT_RE / goatcounter / 验证栏证据）。
 > - **改动分级**：1 条新判据 + 1 条坑表新增 + 去重报告；无判据强度削弱。
 > - **文件**：tests/unit/test_w1463_c_class_dedup.py、docs/agent/pitfalls-topics/cascade-changelog.md、docs/11-方案报告/治理与核查/w1463-C类去重与落地.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1463_cascade_files.txt
-
-
-### W1462（2026-12-12）：形态字段回填：8 处锚点与降级写进坑表
-
-**本批要点**（W1462·W1458 任务 2 收尾）：
-
-> **来源**：用户 2026-12-12 指令「先收尾 W1458，把 4 个锚点和 2 个降级写进坑表」。
-> - **回填 8 处**（统一格式 `⇒ **形态**：<一句话>（W####）`，写在条目正文末尾）：
->   - **4 条锚点**：css-visual L12（提交/推送分层 → `.githooks/pre-commit` 跑 `--scope auto`、真全量在 `pre_push_gate`）；flow-collab L300（新判据优先门禁脚本内 → **AGENTS 铁律 8 禁改清单**）；git-concurrency L23（W537 三新规 → ②`bump_version` ③第 31 槽 C4-f ①④由 W1461 两处新守卫承载）；flow-collab L48 已于 W1461 订正（21 步链 + 形态字段）。
->   - **2 条降级（标「不可机检」+ 理由）**：flow-collab L283（required check 名 → 需 `gh api .../protection`，token 无 admin 时 403）；L313（CI 观测面 → 需 `gh run list` 延迟与 job step 时长等时序数据）。
->   - **3 条待查改锚**（顺带）：L39 → **第 46 槽搜索索引新鲜度** + 56/67 槽（旧「第 20 槽」是 84 槽时代编号）；L142 → **`check_powershell_parse.py`** + `check_corruption.py`；L188 → **`check_data_copy_chain.py --gate`**（ci_sim 第 5 项）。
-> - **为什么必须回填**：这 8 条此前虽是「A 已守卫」，但**指不出锚点位置**（4 条无锚点自述）、或**描述的是已迁走的脚本**（1 条幽灵）、或**标注的是旧编号**（3 条）。不写位置，下次核验还要重跑一遍全流程（W1459 花 2.5 小时就在做这件事）。
-> - **格式约束（W1458 §3.4）**：一句话 ≤60 字、必带批次号（可追溯）、描述**现实写法**而非应然。本批 8 处全部带 `W1460`/`W1461` 批次号。
-> - **守卫 3 例**：锚点条目须含形态字段**且字段里写出真实锚点名**（不是只写槽号）；降级条目须含「不可机检」；全仓形态字段格式统一且带批次号。
-> - **改动分级**：纯坑表文书回填 + 3 例守卫；无代码与判据强度改动。
-> - **文件**：docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、tests/unit/test_w1462_forms_backfilled.py、scripts/output/_w1462_backfill_forms.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1462_cascade_files.txt
 
 
 # 更新日志

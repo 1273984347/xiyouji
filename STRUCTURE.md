@@ -70,7 +70,7 @@
 | `CLAUDE.md` | AI 速查层（宿主自动加载·一行规则+权威指针·禁写会漂移的数字与现役值·W664） |
 
 
-| `pitfalls.md` | 坑位表正本（437<!--stats:pitfalls_total--> 条·六主题·按编号检索教训；docs/agent/pitfalls.md 为跳转壳·W1157 迁根） |
+| `pitfalls.md` | 坑位表正本（438<!--stats:pitfalls_total--> 条·六主题·按编号检索教训；docs/agent/pitfalls.md 为跳转壳·W1157 迁根） |
 
 | `AGENTS.md` | Agent 协作指南正本（项目用途/技术栈/门禁摘要/铁律·§1-§8 骨架） |
 

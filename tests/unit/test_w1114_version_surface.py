@@ -128,6 +128,7 @@ def test_closeout_main_runs_versions_step(monkeypatch):
     # 单测必须一并隔离，否则会真改仓库并因 verify 红而 rc=1。
     monkeypatch.setattr(bc, '_step_closestatus', lambda a, b: True)
     monkeypatch.setattr(bc, '_dump_step_artifacts', lambda batch, arts, times=None: None)  # W1525：签名增计时面
+    monkeypatch.setattr(bc, '_step_sync', lambda a, b: True)  # W1526 R3：sync2 同族隔离（真 chain_sync 会撞工作树在途件）
     monkeypatch.setitem(bc.STEP_RUNNERS, 'sync', lambda a, b: True)  # W1453：sync 会真跑刷新/断言，单测须隔离
     monkeypatch.setattr(bc, 'precheck_ledger', lambda *a, **k: (True, []))
     monkeypatch.setattr(bc, 'selfref_precheck', lambda: (True, ['通过']))

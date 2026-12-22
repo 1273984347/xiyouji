@@ -20,7 +20,15 @@ CHANGELOG_URL = "https://github.com/1273984347/xiyouji/blob/main/CHANGELOG.md"
 N_ITEMS = 20
 
 
-def main():
+def main(argv=None):
+    # W1526 R1（漏件机理根修）：无 argv 守卫时 `--help` 会静默走全量重生成——
+    # test_w1232 以 `--help` 意图做冒烟，实测每次单测都在真仓重写 site/rss.xml
+    # ⇒ gate 内 pytest 把「sync 已暂存的旧 rss」在工作树翻新成 " M"（X=空格）
+    # ⇒ 逃过 W1321 分歧守卫（只拦 MM）与 C4-f（NOTE）⇒ 索引态提交带旧 blob 出门。
+    # argparse 化后 --help 是真帮助（rc=0 不写盘），未知参数 fail-closed（rc=2）。
+    import argparse
+    ap = argparse.ArgumentParser(description="生成 site/rss.xml（CHANGELOG 现役版段 → 最近 20 条）")
+    ap.parse_args(argv)
     s = open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8").read()
     # W1232 根修：段标题现役形态 = `### W1231（2026-11-14）：标题`（版本号语义退役后
     # 无 vX.Y.Z 前缀——旧正则要求 `### v...` 恒解析为空 ⇒ rss 自 10-22 起静默陈旧）。
@@ -61,4 +69,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

@@ -31,6 +31,21 @@
 
 > **2026-12-20（W1335 迁出 135 段·W1001-W1151 至 CHANGELOG-ARCHIVE-tier2-W1001-W1151.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1462（2026-12-12）：形态字段回填：8 处锚点与降级写进坑表
+
+**本批要点**（W1462·W1458 任务 2 收尾）：
+
+> **来源**：用户 2026-12-12 指令「先收尾 W1458，把 4 个锚点和 2 个降级写进坑表」。
+> - **回填 8 处**（统一格式 `⇒ **形态**：<一句话>（W####）`，写在条目正文末尾）：
+>   - **4 条锚点**：css-visual L12（提交/推送分层 → `.githooks/pre-commit` 跑 `--scope auto`、真全量在 `pre_push_gate`）；flow-collab L300（新判据优先门禁脚本内 → **AGENTS 铁律 8 禁改清单**）；git-concurrency L23（W537 三新规 → ②`bump_version` ③第 31 槽 C4-f ①④由 W1461 两处新守卫承载）；flow-collab L48 已于 W1461 订正（21 步链 + 形态字段）。
+>   - **2 条降级（标「不可机检」+ 理由）**：flow-collab L283（required check 名 → 需 `gh api .../protection`，token 无 admin 时 403）；L313（CI 观测面 → 需 `gh run list` 延迟与 job step 时长等时序数据）。
+>   - **3 条待查改锚**（顺带）：L39 → **第 46 槽搜索索引新鲜度** + 56/67 槽（旧「第 20 槽」是 84 槽时代编号）；L142 → **`check_powershell_parse.py`** + `check_corruption.py`；L188 → **`check_data_copy_chain.py --gate`**（ci_sim 第 5 项）。
+> - **为什么必须回填**：这 8 条此前虽是「A 已守卫」，但**指不出锚点位置**（4 条无锚点自述）、或**描述的是已迁走的脚本**（1 条幽灵）、或**标注的是旧编号**（3 条）。不写位置，下次核验还要重跑一遍全流程（W1459 花 2.5 小时就在做这件事）。
+> - **格式约束（W1458 §3.4）**：一句话 ≤60 字、必带批次号（可追溯）、描述**现实写法**而非应然。本批 8 处全部带 `W1460`/`W1461` 批次号。
+> - **守卫 3 例**：锚点条目须含形态字段**且字段里写出真实锚点名**（不是只写槽号）；降级条目须含「不可机检」；全仓形态字段格式统一且带批次号。
+> - **改动分级**：纯坑表文书回填 + 3 例守卫；无代码与判据强度改动。
+> - **文件**：docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、tests/unit/test_w1462_forms_backfilled.py、scripts/output/_w1462_backfill_forms.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1462_cascade_files.txt
+
 ### W1461（2026-12-12）：L48 条目订正 + L23 两处判据化（jscheck 步入推送链）
 
 **本批要点**（W1461：L48 + L23①④）：

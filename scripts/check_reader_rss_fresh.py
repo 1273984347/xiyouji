@@ -32,6 +32,10 @@ SOURCE_DIRS = [
     "source",
 ]
 GENERATORS = ["scripts/build_reader.py", "scripts/gen_rss.py"]
+# W1526 根修（漏三件机理附带盲区）：gen_rss 实际读 CHANGELOG 现役版段，但原输入集不含它
+# ⇒ rss 内容陈旧（缺本批条目，W1525 漏件实证）对本判据恒不可见（docs/01-06+source 冻结期
+# 恒绿）。RSS 专属输入面，不进 C1 reader 判据（reader 不派生自 CHANGELOG）。
+RSS_EXTRA_INPUTS = ["CHANGELOG.md"]
 
 
 def _git(args):
@@ -81,6 +85,16 @@ def _shallow() -> bool:
     return out == "true"
 
 
+def _newest_input_epoch(paths):
+    """paths 各自最后提交 epoch 取最大（None=全部无历史）。（W1526 拆分·消结构档 16>15）"""
+    best = None
+    for p in paths:
+        e = _last_commit_epoch(p)
+        if e is not None and (best is None or e > best):
+            best = e
+    return best
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="reader/RSS 产物新鲜度门禁（W1232）")
     ap.add_argument("--gate", action="store_true", help="门禁模式（汇总行 + 退出码）")
@@ -91,13 +105,15 @@ def main() -> int:
             print("FAIL 浅克隆无全历史——新鲜度判据未执行（fail-closed·exit 2）")
             return 2
         inputs = SOURCE_DIRS + GENERATORS
-        newest_input = None
+        newest_input = _newest_input_epoch(inputs)
         newest_input_path = None
         for p in inputs:
-            e = _last_commit_epoch(p)
-            if e is not None and (newest_input is None or e > newest_input):
-                newest_input = e
+            if _last_commit_epoch(p) == newest_input:
                 newest_input_path = p
+                break
+        # W1526：rss 判据输入 = 通用输入 ∪ RSS_EXTRA_INPUTS（CHANGELOG 版段）
+        rss_extra = _newest_input_epoch(RSS_EXTRA_INPUTS) or 0
+        newest_input_rss = max(newest_input or 0, rss_extra) or None
         reader_e = _effective_epoch(READER_DIR)
         rss_e = _effective_epoch(RSS_FILE)
     except RuntimeError as exc:
@@ -118,9 +134,9 @@ def main() -> int:
                      % (fmt(reader_e), fmt(newest_input), newest_input_path))
     if rss_e is None:
         fails.append("site/rss.xml 从未提交（产物缺失）")
-    elif rss_e < newest_input:
+    elif rss_e < (newest_input_rss or 0):
         fails.append("site/rss.xml 陈旧：最后生成 %s < 输入 %s（%s）→ 重跑 python scripts/gen_rss.py"
-                     % (fmt(rss_e), fmt(newest_input), newest_input_path))
+                     % (fmt(rss_e), fmt(newest_input_rss), newest_input_path))
 
     if args.gate or True:
         print("---- reader/RSS 新鲜度：输入最新 %s（%s）· reader %s · rss %s ----"

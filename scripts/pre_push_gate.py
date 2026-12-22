@@ -227,8 +227,20 @@ def run_verify():
 
 
 def run_pytest():
+    """W1526 ②：单档 xdist `-n auto --dist loadgroup`——按模块聚簇分发（每模块每
+    worker 只 import 一次），实测 2503 例全绿等价（两轮 94.3s/122.9s·串行 171.7s）。
+    真仓集成测试已由 tests/conftest.py 的 sync2/dump patch 隔离（W1526 R4）；serial_repo
+    标记保留为调试选档面（`-m serial_repo` 单跑）。xdist 缺件回退串行（fresh clone 不炸链）。
+    pytest.ini 不放 addopts——CI 3-shard 矩阵已并行，避免两套调度叠加。"""
     t0 = time.time()
-    rc, out = run([sys.executable, "-m", "pytest", "tests", "-q"])
+    probe = run([sys.executable, "-c", "import xdist"])
+    if probe[0] == 0:
+        cmd = [sys.executable, "-m", "pytest", "tests", "-q",
+               "-n", "auto", "--dist", "loadgroup"]
+    else:
+        cmd = [sys.executable, "-m", "pytest", "tests", "-q"]
+        print("[pytest] NOTE pytest-xdist 不可用 ⇒ 串行（pip install pytest-xdist 可提速）")
+    rc, out = run(cmd)
     tail = [ln for ln in out.splitlines() if ln.strip()][-TAIL_FAIL if rc else -TAIL_PASS:]
     print("[pytest] " + "\n[pytest] ".join(tail) if tail else "[pytest] (无输出)")
     return ("pytest", "PASS" if rc == 0 else "FAIL", time.time() - t0,

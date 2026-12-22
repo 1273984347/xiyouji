@@ -317,7 +317,7 @@ def slide_window_before_claim(path: str, arc_p=None) -> int:
         rows = sum(1 for ln in f if _alr.ROW_RE.match(ln))
     if rows + 1 <= LEDGER_WINDOW:
         return 0
-    print("认领前腾窗（W1525）：正本 %d 行 + 认领 1 > 窗口 %d ⇒ 迁最老行（keep=%d）"
+    print("认领前腾窗：正本 %d 行 + 认领 1 > 窗口 %d ⇒ 迁最老行（keep=%d）"
           % (rows, LEDGER_WINDOW, LEDGER_WINDOW - 1))
     return _alr.move(LEDGER_WINDOW - 1, True, src_p=path, arc_p=arc_p or _arc_for(path))
 

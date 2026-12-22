@@ -115,7 +115,11 @@ def move(keep, apply, src_p=None, arc_p=None):
             return 1
         print("无迁出行（正本 %d 行 ≤ keep %d）" % (len(row_idx), keep))
         return 0
-    moved_lines = [lines[i] for i in move_idx]
+    # W1526 根修（E-331 同族·行尾保真）：源台账为 CRLF 基底时，newline='' 读入的行尾带
+    # \r ⇒ 原样写进 LF 归档即成混合行尾（W1524 已归一一次、W1526 认领腾窗再犯·实测
+    # CRLF=4/LF=1498 被 test_w1453 行尾纯度判据拦下）。迁出行落档前剥 \r（A2/A5 断言
+    # 以剥后形态对账，守恒口径不变）。
+    moved_lines = [lines[i].rstrip("\r") for i in move_idx]
     moved_ws = [ws[i] for i in move_idx]
     kept_ws = [ws[i] for i in sorted(keep_set)]
     assert set(move_idx).isdisjoint(keep_set), "迁出与留存集合交叠（异常）"

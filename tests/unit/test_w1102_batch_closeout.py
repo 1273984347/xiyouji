@@ -153,6 +153,10 @@ def test_main_executes_steps_in_declared_order(monkeypatch):
     #   单测验的是**步骤顺序**不验采集 ⇒ 此处 mock 掉刷新步（生产链仍 fail-closed）。
     monkeypatch.setattr(bc, '_run_refresh_artifacts', lambda **k: True)
     monkeypatch.setitem(bc.STEP_RUNNERS, 'sync', lambda a, b: True)  # W1453：sync 会真跑刷新/断言，单测须隔离
+    # W1526 R4：裸 main 测试禁写真仓产物面——dump 落 _w9999_step_artifacts（W1525 实证
+    # 随每轮单测漂移）、sync2 收 gate 期改写面，均须隔离（同 W1455 closestatus 模式）。
+    monkeypatch.setattr(bc, '_dump_step_artifacts', lambda batch, arts, times=None: None)
+    monkeypatch.setattr(bc, '_step_sync', lambda a, b: True)
 
     rc = bc.main(['--batch', 'W9999', '--paths', 'README.md'])
     assert rc == 0
@@ -209,6 +213,9 @@ def test_pycompile_step_runs_after_add(monkeypatch):
     monkeypatch.setattr(bc, '_run_pycompile', lambda: calls.append('pycompile') or True)
     # W1298：同 test_main_executes_steps_in_declared_order ⇒ mock 掉刷新步（采集器·单测环境无 playwright）
     monkeypatch.setattr(bc, '_run_refresh_artifacts', lambda **k: True)
+    # W1526 R4：同上——dump 与 sync2 隔离（禁写真仓产物面）
+    monkeypatch.setattr(bc, '_dump_step_artifacts', lambda batch, arts, times=None: None)
+    monkeypatch.setattr(bc, '_step_sync', lambda a, b: True)
 
     rc = bc.main(['--batch', 'W9999', '--paths', 'README.md'])
     assert rc == 0
