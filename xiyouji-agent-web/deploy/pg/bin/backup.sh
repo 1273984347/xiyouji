@@ -76,7 +76,11 @@ log "开始全量备份 → ${TARGET}（用户 ${PG_SUPERUSER}·主机 ${PGHOST:
 #     pg_basebackup: error: only tar mode backups can be compressed
 #   本脚本用目录格式（restore-drill.sh 依赖 base/ 目录结构恢复）⇒ 不压缩。
 #   若将来要压缩归档：改用 -Ft -z，并把 restore-drill.sh 的解包步骤一并改为 tar 解包。
-pg_basebackup -D "$TARGET" -X none -R -c fast -U "$PG_SUPERUSER" --no-password 2>&1 | sed 's/^/[backup]   /'
+# W1529 根修：-X none -R 是「归档恢复 + 备机组」设计（依赖 archive_mode=on 的
+#   ARCHIVE_DIR WAL——本机实例 archive_mode=off ⇒ 归档 0 段 ⇒ restore-drill 必然找不到
+#   checkpoint（2026-12-23 实测）。改 -X stream：WAL 随备份走 ⇒ 自包含备份，恢复不依赖
+#   归档；-R 的 standby 语义与单次恢复演练无关（drill 已自移除 standby.signal）。
+pg_basebackup -D "$TARGET" -X stream -c fast -U "$PG_SUPERUSER" --no-password 2>&1 | sed 's/^/[backup]   /'
 log "全量备份完成：${TARGET}"
 
 # --- ③ 备份可读性自检（备份不是空壳）------------------------------------------

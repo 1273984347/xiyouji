@@ -2323,7 +2323,6 @@
    ],
    "weak_refs": [],
    "docs": [
-    "HANDOVER.md",
     "docs/00-导读/W批次编号对账表.md",
     "docs/agent/periodic-ops-checklist.md"
    ]

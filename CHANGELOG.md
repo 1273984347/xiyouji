@@ -1,3 +1,14 @@
+### W1529（2026-12-23）：PG 恢复演练落地：backup.sh -X stream 根修 + 演练通过 + 周期清单回填
+
+> **来源**：用户令「先做复盘再处理 PG 演练的环境问题」——复盘批（W1528）后执行环境落地与首次演练。
+> - **环境订正（读 README 发现）**：W1517「本机无 PostgreSQL 运行时」与事实不符——`%LOCALAPPDATA%/pg16` 免安装实例（16.4·W934/W1204 建·2026-11-10 真实实跑过）一直在（deploy/pg/README.md 已有订正段），真实缺口=①实例未运行 ②backup.sh WAL 模式缺陷。
+> - **backup.sh 根修**：`pg_basebackup -X none -R` 是「归档恢复+备机组」设计——依赖 archive_mode=on 的 ARCHIVE_DIR WAL，而本机实例 archive_mode=off ⇒ 归档 0 段 ⇒ restore-drill 必然找不到 checkpoint（实测 FATAL could not locate required checkpoint record）。改 `-X stream`：WAL 随备份走 ⇒ 自包含备份，恢复不依赖归档；-R 的 standby 语义与单次演练无关（drill 自移除 standby.signal）。
+> - **演练通过（§9.4 首次真实闭环）**：backup.sh 产 full_20261222T200941Z（可读性自检过）→ restore-drill.sh 恢复至临时实例（55432）→ 四表行数源=恢复全等断言通过（sessions 74/messages 142/feedback 4/schema_migrations 2）→ 演练实例停止+临时目录清场。
+> - **周期清单回填**：最近执行=W1529（2026-12-23）/下次到期=2027-01-23；`check_periodic_ops.py` 实跑「逾期 0 项」——preflight 的 PG 逾期 WARN 归零；W1517 阻塞登记订正为已清偿。
+> - **演练操作配方（入档·供下次执行）**：① 启实例 `pg_ctl -D <pg16>/data start`（<pg16>=实例根·仓外）；② PATH 用 POSIX `pgsql/bin（POSIX 形态挂载）` 形态（`command -v` 不解析 C:/ 条目）；③ `PGUSER=postgres PGPASSWORD=`（w934_pg.env）供 pg_basebackup 复制权；④ 备份/演练根=D:/pg-drill（F8 分盘纪律·与 C: PGDATA 异盘）。
+> - **验证（全绿）**：pg_isready accepting；backup 可读性自检过；restore-drill 行数断言全等通过；check_periodic_ops 逾期 0 项；preflight PG WARN 归零。全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领 W1529·待提交·单笔模式）。
+> - **文件**：xiyouji-agent-web/deploy/pg/bin/backup.sh、docs/agent/periodic-ops-checklist.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1529_spec.json、scripts/output/_w1529_cascade_files.txt
 ### W1528（2026-12-23）：第 162 期复盘批：T1 复盘报告 W1515-W1527 + T4 豁免簿盘点 + Backlog 对账
 
 > **来源**：复盘触发器 T1（距上篇 4 天 ≥3 天）+ T4（豁免簿 32 天未减）双触发·用户令开复盘批。
@@ -635,7 +646,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1528），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1529），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -764,20 +775,6 @@
 > - **附带口径调整（需用户确认·可回退）**：修 quotepath 后安全扫描首曝 3 条 `local_path`（均在 `docs/11-方案报告/`，是报告引用路径的示例）——**此前中文路径被转义，这批文件从未被扫到**。处置：`docs/` 面（文档/报告）的本机路径类归**提示**（与 `archive/` 同理，都是「内容」而非代码配置），**凭据类仍全仓判红**。判红 3 → 0、提示 46 → 49。若认为文档面也该判红，可回退 `check_public_repo_secrets.py` 的 `doc_face` 两行。
 > - **改动分级**：5 处取数面加固（4 处含 2 个门禁脚本·**只增健壮性不改判据强度**）+ 3 例守卫。
 > - **文件**：scripts/batch_cascade.py、scripts/check_lfs_text_purity.py、scripts/check_public_repo_secrets.py、scripts/ci_sim.py、tests/unit/test_w1466_git_quotepath.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1466_cascade_files.txt
-
-
-### W1465（2026-12-13）：spec 文件行 token 实存校验（前移到 cascade precheck）
-
-**本批要点**（W1465·W1462/W1464 二犯根治）：
-
-> **来源**：用户 2026-12-13 指令「现在就做 W1465，先跑一遍看结果」。
-> - **先跑一遍的结果**：扫 508 份历史 spec，485 份含「文件」行，**341 份有 token 不是实存路径（共 860 个）**——但逐一抽看不成立：多数是**当时合法、后来文件被 W735 归档**，或 token 本身是描述性文本（`（12 件修正）`）。⇒ **结论：不回扫历史**（那 341 份是历史事实，不是缺陷），校验只对**当前批**生效——正好 `precheck` 只在跑 cascade 时执行。
-> - **根修**：`batch_cascade.precheck` 加一条——`changelog_body` 的「文件」行按 `、，,` 切分，每个 token 须 `os.path.exists` 通过；「另…」「…等」收尾语豁免。
-> - **为什么必须前移**：第 31 门禁 C4-f 也查这件事，但要跑完 closeout（12 分钟）才报，且错误信息**指错方向**——报「手工件漏 add 族」，让人以为文件没 `git add`（实际 `git diff --cached` 明明有），真因是 token 不是合法路径。前移后写 spec 当场红，错误信息直接点明「禁省略前缀 / 禁花括号」。
-> - **二犯形态对照**：W1462 是同目录省略前缀（`css-visual.md、flow-collab.md`）；W1464 是花括号简写（`{css-visual,data-trust}.md` 被拆出 `data-trust}.md` 残片）。诱因相同——**想省字符**。
-> - **正负样本实测**：W1464 全路径 spec → PASS；短名 → RED（点名 `data-trust.md`）；花括号 → RED（点名两个残片）；「另详见…」→ 不误报。
-> - **改动分级**：1 处核心工具加固（**只增检测**·不改既有行为·`batch_cascade.py` 不在禁改清单）+ 4 例守卫。
-> - **文件**：scripts/batch_cascade.py、tests/unit/test_w1465_spec_file_tokens.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

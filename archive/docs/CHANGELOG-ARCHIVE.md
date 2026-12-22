@@ -31,6 +31,19 @@
 
 > **2026-12-20（W1335 迁出 135 段·W1001-W1151 至 CHANGELOG-ARCHIVE-tier2-W1001-W1151.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1465（2026-12-13）：spec 文件行 token 实存校验（前移到 cascade precheck）
+
+**本批要点**（W1465·W1462/W1464 二犯根治）：
+
+> **来源**：用户 2026-12-13 指令「现在就做 W1465，先跑一遍看结果」。
+> - **先跑一遍的结果**：扫 508 份历史 spec，485 份含「文件」行，**341 份有 token 不是实存路径（共 860 个）**——但逐一抽看不成立：多数是**当时合法、后来文件被 W735 归档**，或 token 本身是描述性文本（`（12 件修正）`）。⇒ **结论：不回扫历史**（那 341 份是历史事实，不是缺陷），校验只对**当前批**生效——正好 `precheck` 只在跑 cascade 时执行。
+> - **根修**：`batch_cascade.precheck` 加一条——`changelog_body` 的「文件」行按 `、，,` 切分，每个 token 须 `os.path.exists` 通过；「另…」「…等」收尾语豁免。
+> - **为什么必须前移**：第 31 门禁 C4-f 也查这件事，但要跑完 closeout（12 分钟）才报，且错误信息**指错方向**——报「手工件漏 add 族」，让人以为文件没 `git add`（实际 `git diff --cached` 明明有），真因是 token 不是合法路径。前移后写 spec 当场红，错误信息直接点明「禁省略前缀 / 禁花括号」。
+> - **二犯形态对照**：W1462 是同目录省略前缀（`css-visual.md、flow-collab.md`）；W1464 是花括号简写（`{css-visual,data-trust}.md` 被拆出 `data-trust}.md` 残片）。诱因相同——**想省字符**。
+> - **正负样本实测**：W1464 全路径 spec → PASS；短名 → RED（点名 `data-trust.md`）；花括号 → RED（点名两个残片）；「另详见…」→ 不误报。
+> - **改动分级**：1 处核心工具加固（**只增检测**·不改既有行为·`batch_cascade.py` 不在禁改清单）+ 4 例守卫。
+> - **文件**：scripts/batch_cascade.py、tests/unit/test_w1465_spec_file_tokens.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
 ### W1464（2026-12-13）：C 类 27 条重合项回填形态字段
 
 **本批要点**（W1464 C 类 27 条回填）：

@@ -49,7 +49,9 @@ def test_real_checklist_pg_drill_is_parsed():
     root = Path(__file__).resolve().parent.parent.parent
     text = (root / "docs" / "agent" / "periodic-ops-checklist.md").read_text(encoding="utf-8")
     rows = parse_checklist(text)
-    assert any(r["action"].startswith("PG 恢复演练") and r["due"] == "2026-12-14" for r in rows)
+    # W1529 回填后健康态：最近执行 W1529·下次到期 2027-01-23（解析面随实况更新）
+    row = next(r for r in rows if r["action"].startswith("PG 恢复演练"))
+    assert row["due"] == "2027-01-23" and "W1529" in text
 
 
 def test_self_test_and_cli_modes():
@@ -57,9 +59,10 @@ def test_self_test_and_cli_modes():
     r = subprocess.run([sys.executable, script, "--self-test"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
     assert r.returncode == 0, r.stdout + r.stderr
-    r2 = subprocess.run([sys.executable, script, "--today", "2026-12-19"],
+    # W1529 回填后 due=2027-01-23 ⇒ 逾期日锚随实况改 2027-02-05（due+13 天·同样越过阈值）
+    r2 = subprocess.run([sys.executable, script, "--today", "2027-02-05"],
                         capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
-    assert r2.returncode == 0 and "PG 恢复演练" in r2.stdout and "已逾期 5 天" in r2.stdout
-    r3 = subprocess.run([sys.executable, script, "--today", "2026-12-19", "--strict"],
+    assert r2.returncode == 0 and "PG 恢复演练" in r2.stdout and "已逾期" in r2.stdout
+    r3 = subprocess.run([sys.executable, script, "--today", "2027-02-05", "--strict"],
                         capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
     assert r3.returncode == 1

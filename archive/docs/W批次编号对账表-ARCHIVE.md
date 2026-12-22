@@ -1504,3 +1504,5 @@
 | W1467 | 回退 W1466 宽口径 + 两处文档脱敏 | b4f291ea621ab104e563659457c49d7eb7b57410 | W1467 | **已收官**（git 反填） | 本会话（W1467） | scripts/check_public_repo_secrets.py | 本会话（W1467） | scripts/check_public_repo_secrets.py · docs/11-方案报告/审查与评审/全量对抗审查报告-2026-10-16.md · docs/11-方案报告/审查与评审/方法论审查报告-2026-11-25.md · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 - 2026-12-23（修剪迁入 1 行·W1468-W1468·号序切分）
 | W1468 | 中文路径盲区补齐 + E-201 闭环（扫描覆盖率判据） | d9e326cd895c1fbc7c0caa7ef94b261ef90abd5d | W1468 | **已收官**（git 反填） | 本会话（W1468） | tests/unit/test_w1468_scan_coverage.py | 本会话（W1468） | docs/agent/pitfalls-topics/flow-collab.md · tests/unit/test_w1468_scan_coverage.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+- 2026-12-23（修剪迁入 1 行·W1469-W1469·号序切分）
+| W1469 | 取证枚举四陷阱判据化（①③④可判·②无机器判据） | b9f8c55f58f15f199e7760d269968a7e785319ad | W1469 | **已收官**（git 反填） | 本会话（W1469） | tests/unit/test_w1469_forensics_traps.py | 本会话（W1469） | docs/agent/pitfalls-topics/flow-collab.md · tests/unit/test_w1469_forensics_traps.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
