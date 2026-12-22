@@ -31,7 +31,7 @@
 | pitfalls_js | 14 | pitfalls.md 主题「JS / CSP / 运行时」实测条目数 | W1215 | W1333 |
 | pitfalls_total | 438 | pitfalls.md 六主题实测条目之和（E-NN 本体口径） | W1215 | W1526 |
 | pytest_collected | 2510 | pytest --collect-only -q 收集数（tests/e2e 浏览器套件按 pytest.ini addopts 排除·W401 决议） | W830 | W1525 |
-| report_docs | 279 | docs/11-方案报告/**/*.md（含索引 README·W757 目录改名与子目录化） | W737 | 1515 |
+| report_docs | 280 | docs/11-方案报告/**/*.md（含索引 README·W757 目录改名与子目录化） | W737 | 1528 |
 | scan_files | 876 | html_total − _template.html − _shell.html（check_js_syntax/check_structure） | W459 | W1477 |
 | script_classes | 34 | scripts/[A-Z]_* 类目录数 | W528 | W528 |
 | seo_scanned | 876 | html_total − 两模板壳（check_seo_head SEO_EXCLUDE） | W591 | W1477 |
@@ -44,6 +44,9 @@
 | w864_entries | 0 | scripts/output/_w0864_accent_exemptions.json batches[].exemptions 条目合计 | W1053 | 1291 |
 
 ## 反向：W → stats key 变更（新→旧）
+
+### 1528（2026-12-23 03:04:53）
+- report_docs: 279 → 280
 
 ### W1526（2026-12-22 23:26:29）
 - pitfalls_flow: 230 → 231

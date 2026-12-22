@@ -7,7 +7,7 @@
 > 本文件用于跨 session 交接，记录当前进度、下一步可推进方向、方法论沉淀与待办事项。
 > **交接三层（W1426·文档规范 §3.1）**：本文件＝**状态与断点**（接手第一入口，在途唯一落本锚点〔W1521 收敛〕）；后续队列见 [TODOS.md](TODOS.md)；跨批欠账见 [docs/00-导读/遗留总账.md](docs/00-导读/遗留总账.md)。
 > 创建于 2026-07-25（v2.0.41 W068 后）
-> 最后更新：2026-12-23（W1527 安全小批：Pillow ignore-with-expiry + parse5 --force 升级实测）·2026-12-22（W1526 慢步治理：漏三件机理根修 R1-R7+E-331 + xdist 并行 + sitemap 单扫根修）·（W1501 及更早批次详见 CHANGELOG.md）
+> 最后更新：2026-12-23（W1528 第 162 期复盘批：T1 复盘报告覆盖上区间 + T4 豁免簿盘点 + Backlog 对账）·2026-12-23（W1527 安全小批：Pillow ignore-with-expiry + parse5 --force 升级实测）·（W1525 及更早批次详见 CHANGELOG.md）
 > 与 [CHANGELOG.md](CHANGELOG.md)（变更日志）/ [STRUCTURE.md](STRUCTURE.md)（目录结构）/ [README.md](README.md)（项目说明）/ [docs/00-导读/项目说明.md](docs/00-导读/项目说明.md)（项目状态）配套使用。
 > **维护契约（防乱写）**：本文件是项目进度中枢，只允许结构性编辑——① 保持「零 / 一 / 二 / 三」四段骨架不变；②「最后更新」行只写最新 1–3 批摘要（每批 ≤ 1 行），**禁止把历史批次堆进该行**（历史已归档 / 在 CHANGELOG）；③ 每批详细记录只写 CHANGELOG + 归档（历史段禁改）；④ 任何「当前 HEAD / 当前版本」表述必须与 `git rev-parse --short HEAD` 核对后更新；⑤ 本文件是状态快照，与 CHANGELOG（时间线）冲突时以 CHANGELOG 为准；⑥ **在途续接（W1411·用户 2026-12-04 令）**：§一开头「当前在途 = 无|W####」是机器锚点（第 22 槽 C8 与 preflight 第 8 检同源读取）——开工即写批次号 + 断点（当前步骤 / 下一步），每完成一个步骤即同步，收官当批改回「无」（W1521 起在途唯一落 HANDOVER，TODOS 只承载后续队列）。
 > **历史归档**：v2.0.39-v2.2.49（W066-W280）段的详细进度记录已迁移至 [archive/docs/HANDOVER-ARCHIVE.md](archive/docs/HANDOVER-ARCHIVE.md)。本文件仅保留 v2.2.50+（W277）现役记录与全局概要。
@@ -22,19 +22,24 @@
 
 
 
-**长期阻塞面（W1525 §零指针化·原巨墙 W402-W459 已处置史不再留副本）**：唯一长期阻塞「档 B 真实生成需 LLM_API_KEY」已于 W402 解除（provider 化 Base URL·渡口问津生成式问答·密钥配于本地 .env 已 gitignore）；W403-W459 各批处置史（访问数据基线/S2 分发/GoatCounter 自托管/安全审计 P0-P3/W424 对抗审查与 SRI·CSP/文档健康/内容质量与死链/A1 SD 错位/截图提速/W422 全量治理/W459 V2 收尾）逐批见 [CHANGELOG.md](CHANGELOG.md)（按 W 号 grep），更早交接全文见 [archive/docs/HANDOVER-ARCHIVE.md](archive/docs/HANDOVER-ARCHIVE.md)。**仍活三件**：① 平行入口 xiyouji-agent-web（OpenAI-compatible 自研引擎·W680 起·引擎三键配于服务端 .env·默认 acceptEdits+可选 TOKEN 认证·仅回环监听）可用；② 真实跨访客读者量待回传验证（部署生效后观察后台数据·无流量则停止内容生产）；③ P1-3 密钥吊销轮换需用户在 DeepSeek 控制台操作（机器不可代·仅告知）。当前 HEAD = W1527（安全小批：Pillow CVE ignore-with-expiry + agent-web parse5 --force 升级实测；详见 CHANGELOG）。
+**长期阻塞面（W1525 §零指针化·原巨墙 W402-W459 已处置史不再留副本）**：唯一长期阻塞「档 B 真实生成需 LLM_API_KEY」已于 W402 解除（provider 化 Base URL·渡口问津生成式问答·密钥配于本地 .env 已 gitignore）；W403-W459 各批处置史（访问数据基线/S2 分发/GoatCounter 自托管/安全审计 P0-P3/W424 对抗审查与 SRI·CSP/文档健康/内容质量与死链/A1 SD 错位/截图提速/W422 全量治理/W459 V2 收尾）逐批见 [CHANGELOG.md](CHANGELOG.md)（按 W 号 grep），更早交接全文见 [archive/docs/HANDOVER-ARCHIVE.md](archive/docs/HANDOVER-ARCHIVE.md)。**仍活三件**：① 平行入口 xiyouji-agent-web（OpenAI-compatible 自研引擎·W680 起·引擎三键配于服务端 .env·默认 acceptEdits+可选 TOKEN 认证·仅回环监听）可用；② 真实跨访客读者量待回传验证（部署生效后观察后台数据·无流量则停止内容生产）；③ P1-3 密钥吊销轮换需用户在 DeepSeek 控制台操作（机器不可代·仅告知）。当前 HEAD = W1528（第 162 期复盘批：T1 复盘报告 + T4 豁免簿盘点盖章 + Backlog 对账 token 入列；详见 CHANGELOG）。
 
 **冻结适用范围（W793 立·单一权威表述）**：内容扩容维持 W626 归档裁决冻结（2026-09-30 起判归档；**2026-10-27 重判=中间态**——账号 10-01 重启、数据链恢复、30 日 UV=78，归档线已脱离但分发线 200 未达·W793 二选一维持；详见 docs/11-方案报告/调研与数据复盘/读者数据复盘.md W981 订正注）；已点名解冻项（WP-D2/E、B-5/B-6 第二步、B-7）均已全部收官，不再另议；工程/治理/门禁批不受限（W626 原文即「仅推进 P0/P1 工程批」）；新增内容扩容批须二选一：**用户点名**，或 **judge_gate 重判为「继续分发」**（**W1395 口径订正·与脚本同源**：分发 = 7 日 UV≥100 或 30 日 UV≥200；中间态 = 其余；归档 = 30 日 UV<30——原文「30 日 UV≥30」误把**脱离归档线**当成**分发线**，同一条款可推出相反结论（2026-12-02 复算实证：78 分 = 中间态，按原文却像已解冻）；数据源现状见 §零 数据链声明）。
 
 **周期运维阻塞登记（W1517）**：周期运维清单每月 PG 恢复演练到期 2026-12-14 逾期未执行；本机无 `psql`/`pg_isready`/`docker` 运行时，无法执行 `xiyouji-agent-web/deploy/pg/bin/restore-drill.sh`——待具备 PostgreSQL 环境后补执行并回填清单「最近执行 / 下次到期」；机器哨 `scripts/check_periodic_ops.py` 已接入 preflight 提示位（逾期 WARN·超 30 天硬拦）。
-## 一、当前进度（W1527 安全小批：Pillow CVE ignore-with-expiry + agent-web parse5 --force 升级实测；更早批次详见 CHANGELOG.md）
+## 一、当前进度（W1528 第 162 期复盘批：T1 复盘报告 W1515-W1527 + T4 豁免簿盘点 + Backlog 对账；更早批次详见 CHANGELOG.md）
 
 > **近四批已收官并推送（W1396–W1399·2026-12-03）**：W1396 Harness phase-1（doc-sync 适配器）/ W1397 pre-commit P0 根修 / W1398 Harness phase-2（a11y 单门禁）/ W1399 坑表 E-325 + Delivery Gate 近 19 批耗时实算——四批均已入 `origin/main`（区间 `553a7ad8b`..`6cb9feafd`），CI 全绿，细节见各批 CHANGELOG 段；此前「未 push / 在途」表述已由本批按 git 实况订正。
-> **当前在途 = 无**（2026-12-23 开工：安全小批——① ci.yml dependency-scan pip-audit 加 --ignore-vuln CVE-2026-137940（Pillow 上游无补丁·输入自产·崩溃型·移除条件=Pillow 发修复版即删）② agent-web parse5（GHSA-wp8c-jm64-5g84·high×2·漏洞区 7.0.0-8.1.0）npm audit fix --force 升级实测（build+tsc+渲染冒烟）③ Dependency Audit 残留分支与红面归零；已完成=占号+认领；下一步=ci.yml 编辑、npm --force 实测、spec、收官链）
+> **当前在途 = 无**（2026-12-23 开工：第 162 期复盘批——T1 复盘报告（覆盖 W1515-W1527·12 批 39 提交）+ T4 豁免簿盘点（32 天未减触发）+ Backlog 对账（31 批超线）；已完成=占号+认领；下一步=读 161 期模板、豁免簿盘点、报告成稿、check_backlog_review、spec、收官链；PG 演练环境问题用户令复盘后处理）
 > **更早批次（W1396–W1443）已全部收官并推送**——逐批叙事见 [CHANGELOG.md](CHANGELOG.md)（按 W 号检索），此处不再留副本（W973 契约：HANDOVER 五区只进不出 ⇒ 已完成条目清除 + 指针化）。
 
 > **待办单一入口（2026-11-27 用户令）**：未完成项、进行中项与其可复算判据集中在 [TODOS.md](TODOS.md)（只列未完成·完成即删）；本区只记已完成批次的结论。
 
+- **W1528 第 162 期复盘批（T1/T4 双触发清偿）**：
+  - 第 162 期复盘报告（覆盖 W1515-W1527·12 批 39 提交·三条主线：治理精简三连/批次机械减负三连/慢步治理与安全收口）落盘并 README §五登记第 170 篇
+  - T4 豁免簿盘点：13 批条目 exemptions 全空合计 0（账实一致·朱砂门禁绿）·updated_at 盖章 2026-12-23
+  - Backlog 对账（32 批超线）：token「Backlog 对账已执行」入台账 W1528 状态列（E-327 载体铁则）·check_backlog_review 实跑 0 批未触发
+  - 判据新发现入报告 §四/§五：红灯降级须复核覆盖面（E-331 同源）/判据三对齐/计时方差锚定分项
 - **W1527 安全小批（Dependency Audit 双红归零）**：
   - ci.yml dependency-scan pip-audit 加 --ignore-vuln CVE-2026-137940（Pillow 13.0.0 ImageMath 崩溃·上游无修复版·本仓暴露面=自产截图·移除条件与月度复核在案）
   - agent-web parse5 --force 升 7.3.0→8.1.1 出漏洞区 GHSA-wp8c-jm64-5g84（npm audit 0 vuln·build+tsc+vitest+server 178 pass 全绿）
@@ -58,11 +63,7 @@
 - **W1523 批次机械减负（中档 ①②）**：
   - hash 反填退役：每批单笔提交（hash 列下批链自动反填·preflight WARN 改 NOTE·流水线 §7 单笔化）
   - spec rows 自动生成：release_prep --autodraft-rows（git status 实况·四态映射·手工注记保留）——本批 dogfood
-- **W1522 治理精简第三批（Tier3）**：
-  - gates.md 表格化（119KB→58.5KB·85 条单行查表·叙事 96KB 迁 gates-detail-ARCHIVE）
-  - js 语法检查单实现化（py 版退役·.js 版第 16 槽覆盖同面·CI 步删除）
-  - api_diff/E-199 申报清单收敛（删除+签名变化双判据共用 allowlist）
-> 历史概要（W1522 及更早）的详细记录见 [CHANGELOG.md](CHANGELOG.md)（W534 裁剪：里程碑概要按维护契约只留最近 5 版，删前逐批断言 CHANGELOG 有段·信息零丢失·W713 归位=指针须指窗口最老可见块。W1137 恢复：指针行于 W1130-W1136 间被滚动链吞失·本批按 W1130 原形态恢复。W1341 滚动：W1335 块淘汰；W1342 滚动：W1336 块淘汰；W1343 滚动：W1337 块淘汰；W1344 滚动：W1338 块淘汰；W1345 滚动：W1339 块淘汰；W1346 滚动：W1340 块淘汰——第 74 槽 C7 概要块保持 6；指针按 W713 始终归位至窗口最老块）
+> 历史概要（W1523 及更早）的详细记录见 [CHANGELOG.md](CHANGELOG.md)（W534 裁剪：里程碑概要按维护契约只留最近 5 版，删前逐批断言 CHANGELOG 有段·信息零丢失·W713 归位=指针须指窗口最老可见块。W1137 恢复：指针行于 W1130-W1136 间被滚动链吞失·本批按 W1130 原形态恢复。W1341 滚动：W1335 块淘汰；W1342 滚动：W1336 块淘汰；W1343 滚动：W1337 块淘汰；W1344 滚动：W1338 块淘汰；W1345 滚动：W1339 块淘汰；W1346 滚动：W1340 块淘汰——第 74 槽 C7 概要块保持 6；指针按 W713 始终归位至窗口最老块）
 
 > 更早批次条目已清（W973 契约：只进不出复发 ⇒ 逐批叙事见 CHANGELOG.md 按 W 号检索）。
 
@@ -150,5 +151,7 @@
 - [x] **P-43-01 台账自动反填的识别与取值口径缺口**（W1211 对账检出 → W1272 结清）：原缺口两条——① 提交形态 `type(scope): W####`（描述段开头 W 号）不被 `wnum_commit_index` 识别 ⇒ 台账 hash 列只能手填、登记滞后行无法自动反填：**已由 W1228 根修**（`_RE_DESC_WNUM` 描述段形态·散文提及不计·W1211 负样本语义保持）；② 台账 hash 列**取值口径**未定义清楚（首笔 vs 任一提交）⇒ 本批定稿为「**hash 列=最早一笔（首笔）·末笔列=最晚一笔**」并落文档规范 §11.0 规则三。**本批另修三处同族缺陷**：首笔倒置（`git log` 默认倒序 ⇒ 工具把末笔当首笔·顺序契约单源化到 `git_log_subjects`）、`locate_cells` 的 touches 列位错位（`n-2` ⇒ 末格·与 preflight 实际消费面同源）、`append-claim` 认领行形态过期（7 格 ⇒ 现行 9 格·否则认领行永远无法收官回填 ⇒ 永久占 touches）。**验收达成**：工具识别能力实证（W1271 四笔描述段形态全部命中·反填得首笔 62f280e0e 而非末笔 9774d167f）+ 正本**我方**在途行的登记滞后告警归零。**残留（不属我方）**：W1240/W1241 两条滞后告警属 ROGSTRIX 他方会话的行（状态「已推送待合并」）⇒ 按台账规则二「不改他方行」保留告警·归属该会话回填。
 
 - [x] **批级多笔推送（W1287/W1320 常设项·W1321 已处置）**：容量 #7「单笔 <500 文件」× 637 页共享 CSS 重同步 ⇒ 单批 2–4 笔提交、多次推送属机制常态；已按推荐选项①固化——[批次交付流水线](docs/10-方法论沉淀/批次交付流水线.md) §二 第 6 步新增「巨批分笔 / 逐笔推送 + 临时 worktree / 索引态分歧拒绝」三条、§五 新增两条失败模式；同批把「`add` 之后页面被改写 ⇒ 索引态提交捕获旧页」转为 `safe_commit` 机器判据（`_index_worktree_divergence` + 单测 2 例·W1320 dukou 实证）。选项②（单笔内分块）不再立项。
+
+
 
 

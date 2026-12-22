@@ -31,6 +31,23 @@
 
 > **2026-12-20（W1335 迁出 135 段·W1001-W1151 至 CHANGELOG-ARCHIVE-tier2-W1001-W1151.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1464（2026-12-13）：C 类 27 条重合项回填形态字段
+
+**本批要点**（W1464 C 类 27 条回填）：
+
+> **来源**：用户 2026-12-13 指令「继续，把 C 类那 27 条重合项回填」。
+> - **为什么回填**：W1463 去重发现 30 条候选中 27 条与 B 类判据重合——判据在，但**条目本身没写锚点**，与 A 类的「无锚点自述」是同一个病。不回填的话，下次核验仍要重跑一遍全流程（W1459 花 2.5 小时就在做这件事）。
+> - **回填内容**：27 条各补 `⇒ **形态**：<锚点名>（W1464 回填）`，锚点类型涵盖——
+>   - 函数/常量：`INLINED_MARKER_RE`、`reservation_issues`、`SCRIPT_RE`、`W_RE`
+>   - 脚本：`check_structure`、`inline_css`、`_cite_probe`、`generate_csp`、`check_script_coverage`
+>   - 测试函数：`test_shared_mechanisms_are_tracked`、`test_workflow_yaml_parses`、`test_csp_hash_zero_drift` 等 12 个
+>   - 门禁槽位：第 42 槽 / 第 42 门禁 C4
+>   - 机制：`preflight_check` touches、`check_changed.sh` 的 `HEAD~1`
+> - **格式统一**：首批写入时格式写成 `⇒ **形态：内容**`（整句加粗），与 W1462 的 `⇒ **形态**：内容` 不符 ⇒ 批量订正 27 处。**教训：批量生成文本时，格式模板要照着已有样例逐字对，不能凭记忆写。**
+> - **全仓累计**：形态字段 **37 处**（W1461 的 1 + W1462 的 8 + W1464 的 27 + W1460 相关的 1）。
+> - **改动分级**：纯坑表文书回填 + 3 例守卫；无代码与判据强度改动。
+> - **文件**：docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、tests/unit/test_w1464_c_class_backfill.py、scripts/output/_w1464_backfill_c_class.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1464_cascade_files.txt
+
 ### W1463（2026-12-13）：C 类去重与落地：30 条 → 27 重合 / 1 判据化 / 2 不做
 
 **本批要点**（W1463 C 类去重与落地）：

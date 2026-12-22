@@ -1502,3 +1502,5 @@
 | W1466 | E-201 根治：CJK 路径 git 取数面补 quotepath（T0 五次复发） | b7337e5791e7db485d2c497a83eda5ba7bc8492e | W1466 | **已收官**（git 反填） | 本会话（W1466） | scripts/ci_sim.py | 本会话（W1466） | scripts/batch_cascade.py · scripts/check_lfs_text_purity.py · scripts/check_public_repo_secrets.py · scripts/ci_sim.py · tests/unit/test_w1466_git_quotepath.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 - 2026-12-23（修剪迁入 1 行·W1467-W1467·号序切分）
 | W1467 | 回退 W1466 宽口径 + 两处文档脱敏 | b4f291ea621ab104e563659457c49d7eb7b57410 | W1467 | **已收官**（git 反填） | 本会话（W1467） | scripts/check_public_repo_secrets.py | 本会话（W1467） | scripts/check_public_repo_secrets.py · docs/11-方案报告/审查与评审/全量对抗审查报告-2026-10-16.md · docs/11-方案报告/审查与评审/方法论审查报告-2026-11-25.md · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+- 2026-12-23（修剪迁入 1 行·W1468-W1468·号序切分）
+| W1468 | 中文路径盲区补齐 + E-201 闭环（扫描覆盖率判据） | d9e326cd895c1fbc7c0caa7ef94b261ef90abd5d | W1468 | **已收官**（git 反填） | 本会话（W1468） | tests/unit/test_w1468_scan_coverage.py | 本会话（W1468） | docs/agent/pitfalls-topics/flow-collab.md · tests/unit/test_w1468_scan_coverage.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |

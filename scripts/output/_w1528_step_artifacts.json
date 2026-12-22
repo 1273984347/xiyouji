@@ -1,0 +1,24 @@
+{
+  "batch": "W1528",
+  "steps": {
+    "regsurface": [],
+    "mutation": [],
+    "csp": [],
+    "cspcheck": [],
+    "sync": [],
+    "gate": [
+      "scripts/output/_vermilion_solid_cache.json"
+    ],
+    "sync2": []
+  },
+  "step_seconds": {
+    "regsurface": 0.2,
+    "mutation": 109.3,
+    "csp": 1.6,
+    "cspcheck": 1.2,
+    "sync": 0.4,
+    "gate": 419.4,
+    "sync2": 0.5,
+    "closestatus": 89.6
+  }
+}

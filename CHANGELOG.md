@@ -1,3 +1,12 @@
+### W1528（2026-12-23）：第 162 期复盘批：T1 复盘报告 W1515-W1527 + T4 豁免簿盘点 + Backlog 对账
+
+> **来源**：复盘触发器 T1（距上篇 4 天 ≥3 天）+ T4（豁免簿 32 天未减）双触发·用户令开复盘批。
+> - **T1 第 162 期复盘报告**：覆盖 W1515-W1527（12 批 39 提交）——三条主线：治理精简三连（W1520-W1522·净删 283+ 件/铁律 25→18/CI 净删 4 job/gates.md -51%）/ 批次机械减负三连（W1523-W1525·单笔化+autodraft+自动腾窗+step_seconds）/ 慢步治理与安全收口（W1526-W1527·漏三件机理 E-331 立条+sync2 机器化+xdist pytest -45%+gen_sitemap 单扫 -99%+Pillow/parse5 双 advisory 归零）。落盘 docs/11-方案报告/工作复盘与优化分析报告/ 并 README §五登记第 170 篇。
+> - **T4 豁免簿盘点**：`_w0864_accent_exemptions.json` 13 批条目 exemptions 全空合计 0 条（朱砂实底限额门禁绿·账实一致）——T4 实为「账已清零但 updated_at 未盖章」空转触发；盖章 updated_at=2026-12-23 并落盘点注记。
+> - **Backlog 对账（32 批超线清偿）**：按 E-327 载体铁则将 token「Backlog 对账已执行」写入台账 W1528 状态列（check_backlog_review 的唯一扫描载体）；对账实况=遗留总账 0 项/TODOS 四行全部现势（T5/T6 待用户外发·T7 余量①③·T8 已完成）/HANDOVER §二锚条目经 W1503-W1507 更新在案⇒ 登记面与实况一致零修正。check_backlog_review 实跑「距上次（W1528）0 批 < 25——未触发」。
+> - **验证（全绿）**：check_review_trigger 实跑「距今 0 天·未触发」（登记面/目录面差异=README 未提交预期态·取较新者）；check_backlog_review 未触发；preflight 复盘/Backlog 两 WARN 归零（PG 演练逾期项用户令复盘后处理环境·独立在案）。全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领 W1528·待提交·单笔模式）。
+> - **文件**：docs/11-方案报告/工作复盘与优化分析报告/工作复盘与优化分析报告-2026-12-23.md、docs/11-方案报告/README.md、scripts/output/_w0864_accent_exemptions.json、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、scripts/output/_w1528_spec.json
 ### W1527（2026-12-23）：安全小批：Pillow CVE ignore-with-expiry + agent-web parse5 --force 升级实测
 
 > **来源**：用户拍板「双修包」（W1526 推送后 Dependency Audit + ci.yml Dependency Scan 双红归零）。
@@ -626,7 +635,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1527），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1528），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -769,24 +778,6 @@
 > - **正负样本实测**：W1464 全路径 spec → PASS；短名 → RED（点名 `data-trust.md`）；花括号 → RED（点名两个残片）；「另详见…」→ 不误报。
 > - **改动分级**：1 处核心工具加固（**只增检测**·不改既有行为·`batch_cascade.py` 不在禁改清单）+ 4 例守卫。
 > - **文件**：scripts/batch_cascade.py、tests/unit/test_w1465_spec_file_tokens.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1464（2026-12-13）：C 类 27 条重合项回填形态字段
-
-**本批要点**（W1464 C 类 27 条回填）：
-
-> **来源**：用户 2026-12-13 指令「继续，把 C 类那 27 条重合项回填」。
-> - **为什么回填**：W1463 去重发现 30 条候选中 27 条与 B 类判据重合——判据在，但**条目本身没写锚点**，与 A 类的「无锚点自述」是同一个病。不回填的话，下次核验仍要重跑一遍全流程（W1459 花 2.5 小时就在做这件事）。
-> - **回填内容**：27 条各补 `⇒ **形态**：<锚点名>（W1464 回填）`，锚点类型涵盖——
->   - 函数/常量：`INLINED_MARKER_RE`、`reservation_issues`、`SCRIPT_RE`、`W_RE`
->   - 脚本：`check_structure`、`inline_css`、`_cite_probe`、`generate_csp`、`check_script_coverage`
->   - 测试函数：`test_shared_mechanisms_are_tracked`、`test_workflow_yaml_parses`、`test_csp_hash_zero_drift` 等 12 个
->   - 门禁槽位：第 42 槽 / 第 42 门禁 C4
->   - 机制：`preflight_check` touches、`check_changed.sh` 的 `HEAD~1`
-> - **格式统一**：首批写入时格式写成 `⇒ **形态：内容**`（整句加粗），与 W1462 的 `⇒ **形态**：内容` 不符 ⇒ 批量订正 27 处。**教训：批量生成文本时，格式模板要照着已有样例逐字对，不能凭记忆写。**
-> - **全仓累计**：形态字段 **37 处**（W1461 的 1 + W1462 的 8 + W1464 的 27 + W1460 相关的 1）。
-> - **改动分级**：纯坑表文书回填 + 3 例守卫；无代码与判据强度改动。
-> - **文件**：docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、tests/unit/test_w1464_c_class_backfill.py、scripts/output/_w1464_backfill_c_class.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1464_cascade_files.txt
 
 
 # 更新日志
