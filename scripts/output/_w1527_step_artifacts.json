@@ -1,0 +1,55 @@
+{
+  "batch": "W1527",
+  "steps": {
+    "cascade": [
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "archive/docs/CHANGELOG-ARCHIVE.md",
+      "archive/docs/archive-log.jsonl",
+      "scripts/output/_w1527_cascade_files.txt",
+      "scripts/output/stats.json",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html",
+      "site/index.html"
+    ],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "site/rss.xml"
+    ],
+    "entrymap": [
+      "scripts/output/entry-map.json"
+    ],
+    "gate": [],
+    "sync2": []
+  },
+  "step_seconds": {
+    "gate": 331.8,
+    "sync2": 0.4,
+    "closestatus": 77.2,
+    "cascade": 12.6,
+    "archive": 0.3,
+    "rebuild": 0.2,
+    "precheck": 2.0,
+    "selfref": 2.0,
+    "add": 0.2,
+    "pycompile": 0.3,
+    "backfill": 0.8,
+    "stats": 9.5,
+    "versions": 0.1,
+    "refreshartifacts": 49.9,
+    "index": 6.3,
+    "entrymap": 2.9,
+    "docnums": 0.0,
+    "regsurface": 0.3,
+    "mutation": 119.1,
+    "csp": 1.6,
+    "cspcheck": 1.3,
+    "sync": 0.5
+  }
+}

@@ -95,6 +95,23 @@ def _newest_input_epoch(paths):
     return best
 
 
+def _face_inputs(reader_mode):
+    """按面解析（输入集, 最新 epoch, 指路面）。（W1526 R8·各面只认自己的生成器）
+
+    reader↔build_reader（build_reader 不读 gen_rss）；rss↔gen_rss+CHANGELOG——
+    原 GENERATORS 共用令「改 gen_rss.py 误判 reader 陈旧」（W1526 R7 附带伤实证）。
+    """
+    inputs = SOURCE_DIRS + (["scripts/build_reader.py"] if reader_mode
+                            else ["scripts/gen_rss.py"] + RSS_EXTRA_INPUTS)
+    newest = _newest_input_epoch(inputs)
+    path = None
+    for p in inputs:
+        if _last_commit_epoch(p) == newest:
+            path = p
+            break
+    return newest, path
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="reader/RSS 产物新鲜度门禁（W1232）")
     ap.add_argument("--gate", action="store_true", help="门禁模式（汇总行 + 退出码）")
@@ -104,16 +121,8 @@ def main() -> int:
         if _shallow():
             print("FAIL 浅克隆无全历史——新鲜度判据未执行（fail-closed·exit 2）")
             return 2
-        inputs = SOURCE_DIRS + GENERATORS
-        newest_input = _newest_input_epoch(inputs)
-        newest_input_path = None
-        for p in inputs:
-            if _last_commit_epoch(p) == newest_input:
-                newest_input_path = p
-                break
-        # W1526：rss 判据输入 = 通用输入 ∪ RSS_EXTRA_INPUTS（CHANGELOG 版段）
-        rss_extra = _newest_input_epoch(RSS_EXTRA_INPUTS) or 0
-        newest_input_rss = max(newest_input or 0, rss_extra) or None
+        newest_input, newest_input_path = _face_inputs(True)
+        newest_input_rss, newest_input_rss_path = _face_inputs(False)
         reader_e = _effective_epoch(READER_DIR)
         rss_e = _effective_epoch(RSS_FILE)
     except RuntimeError as exc:
@@ -136,7 +145,7 @@ def main() -> int:
         fails.append("site/rss.xml 从未提交（产物缺失）")
     elif rss_e < (newest_input_rss or 0):
         fails.append("site/rss.xml 陈旧：最后生成 %s < 输入 %s（%s）→ 重跑 python scripts/gen_rss.py"
-                     % (fmt(rss_e), fmt(newest_input_rss), newest_input_path))
+                     % (fmt(rss_e), fmt(newest_input_rss), newest_input_rss_path))
 
     if args.gate or True:
         print("---- reader/RSS 新鲜度：输入最新 %s（%s）· reader %s · rss %s ----"

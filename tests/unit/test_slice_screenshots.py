@@ -58,16 +58,19 @@ def shots(tmp_path):
     return out
 
 
-def _probe_shot_dir():
+def _probe_shot_dir(name=""):
     """main() 端到端用例必须落在 scripts/ 内（W536 守卫语义：--output-dir 不是逃逸口）。
 
-    返回真实仓库 scripts/output/_w751_slice_probe/ —— 唯一命名，用例结束自清。
+    返回真实仓库 scripts/output/_w751_slice_probe[_name]/ —— 唯一命名，用例结束自清。
+    W1526：name 参数让端到端用例各用独立子目录（链内 xdist/外部句柄对共享目录的
+    rmtree/重写干扰实测两连红 s6+s7——WinError 5 拒绝访问）。
     """
-    return Path(ss._W536_ROOT) / "output" / "_w751_slice_probe"
+    suffix = "_" + name if name else ""
+    return Path(ss._W536_ROOT) / "output" / ("_w751_slice_probe" + suffix)
 
 
-def _run_main_on_probe(slice_height=800, extra=()):
-    out = _probe_shot_dir()
+def _run_main_on_probe(slice_height=800, extra=(), name=""):
+    out = _probe_shot_dir(name)
     if out.exists():
         import shutil
 
@@ -197,7 +200,7 @@ def test_s5b_guard_allows_inside_scripts_root():
 
 # ----------------------------------------------------------------- S6 索引报告结构
 def test_s6_index_report_two_viewports(monkeypatch):
-    out, argv = _run_main_on_probe()
+    out, argv = _run_main_on_probe(name="s6")
     try:
         monkeypatch.setattr(sys, "argv", argv)
         ss.main()
@@ -234,7 +237,7 @@ def test_s6b_main_refuses_output_dir_outside_scripts(tmp_path, monkeypatch):
 
 # --------------------------------------------------------------------- S7 重跑幂等
 def test_s7_rerun_leaves_no_stale_slices(monkeypatch):
-    out, argv = _run_main_on_probe()
+    out, argv = _run_main_on_probe(name="s7")
     try:
         monkeypatch.setattr(sys, "argv", argv)
         ss.main()

@@ -31,6 +31,22 @@
 
 > **2026-12-20（W1335 迁出 135 段·W1001-W1151 至 CHANGELOG-ARCHIVE-tier2-W1001-W1151.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1463（2026-12-13）：C 类去重与落地：30 条 → 27 重合 / 1 判据化 / 2 不做
+
+**本批要点**（W1463 C 类去重与落地）：
+
+> **来源**：用户 2026-12-13 指令「接着 W1463，跑 C 类去重和落地；把 W1462 的坑表补进 W1463」。
+> - **去重结论：30 条 → 27 重合 / 1 落地 / 2 不做**。放宽扫描出的 30 条候选里，**27 条是同一坑的第二种表述**，判据早已由 W1449–W1457 落地。其中两条我原判为「真新增」，查证后发现现役判据一直在：
+>   - 「新增门禁脚本必须同批接线」→ **第 42 槽 `check_script_coverage.py`**（W751 挂载·四面引用〔测试/门禁/CI/编排〕任一即算被保护·存量走基线·只拦新增漂移）。
+>   - 「脚本三档归位（W1002 定式）」→ 同门禁的第 42 门禁 C4（历史批 `_w*.py|js` 仍在 `scripts/` 根即判红）。
+> - **1 条落地：E-34 隐式 stdlib 属性依赖**（`tests/unit/test_w1463_c_class_dedup.py` 3 例）。病根：`R.io.open(...)`（`R` = `import x as R`）借道对方模块**恰好** `import io` 的属性，对方删掉那个 import 就 `AttributeError`，而错误在**新增调用点**时引爆。判据：静态扫 `X.<stdlib>.<attr>`，且 X 是同名 import 别名、且 X≠中间段。**首版误报 5 处**——`datetime.datetime.now()` 这类同名嵌套是合法写法；收窄后归零（负样本自测：借道报红 / 同名嵌套放行 / 正则对象属性放行）。
+> - **2 条不做（附理由）**：① `batch_cascade` CRLF 翻倍行尾——**触发面已消失**（`.gitattributes` 全仓 `eol=lf`，W1457 实测索引侧 CRLF=0），构造夹具成本高于收益且判据会永久空跑；② `if` 块 `return` 提到函数体级致死代码——**形态无法静态可靠判定**（`if cond: return X` + 同级 `return Y` 多数是正确默认分支），静态扫必大量误报。
+> - **W1462 教训入坑表**（cascade-changelog 30→31 条 ⇒ 坑表总数 434→435 条坑）：`changelog_body` 的「文件」行写同目录短名（`css-visual.md、flow-collab.md、git-concurrency.md`）⇒ 第 31 门禁 C4-f 按 token 逐个查提交树 ⇒ 短名查不到 ⇒ FAIL「手工件漏 add 族」**指错方向**（真因是 token 不是合法路径，不是没 add）。形态字段写明「C4-f 的输入是**路径 token 集合**而非人读段落」。
+> - **本批结论**：C 类真新增率 **3%（1/30）**。C 类的主要价值不是「再写判据」而是「**回填锚点**」——那 27 条与 A 类的「无锚点自述」同病，判据在、条目没写位置。
+> - **又一次「按标题写判据必返工」**：E-34 首版把 `datetime.datetime.now()` 判成隐式依赖。这是该模式第五次实证（前四：E-82 / SCRIPT_RE / goatcounter / 验证栏证据）。
+> - **改动分级**：1 条新判据 + 1 条坑表新增 + 去重报告；无判据强度削弱。
+> - **文件**：tests/unit/test_w1463_c_class_dedup.py、docs/agent/pitfalls-topics/cascade-changelog.md、docs/11-方案报告/治理与核查/w1463-C类去重与落地.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1463_cascade_files.txt
+
 ### W1462（2026-12-12）：形态字段回填：8 处锚点与降级写进坑表
 
 **本批要点**（W1462·W1458 任务 2 收尾）：

@@ -243,7 +243,12 @@ jobs:
         with:
           max_attempts: 3
           timeout_minutes: 10
-          command: pip-audit -r scripts/requirements-hashed.txt -f json -o pip-audit-report.json
+          # W1527：--ignore-vuln CVE-2026-137940（Pillow 13.0.0 ImageMath INT32_MIN/-1 崩溃）
+          #   ——上游无修复版（13.0.0 即最新·fix_versions 空）；本仓暴露面=自产截图读图（非
+          #   恶意构造 TIFF）·崩溃型无 RCE 面。移除条件：Pillow 发布含修复版本（≥13.0.1 或
+          #   advisory 撤销）即删此参数并复跑 pip-audit。复核到期：2027-01 每月 Dependency
+          #   Audit 红面盘点时检查。
+          command: pip-audit -r scripts/requirements-hashed.txt -f json -o pip-audit-report.json --ignore-vuln CVE-2026-137940
 
       - name: Upload pip-audit report
         if: always()
