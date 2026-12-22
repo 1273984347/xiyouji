@@ -1,0 +1,104 @@
+{
+ "totals": {
+  "info": 0,
+  "low": 0,
+  "moderate": 0,
+  "high": 13,
+  "critical": 0,
+  "total": 13
+ },
+ "details": [
+  {
+   "surface": "xiyouji-agent-web",
+   "package": "@tdesign-react/chat",
+   "severity": "high",
+   "range": ">=1.0.3-alpha.2",
+   "fix": "1.0.2"
+  },
+  {
+   "surface": "xiyouji-agent-web",
+   "package": "@tdesign/web-components-chat",
+   "severity": "high",
+   "range": "*",
+   "fix": "1.0.2"
+  },
+  {
+   "surface": "xiyouji-agent-web",
+   "package": "cherry-markdown",
+   "severity": "high",
+   "range": ">=0.9.3",
+   "fix": "1.0.2"
+  },
+  {
+   "surface": "xiyouji-agent-web",
+   "package": "domutils",
+   "severity": "high",
+   "range": "<=4.0.2",
+   "fix": "1.0.2"
+  },
+  {
+   "surface": "xiyouji-agent-web",
+   "package": "es-toolkit",
+   "severity": "high",
+   "range": ">=1.26.0 <1.53.1",
+   "fix": true
+  },
+  {
+   "surface": "xiyouji-agent-web",
+   "package": "htmlparser2",
+   "severity": "high",
+   "range": "3.4.0 - 10.1.0",
+   "fix": "1.0.2"
+  },
+  {
+   "surface": "xiyouji-desktop",
+   "package": "@electron/osx-sign",
+   "severity": "high",
+   "range": "*",
+   "fix": "26.0.9"
+  },
+  {
+   "surface": "xiyouji-desktop",
+   "package": "@electron/universal",
+   "severity": "high",
+   "range": ">=1.1.0",
+   "fix": "26.0.9"
+  },
+  {
+   "surface": "xiyouji-desktop",
+   "package": "app-builder-lib",
+   "severity": "high",
+   "range": "<=21.0.3 || >=23.0.0-alpha.0",
+   "fix": "26.0.9"
+  },
+  {
+   "surface": "xiyouji-desktop",
+   "package": "dmg-builder",
+   "severity": "high",
+   "range": "5.0.0 - 6.7.2 || >=26.0.10",
+   "fix": "26.0.9"
+  },
+  {
+   "surface": "xiyouji-desktop",
+   "package": "electron-builder",
+   "severity": "high",
+   "range": "19.25.0 || 20.24.0 - 21.0.3 || >=26.0.10",
+   "fix": "26.0.9"
+  },
+  {
+   "surface": "xiyouji-desktop",
+   "package": "electron-builder-squirrel-windows",
+   "severity": "high",
+   "range": "20.24.0 - 20.44.0 || >=26.0.10",
+   "fix": true
+  },
+  {
+   "surface": "xiyouji-desktop",
+   "package": "plist",
+   "severity": "high",
+   "range": "<5.0.1",
+   "fix": "26.0.9"
+  }
+ ],
+ "missing": []
+}
