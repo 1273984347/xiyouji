@@ -14,7 +14,7 @@
     "timeout": "门禁执行超时秒数（默认 300，浏览器全扫可调大）"
   },
   "_precondition": {
-    "worktree": "绝不在主工作树跑。**`git worktree add --detach ../xiyouji-mut HEAD`**（实测 20 秒/979MB）+ 跑一次 `gen_folder_docs --refresh` 并提交基线。需要浏览器/playwright 的门禁（chart_values / vermilion_solid）与依赖已提交历史的门禁（plan_template）在此环境不可验，勿硬配。",
+    "worktree": "绝不在主工作树跑。W1530 起由测试台自管：`mutation_lab.py --apply`（缺省建 3 个一次性 worktree 副本·队列并发·跑完即删）或 `--apply --worktree ../xiyouji-mut`（单副本调试轨）。手工建轨等价命令：`git worktree add --detach ../xiyouji-mut HEAD`（实测 6.9 秒）+ `--prepare` 建基线。同一副本内**不可并跑规格**（注入缺陷全树可见⇒负对照被串扰误判红），并发只能靠多副本；浏览器/playwright 门禁须带 `node_deps: true`（W1380 起自动拷依赖），历史依赖类门禁另注 `timeout`。",
     "slim_copy": "工作树 3.6G，全拷无必要：只拷文本件（.md/.py/.js/.json/.html/.css/.yml/.txt…）≈6344 文件/185MB、30 秒；命令见 docs/agent/gates.md「判据变异测试台」节",
     "runner": "`.js` 门禁用 node 启动（W1376 根修：原实现一律 python ⇒ Python 解析 JS 必报错，构成假阳性）"
   },

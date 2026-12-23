@@ -16,7 +16,8 @@
 ## 分层验证（L0–L6·移植 stock-scanner「L0–L10 分层·不可跳级」·W1479）
 
 > **原则**：门禁按「**快 → 慢、便宜 → 贵**」分层，**不可跳级**（上一层的漏检会被层间夹带放大）；
-> 门禁与 pytest **必须串行**（并行会互相污染工作树）。stock-scanner 为 L0–L10（11 层）；
+> 门禁与 pytest **必须串行**（两层并行会互相污染工作树；门禁**段内**并行自 W1530 起是允许的——
+> 委托段以「仓库面纯读」为前提，前提失效由并行前提哨判红，见 §4.2 末）。stock-scanner 为 L0–L10（11 层）；
 > 本仓合并为 **7 层（L0–L6）**——对应关系见末列。
 
 | 层 | 内容 | 命令入口 | 前置（须先过） | 对应 stock-scanner |
@@ -66,6 +67,8 @@
 > **pre-commit 钩子链（`.githooks/pre-commit`·W1397 根修后为唯一权威提交门禁）**：① gitleaks 敏感信息拦截（不可用则显式 WARN）→ ② `verify_delivery.py --scope auto`（下列 1–85 槽）→ **③ `check_no_brand_refs.py` 品牌字面量守卫（W1421 上提·fail-closed：退出码 1=有新增命中 / 2=判据未执行，两者皆拦）** → ④ 提交前三问提醒 → ⑤ 领先未推送提醒 → ⑥ 残留件计数。
 > **为什么 ③ 要上提（W1421 实证）**：该守卫此前**只在 CI `security.yml` 跑**，本地提交面不跑 ⇒ W1412 在 CHANGELOG/归档/台账/spec 写下宿主机品牌字面量时本地全绿，攒 18 笔后才在推送时判红。「判据存在但不在提交面」等于拦不住，与「把纪律变成提交前判据」的取向相悖。
 > **存量基线**：`scripts/output/_brand_refs_baseline.json`（10 条·禁改面历史文献：CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec）。判据仍是**零新增**——按「文件 + 归一化整行」指纹放行，换一句话写同一个词照样判红（基线不是文件白名单）。
+
+> **段间并行编排（W1530·T7 杠杆 ①）**：`main()` = 串行序章（11 个内联段·跨段共享量 `ctx.ver/wnum/max_w_html/doc_all` 只在这条链上流动）→ **并行主体**（全部 subprocess 委托段：普通段池 `--jobs`（缺省 2-4 按核数）+ 浏览器段池 `--browser-jobs`（缺省 2）双轨限流）→ 段缓冲按 `EXPECTED_SECTION_NAMES` 声明序回放。三条不变量：① **输出序 ≠ 执行序**——报告行序列与串行版逐行一致（`--jobs 1` 即串行基准轨，等价性对拍用它）；② **委托段必须是仓库面的纯读函数**——运行期 `git status` 指纹一旦变化即 FAIL（并行前提哨·同 E-331「链后写入盲区」族），段内 `git` 只读命令统一带 `GIT_OPTIONAL_LOCKS=0` 取消刷写索引；③ 段名由调用点显式传给 `ctx.run(section=...)`，不再取「最后登记的那一段」（并发下会串段计时与短路）。实测：`--scope full` 串行 139.0s → jobs=4 **64.2s**（jobs=6/8 反不再降）。新增/迁移门禁段只需继续往参数表加行——调度按脚本源码自动识别浏览器段，无手工名单。
 
 ### 内容与同步类（1-5）
 
@@ -258,20 +261,25 @@
 
 **工具**：`scripts/mutation_lab.py`（只读；`--apply` 只在副本里注入，主工作树一律拒绝）
 
-### 建副本（推荐：真 git worktree）
+### 建副本（W1530 起：测试台自管一次性副本）
 
 ```bash
-git worktree add --detach ../xiyouji-mut HEAD      # 实测 20 秒 / 979MB（完整检出 + 独立 git）
-cd ../xiyouji-mut
-git add -A && git commit -qm "baseline: refresh folder docs"
-cd ../xiyouji && py -3 scripts/mutation_lab.py --apply --worktree ../xiyouji-mut
+py -3 scripts/mutation_lab.py --apply --profile          # 缺省自建 3 个一次性副本并发跑（MUT_JOBS 覆盖）
+py -3 scripts/mutation_lab.py --apply --worktree ../xiyouji-mut   # 单副本调试轨（显式给路径）
 ```
+
+**为什么并发度落在 3 副本、且必须一副本一规格**（W1530 定界实测：串行 49.3s → jobs=3 35.7s，
+jobs=4/6 分别 36.6/34.9s 不再涨）：注入的缺陷对**全树可见**，同一副本内并跑会让 A 规格的缺陷把
+B 规格的门禁判红（负对照 `expect=PASS` 尤其被串扰误判成判据失灵）⇒ 只能复制隔离；而每副本约 1GB、
+克隆是纯 IO（副本开工耗时 7.6s→11.2s），规格合计随并发反胀（39.8s→62-67s）⇒ 收益在 3 触底。
+调度用共享队列（work-stealing）而非静态分桶：逐规格耗时跨两个数量级（0.06s-7.6s）。
+防假绿三面：`ran != 规格数` 判红（分片漏跑）· 副本异常记 SHARD_ERROR 且 rc≠0 · 每副本 finally 必删。
 
 **为什么不用「只拷文本件」的瘦拷贝**：瘦树 6345 文件 / 199MB / 27 秒更快，但 `目录文档 / 文档口径 / 脚本覆盖 / 降级声明` 等多类门禁的基线直接红（缺图片、缺 `scripts/output` 派生件），**只能覆盖约 10 个门禁**。完整 worktree 才能覆盖高频门禁——实测 20 条规格在 worktree 上 `ran=20 bad=0`。
 
 **两条硬前置**：
 1. 副本必须是**独立 git 仓库**（worktree 天然满足）。`check_pitfall_id_unique` 用 git 差分识别「新增条目」——无基线时重号只降级为 NOTE（W1376 实测：`新增条目 0 条`、rc=0；建基线后立刻 rc=1）。
-2. 有 playwright 依赖的门禁（`check_chart_values` / `check_vermilion_solid`）在副本里跑不了（无 `node_modules`）——它们不在此列，别硬配规格。
+2. 有 playwright 依赖的门禁（`check_chart_values` / `check_vermilion_solid`）在副本里需要规格带 `node_deps: true` 才跑得动（W1380 起自动拷 playwright 两包，见下「实操坑位」）——不带该字段的浏览器规格会在副本里崩溃并被误记「判红成功」。
 
 ### 规格现状（`scripts/output/mutation-specs.json`）
 

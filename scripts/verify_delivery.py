@@ -28,11 +28,18 @@ fail-closed 委派语义（W831·用户批准修 B1/B2·CLAUDE.md 第 10 条授�
 
 退出码：核心 FAIL 1；仅辅助 WARN 0。可直接挂到 .git/hooks/pre-commit（辅助 WARN 不再阻断提交）。
 
-结构（W728 重构：原 905 行单体 main() 拆为五层·行为与输出逐字节不变）：
+结构（W728 重构：原 905 行单体 main() 拆为五层·行为与输出逐字节不变；
+  W1530 段间并行：main() = 串行序章（11 内联段）→ 并行主体（委托段·普通/浏览器双池限流）
+  → 段缓冲按声明序回放 → 收尾，报告行序列与串行版逐行等价）：
   模块级常量 → scope 分级工具 → 版本解析工具 → _Reporter/_GateContext（上报与执行态）
+  → 并行编排工具（_Task/_run_body/_check_parallel_premise）
   → 门禁参数表（_SimpleGate×18 / _StrictGate×34·委托合计 52）→ 通用 runner×2 → 13 个段函数
   → 收尾三函数 → main() 编排（执行序 == EXPECTED_SECTION_NAMES 声明序·段自洽锁对账；
     段数以 len(EXPECTED_SECTION_NAMES) 运行时实读为准，本文不写死数字——S-1 前提订正）。
+
+并发旋钮（W1530）：`--jobs N` / `--browser-jobs N`（或 VERIFY_JOBS / VERIFY_BROWSER_JOBS），
+  `--jobs 1` 即完全串行基准轨（等价性对拍的左半边）；段名由调用点显式传给 ctx.run，
+  运行期仓库面一旦变化由「并行前提哨」判红（委托段必须是纯读函数这一前提的机器守卫）。
 """
 
 import json
@@ -40,8 +47,10 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from typing import NamedTuple
 
 from doc_areas import AREA_DIRS, count_content_md
@@ -468,24 +477,62 @@ class _Reporter:
 
     退出码语义由 _print_summary 消费：核心 FAIL>0 → exit 1；仅辅助 WARN → exit 0
     （W393 降级六文档同步：辅助文档缺失/滞后不阻断提交）。
+
+    W1530 段间并行：段内上报先进「本段缓冲」（线程局部），全部段执行完再按
+    EXPECTED_SECTION_NAMES 声明序回放——**并发只改执行序，不改报告序**，串行版逐行等价。
+    未绑定缓冲的调用（编排线程：scope 头行 / health 探活 / 段自洽锁 / 汇总）直接打印。
     """
 
     def __init__(self):
         self.fails = 0
         self.warns = 0
         self.timings = {}  # W1037：段级耗时（--profile 输出）
+        self._lock = threading.Lock()  # W1530：计数/timings 跨线程累加
+        self._tls = threading.local()  # W1530：当前线程的段缓冲（None=直印）
+        self._buffers = {}  # W1530：section → [(level, msg)]
+
+    def bind(self, section):
+        """并行段开工：本线程后续上报入该段缓冲（由 _invoke 成对调用 unbind）。"""
+        buf = self._buffers.setdefault(section, [])
+        self._tls.buf = buf
+        return buf
+
+    def unbind(self):
+        self._tls.buf = None
+
+    def _emit(self, level, msg):
+        buf = getattr(self._tls, "buf", None)
+        if buf is None:
+            print("%-4s  %s" % (level, msg))
+        else:
+            buf.append((level, msg))
+
+    def bump_timing(self, section, seconds):
+        """W1530：段计时累加（同段多次 subprocess 合一）——线程安全。"""
+        with self._lock:
+            self.timings[section] = self.timings.get(section, 0.0) + seconds
+
+    def flush(self, order):
+        """按声明序回放段缓冲（执行序与输出序解耦的收口·返回回放行数）。"""
+        n = 0
+        for name in list(order) + [k for k in self._buffers if k not in set(order)]:
+            for level, msg in self._buffers.pop(name, []):
+                print("%-4s  %s" % (level, msg))
+                n += 1
+        return n
 
     def fail(self, msg):
-        self.fails += 1
-        print("FAIL  " + msg)
+        with self._lock:
+            self.fails += 1
+        self._emit("FAIL", msg)
 
     def warn(self, msg):
-        self.warns += 1
-        print("WARN  " + msg)
+        with self._lock:
+            self.warns += 1
+        self._emit("WARN", msg)
 
-    @staticmethod
-    def ok(msg):
-        print("OK    " + msg)
+    def ok(self, msg):
+        self._emit("OK", msg)
 
 
 class _SkipResult:
@@ -508,6 +555,10 @@ class _GateContext:
     时序契约（W698 立·S-2/W1370 改造）：原实现以「构造末尾安装 subprocess.run 猴补丁」实现短路，
     现改为显式 `ctx.run()`——module 级 git 助手走 `_RAW_RUN`，因此不再存在「补丁装早了导致
     auto 档退化为 docs 子集」的时序陷阱。
+
+    W1530 段间并行：`ctx.run()` 的 `section` 改为**必填**——原「当前段」取自
+    `sections_ran[-1]` 是串行时代的隐式全局态，并发下会串段（短路判定与计时都可能记到
+    别的段上）。段名由调用点显式传入，登记与计时一律线程安全。
     """
 
     def __init__(self, reporter):
@@ -528,12 +579,20 @@ class _GateContext:
                 self.active_sections = _SCOPE_CORE | SCOPE_SITE_SECTIONS | SCOPE_DOCS_SECTIONS
             else:
                 self.active_sections = _SCOPE_CORE | SCOPE_DOCS_SECTIONS
+        self.jobs, self.browser_jobs = _parse_jobs(sys.argv)
         print(
-            "---- verify_delivery --scope %s（生效段 %d/%d）----"
-            % (self.scope, len(self.active_sections), len(EXPECTED_SECTION_NAMES))
+            "---- verify_delivery --scope %s（生效段 %d/%d·并发 jobs=%d/browser_jobs=%d）----"
+            % (
+                self.scope,
+                len(self.active_sections),
+                len(EXPECTED_SECTION_NAMES),
+                self.jobs,
+                self.browser_jobs,
+            )
         )
         self.sections_ran = []
-        # 跨段共享量（原 main() 局部变量·段间数据流经此传递）
+        self._reg_lock = threading.Lock()  # W1530：段登记跨线程
+        # 跨段共享量（原 main() 局部变量·段间数据流经此传递——W1530 并行主体不含其中任何一环）
         self.ver = None  # 现役版本 X.Y.Z|None（期望版本段解析·六文档/页脚/旁文档段消费）
         self.wnum = None  # 现役 W###（同上）
         self.max_w_html = 0  # dukou-engine.html 全文最高 W###（范围漂移段消费）
@@ -542,24 +601,239 @@ class _GateContext:
 
     def section(self, name):
         """登记段名（段自洽锁 + scope 短路的「当前段」判定均消费此列表）。"""
-        self.sections_ran.append(name)
+        with self._reg_lock:
+            self.sections_ran.append(name)
 
-    def run(self, cmd, *args, **kwargs):
-        """门禁段执行子进程的唯一入口（S-2）：等价于原猴补丁效果，但调用点显式可见。"""
-        return self._scoped_run(cmd, *args, **kwargs)
+    def run(self, cmd, *args, section, **kwargs):
+        """门禁段执行子进程的唯一入口（S-2）：等价于原猴补丁效果，但调用点显式可见。
 
-    def _scoped_run(self, cmd, *args, **kwargs):
+        W1530：`section` 必填——短路判定与段计时的归属段不再依赖「最后登记的那一段」。
+        """
+        return self._scoped_run(cmd, *args, section=section, **kwargs)
+
+    def _scoped_run(self, cmd, *args, section, **kwargs):
         """subprocess 层统一短路（W698）：当前段不在生效集 → 打印跳过 + 伪造成功结果。"""
-        cur = self.sections_ran[-1] if self.sections_ran else ""
+        cur = section
         if self.scope != "full" and cur not in self.active_sections:
             self.rep.ok("跳过 [%s]（--scope %s 未覆盖）" % (cur, self.scope))
             return _SkipResult(cur, self.scope)
         # W1037：段级计时（同一段内多次 subprocess 累加）——供 --profile 出耗时排行
         _t0 = time.perf_counter()
+        if "env" not in kwargs:
+            # W1530：并行段共用同一环境面——GIT_OPTIONAL_LOCKS=0 让门禁内的只读 git 命令
+            # （status/diff/ls-files）不去刷写 .git/index，消除并发 index.lock 竞态（E-331 同族）。
+            kwargs["env"] = _GATE_ENV
         try:
             return self._real_run(cmd, *args, **kwargs)
         finally:
-            self.rep.timings[cur] = self.rep.timings.get(cur, 0.0) + (time.perf_counter() - _t0)
+            self.rep.bump_timing(cur, time.perf_counter() - _t0)
+
+
+# ---------------------------------------------------------------------------
+# 段间并行编排（W1530·T7 杠杆 ①）
+# ---------------------------------------------------------------------------
+# 立项依据（W1526/W1530 实测）：--scope full 串行墙钟 139.0-151.3s（随机器负载方差·W1528
+# 复盘已锚「计时方差按分项看」），其中前三段（可视化数据 28.4 / a11y对比 24.7 /
+# 明暗两态截图差异 19.8）占 48%，其余 80+ 段各 0.1-8.7s——串行＝纯排队。
+# 并行前提（普查结论·取数件 archive/scripts/batches/w15xx/_w1530_slow_step_probe.py）：
+#   ① 委托段除注册行 `writes=` 声明者外全是「仓库面的纯读函数」：全量跑前后逐文件
+#      (size, mtime) 比对 + 运行期 status 指纹比对实测——第 75 段产截图在 gitignore 目录内，
+#      第 49 段（朱砂）会重写随批入库的增量缓存（已在注册行声明·链内由 sync2 补收）；
+#   ② 委托段之间无 ctx 共享量——跨段数据流只存在于 11 个内联段（期望版本→页脚/六文档→范围漂移），
+#      故内联段保持串行序章，委托段整批进并行主体；
+#   ③ git 只读命令在并发下会抢 .git/index 的 optional lock ⇒ 子进程统一带
+#      GIT_OPTIONAL_LOCKS=0（不改变判定，只取消「顺手刷新索引」这一副作用）。
+# 前提失效的机器守卫 = _check_parallel_premise()：运行期仓库面一旦变化即刻 FAIL（含并行会话
+# 改动的场景，消息直说两种成因），使「段写盘」不会以并发假绿/假红的形态潜逃（E-331 同族）。
+
+_GATE_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0")
+# 浏览器段识别（playwright/chromium 启真浏览器·内存与并发都要单独限流）
+_BROWSER_SRC_RE = re.compile(r"playwright|chromium")
+_BROWSER_SRC_CACHE = {}
+# 并发默认值：普通段池 2-4（本机实测 jobs=1 139.0s / 4 64.2s / 6 66.9s / 8 65.3s——墙钟在 4 就
+# 触底，再加只涨内存），浏览器段池固定 2（Chromium 单实例数百 MB·本机可用内存仅 5GB 级）。
+_DEFAULT_JOBS = max(2, min(4, ((os.cpu_count() or 4) + 1) // 2))
+_DEFAULT_BROWSER_JOBS = 2
+
+
+def _env_int(name, default):
+    """环境变量取整数（缺失/非法回退默认值——环境面是优化项，不允许把门禁跑炸）。"""
+    try:
+        return int(os.environ.get(name, "").strip() or default)
+    except ValueError:
+        return default
+
+
+def _parse_jobs(argv):
+    """解析 --jobs/--browser-jobs（缺省取 VERIFY_JOBS/VERIFY_BROWSER_JOBS，再缺省取默认值）。
+
+    `--jobs 1` = 完全串行路径（并行版等价性对拍的基准轨·W1530 验收判据消费此档）。
+    """
+    jobs = _env_int("VERIFY_JOBS", _DEFAULT_JOBS)
+    bjobs = _env_int("VERIFY_BROWSER_JOBS", _DEFAULT_BROWSER_JOBS)
+    for i, a in enumerate(argv):
+        if a == "--jobs" and i + 1 < len(argv):
+            jobs = _env_int_default(argv[i + 1], jobs)
+        elif a.startswith("--jobs="):
+            jobs = _env_int_default(a.split("=", 1)[1], jobs)
+        elif a == "--browser-jobs" and i + 1 < len(argv):
+            bjobs = _env_int_default(argv[i + 1], bjobs)
+        elif a.startswith("--browser-jobs="):
+            bjobs = _env_int_default(a.split("=", 1)[1], bjobs)
+    return max(1, jobs), max(1, bjobs)
+
+
+def _env_int_default(raw, default):
+    try:
+        return int(str(raw).strip() or default)
+    except ValueError:
+        return default
+
+
+def _is_browser_gate(script):
+    """该委托脚本是否自启浏览器（读脚本源码判定·不维护手工名单——新增浏览器段自动归类）。"""
+    hit = _BROWSER_SRC_CACHE.get(script)
+    if hit is None:
+        try:
+            with open(os.path.join(_HERE, script), encoding="utf-8", errors="ignore") as fh:
+                hit = bool(_BROWSER_SRC_RE.search(fh.read()))
+        except OSError:
+            hit = False
+        _BROWSER_SRC_CACHE[script] = hit
+    return hit
+
+
+class _Task(NamedTuple):
+    """并行主体的一个段任务：段名 + 执行闭包 + 是否浏览器段 + 该段声明的写盘面。"""
+
+    section: str
+    fn: object
+    browser: bool = False
+    writes: tuple = ()
+
+
+def _invoke(ctx, task, sem=None):
+    """执行一个段任务：绑定本线程缓冲 → （限流）执行 → 异常 fail-closed 记红 → 解绑。
+
+    串行版里段函数抛异常会直接崩掉整个 verify（非零退出·不假绿）；并行版里线程异常若无人
+    接手就会被 future 静默吞掉 ⇒ 必须就地捕获并记 FAIL，语义对齐 _run_strict_gate 的 crash 即拦。
+    """
+    ctx.rep.bind(task.section)
+    try:
+        if sem is not None:
+            sem.acquire()
+        try:
+            task.fn()
+        finally:
+            if sem is not None:
+                sem.release()
+    except Exception as e:
+        ctx.rep.fail("段 %s 执行异常（W1530 并行编排·判据未产出即红·fail-closed）: %r" % (task.section, e))
+    finally:
+        ctx.rep.unbind()
+
+
+def _drain(ctx, tasks, workers):
+    """一组段任务按 workers 并发跑完（workers<=1 退化为顺序执行·与串行基准轨同形）。"""
+    if not tasks:
+        return
+    if workers <= 1:
+        for t in tasks:
+            _invoke(ctx, t)
+        return
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        list(ex.map(lambda t: _invoke(ctx, t), tasks))
+
+
+def _run_body(ctx, tasks):
+    """并行主体调度：普通段池 + 浏览器段池双轨并发（两池各自限流，互不占坑）。
+
+    提交顺序保持 EXPECTED_SECTION_NAMES 声明序，输出顺序由 _Reporter.flush 回放保证——
+    调度只影响何时跑，不影响报告里谁先谁后（串行/并行逐行等价的根基）。
+    """
+    browser = [t for t in tasks if t.browser]
+    plain = [t for t in tasks if not t.browser]
+    if ctx.jobs <= 1 and ctx.browser_jobs <= 1:
+        _drain(ctx, tasks, 1)  # 串行基准轨：严格按声明序
+        return
+    if not browser:
+        _drain(ctx, plain, ctx.jobs)
+        return
+    th = threading.Thread(target=_drain, args=(ctx, plain, ctx.jobs), name="verify-plain")
+    th.start()
+    _drain(ctx, browser, ctx.browser_jobs)
+    th.join()
+
+
+def _repo_state_sig():
+    """并行前提指纹：`git status --porcelain` 原文（任何写盘/删除都会改变它）。"""
+    try:
+        r = _RAW_RUN(["git", "status", "--porcelain"], capture_output=True, text=True,
+                     encoding="utf-8", errors="replace", timeout=120, env=_GATE_ENV, cwd=ROOT)
+    except Exception as e:
+        return None, "git status 执行异常（前提哨不可执行·fail-closed）: %r" % e
+    if r.returncode != 0:
+        return None, "git status 退出码 %d（前提哨不可执行·fail-closed）" % r.returncode
+    return r.stdout, ""
+
+
+def _premise_lines(sig):
+    """`git status --porcelain` 文本 → 整行集合（含状态前缀，「M ␣」↔「␣M」翻转也算变化）。"""
+    return {ln for ln in (sig or "").splitlines() if ln.strip()}
+
+
+def _premise_paths(lines):
+    """状态行集合 → 路径集合（rename 取新名侧）。"""
+    out = set()
+    for ln in lines:
+        p = ln[3:].strip().replace("\\", "/")
+        if " -> " in p:
+            p = p.split(" -> ", 1)[1]
+        if p:
+            out.add(p.strip('"'))
+    return out
+
+
+def _undeclared(changed_paths, declared):
+    """变化路径中未被注册行 `writes=` 声明的部分（目录声明以 / 结尾匹配其下全部）。"""
+    undeclared = []
+    for p in sorted(changed_paths):
+        if not any(p == d or (d.endswith("/") and p.startswith(d)) for d in declared):
+            undeclared.append(p)
+    return undeclared
+
+
+def _check_parallel_premise(ctx, sig_before, profile, declared=()):
+    """W1530 机器守卫：门禁运行期间除注册行声明过的写盘面外，仓库面必须零变化。
+
+    红时两种成因都要查：① 某段在写盘却没声明（改脚本、或给它补 `writes=` 并说明理由）；
+    ② 并行会话在同一工作树改动（等其收尾后复跑）。E-331「重刷产物在链内逃逸」同族防线——
+    声明面就是「谁有副作用」的唯一清单，不做全局放行。
+    """
+    if sig_before is None:
+        ctx.rep.fail("并行前提哨起点指纹不可得（前一次 git status 失败·本轮判定不作数）")
+        return
+    sig_after, err = _repo_state_sig()
+    if err:
+        ctx.rep.fail("并行前提哨无法执行：%s" % err)
+        return
+    before, after = _premise_lines(sig_before), _premise_lines(sig_after)
+    if before == after:
+        if profile:
+            ctx.rep.ok("并行前提：门禁运行期仓库面零变化（%d 段·声明写盘面 %d 处·jobs=%d）"
+                       % (len(ctx.sections_ran), len(declared), ctx.jobs))
+        return
+    undeclared = _undeclared(_premise_paths(after ^ before), declared)
+    if not undeclared:
+        if profile:
+            ctx.rep.ok("并行前提：运行期仅注册行声明过的写盘面变化（%d 件·jobs=%d）"
+                       % (len(_premise_paths(after ^ before)), ctx.jobs))
+        return
+    ctx.rep.fail(
+        "门禁运行期仓库面发生未声明变化（并行编排的纯读前提失效·%d 件）：%s"
+        "——成因①该段在写盘却没登记 writes（补声明并说明理由，或让它移出并行主体）"
+        "②并行会话同树改动（收尾后复跑）" % (len(undeclared), ", ".join(undeclared[:8]))
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -597,6 +871,7 @@ class _SimpleGate(NamedTuple):
     missing_warn: str = ""
     fail_suffix: str = ""
     severity: str = "fail"
+    writes: tuple = ()  # W1530：该段在门禁模式下确会写的路径（目录以 / 结尾）——并行前提哨白名单
 
 
 class _StrictGate(NamedTuple):
@@ -621,6 +896,7 @@ class _StrictGate(NamedTuple):
     runner: str = (
         "py"  # W751：py=sys.executable（默认·既有 15 段行为不变）/ node=node（第 43 槽 check_chart_values.js）
     )
+    writes: tuple = ()  # W1530：门禁模式下确会写的路径（目录以 / 结尾）——并行前提哨据此放行
 
 
 # a11y对比（第 20 段·bespoke）之前的 7 个简单委托段（执行序=EXPECTED_SECTION_NAMES 声明序）
@@ -1022,6 +1298,9 @@ _STRICT_GATES = [
         runner="node",
         args=("--gate",),
         timeout=1800,
+        # W1530 普查实证：--gate 模式在页面 sha 变化时会重写增量缓存/报告（随批入库件）。
+        # 声明而非豁免——并行前提哨只放行这两条路径，其它段写盘照样判红（同 E-331 族防线）。
+        writes=("scripts/output/_vermilion_solid_cache.json", "scripts/output/_vermilion_solid_report.json"),
         marker="---- 第 49 门禁 朱砂实底：",
         crash_msg="朱砂实底槽执行异常（第 49 槽·crash 即拦）: %s",
         fail_msg="朱砂实底限额违规（有页面非豁免实底 >3 处·收敛或补登记豁免后重跑）",
@@ -1397,6 +1676,9 @@ _STRICT_GATES = [
         script="check_screenshot_theme_delta.py",
         args=(),
         timeout=600,
+        # W1530 普查实证：本段产 4 页×2 态截图与探针脚本，全在 gitignore 目录内（对
+        # 仓库面指纹不可见），登记在此是让「谁在写盘」在注册面一眼可查。
+        writes=("scripts/output/theme-delta-shots/",),
         marker="---- 明暗两态截图差异判据：",
         crash_msg="明暗两态截图差异槽执行异常（第 75 槽·crash 即拦）: %s",
         fail_msg="明暗两态截图未真不同（暗色态可能未生效或暗色图复制亮色图·E-245·本批新增第 75 槽）",
@@ -1603,7 +1885,7 @@ def _run_simple_gate(ctx, gate):
     exe = "node" if gate.runner == "node" else sys.executable
     cmd = [exe, os.path.join(_HERE, gate.script)] + list(gate.args)
     try:
-        r = ctx.run(cmd, capture_output=True, text=True, timeout=gate.timeout)
+        r = ctx.run(cmd, capture_output=True, text=True, timeout=gate.timeout, section=gate.section)
     except FileNotFoundError as e:
         if gate.missing_warn:
             ctx.rep.warn(gate.missing_warn)  # W424 M2 登记式降级（node 运行期缺失·受控）
@@ -1656,6 +1938,7 @@ def _run_strict_gate(ctx, gate):
             capture_output=True,
             text=True,
             timeout=gate.timeout,
+            section=gate.section,
         )
     except Exception as e:
         ctx.rep.fail(gate.crash_msg % e)
@@ -1899,6 +2182,7 @@ def _gate_docs_links(ctx):
             capture_output=True,
             text=True,
             timeout=300,
+            section="docs链接",
         )
         if r.returncode == 0:
             ctx.rep.ok("docs 全量链接校验通过（lint_links 0 broken）")
@@ -2026,6 +2310,7 @@ def _gate_a11y(ctx):
             capture_output=True,
             text=True,
             timeout=300,
+            section="a11y对比",
         )
     except Exception as e:
         ctx.rep.fail("a11y 对比度门禁执行异常（判据不可执行·fail-closed·W831）: %s" % e)
@@ -2114,7 +2399,7 @@ def _check_section_lock(ctx):
         )
 
 
-def _print_summary(rep, profile=False):
+def _print_summary(rep, profile=False, parallel=None):
     """汇总与退出码：核心 FAIL>0 → 1；仅辅助 WARN → 0。"""
     if profile and getattr(rep, "timings", None):
         tot = sum(rep.timings.values())
@@ -2129,6 +2414,12 @@ def _print_summary(rep, profile=False):
                 "  %-16s %7.2fs  %5.1f%%  （其余 %d 段）"
                 % ("…其余", rest, rest / tot * 100 if tot else 0, len(rows) - 12)
             )
+        if parallel:
+            # W1530：段合计＝串行排队总时长，并行主体墙钟才是实际等待时间——比值即杠杆 ① 收益
+            print(
+                "  并行主体墙钟 %.1fs（jobs=%d/browser_jobs=%d·段合计 %.1fs）"
+                % (parallel["body_wall"], parallel["jobs"], parallel["browser_jobs"], tot)
+            )
     print("\n==== 交付校验汇总 ====")
     if rep.fails == 0:
         print("核心全部通过 ✅" + ("（%d 项辅助 WARN，不阻断）" % rep.warns if rep.warns else ""))
@@ -2137,45 +2428,81 @@ def _print_summary(rep, profile=False):
     return 1
 
 
+_INLINE_GATES = (
+    _gate_expected_version,
+    _gate_dukou_footer,
+    _gate_six_docs,
+    _gate_scope_drift,
+    _gate_a4_count,
+    _gate_a1_a6_count,
+    _gate_academic_citations,
+    _gate_a1_navigation,
+    _gate_docs_links,
+    _gate_sitemap,
+    _gate_embedded_fallback,
+)  # W1530：串行序章名单 == EXPECTED_SECTION_NAMES 前 11 项（跨段共享量只在此链上流动）
+
+
+def _body_tasks(ctx):
+    """并行主体任务表（W1530）：委托段全量，顺序 == EXPECTED_SECTION_NAMES 声明序。
+
+    a11y对比 是 bespoke 委托段（夹在两批简单段中间·第 20 段），与表段同走线程调度。
+    `writes` 随注册行带入——前提哨据此区分「已声明的增量缓存」与「意外写盘」。
+    """
+    tasks = [
+        _Task(g.section, lambda g=g: _run_simple_gate(ctx, g), _is_browser_gate(g.script), g.writes)
+        for g in _SIMPLE_GATES_PRE_A11Y
+    ]
+    tasks.append(_Task("a11y对比", lambda: _gate_a11y(ctx), _is_browser_gate("a11y_audit.py")))
+    tasks += [
+        _Task(g.section, lambda g=g: _run_simple_gate(ctx, g), _is_browser_gate(g.script), g.writes)
+        for g in _SIMPLE_GATES_POST_A11Y
+    ]
+    tasks += [
+        _Task(g.section, lambda g=g: _run_strict_gate(ctx, g), _is_browser_gate(g.script), g.writes)
+        for g in _STRICT_GATES
+    ]
+    return tasks
+
+
 def main():
+    """交付门禁编排（W728 表驱动 → W1530 段间并行）。
+
+    三段式：串行序章（11 内联段·唯一有跨段数据流的一层）→ 并行主体（全部委托段）
+    → 段缓冲按声明序回放 + 收尾。**执行序与输出序解耦**：报告行序列与串行版逐行一致，
+    `--jobs 1` 为等价性对拍的基准轨（W1530 验收判据）。
+    新增/调整门禁段只改对应参数表项或段函数，main() 编排面保持稳定。
+    """
     _assert_registry_consistent()  # W781 R-1：注册表一致性启动期防线
-    if _parse_scope(sys.argv) == 'full' and '--no-replay' not in sys.argv and '--profile' not in sys.argv:
+    profile = "--profile" in sys.argv
+    if _parse_scope(sys.argv) == 'full' and '--no-replay' not in sys.argv and not profile:
         _replay = _replay_full_run()
         if _replay is not None:
             print('[replay] 内容状态 hash 命中（同状态上次全量绿）——回放汇总·跳过重跑（--no-replay 强制全跑）')
             print(_replay)
             return 0
-    """交付门禁编排（W728 重构：905 行单体 → 表驱动编排）。
-
-    执行序 = 65 个段名在 EXPECTED_SECTION_NAMES 中的声明序（段自洽锁对账·不得重排）；
-    新增/调整门禁段只改对应参数表项或段函数，main() 编排面保持稳定。
-    """
     rep = _Reporter()
     ctx = _GateContext(rep)
-    # —— 内联逻辑段（11）——
-    _gate_expected_version(ctx)
-    _gate_dukou_footer(ctx)
-    _gate_six_docs(ctx)
-    _gate_scope_drift(ctx)
-    _gate_a4_count(ctx)
-    _gate_a1_a6_count(ctx)
-    _gate_academic_citations(ctx)
-    _gate_a1_navigation(ctx)
-    _gate_docs_links(ctx)
-    _gate_sitemap(ctx)
-    _gate_embedded_fallback(ctx)
-    # —— subprocess 委托段（33：a11y对比 夹在简单段中间·第 20 段）——
-    for gate in _SIMPLE_GATES_PRE_A11Y:
-        _run_simple_gate(ctx, gate)
-    _gate_a11y(ctx)
-    for gate in _SIMPLE_GATES_POST_A11Y:
-        _run_simple_gate(ctx, gate)
-    for gate in _STRICT_GATES:
-        _run_strict_gate(ctx, gate)
-    # —— 收尾 ----
+    sig_before, _sig_err = _repo_state_sig()
+    # —— 串行序章：内联逻辑段（11）——
+    for fn in _INLINE_GATES:
+        fn(ctx)
+    # —— 并行主体：subprocess 委托段（浏览器段单独限流）——
+    _t_body = time.perf_counter()
+    body = _body_tasks(ctx)
+    declared = {w for t in body for w in t.writes}
+    _run_body(ctx, body)
+    body_wall = time.perf_counter() - _t_body
+    # —— 收尾（顺序即旧版：段输出 → 前提哨 → health → 段自洽锁 → 汇总）——
+    rep.flush(EXPECTED_SECTION_NAMES)
+    _check_parallel_premise(ctx, sig_before, profile, declared)
     _probe_health(rep)
     _check_section_lock(ctx)
-    _rc = _print_summary(rep, profile=("--profile" in sys.argv))
+    _rc = _print_summary(
+        rep,
+        profile=profile,
+        parallel={"body_wall": body_wall, "jobs": ctx.jobs, "browser_jobs": ctx.browser_jobs},
+    )
     if _parse_scope(sys.argv) == 'full' and _rc == 0 and '--no-replay' not in sys.argv:
         _record_replay(rep.fails, rep.warns, '核心全部通过 ✅' + ('（%d 项辅助 WARN，不阻断）' % rep.warns if rep.warns else ''))
     return _rc

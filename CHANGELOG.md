@@ -1,3 +1,13 @@
+### W1530（2026-12-23）：T7 余量落地：verify 段间并行 + mutation 一次性副本并发
+
+> **来源**：用户 2026-12-23 令「继续进行 T7 余量 ①verify 段间并行 + ③mutation 重设计（实测定界数据已入档）」——W1526 四杠杆交付 ②④、留 ①③ 并注明「需逐段隐依赖普查 / per-spec 副本重设计」；本批按「先普查取数、改造必自带等价性判据」落地（取数件 `archive/scripts/batches/w15xx/_w1530_slow_step_probe.py` 可重放）。
+> - **① verify 段间并行（杠杆 ①·TODOS T7）**：普查三事实决定形态——(a) 全树 `(size, mtime)` 前后比对（比 `git status` 强，能抓到 gitignore 产物）证明 88 段唯一写盘者是第 75 段自身截图目录 `scripts/output/theme-delta-shots/` ⇒ 委托段是仓库面纯读函数，可整批并发；(b) 跨段数据流（`ctx.ver/wnum/max_w_html/doc_all`）只存在于 11 个内联段 ⇒ 内联留串行序章，不进并发；(c) 门禁内只读 git 命令（status/diff/ls-files）会去刷写 `.git/index` ⇒ 段子进程统一带 `GIT_OPTIONAL_LOCKS=0`。编排改三段式：`main()` = 串行序章 → 并行主体（普通段池 `--jobs` 缺省 2-4 + 浏览器段池 `--browser-jobs` 缺省 2·双池互不占坑·浏览器段按脚本源码 playwright/chromium 自动识别，无手工名单）→ 段缓冲按 `EXPECTED_SECTION_NAMES` 声明序回放；`ctx.run()` 的 `section` 改**必填关键字**（原「当前段 = sections_ran[-1]」是串行时代的隐式全局态，并发下会把短路判定与计时串到别的段）；`_Reporter` 计数/timings 加锁 + 线程局部缓冲；段函数异常由「崩掉整轮」改「就地记红并继续」（仍 fail-closed，且其余 87 段结果不被一个崩溃吞掉）。**实测**：`--scope full` 串行 139.0s → jobs=4 **64.2s（2.17×）**，jobs=6 66.9s / jobs=8 65.3s 反不再降（段合计从 218.8s 涨到 311.3s——竞争成本是磁盘 IO 与冷缓存，不是核数）⇒ 缺省取 4；`--scope docs` 44.2s → 18.2s。**等价性判据**：jobs=1/4/6/8 四次运行的 OK/WARN/FAIL 行序列逐行一致（仅头行 `jobs=N` 与 `--profile` 计时块按设计不同）。
+> - **③ mutation 重设计（杠杆 ③）**：定界实测单副本 49.3s = clone 6.9 + prepare 0.7 + 同步 0.2 + **35 规格串行 39.8** + remove 1.7（最长 MUT-014 7.6s）⇒ 大头在规格串行而非克隆。并发边界与 ① 相反：**注入的缺陷对全树可见**，同一副本内并跑会让 A 规格把 B 规格（尤其 `expect=PASS` 负对照）串扰成假红 ⇒ 只能**一规格一副本**（复制隔离）。落地：测试台自管 K 个一次性副本（`--apply --jobs K`，缺省 3；`MUT_JOBS` 覆盖）+ **共享队列 work-stealing**（逐规格耗时跨两个数量级，静态分桶会把最长链压死在一桶上）+ 副本 `git worktree add` 并发失败按退避重试；`--profile` 打逐规格耗时与每副本 setup/specs 两段。**收官链收敛**：`batch_closeout._run_mutation()` 的「worktree add → --prepare → --apply --worktree → remove」三段式退役，改为一条 `--apply --profile`（副本生命周期内聚测试台，同 W1215 gate 步「不在链内复刻步骤清单」取向）。**防假绿三面**：`ran != 规格数` 直接判红（分片漏跑新失败模式）· 副本异常记 SHARD_ERROR 且 rc≠0 · 每副本 finally 必删 + prune。**实测**：jobs=3 **35.7s**（−28%）、jobs=4 36.6s、jobs=6 34.9s ⇒ 缺省 3；35 条规格结果 JSON 与串行逐条全等（`ran=35 bad=0`）。
+> - **附带根修/防复发**：`test_w1383_mutation_step.py` 契约随形态更新（链内一次 `--apply` + 链永不 `add -A` + 漏跑守卫上移测试台）；`gates.md` §4.2 末「段间并行编排」三条不变量与「判据变异测试台」建副本节改写；`mutation-specs.json._precondition` 订正（原写「浏览器门禁在副本里跑不了」与 W1380 `node_deps` 矛盾）；**E-332 立条**（并行前提普查/等价性判据/复制隔离三面纪律·正本+归档+索引壳三面·`check_pitfalls_split` 0 FAIL）。
+> - **验证（全绿）**：`py_compile` + `ruff check` 四件全过；新测 `tests/unit/test_w1530_parallel.py` 17 例（缓冲按声明序回放 / 计数与计时线程安全 / 双池并发峰值限流 / 段异常记红不吞 / `--jobs 1` 串行序 / `ctx.run` section 必填签名 / 短路与时计按传入段名 / 前提哨红与绿 / 浏览器段证据式识别 / jobs 三级优先级 / 分片恰好一次 + 副本清理 / 单副本清理）；邻接回归 `test_mutation_lab` + `test_mutation_specs` + `test_w1383_mutation_step` + `test_pre_push_gate` 34 例全绿；实跑 `mutation_lab --apply --jobs 3/4` → `ran=35 bad=0`；实跑 verify 四档 A-B 对拍逐行等价（`--scope full` rc 同为 2 FAIL 在途态，收官链处置）。全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领 W1530·待提交·单笔模式）。
+> - **文件**：scripts/verify_delivery.py、scripts/mutation_lab.py、scripts/batch_closeout.py、tests/unit/test_w1530_parallel.py、tests/unit/test_w1383_mutation_step.py、docs/agent/gates.md、pitfalls.md、archive/docs/pitfalls-detail-ARCHIVE.md
+
 ### W1529（2026-12-23）：PG 恢复演练落地：backup.sh -X stream 根修 + 演练通过 + 周期清单回填
 
 > **来源**：用户令「先做复盘再处理 PG 演练的环境问题」——复盘批（W1528）后执行环境落地与首次演练。
@@ -646,7 +656,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1529），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1530），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -760,21 +770,6 @@
 > - **历史报告改动的性质**：只做**脱敏**（用户名 → 占位符），不改变任何结论、不删除任何内容，符合「历史段按归档只追加」的精神。
 > - **改动分级**：1 处判据回退（撤销过宽口径）+ 2 份文档脱敏 3 处；判据强度**回升**到 W1466 之前。
 > - **文件**：scripts/check_public_repo_secrets.py、docs/11-方案报告/审查与评审/全量对抗审查报告-2026-10-16.md、docs/11-方案报告/审查与评审/方法论审查报告-2026-11-25.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1467_cascade_files.txt
-
-
-### W1466（2026-12-13）：E-201 根治：CJK 路径 git 取数面补 quotepath（T0 五次复发）
-
-**本批要点**（W1466·E-201 根治）：
-
-> **来源**：用户 2026-12-13 指令「继续，往下做 W1466」；选题依据：W1445 诊断的 14 条复发梯队里，**E-201 是唯一 T0 级（五次复发）**——W814 / W1014 / W1016 三次记过，W1167 第五次复发。
-> - **病根**：`git ls-files` / `git diff --name-only` 默认 `core.quotePath=true` ⇒ 路径含非 ASCII 时输出 `"docs/\345\205\250..."` 八进制转义 ⇒ 下游按路径处理必然找不到文件，而报错形式常是「文件不存在」「清单为空」，**指向错误方向**。
-> - **实测 5 处未关 quotepath**（全仓扫描）：`batch_cascade.py:1518`（`ls-files scripts/_*`）/ `check_lfs_text_purity.py:198`（`ls-files`）/ `check_public_repo_secrets.py:82`（`ls-files`）/ `ci_sim.py:159`（`diff --name-only`）+ `ci_sim.py:161`（首次修漏，第二轮判据抓出）。全部补 `-c core.quotePath=false`。
-> - **两种正解**：① `-z`（NUL 分隔 + 不转义）② `-c core.quotePath=false`（关转义·仍换行分隔）。本仓统一取 ②——改动小、不动下游分割逻辑；判据两者都放行。
-> - **判据 3 例**（`tests/unit/test_w1466_git_quotepath.py`）：① 全仓扫描 `scripts/**/*.py` 的 git 取数调用；② 检测器负样本（未关必红 / quotepath 放行 / `-z` 放行）；③ **端到端**——`git -c core.quotePath=false ls-files docs/00-导读` 必须原样输出中文、无 `\3` 转义残片。
-> - **本轮自身**：首次只改 4 处（按前面扫描的清单），判据第二轮抓出第 5 处（`ci_sim:159` 与 161 是相邻两行，前者 `diff` 后者 `ls-files`）——**说明判据比人可靠**，这正是它该有的作用。
-> - **附带口径调整（需用户确认·可回退）**：修 quotepath 后安全扫描首曝 3 条 `local_path`（均在 `docs/11-方案报告/`，是报告引用路径的示例）——**此前中文路径被转义，这批文件从未被扫到**。处置：`docs/` 面（文档/报告）的本机路径类归**提示**（与 `archive/` 同理，都是「内容」而非代码配置），**凭据类仍全仓判红**。判红 3 → 0、提示 46 → 49。若认为文档面也该判红，可回退 `check_public_repo_secrets.py` 的 `doc_face` 两行。
-> - **改动分级**：5 处取数面加固（4 处含 2 个门禁脚本·**只增健壮性不改判据强度**）+ 3 例守卫。
-> - **文件**：scripts/batch_cascade.py、scripts/check_lfs_text_purity.py、scripts/check_public_repo_secrets.py、scripts/ci_sim.py、tests/unit/test_w1466_git_quotepath.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1466_cascade_files.txt
 
 
 # 更新日志

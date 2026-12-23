@@ -8,6 +8,10 @@
   --coverage           列出全部门禁脚本，标记哪些已有变异规格（默认模式）
   --plan               对指定脚本做启发式扫描，打印可注入点（阈值/返回/断言），只读
   --apply --worktree X 在给定工作树副本里执行规格（必须显式给 --worktree，绝不在主工作树执行）
+  --apply [--jobs K]   W1530 杠杆 ③：不给 --worktree 时自建 K 个**一次性副本**并发跑（缺省 K=2-3
+                       按核数·MUT_JOBS 覆盖），规格从共享队列取、跑完即删副本。一规格一副本是
+                       硬约束：注入的缺陷对全树可见，同副本内并跑会互相串红（负对照尤其）。
+                       `--profile` 另打逐规格耗时（定界数据·不改判定）。
 
 规格字段 `node_deps`（W1380）：为 true 时把主库 `scripts/node_modules` 下的 playwright 两包拷进副本（gitignore 导致 worktree 不含它们，缺依赖会让门禁崩溃被误记判红）。\n\n规格字段 `timeout`（W1380）：门禁执行超时秒数（默认 300，浏览器全扫门禁可调大）。\n\n规格字段 `stage`（W1378）：为 true 时把注入后的文件 `git add` 进副本索引，用于验证读索引的判据（第 51 槽「提交范围」）；收尾 `git reset` 还原索引态。\n\n规格字段 `expect_marker`（W1376）：期望判红时必须由门禁自己打出的字样。缺它则「脚本崩了」
 也会被当成「抓到缺陷」——`.js` 用错解释器就是典型（Python 解析 JS 必报错 ⇒ 假阳性）。
@@ -21,16 +25,36 @@ import argparse
 import glob
 import json
 import os
+import queue
 import re
 import shutil
 import subprocess
 import sys
+import threading
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from utils.gate_common import find_repo_root  # noqa: E402
 
 ROOT = find_repo_root(os.path.dirname(os.path.abspath(__file__)))
 SPEC = os.path.join(ROOT, "scripts", "output", "mutation-specs.json")
+
+
+def _default_jobs():
+    """一次性副本并发度（W1530 杠杆 ③）：缺省 3 副本（下限 2·上限 3）。
+
+    定界实测（35 规格·本机 20 核）：串行 49.4s；K=2 39.3s / K=3 35.7s / K=4 36.6s / K=6 34.9s
+    ——K≥3 就触底，因为副本开工耗时从 7.6s 涨到 11.2s（克隆是纯 IO），且每副本的文件面
+    各自冷启缓存，规格合计随 K 反胀（39.8s → 62-67s）。再增副本只多占 1GB 磁盘不多省时，
+    故上限取 3。`MUT_JOBS` 环境变量可覆盖（低配 CI 降到 2、验证面手动拉高）。
+    """
+    try:
+        env = int(os.environ.get("MUT_JOBS", "").strip() or 0)
+        if env > 0:
+            return env
+    except ValueError:
+        pass
+    return max(2, min(3, (os.cpu_count() or 4) // 4))
 
 
 def load_specs(path=None):
@@ -297,21 +321,31 @@ def _mirror_files(paths, wt, wt_real):
     return synced
 
 
-def _mirror_git_index(wt):
+def _mirror_git_index(wt, attempts=3):
     """副本工作树 → 副本 index（`git add -A`·W1524 根修替代 W1520 的 index 文件镜像）。
 
     W1520 的 index 文件镜像在「主树级联写了 CHANGELOG 但未暂存」时失效——副本索引被
     设成主树暂存态（CHANGELOG = 旧批 blob），归属判定落旧批 ⇒ MUT-023 green 控误红。
     根修 = 弃 index 镜像，改 `git add -A` 于副本内：副本索引 = 副本工作树 = 主树镜像内容，
     三态（index/worktree/HEAD 差异）自然同构。写的是副本自己的 index，不碰主树。
+
+    W1530 分片并发实测出现过一次 rc=128（多副本共写共享 `.git/objects` 管理面的瞬态竞争）：
+    退避重试 + **把 stderr 打全**（原先只报 rc 导致根因不可查·E-199 取证口径）。三次仍失败
+    才降级为 WARN——后续规格若因此判红，由 `ran/bad` 汇总兜住（不静默放行）。
     """
-    r = subprocess.run(["git", "add", "-A"], cwd=wt,
-                       capture_output=True, text=True, encoding="utf-8", check=False)
-    if r.returncode != 0:
-        print("[apply] WARN 副本 git add -A 失败（rc=%d）——索引口径门禁可能误红" % r.returncode)
-        return False
-    print("[apply] 副本索引重建（git add -A·索引 = 镜像后工作树·W1524 根修）")
-    return True
+    last = ""
+    for i in range(attempts):
+        r = subprocess.run(["git", "add", "-A"], cwd=wt, capture_output=True,
+                           text=True, encoding="utf-8", errors="ignore", check=False)
+        if r.returncode == 0:
+            print("[apply] 副本索引重建（git add -A·索引 = 镜像后工作树·W1524 根修）")
+            return True
+        last = ((r.stdout or "") + (r.stderr or "")).strip()[-200:]
+        if i < attempts - 1:
+            time.sleep(1.5 * (i + 1))
+    print("[apply] WARN 副本 git add -A 失败（rc=128 类·重试 %d 次）：%s ——索引口径门禁可能误红"
+          % (attempts, last))
+    return False
 
 
 def _worktree_top_segment_w(wt):
@@ -507,8 +541,12 @@ def _restore_backups(wt, backups, staged):
         print("restored %d file(s)" % len(backups))
 
 
-def _apply_one_spec(wt, wt_real, s, results):
-    """注入单规格全部变异 → 按需 stage → 跑门禁（原 cmd_apply 每规格段·W1385 拆出·行为不变）。"""
+def _apply_one_spec(wt, wt_real, s, results, timings=None):
+    """注入单规格全部变异 → 按需 stage → 跑门禁（原 cmd_apply 每规格段·W1385 拆出·行为不变）。
+
+    W1530：`timings` 为 dict 时记本规格墙钟秒（--profile 定界面·不改判定语义）。
+    """
+    _t0 = time.perf_counter()
     gate = os.path.join(wt, s["script"])
     if not os.path.isfile(gate):
         results.append({"id": s["id"], "status": "gate_missing", "gate": s["script"]})
@@ -535,9 +573,188 @@ def _apply_one_spec(wt, wt_real, s, results):
             _run_gate_once(wt, gate, s, results)
     finally:
         _restore_backups(wt, backups, staged)
+    if timings is not None:
+        timings[s["id"]] = round(time.perf_counter() - _t0, 2)
 
 
-def cmd_apply(wt, only, spec_path):
+def cmd_apply_sharded(jobs, spec_path, profile=False, only=""):
+    """W1530 杠杆 ③：K 个**一次性副本**并发跑完整规格集（共享队列·跑完即删）。
+
+    为什么必须一规格一副本（而不是在一个副本里并发）：注入的缺陷对**全树可见**，
+    同副本内并跑会让 A 规格的缺陷把 B 规格的门禁判红——负对照（expect=PASS）尤其
+    会被这种串扰误判成「判据失灵」。副本之间对象库共享、索引/工作树各自独立，
+    所以并发成本只有克隆（实测 6.9s/副本）与磁盘（约 1GB/副本）。
+
+    调度用共享队列（work-stealing）而非静态分桶：逐规格耗时跨两个数量级
+    （实测 0.06s-7.6s），静态分桶会把最长链压在某一桶上，队列让空闲副本立刻取下一条。
+
+    fail-closed 三面：① 副本建不起来/基线失败 ⇒ 该副本记 shard_error 且整链 rc≠0；
+    ② 汇总 `ran != 规格数` ⇒ 分片漏跑判红（_report 的防假绿守卫）；
+    ③ finally 必删副本并 prune——失败路径也不留 GB 级垃圾。
+    """
+    specs = [x for x in load_specs(spec_path) if not only or x["id"] == only]
+    if not specs:
+        print("FAIL 无规格可跑（mutation-specs.json 为空或 --only 未命中）")
+        return 1
+    k = max(1, min(int(jobs or 1), len(specs)))
+    if k == 1:
+        return _single_fallback(_copy_path(0), specs, profile)
+    q = queue.Queue()
+    for s in specs:
+        q.put(s)
+    results, timings, errors, locks = [], {}, [], threading.Lock()
+    phases = {}
+    paths = [_copy_path(i) for i in range(k)]
+    threads = [
+        threading.Thread(target=_shard_loop,
+                         args=(i, paths[i], q, specs, results, timings, errors, locks, phases),
+                         name="mut-s%d" % i)
+        for i in range(k)
+    ]
+    t0 = time.perf_counter()
+    for th in threads:
+        th.start()
+    for th in threads:
+        th.join()
+    wall = time.perf_counter() - t0
+    with locks:
+        results = list(results)
+        timings = dict(timings)
+        errors = list(errors)
+    print("[apply] 分片并发 jobs=%d 墙钟=%.1fs（副本一次性·队列取满即止）" % (k, wall))
+    if phases:
+        # 每副本两段：_setup = clone+基线+同步，_specs = 规格执行——分片收益饱和时根因在此
+        print("[apply] 副本耗时 " + "  ".join("%s=%.1fs" % (key, phases[key]) for key in sorted(phases)))
+    for e in errors:
+        print("SHARD_ERROR %s" % e)
+    _prune_worktrees()
+    rc = _report(results, timings, profile, len(specs))
+    return 1 if errors else rc
+
+
+def _single_fallback(wt, specs, profile):
+    """jobs=1 的单副本路径：仍由测试台自建自删（与分片模式共用守卫与汇总口径）。"""
+    err = _shard_prepare(wt)
+    if err:
+        print("SHARD_ERROR %s" % err)
+        return 1
+    try:
+        _sync_copy_to_main(wt, os.path.realpath(wt), specs)
+        results, timings = _apply_specs(wt, os.path.realpath(wt), specs)
+        return _report(results, timings, profile, len(specs))
+    finally:
+        _remove_copy(wt)
+        _prune_worktrees()
+
+
+def _copy_path(i):
+    """副本目录：与仓库根同级的 `xiyouji-mut-s<i>`（在仓外·绝不落在主工作树内）。"""
+    return os.path.abspath(os.path.join(ROOT, os.pardir, "xiyouji-mut-s%d" % i))
+
+
+def _create_copy(wt, attempts=3):
+    """建一次性副本（`git worktree add --detach <wt> HEAD`）。
+
+    并发 add 会抢 `.git/worktrees` 管理面 ⇒ 失败按 2s 退避重试（不是绕过，是把
+    「同时建 K 个副本」这一并发前提做实）。已存在的目录一律拒绝复用（防污染）。
+    """
+    if os.path.exists(wt):
+        return "副本路径已存在，拒绝复用（防污染）：%s" % wt
+    last = ""
+    for i in range(attempts):
+        r = subprocess.run(["git", "worktree", "add", "--detach", wt, "HEAD"], cwd=ROOT,
+                           capture_output=True, text=True, encoding="utf-8", errors="ignore",
+                           timeout=1800)
+        if r.returncode == 0:
+            return ""
+        last = ((r.stdout or "") + (r.stderr or "")).strip()[-200:]
+        if not os.path.isdir(wt):  # add 失败可能留下半成品目录·重试前必须清干净
+            continue
+        rc2 = subprocess.run(["git", "worktree", "remove", "--force", wt], cwd=ROOT,
+                             capture_output=True, text=True, encoding="utf-8", errors="ignore",
+                             timeout=900)
+        if rc2.returncode != 0 and os.path.exists(wt):
+            return "副本半成品无法清理：%s :: %s" % (wt, last)
+        time.sleep(2.0 * (i + 1))
+    return "建副本失败（重试 %d 次）：%s" % (attempts, last)
+
+
+def _prune_worktrees():
+    """回收 worktree 管理面（一次性·只在**所有副本删完后**调用）。
+
+    W1530 根修：prune 会扫改 `.git/worktrees` 全局管理面，原先挂在每个副本的删除收尾里，
+    与另两个仍存活的副本的 `git add -A` 并发 ⇒ 实测 rc=128 瞬态失败。收敂到编排尾部单次执行。
+    """
+    subprocess.run(["git", "worktree", "prune"], cwd=ROOT, capture_output=True,
+                   text=True, encoding="utf-8", errors="ignore", timeout=300)
+
+
+def _remove_copy(wt):
+    """删副本（幂等·失败只报不抛，由调用方计入 SHARD_ERROR 可见面·不在此 prune）。"""
+    if not os.path.exists(wt):
+        return ""
+    r = subprocess.run(["git", "worktree", "remove", "--force", wt], cwd=ROOT,
+                       capture_output=True, text=True, encoding="utf-8", errors="ignore",
+                       timeout=900)
+    if r.returncode != 0:
+        return "副本清理失败（需手动 git worktree remove --force %s）：%s" % (wt, ((r.stdout or "") + (r.stderr or "")).strip()[-200:])
+    return ""
+
+
+def _shard_prepare(wt):
+    """建副本 + 副本基线（返回错误文本·空串=成功）。"""
+    err = _create_copy(wt)
+    if err:
+        return err
+    if cmd_prepare(wt) != 0:
+        return "副本基线失败：%s" % wt
+    return ""
+
+
+def _shard_loop(idx, wt, q, specs, results, timings, errors, locks, phases=None):
+    """一个副本的一生：建副本 → 同步主树现势 → 从队列取规格串行跑 → 取空即删副本。
+
+    队列空即结束（不是 barrier）：K 个副本可能因克隆快慢错开开工，晚开工的副本
+    自然取到更少规格——覆盖完整性由汇总处 `ran == len(specs)` 兜底判红。
+    `phases` 记本副本的「开工耗时（clone+基线+同步）/ 规格耗时」——分片收益饱和时，
+    这两列就是根因所在（W1530 实测：K 越大开工越慢，墙钟在 ~35s 触底）。
+    """
+    t_setup = time.perf_counter()
+    err = _shard_prepare(wt)
+    if err:
+        with locks:
+            errors.append("s%d %s" % (idx, err))
+        return
+    local, local_t = [], {}
+    t_sync = time.perf_counter()
+    t_specs = t_sync
+    try:
+        wt_real = os.path.realpath(wt)
+        _sync_copy_to_main(wt, wt_real, specs)
+        t_specs = time.perf_counter()
+        while True:
+            try:
+                s = q.get_nowait()
+            except queue.Empty:
+                break
+            _apply_one_spec(wt, wt_real, s, local, local_t)
+    except Exception as exc:  # 单副本异常不得拖垮其余副本（但要记红）
+        with locks:
+            errors.append("s%d 执行异常：%r" % (idx, exc))
+    finally:
+        with locks:
+            results.extend(local)
+            timings.update(local_t)
+            if phases is not None:
+                phases["s%d_setup" % idx] = round(t_sync - t_setup, 2)
+                phases["s%d_specs" % idx] = round(time.perf_counter() - t_specs, 2)
+        rm = _remove_copy(wt)
+        if rm:
+            with locks:
+                errors.append("s%d %s" % (idx, rm))
+
+
+def cmd_apply(wt, only, spec_path, profile=False):
     """在**非主工作树**里注入变异 → 跑门禁 → 无论成败都还原原文件。
 
     安全约束（A 组 #1 修复）：
@@ -549,33 +766,85 @@ def cmd_apply(wt, only, spec_path):
     门禁执行（_run_gate_once）/ 单规格编排与还原（_apply_one_spec + _restore_backups）
     ——本函数自 W1372 落地即超结构档上限（E-323「先提交再跑判据」致新增 .py 从未过
     guardrails· latent），本批加同步块后被重新扫描当场暴露，借拆分归位。
+
+    W1530 `--profile`：只加计时与汇总打印（定界数据入档），判定语义与退出码不变。
     """
-    if not wt or not os.path.isdir(wt):
-        print("REFUSED 必须显式给 --worktree 且目录存在；本工具绝不在主工作树注入缺陷")
-        return 2
-    wt_real, root_real = os.path.realpath(wt), os.path.realpath(ROOT)
-    if wt_real == root_real or _inside(root_real, wt_real):
-        print("REFUSED --worktree 指向主工作树或其祖先：%s" % wt_real)
-        print("  本工具会就地改写受检文件，主树一律不允许；请用 git worktree add 建副本，或复制到 .workbuddy/tmp/ 下。")  # brand-ban 历史留痕（W1386 豁免登记）
+    err = _refuse_bad_worktree(wt)
+    if err:
+        print(err)
         return 2
 
     specs = [x for x in load_specs(spec_path) if not only or x["id"] == only]
+    wt_real = os.path.realpath(wt)
+    _sync_copy_to_main(wt, wt_real, specs)
+    results, timings = _apply_specs(wt, wt_real, specs)
+    return _report(results, timings, profile, len(specs))
+
+
+def _refuse_bad_worktree(wt):
+    """单副本安全守卫（返回 None=放行）：绝不在主工作树或其祖先里注入缺陷。"""
+    if not wt or not os.path.isdir(wt):
+        return "REFUSED 必须显式给 --worktree 且目录存在；本工具绝不在主工作树注入缺陷"
+    wt_real, root_real = os.path.realpath(wt), os.path.realpath(ROOT)
+    if wt_real == root_real or _inside(root_real, wt_real):
+        return (
+            "REFUSED --worktree 指向主工作树或其祖先：%s\n"
+            "  本工具会就地改写受检文件，主树一律不允许；请用 git worktree add 建副本，"
+            "或让 --apply --jobs N 自建一次性副本。" % wt_real
+        )  # brand-ban 历史留痕（W1386 豁免登记）
+    return None
+
+
+def _sync_copy_to_main(wt, wt_real, specs):
+    """把主树现势同步进副本（锚点纪元对齐 + 全差异镜像 + 副本索引/登记面重建）。"""
     synced = _sync_targets_from_main(wt, wt_real, specs)
     synced += _sync_changes_from_main(wt, wt_real)
     if synced:
         print("[apply] 目标面对齐主树现势 %d 件（锚点纪元对齐·W1385）" % len(synced))
 
-    results = []
-    for s in specs:
-        _apply_one_spec(wt, wt_real, s, results)
 
+def _apply_specs(wt, wt_real, specs):
+    """在本副本内**串行**跑完整规格清单（同副本内绝不并发——注入面是全树可见的）。"""
+    results, timings = [], {}
+    for s in specs:
+        _apply_one_spec(wt, wt_real, s, results, timings)
+    return results, timings
+
+
+def _report(results, timings, profile, expected):
+    """统一汇总打印 + 退出码（单副本与分片模式共用同一判据口径）。
+
+    W1383：ran=0 也算失败——规格全被跳过（gate_missing/target_missing）时 bad=0，
+    空跑不能冒充「全部通过」（防假绿，与 expect_marker 同族纪律）。
+    W1530：`expected` 为应跑规格数，实跑不足即「分片漏跑」——同一守卫覆盖并行新失败模式。
+    """
     for x in results:
         print(json.dumps(x, ensure_ascii=False))
     bad = [x for x in results if x.get("status") != "ok"]
-    print("ran=%d bad=%d" % (len(results), len(bad)))
-    # W1383：ran=0 也算失败——规格全被跳过（gate_missing/target_missing）时 bad=0，
-    # 空跑不能冒充「全部通过」（防假绿，与 expect_marker 同族纪律）。
+    ran = len(results)
+    print("ran=%d bad=%d" % (ran, len(bad)))
+    if profile:
+        print(_profile_block(timings))
+    if ran != expected:
+        print("FAIL 应跑 %d 条规格、实跑 %d 条（漏跑=%s·防分片假绿）"
+              % (expected, ran, ",".join(sorted({"MUT-%03d" % (i + 1) for i in range(expected)}
+                                                - {x.get("id") for x in results}))[:200]))
+        return 1
     return 0 if results and not bad else 1
+
+
+def _profile_block(timings):
+    """W1530 定界打印：逐规格耗时降序（供 T7 ③ 重设计与后续回归取数）。"""
+    lines = ["==== mutation 定界（--profile）===="]
+    if timings:
+        rows = sorted(timings.items(), key=lambda kv: -kv[1])
+        lines.append("  规格数=%d 合计=%.2fs 最长=%s %.2fs"
+                     % (len(timings), sum(timings.values()), rows[0][0], rows[0][1]))
+        for sid, sec in rows:
+            lines.append("    %-10s %7.2fs" % (sid, sec))
+    else:
+        lines.append("  （未开 --profile 或无规格计时）")
+    return "\n".join(lines)
 
 
 def main() -> int:
@@ -587,12 +856,18 @@ def main() -> int:
     ap.add_argument("--prepare", default="", help="准备副本基线（内部用·收官链调用）")
     ap.add_argument("--worktree", default="")
     ap.add_argument("--only", default="")
+    ap.add_argument("--jobs", type=int, default=_default_jobs(),
+                    help="--apply 未给 --worktree 时自建的一次性副本数（W1530 杠杆 ③·缺省按核数 2-4）")
+    ap.add_argument("--profile", action="store_true",
+                    help="--apply 附加定界计时（逐规格秒数·W1530·不影响判定）")
     ap.add_argument("--spec", default=SPEC, help="变异规格文件（缺省 .workbuddy/pending/mutations.json）")  # brand-ban 历史留痕（W1386 豁免登记）
     args = ap.parse_args()
     if args.prepare:
         return cmd_prepare(args.prepare)
     if args.apply:
-        return cmd_apply(args.worktree, args.only, args.spec)
+        if args.worktree:
+            return cmd_apply(args.worktree, args.only, args.spec, profile=args.profile)
+        return cmd_apply_sharded(args.jobs, args.spec, profile=args.profile, only=args.only)
     if args.plan:
         if not args.script:
             print("FAIL --plan 需要 --script")

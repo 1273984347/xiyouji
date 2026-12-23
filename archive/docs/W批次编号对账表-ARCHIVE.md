@@ -1506,3 +1506,5 @@
 | W1468 | 中文路径盲区补齐 + E-201 闭环（扫描覆盖率判据） | d9e326cd895c1fbc7c0caa7ef94b261ef90abd5d | W1468 | **已收官**（git 反填） | 本会话（W1468） | tests/unit/test_w1468_scan_coverage.py | 本会话（W1468） | docs/agent/pitfalls-topics/flow-collab.md · tests/unit/test_w1468_scan_coverage.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 - 2026-12-23（修剪迁入 1 行·W1469-W1469·号序切分）
 | W1469 | 取证枚举四陷阱判据化（①③④可判·②无机器判据） | b9f8c55f58f15f199e7760d269968a7e785319ad | W1469 | **已收官**（git 反填） | 本会话（W1469） | tests/unit/test_w1469_forensics_traps.py | 本会话（W1469） | docs/agent/pitfalls-topics/flow-collab.md · tests/unit/test_w1469_forensics_traps.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+- 2026-12-23（修剪迁入 1 行·W1470-W1470·号序切分）
+| W1470 | 坑表锚点抽查（38 条清单）+ 四陷阱处理说明 | 082468ef719828e2055f1823514345f117a7aba5 | W1470 | **已收官**（git 反填） | 本会话（W1470） | docs/11-方案报告/治理与核查/w1470-坑表锚点抽查清单.md | 本会话（W1470） | docs/11-方案报告/治理与核查/w1470-坑表锚点抽查清单.md · docs/11-方案报告/治理与核查/w1469-四陷阱处理说明.md · docs/11-方案报告/README.md · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |

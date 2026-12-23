@@ -3820,7 +3820,9 @@
    "tests": [
     "tests/unit/test_mutation_lab.py",
     "tests/unit/test_mutation_specs.py",
-    "tests/unit/test_w1392_dep_security.py"
+    "tests/unit/test_w1383_mutation_step.py",
+    "tests/unit/test_w1392_dep_security.py",
+    "tests/unit/test_w1530_parallel.py"
    ],
    "weak_refs": [
     "batch_closeout.py"
@@ -4643,7 +4645,8 @@
     "tests/unit/test_verify_registry.py",
     "tests/unit/test_verify_scope_fallback.py",
     "tests/unit/test_w1410_chart_workers.py",
-    "tests/unit/test_w1454_process_guards.py"
+    "tests/unit/test_w1454_process_guards.py",
+    "tests/unit/test_w1530_parallel.py"
    ],
    "weak_refs": [
     "agent_start.py",

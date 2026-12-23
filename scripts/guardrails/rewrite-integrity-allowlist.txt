@@ -34,3 +34,5 @@ scripts/check_governance_docs.py  resume_visibility_issues  # W1521 治理精简
 tests/unit/test_w1142_volume_remedies.py  TestArchiveKeepFloor.test_full_migration_blocked  # W1521 治理精简第二批（file-index 腾窗面退役）
 tests/unit/test_w1142_volume_remedies.py  TestArchiveKeepFloor.test_small_migration_passes  # W1521 治理精简第二批（file-index 腾窗面退役）
 scripts/check_doc_sync.py  agents_gate_list_max  # W1522 治理精简第三批（W1279 重锚后无调用方的死函数）
+tests/unit/test_w1383_mutation_step.py  test_mutation_step_calls_prepare_then_apply  # W1530 T7③：mutation 副本生命周期内聚测试台（链内一次 --apply），契约由 test_mutation_step_delegates_copies_to_lab 承接
+tests/unit/test_w1383_mutation_step.py  test_mutation_step_refuses_existing_worktree  # W1530 T7③：拒复用副本守卫随生命周期移入测试台，由 test_lab_refuses_reusing_existing_copy 承接

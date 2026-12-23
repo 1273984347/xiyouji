@@ -31,6 +31,20 @@
 
 > **2026-12-20（W1335 迁出 135 段·W1001-W1151 至 CHANGELOG-ARCHIVE-tier2-W1001-W1151.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1466（2026-12-13）：E-201 根治：CJK 路径 git 取数面补 quotepath（T0 五次复发）
+
+**本批要点**（W1466·E-201 根治）：
+
+> **来源**：用户 2026-12-13 指令「继续，往下做 W1466」；选题依据：W1445 诊断的 14 条复发梯队里，**E-201 是唯一 T0 级（五次复发）**——W814 / W1014 / W1016 三次记过，W1167 第五次复发。
+> - **病根**：`git ls-files` / `git diff --name-only` 默认 `core.quotePath=true` ⇒ 路径含非 ASCII 时输出 `"docs/\345\205\250..."` 八进制转义 ⇒ 下游按路径处理必然找不到文件，而报错形式常是「文件不存在」「清单为空」，**指向错误方向**。
+> - **实测 5 处未关 quotepath**（全仓扫描）：`batch_cascade.py:1518`（`ls-files scripts/_*`）/ `check_lfs_text_purity.py:198`（`ls-files`）/ `check_public_repo_secrets.py:82`（`ls-files`）/ `ci_sim.py:159`（`diff --name-only`）+ `ci_sim.py:161`（首次修漏，第二轮判据抓出）。全部补 `-c core.quotePath=false`。
+> - **两种正解**：① `-z`（NUL 分隔 + 不转义）② `-c core.quotePath=false`（关转义·仍换行分隔）。本仓统一取 ②——改动小、不动下游分割逻辑；判据两者都放行。
+> - **判据 3 例**（`tests/unit/test_w1466_git_quotepath.py`）：① 全仓扫描 `scripts/**/*.py` 的 git 取数调用；② 检测器负样本（未关必红 / quotepath 放行 / `-z` 放行）；③ **端到端**——`git -c core.quotePath=false ls-files docs/00-导读` 必须原样输出中文、无 `\3` 转义残片。
+> - **本轮自身**：首次只改 4 处（按前面扫描的清单），判据第二轮抓出第 5 处（`ci_sim:159` 与 161 是相邻两行，前者 `diff` 后者 `ls-files`）——**说明判据比人可靠**，这正是它该有的作用。
+> - **附带口径调整（需用户确认·可回退）**：修 quotepath 后安全扫描首曝 3 条 `local_path`（均在 `docs/11-方案报告/`，是报告引用路径的示例）——**此前中文路径被转义，这批文件从未被扫到**。处置：`docs/` 面（文档/报告）的本机路径类归**提示**（与 `archive/` 同理，都是「内容」而非代码配置），**凭据类仍全仓判红**。判红 3 → 0、提示 46 → 49。若认为文档面也该判红，可回退 `check_public_repo_secrets.py` 的 `doc_face` 两行。
+> - **改动分级**：5 处取数面加固（4 处含 2 个门禁脚本·**只增健壮性不改判据强度**）+ 3 例守卫。
+> - **文件**：scripts/batch_cascade.py、scripts/check_lfs_text_purity.py、scripts/check_public_repo_secrets.py、scripts/ci_sim.py、tests/unit/test_w1466_git_quotepath.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1466_cascade_files.txt
+
 ### W1465（2026-12-13）：spec 文件行 token 实存校验（前移到 cascade precheck）
 
 **本批要点**（W1465·W1462/W1464 二犯根治）：

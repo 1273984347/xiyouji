@@ -53,7 +53,7 @@ STEPS = [
     ('entrymap',   '入口索引重生（gen_entry_map **须在 versions/index 之后**：文档提及面已定稿；产物本步自 add + --check 自校验·W1375）'),
     ('docnums',    '文案数字 ↔ 证据件对表闸（清单驱动·读最终产物·W1116）'),
     ('regsurface', '登记面一致性闸（六项·W1116）'),
-    ('mutation',   '判据变异规格自证（自建临时 worktree → mutation_lab --apply 全量 → 解析 ran/bad → finally 清理副本·W1383；不写主树文件·--skip-gate 时也跑）'),
+    ('mutation',   '判据变异规格自证（mutation_lab --apply --profile：测试台自建 K 个一次性副本并发跑全量·队列取满即止·W1530；不写主树文件·--skip-gate 时也跑）'),
     ('csp',        'generate_csp（**csp/cspcheck 仍为末两步**：前面步骤会改内联脚本）'),
     ('cspcheck',   'generate_csp --check（零漂移校验）'),
     ('sync',       '链后补位（chain_sync：级联清单补登记 + 已登记产物补暂存 + 越界脏件 fail-closed·W1404 接链；**须在 gate 之前**：verify 的 C4-f 判「已登记但未暂存」）'),
@@ -112,54 +112,31 @@ def _run_cascade(spec_path, batch, dry=False):
 
 
 def _run_mutation():
-    """mutation 步（W1383）：把判据变异测试台接进收官链，让 38 条规格每批真正跑一遍。
+    """mutation 步（W1383 接入 · W1530 副本生命周期内聚测试台）：一条 `--apply` 跑完全部规格。
 
     为什么需要：规格只写进 JSON 不会自己执行——此前靠人记得手跑 `mutation_lab --apply --worktree`，
-    与「把纪律变成机器判据」的项目惯例相悖。本步让收官链自动建副本、跑全量、清副本。
+    与「把纪律变成机器判据」的项目惯例相悖。本步让收官链自动跑全量、解析 ran/bad、清副本。
 
-    为什么自建副本：测试台 refuse 主工作树（`cmd_apply` 的 realpath 守卫），且要独立 git
-    基线（`check_pitfall_id_unique` 用 git 差分识别新增条目）。副本基于 HEAD（本批未提交的
-    门禁脚本改动不在副本里）——规格测的是既有判据，本批不改门禁脚本，故口径正确。
+    W1530（T7 杠杆 ③）：副本的「建 / 基线 / 同步 / 清理」全部内聚到测试台的
+    `--apply --jobs K`（K 个一次性副本 + 共享队列，串行 49.3s → 并发实测见 CHANGELOG）。
+    链内原 `git worktree add` + `--prepare` + `--apply --worktree` 三段式退役——
+    链只负责「lab 在不在 + rc 是不是 0」，不再复刻测试台的副本细节（同 W1215 gate 步同理）。
+    安全语义不降级：测试台仍拒主树、拒复用已存在副本、每副本 finally 必删、
+    `ran != 规格数` 直接判红（防分片漏跑的假绿）。
 
-    为什么排在这里：`order[-3:-1] == ['csp','cspcheck']` 是既有顺序锁（末两个改文件步）；
-    本步不写主树文件，插在 regsurface 之后不破坏该锁。
-
-    fail-closed：副本已存在 / 建副本失败 / 基线失败 / apply 非 0 ⇒ 中止整链。
-    ran=0 的防假绿守卫在测试台自身（rc=2），本步只看 rc——单测 fake_run 的 rc=0 可自然通过。
-    finally 必清副本——失败路径也不留 979MB 垃圾。
+    fail-closed：lab 缺失 / apply 非 0 ⇒ 中止整链。
     """
-    wt = os.path.abspath(os.path.join(ROOT, os.pardir, "xiyouji-mut-check"))
-    if os.path.exists(wt):
-        print("[mutation] 副本路径已存在，拒绝复用（防污染）：%s" % wt)
-        return False
     lab = os.path.join(ROOT, "scripts", "mutation_lab.py")
     if not os.path.isfile(lab):
         print("[mutation] scripts/mutation_lab.py 缺失 => 中止（fail-closed）")
         return False
-    try:
-        rc, out = run(["git", "worktree", "add", "--detach", wt, "HEAD"])
-        if rc != 0:
-            print("[mutation] 建副本失败：%s" % out.strip()[-300:])
-            return False
-        # 基线刷新与暂存内聚在测试台（收官链禁用全量 add 的源码锁不适用于独立副本）
-        rc, out = run([sys.executable, lab, "--prepare", wt])
-        if rc != 0:
-            print("[mutation] 副本基线失败：%s" % out.strip()[-300:])
-            return False
-        rc, out = run([sys.executable, lab, "--apply", "--worktree", wt])
-        sys.stdout.write(out)
-        if rc != 0:
-            print("[mutation] 变异规格未全过（rc=%d·fail-closed）" % rc)
-            return False
-        print("[mutation] PASS 变异规格全过（ran/bad 由测试台汇总）")
-        return True
-    finally:
-        if os.path.exists(wt):
-            rc2, out2 = run(["git", "worktree", "remove", "--force", wt])
-            if rc2 != 0:
-                print("[mutation] 副本清理失败（需手动 git worktree remove --force %s）：%s"
-                      % (wt, out2.strip()[-200:]))
-        run(["git", "worktree", "prune"])
+    rc, out = run([sys.executable, lab, "--apply", "--profile"])
+    sys.stdout.write(out)
+    if rc != 0:
+        print("[mutation] 变异规格未全过（rc=%d·fail-closed）" % rc)
+        return False
+    print("[mutation] PASS 变异规格全过（ran/bad 由测试台汇总）")
+    return True
 
 
 def parse_status_paths(text):
