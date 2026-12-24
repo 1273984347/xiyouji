@@ -5,7 +5,7 @@
 >
 > 数据源：`verify_delivery.py` 的 `Gate(script=…)` 注册 · `.github/workflows/*.yml` · `.githooks/*` · `Makefile` 目标 · `scripts/` 内其他脚本正文中的文件名引用 · `tests/` 单测引用 · `docs/` 与根级治理文档中的 `scripts/<name>`（排除 `archive/`、`CHANGELOG.md`、`scripts/output/`）。
 >
-> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **253** 个。
+> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **254** 个。
 
 ## 摘要
 
@@ -13,8 +13,8 @@
 |---|---:|---|
 | 挂门禁 | 76 | 由 verify_delivery.py 注册，跑交付门禁即执行；**改它必须先跑 `--scope docs`** |
 | CI 独立 | 27 | 由 .github/workflows 调用、未挂门禁，push 时在 CI 执行 |
-| 钩子 | 0 | 由 git 钩子调用、且未挂门禁 |
-| Makefile 目标 | 12 | 无门禁/CI/钩子入口，由 Makefile 目标触发（人工 `make <目标>`） |
+| 钩子 | 2 | 由 git 钩子调用、且未挂门禁 |
+| Makefile 目标 | 11 | 无门禁/CI/钩子入口，由 Makefile 目标触发（人工 `make <目标>`） |
 | 脚本互调 | 61 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
 | 单测覆盖 | 46 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
 | 文档指令 | 5 | 只在文档里出现，靠文档中的命令人工触发 |
@@ -141,11 +141,14 @@
 | `scripts/verify_delivery.py` | `ci.yml` |
 | `scripts/visual_regression_probe.py` | `ci.yml` |
 
-## 钩子（0）
+## 钩子（2）
 
-（空）钩子当前调用的脚本均已挂门禁，按优先级归入「挂门禁」：`scripts/check_no_brand_refs.py`、`scripts/ci_sim.py`、`scripts/verify_delivery.py`。
+| 脚本 | 入口来源 |
+|---|---|
+| `scripts/check_gate_fingerprint.py` | `hook:pre-push` |
+| `scripts/pre_push_gate.py` | `hook:pre-push` |
 
-## Makefile 目标（12）
+## Makefile 目标（11）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -159,7 +162,6 @@
 | `scripts/ledger_close_check.py` | make `ledger` |
 | `scripts/ledger_mutation_test.py` | make `ledger` |
 | `scripts/lint_links.py` | make `links` |
-| `scripts/pre_push_gate.py` | make `gate` |
 | `scripts/release.py` | make `release` |
 
 ## 脚本互调（61）

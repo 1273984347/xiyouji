@@ -665,6 +665,31 @@ def _step_hash_unfilled(ledger, committed, self_num):
               "⇒ 下一批收官链 backfill 步自动反填（W1523 起不物理回填·人工核验用 ledger_backfill.py --from-git）")
 
 
+def _step_push_debt():
+    """3.56) 推送欠账可见化（W1531·前提审计 R5/B2）：ahead>0 → WARN（不拒绝）。
+
+    病根（W1530 实证）：「当前在途 = 无」与 ahead 2 未推送并存——在途锚语义只含
+    「开工中批次」，推送欠账无开工面对账位；E-310「收官第 7 步与推送同批」此前只有
+    pre-commit ⑤ 提醒位（提交时刻 vs 开工时刻）。本检补开工面可见化：并行会话
+    收官未推是合法中间态 ⇒ WARN 不入 problems（不拒绝·不打断认领流程）。
+    """
+    r = run([git_bin(), "rev-list", "--count", "@{u}..HEAD"])
+    if r.returncode != 0:
+        print("NOTE  推送欠账：不可判（无上游或 git 异常）")
+        return
+    n = int(r.stdout.strip() or "0")
+    if n <= 0:
+        print("OK    推送欠账：ahead=0")
+        return
+    oldest = ""
+    r2 = run([git_bin(), "log", "@{u}..HEAD", "--reverse", "--format=%s"])
+    if r2.returncode == 0 and r2.stdout.strip():
+        first = r2.stdout.strip().split("\n")[0]
+        m = re.search(r"[Ww](\d{4})", first)
+        oldest = "·最老笔 W%s" % m.group(1) if m else "·最老笔「%s」" % first[:24]
+    print("WARN  推送欠账：ahead=%d%s——E-310 收官与推送同批·下批首推优先清偿" % (n, oldest))
+
+
 def _step_cascade_lock():
     """3.6) 级联运行锁状态（W991·①层重启）：只提示不拦截。W1158 自 main 拆出。"""
     try:
@@ -1025,6 +1050,9 @@ def main():
 
     # 3.55) 台账 hash 列空缺告警（W1289）——告警不拒绝·不改退出码·不参与 touches 交集拒绝
     _step_hash_unfilled(ledger, _committed, self_num)
+
+    # 3.56) 推送欠账可见化（W1531·前提审计 R5/B2）——WARN 不拒绝·不改退出码
+    _step_push_debt()
 
     # 3.6) 级联运行锁状态（W991·①层重启）
     _step_cascade_lock()

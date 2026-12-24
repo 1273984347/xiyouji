@@ -53,7 +53,7 @@ python scripts/verify_delivery.py --scope docs                 # 文档改动快
 python scripts/verify_delivery.py --scope full                 # 全量门禁（同树二次跑命中回放缓存）
 python scripts/agent_validate.py --gate doc-sync --json        # 单门禁结构化验证（phase-2：doc-sync / a11y·默认不写盘·聚合器非门禁）
 python scripts/batch_closeout.py --spec scripts/output/_w####_spec.json   # 收官链单入口
-python scripts/pre_push_gate.py                                # 推送判据（guardrails→verify→pytest→ci_sim）
+python scripts/pre_push_gate.py                                # 推送判据（regen→guardrails→jscheck→verify→pytest→ci_sim 六步·CI 侧 pages-smoke/dependency-scan/code-quality/agent-web-build 不在本地链·W1531 订正）
 git config core.hooksPath .githooks                            # 克隆后一次性·启用仓内 pre-commit + pre-push 双闸门（W1397·E-312 根修）
 python scripts/safe_commit.py -m "..." --expect-spec scripts/output/_w####_spec.json  # 提交（防代提）
 python scripts/generate_csp.py                                 # 改内联脚本后必跑（铁律 3）

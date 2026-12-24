@@ -375,6 +375,82 @@ def cmd_append_claim(args, path: str) -> int:
     return 0
 
 
+# W1531（前提审计 R4 根修配套）：认领态模板（--append-claim 第 343 行固定字样）括号内语段。
+# flip 收官翻转（batch_closeout.flip_ledger_status_text）与此处清洗共用同一黑名单——
+# 两处名单分叉即「W1523-W1530 八行矛盾尾巴」复发形态（口径同源纪律·引用不复制的话
+# 需跨模块引 batch_closeout 重依赖，故名单以测试锁定同步：tests/unit/test_w1531_premise_gates.py
+# 断言两侧常量相等）。
+TEMPLATE_STATUS_TOKENS = frozenset({"认领", "未收官"})
+
+
+def strip_stale_status_tokens(lines):
+    """W1531（R4 存量清洗）：已收官行状态列滤除认领模板固定字样，幂等纯函数。
+
+    背景：flip_ledger_status_text 的 W1451「保留括号注记」机制本意是事件 token
+    （如「Backlog 对账已执行」），但认领模板「在途（认领·未收官）」的固定语
+    「认领/未收官」也被原样搬进收官态 ⇒ 「**已收官**（…·未收官）」机器自产矛盾语
+    （W1523-W1530 八行实证）。flip 本体已根修（同批滤除），本函数清洗存量收官行。
+    状态格定位同 utils.gate_common._locate_status_idx 口径（右起首个收官前缀格）；
+    在途行（合法模板态）不以收官前缀开头 ⇒ 不碰。返回 (new_lines, [变更描述])。
+    """
+    out = []
+    touched = []
+    for line in lines:
+        if not re.match(r"^\|\s*W\d{3,4}\s*\|", line):
+            out.append(line)
+            continue
+        new_line, desc = _strip_one_row(line)
+        if desc:
+            touched.append(desc)
+        out.append(new_line)
+    return out, touched
+
+
+def _strip_one_row(line):
+    """单行清洗（W1531·strip_stale_status_tokens 主体拆出防嵌套超限）：返回 (新行, 变更描述或 None)。"""
+    cells = line.split("|")
+    st_idx = -1
+    for i in range(len(cells) - 1, -1, -1):
+        norm = re.sub(r"[\s*]+", "", cells[i])
+        if norm.startswith("已收官") or norm.startswith("已闭环"):
+            st_idx = i
+            break
+    if st_idx < 0:
+        return line, None
+    st = cells[st_idx]
+    m = re.search(r"（([^）]*)）", st)
+    if not m:
+        return line, None
+    segs = [s.strip() for s in m.group(1).split("·")]
+    keep = [s for s in segs if s and s not in TEMPLATE_STATUS_TOKENS]
+    if len(keep) == len(segs):
+        return line, None            # 无模板字样（幂等零变化）
+    new_inner = "·".join(keep)
+    new_st = (st[:m.start()] + "（" + new_inner + "）" + st[m.end():]
+              if new_inner else st[:m.start()] + st[m.end():])
+    if new_st == st:
+        return line, None
+    cells[st_idx] = new_st
+    return "|".join(cells), st.strip() + " ⇒ " + new_st.strip()
+
+
+def cmd_strip_stale(args, path: str) -> int:
+    """W1531：--strip-stale-status-tokens 执行面（读→清洗→dry-run 可演练→写盘）。"""
+    lines = read_ledger(path)
+    new_lines, touched = strip_stale_status_tokens(lines)
+    if not touched:
+        print("[strip] 无收官行含模板固定字样（幂等·零变化）")
+        return 0
+    for desc in touched:
+        print("[strip] " + desc)
+    if getattr(args, "dry_run", False):
+        print("DRY   只演练不写盘——%d 行待清洗" % len(touched))
+        return 0
+    write_ledger(path, new_lines)
+    print("OK    已清洗 %d 行并写盘" % len(touched))
+    return 0
+
+
 def _st_backfill_basic(path, fails):
     """自测组 1：回填/复核/基线/不存在四类（正例 1-2 与负例 1-3）。"""
     # 正例 1：回填 hash + 状态 → 成功、指纹变化
@@ -639,6 +715,8 @@ def main() -> int:
     ap.add_argument("--append-claim", action="store_true", help="追加认领行（纯追加）")
     ap.add_argument("--desc", default="", help="--append-claim 的描述")
     ap.add_argument("--session", default="", help="--append-claim 的认领会话")
+    ap.add_argument("--strip-stale-status-tokens", action="store_true",
+                    help="W1531：已收官行状态列滤除认领模板固定字样（认领/未收官·幂等清洗）")
     ap.add_argument("--ledger", default=LEDGER, help="台账路径（默认仓内）")
     ap.add_argument("--self-test", action="store_true", help="自测")
     args = ap.parse_args()
@@ -646,6 +724,8 @@ def main() -> int:
         return _self_test()
     if args.append_claim:
         return cmd_append_claim(args, args.ledger)
+    if args.strip_stale_status_tokens:
+        return cmd_strip_stale(args, args.ledger)
     if not args.w:
         print("FAIL  需要 --w <W 号>")
         return 1

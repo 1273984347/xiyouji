@@ -1,11 +1,11 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 253,
+ "total_scripts": 254,
  "by_category": {
   "gate": 76,
   "ci": 27,
-  "hook": 0,
-  "make": 12,
+  "hook": 2,
+  "make": 11,
   "script": 61,
   "test": 46,
   "doc": 5,
@@ -529,7 +529,8 @@
     "tests/unit/test_w1453_cascade_guards.py",
     "tests/unit/test_w1454_process_guards.py",
     "tests/unit/test_w1461_pitfall_backfill.py",
-    "tests/unit/test_w1525_closeout_timing.py"
+    "tests/unit/test_w1525_closeout_timing.py",
+    "tests/unit/test_w1531_premise_gates.py"
    ],
    "weak_refs": [
     "check_script_coverage.py",
@@ -1838,6 +1839,26 @@
    ]
   },
   {
+   "script": "scripts/check_gate_fingerprint.py",
+   "cat": "hook",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [
+    "hook:pre-push"
+   ],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1531_premise_gates.py"
+   ],
+   "weak_refs": [
+    "pre_push_gate.py"
+   ],
+   "docs": [
+    "HANDOVER.md"
+   ]
+  },
+  {
    "script": "scripts/check_glossary.py",
    "cat": "gate",
    "gate_slots": 1,
@@ -2478,7 +2499,9 @@
    "gate_slots": 1,
    "ci": [],
    "hook": [],
-   "by_script": [],
+   "by_script": [
+    "ci_sim.py"
+   ],
    "make": [],
    "tests": [],
    "weak_refs": [
@@ -2868,7 +2891,8 @@
    "make": [],
    "tests": [
     "tests/unit/test_ci_sim.py",
-    "tests/unit/test_w1385_ci_sim_cache_injection.py"
+    "tests/unit/test_w1385_ci_sim_cache_injection.py",
+    "tests/unit/test_w1531_premise_gates.py"
    ],
    "weak_refs": [
     "pre_push_gate.py"
@@ -3709,7 +3733,8 @@
     "tests/unit/test_ledger_first_hash.py",
     "tests/unit/test_w1449_backfill_marker.py",
     "tests/unit/test_w1454_process_guards.py",
-    "tests/unit/test_w1525_ledger_slide.py"
+    "tests/unit/test_w1525_ledger_slide.py",
+    "tests/unit/test_w1531_premise_gates.py"
    ],
    "weak_refs": [
     "agent_validate.py",
@@ -3995,20 +4020,24 @@
   },
   {
    "script": "scripts/pre_push_gate.py",
-   "cat": "make",
+   "cat": "hook",
    "gate_slots": 0,
    "ci": [],
-   "hook": [],
+   "hook": [
+    "hook:pre-push"
+   ],
    "by_script": [
     "batch_closeout.py",
-    "build_entry_map.py"
+    "build_entry_map.py",
+    "check_gate_fingerprint.py"
    ],
    "make": [
     "gate"
    ],
    "tests": [
     "tests/unit/test_pre_push_gate.py",
-    "tests/unit/test_w1461_pitfall_backfill.py"
+    "tests/unit/test_w1461_pitfall_backfill.py",
+    "tests/unit/test_w1531_premise_gates.py"
    ],
    "weak_refs": [
     "batch_closeout.py"

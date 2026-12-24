@@ -34,6 +34,7 @@ pytest（体积窗 C7 / HANDOVER 概要块等判据只在 pytest 面）、不含
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -270,6 +271,38 @@ def _infra_missing(steps, root=None):
     return missing
 
 
+GATE_FINGERPRINT = os.path.join("scripts", "output", "_prepush_gate_fingerprint.json")
+
+
+def write_fingerprint():
+    """W1531（前提审计 R2/B3·E-220 机判化）：gate 全绿后落盘树指纹。
+
+    消费方=.githooks/pre-push（check_gate_fingerprint.py）：gate 后新增提交 ≥2 笔
+    ⇒ gate 验过的树 ≠ 待推的树 ⇒ 拒推并要求重跑本链。W1530 实证：gate 05:04 对
+    主笔树跑（210s）后 6h 追加 fix 笔（重建 4 页 reader 未跟 gen_rss），
+    第 73 槽 rss 落红溜过 pre-push 快档（五关键槽位不含 reader/RSS 新鲜度）。
+    落盘失败只 WARN（指纹缺失=钩子渐进启用，不拦）。
+    """
+    rc, out = run(["git", "rev-parse", "HEAD"])
+    if rc != 0:
+        print("WARN  gate 指纹落盘失败（rev-parse rc=%d）——pre-push 比对将按缺指纹降级" % rc)
+        return
+    fp = {
+        "head": out.strip(),
+        "branch": "main",
+        "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "steps": "all-green",
+    }
+    try:
+        os.makedirs(os.path.dirname(GATE_FINGERPRINT), exist_ok=True)
+        with open(GATE_FINGERPRINT, "w", encoding="utf-8") as fh:
+            json.dump(fp, fh, ensure_ascii=False, indent=1)
+        print("OK    gate 树指纹已落盘 %s（head=%s）"
+              % (GATE_FINGERPRINT, fp["head"][:10]))
+    except OSError as exc:
+        print("WARN  gate 指纹落盘失败（%s）——pre-push 比对将按缺指纹降级" % exc)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="推送前一命令真全量（W1215）")
     ap.add_argument("--skip-regen", action="store_true", help="跳过数据再生（迭代期·非推送判据形态）")
@@ -312,6 +345,8 @@ def main(argv=None):
     for ln in lines:
         print("  " + ln)
     print(verdict)
+    if code == 0:
+        write_fingerprint()
     return code
 
 

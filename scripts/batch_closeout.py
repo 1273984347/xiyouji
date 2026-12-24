@@ -1279,6 +1279,12 @@ def _classify_row_status(cells):
     return None, None
 
 
+# W1531（前提审计 R4 根修）：认领态模板括号内固定语黑名单——翻转收官态时滤除，
+# 只保留真事件 token（W1451 机制的边界收窄）。与 ledger_backfill.TEMPLATE_STATUS_TOKENS
+# 同名单（两侧分叉由 test_w1531_premise_gates 断言相等锁定）。
+TEMPLATE_STATUS_TOKENS = frozenset({"认领", "未收官"})
+
+
 def flip_ledger_status_text(text, w):
     """把 W<w> 行状态列由「进行中/在途」翻为「**已收官**（hash 待下批反填）」，同批补齐版段列。
 
@@ -1308,9 +1314,17 @@ def flip_ledger_status_text(text, w):
             continue
         # **W1451**：保留原状态里的括号注记（如「进行中（Backlog 对账已执行）」的事件 token）
         # ——否则每次对账批翻转后 token 丢失，W1021 触发器下批又点名，形成「对账-丢失-再点名」循环。
+        # **W1531（前提审计 R4 根修）**：W1451 的保留机制无法区分「事件 token」与「认领模板
+        # 固定语」——认领行模板「在途（认领·未收官）」（ledger_backfill append-claim 固定字样）
+        # 的「认领/未收官」两段也被原样搬进收官态 ⇒ 产出「**已收官**（…·未收官）」机器自产
+        # 矛盾语（W1523-W1530 八行实证）。此处按「·」拆段滤除模板固定语，只留真事件 token。
         orig = cells[st_idx]
         m2 = _re.search(r"（([^）]*)）", orig)
-        extra = "·" + m2.group(1).strip() if (m2 and m2.group(1).strip()) else ""
+        extra = ""
+        if m2 and m2.group(1).strip():
+            keep = [seg.strip() for seg in m2.group(1).split("·")
+                    if seg.strip() and seg.strip() not in TEMPLATE_STATUS_TOKENS]
+            extra = "·" + "·".join(keep) if keep else ""
         cells[st_idx] = " **已收官**（hash 待下批反填%s） " % extra
         if fill:
             cells[ed_idx] = " W%d " % w

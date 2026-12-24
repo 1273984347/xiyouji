@@ -1,3 +1,15 @@
+### W1531（2026-12-24）：前提审计清偿批：T9 三条裸前提机判化 + T10 三处文档订正
+
+> - **来源**：用户 2026-12-24 令「项目内所有没写出来的前提都找出来，要么证明，要么找反例」——四层审计产出反例 R1-R8 与裸前提 B1-B7，用户续令「都做了吧」全量清偿。前置 T8（gen_rss 补跑归绿第 73 槽·提交 1090694d9）已先行推送、ahead 清零。
+> - **文件**：scripts/batch_closeout.py、scripts/ledger_backfill.py、scripts/preflight_check.py、scripts/pre_push_gate.py、scripts/check_gate_fingerprint.py、.githooks/pre-push、scripts/ci_sim.py、scripts/ENTRY-MAP.md、scripts/output/entry-map.json、AGENTS.md、HANDOVER.md、docs/agent/gates.md、TODOS.md、tests/unit/test_w1531_premise_gates.py、scripts/output/_w1531_spec.json
+> - **T9 三面**：① pre-push 树指纹闸——pre_push_gate 全绿落盘 scripts/output/_prepush_gate_fingerprint.json，check_gate_fingerprint.py 比对（gate 后新增 ≥2 笔拒推·单笔放行·缺指纹 rc=2 渐进），.githooks/pre-push 接线（rc 0/2 放行·1/3 拒推）；ci_sim FAST_GATES 补第 73 槽（W1530 rss 漏件溜过快档的盲区）。② preflight 3.56 推送欠账可见化——ahead>0 即 WARN+最老未推 W 号（E-310 开工面补位·不拒绝）。③ flip 模板字样根修——W1451「保留括号注记」机制把认领模板固定语「认领·未收官」误当事件 token 搬进收官态（W1523-W1530 窗口九行「已收官（…·未收官）」机器自产矛盾语实证）；flip 滤段根修 + TEMPLATE_STATUS_TOKENS 两侧常量测试锁等值 + ledger_backfill --strip-stale-status-tokens 存量清洗（Backlog 事件 token 保留·幂等）。
+> - **T10 三处订正**：HANDOVER §零 agent-web「可用」补凭证缺配前提注（.env 缺失·W980 订正史）；AGENTS §三 pre_push_gate 步序 4→6 并注 CI 侧四类 job 缺口；gates.md 第 73 槽 630 页改 stats 标记形态。
+> - **验证**：新单测 9 例 + closestatus 回归 29 例全绿；check_gate_fingerprint --self-test 5/5 与活体 rc=2 渐进；存量清洗 dry-run 9 行后真洗幂等；preflight 3.56 活体「OK 推送欠账 ahead=0」；py_compile 六脚本 + bash -n 钩子语法过；第 42 槽覆盖门 E3 双标记（from-import + --self-test 执行面）补齐后归绿；verify full 88 段与 pre_push_gate 全量复验绿并首落树指纹。
+> - **状态**：已落地（认领 W1531·待提交·单笔模式）。
+>
+> **审计反例速记（裁决表摘）**：R1/R2 gate 树≠推送树（本批指纹闸根治+快档补 73 槽）；R4 台账「已收官（…·未收官）」机器自产矛盾语（flip 根修+存量 9 行清洗）；R5 在途锚无推送维度（preflight 3.56）；R6 agent-web 可用断言（HANDOVER 前提注）；R7 pre_push_gate 步序 4→6 陈旧（AGENTS 订正+CI 缺口注）；R8 gates.md 630 页（stats 标记化）；R3 CHANGELOG 状态行死字段（全史「待提交」零回写——不改写历史段，flip 已保真事件 token，终态回写机制留观察项）。
+>
+> **判据口径弱点附记（T8 实证）**：第 73 槽新鲜度取 mtime 口径——「重跑归绿但提交史仍落后」形态下 rss 内容无 diff 即不可提交；内容面 W1526 已护，现役可接受，如需提交史口径另批再议。GitHub Dependabot alerts 面 9 项与 workflow dependency-scan 判据面口径不同（W1527 已归绿），不在本批扩 scope。
 ### W1530（2026-12-23）：T7 余量落地：verify 段间并行 + mutation 一次性副本并发
 
 > **来源**：用户 2026-12-23 令「继续进行 T7 余量 ①verify 段间并行 + ③mutation 重设计（实测定界数据已入档）」——W1526 四杠杆交付 ②④、留 ①③ 并注明「需逐段隐依赖普查 / per-spec 副本重设计」；本批按「先普查取数、改造必自带等价性判据」落地（取数件 `archive/scripts/batches/w15xx/_w1530_slow_step_probe.py` 可重放）。
@@ -656,7 +668,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1530），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1531），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -753,23 +765,6 @@
 > - **E-201 为什么复发五次**（本批的答案）：后果不是报错而是**静默失真 / 静默漏扫**——每次看到的现象都不同（「找不到文件」「清单为空」「门禁漏扫」），不像同一个问题。这也是它必须靠机器判据而非文档拦住的原因。
 > - **改动分级**：3 例新增判据 + 1 条坑表条目形态字段；无生产代码改动（W1466 已修完 5 处）。
 > - **文件**：docs/agent/pitfalls-topics/flow-collab.md、tests/unit/test_w1468_scan_coverage.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1467（2026-12-13）：回退 W1466 宽口径 + 两处文档脱敏
-
-**本批要点**（W1467·修正 W1466 的过宽口径）：
-
-> **来源**：用户 2026-12-13 提问「那 3 条 local_path 的判红要不要回退」，确认后执行。
-> - **为什么回退**：W1466 加的 `doc_face`（`docs/` 面 local_path 一律归提示）**过宽**——实地看两条命中的性质完全不同：
->   - `全量对抗审查报告-2026-10-16.md:486`：`$env:Path` 赋值为本机用户目录的私有运行时路径 ——**真实用户目录绝对路径**（报告记录的 PowerShell 命令）；
->   - `方法论审查报告-2026-11-25.md:177`：`28. **[P1·A] 本机绝对私有路径**：L289 一个 file:// 开头的本机用户目录链接` ——**元文本**（这条审查发现本身就在描述别处的路径问题）。
->   - 一刀切归提示，把**第 1 条这个真问题也放过了**——正是「豁免压红」的形态（铁律 15 四形态之一）。
-> - **改法：脱敏而非豁免**。两处文档里出现的**本机用户名**替换为占位符（共 3 处，仅换用户名，不动上下文与结论）。
-> - **效果**：判红 3 → **0**、提示 46（**回到原值，无新增提示**）——说明不是把问题藏进提示层，而是真消除了。
-> - **判据未放松**：`local_path` 对非 archive 面仍全仓判红；凭据类判定完全未动。
-> - **历史报告改动的性质**：只做**脱敏**（用户名 → 占位符），不改变任何结论、不删除任何内容，符合「历史段按归档只追加」的精神。
-> - **改动分级**：1 处判据回退（撤销过宽口径）+ 2 份文档脱敏 3 处；判据强度**回升**到 W1466 之前。
-> - **文件**：scripts/check_public_repo_secrets.py、docs/11-方案报告/审查与评审/全量对抗审查报告-2026-10-16.md、docs/11-方案报告/审查与评审/方法论审查报告-2026-11-25.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1467_cascade_files.txt
 
 
 # 更新日志
