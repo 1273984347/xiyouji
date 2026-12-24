@@ -530,7 +530,8 @@
     "tests/unit/test_w1454_process_guards.py",
     "tests/unit/test_w1461_pitfall_backfill.py",
     "tests/unit/test_w1525_closeout_timing.py",
-    "tests/unit/test_w1531_premise_gates.py"
+    "tests/unit/test_w1531_premise_gates.py",
+    "tests/unit/test_w1532_status_closeout.py"
    ],
    "weak_refs": [
     "check_script_coverage.py",
@@ -1674,7 +1675,8 @@
     "tests/unit/test_w1130_c9_report_scope.py",
     "tests/unit/test_w1145_archive_glob.py",
     "tests/unit/test_w1151_c4_archive_table.py",
-    "tests/unit/test_w1215_count_markers.py"
+    "tests/unit/test_w1215_count_markers.py",
+    "tests/unit/test_w1532_status_closeout.py"
    ],
    "weak_refs": [
     "agent_validate.py",
@@ -2507,7 +2509,9 @@
    "weak_refs": [
     "verify_delivery.py"
    ],
-   "docs": []
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
   },
   {
    "script": "scripts/check_reference_gaps.py",
@@ -2986,7 +2990,6 @@
    ],
    "weak_refs": [],
    "docs": [
-    "docs/00-导读/W批次编号对账表.md",
     "docs/agent/pitfalls-topics/data-trust.md"
    ]
   },

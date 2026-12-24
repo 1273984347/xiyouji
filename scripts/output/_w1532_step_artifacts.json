@@ -1,0 +1,77 @@
+{
+  "batch": "W1532",
+  "steps": {
+    "cascade": [
+      "CITATION.cff",
+      "archive/docs/CHANGELOG-ARCHIVE.md",
+      "archive/docs/archive-log.jsonl",
+      "docs/11-方案报告/治理与核查/w1441-项目口径量化对比报告.md",
+      "docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md",
+      "pytest.ini",
+      "scripts/output/_w1532_cascade_files.txt",
+      "scripts/output/stats-changelog.json",
+      "scripts/output/stats-index.md",
+      "scripts/output/stats.json",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html",
+      "site/index.html"
+    ],
+    "archive": [],
+    "rebuild": [],
+    "precheck": [],
+    "selfref": [],
+    "add": [],
+    "pycompile": [],
+    "backfill": [],
+    "stats": [],
+    "versions": [],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "site/rss.xml"
+    ],
+    "entrymap": [
+      "scripts/output/entry-map.json"
+    ],
+    "docnums": [],
+    "regsurface": [],
+    "mutation": [],
+    "csp": [],
+    "cspcheck": [],
+    "sync": [],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json",
+      "scripts/output/_vermilion_solid_cache.json"
+    ],
+    "sync2": []
+  },
+  "step_seconds": {
+    "cascade": 6.7,
+    "archive": 0.1,
+    "rebuild": 0.1,
+    "precheck": 1.1,
+    "selfref": 1.1,
+    "add": 0.1,
+    "pycompile": 0.2,
+    "backfill": 0.4,
+    "stats": 4.5,
+    "versions": 0.1,
+    "refreshartifacts": 38.2,
+    "index": 3.1,
+    "entrymap": 1.6,
+    "docnums": 0.0,
+    "regsurface": 0.1,
+    "mutation": 41.5,
+    "csp": 0.8,
+    "cspcheck": 0.7,
+    "sync": 0.3,
+    "gate": 130.8,
+    "sync2": 0.3,
+    "closestatus": 22.8
+  }
+}

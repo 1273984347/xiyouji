@@ -1333,6 +1333,36 @@ def flip_ledger_status_text(text, w):
     return text, False
 
 
+def flip_changelog_status_line(text, w):
+    """R3 根治（W1532）：本批 CHANGELOG 现役段状态行「待提交…」→「已提交·hash 待下批反填」。
+
+    病根（前提审计 R3）：状态行登记后全史零回写（W1490-W1531 均停「待提交·单笔模式」），
+    读者按字面误判未提交。只动现役段本批行的**状态字段**，其余逐字不动（历史段禁改·铁律 8；
+    「认领登记 W####」旧形态兼容）。hash 不落状态行（自指不可知·与台账 hash 列同一机制，
+    由下一批 backfill 反查显示）。纯函数，返回 (new_text, changed)。
+    """
+    import re as _re
+    pat = _re.compile(
+        r"(> - \*\*状态\*\*：已落地（认领(?:登记)? [Ww]%04d·)待提交([^）]*)(）)" % w)
+    new_text, n = pat.subn(r"\g<1>已提交·hash 待下批反填\g<3>", text, count=1)
+    return new_text, n > 0
+
+
+def assert_changelog_status_closed(text, w):
+    """R3 断言（W1532·fail-closed）：本批段状态行若存在则不得含「待提交」。返回 (ok, 说明)。
+
+    段不存在/无状态行 → 放行（落段形态由 cascade 契约另行保证，不在本断言面）。
+    """
+    import re as _re
+    m = _re.search(r"^### [Ww]%04d（" % w, text, _re.M)
+    if not m:
+        return True, "本批段不存在（未落段·不判）"
+    ms = _re.search(r"> - \*\*状态\*\*：[^\n]*", text[m.start():])
+    if not ms:
+        return True, "本批段无状态行（形态差异·不判）"
+    return "待提交" not in ms.group(0), ms.group(0).strip()[:80]
+
+
 def clear_todos_active_text(text, w):
     """W1521 退役薄包装：TODOS §一 不再承载在途（在途唯一落 HANDOVER）。
 
@@ -1375,10 +1405,14 @@ def _step_closestatus(a, batch):
             if not _re_led.search(r'^\|\s*W%d\s*\|' % w, fh.read(), flags=_re_led.M):
                 print('[closestatus] 台账无 W%d 行 ⇒ 跳过（批号与在途不符）' % w)
                 return True
-    # W1521：在途状态唯一落 HANDOVER——TODOS §一 不再承载在途，翻转收敛为两处。
+    # W1521：在途状态唯一落 HANDOVER——TODOS §一 不再承载在途；W1532（R3 根治）翻转
+    # 收敛为三处：+ 本批 CHANGELOG 现役段状态行（「待提交」→「已提交·hash 待下批反填」，
+    # 全史死字段根治）。翻转 CHANGELOG 后必须联动 gen_rss——rss 读 CHANGELOG 现役段
+    # （W1526 输入面），不同笔提交即复现「提交史落后」笔序成因（T8/W1531 chore 补笔实证）。
     targets = [
         ('docs/00-导读/W批次编号对账表.md', flip_ledger_status_text),
         ('HANDOVER.md', clear_handover_inflight_text),
+        ('CHANGELOG.md', flip_changelog_status_line),
     ]
     changed = []
     for rel, fn in targets:
@@ -1392,9 +1426,27 @@ def _step_closestatus(a, batch):
             with open(p, 'w', encoding='utf-8', newline='') as fh:
                 fh.write(new)
             changed.append(rel.replace('\\', '/'))
+    # W1532（R3 断言·fail-closed）：本批段状态行不得残留「待提交」——翻转机制因形态
+    # 漂移静默失效时此处红，而不是放过死字段复发（幂等重跑时已是终态 ⇒ 绿）。
+    _cl = os.path.join(ROOT, 'CHANGELOG.md')
+    _cl_text = open(_cl, encoding='utf-8').read() if os.path.isfile(_cl) else ''
+    _ok, _detail = assert_changelog_status_closed(_cl_text, w)
+    if not _ok:
+        print('[closestatus] FAIL 状态行断言红：%s' % _detail)
+        return False
     if not changed:
-        print('[closestatus] 两处均无需翻转（幂等）')
+        print('[closestatus] 均无需翻转（幂等·状态行断言绿）')
         return True
+    # W1532（rss 同笔保障）：CHANGELOG 被翻 ⇒ gen_rss 联动（rss 输入面含现役段·W1526），
+    # 使 rss 与 CHANGELOG 同批提交——「提交史落后」的笔序成因在此机械化消除。
+    if any(c.replace('\\', '/').endswith('CHANGELOG.md') for c in changed):
+        rc_g, out_g = run([sys.executable, os.path.join('scripts', 'gen_rss.py')], cwd=ROOT)
+        if rc_g != 0:
+            sys.stdout.write(out_g[-800:])
+            print('[closestatus] FAIL gen_rss 联动失败 ⇒ rss 与 CHANGELOG 必须同笔，保留现场')
+            return False
+        changed.append(os.path.join('site', 'rss.xml'))
+        print('[closestatus] gen_rss 已联动（rss 与 CHANGELOG 同笔提交保障）')
     print('[closestatus] 已翻 %d 处：%s' % (len(changed), ' · '.join(changed)))
     rc, _out = run(['git', 'add', '--'] + changed, cwd=ROOT)
     if rc != 0:

@@ -411,6 +411,33 @@ def _check_c7_homepage_showcase(inp, issues, notes):
         )
 
 
+def _check_c11_top_status_final(inp, issues, notes):
+    """C11（W1532·R3 根治判据）：CHANGELOG 顶段 W 号已有提交而状态行仍「待提交」→ 红。
+
+    病根（前提审计 R3）：状态行登记后全史零回写（「待提交·单笔模式」停留至推送之后），
+    读者按字面误判未提交。根治=closestatus 翻转本批状态行（联动 gen_rss 同笔保障）；
+    本判据在提交面拦「已提交批的状态行未翻」——只对顶段（现役段）判，历史段禁改不扫。
+    近 15 subjects 无该 W 号（真在途/无 git 面）放行；顶段标题形态异常放行（C1 另判）。
+    """
+    top = changelog_top(inp.get("changelog") or "")
+    if not top:
+        return
+    wnum = top[1]
+    subjects = inp.get("subjects") or []
+    pat = re.compile(r"[Ww]0*%03d\b" % wnum)  # 0* 兼容三位/四位批次号提交形态（w999/w0999）
+    if not any(pat.search(s) for s in subjects):
+        return
+    m0 = re.search(r"^### W%d（" % wnum, inp["changelog"], re.M)
+    if not m0:
+        return
+    ms = re.search(r"> - \*\*状态\*\*：[^\n]*", inp["changelog"][m0.start():])
+    if ms and "待提交" in ms.group(0):
+        issues.append(
+            "C11: CHANGELOG 顶段 W%03d 已有提交但状态行仍「待提交」（R3 死字段复发）"
+            "⇒ 收官链 closestatus 翻转或手工订正现役段（flip_changelog_status_line）" % wnum
+        )
+
+
 def evaluate(inp):
     """纯函数核对：inputs 为注入真值与文档文本的 dict，返回 (issues, notes)。
 
@@ -438,6 +465,7 @@ def evaluate(inp):
     _check_c4h_audit_p2_registered(inp, issues, notes)
     _check_c7_homepage_showcase(inp, issues, notes)
     _check_c8_dup_long_lines(inp, issues, notes)
+    _check_c11_top_status_final(inp, issues, notes)
     return issues, notes
 
 
@@ -1267,6 +1295,21 @@ def _selftest_case(name, mutate, expect_prefix=None, expect_absent=False):
 
 
 _SELFTEST_CASES = [
+    _selftest_case(
+        "T11 顶段已提交但状态行仍待提交必红（W1532·R3 根治判据）",
+        lambda d: d.update(
+            changelog="### W999（2026-10-05）：自测顶段\n\n> - **状态**：已落地（认领 W999·待提交·单笔模式）。\n"
+        ),
+        "C11",
+    ),
+    _selftest_case(
+        "T11b 顶段状态行已提交不判（W1532·翻转后终态放行）",
+        lambda d: d.update(
+            changelog="### W999（2026-10-05）：自测顶段\n\n> - **状态**：已落地（认领 W999·已提交·hash 待下批反填）。\n"
+        ),
+        "C11",
+        expect_absent=True,
+    ),
     _selftest_case(
         "T4 提交带未登记 W 必红",
         lambda d: d.update(subjects=d["subjects"] + ["test(w777): 伪造未登记提交"]),

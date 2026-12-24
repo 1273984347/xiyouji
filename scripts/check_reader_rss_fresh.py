@@ -9,6 +9,12 @@ site/rss.xml 由 gen_rss.py 生成——docs 源变更后产物未重建即陈�
      （输入 = docs/01-06 内容板块 + source/ + build_reader.py 自身——生成器升级同样要求重生成）
   C2 rss：site/rss.xml 最后一次提交时间 ≥ 同源输入的最后变更时间 + gen_rss.py 自身
 退出码：0 = 新鲜；1 = 陈旧（产物落后于输入）；2 = 判据未执行（git 不可用/浅克隆无历史·fail-closed）
+
+口径（W1532 消歧·前提审计附记）：**产物面 = max(git 最后提交, 工作树 mtime)**——
+「重建发生在提交前」窗口由 mtime 覆盖（W1232 取 max 防鸡生蛋）；因此「重跑归绿但提交史
+笔序仍落后」（rss 内容无 diff 即不可提交）是本口径下的**无害假绿面**，已显性化为 NOTE。
+提交史同步的成因此由收官链 closestatus 联动 gen_rss 机判消除（W1532）：CHANGELOG 翻转
+后必刷 rss 并同笔提交，笔序落后不再依赖人记得跑。
 用法：python scripts/check_reader_rss_fresh.py [--gate]
 """
 from __future__ import annotations
@@ -160,6 +166,19 @@ def main() -> int:
     print("OK reader/RSS 产物新鲜（reader %.1f 天前 · rss %.1f 天前 · 均晚于最新输入）"
           % ((max(0, newest_input - reader_e)) / 86400.0 if reader_e else -1,
              (max(0, newest_input - rss_e)) / 86400.0 if rss_e else -1))
+    # W1532（前提审计附记·口径消歧）：产物面口径 = max(git 提交, 工作树 mtime)（W1232 防鸡生蛋）。
+    # 「重跑归绿但提交史笔序仍落后」形态（T8 实证：rss 内容无 diff 即不可提交）在此显性化为
+    # NOTE 而非静默；其成因（closestatus 后改 CHANGELOG 不刷 rss）已由收官链联动 gen_rss
+    # 机判消除（W1532）——提交史同步不再依赖人记得跑。
+    try:
+        cl_t = int(_git(["log", "-1", "--format=%ct", "--", "CHANGELOG.md"]) or "0")
+        rs_t = int(_git(["log", "-1", "--format=%ct", "--", RSS_FILE]) or "0")
+        rs_dirty = _git(["status", "--porcelain", "--", RSS_FILE]).strip()
+        if cl_t > rs_t and not rs_dirty:
+            print("NOTE  rss 提交史笔序落后于 CHANGELOG（内容已同步·无害假绿面；"
+                  "closestatus 联动 gen_rss 已消除成因·W1532）")
+    except (RuntimeError, ValueError):
+        pass  # git 面/时间戳不可读时不阻塞主判据（新鲜度结论已出）
     print("---- reader/RSS 新鲜度：0 FAIL ----")
     return 0
 

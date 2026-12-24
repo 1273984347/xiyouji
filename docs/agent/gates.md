@@ -242,7 +242,7 @@
 外部 JS 必绿 / 扫描面失效必红 / 口径同源 / 合法页整体通过）。
 
 72. **emoji 残留棘轮**——（check_emoji_icons.py·W1232）——审计登记「emoji/icon 探针挂槽裁决」清偿：W941 起的 UI 图标位 emoji 残留 623 处存量一刀 FAIL 不可执行（同 W1155 1702 单侧键教训），挂载形态裁决为 「静态残留只降不升」基线棘轮——`scrip……（脚本 check_emoji_icons.py·全文：archive/docs/gates-detail-ARCHIVE.md#slot-72）
-73. **reader/RSS 产物新鲜度**——（check_reader_rss_fresh.py·W1232）——审计登记「reader/rss 新鲜度门禁」 清偿：site/reader（build_reader.py 从 docs 生成 <!--stats:site_reader_html--> 页·随口径演进以实跑为准）与 site/rss.xml（gen_rss.py）此前零新鲜度 判据……（脚本 check_reader_rss_fresh.py·全文：archive/docs/gates-detail-ARCHIVE.md#slot-73）
+73. **reader/RSS 产物新鲜度**——（check_reader_rss_fresh.py·W1232）——审计登记「reader/rss 新鲜度门禁」 清偿：site/reader（build_reader.py 从 docs 生成 <!--stats:site_reader_html--> 页·随口径演进以实跑为准）与 site/rss.xml（gen_rss.py）此前零新鲜度 判据……**口径（W1532 消歧）**：产物面 = max(git 最后提交, 工作树 mtime)（W1232 防鸡生蛋）；「重跑归绿但提交史笔序仍落后」（rss 内容无 diff 不可提交）为无害假绿面，已显性化 NOTE；笔序成因此由 closestatus 联动 gen_rss 机判消除（W1532·CHANGELOG 翻转后必刷 rss 同笔提交）……（脚本 check_reader_rss_fresh.py·全文：archive/docs/gates-detail-ARCHIVE.md#slot-73）
 74. **治理文档体积窗口**——（check_doc_size_budget.py·W1232·P2-4 升格）——对抗审查 2026-11-06 登记 「verify_delivery 不挂 check_doc_size_budget（C7/密度判据 pre-commit 不可见）·挂载=铁律 8 须用户批准」， 用户令开工即批……（脚本 check_doc_size_budget.py·全文：archive/docs/gates-detail-ARCHIVE.md#slot-74）
 75. **明暗两态截图差异**——（check_screenshot_theme_delta.py·W1264·E-245 机器化）——坑位 E-245：视觉改动的 截图「看起来不一样」不等于「真的不一样」（暗色态可能整版复制亮色图，而探针全绿）……（脚本 check_screenshot_theme_delta.py·全文：archive/docs/gates-detail-ARCHIVE.md#slot-75）
 76. **公共层样式覆盖率**——（check_public_layer_coverage.py·W1264·样式治理棘轮）——「换皮能否终结拼贴感」不取决于设计多好看，而取决于**新语言的公共层能管住多少页面样式**。实测现役：875 页实用 953 个 class，公共层覆盖 113（**11.9%** 宽口径·选择器……（脚本 check_public_layer_coverage.py·全文：archive/docs/gates-detail-ARCHIVE.md#slot-76）

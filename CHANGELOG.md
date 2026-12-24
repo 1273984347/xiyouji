@@ -1,3 +1,14 @@
+### W1532（2026-12-24）：两观察项根治批：R3 CHANGELOG 状态行死字段 + 第 73 槽口径消歧
+
+> - **来源**：W1531 段留两观察项，用户令「根治」——R3 CHANGELOG 状态行死字段（登记后全史零回写·读者按字面误判未提交）与第 73 槽「重跑归绿但提交史笔序仍落后」无害假绿面。根治二经分析定形：提交史口径会制造「内容无 diff 不可提交」的死红，根治形态=链内机制联动消除笔序成因 + 口径显性化。
+> - **文件**：scripts/batch_closeout.py、scripts/check_doc_sync.py、scripts/check_reader_rss_fresh.py、CHANGELOG.md、site/rss.xml、docs/agent/gates.md、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md、HANDOVER.md、TODOS.md、tests/unit/test_w1532_status_closeout.py、scripts/output/_w1532_spec.json
+> - **R3 三面根治**：① closestatus 翻转收敛三处——+flip_changelog_status_line（本批 CHANGELOG 现役段状态行「待提交…」→「已提交·hash 待下批反填」·残尾丢弃·「认领登记」旧形态兼容·历史段不碰）；② gen_rss 联动——CHANGELOG 被翻即刷 rss 并同笔提交（rss 输入面含现役段·W1526），「提交史落后」笔序成因机械化消除；③ assert_changelog_status_closed fail-closed——翻转机制因形态漂移静默失效时链红。判据=check_doc_sync C11 顶段终态对拍（顶段 W 号近 15 subjects 有提交而状态行含「待提交」即红·三位/四位/前导零批次号形态兼容·历史段不扫）；正则首版两处缺陷（「登记?」量词错位致必不匹配 / %04d 产 w0999 不匹配三位形态）当场被 self-test T11 与活体红抓出即修。
+> - **订正**：W1531 现役段状态行经新机制翻转订正（「待提交·单笔模式」→「已提交·hash 待下批反填」·残尾清）——C11 活体首红（顶段已提交但状态行待提交）归绿实证；W1530 已入历史段按铁律 8 不改写（死字段历史形态留存·判据只对顶段故不红）。
+> - **口径消歧**：check_reader_rss_fresh 产物面口径=max(git 提交, 工作树 mtime)（W1232 防鸡生蛋）已写入 docstring 与 OK 行注；新增 NOTE——rss 提交史笔序落后于 CHANGELOG 且工作树干净（内容已同步）时显性化提示「无害假绿面·closestatus 联动已消除成因」；gates.md 第 73 槽补口径句。
+> - **验证**：新单测 10 例 + closestatus 回归 28 例全绿；check_doc_sync self-test 33/33（含 T11/T11b 两例新负样本）；C11 活体首红→订正翻转→归绿闭环实证；gen_rss 联动活体（rss 重生成 20 条含 W1531）；py_compile 三脚本；verify full 88 段与 pre_push_gate 真全量收官链复验绿。
+> - **状态**：已落地（认领 W1532·已提交·hash 待下批反填）。
+>
+> **形态判据增量（本批实证·下批 spec 直用）**：spec.desc 全角括号亦禁（W1231/W1232 锚点正则）；changelog_body 须 \n\n 开场；文件行「、」分隔纯路径禁内联注记；agents_note ≤120 字。
 ### W1531（2026-12-24）：前提审计清偿批：T9 三条裸前提机判化 + T10 三处文档订正
 
 > - **来源**：用户 2026-12-24 令「项目内所有没写出来的前提都找出来，要么证明，要么找反例」——四层审计产出反例 R1-R8 与裸前提 B1-B7，用户续令「都做了吧」全量清偿。前置 T8（gen_rss 补跑归绿第 73 槽·提交 1090694d9）已先行推送、ahead 清零。
@@ -5,7 +16,7 @@
 > - **T9 三面**：① pre-push 树指纹闸——pre_push_gate 全绿落盘 scripts/output/_prepush_gate_fingerprint.json，check_gate_fingerprint.py 比对（gate 后新增 ≥2 笔拒推·单笔放行·缺指纹 rc=2 渐进），.githooks/pre-push 接线（rc 0/2 放行·1/3 拒推）；ci_sim FAST_GATES 补第 73 槽（W1530 rss 漏件溜过快档的盲区）。② preflight 3.56 推送欠账可见化——ahead>0 即 WARN+最老未推 W 号（E-310 开工面补位·不拒绝）。③ flip 模板字样根修——W1451「保留括号注记」机制把认领模板固定语「认领·未收官」误当事件 token 搬进收官态（W1523-W1530 窗口九行「已收官（…·未收官）」机器自产矛盾语实证）；flip 滤段根修 + TEMPLATE_STATUS_TOKENS 两侧常量测试锁等值 + ledger_backfill --strip-stale-status-tokens 存量清洗（Backlog 事件 token 保留·幂等）。
 > - **T10 三处订正**：HANDOVER §零 agent-web「可用」补凭证缺配前提注（.env 缺失·W980 订正史）；AGENTS §三 pre_push_gate 步序 4→6 并注 CI 侧四类 job 缺口；gates.md 第 73 槽 630 页改 stats 标记形态。
 > - **验证**：新单测 9 例 + closestatus 回归 29 例全绿；check_gate_fingerprint --self-test 5/5 与活体 rc=2 渐进；存量清洗 dry-run 9 行后真洗幂等；preflight 3.56 活体「OK 推送欠账 ahead=0」；py_compile 六脚本 + bash -n 钩子语法过；第 42 槽覆盖门 E3 双标记（from-import + --self-test 执行面）补齐后归绿；verify full 88 段与 pre_push_gate 全量复验绿并首落树指纹。
-> - **状态**：已落地（认领 W1531·待提交·单笔模式）。
+> - **状态**：已落地（认领 W1531·已提交·hash 待下批反填）。
 >
 > **审计反例速记（裁决表摘）**：R1/R2 gate 树≠推送树（本批指纹闸根治+快档补 73 槽）；R4 台账「已收官（…·未收官）」机器自产矛盾语（flip 根修+存量 9 行清洗）；R5 在途锚无推送维度（preflight 3.56）；R6 agent-web 可用断言（HANDOVER 前提注）；R7 pre_push_gate 步序 4→6 陈旧（AGENTS 订正+CI 缺口注）；R8 gates.md 630 页（stats 标记化）；R3 CHANGELOG 状态行死字段（全史「待提交」零回写——不改写历史段，flip 已保真事件 token，终态回写机制留观察项）。
 >
@@ -668,7 +679,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1531），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1532），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -749,22 +760,6 @@
 > - **实测现状**：四条的触发面**全为 0**——本批是「防回退」而非「修缺陷」。
 > - **改动分级**：5 例新增判据 + 1 条坑表条目形态字段；无生产代码改动。
 > - **文件**：docs/agent/pitfalls-topics/flow-collab.md、tests/unit/test_w1469_forensics_traps.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1468（2026-12-13）：中文路径盲区补齐 + E-201 闭环（扫描覆盖率判据）
-
-**本批要点**（W1468·E-201 闭环）：
-
-> **来源**：用户 2026-12-13 指令「把中文路径的盲区补上；把 E-201 这条做完」。
-> - **盲区量测**：仓内 **git 跟踪文件 8061 · 文本类 6804 · 含非 ASCII 路径 2040**（占文本面 **25%**）。修 quotepath 之前，`check_public_repo_secrets._read()` 对这批文件的 `open()` 全部失败 → 返回 None → **静默跳过** ⇒ 安全扫描对四分之一的内容面**长期零覆盖**，且不产生任何红灯。
-> - **判据 3 例**（`tests/unit/test_w1468_scan_coverage.py`）：
->   - ① **文本类跟踪文件必须全部可读**（除设计允许的 >4MB·实测 4 个）——直接验证「没有文件因路径问题被静默跳过」，比「配置里有 quotepath 那串字」强，因为它验的是**结果**；
->   - ② **非 ASCII 路径文件数 > 1000**（实测 2040）——防「配置对了但枚举仍漏」；
->   - ③ **未跟踪面枚举无八进制转义残片**（`ci_sim` 那处曾漏·W1466 已修）。
-> - **E-201 条目补形态字段**（flow-collab L239）：把「两个独立陷阱」的现役状态写清——① **取数面**（`ls-files` / `diff --name-only`）W1466 根治 5 处补 quotepath；② **status 面**（`status --porcelain` 加 quotepath 仍转义·只有 `-z` 可还原）现役用法**均只判空不解析路径**（`agent_validate` 用 `bool()`、`archive_file` 取首行做提示）⇒ 当前无触发面，将来若要解析路径必须走 `-z`。
-> - **E-201 为什么复发五次**（本批的答案）：后果不是报错而是**静默失真 / 静默漏扫**——每次看到的现象都不同（「找不到文件」「清单为空」「门禁漏扫」），不像同一个问题。这也是它必须靠机器判据而非文档拦住的原因。
-> - **改动分级**：3 例新增判据 + 1 条坑表条目形态字段；无生产代码改动（W1466 已修完 5 处）。
-> - **文件**：docs/agent/pitfalls-topics/flow-collab.md、tests/unit/test_w1468_scan_coverage.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志
