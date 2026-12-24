@@ -5,7 +5,7 @@
 > 根级工具脚本（截图审查 / 静态检查 / 批量修复）登记在本文件。
 > **历史一次性脚本已归档至 [`archive/scripts/`](../archive/scripts/)（历次治理：W446 · W735 · W977 批量退役；逐组台账见 [archive/README.md](../archive/README.md)），保留 git 历史备查，不再参与日常工作流。**
 > **调用形态**：下表 `python <脚本>` 是**可移植形态**（CI 跑 `ubuntu-latest`·Linux/macOS 通用）；**本机 PowerShell 侧** `python`/`python3` 是应用执行存根（命令存在但调用即静默失败）→ 该侧请写 `py -3 <脚本>`（三语境口径见 [AGENTS.md](../AGENTS.md) §4.3）。
-> **全量清单**：顶层跟踪态工具逐件清单（含 docstring 摘要·分类分节）由机器生成于 [output/tools-inventory.md](output/tools-inventory.md)——**禁手改**，随 `gen_folder_docs.py --refresh` 刷新链更新；本文件只留场景路由与高频工具精选。
+> **工具清单**：原逐件工具清单 `output/tools-inventory.md` 与目录文档刷新链 `gen_folder_docs.py` 已随 W1521 目录文档层退役；本文件只留场景路由与高频工具精选。
 
 ## 场景速查（要做什么 → 用哪个）
 
@@ -25,7 +25,7 @@
 | 复盘触发查询 | `check_review_trigger.py` | 三判据三选一（天数/批次数/提交数·阈值见脚本 THRESHOLDS）；preflight 提示位常驻 |
 | 读者数据取数 / 分发判定 | `fetch_gate_stats.py` / `judge_gate.py` | W626 闸门（30 日 UV 判定·判定记录落 11-方案报告/调研与数据复盘） |
 | 治理文档体积窗与版本面契约总览 | `check_doc_size_budget.py` | C1-C7（C7=版本面契约·verify+开工双面把守）；`--report` 只报不判 |
-| 目录文档 / 工具清单 / docs 索引刷新 | `gen_folder_docs.py --refresh` | 刷新链连带 tools-inventory（W985）；docs 索引另跑 `docs_index.py` |
+| docs 索引刷新 | `docs_index.py` | `python scripts/docs_index.py`（生成 `docs/INDEX.md`）；原目录文档与工具清单刷新链已随 W1521 退役 |
 | 改内联脚本 / 页脚后 | `generate_csp.py` + `_gen_search_index.py` | CSP 哈希失配会整脚本被拒；索引陈旧第 46 门禁拦 |
 | 全量门禁 / 测试 / lint | `verify_delivery.py` / `pytest` / `ruff` | 52 槽（pre-commit 自动跑）；本机侧 `py -3 -m pytest` |
 | 单门禁结构化验证（Agent 运行时） | `agent_validate.py` | `--gate doc-sync\|a11y --json`（phase-2 双门禁；默认不写盘，`--out` 才落盘；聚合器原型，不是门禁） |

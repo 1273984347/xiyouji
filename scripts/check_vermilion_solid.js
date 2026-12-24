@@ -43,6 +43,7 @@
 'use strict';
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 
@@ -250,16 +251,20 @@ function selfTest() {
      && normalizeCls('div', '') === 'div');
 
   // T9 登记簿跨批求和 + reason 必填
-  const tmp = path.join(ROOT, 'scripts/output/_w0883_selftest_exemptions.json');
-  fs.writeFileSync(tmp, JSON.stringify({
-    criterion: 't', batches: {
-      W1: { exemptions: [{ page: 'p', cls: 'c', count: 2, reason: 'r' }] },
-      W2: { exemptions: [{ page: 'p', cls: 'c', count: 3, reason: 'r' }] },
-    },
-  }), 'utf-8');
-  const m = loadExemptions(tmp);
-  fs.unlinkSync(tmp);
-  ok('T9 登记簿跨批求和', m.get('p|c') === 5);
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'w0883-selftest-'));
+  try {
+    const tmp = path.join(tmpDir, 'exemptions.json');
+    fs.writeFileSync(tmp, JSON.stringify({
+      criterion: 't', batches: {
+        W1: { exemptions: [{ page: 'p', cls: 'c', count: 2, reason: 'r' }] },
+        W2: { exemptions: [{ page: 'p', cls: 'c', count: 3, reason: 'r' }] },
+      },
+    }), 'utf-8');
+    const m = loadExemptions(tmp);
+    ok('T9 登记簿跨批求和', m.get('p|c') === 5);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 
   // T11 复合键族合计贪婪分配（登记簿 "A / B" 形态·W883 实证错位修复）
   r = judgePage({ 'span.tag': 1, 'span.tag.palace': 2 }, { 'span.tag / span.tag.palace': 3 });
@@ -273,14 +278,15 @@ function selfTest() {
      && normalizeExemptCls('a / b（x）') === 'a / b');
 
   let bad = false;
-  const tmp2 = path.join(ROOT, 'scripts/output/_w0883_selftest_bad.json');
+  const tmpDir2 = fs.mkdtempSync(path.join(os.tmpdir(), 'w0883-selftest-bad-'));
   try {
+    const tmp2 = path.join(tmpDir2, 'bad.json');
     fs.writeFileSync(tmp2, JSON.stringify({
       batches: { W1: { exemptions: [{ page: 'p', cls: 'c', count: 1 }] } },
     }), 'utf-8');
     loadExemptions(tmp2);
   } catch (e) { bad = true; } finally {
-    if (fs.existsSync(tmp2)) fs.unlinkSync(tmp2);  // 抛错路径也清理（自检不留垃圾）
+    fs.rmSync(tmpDir2, { recursive: true, force: true });  // 抛错路径也清理（自检不留垃圾）
   }
   ok('T10 豁免条目缺 reason → 抛错（防无据豁免）', bad);
 
@@ -490,9 +496,11 @@ async function main() {
 }
 
 if (require.main === module) {
-  main().then((code) => process.exit(code)).catch((e) => {
+  main().then((code) => {
+    process.exitCode = code;
+  }).catch((e) => {
     console.error(`门禁执行崩溃：${e && e.stack || e}`);
-    process.exit(2);
+    process.exitCode = 2;
   });
 }
 

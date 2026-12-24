@@ -61,7 +61,17 @@
     "| scripts/guardrails/rewrite-integrity-allowlist.txt | W1530 | resume 自动登记（W1450） |",
     "| scripts/output/chart-legend-render-audit.md | W1530 | 链内产物自动登记（W1448） |",
     "| site/sitemap.xml | W1530 | 链内产物自动登记（W1448） |",
-    "| TODOS.md | W1530 | T7 销号 + §一两条已闭合挂起项清行（完成即删契约） |"
+    "| TODOS.md | W1530 | T7 销号 + §一两条已闭合挂起项清行（完成即删契约） |",
+    "| docs/04-文化与历史背景/明代卫所制度对照专题.md | W1530 | 原文分回链接改指 INDEX.md 并重建 reader（修 4 处断链） |",
+    "| docs/04-文化与历史背景/明代市井百态对照专题.md | W1530 | 原文分回链接改指 INDEX.md 并重建 reader（修 4 处断链） |",
+    "| docs/04-文化与历史背景/明代海禁政策对照专题.md | W1530 | 原文分回链接改指 INDEX.md 并重建 reader（修 4 处断链） |",
+    "| docs/04-文化与历史背景/明代科举制度对照专题.md | W1530 | 原文分回链接改指 INDEX.md 并重建 reader（修 4 处断链） |",
+    "| scripts/README.md | W1530 | 清除 W1521 退役的 tools-inventory 死链与 gen_folder_docs 死命令 |",
+    "| scripts/check_vermilion_solid.js | W1530 | 自检 T9/T10 临时文件改 mkdtempSync 独立目录 + exitCode 防截断（修 xdist 并发互删竞态） |",
+    "| site/reader/culture/明代卫所制度对照专题.html | W1530 | 原文分回链接改指 INDEX.md 并重建 reader（修 4 处断链） |",
+    "| site/reader/culture/明代市井百态对照专题.html | W1530 | 原文分回链接改指 INDEX.md 并重建 reader（修 4 处断链） |",
+    "| site/reader/culture/明代海禁政策对照专题.html | W1530 | 原文分回链接改指 INDEX.md 并重建 reader（修 4 处断链） |",
+    "| site/reader/culture/明代科举制度对照专题.html | W1530 | 原文分回链接改指 INDEX.md 并重建 reader（修 4 处断链） |"
   ],
   "chain_artifacts": [
     "CHANGELOG.md",
