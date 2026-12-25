@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pilgrim-team-dynamic-network",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "w_id": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "title",
+        "version",
+        "w_id"
+      ]
+    },
+    "kpi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "unit",
+          "value"
+        ]
+      }
+    },
+    "belbin": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "character": {
+            "type": "string"
+          },
+          "coordinator": {
+            "type": "integer"
+          },
+          "completer": {
+            "type": "integer"
+          },
+          "shaper": {
+            "type": "integer"
+          },
+          "plant": {
+            "type": "integer"
+          },
+          "specialist": {
+            "type": "integer"
+          },
+          "ri": {
+            "type": "integer"
+          },
+          "tw": {
+            "type": "integer"
+          },
+          "me": {
+            "type": "integer"
+          },
+          "implementer": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "character",
+          "completer",
+          "coordinator",
+          "implementer",
+          "me",
+          "plant",
+          "ri",
+          "shaper",
+          "specialist",
+          "tw"
+        ]
+      }
+    },
+    "network": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "roles": {
+                "type": "integer"
+              },
+              "color": {
+                "type": "string"
+              },
+              "belbin": {
+                "type": "string"
+              },
+              "tuckman": {
+                "type": "string"
+              },
+              "dynamic": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "belbin",
+              "color",
+              "dynamic",
+              "id",
+              "roles",
+              "tuckman"
+            ]
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "conflict": {
+                "type": "integer"
+              },
+              "coop": {
+                "type": "integer"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "conflict",
+              "coop",
+              "label",
+              "source",
+              "target"
+            ]
+          }
+        }
+      },
+      "required": [
+        "links",
+        "nodes"
+      ]
+    },
+    "phases": {
+      "type": "object",
+      "properties": {
+        "forming": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "range": {
+              "type": "string"
+            },
+            "feature": {
+              "type": "string"
+            },
+            "key_events": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "feature",
+            "key_events",
+            "name",
+            "range"
+          ]
+        },
+        "storming": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "range": {
+              "type": "string"
+            },
+            "feature": {
+              "type": "string"
+            },
+            "key_events": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "feature",
+            "key_events",
+            "name",
+            "range"
+          ]
+        },
+        "norming": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "range": {
+              "type": "string"
+            },
+            "feature": {
+              "type": "string"
+            },
+            "key_events": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "feature",
+            "key_events",
+            "name",
+            "range"
+          ]
+        },
+        "performing": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "range": {
+              "type": "string"
+            },
+            "feature": {
+              "type": "string"
+            },
+            "key_events": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "feature",
+            "key_events",
+            "name",
+            "range"
+          ]
+        },
+        "adjourning": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "range": {
+              "type": "string"
+            },
+            "feature": {
+              "type": "string"
+            },
+            "key_events": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "feature",
+            "key_events",
+            "name",
+            "range"
+          ]
+        }
+      },
+      "required": [
+        "adjourning",
+        "forming",
+        "norming",
+        "performing",
+        "storming"
+      ]
+    }
+  },
+  "required": [
+    "belbin",
+    "kpi",
+    "meta",
+    "network",
+    "phases"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ai-dialogue",
+  "type": "object",
+  "properties": {
+    "celebrities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "era": {
+            "type": "string"
+          },
+          "avatar": {
+            "type": "string"
+          },
+          "style": {
+            "type": "string"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "replies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "keywords": {
+                  "type": "array",
+                  "items": {}
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keywords",
+                "quote",
+                "source"
+              ]
+            }
+          }
+        },
+        "required": [
+          "avatar",
+          "era",
+          "id",
+          "keywords",
+          "name",
+          "replies",
+          "style"
+        ]
+      }
+    },
+    "journey_quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "celebrity": {
+            "type": "string"
+          },
+          "avatar": {
+            "type": "string"
+          },
+          "era": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "avatar",
+          "celebrity",
+          "era",
+          "quote",
+          "source"
+        ]
+      }
+    },
+    "quick_topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "celebrities",
+    "journey_quotes",
+    "quick_topics"
+  ]
+}

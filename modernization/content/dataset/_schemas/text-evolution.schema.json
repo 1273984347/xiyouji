@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "text-evolution",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "object",
+      "properties": {
+        "total_versions": {
+          "type": "integer"
+        },
+        "total_variants": {
+          "type": "integer"
+        },
+        "total_authors": {
+          "type": "integer"
+        },
+        "total_commentators": {
+          "type": "integer"
+        },
+        "total_commentary_count": {
+          "type": "integer"
+        },
+        "commentary_by_type": {
+          "type": "object",
+          "properties": {
+            "叫好": {
+              "type": "integer"
+            },
+            "骂人": {
+              "type": "integer"
+            },
+            "点旨": {
+              "type": "integer"
+            },
+            "考证": {
+              "type": "integer"
+            },
+            "训诂": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "叫好",
+            "点旨",
+            "考证",
+            "训诂",
+            "骂人"
+          ]
+        },
+        "earliest_version": {
+          "type": "string"
+        },
+        "latest_qing_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "commentary_by_type",
+        "earliest_version",
+        "latest_qing_version",
+        "total_authors",
+        "total_commentary_count",
+        "total_commentators",
+        "total_variants",
+        "total_versions"
+      ]
+    },
+    "versions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key_role_introduction": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "field_status": {
+            "type": "object",
+            "properties": {
+              "key_role_introduction": {
+                "type": "string"
+              },
+              "chapters": {
+                "type": "string"
+              },
+              "missing_elements": {
+                "type": "string"
+              }
+            },
+            "required": []
+          },
+          "archaeological_layer": {
+            "type": "string"
+          },
+          "chapters": {
+            "type": [
+              "integer",
+              "null",
+              "string"
+            ]
+          },
+          "missing_elements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "feature": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "year": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "archaeological_layer",
+          "chapters",
+          "feature",
+          "key_role_introduction",
+          "missing_elements",
+          "type",
+          "version",
+          "year"
+        ]
+      }
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "element": {
+            "type": "string"
+          },
+          "evolution": {
+            "type": "string"
+          },
+          "first_appear": {
+            "type": "string"
+          },
+          "evolution_path": {
+            "type": "string"
+          },
+          "key_change": {
+            "type": "string"
+          },
+          "chapter_first": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "chapter_first",
+          "element",
+          "evolution",
+          "evolution_path",
+          "first_appear",
+          "key_change"
+        ]
+      }
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "candidate": {
+            "type": "string"
+          },
+          "identity": {
+            "type": "string"
+          },
+          "lifetime": {
+            "type": "string"
+          },
+          "social_network": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_for": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_against": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "match_score": {
+            "type": "integer"
+          },
+          "current_status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate",
+          "current_status",
+          "evidence_against",
+          "evidence_for",
+          "identity",
+          "lifetime",
+          "match_score",
+          "social_network"
+        ]
+      }
+    },
+    "commentators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "identity": {
+            "type": "string"
+          },
+          "lifetime": {
+            "type": "string"
+          },
+          "work": {
+            "type": "string"
+          },
+          "year": {
+            "type": "string"
+          },
+          "commentary_count": {
+            "type": "integer"
+          },
+          "commentary_types": {
+            "type": "object",
+            "properties": {
+              "叫好": {
+                "type": "integer"
+              },
+              "骂人": {
+                "type": "integer"
+              },
+              "点旨": {
+                "type": "integer"
+              },
+              "考证": {
+                "type": "integer"
+              },
+              "训诂": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "叫好",
+              "点旨",
+              "考证",
+              "训诂",
+              "骂人"
+            ]
+          },
+          "classic_quotes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "feature": {
+            "type": "string"
+          },
+          "layer": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "classic_quotes",
+          "commentary_count",
+          "commentary_types",
+          "feature",
+          "identity",
+          "layer",
+          "lifetime",
+          "name",
+          "work",
+          "year"
+        ]
+      }
+    }
+  },
+  "required": [
+    "authors",
+    "commentators",
+    "summary",
+    "variants",
+    "versions"
+  ]
+}

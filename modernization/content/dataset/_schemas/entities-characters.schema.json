@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "entities-characters",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "w_id": {
+      "type": "string"
+    },
+    "generated": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "count": {
+      "type": "integer"
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "chapters": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "count": {
+            "type": "integer"
+          },
+          "first_chapter": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "chapters",
+          "count",
+          "first_chapter",
+          "name"
+        ]
+      }
+    }
+  },
+  "required": [
+    "count",
+    "entities",
+    "generated",
+    "method",
+    "source",
+    "title",
+    "w_id"
+  ]
+}

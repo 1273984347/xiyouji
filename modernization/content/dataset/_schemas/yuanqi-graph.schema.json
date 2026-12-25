@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "yuanqi-graph",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "schema": {
+          "type": "string"
+        },
+        "group_colors": {
+          "type": "object",
+          "properties": {
+            "识体": {
+              "type": "string"
+            },
+            "尘境": {
+              "type": "string"
+            },
+            "种子": {
+              "type": "string"
+            },
+            "现行": {
+              "type": "string"
+            },
+            "转依": {
+              "type": "string"
+            },
+            "系缚": {
+              "type": "string"
+            },
+            "解脱": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "尘境",
+            "现行",
+            "种子",
+            "系缚",
+            "解脱",
+            "识体",
+            "转依"
+          ]
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "dimensions",
+        "group_colors",
+        "note",
+        "schema",
+        "title"
+      ]
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "object",
+            "properties": {
+              "佛学": {
+                "type": "string"
+              },
+              "AI": {
+                "type": "string"
+              },
+              "西游": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "AI",
+              "佛学",
+              "西游"
+            ]
+          }
+        },
+        "required": [
+          "aliases",
+          "desc",
+          "group",
+          "id",
+          "label"
+        ]
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "property": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "property",
+          "relation",
+          "source",
+          "target",
+          "value"
+        ]
+      }
+    }
+  },
+  "required": [
+    "edges",
+    "meta",
+    "nodes"
+  ]
+}

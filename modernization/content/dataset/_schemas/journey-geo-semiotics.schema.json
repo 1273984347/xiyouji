@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "journey-geo-semiotics",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "chapter": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer"
+          },
+          "desc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapter",
+          "desc",
+          "id",
+          "line",
+          "name",
+          "type"
+        ]
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "type"
+        ]
+      }
+    }
+  },
+  "required": [
+    "links",
+    "nodes"
+  ]
+}

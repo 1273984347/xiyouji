@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "famous-time-travel",
+  "type": "object",
+  "properties": {
+    "travel_identities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "celebrity_id": {
+            "type": "string"
+          },
+          "celebrity_name": {
+            "type": "string"
+          },
+          "original_role": {
+            "type": "string"
+          },
+          "travel_role": {
+            "type": "string"
+          },
+          "would_do": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "celebrity_id",
+          "celebrity_name",
+          "original_role",
+          "travel_role",
+          "would_do"
+        ]
+      }
+    },
+    "scene_illustrations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scene_id": {
+            "type": "string"
+          },
+          "character": {
+            "type": "string"
+          },
+          "setting": {
+            "type": "string"
+          },
+          "judgment": {
+            "type": "string"
+          },
+          "svg_description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "character",
+          "judgment",
+          "scene_id",
+          "setting",
+          "svg_description"
+        ]
+      }
+    }
+  },
+  "required": [
+    "scene_illustrations",
+    "travel_identities"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "chapters-metadata",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "w_id": {
+          "type": "string"
+        },
+        "generated": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "count",
+        "generated",
+        "method",
+        "source",
+        "title",
+        "w_id"
+      ]
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "num": {
+            "type": "integer"
+          },
+          "couplet": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "full_title": {
+            "type": "string"
+          },
+          "word_count": {
+            "type": "integer"
+          },
+          "main_characters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "locations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "couplet",
+          "full_title",
+          "locations",
+          "main_characters",
+          "num",
+          "word_count"
+        ]
+      }
+    }
+  },
+  "required": [
+    "chapters",
+    "meta"
+  ]
+}

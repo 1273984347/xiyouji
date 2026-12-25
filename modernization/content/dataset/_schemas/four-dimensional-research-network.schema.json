@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "four-dimensional-research-network",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "w_id": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "theme": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "theme",
+        "title",
+        "version",
+        "w_id"
+      ]
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "color",
+          "en",
+          "key",
+          "name"
+        ]
+      }
+    },
+    "indicators": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "radar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "color",
+          "name",
+          "values"
+        ]
+      }
+    },
+    "theorists": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "dim": {
+            "type": "string"
+          },
+          "values": {
+            "type": "object",
+            "properties": {
+              "mind": {
+                "type": "integer"
+              },
+              "power": {
+                "type": "integer"
+              },
+              "culture": {
+                "type": "integer"
+              },
+              "time": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "culture",
+              "mind",
+              "power",
+              "time"
+            ]
+          }
+        },
+        "required": [
+          "dim",
+          "name",
+          "values"
+        ]
+      }
+    },
+    "network": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer"
+              },
+              "chapter": {
+                "type": "string"
+              },
+              "dim": {
+                "type": "string"
+              },
+              "size": {
+                "type": "integer"
+              },
+              "type": {
+                "type": "string"
+              },
+              "desc": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "id",
+              "size",
+              "type"
+            ]
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "source",
+              "target",
+              "value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "links",
+        "nodes"
+      ]
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "chapter": {
+            "type": "integer"
+          },
+          "mind": {
+            "type": "integer"
+          },
+          "power": {
+            "type": "integer"
+          },
+          "culture": {
+            "type": "integer"
+          },
+          "time": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "chapter",
+          "culture",
+          "mind",
+          "power",
+          "time"
+        ]
+      }
+    },
+    "polarExtra": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "theorist": {
+            "type": "string"
+          },
+          "axis": {
+            "type": "string"
+          },
+          "r": {
+            "type": "number"
+          },
+          "cross": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "axis",
+          "cross",
+          "r",
+          "theorist"
+        ]
+      }
+    }
+  },
+  "required": [
+    "dimensions",
+    "indicators",
+    "meta",
+    "network",
+    "polarExtra",
+    "radar",
+    "theorists",
+    "timeline"
+  ]
+}

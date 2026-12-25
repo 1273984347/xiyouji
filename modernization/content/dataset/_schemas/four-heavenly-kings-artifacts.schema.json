@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "four-heavenly-kings-artifacts",
+  "type": "object",
+  "properties": {
+    "kings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "artifact": {
+            "type": "string"
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "wound": {
+            "type": "string"
+          },
+          "signature": {
+            "type": "string"
+          },
+          "silence": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "position": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact",
+          "color",
+          "desc",
+          "name",
+          "position",
+          "signature",
+          "silence",
+          "symbol",
+          "wound"
+        ]
+      }
+    },
+    "radar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "king": {
+            "type": "string"
+          },
+          "artifact": {
+            "type": "string"
+          },
+          "威力": {
+            "type": "integer"
+          },
+          "记忆": {
+            "type": "integer"
+          },
+          "伤痕": {
+            "type": "integer"
+          },
+          "签名": {
+            "type": "integer"
+          },
+          "沉默": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "artifact",
+          "king",
+          "伤痕",
+          "威力",
+          "沉默",
+          "签名",
+          "记忆"
+        ]
+      }
+    },
+    "chord": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "type",
+          "weight"
+        ]
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "integer"
+          },
+          "king": {
+            "type": "string"
+          },
+          "wound": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "desc",
+          "king",
+          "order",
+          "source",
+          "time",
+          "wound"
+        ]
+      }
+    },
+    "_schema": {
+      "type": "object",
+      "properties": {
+        "weight_scale": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "weight_scale"
+      ]
+    }
+  },
+  "required": [
+    "_schema",
+    "chord",
+    "kings",
+    "radar",
+    "timeline"
+  ]
+}

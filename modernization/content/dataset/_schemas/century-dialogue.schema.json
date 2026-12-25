@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "century-dialogue",
+  "type": "object",
+  "properties": {
+    "triangle_dialogue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "speaker": {
+            "type": "string"
+          },
+          "position": {
+            "type": "string"
+          },
+          "argument": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "era": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "argument",
+          "era",
+          "position",
+          "quote",
+          "speaker"
+        ]
+      }
+    },
+    "roundtable_topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "views": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "speaker": {
+                  "type": "string"
+                },
+                "view": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "speaker",
+                "view"
+              ]
+            }
+          }
+        },
+        "required": [
+          "participants",
+          "topic",
+          "views"
+        ]
+      }
+    }
+  },
+  "required": [
+    "roundtable_topics",
+    "triangle_dialogue"
+  ]
+}

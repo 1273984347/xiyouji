@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "language-style-radar",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "w_id": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "title",
+        "version",
+        "w_id"
+      ]
+    },
+    "kpi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "desc",
+          "label",
+          "value"
+        ]
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "cluster": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cluster",
+          "color",
+          "name",
+          "values"
+        ]
+      }
+    },
+    "pca": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "cluster": {
+            "type": "integer"
+          },
+          "color": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "cluster",
+          "color",
+          "name",
+          "x",
+          "y"
+        ]
+      }
+    }
+  },
+  "required": [
+    "characters",
+    "dimensions",
+    "kpi",
+    "meta",
+    "pca"
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "poetry-rhythm-analysis",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "w_id": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "title",
+        "version",
+        "w_id"
+      ]
+    },
+    "kpi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "unit",
+          "value"
+        ]
+      }
+    },
+    "pie": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ]
+      }
+    },
+    "heatmap": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "poem": {
+            "type": "string"
+          },
+          "ping": {
+            "type": "integer"
+          },
+          "ze": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ping",
+          "poem",
+          "ze"
+        ]
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "chapter_range": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "chapter_range",
+          "count"
+        ]
+      }
+    },
+    "stacked": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "range": {
+            "type": "string"
+          },
+          "kaipian": {
+            "type": "integer"
+          },
+          "huimu": {
+            "type": "integer"
+          },
+          "renwu": {
+            "type": "integer"
+          },
+          "jingwu": {
+            "type": "integer"
+          },
+          "cipai": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cipai",
+          "huimu",
+          "jingwu",
+          "kaipian",
+          "range",
+          "renwu"
+        ]
+      }
+    },
+    "boxplot": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "poem": {
+            "type": "string"
+          },
+          "q1": {
+            "type": "integer"
+          },
+          "median": {
+            "type": "integer"
+          },
+          "q3": {
+            "type": "integer"
+          },
+          "min": {
+            "type": "integer"
+          },
+          "max": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "max",
+          "median",
+          "min",
+          "poem",
+          "q1",
+          "q3"
+        ]
+      }
+    }
+  },
+  "required": [
+    "boxplot",
+    "heatmap",
+    "kpi",
+    "meta",
+    "pie",
+    "stacked",
+    "timeline"
+  ]
+}

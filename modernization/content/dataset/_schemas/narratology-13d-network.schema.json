@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "narratology-13d-network",
+  "type": "object",
+  "properties": {
+    "narratology": {
+      "type": "object",
+      "properties": {
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              },
+              "维度": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "english": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "theorists": {
+                "type": "array",
+                "items": {}
+              },
+              "术语数": {
+                "type": "integer"
+              },
+              "案例": {
+                "type": "string"
+              },
+              "理论深度": {
+                "type": "integer"
+              },
+              "西游应用": {
+                "type": "integer"
+              },
+              "学术影响": {
+                "type": "integer"
+              },
+              "color": {
+                "type": "string"
+              },
+              "日期": {
+                "type": "string"
+              },
+              "日期戳": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "category",
+              "code",
+              "color",
+              "english",
+              "id",
+              "name",
+              "theorists",
+              "学术影响",
+              "日期",
+              "日期戳",
+              "术语数",
+              "案例",
+              "理论深度",
+              "维度",
+              "西游应用"
+            ]
+          }
+        },
+        "externalNodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "维度": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "category",
+              "color",
+              "id",
+              "name",
+              "维度"
+            ]
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "强度": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "source",
+              "target",
+              "type",
+              "强度"
+            ]
+          }
+        },
+        "sankey": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "source",
+              "target",
+              "value"
+            ]
+          }
+        },
+        "sankeyTheoristColors": {
+          "type": "object",
+          "properties": {
+            "热奈特": {
+              "type": "string"
+            },
+            "巴赫金": {
+              "type": "string"
+            },
+            "梅洛-庞蒂": {
+              "type": "string"
+            },
+            "德罗布尼克": {
+              "type": "string"
+            },
+            "约翰逊": {
+              "type": "string"
+            },
+            "米克·巴尔": {
+              "type": "string"
+            },
+            "库恩": {
+              "type": "string"
+            },
+            "克里斯蒂娃": {
+              "type": "string"
+            },
+            "布斯": {
+              "type": "string"
+            },
+            "赫尔曼": {
+              "type": "string"
+            },
+            "兰瑟": {
+              "type": "string"
+            },
+            "萨义德": {
+              "type": "string"
+            },
+            "法伯": {
+              "type": "string"
+            },
+            "海登·怀特": {
+              "type": "string"
+            },
+            "沃": {
+              "type": "string"
+            },
+            "费伦": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "克里斯蒂娃",
+            "兰瑟",
+            "巴赫金",
+            "布斯",
+            "库恩",
+            "德罗布尼克",
+            "梅洛-庞蒂",
+            "沃",
+            "法伯",
+            "海登·怀特",
+            "热奈特",
+            "米克·巴尔",
+            "约翰逊",
+            "萨义德",
+            "费伦",
+            "赫尔曼"
+          ]
+        },
+        "theorists": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "英文名": {
+                "type": "string"
+              },
+              "国籍": {
+                "type": "string"
+              },
+              "理论": {
+                "type": "string"
+              },
+              "代表作": {
+                "type": "string"
+              },
+              "活跃年代": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              },
+              "学派": {
+                "type": "string"
+              },
+              "关联维度": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "id",
+              "name",
+              "代表作",
+              "关联维度",
+              "国籍",
+              "学派",
+              "活跃年代",
+              "理论",
+              "英文名"
+            ]
+          }
+        },
+        "timeline": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "编号": {
+                "type": "string"
+              },
+              "维度": {
+                "type": "string"
+              },
+              "专题": {
+                "type": "string"
+              },
+              "类型": {
+                "type": "string"
+              },
+              "类别": {
+                "type": "string"
+              },
+              "学术影响": {
+                "type": "integer"
+              },
+              "日期": {
+                "type": "string"
+              },
+              "日期戳": {
+                "type": "integer"
+              },
+              "color": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "专题",
+              "学术影响",
+              "日期",
+              "日期戳",
+              "类别",
+              "类型",
+              "维度",
+              "编号"
+            ]
+          }
+        }
+      },
+      "required": [
+        "dimensions",
+        "externalNodes",
+        "links",
+        "sankey",
+        "sankeyTheoristColors",
+        "theorists",
+        "timeline"
+      ]
+    },
+    "deprecated": {
+      "type": "boolean"
+    },
+    "deprecation_note": {
+      "type": "string"
+    },
+    "replacement_page": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "deprecated",
+    "deprecation_note",
+    "narratology",
+    "replacement_page"
+  ]
+}

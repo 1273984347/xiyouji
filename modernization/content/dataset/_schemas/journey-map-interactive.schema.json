@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "journey-map-interactive",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "w_id": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "title",
+        "version",
+        "w_id"
+      ]
+    },
+    "kpi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "desc",
+          "label",
+          "value"
+        ]
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "hardshipTitle": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          },
+          "lon": {
+            "type": "number"
+          },
+          "hardshipDesc": {
+            "type": "string"
+          },
+          "chapter": {
+            "type": "string"
+          },
+          "isHardship": {
+            "type": "boolean"
+          },
+          "linkPage": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "chapter",
+          "desc",
+          "duration",
+          "id",
+          "isHardship",
+          "lat",
+          "linkPage",
+          "lon",
+          "name"
+        ]
+      }
+    }
+  },
+  "required": [
+    "kpi",
+    "meta",
+    "nodes"
+  ]
+}

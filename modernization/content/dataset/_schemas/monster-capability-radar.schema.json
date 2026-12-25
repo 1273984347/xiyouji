@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "monster-capability-radar",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "w_id": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "title",
+        "version",
+        "w_id"
+      ]
+    },
+    "kpi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "unit",
+          "value"
+        ]
+      }
+    },
+    "radar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "monster": {
+            "type": "string"
+          },
+          "magic": {
+            "type": "integer"
+          },
+          "strategy": {
+            "type": "integer"
+          },
+          "artifact": {
+            "type": "integer"
+          },
+          "background": {
+            "type": "integer"
+          },
+          "ending": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "artifact",
+          "background",
+          "ending",
+          "magic",
+          "monster",
+          "strategy"
+        ]
+      }
+    },
+    "bar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dimension": {
+            "type": "string"
+          },
+          "max": {
+            "type": "integer"
+          },
+          "monster": {
+            "type": "string"
+          },
+          "avg": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "avg",
+          "dimension",
+          "max",
+          "monster"
+        ]
+      }
+    },
+    "scatter": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "monster": {
+            "type": "string"
+          },
+          "magic": {
+            "type": "integer"
+          },
+          "ending": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ending",
+          "magic",
+          "monster"
+        ]
+      }
+    },
+    "sankey": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "integer"
+              },
+              "target": {
+                "type": "integer"
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "source",
+              "target",
+              "value"
+            ]
+          }
+        },
+        "link_endpoint_schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "link_endpoint_schema",
+        "links",
+        "nodes"
+      ]
+    },
+    "kpi_extreme": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "monster": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "desc",
+          "label",
+          "monster",
+          "value"
+        ]
+      }
+    }
+  },
+  "required": [
+    "bar",
+    "kpi",
+    "kpi_extreme",
+    "meta",
+    "radar",
+    "sankey",
+    "scatter"
+  ]
+}

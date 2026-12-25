@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "criticism-history",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "object",
+      "properties": {
+        "timespan_years": {
+          "type": "string"
+        },
+        "start_year": {
+          "type": "integer"
+        },
+        "end_year": {
+          "type": "integer"
+        },
+        "critics_count": {
+          "type": "integer"
+        },
+        "paradigms_count": {
+          "type": "integer"
+        },
+        "religions_debate": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "critics_count",
+        "end_year",
+        "paradigms_count",
+        "religions_debate",
+        "start_year",
+        "timespan_years"
+      ]
+    },
+    "streams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "color",
+          "desc",
+          "key",
+          "label",
+          "path"
+        ]
+      }
+    },
+    "critics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "school": {
+            "type": "string"
+          },
+          "alias": {
+            "type": "string"
+          },
+          "core_argument": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "streams": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "era": {
+            "type": "string"
+          },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "integer"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ]
+          },
+          "works": {
+            "type": "string"
+          },
+          "streams_status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "alias",
+          "core_argument",
+          "era",
+          "name",
+          "position",
+          "quote",
+          "school",
+          "streams",
+          "works",
+          "year"
+        ]
+      }
+    },
+    "triangle": {
+      "type": "object",
+      "properties": {
+        "vertices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "sub": {
+                "type": "string"
+              },
+              "pos": {
+                "type": "string"
+              },
+              "args": {
+                "type": "array",
+                "items": {}
+              }
+            },
+            "required": [
+              "args",
+              "key",
+              "label",
+              "pos",
+              "sub"
+            ]
+          }
+        }
+      },
+      "required": [
+        "vertices"
+      ]
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "identity": {
+            "type": "string"
+          },
+          "lifetime": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "evidence_for": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_against": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pushed_by": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_against",
+          "evidence_for",
+          "identity",
+          "lifetime",
+          "name",
+          "pushed_by",
+          "status",
+          "type"
+        ]
+      }
+    },
+    "alchemy": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "plot": {
+            "type": "string"
+          },
+          "arrow": {
+            "type": "string"
+          },
+          "decoded": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "arrow",
+          "decoded",
+          "plot",
+          "source"
+        ]
+      }
+    },
+    "lu_xun_words": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "weight": {
+            "type": "number"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "weight"
+        ]
+      }
+    },
+    "_schema": {
+      "type": "object",
+      "properties": {
+        "weight_scale": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "weight_scale"
+      ]
+    }
+  },
+  "required": [
+    "_schema",
+    "alchemy",
+    "candidates",
+    "critics",
+    "lu_xun_words",
+    "streams",
+    "summary",
+    "triangle"
+  ]
+}
