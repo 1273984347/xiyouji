@@ -1,4 +1,4 @@
-# xiyouji 现代化：审计、内容规范化、人物聚合层、引文对齐核验、关系图谱、取经路线与 AI 导读检索
+# xiyouji 现代化：审计、内容规范化、人物聚合层、引文对齐核验复核、关系图谱、取经路线、AI 导读检索与仓库瘦身方案
 
 本目录是 2026-12-25 对本仓库做的一次现代化梳理的全部成果，**只新增文件，未改动仓库现有任何文件**。它不替换现有站点与形态，而是先把「内容资产」从治理机器与生成产物中分离出来，整理成一份干净、结构化、可被新阅读站、AI 导读或 MCP 直接消费的内容包，供后续决策使用。
 
@@ -10,10 +10,10 @@
 
 | 目录 | 内容 |
 |---|---|
-| `reports/` | 10 份报告：现代化审计、全量清点、内容规范化、人物变体聚合分析、聚合层执行结果、段落级引用对齐、引文核验、人物关系图谱、取经路线、AI 导读检索原型 |
+| `reports/` | 15 份报告：现代化审计、全量清点、内容规范化、人物变体聚合分析、聚合层执行结果、段落级引用对齐、引文核验、人物关系图谱、取经路线、AI 导读检索原型、AI 导读排序改进、引文待复核处理、引文混合方案、引文 D/F 类处理、仓库瘦身方案 |
 | `content/` | 规范化内容包：878 篇 Markdown（逐回解读 100、原文 100、人物等条目）+ 44 个数据集 JSON 与 schema + `index.json`（922 条）+ `entities.json`（129 实体 / 241 条目） |
-| `tools/` | 十个脚本：规范化、聚合、校验、引用对齐、引文核验、图谱构建/绘图、路线构建/绘图、AI 导读检索（`normalize.py`、`aggregate.py`、`validate.py`、`align_citations.py`、`verify_citations.py`、`build_graph.py`、`draw_graph.py`、`build_route.py`、`draw_route.py`、`guide_retrieval.py`） |
-| `stats/` | 统计/逐条结果 JSON：规范化、聚合、引用对齐、引文核验，以及 `character-graph.json`、`journey-route.json`、导读评测集/结果/示例 |
+| `tools/` | 十一个脚本：规范化、聚合、校验、引用对齐、引文核验、引文复核处理、图谱构建/绘图、路线构建/绘图、AI 导读检索（`normalize.py`、`aggregate.py`、`validate.py`、`align_citations.py`、`verify_citations.py`、`review_citations.py`、`build_graph.py`、`draw_graph.py`、`build_route.py`、`draw_route.py`、`guide_retrieval.py`） |
+| `stats/` | 统计/逐条结果 JSON：规范化、聚合、引用对齐、引文核验，以及 `character-graph.json`、`journey-route.json`、导读评测集/留出集/结果/示例、引文复核/混合/D-F 处理逐条数据 |
 
 ## 关键数字（提交前复检实测）
 
@@ -22,10 +22,13 @@
 - 人物聚合：129 个实体覆盖 241 条条目，无遗漏、无重复归属；主条目 130 个（金角银角双主条目）；`in_search_index` 为 true 229 / false 12（存档变体与合集退出检索）。
 - 内部链接 resolved 3,764 / broken 147；147 条为指向被排除过程文档的已知链接，非新增断链。
 - 段落级引用对齐：5,699 条 `source_refs` 中 644 条（高置信 600、中置信 44）已回写段落锚点，覆盖 275 篇文档；逐回解读 100/100 回全部高置信对齐；497 条显式原文引文误引 0 条。详见 `reports/xiyouji-citation-alignment.md`。
-- 引文核验：15,891 条候选引文逐条分级（exact 10,405 / near 266 / paraphrase 309 / not_found 362 / other_source 4,549）；文档核验状态已回写（verified 131、verified_with_variants 26、needs_review 236、no_citations 385）。详见 `reports/xiyouji-citation-verification.md`。
+- 引文核验：15,891 条候选引文逐条分级（exact 10,405 / near 266 / paraphrase 309 / not_found 362 / other_source 4,549）；文档核验状态已回写。详见 `reports/xiyouji-citation-verification.md`。
 - 人物关系图谱：129 节点 / 738 边（显式关系边 107 条带证据、共现边 631 条标注为推断信号）；观音连接度最高（60）。详见 `reports/xiyouji-character-graph.md`，数据 `stats/character-graph.json`。
 - 取经路线：42 站（去程 40 + 回程 2），覆盖第 12–100 回全部 89 回无缺口；真实地名 3 站给大致经纬度，虚构/半虚构只给示意坐标。详见 `reports/xiyouji-journey-route.md`，数据 `stats/journey-route.json`。
 - AI 导读检索原型：16,678 个文本块 / 910 篇文档，字符 n-gram BM25 + 实体别名/图谱邻居扩展 + 抽取式回答包（区分原文证据/解读观点/个人创作，证据不足拒答）；36 题评测 Recall@5 = 1.0（样本内，评测集与同义词表同步调过）、Hit@1 = 0.531、拒答正确率 1.0。详见 `reports/xiyouji-ai-guide-retrieval.md`。
+- 引文复核闭环：needs_review 236 篇经逐条分类（抽取误报 340、合理转述 15、转述冒充引文 261、真误引 40、其他来源 12、异本存疑 3）与混合方案处理（19 条换原文原句带锚点、241 条去引号改转述、D 类 31 条换原句、F 类异本明确标注）后**清零**；最终状态 verified 225、verified_with_variants 131、no_citations 422（778 篇口径）。详见 `reports/xiyouji-citation-review.md`、`reports/xiyouji-citation-hybrid.md`、`reports/xiyouji-citation-df.md`，工具 `tools/review_citations.py`。
+- AI 导读排序改进：意图识别与原文证据同回重排后，旧 36 题 Hit@1 0.531 → 0.812、证据首条回目正确率 0.621 → 0.931；新留出集 test 20 题（只跑一次、未回头调参）Recall@5 = 1.0、Hit@1 = 0.944，拒答 0.5 为已知短板。详见 `reports/xiyouji-ai-guide-ranking-v2.md`，数据 `stats/guide-eval-holdout.json`、`stats/guide-eval-v2.json`。
+- 仓库瘦身方案（仅方案，未执行删除）：工作树 389.06 MB 分三级可瘦——A 级低风险 135.80 MB、B 级 69.12 MB、C 级 142.44 MB（`site/` 为 Pages 直接部署源，等新站方向定了再动）；明确不建议历史重写。详见 `reports/xiyouji-repo-slimming-plan.md`。
 - 图片与索引未随 PR 提交：图谱/路线 4 张 PNG 与约 38MB 的导读索引 `stats/guide-index.json.gz` 为二进制文件，不符合快照 UTF-8 限制；可分别由 `tools/draw_graph.py`、`tools/draw_route.py` 本地生成图片（输出到 `figures/`），由 `tools/guide_retrieval.py --build` 重建索引。
 
 ## 如何使用
@@ -47,10 +50,10 @@
 
 - 未做新版阅读站（原型已按维护者决定删除，不在本 PR 内）。
 - 未删除或移动仓库现有文件，未处理依赖漏洞 issue。段落级引用对齐与引文核验已追加（见上）；无引文证据的回级引用保持回级，未强行对齐。
-- 236 篇文档核验状态为 needs_review、人物合集个别未拆分等遗留问题见各报告。
+- 引文待复核已清零；个别评论文字以旧误引措辞为据、人物合集个别未拆分等遗留问题见各报告。仓库瘦身仅有方案、未执行。
 
 ## 后续建议
 
 1. 维护者 review 本目录与审计结论，决定目标形态（一份结构化内容 + 一个 Web/PWA + 带原文引用的 AI 导读 + 薄 MCP）。
 2. 若采纳，再分阶段处理生成产物入库、治理瘦身与形态退役；每阶段独立 PR。
-3. 内容层下一步：处理 needs_review 清单、跨回直引补登记、dataset 字段异构治理。
+3. 内容层下一步：跨回直引补登记、dataset 字段异构治理；仓库瘦身按方案分批独立 PR（删除批次建议在本 PR 合并后）。
