@@ -1,0 +1,165 @@
+{
+  "entities": 129,
+  "entities_by_type": {
+    "character": 83,
+    "artifact": 14,
+    "topic": 4,
+    "group": 14,
+    "system": 7,
+    "place": 7
+  },
+  "entries_covered": 241,
+  "original_entries": 215,
+  "extracted_entries": 26,
+  "variant_counts": {
+    "primary": 130,
+    "gaiden": 32,
+    "deep_dive": 36,
+    "academic": 23,
+    "archive": 7,
+    "collection": 5,
+    "comparison": 5,
+    "facet": 3
+  },
+  "in_search_true": 229,
+  "in_search_false": 12,
+  "primary_entries": 130,
+  "dual_primary_entities": [
+    "jinjiao-yinjiao"
+  ],
+  "no_primary_entities": [],
+  "relabeled": {
+    "character-008": [
+      "group",
+      "群体专题"
+    ],
+    "character-013": [
+      "system",
+      "体系专题"
+    ],
+    "character-014": [
+      "system",
+      "体系专题"
+    ],
+    "character-021": [
+      "group",
+      "群体专题"
+    ],
+    "character-022": [
+      "group",
+      "群体专题"
+    ],
+    "character-023": [
+      "topic",
+      "主题专题"
+    ],
+    "character-030": [
+      "group",
+      "群体专题"
+    ],
+    "character-031": [
+      "group",
+      "群体专题"
+    ],
+    "character-032": [
+      "group",
+      "群体专题"
+    ],
+    "character-035": [
+      "system",
+      "体系专题"
+    ],
+    "character-039": [
+      "system",
+      "体系专题"
+    ],
+    "character-057": [
+      "system",
+      "体系专题"
+    ],
+    "character-058": [
+      "system",
+      "体系专题"
+    ],
+    "character-066": [
+      "group",
+      "群体专题"
+    ],
+    "character-075": [
+      "group",
+      "群体专题"
+    ],
+    "character-077": [
+      "topic",
+      "主题专题"
+    ],
+    "character-083": [
+      "system",
+      "体系专题"
+    ],
+    "character-103": [
+      "group",
+      "群体专题"
+    ],
+    "character-135": [
+      "artifact",
+      "器物传记"
+    ],
+    "character-136": [
+      "artifact",
+      "器物传记"
+    ],
+    "character-148": [
+      "artifact",
+      "器物传记"
+    ],
+    "character-149": [
+      "place",
+      "地点"
+    ],
+    "character-171": [
+      "topic",
+      "主题专题"
+    ],
+    "character-176": [
+      "group",
+      "群体专题"
+    ],
+    "character-177": [
+      "group",
+      "群体专题"
+    ],
+    "character-180": [
+      "artifact",
+      "器物传记"
+    ],
+    "character-185": [
+      "artifact",
+      "器物传记"
+    ],
+    "character-194": [
+      "place",
+      "地点"
+    ],
+    "character-202": [
+      "place",
+      "地点"
+    ]
+  },
+  "index_entries": 922,
+  "index_counts": {
+    "topic": 288,
+    "chapter": 100,
+    "character": 194,
+    "group": 11,
+    "system": 7,
+    "artifact": 18,
+    "place": 7,
+    "dataset": 44,
+    "deep_reading": 103,
+    "essay": 44,
+    "guide": 4,
+    "reference": 2,
+    "source": 100
+  }
+}

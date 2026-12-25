@@ -1,0 +1,649 @@
+{
+  "counts_by_type": {
+    "chapter": 100,
+    "character": 215,
+    "topic": 284,
+    "essay": 44,
+    "guide": 4,
+    "reference": 2,
+    "source": 100,
+    "deep_reading": 103
+  },
+  "total_docs": 852,
+  "dataset_included": 44,
+  "dataset_excluded": [
+    "dataset-text-search"
+  ],
+  "output_files": 942,
+  "output_bytes": 22504346,
+  "field_coverage": {
+    "id": {
+      "present": 852,
+      "total": 852
+    },
+    "type": {
+      "present": 852,
+      "total": 852
+    },
+    "title": {
+      "present": 852,
+      "total": 852
+    },
+    "slug": {
+      "present": 852,
+      "total": 852
+    },
+    "category": {
+      "present": 852,
+      "total": 852
+    },
+    "chapter_no": {
+      "present": 266,
+      "total": 852
+    },
+    "summary": {
+      "present": 724,
+      "total": 852
+    },
+    "tags": {
+      "present": 852,
+      "total": 852
+    },
+    "characters": {
+      "present": 765,
+      "total": 852
+    },
+    "places": {
+      "present": 688,
+      "total": 852
+    },
+    "chapter_refs": {
+      "present": 649,
+      "total": 852
+    },
+    "source_refs": {
+      "present": 549,
+      "total": 852
+    },
+    "related": {
+      "present": 428,
+      "total": 852
+    },
+    "verification_status": {
+      "present": 632,
+      "total": 852
+    },
+    "original_path": {
+      "present": 852,
+      "total": 852
+    },
+    "word_count": {
+      "present": 852,
+      "total": 852
+    },
+    "updated": {
+      "present": 0,
+      "total": 852
+    }
+  },
+  "links": {
+    "resolved": 3764,
+    "site_html": 1141,
+    "broken_excluded": 147,
+    "non_md": 2,
+    "anchor": 2,
+    "external": 15
+  },
+  "broken_link_examples": [
+    {
+      "from": "docs/02-人物深度分析/严嵩与牛魔王对照专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/02-人物深度分析/张居正与玉帝权术对照专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/02-人物深度分析/明代历史原型对照专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/02-人物深度分析/李贽与悟空对照专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/02-人物深度分析/海瑞与悟空直谏对照专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/02-人物深度分析/王阳明与唐僧心学对照专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/02-人物深度分析/菩提祖师-方向二深化.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/02-人物深度分析/金角银角-方向二深化.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/02-人物深度分析/高翠兰-方向二深化.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/02-人物深度分析/黑熊精-方向二深化.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/03-主题与情节专题/五行理论.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/03-主题与情节专题/五行理论.md",
+      "target": "../../docs/00-导读/协议边界速查.md"
+    },
+    {
+      "from": "docs/03-主题与情节专题/八十一难结构学专题.md",
+      "target": "../10-方法论沉淀/DRL真循环.md"
+    },
+    {
+      "from": "docs/03-主题与情节专题/八十一难结构学专题.md",
+      "target": "../10-方法论沉淀/Preflight与Subagent模板.md"
+    },
+    {
+      "from": "docs/03-主题与情节专题/时间哲学专题.md",
+      "target": "../10-方法论沉淀/DRL真循环.md"
+    },
+    {
+      "from": "docs/03-主题与情节专题/时间哲学专题.md",
+      "target": "../10-方法论沉淀/Preflight与Subagent模板.md"
+    },
+    {
+      "from": "docs/03-主题与情节专题/西游与政治思想史专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/03-主题与情节专题/西游与社会理论延伸专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/03-主题与情节专题/西游与经济学派深化专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/且听下回分解套语专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/且听下回分解套语专题.md",
+      "target": "README.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/且听下回分解套语专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/且听下回分解套语专题.md",
+      "target": "README.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/八十一难与正果专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/八十一难与正果专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/八十一难与正果专题.md",
+      "target": "README.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/四大部洲与三界空间框架专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/四大部洲与三界空间框架专题.md",
+      "target": "README.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/四大部洲与三界空间框架专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/四大部洲与三界空间框架专题.md",
+      "target": "README.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/天罡地煞与变化之术专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/天罡地煞与变化之术专题.md",
+      "target": "README.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/天罡地煞与变化之术专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/天罡地煞与变化之术专题.md",
+      "target": "README.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/明代卫所制度对照专题.md",
+      "target": "../../source/原文/分回/INDEX.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/明代卫所制度对照专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/明代市井百态对照专题.md",
+      "target": "../../source/原文/分回/INDEX.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/明代海外贸易与四洲通关框架对照专题.md",
+      "target": "../../CHANGELOG.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/明代海禁政策对照专题.md",
+      "target": "../../source/原文/分回/INDEX.md"
+    },
+    {
+      "from": "docs/04-文化与历史背景/明代海禁政策对照专题.md",
+      "target": "../../CHANGELOG.md"
+    }
+  ],
+  "verification": {
+    "未核验": 513,
+    "引文已核验": 119
+  },
+  "track": {
+    "教学讲解": 184,
+    "个人创作": 243,
+    "学术研究": 117,
+    "跨界趣谈": 33
+  },
+  "encoding_errors": 0,
+  "missing_h1": [],
+  "small_files": [
+    {
+      "id": "deep-reading-003",
+      "chars": 438,
+      "path": "source/原文/shendu/SD003.md"
+    },
+    {
+      "id": "deep-reading-014",
+      "chars": 284,
+      "path": "source/原文/shendu/SD014.md"
+    },
+    {
+      "id": "deep-reading-015",
+      "chars": 435,
+      "path": "source/原文/shendu/SD015.md"
+    },
+    {
+      "id": "deep-reading-018",
+      "chars": 450,
+      "path": "source/原文/shendu/SD018.md"
+    },
+    {
+      "id": "deep-reading-019",
+      "chars": 425,
+      "path": "source/原文/shendu/SD019.md"
+    },
+    {
+      "id": "deep-reading-020",
+      "chars": 195,
+      "path": "source/原文/shendu/SD020.md"
+    },
+    {
+      "id": "deep-reading-021",
+      "chars": 246,
+      "path": "source/原文/shendu/SD021.md"
+    },
+    {
+      "id": "deep-reading-023",
+      "chars": 213,
+      "path": "source/原文/shendu/SD023.md"
+    },
+    {
+      "id": "deep-reading-026",
+      "chars": 330,
+      "path": "source/原文/shendu/SD026.md"
+    },
+    {
+      "id": "deep-reading-029",
+      "chars": 198,
+      "path": "source/原文/shendu/SD029.md"
+    },
+    {
+      "id": "deep-reading-030",
+      "chars": 243,
+      "path": "source/原文/shendu/SD030.md"
+    },
+    {
+      "id": "deep-reading-032",
+      "chars": 177,
+      "path": "source/原文/shendu/SD032.md"
+    },
+    {
+      "id": "deep-reading-035",
+      "chars": 453,
+      "path": "source/原文/shendu/SD035.md"
+    },
+    {
+      "id": "deep-reading-072",
+      "chars": 201,
+      "path": "source/原文/shendu/SD072.md"
+    },
+    {
+      "id": "deep-reading-074",
+      "chars": 226,
+      "path": "source/原文/shendu/SD074.md"
+    },
+    {
+      "id": "deep-reading-075",
+      "chars": 380,
+      "path": "source/原文/shendu/SD075.md"
+    },
+    {
+      "id": "deep-reading-080",
+      "chars": 205,
+      "path": "source/原文/shendu/SD080.md"
+    },
+    {
+      "id": "deep-reading-081",
+      "chars": 235,
+      "path": "source/原文/shendu/SD081.md"
+    },
+    {
+      "id": "deep-reading-084",
+      "chars": 229,
+      "path": "source/原文/shendu/SD084.md"
+    },
+    {
+      "id": "deep-reading-085",
+      "chars": 483,
+      "path": "source/原文/shendu/SD085.md"
+    },
+    {
+      "id": "deep-reading-086",
+      "chars": 254,
+      "path": "source/原文/shendu/SD086.md"
+    },
+    {
+      "id": "deep-reading-087",
+      "chars": 275,
+      "path": "source/原文/shendu/SD087.md"
+    },
+    {
+      "id": "deep-reading-088",
+      "chars": 233,
+      "path": "source/原文/shendu/SD088.md"
+    },
+    {
+      "id": "deep-reading-089",
+      "chars": 220,
+      "path": "source/原文/shendu/SD089.md"
+    },
+    {
+      "id": "deep-reading-090",
+      "chars": 471,
+      "path": "source/原文/shendu/SD090.md"
+    },
+    {
+      "id": "deep-reading-091",
+      "chars": 177,
+      "path": "source/原文/shendu/SD091.md"
+    },
+    {
+      "id": "deep-reading-094",
+      "chars": 347,
+      "path": "source/原文/shendu/SD094.md"
+    },
+    {
+      "id": "deep-reading-095",
+      "chars": 271,
+      "path": "source/原文/shendu/SD095.md"
+    },
+    {
+      "id": "deep-reading-096",
+      "chars": 276,
+      "path": "source/原文/shendu/SD096.md"
+    },
+    {
+      "id": "deep-reading-099",
+      "chars": 313,
+      "path": "source/原文/shendu/SD099.md"
+    }
+  ],
+  "duplicate_titles": {},
+  "duplicate_bodies": [],
+  "excluded": {
+    "docs/01-全书逐回解读/README.md": 1,
+    "docs/02-人物深度分析/README.md": 1,
+    "docs/03-主题与情节专题/README.md": 1,
+    "docs/04-文化与历史背景/README.md": 1,
+    "docs/05-诗词歌赋/README.md": 1,
+    "docs/06-个人随笔/README.md": 1,
+    "docs/07-学以致用/INDEX.md": 1,
+    "docs/07-学以致用/README.md": 1,
+    "docs/08-提升认知/INDEX.md": 1,
+    "docs/08-提升认知/README.md": 1,
+    "docs/09-精神塑造/INDEX.md": 1,
+    "docs/09-精神塑造/README.md": 1,
+    "docs/00-导读/INDEX.md": 1,
+    "docs/00-导读/README.md": 1,
+    "docs/00-导读 (process doc)": 8,
+    "source/引用与网络解读/INDEX.md": 1,
+    "source/引用与网络解读/README.md": 1
+  },
+  "issues": [],
+  "chapter_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+  ],
+  "source_chapter_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+  ]
+}
