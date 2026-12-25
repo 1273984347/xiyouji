@@ -48,7 +48,7 @@ related:
 - character-054
 - character-167
 - character-145
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第083回-心猿识得丹头姹女还归本性.md
 word_count: 20754

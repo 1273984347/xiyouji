@@ -47,7 +47,7 @@ related:
 - character-128
 - guide-003
 - character-054
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第065回-妖邪假设小雷音四众皆遭大厄难.md
 word_count: 24331

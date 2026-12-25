@@ -46,7 +46,7 @@ related:
 - character-105
 - guide-003
 - character-167
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第068回-朱紫国唐僧论前世孙行者施为三折肱.md
 word_count: 26292

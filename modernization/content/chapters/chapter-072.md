@@ -41,7 +41,7 @@ related:
 - character-105
 - guide-003
 - character-128
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第072回-盘丝洞七情迷本濯垢泉八戒忘形.md
 word_count: 22630

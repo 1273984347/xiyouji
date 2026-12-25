@@ -48,7 +48,7 @@ related:
 - character-041
 - character-024
 - character-138
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第060回-牛魔王罢战赴华筵孙行者二调芭蕉扇.md
 word_count: 33995

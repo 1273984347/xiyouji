@@ -48,7 +48,7 @@ related:
 - character-024
 - character-145
 - guide-003
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第082回-姹女求阳元神护道.md
 word_count: 22286

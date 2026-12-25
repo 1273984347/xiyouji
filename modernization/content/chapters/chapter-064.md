@@ -40,7 +40,7 @@ related:
 - guide-003
 - character-105
 - character-128
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第064回-荆棘岭悟能努力木仙庵三藏谈诗.md
 word_count: 22216

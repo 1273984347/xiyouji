@@ -40,7 +40,7 @@ related:
 - character-105
 - character-145
 - guide-003
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第084回-难灭伽持圆大觉法王成正体天然.md
 word_count: 20815

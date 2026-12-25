@@ -44,7 +44,7 @@ related:
 - guide-003
 - character-105
 - character-054
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第080回-姹女育阳求配偶心猿护主识妖邪.md
 word_count: 23077

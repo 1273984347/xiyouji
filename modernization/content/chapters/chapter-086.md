@@ -46,7 +46,7 @@ related:
 - guide-003
 - character-054
 - character-041
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第086回-木母助威征怪物金公施法灭妖邪.md
 word_count: 24087

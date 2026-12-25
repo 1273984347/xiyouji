@@ -60,7 +60,7 @@ related:
 - character-103
 - character-037
 - guide-003
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第075回-心猿钻透阴阳窍魔王还归大道真.md
 word_count: 21767

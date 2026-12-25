@@ -46,7 +46,7 @@ related:
 - character-086
 - character-105
 - guide-003
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第096回-寇员外喜待高僧唐长老不贪富贵.md
 word_count: 10381

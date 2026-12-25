@@ -50,7 +50,7 @@ related:
 - guide-003
 - character-054
 - character-167
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第095回-假合真形擒玉兔真阴归正会灵元.md
 word_count: 20792

@@ -53,7 +53,7 @@ related:
 - character-054
 - character-167
 - character-138
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第073回-情因旧恨生灾毒心主遭魔幸破光.md
 word_count: 24128

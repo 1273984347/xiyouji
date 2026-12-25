@@ -65,7 +65,7 @@ related:
 - guide-003
 - character-105
 - character-054
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第098回-猿熟马驯方脱壳功成行满见真如.md
 word_count: 30712

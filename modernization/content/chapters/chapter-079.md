@@ -41,7 +41,7 @@ related:
 - character-105
 - guide-003
 - character-167
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第079回-寻洞擒妖逢老寿当朝正主救婴儿.md
 word_count: 20884

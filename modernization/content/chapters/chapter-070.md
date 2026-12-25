@@ -46,7 +46,7 @@ related:
 - guide-003
 - character-105
 - character-167
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第070回-妖魔宝放烟沙火悟空计盗紫金铃.md
 word_count: 24178
