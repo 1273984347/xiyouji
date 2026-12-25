@@ -1,7 +1,7 @@
 # xiyouji 引文核验流水线报告
 
 - 日期：2026-12-25；范围：规范化内容包 778 篇非原文文档（原文 100 回为比对基准，不回写）
-- 工具：`tools/verify_citations.py`（抽取→比对→回写，默认 dry-run，`--write` 回写）；数据：`citation-verification.json`、`citation-extraction-stats.json`；回写前清单：`pre-verification-manifest.json`
+- 工具：`tools/verify_citations.py`（抽取→比对→回写，默认 dry-run，`--write` 回写）；数据：`../stats/citation-verification-summary.json` + `../stats/citation-verification-part{1,2,3}.json`（单文件过大拆分，合并 citations 数组即完整数据）；回写前清单为本地文件，未随 PR 提交
 - 成果追加于 PR #190 分支。
 
 ## 方法

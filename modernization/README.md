@@ -29,7 +29,7 @@
 - 读报告：从 `reports/xiyouji-modernization-audit.md` 开始，清点细节在 `reports/xiyouji-inventory.md`。
 - 用内容：`content/README.md` 是内容包规范（ID、frontmatter、原文锚点、实体层）；`content/index.json` 是全量索引，`content/entities.json` 是人物实体层。
 - 复跑校验：`python3 tools/validate.py content`（在本目录下运行）。
-- 复跑对齐/核验（默认 dry-run）：`python3 tools/align_citations.py --out stats/citation-alignment.json`、`python3 tools/verify_citations.py --out stats/citation-verification.json`。
+- 复跑对齐/核验（默认 dry-run）：`python3 tools/align_citations.py --out stats/citation-alignment.json`、`python3 tools/verify_citations.py --out stats/citation-verification.json`（提交的逐条数据因单文件过大拆为 `stats/citation-verification-summary.json` 与 `part{1,2,3}`）。
 - 重新生成：`tools/normalize.py` 与 `tools/aggregate.py` 记录了从原仓库内容到内容包的转换逻辑；聚合脚本幂等。
 
 ## 与原仓库的关系
