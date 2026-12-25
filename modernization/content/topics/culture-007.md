@@ -30,31 +30,67 @@ chapter_refs:
 source_refs:
 - chapter_no: 2
   anchor: source-002
-  paragraph: null
+  paragraph: 26
+  alignment_anchor: source-002#p026
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [26]
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 21
+  alignment_anchor: source-007#p021
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [21]
 - chapter_no: 18
   anchor: source-018
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-018#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17]
 - chapter_no: 29
   anchor: source-029
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-029#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18]
 - chapter_no: 41
   anchor: source-041
-  paragraph: null
+  paragraph: 23
+  alignment_anchor: source-041#p023
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [23]
 - chapter_no: 46
   anchor: source-046
-  paragraph: null
+  paragraph: 20
+  alignment_anchor: source-046#p020
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [20]
 - chapter_no: 67
   anchor: source-067
-  paragraph: null
+  paragraph: 29
+  alignment_anchor: source-067#p029
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [29]
 - chapter_no: 75
   anchor: source-075
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-075#p005
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [5]
 - chapter_no: 92
   anchor: source-092
-  paragraph: null
+  paragraph: 6
+  alignment_anchor: source-092#p006
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [6]
 related:
 - reference-001
 - guide-001
@@ -70,7 +106,8 @@ related:
 - character-086
 - character-151
 - guide-003
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/天罡地煞与变化之术专题.md
 word_count: 5800
 updated: null

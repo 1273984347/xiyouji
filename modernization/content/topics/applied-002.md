@@ -35,7 +35,8 @@ source_refs:
 related:
 - guide-003
 - topic-015
-verification_status: null
+verification_status: no_citations
+verification_status_prev: null
 original_path: docs/07-学以致用/危机应对.md
 word_count: 3597
 updated: null

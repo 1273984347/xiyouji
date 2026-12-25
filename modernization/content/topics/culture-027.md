@@ -39,19 +39,32 @@ source_refs:
   paragraph: null
 - chapter_no: 6
   anchor: source-006
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-006#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15]
 - chapter_no: 7
   anchor: source-007
   paragraph: null
 - chapter_no: 10
   anchor: source-010
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-010#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18]
 - chapter_no: 23
   anchor: source-023
-  paragraph: null
+  paragraph: 32
+  alignment_anchor: source-023#p032
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [32]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代神祇官僚体系对照专题.md
 word_count: 12936
 updated: null

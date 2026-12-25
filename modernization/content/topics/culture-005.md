@@ -25,16 +25,32 @@ chapter_refs:
 source_refs:
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-008#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15]
 - chapter_no: 12
   anchor: source-012
-  paragraph: null
+  paragraph: 6
+  alignment_anchor: source-012#p006
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [6]
 - chapter_no: 13
   anchor: source-013
-  paragraph: null
+  paragraph: 13
+  alignment_anchor: source-013#p013
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [13]
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 27
+  alignment_anchor: source-100#p027
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [27]
 related:
 - reference-001
 - culture-008
@@ -42,7 +58,8 @@ related:
 - culture-003
 - culture-031
 - topic-129
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/历史玄奘与小说玄奘专题.md
 word_count: 4610
 updated: null

@@ -25,7 +25,8 @@ related:
 - reference-001
 - guide-003
 - spirit-003
-verification_status: null
+verification_status: no_citations
+verification_status_prev: null
 original_path: docs/08-提升认知/元认知地图.md
 word_count: 2957
 updated: null

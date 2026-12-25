@@ -32,28 +32,56 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 7
+  alignment_anchor: source-001#p007
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [7]
 - chapter_no: 2
   anchor: source-002
-  paragraph: null
+  paragraph: 43
+  alignment_anchor: source-002#p043
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [43]
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 10
+  alignment_anchor: source-003#p010
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [10]
 - chapter_no: 8
   anchor: source-008
   paragraph: null
 - chapter_no: 22
   anchor: source-022
-  paragraph: null
+  paragraph: 36
+  alignment_anchor: source-022#p036
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [36]
 - chapter_no: 49
   anchor: source-049
-  paragraph: null
+  paragraph: 34
+  alignment_anchor: source-049#p034
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [34]
 - chapter_no: 98
   anchor: source-098
-  paragraph: null
+  paragraph: 7
+  alignment_anchor: source-098#p007
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [7]
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-100#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8]
 related:
 - reference-001
 - culture-029
@@ -62,7 +90,8 @@ related:
 - culture-019
 - culture-026
 - culture-008
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代海禁政策对照专题.md
 word_count: 10648
 updated: null

@@ -27,16 +27,25 @@ source_refs:
   paragraph: null
 - chapter_no: 5
   anchor: source-005
-  paragraph: null
+  paragraph: 20
+  alignment_anchor: source-005#p020
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [20, 24]
 - chapter_no: 6
   anchor: source-006
-  paragraph: null
+  paragraph: 2
+  alignment_anchor: source-006#p002
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [2]
 - chapter_no: 83
   anchor: source-083
   paragraph: null
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代军事制度对照专题.md
 word_count: 11624
 updated: null

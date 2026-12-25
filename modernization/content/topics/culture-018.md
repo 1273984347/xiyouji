@@ -45,10 +45,18 @@ source_refs:
   paragraph: null
 - chapter_no: 14
   anchor: source-014
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-014#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24]
 - chapter_no: 19
   anchor: source-019
-  paragraph: null
+  paragraph: 26
+  alignment_anchor: source-019#p026
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [26]
 - chapter_no: 24
   anchor: source-024
   paragraph: null
@@ -60,10 +68,18 @@ source_refs:
   paragraph: null
 - chapter_no: 42
   anchor: source-042
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-042#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15]
 - chapter_no: 58
   anchor: source-058
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-058#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15]
 - chapter_no: 65
   anchor: source-065
   paragraph: null
@@ -85,7 +101,8 @@ related:
 - culture-009
 - culture-028
 - culture-014
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代思想史对照专题.md
 word_count: 16793
 updated: null

@@ -25,13 +25,21 @@ chapter_refs:
 source_refs:
 - chapter_no: 44
   anchor: source-044
-  paragraph: null
+  paragraph: 12
+  alignment_anchor: source-044#p012
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [12]
 - chapter_no: 45
   anchor: source-045
   paragraph: null
 - chapter_no: 54
   anchor: source-054
-  paragraph: null
+  paragraph: 4
+  alignment_anchor: source-054#p004
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [4]
 - chapter_no: 68
   anchor: source-068
   paragraph: null
@@ -40,10 +48,15 @@ source_refs:
   paragraph: null
 - chapter_no: 97
   anchor: source-097
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-097#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代盐法开中制度对照专题.md
 word_count: 5633
 updated: null

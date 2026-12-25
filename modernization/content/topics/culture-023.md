@@ -27,13 +27,25 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 7
+  alignment_anchor: source-001#p007
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [7, 33]
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 9
+  alignment_anchor: source-003#p009
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [9]
 - chapter_no: 12
   anchor: source-012
-  paragraph: null
+  paragraph: 26
+  alignment_anchor: source-012#p026
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [26]
 - chapter_no: 39
   anchor: source-039
   paragraph: null
@@ -42,7 +54,8 @@ source_refs:
   paragraph: null
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代海外贸易与四洲通关框架对照专题.md
 word_count: 4675
 updated: null

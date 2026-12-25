@@ -38,9 +38,14 @@ source_refs:
   paragraph: null
 - chapter_no: 77
   anchor: source-077
-  paragraph: null
+  paragraph: 37
+  alignment_anchor: source-077#p037
+  alignment_confidence: medium
+  alignment_method: fuzzy
+  aligned_paragraphs: [37]
 related: []
-verification_status: null
+verification_status: no_citations
+verification_status_prev: null
 original_path: source/原文/shendu/SD064.md
 word_count: 9295
 updated: null

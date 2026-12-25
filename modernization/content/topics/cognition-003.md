@@ -29,7 +29,8 @@ source_refs:
 related:
 - guide-003
 - character-014
-verification_status: null
+verification_status: no_citations
+verification_status_prev: null
 original_path: docs/08-提升认知/角色思维模型.md
 word_count: 4707
 updated: null

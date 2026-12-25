@@ -35,7 +35,8 @@ source_refs:
 related:
 - guide-003
 - topic-114
-verification_status: null
+verification_status: no_citations
+verification_status_prev: null
 original_path: docs/08-提升认知/反事实训练.md
 word_count: 4258
 updated: null

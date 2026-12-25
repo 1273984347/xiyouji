@@ -29,19 +29,35 @@ chapter_refs:
 source_refs:
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 20
+  alignment_anchor: source-003#p020
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [20]
 - chapter_no: 4
   anchor: source-004
   paragraph: null
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 21
+  alignment_anchor: source-007#p021
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [21]
 - chapter_no: 12
   anchor: source-012
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-012#p005
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [5]
 - chapter_no: 16
   anchor: source-016
-  paragraph: null
+  paragraph: 10
+  alignment_anchor: source-016#p010
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [10]
 - chapter_no: 44
   anchor: source-044
   paragraph: null
@@ -53,7 +69,8 @@ source_refs:
   paragraph: null
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代服饰舆服制度对照专题.md
 word_count: 5452
 updated: null

@@ -52,7 +52,8 @@ source_refs:
 related:
 - guide-003
 - cognition-003
-verification_status: null
+verification_status: no_citations
+verification_status_prev: null
 original_path: docs/07-学以致用/决策模型.md
 word_count: 5253
 updated: null

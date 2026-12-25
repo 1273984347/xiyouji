@@ -29,25 +29,53 @@ chapter_refs:
 source_refs:
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 13
+  alignment_anchor: source-003#p013
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [13]
 - chapter_no: 4
   anchor: source-004
-  paragraph: null
+  paragraph: 6
+  alignment_anchor: source-004#p006
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [6]
 - chapter_no: 5
   anchor: source-005
-  paragraph: null
+  paragraph: 20
+  alignment_anchor: source-005#p020
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [20, 19, 27]
 - chapter_no: 6
   anchor: source-006
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-006#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15]
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 29
+  alignment_anchor: source-008#p029
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [29, 35]
 - chapter_no: 19
   anchor: source-019
-  paragraph: null
+  paragraph: 3
+  alignment_anchor: source-019#p003
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [3]
 - chapter_no: 74
   anchor: source-074
-  paragraph: null
+  paragraph: 10
+  alignment_anchor: source-074#p010
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [10, 11]
 related:
 - reference-001
 - culture-009
@@ -56,7 +84,8 @@ related:
 - culture-029
 - culture-025
 - culture-012
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代卫所制度对照专题.md
 word_count: 11528
 updated: null

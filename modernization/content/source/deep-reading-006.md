@@ -19,9 +19,14 @@ chapter_refs:
 source_refs:
 - chapter_no: 6
   anchor: source-006
-  paragraph: null
+  paragraph: 41
+  alignment_anchor: source-006#p041
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [41]
 related: []
-verification_status: null
+verification_status: needs_review
+verification_status_prev: null
 original_path: source/原文/shendu/SD006.md
 word_count: 3404
 updated: null

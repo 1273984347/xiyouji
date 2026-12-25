@@ -23,19 +23,39 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 61
+  alignment_anchor: source-001#p061
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [61, 2]
 - chapter_no: 2
   anchor: source-002
-  paragraph: null
+  paragraph: 43
+  alignment_anchor: source-002#p043
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [43]
 - chapter_no: 9
   anchor: source-009
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-009#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8, 29]
 - chapter_no: 11
   anchor: source-011
-  paragraph: null
+  paragraph: 31
+  alignment_anchor: source-011#p031
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [31, 25]
 - chapter_no: 17
   anchor: source-017
-  paragraph: null
+  paragraph: 45
+  alignment_anchor: source-017#p045
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [45, 1]
 - chapter_no: 100
   anchor: source-100
   paragraph: null
@@ -47,7 +67,8 @@ related:
 - culture-007
 - culture-033
 - guide-003
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/且听下回分解套语专题.md
 word_count: 4197
 updated: null

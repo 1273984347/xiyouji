@@ -44,7 +44,8 @@ related:
 - poetry-001
 - essay-001
 - guide-003
-verification_status: null
+verification_status: no_citations
+verification_status_prev: null
 original_path: docs/07-学以致用/学习路径.md
 word_count: 4764
 updated: null

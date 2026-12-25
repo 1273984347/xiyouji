@@ -26,7 +26,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 55
   anchor: source-055
-  paragraph: null
+  paragraph: 27
+  alignment_anchor: source-055#p027
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [27]
 related:
 - chapter-055
 - character-061
@@ -34,7 +38,8 @@ related:
 - character-105
 - character-086
 - character-128
-verification_status: null
+verification_status: needs_review
+verification_status_prev: null
 original_path: source/原文/shendu/SD049.md
 word_count: 8931
 updated: null

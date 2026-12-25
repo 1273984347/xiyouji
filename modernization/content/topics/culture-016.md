@@ -28,7 +28,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 23
+  alignment_anchor: source-003#p023
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [23]
 - chapter_no: 4
   anchor: source-004
   paragraph: null
@@ -37,10 +41,18 @@ source_refs:
   paragraph: null
 - chapter_no: 6
   anchor: source-006
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-006#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15]
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 21
+  alignment_anchor: source-007#p021
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [21]
 - chapter_no: 31
   anchor: source-031
   paragraph: null
@@ -49,10 +61,15 @@ source_refs:
   paragraph: null
 - chapter_no: 87
   anchor: source-087
-  paragraph: null
+  paragraph: 10
+  alignment_anchor: source-087#p010
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [10, 8, 9]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代宫廷与宦官制度对照专题.md
 word_count: 5544
 updated: null

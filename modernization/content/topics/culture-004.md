@@ -25,10 +25,18 @@ chapter_refs:
 source_refs:
 - chapter_no: 99
   anchor: source-099
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-099#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-100#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22]
 related:
 - reference-001
 - guide-001
@@ -42,7 +50,8 @@ related:
 - character-086
 - character-128
 - guide-003
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/八十一难与正果专题.md
 word_count: 3880
 updated: null

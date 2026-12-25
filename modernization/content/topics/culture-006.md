@@ -34,16 +34,32 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 7
+  alignment_anchor: source-001#p007
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [7, 40, 31]
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-003#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8, 16]
 - chapter_no: 4
   anchor: source-004
-  paragraph: null
+  paragraph: 4
+  alignment_anchor: source-004#p004
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [4]
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 14
+  alignment_anchor: source-008#p014
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [14, 15]
 related:
 - reference-001
 - guide-001
@@ -53,7 +69,8 @@ related:
 - character-061
 - character-054
 - guide-003
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/四大部洲与三界空间框架专题.md
 word_count: 4839
 updated: null

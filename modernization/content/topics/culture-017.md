@@ -32,7 +32,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 9
   anchor: source-009
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-009#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22]
 - chapter_no: 12
   anchor: source-012
   paragraph: null
@@ -41,22 +45,42 @@ source_refs:
   paragraph: null
 - chapter_no: 54
   anchor: source-054
-  paragraph: null
+  paragraph: 4
+  alignment_anchor: source-054#p004
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [4, 1]
 - chapter_no: 62
   anchor: source-062
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-062#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8]
 - chapter_no: 68
   anchor: source-068
-  paragraph: null
+  paragraph: 20
+  alignment_anchor: source-068#p020
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [20, 4]
 - chapter_no: 84
   anchor: source-084
   paragraph: null
 - chapter_no: 88
   anchor: source-088
-  paragraph: null
+  paragraph: 7
+  alignment_anchor: source-088#p007
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [7]
 - chapter_no: 97
   anchor: source-097
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-097#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 related:
 - reference-001
 - culture-019
@@ -67,7 +91,8 @@ related:
 - culture-024
 - culture-037
 - culture-022
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代市井百态对照专题.md
 word_count: 8410
 updated: null

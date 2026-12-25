@@ -18,13 +18,18 @@ chapter_refs:
 source_refs:
 - chapter_no: 22
   anchor: source-022
-  paragraph: null
+  paragraph: 14
+  alignment_anchor: source-022#p014
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [14, 11, 10]
 related:
 - chapter-022
 - character-061
 - character-105
 - character-086
-verification_status: null
+verification_status: needs_review
+verification_status_prev: null
 original_path: source/原文/shendu/SD022.md
 word_count: 642
 updated: null

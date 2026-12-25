@@ -20,22 +20,43 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 61
+  alignment_anchor: source-001#p061
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [61]
 - chapter_no: 2
   anchor: source-002
-  paragraph: null
+  paragraph: 43
+  alignment_anchor: source-002#p043
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [43]
 - chapter_no: 9
   anchor: source-009
-  paragraph: null
+  paragraph: 2
+  alignment_anchor: source-009#p002
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [2, 29]
 - chapter_no: 12
   anchor: source-012
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-012#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1, 27]
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-100#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代文学体裁与西游对照专题.md
 word_count: 5511
 updated: null

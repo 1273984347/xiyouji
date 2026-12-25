@@ -355,7 +355,8 @@ related:
 - character-105
 - character-054
 - character-167
-verification_status: null
+verification_status: needs_review
+verification_status_prev: null
 original_path: source/原文/shendu/SD076.md
 word_count: 5023
 updated: null

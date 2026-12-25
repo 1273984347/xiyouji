@@ -32,7 +32,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 18
   anchor: source-018
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-018#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8]
 - chapter_no: 19
   anchor: source-019
   paragraph: null
@@ -44,16 +48,28 @@ source_refs:
   paragraph: null
 - chapter_no: 54
   anchor: source-054
-  paragraph: null
+  paragraph: 9
+  alignment_anchor: source-054#p009
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [9]
 - chapter_no: 59
   anchor: source-059
   paragraph: null
 - chapter_no: 60
   anchor: source-060
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-060#p005
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [5]
 - chapter_no: 70
   anchor: source-070
-  paragraph: null
+  paragraph: 11
+  alignment_anchor: source-070#p011
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [11]
 - chapter_no: 71
   anchor: source-071
   paragraph: null
@@ -65,7 +81,8 @@ source_refs:
   paragraph: null
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代婚姻家庭制度对照专题.md
 word_count: 6150
 updated: null

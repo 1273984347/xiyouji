@@ -17,7 +17,8 @@ source_refs:
   anchor: source-024
   paragraph: null
 related: []
-verification_status: null
+verification_status: needs_review
+verification_status_prev: null
 original_path: source/原文/shendu/SD024.md
 word_count: 2074
 updated: null

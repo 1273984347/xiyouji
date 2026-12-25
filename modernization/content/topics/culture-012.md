@@ -26,13 +26,22 @@ chapter_refs:
 source_refs:
 - chapter_no: 10
   anchor: source-010
-  paragraph: null
+  paragraph: 20
+  alignment_anchor: source-010#p020
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [20, 33]
 - chapter_no: 71
   anchor: source-071
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-071#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22, 19]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代司法制度深化专题.md
 word_count: 15445
 updated: null

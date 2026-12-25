@@ -27,19 +27,36 @@ source_refs:
   paragraph: null
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 23
+  alignment_anchor: source-003#p023
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [23]
 - chapter_no: 4
   anchor: source-004
-  paragraph: null
+  paragraph: 30
+  alignment_anchor: source-004#p030
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [30]
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-007#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17]
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-008#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代政治制度对照专题.md
 word_count: 4236
 updated: null

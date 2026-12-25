@@ -28,7 +28,8 @@ related:
 - character-167
 - character-138
 - character-197
-verification_status: null
+verification_status: no_citations
+verification_status_prev: null
 original_path: source/原文/shendu/SD002.md
 word_count: 914
 updated: null

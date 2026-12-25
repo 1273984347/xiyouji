@@ -16,9 +16,14 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-001#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8, 28, 13, 29, 6, 60, 7, 18, 49, 21, 35, 36, 22, 23]
 related: []
-verification_status: null
+verification_status: verified_with_variants
+verification_status_prev: null
 original_path: source/原文/shendu/SD001.md
 word_count: 1655
 updated: null

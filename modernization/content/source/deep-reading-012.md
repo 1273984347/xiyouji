@@ -18,7 +18,8 @@ source_refs:
   anchor: source-012
   paragraph: null
 related: []
-verification_status: null
+verification_status: no_citations
+verification_status_prev: null
 original_path: source/原文/shendu/SD012.md
 word_count: 519
 updated: null

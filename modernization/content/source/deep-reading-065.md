@@ -37,7 +37,8 @@ related:
 - character-105
 - character-086
 - character-128
-verification_status: null
+verification_status: needs_review
+verification_status_prev: null
 original_path: source/原文/shendu/SD065.md
 word_count: 11343
 updated: null

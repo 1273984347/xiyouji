@@ -33,13 +33,21 @@ chapter_refs:
 source_refs:
 - chapter_no: 4
   anchor: source-004
-  paragraph: null
+  paragraph: 10
+  alignment_anchor: source-004#p010
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [10]
 - chapter_no: 5
   anchor: source-005
   paragraph: null
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 14
+  alignment_anchor: source-008#p014
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [14]
 - chapter_no: 12
   anchor: source-012
   paragraph: null
@@ -54,10 +62,18 @@ source_refs:
   paragraph: null
 - chapter_no: 99
   anchor: source-099
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-099#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-100#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22]
 related:
 - reference-001
 - culture-019
@@ -65,7 +81,8 @@ related:
 - culture-027
 - culture-012
 - culture-009
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代科举制度对照专题.md
 word_count: 21220
 updated: null

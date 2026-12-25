@@ -25,7 +25,8 @@ source_refs:
   anchor: source-073
   paragraph: null
 related: []
-verification_status: null
+verification_status: verified
+verification_status_prev: null
 original_path: source/原文/shendu/SD063.md
 word_count: 10809
 updated: null

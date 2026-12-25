@@ -15,13 +15,18 @@ chapter_refs:
 source_refs:
 - chapter_no: 19
   anchor: source-019
-  paragraph: null
+  paragraph: 25
+  alignment_anchor: source-019#p025
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [25]
 related:
 - chapter-019
 - character-061
 - character-028
 - character-105
-verification_status: null
+verification_status: verified
+verification_status_prev: null
 original_path: source/原文/shendu/SD019.md
 word_count: 394
 updated: null

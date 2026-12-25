@@ -28,23 +28,44 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 47
+  alignment_anchor: source-001#p047
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [47]
 - chapter_no: 23
   anchor: source-023
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-023#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 30
   anchor: source-030
-  paragraph: null
+  paragraph: 20
+  alignment_anchor: source-030#p020
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [20]
 - chapter_no: 78
   anchor: source-078
-  paragraph: null
+  paragraph: 23
+  alignment_anchor: source-078#p023
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [23]
 - chapter_no: 85
   anchor: source-085
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-085#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8]
 related:
 - reference-001
 - guide-003
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/佛道思想.md
 word_count: 5477
 updated: null

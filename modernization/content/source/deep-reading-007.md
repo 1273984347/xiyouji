@@ -25,7 +25,8 @@ related:
 - character-028
 - character-054
 - character-167
-verification_status: null
+verification_status: no_citations
+verification_status_prev: null
 original_path: source/原文/shendu/SD007.md
 word_count: 611
 updated: null

@@ -25,7 +25,8 @@ related:
 - character-028
 - character-128
 - character-122
-verification_status: null
+verification_status: verified
+verification_status_prev: null
 original_path: source/原文/shendu/SD027.md
 word_count: 911
 updated: null

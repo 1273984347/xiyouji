@@ -29,16 +29,32 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 29
+  alignment_anchor: source-001#p029
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [29]
 - chapter_no: 5
   anchor: source-005
-  paragraph: null
+  paragraph: 19
+  alignment_anchor: source-005#p019
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [19]
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 4
+  alignment_anchor: source-007#p004
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [4]
 - chapter_no: 24
   anchor: source-024
-  paragraph: null
+  paragraph: 3
+  alignment_anchor: source-024#p003
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [3]
 - chapter_no: 27
   anchor: source-027
   paragraph: null
@@ -56,10 +72,15 @@ source_refs:
   paragraph: null
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-100#p022
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [22]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代医学养生制度对照专题.md
 word_count: 5857
 updated: null

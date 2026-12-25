@@ -22,7 +22,8 @@ related:
 - chapter-035
 - character-028
 - character-041
-verification_status: null
+verification_status: no_citations
+verification_status_prev: null
 original_path: source/原文/shendu/SD035.md
 word_count: 421
 updated: null

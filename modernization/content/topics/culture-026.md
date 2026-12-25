@@ -48,25 +48,41 @@ source_refs:
   paragraph: null
 - chapter_no: 10
   anchor: source-010
-  paragraph: null
+  paragraph: 21
+  alignment_anchor: source-010#p021
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [21]
 - chapter_no: 11
   anchor: source-011
   paragraph: null
 - chapter_no: 12
   anchor: source-012
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-012#p005
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [5]
 - chapter_no: 14
   anchor: source-014
   paragraph: null
 - chapter_no: 24
   anchor: source-024
-  paragraph: null
+  paragraph: 3
+  alignment_anchor: source-024#p003
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [3, 24]
 - chapter_no: 44
   anchor: source-044
   paragraph: null
 - chapter_no: 54
   anchor: source-054
-  paragraph: null
+  paragraph: 16
+  alignment_anchor: source-054#p016
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [16, 9]
 - chapter_no: 55
   anchor: source-055
   paragraph: null
@@ -84,7 +100,8 @@ related:
 - topic-097
 - culture-008
 - culture-003
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代社会风俗对照专题.md
 word_count: 6759
 updated: null
