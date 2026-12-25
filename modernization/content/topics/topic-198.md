@@ -25,19 +25,36 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 7
+  alignment_anchor: source-001#p007
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [7, 18, 8, 16]
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-007#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24, 48]
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 40
+  alignment_anchor: source-008#p040
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [40]
 - chapter_no: 98
   anchor: source-098
-  paragraph: null
+  paragraph: 13
+  alignment_anchor: source-098#p013
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [13, 15]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/记忆之场专题.md
 word_count: 11160
 updated: null

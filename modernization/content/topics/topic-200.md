@@ -27,22 +27,43 @@ chapter_refs:
 source_refs:
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 30
+  alignment_anchor: source-008#p030
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [30]
 - chapter_no: 14
   anchor: source-014
-  paragraph: null
+  paragraph: 37
+  alignment_anchor: source-014#p037
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [37]
 - chapter_no: 23
   anchor: source-023
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-023#p005
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [5]
 - chapter_no: 30
   anchor: source-030
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-030#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22]
 - chapter_no: 71
   anchor: source-071
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-071#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/身体政治学专题.md
 word_count: 14735
 updated: null

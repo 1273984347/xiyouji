@@ -24,13 +24,21 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 9
+  alignment_anchor: source-001#p009
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [9]
 - chapter_no: 2
   anchor: source-002
   paragraph: null
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 48
+  alignment_anchor: source-007#p048
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [48]
 - chapter_no: 14
   anchor: source-014
   paragraph: null
@@ -49,7 +57,8 @@ related:
 - topic-114
 - topic-122
 - topic-015
-verification_status: 未核验
+verification_status: verified_with_variants
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/黑神话拒绝金箍专题.md
 word_count: 6647
 updated: null

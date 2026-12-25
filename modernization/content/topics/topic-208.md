@@ -78,7 +78,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-007#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24]
 - chapter_no: 8
   anchor: source-008
   paragraph: null
@@ -99,7 +103,11 @@ source_refs:
   paragraph: null
 - chapter_no: 14
   anchor: source-014
-  paragraph: null
+  paragraph: 37
+  alignment_anchor: source-014#p037
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [37]
 - chapter_no: 15
   anchor: source-015
   paragraph: null
@@ -228,16 +236,25 @@ source_refs:
   paragraph: null
 - chapter_no: 57
   anchor: source-057
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-057#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24]
 - chapter_no: 58
   anchor: source-058
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-058#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15, 14]
 - chapter_no: 100
   anchor: source-100
   paragraph: null
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/集体记忆专题.md
 word_count: 14111
 updated: null

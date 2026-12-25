@@ -53,7 +53,11 @@ source_refs:
   paragraph: null
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-007#p005
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [5, 21]
 - chapter_no: 8
   anchor: source-008
   paragraph: null
@@ -74,19 +78,36 @@ source_refs:
   paragraph: null
 - chapter_no: 14
   anchor: source-014
-  paragraph: null
+  paragraph: 37
+  alignment_anchor: source-014#p037
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [37]
 - chapter_no: 22
   anchor: source-022
-  paragraph: null
+  paragraph: 41
+  alignment_anchor: source-022#p041
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [41]
 - chapter_no: 27
   anchor: source-027
-  paragraph: null
+  paragraph: 29
+  alignment_anchor: source-027#p029
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [29]
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-100#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22, 23]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/记忆伦理专题.md
 word_count: 11326
 updated: null

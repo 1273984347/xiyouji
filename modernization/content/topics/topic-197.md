@@ -39,19 +39,36 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-001#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8, 61]
 - chapter_no: 2
   anchor: source-002
-  paragraph: null
+  paragraph: 43
+  alignment_anchor: source-002#p043
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [43]
 - chapter_no: 27
   anchor: source-027
-  paragraph: null
+  paragraph: 14
+  alignment_anchor: source-027#p014
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [14, 24, 32]
 - chapter_no: 58
   anchor: source-058
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-058#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/认知叙事学专题.md
 word_count: 23665
 updated: null

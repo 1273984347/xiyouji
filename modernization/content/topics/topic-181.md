@@ -32,7 +32,8 @@ source_refs:
   anchor: source-100
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/西游记原著与黑神话悟空长生体系对比总结专题.md
 word_count: 8077
 updated: null
