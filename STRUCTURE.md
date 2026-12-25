@@ -60,6 +60,8 @@
 
 | `mcp-server/` | MCP 工具服务端（xiyouji_mcp.py） |
 
+| `modernization/` | 现代化审计与规范化内容包（2026-12-25·审计/清点/规范化内容/聚合/对齐/核验/图谱/路线/导读/瘦身方案报告、工具与数据，见其 README） |
+
 
 | `xiyouji-agent-web/` | Web Agent「西游记·渡口问津」·自研 OpenAI-compatible 引擎（server/engine/·全主流大模型端点·W680）·`PROJECT_CWD`=仓库根（自动解析）直接对话/检索 docs/ + 跑 scripts/ + 写 dataset/·引擎三键 `LLM_API_BASE`/`LLM_API_KEY`/`LLM_MODEL` 配于服务端 .env（与 scripts/rag 检索式生成并行·详见其 README） |
 
