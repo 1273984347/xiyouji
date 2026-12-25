@@ -40,7 +40,8 @@ related:
 - character-113
 - character-112
 - character-119
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/张居正与玉帝权术对照专题.md
 word_count: 7008
 updated: null

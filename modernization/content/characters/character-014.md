@@ -173,7 +173,8 @@ source_refs:
 related:
 - guide-003
 - topic-031
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/人物谱系表.md
 word_count: 1414
 updated: null

@@ -27,7 +27,8 @@ source_refs:
 related:
 - source-004
 - source-007
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/玉帝深化专题.md
 word_count: 8085
 updated: null

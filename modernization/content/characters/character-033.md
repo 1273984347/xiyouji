@@ -31,7 +31,8 @@ related:
 - character-112
 - character-041
 - character-061
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/国师王菩萨.md
 word_count: 2982
 updated: null

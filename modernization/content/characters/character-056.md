@@ -82,16 +82,32 @@ source_refs:
   paragraph: null
 - chapter_no: 18
   anchor: source-018
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-018#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8, 15]
 - chapter_no: 19
   anchor: source-019
-  paragraph: null
+  paragraph: 11
+  alignment_anchor: source-019#p011
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [11, 25]
 - chapter_no: 22
   anchor: source-022
-  paragraph: null
+  paragraph: 4
+  alignment_anchor: source-022#p004
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [4]
 - chapter_no: 23
   anchor: source-023
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-023#p005
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [5]
 - chapter_no: 27
   anchor: source-027
   paragraph: null
@@ -112,7 +128,11 @@ source_refs:
   paragraph: null
 - chapter_no: 47
   anchor: source-047
-  paragraph: null
+  paragraph: 19
+  alignment_anchor: source-047#p019
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [19]
 - chapter_no: 50
   anchor: source-050
   paragraph: null
@@ -145,7 +165,11 @@ source_refs:
   paragraph: null
 - chapter_no: 77
   anchor: source-077
-  paragraph: null
+  paragraph: 37
+  alignment_anchor: source-077#p037
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [37]
 - chapter_no: 82
   anchor: source-082
   paragraph: null
@@ -166,7 +190,11 @@ source_refs:
   paragraph: null
 - chapter_no: 98
   anchor: source-098
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-098#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22]
 - chapter_no: 99
   anchor: source-099
   paragraph: null
@@ -174,7 +202,8 @@ source_refs:
   anchor: source-100
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/如来佛祖-方向二深化B.md
 word_count: 73549
 updated: null

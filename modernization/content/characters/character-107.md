@@ -52,7 +52,8 @@ source_refs:
   anchor: source-099
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/玄奘-方向二深化.md
 word_count: 7740
 updated: null

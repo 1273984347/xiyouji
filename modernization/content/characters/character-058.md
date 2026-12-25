@@ -26,7 +26,8 @@ source_refs: []
 related:
 - character-014
 - topic-114
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/妖怪谱系深度分析.md
 word_count: 2649
 updated: null

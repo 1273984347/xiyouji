@@ -37,7 +37,8 @@ related:
 - character-061
 - character-091
 - character-119
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/李贽与悟空对照专题.md
 word_count: 8202
 updated: null

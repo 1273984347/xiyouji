@@ -32,7 +32,8 @@ source_refs:
   anchor: source-056
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/六耳猕猴-方向二深化.md
 word_count: 3925
 updated: null

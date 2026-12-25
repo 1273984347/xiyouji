@@ -20,9 +20,14 @@ chapter_refs:
 source_refs:
 - chapter_no: 98
   anchor: source-098
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-098#p022
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [22]
 related: []
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/燃灯古佛外传.md
 word_count: 4229
 updated: null

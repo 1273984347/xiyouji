@@ -24,12 +24,17 @@ source_refs:
   paragraph: null
 - chapter_no: 54
   anchor: source-054
-  paragraph: null
+  paragraph: 9
+  alignment_anchor: source-054#p009
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [9, 1]
 - chapter_no: 55
   anchor: source-055
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/女儿国国王深化专题.md
 word_count: 8012
 updated: null

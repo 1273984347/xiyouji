@@ -131,7 +131,8 @@ source_refs:
   anchor: source-100
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/次要人物关系网络深化.md
 word_count: 5458
 updated: null

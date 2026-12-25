@@ -47,7 +47,11 @@ source_refs:
   paragraph: null
 - chapter_no: 22
   anchor: source-022
-  paragraph: null
+  paragraph: 4
+  alignment_anchor: source-022#p004
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [4]
 - chapter_no: 30
   anchor: source-030
   paragraph: null
@@ -73,7 +77,8 @@ source_refs:
   anchor: source-098
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/沙僧-方向二深化.md
 word_count: 11038
 updated: null

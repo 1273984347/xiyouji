@@ -32,7 +32,8 @@ source_refs:
 related:
 - source-057
 - source-058
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/六耳猕猴深化专题.md
 word_count: 10765
 updated: null

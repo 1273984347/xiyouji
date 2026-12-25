@@ -17,7 +17,8 @@ places:
 chapter_refs: []
 source_refs: []
 related: []
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/四大天王合集专题.md
 word_count: 16901
 updated: null

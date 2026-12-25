@@ -30,7 +30,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 32
   anchor: source-032
-  paragraph: null
+  paragraph: 30
+  alignment_anchor: source-032#p030
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [30, 32, 29]
 - chapter_no: 54
   anchor: source-054
   paragraph: null
@@ -38,7 +42,8 @@ source_refs:
   anchor: source-094
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/玉兔精-方向二深化.md
 word_count: 13586
 updated: null

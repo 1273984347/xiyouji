@@ -22,7 +22,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 73
   anchor: source-073
-  paragraph: null
+  paragraph: 25
+  alignment_anchor: source-073#p025
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [25, 22]
 related:
 - reference-001
 - character-014
@@ -31,7 +35,8 @@ related:
 - character-138
 - character-005
 - character-173
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/百眼魔君.md
 word_count: 2950
 updated: null

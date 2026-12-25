@@ -20,13 +20,22 @@ chapter_refs:
 source_refs:
 - chapter_no: 54
   anchor: source-054
-  paragraph: null
+  paragraph: 9
+  alignment_anchor: source-054#p009
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [9, 15]
 - chapter_no: 55
   anchor: source-055
-  paragraph: null
+  paragraph: 9
+  alignment_anchor: source-055#p009
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [9]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/02-人物深度分析/女儿国国王.md
 word_count: 2721
 updated: null

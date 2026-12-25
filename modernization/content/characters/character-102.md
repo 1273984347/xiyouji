@@ -39,7 +39,8 @@ related:
 - character-187
 - character-131
 - character-058
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/独角兕大王.md
 word_count: 3945
 updated: null

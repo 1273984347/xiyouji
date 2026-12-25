@@ -42,7 +42,8 @@ related:
 - character-100
 - character-192
 - character-058
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/六耳猕猴.md
 word_count: 2532
 updated: null

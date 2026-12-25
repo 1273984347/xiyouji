@@ -40,7 +40,8 @@ related:
 - source-005
 - source-007
 - source-052
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/太上老君深化专题.md
 word_count: 10140
 updated: null

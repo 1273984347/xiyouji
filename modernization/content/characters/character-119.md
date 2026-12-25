@@ -38,7 +38,8 @@ related:
 - character-029
 - character-028
 - character-067
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/王阳明与唐僧心学对照专题.md
 word_count: 6436
 updated: null

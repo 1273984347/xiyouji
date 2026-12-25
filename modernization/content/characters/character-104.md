@@ -33,10 +33,18 @@ chapter_refs:
 source_refs:
 - chapter_no: 18
   anchor: source-018
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-018#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8, 15]
 - chapter_no: 19
   anchor: source-019
-  paragraph: null
+  paragraph: 11
+  alignment_anchor: source-019#p011
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [11]
 - chapter_no: 22
   anchor: source-022
   paragraph: null
@@ -56,7 +64,8 @@ source_refs:
   anchor: source-094
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/猪八戒-方向二深化.md
 word_count: 6353
 updated: null

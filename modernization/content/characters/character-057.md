@@ -350,7 +350,11 @@ source_refs:
   paragraph: null
 - chapter_no: 77
   anchor: source-077
-  paragraph: null
+  paragraph: 34
+  alignment_anchor: source-077#p034
+  alignment_confidence: medium
+  alignment_method: fuzzy
+  aligned_paragraphs: [34]
 - chapter_no: 78
   anchor: source-078
   paragraph: null
@@ -421,7 +425,8 @@ source_refs:
   anchor: source-100
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/妖怪群体组织形态深化.md
 word_count: 3279
 updated: null

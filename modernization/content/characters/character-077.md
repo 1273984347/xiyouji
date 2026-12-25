@@ -38,7 +38,8 @@ related:
 - source-004
 - source-007
 - character-014
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/明代历史原型对照专题.md
 word_count: 8581
 updated: null

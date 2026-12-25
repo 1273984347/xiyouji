@@ -404,7 +404,8 @@ related:
 - culture-004
 - culture-007
 - culture-033
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/猪八戒.md
 word_count: 3292
 updated: null

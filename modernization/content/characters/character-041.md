@@ -61,7 +61,8 @@ related:
 - character-024
 - character-151
 - culture-033
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/太上老君.md
 word_count: 3356
 updated: null

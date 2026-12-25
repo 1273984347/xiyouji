@@ -31,7 +31,8 @@ related:
 - character-138
 - character-100
 - character-192
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/白骨精.md
 word_count: 2140
 updated: null

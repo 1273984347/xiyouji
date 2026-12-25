@@ -382,7 +382,8 @@ related:
 - character-086
 - culture-044
 - culture-004
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/白龙马.md
 word_count: 3759
 updated: null

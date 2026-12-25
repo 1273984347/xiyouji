@@ -39,7 +39,8 @@ related:
 - character-117
 - character-010
 - character-151
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/哪吒.md
 word_count: 3448
 updated: null

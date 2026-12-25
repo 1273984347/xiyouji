@@ -52,7 +52,8 @@ related:
 - topic-097
 - culture-012
 - character-177
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/地府体系深化专题.md
 word_count: 16243
 updated: null

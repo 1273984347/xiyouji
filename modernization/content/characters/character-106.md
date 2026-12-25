@@ -29,7 +29,8 @@ related:
 - character-063
 - character-039
 - topic-097
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/猪八戒深化专题.md
 word_count: 14292
 updated: null

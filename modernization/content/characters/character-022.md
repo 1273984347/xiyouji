@@ -176,7 +176,11 @@ source_refs:
   paragraph: null
 - chapter_no: 27
   anchor: source-027
-  paragraph: null
+  paragraph: 29
+  alignment_anchor: source-027#p029
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [29]
 - chapter_no: 28
   anchor: source-028
   paragraph: null
@@ -269,7 +273,11 @@ source_refs:
   paragraph: null
 - chapter_no: 58
   anchor: source-058
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-058#p017
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [17]
 - chapter_no: 59
   anchor: source-059
   paragraph: null
@@ -395,13 +403,18 @@ source_refs:
   paragraph: null
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-100#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24]
 related:
 - reference-001
 - topic-031
 - character-021
 - character-077
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/02-人物深度分析/取经团队动力学深化专题.md
 word_count: 5899
 updated: null

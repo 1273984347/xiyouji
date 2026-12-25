@@ -401,7 +401,8 @@ related:
 - character-128
 - culture-044
 - culture-004
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/沙僧.md
 word_count: 3201
 updated: null

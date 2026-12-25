@@ -25,14 +25,19 @@ source_refs:
   paragraph: null
 - chapter_no: 95
   anchor: source-095
-  paragraph: null
+  paragraph: 16
+  alignment_anchor: source-095#p016
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [16, 7, 20, 8, 15]
 related:
 - character-051
 - character-146
 - character-163
 - character-158
 - character-014
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/玉兔精.md
 word_count: 5949
 updated: null
