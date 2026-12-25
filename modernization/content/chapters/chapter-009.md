@@ -25,7 +25,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 9
   anchor: source-009
-  paragraph: null
+  paragraph: 6
+  alignment_anchor: source-009#p006
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [6, 12, 18, 5, 7, 22, 21, 3, 15, 27, 23, 9, 25, 14, 10, 19, 11, 8, 4, 28]
 related:
 - chapter-008
 - chapter-010
@@ -35,7 +39,8 @@ related:
 - character-028
 - character-054
 - character-167
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第009回-袁守诚妙算无私曲老龙王拙计犯天条.md
 word_count: 11120
 updated: null

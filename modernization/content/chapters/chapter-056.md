@@ -28,7 +28,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 56
   anchor: source-056
-  paragraph: null
+  paragraph: 12
+  alignment_anchor: source-056#p012
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [12, 17, 22, 13, 7, 9, 32, 10, 20, 27, 16, 11, 30, 29, 14, 26, 3, 31, 19, 23]
 related:
 - chapter-055
 - chapter-057
@@ -38,7 +42,8 @@ related:
 - character-105
 - character-112
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第056回-神狂诛草寇道昧放心猿.md
 word_count: 16436
 updated: null

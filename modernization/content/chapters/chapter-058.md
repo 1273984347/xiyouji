@@ -32,7 +32,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 58
   anchor: source-058
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-058#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8, 17, 5, 7, 13, 18, 19, 3, 6, 11, 16, 9, 2, 4, 1, 15, 12]
 related:
 - chapter-057
 - chapter-059
@@ -47,7 +51,8 @@ related:
 - character-054
 - character-105
 - character-128
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第058回-二心搅乱大乾坤.md
 word_count: 19628
 updated: null

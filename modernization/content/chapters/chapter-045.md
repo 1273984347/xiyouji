@@ -29,7 +29,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 45
   anchor: source-045
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-045#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1, 36, 14, 2, 15, 26, 22, 10, 34, 31, 24, 16, 13, 11, 35, 12, 29, 4, 18, 17]
 related:
 - chapter-044
 - chapter-046
@@ -39,7 +43,8 @@ related:
 - character-105
 - guide-003
 - character-167
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第045回-三清观大圣留名.md
 word_count: 19091
 updated: null

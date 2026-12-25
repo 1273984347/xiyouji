@@ -28,7 +28,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 53
   anchor: source-053
-  paragraph: null
+  paragraph: 23
+  alignment_anchor: source-053#p023
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [23, 10, 28, 2, 35, 9, 31, 15, 38, 30, 13, 11, 27, 29, 20, 37, 40, 12, 25, 18]
 related:
 - chapter-052
 - chapter-054
@@ -40,7 +44,8 @@ related:
 - character-167
 - guide-003
 - character-138
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第053回-禅主吞餐怀鬼孕.md
 word_count: 21875
 updated: null

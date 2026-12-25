@@ -29,7 +29,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 27
   anchor: source-027
-  paragraph: null
+  paragraph: 29
+  alignment_anchor: source-027#p029
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [29, 24, 15, 28, 3, 11, 13, 10, 17, 16, 26, 25, 31, 30, 12, 21, 4, 9, 2, 7]
 related:
 - chapter-026
 - chapter-028
@@ -41,7 +45,8 @@ related:
 - guide-003
 - topic-015
 - character-138
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第027回-尸魔三戏唐三藏.md
 word_count: 11086
 updated: null

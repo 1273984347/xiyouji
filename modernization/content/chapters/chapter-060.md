@@ -30,7 +30,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 60
   anchor: source-060
-  paragraph: null
+  paragraph: 25
+  alignment_anchor: source-060#p025
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [25, 10, 1, 31, 5, 8, 23, 32, 26, 27, 11, 14, 21, 28, 9, 18, 29, 17, 15, 2]
 related:
 - chapter-059
 - chapter-061
@@ -44,7 +48,8 @@ related:
 - character-041
 - character-024
 - character-138
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第060回-牛魔王罢战赴华筵孙行者二调芭蕉扇.md
 word_count: 33995
 updated: null

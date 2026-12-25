@@ -27,7 +27,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 24
   anchor: source-024
-  paragraph: null
+  paragraph: 2
+  alignment_anchor: source-024#p002
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [2, 24, 27, 9, 5, 16, 33, 13, 12, 7, 32, 23, 1, 6, 29, 15, 25, 26, 30, 3]
 related:
 - chapter-023
 - chapter-025
@@ -39,7 +43,8 @@ related:
 - guide-003
 - character-105
 - character-167
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第024回-万寿山大仙留故迹.md
 word_count: 13348
 updated: null

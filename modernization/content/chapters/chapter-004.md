@@ -32,7 +32,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 4
   anchor: source-004
-  paragraph: null
+  paragraph: 27
+  alignment_anchor: source-004#p027
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [27, 18, 11, 12, 10, 22, 1, 25, 29, 28, 6, 14, 13, 26, 20, 30, 2, 19]
 related:
 - chapter-003
 - chapter-005
@@ -44,7 +48,8 @@ related:
 - character-028
 - character-054
 - character-010
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第004回-官封弼马心何足.md
 word_count: 11841
 updated: null

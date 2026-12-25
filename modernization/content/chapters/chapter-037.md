@@ -29,7 +29,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 37
   anchor: source-037
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-037#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8, 6, 11, 14, 9, 29, 26, 30, 23, 32, 4, 27, 10, 28, 31, 22, 20, 16, 7, 19]
 related:
 - chapter-036
 - chapter-038
@@ -37,7 +41,8 @@ related:
 - character-061
 - character-086
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第037回-鬼王夜谒唐三藏悟空神化引婴儿.md
 word_count: 12041
 updated: null

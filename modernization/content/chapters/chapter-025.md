@@ -24,7 +24,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 25
   anchor: source-025
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-025#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8, 23, 4, 29, 36, 2, 12, 33, 13, 5, 20, 24, 25, 7, 11, 3, 1, 22, 28, 31]
 related:
 - chapter-024
 - chapter-026
@@ -35,7 +39,8 @@ related:
 - character-105
 - guide-003
 - character-197
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第025回-镇元仙赶捉取经僧孙行者大闹五庄观.md
 word_count: 12761
 updated: null

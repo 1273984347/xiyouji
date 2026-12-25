@@ -27,7 +27,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 36
   anchor: source-036
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-036#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18, 2, 8, 22, 11, 33, 32, 14, 21, 13, 10, 30, 16, 25, 26, 4, 12, 7, 17, 24]
 related:
 - chapter-035
 - chapter-037
@@ -39,7 +43,8 @@ related:
 - guide-003
 - character-054
 - character-041
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第036回-心猿正处诸缘伏劈破旁门见月明.md
 word_count: 12561
 updated: null

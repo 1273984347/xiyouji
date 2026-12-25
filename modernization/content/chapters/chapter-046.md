@@ -27,7 +27,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 46
   anchor: source-046
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-046#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1, 11, 25, 21, 32, 7, 31, 16, 8, 18, 9, 6, 30, 13, 5, 28, 2, 23, 20, 22]
 related:
 - chapter-045
 - chapter-047
@@ -36,7 +40,8 @@ related:
 - character-086
 - guide-003
 - character-105
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第046回-外道弄强欺正法心猿显圣灭诸邪.md
 word_count: 18852
 updated: null

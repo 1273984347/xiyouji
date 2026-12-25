@@ -31,7 +31,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 41
   anchor: source-041
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-041#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24, 9, 3, 23, 11, 29, 27, 2, 20, 28, 25, 5, 30, 13, 8, 1, 16, 4, 26, 31]
 related:
 - chapter-040
 - chapter-042
@@ -43,7 +47,8 @@ related:
 - guide-003
 - character-100
 - character-138
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第041回-心猿遭火败木母被魔擒.md
 word_count: 15670
 updated: null

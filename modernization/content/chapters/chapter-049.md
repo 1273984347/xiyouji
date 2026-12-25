@@ -30,7 +30,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 49
   anchor: source-049
-  paragraph: null
+  paragraph: 11
+  alignment_anchor: source-049#p011
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [11, 34, 1, 18, 28, 2, 22, 31, 15, 4, 6, 5, 38, 17, 24, 33, 32, 12, 29, 16]
 related:
 - chapter-048
 - chapter-050
@@ -41,7 +45,8 @@ related:
 - character-105
 - guide-003
 - character-138
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第049回-三藏有灾沉水宅观音救难现鱼篮.md
 word_count: 19312
 updated: null

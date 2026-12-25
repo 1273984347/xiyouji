@@ -30,7 +30,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 15
   anchor: source-015
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-015#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18, 29, 19, 13, 2, 31, 11, 32, 24, 22, 4, 6, 9, 14, 1, 12, 27, 16, 28, 10]
 related:
 - chapter-014
 - chapter-016
@@ -42,7 +46,8 @@ related:
 - character-105
 - character-086
 - character-128
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第015回-蛇盘山诸神暗佑鹰愁涧意马收缰.md
 word_count: 11895
 updated: null

@@ -30,7 +30,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 13
   anchor: source-013
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-013#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22, 17, 12, 18, 14, 19, 13, 23, 1, 2, 20, 7, 15, 11, 8, 16, 5, 10]
 related:
 - chapter-012
 - chapter-014
@@ -42,7 +46,8 @@ related:
 - character-112
 - character-054
 - character-041
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第013回-陷虎穴金星解厄.md
 word_count: 11205
 updated: null

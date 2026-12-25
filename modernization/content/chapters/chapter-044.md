@@ -31,7 +31,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 44
   anchor: source-044
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-044#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15, 12, 28, 9, 10, 11, 8, 13, 23, 20, 14, 16, 1, 22, 7, 27, 30, 24, 3, 2]
 related:
 - chapter-043
 - chapter-045
@@ -44,7 +48,8 @@ related:
 - character-093
 - character-174
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第044回-法身元运逢车力心正妖邪度脊关.md
 word_count: 15257
 updated: null

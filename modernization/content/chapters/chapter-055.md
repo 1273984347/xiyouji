@@ -35,7 +35,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 55
   anchor: source-055
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-055#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15, 32, 19, 22, 21, 26, 27, 14, 8, 12, 13, 17, 36, 30, 4, 28, 16, 35, 3, 31]
 related:
 - chapter-054
 - chapter-056
@@ -50,7 +54,8 @@ related:
 - character-162
 - guide-003
 - character-128
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第055回-色邪淫戏唐三藏性正修持不坏身.md
 word_count: 41754
 updated: null

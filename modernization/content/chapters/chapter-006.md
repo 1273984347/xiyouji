@@ -47,7 +47,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 6
   anchor: source-006
-  paragraph: null
+  paragraph: 39
+  alignment_anchor: source-006#p039
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [39, 3, 26, 22, 41, 37, 15, 35, 5, 2, 36, 4, 14, 38, 1, 13, 34, 40, 20, 17]
 related:
 - chapter-005
 - chapter-007
@@ -60,7 +64,8 @@ related:
 - character-086
 - character-054
 - character-041
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第006回-观音赴会问原因.md
 word_count: 14398
 updated: null

@@ -33,7 +33,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 57
   anchor: source-057
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-057#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15, 8, 24, 17, 21, 14, 7, 22, 9, 10, 4, 19, 20, 12, 25, 16, 3, 2, 13, 23]
 related:
 - chapter-056
 - chapter-058
@@ -45,7 +49,8 @@ related:
 - guide-003
 - character-054
 - character-128
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第057回-真行者落伽山诉苦假猴王水帘洞誊文.md
 word_count: 21786
 updated: null

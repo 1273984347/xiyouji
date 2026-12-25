@@ -27,7 +27,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 26
   anchor: source-026
-  paragraph: null
+  paragraph: 11
+  alignment_anchor: source-026#p011
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [11, 19, 1, 7, 13, 6, 5, 27, 21, 26, 24, 16, 8, 12, 4, 14, 3, 20, 15, 28]
 related:
 - chapter-025
 - chapter-027
@@ -39,7 +43,8 @@ related:
 - character-167
 - guide-003
 - character-041
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第026回-孙悟空三岛求方观世音甘泉活树.md
 word_count: 11810
 updated: null

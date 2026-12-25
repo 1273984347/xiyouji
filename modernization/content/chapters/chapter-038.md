@@ -28,7 +28,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 38
   anchor: source-038
-  paragraph: null
+  paragraph: 10
+  alignment_anchor: source-038#p010
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [10, 24, 27, 3, 17, 30, 31, 14, 1, 25, 19, 6, 8, 22, 5, 4, 2, 23, 28, 13]
 related:
 - chapter-037
 - chapter-039
@@ -39,7 +43,8 @@ related:
 - guide-003
 - character-167
 - character-041
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第038回-婴儿问母知邪正金木参玄见假真.md
 word_count: 14936
 updated: null

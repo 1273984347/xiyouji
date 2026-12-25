@@ -30,7 +30,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 2
   anchor: source-002
-  paragraph: null
+  paragraph: 26
+  alignment_anchor: source-002#p026
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [26, 27, 30, 16, 36, 6, 39, 41, 42, 8, 9, 43, 10, 28, 31, 7, 11, 38, 14, 25]
 related:
 - chapter-001
 - chapter-003
@@ -38,7 +42,8 @@ related:
 - character-151
 - guide-003
 - character-041
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第002回-悟彻菩提真妙理.md
 word_count: 10840
 updated: null

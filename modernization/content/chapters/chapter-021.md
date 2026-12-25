@@ -33,7 +33,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 21
   anchor: source-021
-  paragraph: null
+  paragraph: 14
+  alignment_anchor: source-021#p014
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [14, 20, 5, 22, 2, 10, 7, 18, 17, 19, 1, 21, 8, 23, 11, 13, 16, 24, 9]
 related:
 - chapter-020
 - chapter-022
@@ -47,7 +51,8 @@ related:
 - character-093
 - character-103
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第021回-护法设庄留大圣须弥灵吉定风魔.md
 word_count: 11181
 updated: null

@@ -33,7 +33,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 48
   anchor: source-048
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-048#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15, 2, 4, 29, 9, 8, 3, 27, 7, 14, 20, 1, 17, 21, 22, 25, 10, 13, 11, 5]
 related:
 - chapter-047
 - chapter-049
@@ -48,7 +52,8 @@ related:
 - character-094
 - character-103
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第048回-魔弄寒风飘大雪僧思拜佛履层冰.md
 word_count: 16407
 updated: null

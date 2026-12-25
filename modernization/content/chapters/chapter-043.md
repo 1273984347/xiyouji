@@ -39,7 +39,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 43
   anchor: source-043
-  paragraph: null
+  paragraph: 37
+  alignment_anchor: source-043#p037
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [37, 28, 29, 33, 25, 18, 34, 19, 11, 31, 23, 20, 2, 27, 3, 5, 14, 7, 6, 26]
 related:
 - chapter-042
 - chapter-044
@@ -53,7 +57,8 @@ related:
 - character-138
 - guide-003
 - character-128
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第043回-黑河妖孽擒僧去西洋龙子捉鼍回.md
 word_count: 17832
 updated: null

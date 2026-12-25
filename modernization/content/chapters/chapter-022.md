@@ -31,7 +31,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 22
   anchor: source-022
-  paragraph: null
+  paragraph: 40
+  alignment_anchor: source-022#p040
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [40, 19, 36, 11, 37, 18, 14, 24, 4, 12, 3, 23, 9, 38, 8, 32, 17, 34, 10, 27]
 related:
 - chapter-021
 - chapter-023
@@ -43,7 +47,8 @@ related:
 - guide-003
 - character-128
 - character-054
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第022回-八戒大战流沙河.md
 word_count: 11274
 updated: null

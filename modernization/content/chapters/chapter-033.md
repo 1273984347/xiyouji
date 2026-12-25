@@ -26,7 +26,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 33
   anchor: source-033
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-033#p005
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [5, 8, 17, 27, 19, 24, 21, 22, 23, 3, 10, 15, 13, 12, 2, 16, 9, 26, 7, 14]
 related:
 - chapter-032
 - chapter-034
@@ -38,7 +42,8 @@ related:
 - character-105
 - guide-003
 - character-041
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第033回-外道迷真性元神助本心.md
 word_count: 13456
 updated: null

@@ -35,7 +35,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 19
   anchor: source-019
-  paragraph: null
+  paragraph: 19
+  alignment_anchor: source-019#p019
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [19, 13, 14, 18, 27, 10, 17, 25, 15, 7, 9, 8, 21, 23, 1, 4, 22, 6, 24, 16]
 related:
 - chapter-018
 - chapter-020
@@ -47,7 +51,8 @@ related:
 - character-086
 - character-112
 - guide-003
-verification_status: 未核验
+verification_status: verified_with_variants
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第019回-云栈洞悟空收八戒浮屠山玄奘受心经.md
 word_count: 10747
 updated: null

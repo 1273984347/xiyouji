@@ -31,7 +31,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 28
   anchor: source-028
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-028#p005
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [5, 21, 25, 13, 19, 9, 12, 4, 23, 27, 17, 11, 14, 24, 7, 20, 10, 28, 1, 6]
 related:
 - chapter-027
 - chapter-029
@@ -45,7 +49,8 @@ related:
 - character-167
 - character-041
 - character-138
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第028回-花果山群妖聚义.md
 word_count: 10244
 updated: null

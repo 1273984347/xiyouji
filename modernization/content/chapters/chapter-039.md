@@ -34,7 +34,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 39
   anchor: source-039
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-039#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1, 18, 21, 28, 3, 17, 20, 23, 8, 13, 6, 22, 14, 19, 25, 7, 10, 9, 12, 16]
 related:
 - chapter-038
 - chapter-040
@@ -45,7 +49,8 @@ related:
 - character-167
 - character-041
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第039回-一粒金丹天上得三年故主世间生.md
 word_count: 13338
 updated: null

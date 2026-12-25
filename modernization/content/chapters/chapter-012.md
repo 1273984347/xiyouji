@@ -28,7 +28,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 12
   anchor: source-012
-  paragraph: null
+  paragraph: 10
+  alignment_anchor: source-012#p010
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [10, 5, 15, 26, 23, 6, 25, 2, 17, 27, 16, 12, 8, 22, 14, 9, 18, 24]
 related:
 - chapter-011
 - chapter-013
@@ -37,7 +41,8 @@ related:
 - character-167
 - guide-003
 - character-054
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第012回-玄奘秉诚建大会观音显象化金蝉.md
 word_count: 13201
 updated: null

@@ -26,7 +26,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 29
   anchor: source-029
-  paragraph: null
+  paragraph: 2
+  alignment_anchor: source-029#p002
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [2, 18, 14, 15, 22, 16, 12, 19, 10, 4, 21, 17, 11, 5, 3, 20]
 related:
 - chapter-028
 - chapter-030
@@ -37,7 +41,8 @@ related:
 - character-167
 - guide-003
 - character-061
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第029回-脱难江流来国土承恩八戒转山林.md
 word_count: 11475
 updated: null

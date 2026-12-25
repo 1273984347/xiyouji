@@ -28,7 +28,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 30
   anchor: source-030
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-030#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24, 3, 6, 26, 27, 30, 31, 22, 12, 11, 5, 4, 16, 25, 1, 21, 14, 23, 8, 15]
 related:
 - chapter-029
 - chapter-031
@@ -38,7 +42,8 @@ related:
 - character-105
 - guide-003
 - character-128
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第030回-邪魔侵正法意马忆心猿.md
 word_count: 12743
 updated: null

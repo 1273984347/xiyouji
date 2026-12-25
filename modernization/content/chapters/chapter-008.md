@@ -31,7 +31,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 43
+  alignment_anchor: source-008#p043
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [43, 29, 15, 17, 2, 35, 36, 30, 34, 46, 28, 14, 18, 38, 37, 7, 39, 40, 20, 47]
 related:
 - chapter-007
 - chapter-009
@@ -45,7 +49,8 @@ related:
 - character-128
 - character-054
 - character-138
-verification_status: 未核验
+verification_status: verified_with_variants
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第008回-我佛造经传极乐.md
 word_count: 11376
 updated: null

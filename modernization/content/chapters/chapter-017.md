@@ -37,7 +37,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 17
   anchor: source-017
-  paragraph: null
+  paragraph: 33
+  alignment_anchor: source-017#p033
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [33, 30, 11, 17, 20, 24, 35, 41, 22, 42, 6, 9, 16, 15, 40, 28, 18, 1, 10, 12]
 related:
 - chapter-016
 - chapter-018
@@ -52,7 +56,8 @@ related:
 - character-086
 - character-010
 - character-138
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第017回-孙行者大闹黑风山.md
 word_count: 13868
 updated: null

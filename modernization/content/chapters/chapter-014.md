@@ -36,7 +36,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 14
   anchor: source-014
-  paragraph: null
+  paragraph: 25
+  alignment_anchor: source-014#p025
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [25, 27, 37, 24, 21, 7, 13, 22, 10, 19, 39, 5, 34, 33, 11, 40, 28, 16, 36, 12]
 related:
 - chapter-013
 - chapter-015
@@ -45,7 +49,8 @@ related:
 - character-167
 - guide-003
 - character-054
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第014回-心猿归正六贼无踪.md
 word_count: 12242
 updated: null

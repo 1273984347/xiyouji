@@ -30,7 +30,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 5
   anchor: source-005
-  paragraph: null
+  paragraph: 7
+  alignment_anchor: source-005#p007
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [7, 19, 27, 16, 30, 15, 17, 26, 18, 2, 25, 11, 5, 14, 6, 3, 20]
 related:
 - chapter-004
 - chapter-006
@@ -43,7 +47,8 @@ related:
 - guide-003
 - topic-076
 - character-010
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第005回-乱蟠桃大圣偷丹.md
 word_count: 10695
 updated: null

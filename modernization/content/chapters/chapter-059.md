@@ -32,7 +32,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 59
   anchor: source-059
-  paragraph: null
+  paragraph: 25
+  alignment_anchor: source-059#p025
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [25, 5, 13, 19, 22, 9, 14, 6, 1, 3, 15, 18, 23, 2, 7, 8, 16, 11, 12, 17]
 related:
 - chapter-058
 - chapter-060
@@ -48,7 +52,8 @@ related:
 - character-041
 - character-024
 - character-192
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第059回-唐三藏路阻火焰山.md
 word_count: 31906
 updated: null

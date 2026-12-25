@@ -30,7 +30,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 32
   anchor: source-032
-  paragraph: null
+  paragraph: 32
+  alignment_anchor: source-032#p032
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [32, 17, 12, 11, 40, 21, 24, 33, 36, 29, 23, 16, 41, 14, 31, 15, 7, 28, 2, 38]
 related:
 - chapter-031
 - chapter-033
@@ -43,7 +47,8 @@ related:
 - character-167
 - character-041
 - character-138
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第032回-平顶山功曹传信.md
 word_count: 11766
 updated: null

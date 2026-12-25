@@ -28,7 +28,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 18
   anchor: source-018
-  paragraph: null
+  paragraph: 4
+  alignment_anchor: source-018#p004
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [4, 8, 17, 5, 6, 9, 15, 12, 10, 2, 14, 3, 7, 13, 16]
 related:
 - chapter-017
 - chapter-019
@@ -39,7 +43,8 @@ related:
 - character-086
 - character-167
 - character-138
-verification_status: 未核验
+verification_status: verified_with_variants
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第018回-观音院唐僧脱难高老庄行者降魔.md
 word_count: 10608
 updated: null

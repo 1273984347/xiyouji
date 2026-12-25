@@ -30,7 +30,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 21
+  alignment_anchor: source-007#p021
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [21, 23, 22, 17, 18, 27, 42, 28, 31, 45, 1, 48, 13, 19, 20, 25, 26]
 related:
 - chapter-006
 - chapter-008
@@ -45,7 +49,8 @@ related:
 - character-041
 - character-010
 - character-138
-verification_status: 未核验
+verification_status: verified_with_variants
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第007回-八卦炉中逃大圣.md
 word_count: 10000
 updated: null

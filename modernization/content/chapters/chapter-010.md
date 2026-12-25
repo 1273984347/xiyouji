@@ -29,7 +29,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 10
   anchor: source-010
-  paragraph: null
+  paragraph: 12
+  alignment_anchor: source-010#p012
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [12, 20, 15, 33, 6, 7, 4, 10, 22, 11, 24, 19, 5, 27, 14, 8, 31, 26, 13, 28]
 related:
 - chapter-009
 - chapter-011
@@ -37,7 +41,8 @@ related:
 - guide-003
 - character-028
 - character-054
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第010回-二将军宫门镇鬼唐太宗地府还魂.md
 word_count: 14335
 updated: null

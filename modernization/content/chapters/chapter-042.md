@@ -33,7 +33,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 42
   anchor: source-042
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-042#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17, 4, 22, 8, 25, 7, 1, 16, 12, 5, 18, 28, 15, 23, 9, 20, 24, 6, 13, 26]
 related:
 - chapter-041
 - chapter-043
@@ -47,7 +51,8 @@ related:
 - character-138
 - character-094
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第042回-大圣殷勤拜南海观音慈善缚红孩.md
 word_count: 14432
 updated: null

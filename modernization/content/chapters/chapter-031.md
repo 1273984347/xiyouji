@@ -36,7 +36,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 31
   anchor: source-031
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-031#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24, 7, 11, 14, 18, 17, 2, 23, 31, 27, 36, 15, 9, 5, 19, 8, 34, 28, 37, 32]
 related:
 - chapter-030
 - chapter-032
@@ -52,7 +56,8 @@ related:
 - character-187
 - character-195
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第031回-猪八戒义激猴王孙行者智降妖怪.md
 word_count: 13172
 updated: null

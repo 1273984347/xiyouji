@@ -32,7 +32,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 34
   anchor: source-034
-  paragraph: null
+  paragraph: 36
+  alignment_anchor: source-034#p036
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [36, 5, 38, 1, 18, 27, 25, 9, 6, 15, 39, 22, 2, 3, 30, 19, 28, 14, 31, 16]
 related:
 - chapter-033
 - chapter-035
@@ -43,7 +47,8 @@ related:
 - character-167
 - character-041
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第034回-魔王巧算困心猿大圣腾挪骗宝贝.md
 word_count: 13499
 updated: null

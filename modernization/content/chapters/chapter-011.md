@@ -24,7 +24,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 11
   anchor: source-011
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-011#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24, 27, 26, 7, 17, 3, 30, 22, 31, 13, 28, 2, 18, 19, 8, 25, 6, 5, 10, 23]
 related:
 - chapter-010
 - chapter-012
@@ -35,7 +39,8 @@ related:
 - character-086
 - character-054
 - character-167
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第011回-还受生唐王遵善果度孤魂萧瑀正空门.md
 word_count: 13756
 updated: null

@@ -37,7 +37,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 54
   anchor: source-054
-  paragraph: null
+  paragraph: 16
+  alignment_anchor: source-054#p016
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [16, 37, 9, 7, 30, 38, 28, 19, 15, 31, 34, 22, 18, 1, 10, 32, 14, 11, 4, 35]
 related:
 - chapter-053
 - chapter-055
@@ -47,7 +51,8 @@ related:
 - character-105
 - character-167
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第054回-法性西来逢女国心猿定计脱烟花.md
 word_count: 31443
 updated: null

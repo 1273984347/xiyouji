@@ -25,14 +25,19 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 60
+  alignment_anchor: source-001#p060
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [60, 46, 28, 29, 47, 59, 8, 53, 21, 6, 18, 13, 10, 31, 49, 44, 7, 9, 35, 36]
 related:
 - chapter-002
 - character-061
 - guide-003
 - character-151
 - character-112
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第001回-灵根育孕源流出.md
 word_count: 10896
 updated: null

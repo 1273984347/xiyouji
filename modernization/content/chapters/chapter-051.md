@@ -25,7 +25,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 51
   anchor: source-051
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-051#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15, 34, 27, 9, 14, 18, 1, 25, 6, 13, 7, 10, 12, 28, 5, 31, 30, 16, 17, 3]
 related:
 - character-061
 - character-112
@@ -36,7 +40,8 @@ related:
 - chapter-052
 - character-028
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第051回-心猿空用千般计水火无功难炼魔.md
 word_count: 19107
 updated: null

@@ -28,7 +28,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 47
   anchor: source-047
-  paragraph: null
+  paragraph: 19
+  alignment_anchor: source-047#p019
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [19, 20, 31, 1, 10, 18, 27, 2, 26, 15, 8, 9, 22, 4, 17, 30, 6, 13, 29, 23]
 related:
 - chapter-046
 - chapter-048
@@ -39,7 +43,8 @@ related:
 - guide-003
 - character-105
 - character-167
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第047回-圣僧夜阻通天水.md
 word_count: 15910
 updated: null

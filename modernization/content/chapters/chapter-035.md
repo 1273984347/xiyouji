@@ -39,7 +39,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 35
   anchor: source-035
-  paragraph: null
+  paragraph: 3
+  alignment_anchor: source-035#p003
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [3, 6, 5, 4, 1, 22, 8, 28, 25, 21, 15, 23, 18, 27, 26, 10, 14, 7, 29, 11]
 related:
 - chapter-034
 - chapter-036
@@ -54,7 +58,8 @@ related:
 - character-195
 - character-103
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第035回-外道施威欺正性心猿获宝伏邪魔.md
 word_count: 11169
 updated: null

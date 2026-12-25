@@ -31,7 +31,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 11
+  alignment_anchor: source-003#p011
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [11, 9, 12, 16, 1, 8, 10, 23, 13, 22, 15, 18, 17, 21, 2, 20, 19, 5, 6]
 related:
 - chapter-002
 - chapter-004
@@ -39,7 +43,8 @@ related:
 - character-112
 - character-046
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第003回-四海千山皆拱伏.md
 word_count: 10581
 updated: null

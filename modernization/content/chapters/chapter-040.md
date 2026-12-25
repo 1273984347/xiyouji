@@ -33,7 +33,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 40
   anchor: source-040
-  paragraph: null
+  paragraph: 21
+  alignment_anchor: source-040#p021
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [21, 14, 20, 8, 9, 22, 12, 15, 6, 11, 2, 13, 18, 10, 5, 4, 17, 1, 16, 3]
 related:
 - chapter-039
 - chapter-041
@@ -47,7 +51,8 @@ related:
 - character-105
 - character-167
 - character-192
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第040回-婴儿戏化禅心乱.md
 word_count: 13791
 updated: null

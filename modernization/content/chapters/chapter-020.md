@@ -36,7 +36,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 20
   anchor: source-020
-  paragraph: null
+  paragraph: 25
+  alignment_anchor: source-020#p025
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [25, 6, 29, 11, 5, 32, 17, 18, 30, 13, 8, 1, 10, 28, 14, 9, 16, 24, 22, 23]
 related:
 - chapter-019
 - chapter-021
@@ -47,7 +51,8 @@ related:
 - character-211
 - character-093
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第020回-黄风岭唐僧有难半山中八戒争先.md
 word_count: 11224
 updated: null

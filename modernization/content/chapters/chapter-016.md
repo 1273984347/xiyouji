@@ -26,7 +26,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 16
   anchor: source-016
-  paragraph: null
+  paragraph: 20
+  alignment_anchor: source-016#p020
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [20, 27, 9, 14, 34, 11, 10, 35, 12, 31, 26, 32, 29, 1, 16, 17, 13, 3, 30, 15]
 related:
 - chapter-015
 - chapter-017
@@ -36,7 +40,8 @@ related:
 - character-112
 - guide-003
 - character-054
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第016回-观音院僧谋宝贝黑风山怪窃袈裟.md
 word_count: 12532
 updated: null

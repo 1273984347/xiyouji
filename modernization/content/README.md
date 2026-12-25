@@ -120,3 +120,19 @@ python3 ../tools/validate.py ./content
   is_primary/in_search_index 字段。
 - 重新生成：`python3 ../tools/aggregate.py`（幂等；聚合前清单在
   `../pre-aggregation-manifest.json`）。
+
+## 段落级引用对齐（2026-12-25）
+
+`tools/align_citations.py` 将 `source_refs` 从回级对齐到段落级：
+以正文引文片段与原文段落做规范化精确/模糊匹配，置信分档
+high（精确长片段）/ medium（短片段或强模糊）/ low（弱证据，不回写）。
+高+中置信共 644 条已回写 frontmatter：`paragraph`（段号）、
+`alignment_anchor`（如 `source-027#p029`）、`alignment_confidence`、
+`alignment_method`、`aligned_paragraphs`（该回全部有引文证据的段落，
+按证据权重排序，`paragraph` 为首选）。`index.json` 条目同步含
+`aligned_source_refs`。全量结果与未对齐清单在
+`../citation-alignment.json`，报告见审计报告目录的
+`xiyouji-citation-alignment.md`。重新运行：
+`python3 ../tools/align_citations.py --write`（幂等；不带 `--write`
+为 dry-run）。注意：原文每回末段「单字解释」为字表附录，已排除匹配；
+`source_refs` 中大量条目只是回目提及、无引文证据，保持回级不强行对齐。

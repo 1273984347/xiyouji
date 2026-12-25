@@ -31,7 +31,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 52
   anchor: source-052
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-052#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18, 6, 25, 32, 15, 20, 10, 5, 29, 11, 1, 28, 33, 14, 8, 19, 31, 21, 12, 16]
 related:
 - character-061
 - character-028
@@ -46,7 +50,8 @@ related:
 - character-112
 - character-086
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第052回-悟空大闹金山兜洞如来暗示主人公.md
 word_count: 18686
 updated: null

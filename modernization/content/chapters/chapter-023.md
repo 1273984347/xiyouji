@@ -32,7 +32,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 23
   anchor: source-023
-  paragraph: null
+  paragraph: 32
+  alignment_anchor: source-023#p032
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [32, 20, 15, 35, 3, 13, 19, 2, 7, 29, 31, 23, 22, 17, 30, 5, 4, 36, 10, 14]
 related:
 - chapter-022
 - chapter-024
@@ -42,7 +46,8 @@ related:
 - character-105
 - character-167
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第023回-三藏不忘本四圣试禅心.md
 word_count: 11106
 updated: null
