@@ -8,7 +8,8 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import verify_delivery as V  # noqa: E402
 
 _captured = {}
@@ -35,7 +36,7 @@ out = {
     "warns": _captured["warns"],
     "timings": dict(sorted(_captured["timings"].items(), key=lambda kv: -kv[1])),
 }
-path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "_w1533_rust_profile.json")
+path = os.path.join(ROOT, "scripts", "output", "_w1533_rust_profile.json")
 with open(path, "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=2)
 print("WROTE %s segments=%d rc=%s" % (path, out["segment_count"], rc))

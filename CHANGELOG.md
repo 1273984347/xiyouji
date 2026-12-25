@@ -1,3 +1,14 @@
+### W1534（2026-12-26）：Dependabot 9 项按 dependency-audit.yml 口径处理——安全修复与残余跨 major 面登记
+
+> - **来源**：用户 2026-12-26 01:36 令「可以，直接推送这 2 笔；Dependabot 那 9 项也一起处理」；判据口径 `.github/workflows/dependency-audit.yml` 与 `scripts/check_dep_vulns.py --strict --json --skip-python`（high/critical 判红，low/moderate 只报告；Python 面由 ci.yml dependency-scan 承担；修复只用 npm audit fix 不 --force、禁跨 major）。
+> - **文件**：xiyouji-agent-web/package-lock.json、CHANGELOG.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、site/rss.xml、archive/scripts/batches/w15xx/_w1533_attrib.py、archive/scripts/batches/w15xx/_w1533_dual_check.py、archive/scripts/batches/w15xx/_w1533_profile.py、docs/11-方案报告/计划方案/执行前计划-T142-Rust分层渐进改造.md、docs/11-方案报告/计划方案/T142-任务计划执行与经验沉淀报告-2026-12-24.md、docs/11-方案报告/调研与数据复盘/Rust试点性能实测与语义修复复盘-2026-12-25.md、scripts/lint_links_rs/README.md
+> - **9 项清单（Dependabot 开放告警实读）**：3 high + 6 medium；npm 7 项全在 `xiyouji-agent-web/package-lock.json`（es-toolkit 1 项 high GHSA-mc5p-3gj7-h877；domutils 6 项 2 high + 4 medium GHSA-42h4-gpjh-8xhf / 67qx-9g9r-35qr / 5pwf-qwq7-cwxj / f3vc-4w2g-4762 / pvqx-4ghw-x6gp / qx47-vpjg-465w），pip 2 项 Pillow CVE-2026-137940 GHSA-rr9w-vmjp-9cg9（medium，`scripts/requirements.txt` 与 `scripts/requirements-hashed.txt`，W1527 已登记 ignore-with-expiry·上游无修复版）。
+> - **安全修复**：按 workflow 对 scripts / scripts/lighthouse / xiyouji-agent-web / xiyouji-desktop 四锁文件跑 `npm audit fix --package-lock-only --no-audit --no-fund`；es-toolkit 1.52.0 → 1.54.0（≥1.53.1，消除 #120）、@tdesign-react/chat 1.1.0 → 1.2.0（替代 npm audit 原 1.0.2 降级建议）；其余三面 0 脆弱。
+> - **残余与根因**：`check_dep_vulns.py --strict --json --skip-python` 仍报 6 high（@tdesign/web-components-chat@1.3.5、cherry-markdown@0.11.16 内嵌 jsdom@20.0.3/parse5@7.3.0、domutils@3.2.2、htmlparser2@10.1.0），根因＝@tdesign-react/chat@1.2.0 传递依赖需跨 major（domutils 4.1.0 / jsdom 29）方可消除，workflow 禁 --force 故不擅自强升；Pillow 2 条维持 W1527 豁免并月度复核。
+> - **链尾暴露根因修复**：① 手工在 HANDOVER 插入 W1534 块后 cascade 走「段已存在⇒幂等跳过」分支未触发补滚，C7 概要块 7 > 6（3 例单测红）⇒ 跑 `python scripts/batch_cascade.py --rotate-only --spec scripts/output/_w1534_spec.json --apply` 滚掉 W1528 并同步指针 W1529；② W1533 三件 `_w1533_*.py` 滞留 `scripts/` 根触发第 42 门禁 C4「历史批脚本滞留」（台账 max W1534）⇒ 按「脚本三档归位」`git mv` 至 `archive/scripts/batches/w15xx/`，同步修正 ROOT 上溯层级（脚本归档后仍可复算，1 提交对拍 PASS）与 4 份文档引用；③ 登记面补登 W1534 台账认领行（腾窗 W1474）。
+> - **验证**：`npm run build`（tsc -b && vite build）通过；`npm run test:all`（server + integration + client 67 passed）全绿；verify full 88 段全绿、pytest 2545 passed。
+> - **状态**：已落地（认领 W1534·已提交·hash 待下批反填）。
+
 ### W1533（2026-12-24）：Rust 分层渐进改造·阶段 0 剖析证伪（Go 51.7%）、阶段 1 零依赖试点通过（20/20 对拍 0 差异·4.42×）与双轨接入落地
 
 > - **来源**：用户 2026-12-24 指令「先按照项目内的模板写计划方案然后再按照优先级顺序开始执行」；上游调研 `docs/11-方案报告/调研与数据复盘/Rust重写可行性调研报告-2026-12-24.md`（HEAD `29c2467f4`），权威模板 `docs/12-提示词库/04-任务执行提示词.md`。
@@ -691,7 +702,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1533），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1534），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -736,23 +747,6 @@
 > - **遗留**：① 部署冒烟无承接需决定（重建 or 并入 `batch_screenshots.js`）；② 370 条无锚点条目本批确认「没有锚点」而非「锚点失效」，是否补锚需另行评估。
 > - **改动分级**：4 处坑表条目补/改形态字段 + 1 份核验报告；无代码与判据改动。
 > - **文件**：docs/11-方案报告/治理与核查/w1471-坑表锚点全量核验.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls-topics/flow-collab.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1470（2026-12-13）：坑表锚点抽查（38 条清单）+ 四陷阱处理说明
-
-**本批要点**（W1470·抽查与说明）：
-
-> **来源**：用户 2026-12-13 指令「抽查 37 处没写形态的条目，列个清单；把这次四陷阱的处理整理成一页说明」。
-> - **抽查结果：38 条**（原估 37）「有机器锚点但无 `⇒ **形态**` 字段」。分类：
->   - **A 有效锚点 30 条**（槽号 / 现役脚本，可直接回填）；
->   - **B 锚点已失效 4 条**（详见下）；
->   - **C 无锚点但判据已在 3 条**（W1460 判据化过，当时只出处置表没回填条目）。
-> - **副产品比清单更有价值：捞出 6 个失效脚本锚点**——`_w553_jiacheck.py` / `_w663_close_cascade.py` / `_deploy_smoke.js` / `_w554_review.js`（**已归档**）+ `render-state-audit.js` / `sync_skills.py`（**全仓找不到**）。前 4 个被 4 条坑表条目当作「已固化进」的依据 ⇒ **幽灵锚点的另一种形态**。小样本失效率 **10.5%**，按同比例推算全仓 435 条可能有约 40 个失效锚点。
-> - **这验证了 W1445 诊断的核心结论**：「已守卫」是自述，必须逐条核锚点。W1459 在 A 类 41 条上证明过（68% 可信度），本批在 38 条小样本上再次证明。
-> - **四陷阱一页说明**（`w1469-四陷阱处理说明.md`）：逐条定可判性——①单层 glob / ③ugrep / ④磁盘≠跟踪**可判**（已落判据含自测与双轴探针）；②`grep -n` 行号混读**不可判**（人读错非代码错），**写明理由而非拿弱判据充数**。附两次误报（④ 语义过宽判进 12 个无关函数 / ① `echo` 条件漏检最常见形态），记作「按词面写判据必返工」第六次。
-> - **处置建议（清单 §三，按优先级）**：① 改锚 4 条失效（30 分钟·幽灵锚点最危险）→ ② 回填 C 组 3 条（15 分钟）→ ③ 批量回填 A 组 30 条（1 小时）→ ④ 全量扫其余 397 条锚点有效性（单独批）。
-> - **改动分级**：两份文档（清单 + 说明），无代码与判据改动。
-> - **文件**：docs/11-方案报告/治理与核查/w1470-坑表锚点抽查清单.md、docs/11-方案报告/治理与核查/w1469-四陷阱处理说明.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

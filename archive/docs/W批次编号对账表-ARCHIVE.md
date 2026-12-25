@@ -1514,3 +1514,5 @@
 | W1472 | 部署冒烟重建（`deploy_smoke.js`·补 W1471 真缺口） | 47778f3edafe191bd3f717392af01c63851e476f | W1472 | **已收官**（git 反填） | 本会话（W1472） | scripts/deploy_smoke.js | 本会话（W1472） | scripts/deploy_smoke.js · tests/unit/test_w1472_deploy_smoke.py · docs/agent/pitfalls-topics/data-trust.md · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 - 2026-12-24（修剪迁入 1 行·W1473-W1473·号序切分）
 | W1473 | A5 第九维补位：明代海外贸易与四洲-通关框架对照专题 | 255f05cbf | W1473 | **已收官**（255f05cbf·git 反填·共 3 笔·P-43-01） | 本会话（W1473） | docs/04-文化与历史背景/明代海外贸易与四洲通关框架对照专题.md | 本会话（W1473） | docs/04-文化与历史背景/明代海外贸易与四洲通关框架对照专题.md · docs/INDEX.md · scripts/output/stats.json · site/static/js/search-index-*.js · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+- 2026-12-26（修剪迁入 1 行·W1474-W1474·号序切分）
+| W1474 | rebuild_section 段边界根修（`## [Unreleased]` 被吞） | 9190730f4f51970de937f08b8dda78f315e6a307 | W1474 | **已收官**（git 反填） | 本会话（W1474） | scripts/rebuild_section.py | 本会话（W1474） | scripts/rebuild_section.py · tests/unit/test_w1474_rebuild_segment_boundary.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |

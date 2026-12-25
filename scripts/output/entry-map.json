@@ -1,15 +1,15 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 257,
+ "total_scripts": 254,
  "by_category": {
   "gate": 76,
   "ci": 27,
   "hook": 2,
   "make": 11,
-  "script": 62,
+  "script": 61,
   "test": 46,
   "doc": 5,
-  "none": 28
+  "none": 26
  },
  "rows": [
   {
@@ -137,44 +137,6 @@
    "docs": [
     "docs/00-导读/遗留总账.md"
    ]
-  },
-  {
-   "script": "scripts/_w1533_attrib.py",
-   "cat": "none",
-   "gate_slots": 0,
-   "ci": [],
-   "hook": [],
-   "by_script": [],
-   "make": [],
-   "tests": [],
-   "weak_refs": [],
-   "docs": []
-  },
-  {
-   "script": "scripts/_w1533_dual_check.py",
-   "cat": "none",
-   "gate_slots": 0,
-   "ci": [],
-   "hook": [],
-   "by_script": [],
-   "make": [],
-   "tests": [],
-   "weak_refs": [],
-   "docs": []
-  },
-  {
-   "script": "scripts/_w1533_profile.py",
-   "cat": "script",
-   "gate_slots": 0,
-   "ci": [],
-   "hook": [],
-   "by_script": [
-    "_w1533_attrib.py"
-   ],
-   "make": [],
-   "tests": [],
-   "weak_refs": [],
-   "docs": []
   },
   {
    "script": "scripts/a11y_audit.py",
@@ -3843,7 +3805,6 @@
     "tests/unit/test_lint_links_refactor.py"
    ],
    "weak_refs": [
-    "_w1533_dual_check.py",
     "check_reference_gaps.py",
     "verify_delivery.py",
     "worktree_rehearse.py"
@@ -4691,8 +4652,6 @@
     "hook:pre-commit"
    ],
    "by_script": [
-    "_w1533_attrib.py",
-    "_w1533_profile.py",
     "agent_start.py",
     "build_entry_map.py",
     "check_claude_md.py",
@@ -4723,8 +4682,6 @@
     "tests/unit/test_w1530_parallel.py"
    ],
    "weak_refs": [
-    "_w1533_attrib.py",
-    "_w1533_profile.py",
     "agent_start.py",
     "batch_closeout.py",
     "build_entry_map.py",

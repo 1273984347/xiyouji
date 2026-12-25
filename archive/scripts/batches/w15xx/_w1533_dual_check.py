@@ -13,7 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[4]
 PY_SCRIPT = ROOT / "scripts" / "lint_links.py"
 RS_BIN = ROOT / "tmpe" / "rust-target" / "release" / "lint_links_rs.exe"
 WT_BASE = ROOT / "tmpe" / "w1533_wt"

@@ -14,7 +14,7 @@ import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 SCRIPTS = os.path.join(ROOT, "scripts")
 PROFILE = os.path.join(SCRIPTS, "output", "_w1533_rust_profile.json")
 OUT = os.path.join(SCRIPTS, "output", "_w1533_rust_attribution.json")

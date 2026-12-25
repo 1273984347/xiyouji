@@ -5,7 +5,7 @@
 >
 > 数据源：`verify_delivery.py` 的 `Gate(script=…)` 注册 · `.github/workflows/*.yml` · `.githooks/*` · `Makefile` 目标 · `scripts/` 内其他脚本正文中的文件名引用 · `tests/` 单测引用 · `docs/` 与根级治理文档中的 `scripts/<name>`（排除 `archive/`、`CHANGELOG.md`、`scripts/output/`）。
 >
-> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **257** 个。
+> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **254** 个。
 
 ## 摘要
 
@@ -15,10 +15,10 @@
 | CI 独立 | 27 | 由 .github/workflows 调用、未挂门禁，push 时在 CI 执行 |
 | 钩子 | 2 | 由 git 钩子调用、且未挂门禁 |
 | Makefile 目标 | 11 | 无门禁/CI/钩子入口，由 Makefile 目标触发（人工 `make <目标>`） |
-| 脚本互调 | 62 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
+| 脚本互调 | 61 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
 | 单测覆盖 | 46 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
 | 文档指令 | 5 | 只在文档里出现，靠文档中的命令人工触发 |
-| 无入口 | 28 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
+| 无入口 | 26 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
 
 ### 口径与局限（读表前必看）
 
@@ -164,7 +164,7 @@
 | `scripts/lint_links.py` | make `links` |
 | `scripts/release.py` | make `release` |
 
-## 脚本互调（62）
+## 脚本互调（61）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -172,7 +172,6 @@
 | `scripts/_cite_probe.py` | `agent_start.py`、`check_claude_md.py` |
 | `scripts/_gen_search_index.py` | `agent_start.py`、`check_search_index_fresh.py`（另 2 处） |
 | `scripts/_render_scope.js` | `check_dark_state_gate.js` |
-| `scripts/_w1533_profile.py` | `_w1533_attrib.py` |
 | `scripts/agent_protocol.py` | `agent_relay.py` |
 | `scripts/agent_validate.py` | `agent_protocol.py`、`agent_relay.py` |
 | `scripts/archive_ledger_rows.py` | `batch_closeout.py`、`check_doc_size_budget.py`（另 2 处） |
@@ -292,13 +291,13 @@
 | `scripts/inject_visit_log.py` | `docs/00-导读/W批次编号对账表.md` |
 | `scripts/spot_check_nlp.py` | `docs/agent-guardrails/merge-patch.md`、`docs/superpowers/plans/2026-09-30-maintenance-backlog-registry.md` |
 
-## 无入口（28）
+## 无入口（26）
 
 > 五类入口均未命中。多数是一次性/取证脚本，也可能是漏登记的入口——**不要按本表直接删**，先用 `git log -1 -- <路径>` 看它最近被谁改。
 
-**完全无引用（5）**——各入口面与 `scripts/`、`tests/` 内均无痕迹：
+**完全无引用（3）**——各入口面与 `scripts/`、`tests/` 内均无痕迹：
 
-`scripts/_check_pipeline_consistency.py`、`scripts/_w1533_attrib.py`、`scripts/_w1533_dual_check.py`、`scripts/patch_ratio.py`、`scripts/render_classify_probe.js`
+`scripts/_check_pipeline_consistency.py`、`scripts/patch_ratio.py`、`scripts/render_classify_probe.js`
 
 **仅被提及、无调用语义（23）**——只在其他脚本的注释/说明里出现，按 STRONG_CTX 判据不算调用：
 

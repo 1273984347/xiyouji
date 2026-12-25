@@ -35,7 +35,7 @@ cargo --version
 
 ```bash
 tmpe/rust-target/release/lint_links_rs.exe --dir site
-python scripts/_w1533_dual_check.py --limit 20 --step 36 --path scripts/output/_w1533_dual_check.json
+python archive/scripts/batches/w15xx/_w1533_dual_check.py --limit 20 --step 36 --path scripts/output/_w1533_dual_check.json
 ```
 
 20 个历史提交集 × site/docs = 40 组逐行 0 差异、退出码全等；当前 HEAD `--dir site` 25,383 行逐字节一致。墙钟中位数 23.741s → 5.367s（4.42×，−77.4%）。
