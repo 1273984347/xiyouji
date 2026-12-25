@@ -1,3 +1,12 @@
+### W1535（2026-12-26）：四份模板统一复核：W1515-W1534 进展回写与校准戳刷新
+
+> **来源**：用户 2026-12-26 令按批次流程把四份模板统一复核并刷新到 W1534；复核前实测对抗审查模板 W1514 距当前 W1534 恰 20 批触发 WARN、三份角色模板 W1516 距 18 批临近阈值。
+> - **对抗审查模板**：校准戳 W1514 → W1534；A 补单笔与推送边界（W1523/W1531），B 补归档滚动全卷口径（W1518），C 补并行等价与安全依赖判据（W1526/W1530/W1527/W1534），D 补双轨对拍与脚本去重约束（W1533/W1519），E 补治理精简后口径（W1521/W1524），F 补退役碑注与 C11 顶段状态行（W1520-W1522/W1532），G 补并发只读 git 约束（W1530）；维护段数字改为 W1534 实测 verify 88 段、坑表 440 条。
+> - **三份角色模板**：校准戳 W1516 → W1534；closeout 补六文档收敛核心 2、C11 状态行、台账与 HANDOVER 在途单源、TODOS §一 退役、单笔 hash 待下批反填属正常态；reconcile 补当前登记面口径（在途单源/台账归档/遗留总账/退役不算缺失）与归档全卷硬要求、W1528 实证；text-audit 补跨 2 月过期口径与 stats/现跑复核、退役归档与历史段不算待清理、单笔待反填不判过期；三份均补模板自身维护段。
+> - **验证（全绿）**：`check_audit_trigger.py` 校准对拍四模板均 W1534 零告警；`--emit-prompt` 与三角色 `--emit-role-prompt` 实跑零残余占位符；`check_audit_trigger.py --self-test` 通过；`check_doc_sync.py` 0 FAIL、`check_gov_doc_claims.py` 0 FAIL；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1535·已提交·hash 待下批反填）。
+> - **文件**：docs/agent/adversarial-audit-prompt.md、docs/agent/closeout-agent-prompt.md、docs/agent/reconcile-agent-prompt.md、docs/agent/text-audit-agent-prompt.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md
+
 ### W1534（2026-12-26）：Dependabot 9 项按 dependency-audit.yml 口径处理——安全修复与残余跨 major 面登记
 
 > - **来源**：用户 2026-12-26 01:36 令「可以，直接推送这 2 笔；Dependabot 那 9 项也一起处理」；判据口径 `.github/workflows/dependency-audit.yml` 与 `scripts/check_dep_vulns.py --strict --json --skip-python`（high/critical 判红，low/moderate 只报告；Python 面由 ci.yml dependency-scan 承担；修复只用 npm audit fix 不 --force、禁跨 major）。
@@ -702,7 +711,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1534），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1535），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -732,21 +741,6 @@
 > - **另一处判据缺陷根修**：`parse_todos_active` 原扫行首条目**整行** ⇒ 标题里提到的他批号（`W1472 补 W1471 真缺口`）被当成在途 ⇒ 契约恒红、**逼人改写条目文字迎合解析器**。改为只取条目开头批号（101 例相关测试全过）。
 > - **改动分级**：1 个重建脚本（含 docstring 与血缘）+ 5 例守卫 + 1 处坑表形态字段更新。
 > - **文件**：scripts/deploy_smoke.js、tests/unit/test_w1472_deploy_smoke.py、docs/agent/pitfalls-topics/data-trust.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1472_cascade_files.txt
-
-
-### W1471（2026-12-13）：坑表锚点全量核验（435 条·4 真失效）
-
-**本批要点**（W1471·435 条全量核验）：
-
-> **来源**：用户 2026-12-13 指令「先做 4」（W1470 清单 §三 第 4 项：全量扫其余 397 条锚点有效性）。
-> - **全量结果**：431 条里**只有 65 条有机器锚点**——脚本 43（38 现役 / 4 归档 / 1 已退役）+ 槽号 22（19 有效 / 3 已查明为重排）。**锚点有效率 93.4%（57/61）**，真失效 **4 个**。
-> - **纠正 W1470 的外推错误（本批最重要的一条）**：W1470 按「38 条样本 4 个失效 ⇒ 10.5% ⇒ 435 条约 40 个」推算，**分母错了**——435 条里 370 条是纯叙述型条目、压根没有锚点。正确分母是「有锚点的约 60 条」。**10.5% 这个比例没错，错在它乘的是 435 而不是 65。**
-> - **4 个真失效锚点处置**：① cascade L15（`_w553_jiacheck` / `_w663_close_cascade` 均归档）——**无缺口**，`.gitattributes` 已定形 eol=lf，W1463 判过不做判据；② data-trust L19（`_deploy_smoke.js` 归档）——**真缺口**：原职责 http.server + Playwright 断言 4xx/pageerror 无现役承接，`batch_screenshots.js` 只覆盖截图；③ js-csp L13（`_w554_review.js` 归档）——**已改锚**到 `batch_screenshots.js`（W1460 已补实现 + 守卫）；④ flow-collab L47（举例含 `sync_skills.py`）——该脚本随第 16 门禁 W562 退役，**举例过时但结论成立**。
-> - **一个假阳性**：首轮报 6 个失效，其中 `render-state-audit.js` 是假的——条目原文是 `render-state-audit.jsonl`（**产物文件**），正则 `\.(?:py|js|sh)` 把 `.jsonl` 里的 `js` 截成了 `.js`。加词边界 `(?![a-z])` 后修正。**同 W1469 教训：正则边界比想象中松，`.jsonl`/`.json`/`.jsx` 都会被 `\.js` 命中。**
-> - **与 A 类核验的对比（有价值的判断）**：A 类 41 条「已守卫」可信度 **68%**（W1459），本批全量锚点有效率 **93.4%**。差异原因：A 类按「文本含锚点词」筛（自称有），本批按「实际写了路径/槽号」筛（写清了在哪）——**「写清具体位置」这个动作本身就在过滤**。这也反证 W1462/W1464 回填形态字段的价值。
-> - **遗留**：① 部署冒烟无承接需决定（重建 or 并入 `batch_screenshots.js`）；② 370 条无锚点条目本批确认「没有锚点」而非「锚点失效」，是否补锚需另行评估。
-> - **改动分级**：4 处坑表条目补/改形态字段 + 1 份核验报告；无代码与判据改动。
-> - **文件**：docs/11-方案报告/治理与核查/w1471-坑表锚点全量核验.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls-topics/flow-collab.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

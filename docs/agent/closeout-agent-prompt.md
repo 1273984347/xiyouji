@@ -1,6 +1,6 @@
 # 收官官职责书（沙悟净位 · W1035 建）
 
-> **上次校准：W1516**（同族模板机器对拍：`check_audit_trigger.py` 扫描本戳 ≥20 批 WARN / ≥40 批 preflight FAIL；派发 prompt 用 `python scripts/check_audit_trigger.py --emit-role-prompt closeout` 自动填充占位符）
+> **上次校准：W1534**（W1535 复核回写：单笔 hash 下批反填、C11 状态行、TODOS §一 退役、六文档收敛核心 2；同族模板机器对拍：`check_audit_trigger.py` 扫描本戳 ≥20 批 WARN / ≥40 批 preflight FAIL；派发 prompt 用 `python scripts/check_audit_trigger.py --emit-role-prompt closeout` 自动填充占位符）
 > **何时用**：批次提交前，把「验与补」外包给 subagent 时派发本职责书。
 > **编制位出处**：《取经编制表》§2 甲组 · **沙悟净 · 收官官**（回目锚点 22 · 29 · 100）。
 
@@ -41,12 +41,15 @@
 把这一批「收干净」——只做验与补的判断，不做施工。
 
 ## 必做（逐条给结果）
-1. **全量门禁**：`python scripts/verify_delivery.py`，抄录汇总行与每个 FAIL 的原文（不要只写「N 项 FAIL」）。
+1. **全量门禁**：`python scripts/verify_delivery.py --scope full`，抄录汇总行与每个 FAIL 的原文（不要只写「N 项 FAIL」）。
 2. **指针面核对**：读 `{{SPEC_PATH}}` 与 `{{CASCADE_FILES}}`，
-   逐条核对版段与版本指针是否已同步到本批。（数量以**当次级联输出**为准，不要照抄历史数字。）
-3. **计数一致性**：`python scripts/check_doc_sync.py`（含 C5e 坑表分项五处对账）。
-4. **台账**：`docs/00-导读/W批次编号对账表.md` 里本批行的「状态」是否与实况相符（已收官 / 在途）；
-   commit 列是否已回填。
+   逐条核对版段与版本指针是否已同步到本批。当前口径（W1534 校准）：六文档收敛核心 2（CHANGELOG + HANDOVER），
+   版本面为 CHANGELOG 规则段 + CITATION + HANDOVER（W1521）；README/STRUCTURE/项目说明/工作流 README 版本行已退役，
+   不得再按旧六文档口径报缺失。（数量以**当次级联输出**为准，不要照抄历史数字。）
+3. **计数一致性**：`python scripts/check_doc_sync.py`（含 C5e 坑表分项五处对账、C11 顶段状态行终态对拍）。
+4. **台账与在途单源**：`docs/00-导读/W批次编号对账表.md` 里本批行的「状态」是否与实况相符（已收官 / 在途）、
+   commit 列是否符合实况；HANDOVER「当前在途」与台账两向一致（W1521 起 TODOS §一 退役，仅查 §二后续队列）；
+   单笔模式下 hash「待下批反填」属正常态（W1523/W1531），不报未提交。
 5. **体积窗**：`python scripts/check_doc_size_budget.py`。
 6. **遗留两分类声明（W1306 立·必填）**：收官报告必须把遗留拆成两类并逐条给出——
    **① 我能单方面闭合的**（**必须为 0**：若有则本批不得收官，先修掉；含「我自己造成的」如链外再改文件、清单未同步、判据自造残留）
@@ -77,3 +80,8 @@
 
 - W1019–W1034 期间，主会话每批都在手工做上述 5 项核对，**至少白跑过 6 次门禁**（第 51 槽 spec 不同步）。
 - 固化成职责书后，这部分重复劳动可外包，主会话只做「看到报告后决定修什么」。
+
+## 模板自身的维护
+
+- 头部校准戳由 `check_audit_trigger.py` 对拍（≥20 批 WARN / ≥40 批 preflight FAIL；缺失 fail-closed WARN）；每次复核回写刷新戳。
+- 当期事实由 `--emit-role-prompt closeout` 注入，正文只留稳定验收项；新增项标来源批（如「W1534 校准新增」）。

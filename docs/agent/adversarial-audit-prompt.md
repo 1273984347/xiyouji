@@ -1,6 +1,6 @@
 # 对抗式审查派发模板（W1000 沉淀 · 触发器 scripts/check_audit_trigger.py）
 
-> **上次校准：W1514**（校准含义见文末「模板自身的维护」；W1514 起由 `check_audit_trigger.py`
+> **上次校准：W1534**（W1535 复核回写：纳入 W1515-W1534 治理精简、单笔收官、归档全卷、安全依赖与 Rust 双轨等检查项；校准含义见文末「模板自身的维护」；W1514 起由 `check_audit_trigger.py`
 > 机器对拍：距校准 ≥20 批 WARN、≥40 批 preflight FAIL；审查批晚于校准戳亦 WARN）
 >
 > **何时用**：触发器 ≥20 批点名时，或重大机制落地后主动派发。派发者 = 任意会话，
@@ -35,20 +35,38 @@ A. 仓库完整性：git status / git log -5 / HEAD 与 origin 关系 / git ls-f
    **跨平台文件名大小写核对**（W1228 校准新增：工具常量里的归档/数据文件名 vs `git ls-files`
    实名逐字符比对——Windows 大小写不敏感会把写错的常量掩盖成「一直正常」，Linux/CI 即死；
    实证：archive_segments.py 曾把 file-index-ARCHIVE.md 写成大写形态存活 40+ 批）
-B. 守恒对拍：各治理文件正本+归档合看，抽查 5 个迁移样本逐字节比对
+   **W1534 校准新增·单笔与推送边界**：核对台账「hash 待下批反填」是否为单笔模式正常态（W1523），
+   `scripts/output/_prepush_gate_fingerprint.json` 是否覆盖当前 HEAD、ahead 是否清零（W1531），
+   不把待反填误报成未提交。
+B. 守恒对拍：各治理文件正本+归档合看，抽查 5 个迁移样本逐字节比对；
+   **W1534 校准新增·归档滚动**：归档检索必须读 `archive/docs/CHANGELOG-ARCHIVE*.md` 全卷（含 tier2 范围卷，
+   W1518 实证只读单卷会漏判）；CHANGELOG 正本下界与归档范围卷一致，`gen_archive_manifest.py --check` 通过。
 C. 门禁实跑：verify_delivery --scope docs 与 --scope full、check_doc_size_budget、
-   check_gov_doc_claims、check_parser_anchor_coverage、check_doc_sync、各触发器 --self-test
+   check_gov_doc_claims、check_parser_anchor_coverage、check_doc_sync、各触发器 --self-test；
+   **W1534 校准新增·并行与安全面**：若声明并发/性能改造（W1526/W1530），核对 jobs=1 与默认并行的
+   OK/WARN/FAIL 行序列一致；依赖安全按 `.github/workflows/dependency-audit.yml` 口径核对
+   `check_dep_vulns.py --strict --json --skip-python`（high/critical 判红，low/moderate 报告；
+   ignore-with-expiry 须有理由与到期条件；npm 修复禁 `--force` 跨 major 除非用户批准，W1527/W1534）。
 D. 代码审查（读源码找缺陷·重点边界与并发）：{{CHANGED_SCOPE}}
    **W1513 校准新增**：① 生成物比较判据不得用字节相等替代语义对拍（gzip/zlib 跨平台字节差异曾让
    W1512 Linux CI 红——只比解码内容+结构，不比压缩字节）；② ignores/白名单不得吞掉子项目源码——
    实跑 `npx eslint <子项目目录> --no-ignore` 验证无现行掩盖、仅排除 node_modules/dist/generated。
-E. 文档三层一致性：AGENTS 铁律与计数 / CLAUDE.md ≤60 行 / pitfalls 分节计数 / 脚注五态
+   **W1534 校准新增**：双轨实现（如 `scripts/lint_links_rs` 与 Python 原实现，W1533）须有等价对拍与回退路径，
+   禁止只换实现不留语义对拍；脚本去重（W1519）后公开函数集不变、薄包装与共享实现行为一致、self-test 输出逐字对拍。
+E. 文档三层一致性：AGENTS 铁律与计数 / CLAUDE.md ≤60 行 / pitfalls 分节计数 / 脚注五态；
+   **W1534 校准新增·治理精简口径**：六文档同步已收敛核心 2（CHANGELOG + HANDOVER，W1521），
+   README/STRUCTURE/项目说明/工作流 README 版本行退役；TODOS §一 退役、在途单源落 HANDOVER；
+   CHANGELOG 文件行只列 ≤8 关键手工件（W1524），全量以 spec.file_index_rows 为准。
 F. 同族残留：活性文档「只进不出」症状 / 正本指针目标存在性 /
    **跳号与让号留痕核对**（W1228 校准新增：CHANGELOG 段号序列 vs 台账认领行 vs
    预约集三源合看——跳过的号必须有让号/撤销留痕行，无痕 = 占号闭环缺口；
    实证：W1213 被并入 W1214 执行但无让号行·W1200 纯空号双源皆无痕） /
-   **周期义务到期日非空**（「最近执行/下次到期」列恒空 = 提醒机制空转·W1228 实证）
-G. 多 Agent 并发现场：最近提交交错 / 在途改动 / index.lock
+   **周期义务到期日非空**（「最近执行/下次到期」列恒空 = 提醒机制空转·W1228 实证） /
+   **W1534 校准新增**：退役槽/铁律编号保留碑注且不再引用（W1520-W1522）；C11 顶段 CHANGELOG 状态行
+   必须为「已提交·hash 待下批反填」不得含「待提交」（W1532）；归档/退役文件不算缺失或过期。
+G. 多 Agent 并发现场：最近提交交错 / 在途改动 / index.lock；
+   **W1534 校准新增**：并发 verify/mutation 场景下只读 git 命令应带 `GIT_OPTIONAL_LOCKS=0`（W1530），
+   检查 index.lock/临时 worktree/截图目录是否互相污染。
 
 ## 输出要求
 1. 总体判定（一句话）
@@ -88,8 +106,8 @@ G. 多 Agent 并发现场：最近提交交错 / 在途改动 / index.lock
   stats.json 填模板正文三个占位符：AUDIT_SCOPE / BATCH_CLAIMS / CHANGED_SCOPE）；
   模板正文只维护稳定通用检查项。
 - **每条检查项可追溯**：新增项须标来源批次（如「W1022 补」「W1513 校准新增」），便于判断是否过期。
-- **数字必须现测**：模板里写死的槽数/阈值/文件名会随批次漂移（实证：`verify_delivery` 已 52→57 段、
-  坑表 115→118 条）。回写时**先实跑再落笔**，不要沿用上一版的数字。
+- **数字必须现测**：模板里写死的槽数/阈值/文件名会随批次漂移（W1534 复核实测 verify 88 段、坑表 440 条；
+  旧示例 52→57 段/115→118 条已过期）。回写时**先实跑再落笔**，不要沿用上一版的数字。
 - **不另立补充篇**：就地并入保持单一权威，另起「补充/后续」会造成第二事实源。
 
 ## 成本与节奏参考

@@ -1,6 +1,6 @@
 # 文字取证职责书（千里眼·顺风耳位 · W1035 建）
 
-> **上次校准：W1516**（同族模板机器对拍：`check_audit_trigger.py` 扫描本戳 ≥20 批 WARN / ≥40 批 preflight FAIL；派发 prompt 用 `python scripts/check_audit_trigger.py --emit-role-prompt text-audit` 自动填充占位符，缺省取在途台账文档面）
+> **上次校准：W1534**（W1535 复核回写：过期口径、退役/归档不算待清理、单笔待反填；同族模板机器对拍：`check_audit_trigger.py` 扫描本戳 ≥20 批 WARN / ≥40 批 preflight FAIL；派发 prompt 用 `python scripts/check_audit_trigger.py --emit-role-prompt text-audit` 自动填充占位符，缺省取在途台账文档面）
 > **何时用**：对文档做文字清理（去过期/重复/冗长/废话）之前，先派人**只诊断**。
 > **编制位出处**：《取经编制表》§2 丙组 · **千里眼 · 顺风耳 · 取证官**（"一个看、一个听，都是只取事实，不下结论"）。
 
@@ -52,8 +52,10 @@ W1027 实证：A 档 6 件 138 KB，TIER-1 AI 腔特征词**零命中**，54 处
 - 三连排比与「不是X而是Y」式假深刻
 - 元叙述：以下将 / 如上所述 / 这里不再赘述
 - **重复**：同一事实在同文件内多处复述
-- **过期**：2026-10-xx 之前的实测数字当现状用；「当前/目前」后接陈旧值
+- **过期**：跨 2 个月以上的实测数字当现状用；「当前/目前」后接陈旧值（用 `scripts/output/stats.json` 或现跑命令复核）
 - **冗长**：正文单句 > 150 字（排除表格行与代码块）
+- **不报（W1534 校准新增）**：退役/归档件与碑注指针（RULES-ARCHIVE、gates-detail-ARCHIVE、parallel-evidence-template 等）不是过期冗余；
+  历史段与归档 CHANGELOG 不改写；单笔模式「hash 待下批反填」是正常状态，不判过期/未完成
 
 ## 第二步：逐条报，必须引原文
 每条写：规则名 + 原句（截 60 字内）+ 文件:行号 + 判定依据。
@@ -91,3 +93,8 @@ W1027 那 54 处超长句如果无脑压短，会丢掉"88 个可视化页面（
 | `D:/open-source/slop-clean` | 真动手清理（只删不加·四条硬边界·必附改动清单） |
 | `D:/open-source/slop-scan` | 原始规则表（**散文/论文版，用前必须按体裁筛**） |
 | `D:/open-source/voice-rewrite` | 需要换细节、加真实立场时（本职责书做不了） |
+
+## 模板自身的维护
+
+- 头部校准戳由 `check_audit_trigger.py` 对拍（≥20 批 WARN / ≥40 批 FAIL）；复核回写即刷新戳。
+- 当期上下文由 `--emit-role-prompt text-audit` 注入（缺省取在途台账文档面）；正文只留稳定筛规则，新增项标来源批。

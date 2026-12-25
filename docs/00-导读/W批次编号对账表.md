@@ -177,7 +177,6 @@
 
 
 
-| W1475 | W1461 验证栏判据改块级（多行验证误判修正） | f932e1f3aa4bdb9c38a3902f95a158efba5abbaf | W1475 | **已收官**（git 反填） | 本会话（W1475） | tests/unit/test_w1461_pitfall_backfill.py | 本会话（W1475） | tests/unit/test_w1461_pitfall_backfill.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1476 | 明代诸刊本异文对照专题（版本谱系补遗第二篇） | f66da3aa586e35aba53befa2eddb88c7a840851f | W1476 | **已收官**（git 反填） | 本会话（W1476） | docs/04-文化与历史背景/明代诸刊本异文对照专题.md | 本会话（W1476） | docs/04-文化与历史背景/明代诸刊本异文对照专题.md · docs/INDEX.md · scripts/output/stats.json · site/dashboard.html · site/data/search-index-*.js · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1477 | A4 引用缺口补《五行理论》+ 明刊层补唐僧本朱本杨本 + 聚星堂纠正 | be233b9d1a0dcf0f8fdaed67267d2417203ff28f | W1477 | **已收官**（git 反填） | 本会话（W1477） | docs/03-主题与情节专题/五行理论.md | 本会话（W1477） | docs/03-主题与情节专题/五行理论.md · docs/04-文化与历史背景/明代诸刊本异文对照专题.md · docs/INDEX.md · scripts/output/stats.json · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 | W1478 | T4 E9 治理移植·门禁纪律 A4（ci_sim 去 shell 包装） | 68a7a25b4d6e6f5acd0ea2883a686e3f78cb5374 | W1478 | **已收官**（git 反填） | 本会话（W1478） | scripts/ci_sim.py | 本会话（W1478） | scripts/ci_sim.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
@@ -236,4 +235,5 @@
 | W1531 | 前提审计清偿：T9 三条裸前提机判化（①pre-push 树指纹闸+FAST_GATES 补第73槽 ②preflight ahead 检 ③closestatus 模板字样根修+存量8行清洗）+ T10 三处文档订正（HANDOVER agent-web 前提注/AGENTS 步序/gates 页数） | 601221bf1ca354a117e6afa018a27301fc818f1b | W1531 | **已收官**（git 反填） | 本会话（W1531） | — | 本会话（W1531） | scripts/preflight_check.py,scripts/pre_push_gate.py,scripts/batch_closeout.py,scripts/ci_sim.py,.githooks/pre-push,AGENTS.md,HANDOVER.md,docs/agent/gates.md,TODOS.md,tests/unit,CHANGELOG.md |
 | W1532 | 两观察项根治：R3 CHANGELOG 状态行死字段（closestatus 翻本批状态行+联动 gen_rss+check_doc_sync 顶段终态对拍+W1530 现役段订正）+ 第 73 槽口径消歧（输出注+gates 口径句） | 29c2467f48fa9013f6e5df24d565632c1e070bac | W1532 | **已收官**（git 反填） | 本会话（W1532） | — | 本会话（W1532） | scripts/batch_closeout.py,scripts/check_doc_sync.py,scripts/check_reader_rss_fresh.py,scripts/ledger_backfill.py,docs/agent/gates.md,docs/00-导读/W批次编号对账表.md,CHANGELOG.md,site/rss.xml,TODOS.md,HANDOVER.md,tests/unit |
 | W1533 | Rust 分层渐进改造·阶段 0 剖析证伪 Go 51.7% + 阶段 1 前置取证 P-01 阻塞 | e4a38d6ff | W1533 | **已收官**（e4a38d6ff·git 反填·共 3 笔·P-43-01） | 本会话（W1533） | — | 本会话（W1533） | — |
-| W1534 | Dependabot 9 项按 dependency-audit.yml 口径处理：安全修复与残余跨 major 面登记 | —（待回填） | W1534 | **已收官**（hash 待下批反填） | 本会话（W1534） | — | 本会话（W1534） | — |
+| W1534 | Dependabot 9 项按 dependency-audit.yml 口径处理：安全修复与残余跨 major 面登记 | 5a8bda83384ba63b19e8f7306df83dd8d456ff18 | W1534 | **已收官**（git 反填） | 本会话（W1534） | — | 本会话（W1534） | — |
+| W1535 | 四份模板统一复核并刷新校准戳至 W1534（治理精简/单笔收官/归档全卷/安全依赖/Rust 双轨检查项回写） | —（待回填） | W1535 | **已收官**（hash 待下批反填） | 本会话（W1535） | — | 本会话（W1535） | docs/agent/adversarial-audit-prompt.md · docs/agent/closeout-agent-prompt.md · docs/agent/reconcile-agent-prompt.md · docs/agent/text-audit-agent-prompt.md |

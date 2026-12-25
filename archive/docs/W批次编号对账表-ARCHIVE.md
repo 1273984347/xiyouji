@@ -1516,3 +1516,5 @@
 | W1473 | A5 第九维补位：明代海外贸易与四洲-通关框架对照专题 | 255f05cbf | W1473 | **已收官**（255f05cbf·git 反填·共 3 笔·P-43-01） | 本会话（W1473） | docs/04-文化与历史背景/明代海外贸易与四洲通关框架对照专题.md | 本会话（W1473） | docs/04-文化与历史背景/明代海外贸易与四洲通关框架对照专题.md · docs/INDEX.md · scripts/output/stats.json · site/static/js/search-index-*.js · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 - 2026-12-26（修剪迁入 1 行·W1474-W1474·号序切分）
 | W1474 | rebuild_section 段边界根修（`## [Unreleased]` 被吞） | 9190730f4f51970de937f08b8dda78f315e6a307 | W1474 | **已收官**（git 反填） | 本会话（W1474） | scripts/rebuild_section.py | 本会话（W1474） | scripts/rebuild_section.py · tests/unit/test_w1474_rebuild_segment_boundary.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+- 2026-12-26（修剪迁入 1 行·W1475-W1475·号序切分）
+| W1475 | W1461 验证栏判据改块级（多行验证误判修正） | f932e1f3aa4bdb9c38a3902f95a158efba5abbaf | W1475 | **已收官**（git 反填） | 本会话（W1475） | tests/unit/test_w1461_pitfall_backfill.py | 本会话（W1475） | tests/unit/test_w1461_pitfall_backfill.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
