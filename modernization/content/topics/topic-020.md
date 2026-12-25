@@ -29,16 +29,29 @@ chapter_refs:
 source_refs:
 - chapter_no: 35
   anchor: source-035
-  paragraph: null
+  paragraph: 28
+  alignment_anchor: source-035#p028
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [28]
 - chapter_no: 47
   anchor: source-047
-  paragraph: null
+  paragraph: 19
+  alignment_anchor: source-047#p019
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [19]
 - chapter_no: 71
   anchor: source-071
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-071#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/创伤叙事学专题.md
 word_count: 15187
 updated: null

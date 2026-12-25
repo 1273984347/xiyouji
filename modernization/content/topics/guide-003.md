@@ -415,7 +415,8 @@ source_refs:
   paragraph: null
 related:
 - guide-004
-verification_status: null
+verification_status: needs_review
+verification_status_prev: null
 original_path: docs/00-导读/阅读指南.md
 word_count: 1662
 updated: null

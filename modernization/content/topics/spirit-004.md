@@ -20,7 +20,8 @@ source_refs: []
 related:
 - guide-003
 - topic-015
-verification_status: null
+verification_status: no_citations
+verification_status_prev: null
 original_path: docs/09-精神塑造/苦难意义论.md
 word_count: 3731
 updated: null

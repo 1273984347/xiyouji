@@ -20,7 +20,8 @@ source_refs: []
 related:
 - guide-003
 - culture-003
-verification_status: null
+verification_status: no_citations
+verification_status_prev: null
 original_path: docs/09-精神塑造/价值坐标系.md
 word_count: 4020
 updated: null

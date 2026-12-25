@@ -47,13 +47,21 @@ source_refs:
   paragraph: null
 - chapter_no: 9
   anchor: source-009
-  paragraph: null
+  paragraph: 9
+  alignment_anchor: source-009#p009
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [9, 8]
 - chapter_no: 10
   anchor: source-010
   paragraph: null
 - chapter_no: 11
   anchor: source-011
-  paragraph: null
+  paragraph: 13
+  alignment_anchor: source-011#p013
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [13]
 - chapter_no: 12
   anchor: source-012
   paragraph: null
@@ -111,7 +119,8 @@ related:
 - character-167
 - chapter-022
 - chapter-057
-verification_status: 引文已核验
+verification_status: verified_with_variants
+verification_status_prev: 引文已核验
 original_path: docs/05-诗词歌赋/回目对联分析专题.md
 word_count: 5477
 updated: null

@@ -29,10 +29,18 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 29
+  alignment_anchor: source-001#p029
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [29, 2, 4, 5, 3, 61]
 - chapter_no: 4
   anchor: source-004
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-004#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15, 30]
 - chapter_no: 5
   anchor: source-005
   paragraph: null
@@ -61,7 +69,8 @@ related:
 - chapter-005
 - chapter-001
 - chapter-004
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/原著诗词赏析.md
 word_count: 2592
 updated: null

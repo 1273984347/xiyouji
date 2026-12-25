@@ -56,7 +56,8 @@ related:
 - chapter-004
 - chapter-007
 - chapter-091
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/06-个人随笔/西游与音乐学.md
 word_count: 3318
 updated: null

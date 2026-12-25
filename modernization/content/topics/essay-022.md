@@ -50,7 +50,8 @@ related:
 - chapter-003
 - chapter-005
 - chapter-027
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/06-个人随笔/西游与数学.md
 word_count: 3840
 updated: null

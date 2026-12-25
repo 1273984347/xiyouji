@@ -26,16 +26,29 @@ chapter_refs:
 source_refs:
 - chapter_no: 11
   anchor: source-011
-  paragraph: null
+  paragraph: 11
+  alignment_anchor: source-011#p011
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [11]
 - chapter_no: 12
   anchor: source-012
-  paragraph: null
+  paragraph: 27
+  alignment_anchor: source-012#p027
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [27]
 - chapter_no: 24
   anchor: source-024
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-024#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/历史叙事学专题.md
 word_count: 20242
 updated: null

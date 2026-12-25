@@ -44,7 +44,8 @@ related:
 - chapter-004
 - chapter-027
 - chapter-005
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/西游诗词意象谱系专题.md
 word_count: 8833
 updated: null

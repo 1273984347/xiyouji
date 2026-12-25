@@ -31,7 +31,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 12
   anchor: source-012
-  paragraph: null
+  paragraph: 26
+  alignment_anchor: source-012#p026
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [26]
 - chapter_no: 13
   anchor: source-013
   paragraph: null
@@ -43,13 +47,21 @@ source_refs:
   paragraph: null
 - chapter_no: 54
   anchor: source-054
-  paragraph: null
+  paragraph: 7
+  alignment_anchor: source-054#p007
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [7]
 - chapter_no: 62
   anchor: source-062
   paragraph: null
 - chapter_no: 68
   anchor: source-068
-  paragraph: null
+  paragraph: 2
+  alignment_anchor: source-068#p002
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [2]
 - chapter_no: 78
   anchor: source-078
   paragraph: null
@@ -64,10 +76,15 @@ source_refs:
   paragraph: null
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 4
+  alignment_anchor: source-100#p004
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [4]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代驿递交通制度对照专题.md
 word_count: 5744
 updated: null

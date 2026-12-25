@@ -96,7 +96,8 @@ related:
 - essay-034
 - topic-097
 - topic-105
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/取经团队心理学专题.md
 word_count: 8334
 updated: null

@@ -146,7 +146,11 @@ source_refs:
   paragraph: null
 - chapter_no: 24
   anchor: source-024
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-024#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 25
   anchor: source-025
   paragraph: null
@@ -260,7 +264,8 @@ related:
 - poetry-017
 - poetry-011
 - poetry-012
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/逐回诗词索引-第021-040回.md
 word_count: 2187
 updated: null

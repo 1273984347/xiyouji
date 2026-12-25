@@ -32,13 +32,21 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 29
+  alignment_anchor: source-001#p029
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [29]
 - chapter_no: 7
   anchor: source-007
   paragraph: null
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 37
+  alignment_anchor: source-008#p037
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [37, 29, 18, 46, 28, 20, 39, 43]
 - chapter_no: 14
   anchor: source-014
   paragraph: null
@@ -47,7 +55,11 @@ source_refs:
   paragraph: null
 - chapter_no: 42
   anchor: source-042
-  paragraph: null
+  paragraph: 25
+  alignment_anchor: source-042#p025
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [25, 28]
 - chapter_no: 81
   anchor: source-081
   paragraph: null
@@ -56,7 +68,8 @@ source_refs:
   paragraph: null
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/取经网络叙事学专题.md
 word_count: 11129
 updated: null

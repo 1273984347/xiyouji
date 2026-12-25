@@ -29,13 +29,25 @@ source_refs:
   paragraph: null
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 14
+  alignment_anchor: source-008#p014
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [14]
 - chapter_no: 12
   anchor: source-012
-  paragraph: null
+  paragraph: 25
+  alignment_anchor: source-012#p025
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [25, 23]
 - chapter_no: 14
   anchor: source-014
-  paragraph: null
+  paragraph: 27
+  alignment_anchor: source-014#p027
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [27]
 - chapter_no: 23
   anchor: source-023
   paragraph: null
@@ -53,7 +65,8 @@ source_refs:
   paragraph: null
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/取经伦理学专题.md
 word_count: 5695
 updated: null

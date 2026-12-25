@@ -31,7 +31,11 @@ source_refs:
   paragraph: null
 - chapter_no: 47
   anchor: source-047
-  paragraph: null
+  paragraph: 19
+  alignment_anchor: source-047#p019
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [19]
 - chapter_no: 48
   anchor: source-048
   paragraph: null
@@ -49,13 +53,22 @@ source_refs:
   paragraph: null
 - chapter_no: 97
   anchor: source-097
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-097#p005
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [5]
 - chapter_no: 98
   anchor: source-098
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-098#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22, 16]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/西游与明代商业经济专题.md
 word_count: 5458
 updated: null

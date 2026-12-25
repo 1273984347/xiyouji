@@ -50,7 +50,8 @@ related:
 - character-016
 - chapter-027
 - chapter-057
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/西游与临江仙词牌赏析专题.md
 word_count: 9979
 updated: null

@@ -22,7 +22,8 @@ chapter_refs: []
 source_refs: []
 related:
 - guide-003
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/04-文化与历史背景/明代隐喻.md
 word_count: 3599
 updated: null

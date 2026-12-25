@@ -41,16 +41,28 @@ source_refs:
   paragraph: null
 - chapter_no: 15
   anchor: source-015
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-015#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22]
 - chapter_no: 30
   anchor: source-030
   paragraph: null
 - chapter_no: 58
   anchor: source-058
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-058#p017
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [17]
 - chapter_no: 72
   anchor: source-072
-  paragraph: null
+  paragraph: 19
+  alignment_anchor: source-072#p019
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [19]
 - chapter_no: 73
   anchor: source-073
   paragraph: null
@@ -76,7 +88,8 @@ related:
 - topic-078
 - topic-083
 - topic-200
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/动物研究专题.md
 word_count: 25507
 updated: null

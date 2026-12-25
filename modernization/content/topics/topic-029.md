@@ -17,7 +17,8 @@ places: []
 chapter_refs: []
 source_refs: []
 related: []
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/取经团队-凭什么走到西天.md
 word_count: 3622
 updated: null

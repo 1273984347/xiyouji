@@ -21,18 +21,31 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 47
+  alignment_anchor: source-001#p047
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [47]
 - chapter_no: 4
   anchor: source-004
-  paragraph: null
+  paragraph: 12
+  alignment_anchor: source-004#p012
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [12]
 - chapter_no: 99
   anchor: source-099
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-099#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 related:
 - reference-001
 - guide-003
 - topic-031
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/全球重写专题.md
 word_count: 4770
 updated: null

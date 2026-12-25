@@ -25,24 +25,41 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 41
+  alignment_anchor: source-001#p041
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [41, 20, 11, 8]
 - chapter_no: 20
   anchor: source-020
   paragraph: null
 - chapter_no: 22
   anchor: source-022
-  paragraph: null
+  paragraph: 4
+  alignment_anchor: source-022#p004
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [4]
 - chapter_no: 36
   anchor: source-036
-  paragraph: null
+  paragraph: 7
+  alignment_anchor: source-036#p007
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [7]
 - chapter_no: 52
   anchor: source-052
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-052#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17]
 related:
 - guide-003
 - poetry-004
 - poetry-012
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/原著景物诗分类赏析专题.md
 word_count: 3980
 updated: null

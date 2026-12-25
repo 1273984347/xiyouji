@@ -30,7 +30,8 @@ source_refs:
   anchor: source-100
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/取经情感结构专题.md
 word_count: 7304
 updated: null

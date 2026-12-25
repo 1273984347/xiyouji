@@ -49,7 +49,8 @@ related:
 - character-167
 - chapter-005
 - chapter-022
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/西游与水调歌头词牌赏析专题.md
 word_count: 8928
 updated: null

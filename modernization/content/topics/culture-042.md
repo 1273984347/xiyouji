@@ -20,13 +20,25 @@ chapter_refs:
 source_refs:
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-008#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15]
 - chapter_no: 98
   anchor: source-098
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-098#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24, 25]
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-100#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8]
 related:
 - reference-001
 - topic-125
@@ -37,7 +49,8 @@ related:
 - culture-007
 - culture-033
 - guide-003
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/西游东传与译介专题.md
 word_count: 5917
 updated: null

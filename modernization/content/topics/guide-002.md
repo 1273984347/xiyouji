@@ -16,7 +16,8 @@ related:
 - topic-124
 - topic-210
 - topic-153
-verification_status: null
+verification_status: needs_review
+verification_status_prev: null
 original_path: docs/00-导读/缘起总纲-取经是训练.md
 word_count: 2603
 updated: null

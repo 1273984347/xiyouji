@@ -129,7 +129,11 @@ source_refs:
   paragraph: null
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 23
+  alignment_anchor: source-003#p023
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [23]
 - chapter_no: 4
   anchor: source-004
   paragraph: null
@@ -431,7 +435,8 @@ related:
 - poetry-010
 - poetry-009
 - poetry-012
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/逐回诗词索引-第081-100回.md
 word_count: 3392
 updated: null

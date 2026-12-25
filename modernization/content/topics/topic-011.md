@@ -66,25 +66,45 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 29
+  alignment_anchor: source-001#p029
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [29]
 - chapter_no: 2
   anchor: source-002
-  paragraph: null
+  paragraph: 26
+  alignment_anchor: source-002#p026
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [26, 18, 24, 1, 17, 19, 20, 21, 22, 23, 31]
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-003#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17]
 - chapter_no: 4
   anchor: source-004
   paragraph: null
 - chapter_no: 5
   anchor: source-005
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-005#p005
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [5, 7, 18]
 - chapter_no: 6
   anchor: source-006
   paragraph: null
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 21
+  alignment_anchor: source-007#p021
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [21, 49]
 - chapter_no: 8
   anchor: source-008
   paragraph: null
@@ -93,7 +113,11 @@ source_refs:
   paragraph: null
 - chapter_no: 12
   anchor: source-012
-  paragraph: null
+  paragraph: 27
+  alignment_anchor: source-012#p027
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [27]
 - chapter_no: 19
   anchor: source-019
   paragraph: null
@@ -102,7 +126,11 @@ source_refs:
   paragraph: null
 - chapter_no: 24
   anchor: source-024
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-024#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24, 9, 3, 27]
 - chapter_no: 25
   anchor: source-025
   paragraph: null
@@ -146,7 +174,8 @@ source_refs:
   anchor: source-100
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/倒果为因专题.md
 word_count: 80522
 updated: null

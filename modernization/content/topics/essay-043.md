@@ -53,7 +53,8 @@ related:
 - chapter-022
 - chapter-039
 - chapter-040
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/06-个人随笔/西游与项目管理.md
 word_count: 2757
 updated: null

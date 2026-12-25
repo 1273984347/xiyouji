@@ -41,7 +41,8 @@ related:
 - character-197
 - chapter-024
 - chapter-001
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/原著景物诗赏析专题.md
 word_count: 10376
 updated: null

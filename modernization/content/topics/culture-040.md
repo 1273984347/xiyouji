@@ -21,10 +21,18 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 60
+  alignment_anchor: source-001#p060
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [60]
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-003#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 7
   anchor: source-007
   paragraph: null
@@ -36,7 +44,8 @@ related:
 - guide-003
 - culture-036
 - culture-034
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/西游与禅宗公案专题.md
 word_count: 5307
 updated: null

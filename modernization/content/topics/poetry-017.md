@@ -98,7 +98,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 46
+  alignment_anchor: source-001#p046
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [46]
 - chapter_no: 2
   anchor: source-002
   paragraph: null
@@ -167,7 +171,11 @@ source_refs:
   paragraph: null
 - chapter_no: 24
   anchor: source-024
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-024#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 25
   anchor: source-025
   paragraph: null
@@ -341,7 +349,8 @@ related:
 - poetry-016
 - poetry-018
 - poetry-008
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/逐回诗词索引-第041-060回.md
 word_count: 2446
 updated: null

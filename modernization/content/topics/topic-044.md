@@ -65,22 +65,38 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 7
+  alignment_anchor: source-001#p007
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [7, 2]
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-003#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17]
 - chapter_no: 13
   anchor: source-013
   paragraph: null
 - chapter_no: 19
   anchor: source-019
-  paragraph: null
+  paragraph: 25
+  alignment_anchor: source-019#p025
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [25]
 - chapter_no: 27
   anchor: source-027
   paragraph: null
 - chapter_no: 43
   anchor: source-043
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-043#p005
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [5]
 - chapter_no: 58
   anchor: source-058
   paragraph: null
@@ -203,7 +219,11 @@ source_refs:
   paragraph: null
 - chapter_no: 99
   anchor: source-099
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-099#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 100
   anchor: source-100
   paragraph: null
@@ -213,7 +233,8 @@ related:
 - topic-036
 - topic-040
 - topic-128
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/取经数字人文专题.md
 word_count: 6469
 updated: null

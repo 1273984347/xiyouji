@@ -46,7 +46,8 @@ related:
 - chapter-005
 - chapter-001
 - chapter-007
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/西游与西江月词牌赏析专题.md
 word_count: 10357
 updated: null

@@ -48,7 +48,8 @@ related:
 - character-054
 - chapter-007
 - chapter-022
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/06-个人随笔/西游与翻译学.md
 word_count: 3881
 updated: null

@@ -364,7 +364,8 @@ source_refs:
   anchor: source-100
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/取经教育学专题.md
 word_count: 3929
 updated: null

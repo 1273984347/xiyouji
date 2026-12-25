@@ -28,13 +28,25 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 9
+  alignment_anchor: source-001#p009
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [9]
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 23
+  alignment_anchor: source-003#p023
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [23]
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 21
+  alignment_anchor: source-007#p021
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [21]
 - chapter_no: 8
   anchor: source-008
   paragraph: null
@@ -43,13 +55,25 @@ source_refs:
   paragraph: null
 - chapter_no: 12
   anchor: source-012
-  paragraph: null
+  paragraph: 23
+  alignment_anchor: source-012#p023
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [23]
 - chapter_no: 14
   anchor: source-014
-  paragraph: null
+  paragraph: 27
+  alignment_anchor: source-014#p027
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [27]
 - chapter_no: 81
   anchor: source-081
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-081#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24]
 - chapter_no: 100
   anchor: source-100
   paragraph: null
@@ -57,7 +81,8 @@ related:
 - reference-001
 - topic-095
 - topic-118
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/取经声音政治学专题.md
 word_count: 6868
 updated: null

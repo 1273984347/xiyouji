@@ -58,7 +58,8 @@ related:
 - chapter-004
 - chapter-005
 - chapter-006
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/原著人物赋诗词赏析专题.md
 word_count: 5611
 updated: null

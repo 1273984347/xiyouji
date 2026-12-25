@@ -34,13 +34,25 @@ source_refs:
   paragraph: null
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 43
+  alignment_anchor: source-008#p043
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [43]
 - chapter_no: 13
   anchor: source-013
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-013#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17]
 - chapter_no: 15
   anchor: source-015
-  paragraph: null
+  paragraph: 12
+  alignment_anchor: source-015#p012
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [12]
 - chapter_no: 27
   anchor: source-027
   paragraph: null
@@ -54,7 +66,8 @@ related:
 - culture-041
 - culture-036
 - topic-135
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/西游与民间信仰专题.md
 word_count: 13252
 updated: null

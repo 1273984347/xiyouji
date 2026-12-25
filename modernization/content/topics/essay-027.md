@@ -35,7 +35,8 @@ related:
 - character-061
 - character-112
 - character-167
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/06-个人随笔/西游与法理政治.md
 word_count: 3031
 updated: null

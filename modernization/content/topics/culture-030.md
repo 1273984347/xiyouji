@@ -23,22 +23,39 @@ chapter_refs:
 source_refs:
 - chapter_no: 9
   anchor: source-009
-  paragraph: null
+  paragraph: 20
+  alignment_anchor: source-009#p020
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [20]
 - chapter_no: 10
   anchor: source-010
-  paragraph: null
+  paragraph: 6
+  alignment_anchor: source-010#p006
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [6]
 - chapter_no: 11
   anchor: source-011
   paragraph: null
 - chapter_no: 12
   anchor: source-012
-  paragraph: null
+  paragraph: 26
+  alignment_anchor: source-012#p026
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [26]
 - chapter_no: 44
   anchor: source-044
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-044#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/明代诸刊本异文对照专题.md
 word_count: 4170
 updated: null

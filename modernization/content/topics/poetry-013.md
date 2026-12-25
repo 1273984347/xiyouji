@@ -43,7 +43,8 @@ related:
 - character-167
 - character-041
 - chapter-005
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/西游诗词韵律分析专题.md
 word_count: 8579
 updated: null

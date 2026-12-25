@@ -30,7 +30,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 47
+  alignment_anchor: source-008#p047
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [47]
 - chapter_no: 11
   anchor: source-011
   paragraph: null
@@ -45,7 +49,11 @@ source_refs:
   paragraph: null
 - chapter_no: 32
   anchor: source-032
-  paragraph: null
+  paragraph: 40
+  alignment_anchor: source-032#p040
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [40]
 - chapter_no: 36
   anchor: source-036
   paragraph: null
@@ -63,7 +71,8 @@ source_refs:
   paragraph: null
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/西游与明代民间宗教专题.md
 word_count: 5946
 updated: null

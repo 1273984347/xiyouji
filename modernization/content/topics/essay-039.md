@@ -47,7 +47,8 @@ related:
 - chapter-068
 - chapter-078
 - chapter-081
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/06-个人随笔/西游与考古学.md
 word_count: 3798
 updated: null

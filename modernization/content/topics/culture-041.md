@@ -45,13 +45,25 @@ source_refs:
   paragraph: null
 - chapter_no: 22
   anchor: source-022
-  paragraph: null
+  paragraph: 13
+  alignment_anchor: source-022#p013
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [13]
 - chapter_no: 23
   anchor: source-023
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-023#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 88
   anchor: source-088
-  paragraph: null
+  paragraph: 14
+  alignment_anchor: source-088#p014
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [14]
 - chapter_no: 100
   anchor: source-100
   paragraph: null
@@ -60,7 +72,8 @@ related:
 - culture-001
 - culture-014
 - topic-135
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/西游与道教全真派专题.md
 word_count: 16132
 updated: null

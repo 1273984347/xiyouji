@@ -29,22 +29,46 @@ chapter_refs:
 source_refs:
 - chapter_no: 19
   anchor: source-019
-  paragraph: null
+  paragraph: 20
+  alignment_anchor: source-019#p020
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [20]
 - chapter_no: 22
   anchor: source-022
-  paragraph: null
+  paragraph: 13
+  alignment_anchor: source-022#p013
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [13]
 - chapter_no: 23
   anchor: source-023
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-023#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 30
   anchor: source-030
-  paragraph: null
+  paragraph: 20
+  alignment_anchor: source-030#p020
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [20, 21]
 - chapter_no: 40
   anchor: source-040
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-040#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22]
 - chapter_no: 57
   anchor: source-057
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-057#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17]
 - chapter_no: 65
   anchor: source-065
   paragraph: null
@@ -62,7 +86,8 @@ related:
 - character-086
 - character-128
 - guide-003
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/金公木母与心猿意马称谓专题.md
 word_count: 4544
 updated: null

@@ -29,13 +29,25 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 2
+  alignment_anchor: source-001#p002
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [2]
 - chapter_no: 5
   anchor: source-005
-  paragraph: null
+  paragraph: 23
+  alignment_anchor: source-005#p023
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [23]
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 6
+  alignment_anchor: source-007#p006
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [6]
 - chapter_no: 8
   anchor: source-008
   paragraph: null
@@ -63,7 +75,8 @@ related:
 - chapter-001
 - chapter-005
 - chapter-007
-verification_status: 引文已核验
+verification_status: verified_with_variants
+verification_status_prev: 引文已核验
 original_path: docs/05-诗词歌赋/开篇诗专题深化.md
 word_count: 5601
 updated: null

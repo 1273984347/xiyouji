@@ -65,7 +65,8 @@ related:
 - character-122
 - chapter-001
 - chapter-022
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/06-个人随笔/西游与传播学.md
 word_count: 4118
 updated: null

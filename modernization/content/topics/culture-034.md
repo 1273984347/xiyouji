@@ -20,17 +20,30 @@ chapter_refs:
 source_refs:
 - chapter_no: 4
   anchor: source-004
-  paragraph: null
+  paragraph: 12
+  alignment_anchor: source-004#p012
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [12]
 - chapter_no: 23
   anchor: source-023
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-023#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 31
   anchor: source-031
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-031#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 related:
 - reference-001
 - guide-003
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/版本演变.md
 word_count: 4946
 updated: null

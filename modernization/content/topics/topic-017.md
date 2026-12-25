@@ -105,7 +105,8 @@ related:
 - topic-097
 - topic-057
 - topic-015
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/八十一难风险管理学专题.md
 word_count: 6584
 updated: null

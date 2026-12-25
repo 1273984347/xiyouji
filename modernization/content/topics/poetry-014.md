@@ -182,7 +182,11 @@ source_refs:
   paragraph: null
 - chapter_no: 22
   anchor: source-022
-  paragraph: null
+  paragraph: 14
+  alignment_anchor: source-022#p014
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [14, 5, 4, 13, 24, 26, 38]
 - chapter_no: 23
   anchor: source-023
   paragraph: null
@@ -424,7 +428,8 @@ related:
 - poetry-017
 - poetry-018
 - poetry-012
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/诗词条目明细-密度最高六回.md
 word_count: 4037
 updated: null

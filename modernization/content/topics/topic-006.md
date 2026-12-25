@@ -424,7 +424,8 @@ related:
 - guide-003
 - topic-076
 - topic-122
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/五次蜕变专题.md
 word_count: 3755
 updated: null

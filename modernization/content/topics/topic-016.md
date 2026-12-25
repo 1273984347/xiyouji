@@ -264,7 +264,11 @@ source_refs:
   paragraph: null
 - chapter_no: 49
   anchor: source-049
-  paragraph: null
+  paragraph: 31
+  alignment_anchor: source-049#p031
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [31]
 - chapter_no: 50
   anchor: source-050
   paragraph: null
@@ -381,7 +385,11 @@ source_refs:
   paragraph: null
 - chapter_no: 88
   anchor: source-088
-  paragraph: null
+  paragraph: 23
+  alignment_anchor: source-088#p023
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [23]
 - chapter_no: 89
   anchor: source-089
   paragraph: null
@@ -411,10 +419,18 @@ source_refs:
   paragraph: null
 - chapter_no: 98
   anchor: source-098
-  paragraph: null
+  paragraph: 27
+  alignment_anchor: source-098#p027
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [27]
 - chapter_no: 99
   anchor: source-099
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-099#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 100
   anchor: source-100
   paragraph: null
@@ -427,7 +443,8 @@ related:
 - topic-057
 - essay-022
 - essay-034
-verification_status: 引文已核验
+verification_status: verified_with_variants
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/八十一难结构学专题.md
 word_count: 9120
 updated: null

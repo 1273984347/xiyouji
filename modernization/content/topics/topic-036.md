@@ -26,19 +26,36 @@ chapter_refs:
 source_refs:
 - chapter_no: 22
   anchor: source-022
-  paragraph: null
+  paragraph: 4
+  alignment_anchor: source-022#p004
+  alignment_confidence: medium
+  alignment_method: fuzzy
+  aligned_paragraphs: [4, 36]
 - chapter_no: 59
   anchor: source-059
-  paragraph: null
+  paragraph: 3
+  alignment_anchor: source-059#p003
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [3]
 - chapter_no: 74
   anchor: source-074
-  paragraph: null
+  paragraph: 10
+  alignment_anchor: source-074#p010
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [10, 11]
 - chapter_no: 82
   anchor: source-082
-  paragraph: null
+  paragraph: 6
+  alignment_anchor: source-082#p006
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [6]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified_with_variants
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/取经地理批评专题.md
 word_count: 7114
 updated: null

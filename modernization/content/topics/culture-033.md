@@ -28,25 +28,53 @@ chapter_refs:
 source_refs:
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-008#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18]
 - chapter_no: 19
   anchor: source-019
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-019#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 22
   anchor: source-022
-  paragraph: null
+  paragraph: 14
+  alignment_anchor: source-022#p014
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [14]
 - chapter_no: 35
   anchor: source-035
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-035#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15]
 - chapter_no: 59
   anchor: source-059
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-059#p005
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [5]
 - chapter_no: 60
   anchor: source-060
-  paragraph: null
+  paragraph: 31
+  alignment_anchor: source-060#p031
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [31]
 - chapter_no: 88
   anchor: source-088
-  paragraph: null
+  paragraph: 23
+  alignment_anchor: source-088#p023
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [23, 15]
 related:
 - reference-001
 - guide-001
@@ -60,7 +88,8 @@ related:
 - character-041
 - character-105
 - guide-003
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/法器与兵器器物体系专题.md
 word_count: 5051
 updated: null

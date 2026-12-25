@@ -56,7 +56,8 @@ related:
 - chapter-074
 - chapter-005
 - chapter-007
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/06-个人随笔/西游与信息茧房.md
 word_count: 2921
 updated: null

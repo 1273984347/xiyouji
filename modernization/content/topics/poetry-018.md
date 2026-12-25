@@ -303,7 +303,11 @@ source_refs:
   paragraph: null
 - chapter_no: 62
   anchor: source-062
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-062#p001
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [1]
 - chapter_no: 63
   anchor: source-063
   paragraph: null
@@ -424,7 +428,8 @@ related:
 - poetry-015
 - poetry-016
 - poetry-008
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/逐回诗词索引-第061-080回.md
 word_count: 2561
 updated: null

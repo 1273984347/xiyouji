@@ -56,7 +56,8 @@ related:
 - chapter-027
 - chapter-057
 - chapter-001
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/06-个人随笔/西游与情绪劳动.md
 word_count: 2688
 updated: null

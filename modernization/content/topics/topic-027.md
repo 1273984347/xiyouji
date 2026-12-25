@@ -25,13 +25,21 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 9
+  alignment_anchor: source-001#p009
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [9]
 - chapter_no: 7
   anchor: source-007
   paragraph: null
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 14
+  alignment_anchor: source-008#p014
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [14]
 - chapter_no: 14
   anchor: source-014
   paragraph: null
@@ -43,11 +51,16 @@ source_refs:
   paragraph: null
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 23
+  alignment_anchor: source-100#p023
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [23]
 related:
 - reference-001
 - topic-035
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/取经历史学专题.md
 word_count: 4204
 updated: null

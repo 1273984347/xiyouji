@@ -22,21 +22,38 @@ chapter_refs:
 source_refs:
 - chapter_no: 9
   anchor: source-009
-  paragraph: null
+  paragraph: 27
+  alignment_anchor: source-009#p027
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [27]
 - chapter_no: 10
   anchor: source-010
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-010#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17]
 - chapter_no: 11
   anchor: source-011
-  paragraph: null
+  paragraph: 31
+  alignment_anchor: source-011#p031
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [31]
 - chapter_no: 44
   anchor: source-044
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-044#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8]
 related:
 - reference-001
 - guide-003
 - culture-034
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/版本演变补遗-平话层.md
 word_count: 4354
 updated: null

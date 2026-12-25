@@ -22,7 +22,8 @@ chapter_refs: []
 source_refs: []
 related:
 - guide-003
-verification_status: null
+verification_status: no_citations
+verification_status_prev: null
 original_path: docs/00-导读/术语表.md
 word_count: 1908
 updated: null

@@ -396,7 +396,8 @@ source_refs:
 related:
 - guide-003
 - culture-031
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/取经团队动力学.md
 word_count: 4493
 updated: null

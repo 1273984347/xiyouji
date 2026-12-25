@@ -29,19 +29,36 @@ chapter_refs:
 source_refs:
 - chapter_no: 14
   anchor: source-014
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-014#p005
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [5, 25]
 - chapter_no: 27
   anchor: source-027
-  paragraph: null
+  paragraph: 29
+  alignment_anchor: source-027#p029
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [29]
 - chapter_no: 59
   anchor: source-059
-  paragraph: null
+  paragraph: 13
+  alignment_anchor: source-059#p013
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [13, 22]
 - chapter_no: 61
   anchor: source-061
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-061#p001
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [1]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/不可靠叙述专题.md
 word_count: 23364
 updated: null
