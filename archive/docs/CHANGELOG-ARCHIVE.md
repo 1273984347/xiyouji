@@ -31,6 +31,20 @@
 
 > **2026-12-20（W1335 迁出 135 段·W1001-W1151 至 CHANGELOG-ARCHIVE-tier2-W1001-W1151.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1474（2026-12-15）：rebuild_section 段边界根修（`## [Unreleased]` 被吞）
+
+**本批要点**（W1474·段重建边界根修）：
+
+> **缺陷（W1473 实证）**：`scripts/rebuild_section.py --apply` 后 CHANGELOG **974→957 行**、`## [Unreleased]` 整块蒸发、`W001` 消失，导致 `check_index_health.py` 判「无法解析最新 W 段或编号规则段」⇒ 提交被拦，只能 `git checkout HEAD -- CHANGELOG.md` 回滚重做。
+> - **根因**：`_seg_span(hits, idx, total_len)` 的段体范围是「本段标题 → **下一段标题**（或文末）」，而 CHANGELOG 的 `## [Unreleased]`（**编号规则 / v·W 双键口径 / 方案 D 形态切换 / 历史版本归档 / 全站页数口径 / 维护契约** 六块共 8 行）**夹在最新段尾与次新段之间** ⇒ 被当作本段段体一并替换掉。`bf.segments()` 只认 `### W####` / v 形态，不认 `## ` 级分节。
+> - **复现**：`git show HEAD:CHANGELOG.md`（974 行·含 W001）→ `rebuild_changelog(text, 'W1473', bf.changelog_block(spec))` → 959 行·不含 W001；diff 显示 `## [Unreleased]` 起 8 行全删。
+> - **修法（根因，非补丁）**：`_seg_span` 增加 `text` 参数，在 `text[start:end]` 内找首个 `^## ` 处**收窄 end**——段身份只到下一个 `## ` 或下一段标题为止。**不靠「block 里补回 Unreleased」迎合判据**（那是补丁）。
+> - **验证**：同输入 **974→974 零变化**、制造差异 **974→975（+1）** 且 `W001`/`## [Unreleased]`/编号规则/`### W1472` 全存活、二次**幂等零变化**；`pytest tests/unit/test_w1474_rebuild_segment_boundary.py` **5 passed**；`check_governance_docs.py` **0 FAIL**。
+> - **判据（5 例）**：`tests/unit/test_w1474_rebuild_segment_boundary.py`——① 差异替换后 Unreleased 存活 + 编号规则在；② 次新/更早段与段数不变；③ 新段体真的落进最新段且位于 Unreleased 之前（防「保留一切但没替换」的假修）；④ 二次重建幂等；⑤ 真仓 CHANGELOG 端到端（若含 Unreleased 则重建后必在）。
+> - **教训（落坑表口径）**：凡「按段标题切区间」的重建器，必须显式处理**不属于任何段的文件级分节**——否则段尾的一切都会成为该段的陪葬。
+> - **改动分级**：1 处判据函数（`_seg_span` + 调用处）+ 5 例新守卫；无文档与站点改动。
+> - **文件**：scripts/rebuild_section.py、tests/unit/test_w1474_rebuild_segment_boundary.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
+
 ### W1473（2026-12-14）：明代海外贸易与四洲-通关框架对照专题（T1 海贸缺口补位）
 
 **本批要点**（W1473·A5 第九维「海外贸易」补位）：

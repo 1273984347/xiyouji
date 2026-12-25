@@ -87,17 +87,22 @@ def test_idempotent_second_run():
 
 
 def test_real_changelog_section_boundary_intact():
-    """真仓 CHANGELOG：若含 `## [Unreleased]`，段重建后它必须还在（端到端）。"""
+    """真仓 CHANGELOG：若含 `## [Unreleased]`，段重建后它必须还在（端到端）。
+
+    W1538：探针批次由硬编码 W1474 改为**正本最老段号**——W1538 归档把 W1474 迁出正本后，
+    硬编码会走 insert_before_smaller(W1474) 且无更小锚点 ⇒ 锚点断言假红（非 Unreleased 回归）。
+    """
     root = Path(__file__).resolve().parent.parent.parent
     text = (root / "CHANGELOG.md").read_text(encoding="utf-8-sig")
     if "## [Unreleased]" not in text:
         return  # 该形态被整体重构时本守卫自然失效，不误判
-    m = re.search(r"^### .*?W(\d{3,4})", text, re.M)
-    assert m, "真 CHANGELOG 未解析出段标题"
-    w = "W" + m.group(1)
-    spec = {"batch": "W1474", "date": "2026-12-14", "title": "x",
-            "changelog_body": "\n\n**本批要点**：W1474 端到端试跑（不应入库）。\n"}
-    out, changed, _ = rs.rebuild_changelog(text, "W1474", bf.changelog_block(spec))
+    segs = [int(x) for x in re.findall(r"^### .*?W(\d{3,4})", text, re.M)]
+    assert segs, "真 CHANGELOG 未解析出段标题"
+    probe = min(segs)
+    w = "W%d" % probe
+    spec = {"batch": w, "date": "2026-12-14", "title": "x",
+            "changelog_body": "\n\n**本批要点**：W%d 端到端试跑（不应入库）。\n" % probe}
+    out, changed, _ = rs.rebuild_changelog(text, w, bf.changelog_block(spec))
     if changed:
         assert "## [Unreleased]" in out, "真 CHANGELOG 的 Unreleased 块被吞（W1473 复发）"
-    assert w in out or int(m.group(1)) > 1474
+    assert w in out or probe > 1474

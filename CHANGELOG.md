@@ -1,3 +1,14 @@
+### W1538（2026-12-26）：唯一内容源与同步策略：原目录为唯一编辑源 + content 派生只读 + 引文修正回写源 + 同步校验
+
+> **来源**：用户 2026-12-26 令按建议先定唯一内容源与同步策略再执行 A 级瘦身；拍板结果：原目录（docs/dataset/source）为唯一编辑源，modernization/content 转派生只读包。
+> - **唯一内容源决策**：新增 `modernization/CONTENT-SOURCE.md`——唯一内容源 = 原 `docs/00–09` + `dataset/` + `source/`（编辑一律改源）；`modernization/content/` 为派生只读包（禁止手改）；单向同步管线（normalize → aggregate → align_citations → verify_citations → review_citations → validate）；反向切换（content 为唯一源）需先改站点构建与门禁读路径，留待新站形态定稿。
+> - **引文修正回写源一次**：新增 `modernization/tools/backwrite_source.py`，把 content 侧 citation-df / citation-hybrid 的 occurrences 替换与核验状态回写源——291 处命中回写（hybrid 269 + df 22）、19 处旧快照片段未命中（源中已是新文本，记录在 `stats/backwrite-source-report.json`）；核验状态行按元信息块 v2 三值枚举回写（verified/verified_with_variants → 引文已核验；no_citations → 未核验），多条目组（同一源文件拆多条变体）状态歧义跳过并记 known-gap。
+> - **同步校验器**：新增 `modernization/tools/check_content_sync.py`（只读·退出码 0/1）——S1 源存在 922、S2 回写完成 310、S3 核验状态一致 748（known-gap 124）、S4 数据集等价 44，全 PASS。
+> - **回写后门禁修复**：4 处引文精确化（去掉「……」省略号与 content 专属锚点，改回原文精确子串）——第047回 1 处、天庭体系深化专题 1 处、孙悟空深化专题 2 处；`check_citations.py --dir docs` 命中率 100%；元信息块 v2 三值枚举修复（无引文 → 未核验，303 篇）。
+> - **验证（全绿）**：`validate.py modernization/content` errors/warnings 空；`check_invariants.py --root .` 18 pass / 0 fail；`check_content_sync.py` 4 项 PASS；`verify_delivery.py --scope docs` 全绿；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1538·已提交·hash 待下批反填）。
+> - **文件**：modernization/CONTENT-SOURCE.md、modernization/tools/backwrite_source.py、modernization/tools/check_content_sync.py、modernization/stats/backwrite-source-report.json、modernization/README.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md
+
 ### W1537（2026-12-26）：三份角色模板校准戳同步 W1536 + 归档 Unreleased 块被吞根修
 
 > **来源**：W1536 对抗审查回批后实测：三份角色模板校准戳仍为 W1534，而台账最近带「对抗审查已派发」token 的审查批为 W1536，`check_audit_trigger.py` 的 `calibration_evaluate` 对三份模板返回 warn=True（「最近审查批 W1536 > 校准戳 W1534」）。
@@ -702,24 +713,9 @@
 > - **文件**：tests/unit/test_w1461_pitfall_backfill.py、TODOS.md、docs/00-导读/W批次编号对账表.md、HANDOVER.md、CHANGELOG.md
 
 
-### W1474（2026-12-15）：rebuild_section 段边界根修（`## [Unreleased]` 被吞）
-
-**本批要点**（W1474·段重建边界根修）：
-
-> **缺陷（W1473 实证）**：`scripts/rebuild_section.py --apply` 后 CHANGELOG **974→957 行**、`## [Unreleased]` 整块蒸发、`W001` 消失，导致 `check_index_health.py` 判「无法解析最新 W 段或编号规则段」⇒ 提交被拦，只能 `git checkout HEAD -- CHANGELOG.md` 回滚重做。
-> - **根因**：`_seg_span(hits, idx, total_len)` 的段体范围是「本段标题 → **下一段标题**（或文末）」，而 CHANGELOG 的 `## [Unreleased]`（**编号规则 / v·W 双键口径 / 方案 D 形态切换 / 历史版本归档 / 全站页数口径 / 维护契约** 六块共 8 行）**夹在最新段尾与次新段之间** ⇒ 被当作本段段体一并替换掉。`bf.segments()` 只认 `### W####` / v 形态，不认 `## ` 级分节。
-> - **复现**：`git show HEAD:CHANGELOG.md`（974 行·含 W001）→ `rebuild_changelog(text, 'W1473', bf.changelog_block(spec))` → 959 行·不含 W001；diff 显示 `## [Unreleased]` 起 8 行全删。
-> - **修法（根因，非补丁）**：`_seg_span` 增加 `text` 参数，在 `text[start:end]` 内找首个 `^## ` 处**收窄 end**——段身份只到下一个 `## ` 或下一段标题为止。**不靠「block 里补回 Unreleased」迎合判据**（那是补丁）。
-> - **验证**：同输入 **974→974 零变化**、制造差异 **974→975（+1）** 且 `W001`/`## [Unreleased]`/编号规则/`### W1472` 全存活、二次**幂等零变化**；`pytest tests/unit/test_w1474_rebuild_segment_boundary.py` **5 passed**；`check_governance_docs.py` **0 FAIL**。
-> - **判据（5 例）**：`tests/unit/test_w1474_rebuild_segment_boundary.py`——① 差异替换后 Unreleased 存活 + 编号规则在；② 次新/更早段与段数不变；③ 新段体真的落进最新段且位于 Unreleased 之前（防「保留一切但没替换」的假修）；④ 二次重建幂等；⑤ 真仓 CHANGELOG 端到端（若含 Unreleased 则重建后必在）。
-> - **教训（落坑表口径）**：凡「按段标题切区间」的重建器，必须显式处理**不属于任何段的文件级分节**——否则段尾的一切都会成为该段的陪葬。
-> - **改动分级**：1 处判据函数（`_seg_span` + 调用处）+ 5 例新守卫；无文档与站点改动。
-> - **文件**：scripts/rebuild_section.py、tests/unit/test_w1474_rebuild_segment_boundary.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1537），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1538），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
