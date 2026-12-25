@@ -21,10 +21,15 @@ chapter_refs:
 source_refs:
 - chapter_no: 55
   anchor: source-055
-  paragraph: null
+  paragraph: 27
+  alignment_anchor: source-055#p027
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [27]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/02-人物深度分析/蝎子精.md
 word_count: 2907
 updated: null

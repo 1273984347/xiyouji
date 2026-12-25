@@ -22,13 +22,22 @@ chapter_refs:
 source_refs:
 - chapter_no: 82
   anchor: source-082
-  paragraph: null
+  paragraph: 6
+  alignment_anchor: source-082#p006
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [6]
 - chapter_no: 83
   anchor: source-083
-  paragraph: null
+  paragraph: 25
+  alignment_anchor: source-083#p025
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [25, 24]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified_with_variants
+verification_status_prev: 引文已核验
 original_path: docs/02-人物深度分析/老鼠精.md
 word_count: 3328
 updated: null

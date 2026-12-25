@@ -15,7 +15,8 @@ chapter_refs: []
 source_refs: []
 related:
 - character-135
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/紧箍儿的内侧-器物传记.md#segment-紧箍咒
 word_count: 6248
 updated: null

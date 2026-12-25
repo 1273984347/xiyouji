@@ -26,7 +26,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 32
   anchor: source-032
-  paragraph: null
+  paragraph: 36
+  alignment_anchor: source-032#p036
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [36]
 - chapter_no: 33
   anchor: source-033
   paragraph: null
@@ -43,7 +47,8 @@ related:
 - character-195
 - character-209
 - character-005
-verification_status: 未核验
+verification_status: verified_with_variants
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/金角大王.md
 word_count: 2568
 updated: null

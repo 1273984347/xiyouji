@@ -39,7 +39,8 @@ source_refs:
   anchor: source-035
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/金角银角深化专题.md
 word_count: 14771
 updated: null

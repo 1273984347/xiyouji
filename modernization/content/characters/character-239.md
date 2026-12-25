@@ -15,7 +15,8 @@ chapter_refs: []
 source_refs: []
 related:
 - character-135
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/紧箍儿的内侧-器物传记.md#segment-托塔李天王的塔
 word_count: 4214
 updated: null

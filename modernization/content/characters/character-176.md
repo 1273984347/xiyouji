@@ -25,7 +25,8 @@ source_refs:
   anchor: source-086
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/辟寒辟暑辟尘-方向二深化.md
 word_count: 4475
 updated: null

@@ -20,7 +20,8 @@ places:
 chapter_refs: []
 source_refs: []
 related: []
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/被借来的道具-方向二深化.md
 word_count: 4718
 updated: null

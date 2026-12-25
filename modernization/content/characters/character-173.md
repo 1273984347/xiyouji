@@ -33,7 +33,11 @@ source_refs:
   paragraph: null
 - chapter_no: 70
   anchor: source-070
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-070#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 71
   anchor: source-071
   paragraph: null
@@ -45,7 +49,8 @@ related:
 - character-138
 - character-131
 - character-005
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/赛太岁.md
 word_count: 2552
 updated: null

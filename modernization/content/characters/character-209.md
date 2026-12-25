@@ -37,7 +37,11 @@ source_refs:
   paragraph: null
 - chapter_no: 31
   anchor: source-031
-  paragraph: null
+  paragraph: 31
+  alignment_anchor: source-031#p031
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [31]
 related:
 - reference-001
 - character-014
@@ -45,7 +49,8 @@ related:
 - character-122
 - character-138
 - character-005
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/黄袍怪.md
 word_count: 2936
 updated: null

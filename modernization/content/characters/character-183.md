@@ -26,17 +26,26 @@ source_refs:
   paragraph: null
 - chapter_no: 69
   anchor: source-069
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-069#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 70
   anchor: source-070
-  paragraph: null
+  paragraph: 10
+  alignment_anchor: source-070#p010
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [10, 11]
 - chapter_no: 71
   anchor: source-071
   paragraph: null
 related:
 - character-205
 - character-116
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/金圣宫娘娘深化专题.md
 word_count: 8671
 updated: null

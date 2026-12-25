@@ -42,9 +42,14 @@ source_refs:
   paragraph: null
 - chapter_no: 35
   anchor: source-035
-  paragraph: null
+  paragraph: 28
+  alignment_anchor: source-035#p028
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [28]
 related: []
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/金箍棒-方向二深化.md
 word_count: 16374
 updated: null

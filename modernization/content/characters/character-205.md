@@ -21,14 +21,23 @@ chapter_refs:
 source_refs:
 - chapter_no: 18
   anchor: source-018
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-018#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8, 4]
 - chapter_no: 19
   anchor: source-019
-  paragraph: null
+  paragraph: 19
+  alignment_anchor: source-019#p019
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [19]
 related:
 - character-116
 - character-193
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/高翠兰深化专题.md
 word_count: 8192
 updated: null

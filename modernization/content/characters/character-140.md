@@ -24,7 +24,8 @@ source_refs:
   paragraph: null
 related:
 - source-040
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/红孩儿深化专题.md
 word_count: 6632
 updated: null

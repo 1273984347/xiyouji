@@ -23,7 +23,8 @@ source_refs:
   paragraph: null
 related:
 - character-056
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/如来佛祖-方向二深化B.md#segment-如来佛祖：布局者的成本核算
 word_count: 2351
 updated: null

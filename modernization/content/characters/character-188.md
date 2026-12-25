@@ -22,12 +22,21 @@ chapter_refs:
 source_refs:
 - chapter_no: 32
   anchor: source-032
-  paragraph: null
+  paragraph: 36
+  alignment_anchor: source-032#p036
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [36]
 - chapter_no: 33
   anchor: source-033
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-033#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15]
 related: []
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/02-人物深度分析/金角银角-方向二深化.md
 word_count: 1881
 updated: null

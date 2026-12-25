@@ -19,7 +19,8 @@ places:
 chapter_refs: []
 source_refs: []
 related: []
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/赛太岁-方向二深化.md
 word_count: 3891
 updated: null

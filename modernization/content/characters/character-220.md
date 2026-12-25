@@ -15,7 +15,8 @@ chapter_refs: []
 source_refs: []
 related:
 - character-092
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/火焰山土地外传.md#segment-火焰山土地：那场火不是我放的，但我守了一辈子
 word_count: 3062
 updated: null

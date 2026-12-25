@@ -43,7 +43,8 @@ related:
 - character-054
 - character-028
 - character-061
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/镇元大仙.md
 word_count: 3078
 updated: null

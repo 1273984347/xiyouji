@@ -19,7 +19,8 @@ source_refs:
   paragraph: null
 related:
 - character-126
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/白龙马-方向二深化.md#segment-白龙马：被遗忘的第五人
 word_count: 4716
 updated: null

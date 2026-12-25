@@ -21,9 +21,14 @@ chapter_refs:
 source_refs:
 - chapter_no: 55
   anchor: source-055
-  paragraph: null
+  paragraph: 27
+  alignment_anchor: source-055#p027
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [27, 33]
 related: []
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/蝎子精深化专题.md
 word_count: 8345
 updated: null

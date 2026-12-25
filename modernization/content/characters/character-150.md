@@ -22,12 +22,17 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 47
+  alignment_anchor: source-001#p047
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [47, 54]
 - chapter_no: 67
   anchor: source-067
   paragraph: null
 related: []
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/02-人物深度分析/菩提祖师-方向二深化.md
 word_count: 2188
 updated: null

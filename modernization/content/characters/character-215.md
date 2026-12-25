@@ -40,7 +40,8 @@ related:
 - character-201
 - character-120
 - character-037
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/黑熊精.md
 word_count: 4021
 updated: null

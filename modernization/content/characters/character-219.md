@@ -15,7 +15,8 @@ chapter_refs: []
 source_refs: []
 related:
 - character-126
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/白龙马-方向二深化.md#segment-西游记里的吃：蟠桃、金丹、人参果与唐僧肉的长生资源体系
 word_count: 3480
 updated: null

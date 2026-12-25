@@ -23,7 +23,8 @@ places:
 chapter_refs: []
 source_refs: []
 related: []
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/边缘神祇深化专题.md
 word_count: 14242
 updated: null
