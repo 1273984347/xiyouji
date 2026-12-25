@@ -67,3 +67,9 @@ W### ID 是双索引的锚点：CHANGELOG 按 W### 顺序记录变更，file-ind
 - [CHANGELOG.md](CHANGELOG.md)：变更日志（正向时间线）
 - scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）：反向文件索引
 - [docs/00-导读/项目说明.md](docs/00-导读/项目说明.md)：项目说明与协作流程
+
+---
+
+## 仓库体积约定（瘦身批0）
+
+生成物不入库：`scripts/output/` 采用白名单制（默认忽略，仅基线/allowlist/预算类例外，见 `.gitignore` 末节登记）；过程截图与源字体不再新增入库。CI 体积门禁（`.github/workflows/size-gate.yml`）检查每个 PR：单文件新增/修改后超过 2 MiB、PR 总增量超过 10 MiB、或命中生成物路径黑名单时拦截。确需入库的大文件请走 Git LFS，或为 PR 添加 `size-gate-exempt` 标签并在说明中写明理由。存量文件不追溯，其去留按仓库瘦身方案分批处理。
