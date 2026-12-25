@@ -34,7 +34,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 71
   anchor: source-071
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-071#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17, 19, 7, 22, 6, 13, 10, 5, 9, 11, 20, 24, 4, 8, 3, 21, 18, 14, 23, 1]
 related:
 - chapter-070
 - chapter-072
@@ -49,7 +53,8 @@ related:
 - character-103
 - character-037
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第071回-行者假名降怪犼观音现象伏妖王.md
 word_count: 25759
 updated: null

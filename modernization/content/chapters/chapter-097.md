@@ -29,7 +29,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 97
   anchor: source-097
-  paragraph: null
+  paragraph: 39
+  alignment_anchor: source-097#p039
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [39, 10, 13, 15, 40, 42, 23, 3, 37, 17, 36, 4, 34, 41, 1, 5, 20, 7, 12, 25]
 related:
 - chapter-096
 - chapter-098
@@ -39,7 +43,8 @@ related:
 - character-105
 - character-054
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第097回-金酬外护遭魔毒圣显幽魂救本原.md
 word_count: 14215
 updated: null

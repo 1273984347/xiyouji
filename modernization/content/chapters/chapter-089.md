@@ -28,7 +28,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 89
   anchor: source-089
-  paragraph: null
+  paragraph: 13
+  alignment_anchor: source-089#p013
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [13, 3, 2, 23, 11, 22, 12, 8, 20, 24, 17, 18, 14, 9, 7, 1, 6, 5, 4, 16]
 related:
 - chapter-088
 - chapter-090
@@ -37,7 +41,8 @@ related:
 - character-028
 - character-105
 - guide-003
-verification_status: 未核验
+verification_status: verified_with_variants
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第089回-黄狮精虚设钉钯宴金木土计闹豹头山.md
 word_count: 19753
 updated: null

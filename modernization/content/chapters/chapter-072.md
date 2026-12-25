@@ -27,7 +27,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 72
   anchor: source-072
-  paragraph: null
+  paragraph: 33
+  alignment_anchor: source-072#p033
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [33, 15, 11, 42, 19, 1, 40, 32, 30, 9, 37, 26, 21, 8, 12, 2, 3, 22, 38, 7]
 related:
 - chapter-071
 - chapter-073
@@ -37,7 +41,8 @@ related:
 - character-105
 - guide-003
 - character-128
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第072回-盘丝洞七情迷本濯垢泉八戒忘形.md
 word_count: 22630
 updated: null

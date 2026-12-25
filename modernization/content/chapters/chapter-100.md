@@ -118,7 +118,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-100#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22, 3, 9, 19, 5, 18, 11, 23, 8, 12, 10, 7, 13, 20, 2, 6]
 related:
 - chapter-099
 - character-028
@@ -130,7 +134,8 @@ related:
 - topic-015
 - character-128
 - character-054
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第100回-径回东土五圣成真.md
 word_count: 33494
 updated: null

@@ -29,7 +29,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 80
   anchor: source-080
-  paragraph: null
+  paragraph: 20
+  alignment_anchor: source-080#p020
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [20, 14, 22, 17, 30, 28, 1, 4, 7, 12, 9, 11, 27, 3, 15, 26, 6, 16, 24, 29]
 related:
 - chapter-079
 - chapter-081
@@ -40,7 +44,8 @@ related:
 - guide-003
 - character-105
 - character-054
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第080回-姹女育阳求配偶心猿护主识妖邪.md
 word_count: 23077
 updated: null

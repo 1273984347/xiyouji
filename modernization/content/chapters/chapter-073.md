@@ -35,7 +35,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 73
   anchor: source-073
-  paragraph: null
+  paragraph: 25
+  alignment_anchor: source-073#p025
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [25, 29, 37, 10, 20, 24, 15, 11, 31, 13, 19, 2, 17, 22, 9, 14, 1, 27, 8, 23]
 related:
 - chapter-072
 - chapter-074
@@ -49,7 +53,8 @@ related:
 - character-054
 - character-167
 - character-138
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第073回-情因旧恨生灾毒心主遭魔幸破光.md
 word_count: 24128
 updated: null

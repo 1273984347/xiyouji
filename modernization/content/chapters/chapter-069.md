@@ -29,7 +29,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 69
   anchor: source-069
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-069#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 related:
 - chapter-068
 - chapter-070
@@ -42,7 +46,8 @@ related:
 - character-128
 - character-112
 - character-041
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第069回-心主夜间修药物君王筵上论妖邪.md
 word_count: 25286
 updated: null

@@ -34,7 +34,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 88
   anchor: source-088
-  paragraph: null
+  paragraph: 10
+  alignment_anchor: source-088#p010
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [10, 7, 11, 24, 1, 23, 19, 5, 9, 26, 15, 14, 8, 27, 3, 13, 22, 18, 12, 21]
 related:
 - chapter-087
 - chapter-089
@@ -44,7 +48,8 @@ related:
 - character-167
 - guide-003
 - character-105
-verification_status: 未核验
+verification_status: verified_with_variants
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第088回-禅到玉华施法会心猿木母授门人.md
 word_count: 22613
 updated: null

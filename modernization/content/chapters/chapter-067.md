@@ -24,7 +24,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 67
   anchor: source-067
-  paragraph: null
+  paragraph: 29
+  alignment_anchor: source-067#p029
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [29, 11, 13, 6, 19, 20, 15, 5, 10, 14, 16, 18, 17, 9, 24, 2, 21, 8, 12, 28]
 related:
 - chapter-066
 - chapter-068
@@ -34,7 +38,8 @@ related:
 - guide-003
 - character-105
 - character-128
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第067回-拯救驼罗禅性稳脱离秽污道心清.md
 word_count: 25100
 updated: null

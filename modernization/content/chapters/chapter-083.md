@@ -29,7 +29,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 83
   anchor: source-083
-  paragraph: null
+  paragraph: 35
+  alignment_anchor: source-083#p035
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [35, 20, 5, 33, 29, 31, 30, 8, 7, 28, 19, 12, 38, 10, 13, 22, 34, 25, 11, 15]
 related:
 - chapter-082
 - chapter-084
@@ -44,7 +48,8 @@ related:
 - character-054
 - character-167
 - character-145
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第083回-心猿识得丹头姹女还归本性.md
 word_count: 20754
 updated: null

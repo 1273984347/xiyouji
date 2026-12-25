@@ -34,7 +34,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 74
   anchor: source-074
-  paragraph: null
+  paragraph: 11
+  alignment_anchor: source-074#p011
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [11, 4, 20, 21, 16, 7, 12, 17, 2, 5, 18, 10, 13, 29, 19, 30, 26, 14, 1, 23]
 related:
 - chapter-073
 - chapter-075
@@ -48,7 +52,8 @@ related:
 - character-054
 - character-167
 - character-041
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第074回-长庚传报魔头狠.md
 word_count: 21675
 updated: null

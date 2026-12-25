@@ -31,7 +31,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 66
   anchor: source-066
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-066#p005
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [5, 10, 16, 15, 13, 2, 14, 4, 11, 21, 24, 18, 23, 3, 20, 12, 22, 19]
 related:
 - chapter-065
 - chapter-067
@@ -44,7 +48,8 @@ related:
 - character-054
 - character-167
 - character-041
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第066回-诸神遭毒手弥勒缚妖魔.md
 word_count: 24736
 updated: null

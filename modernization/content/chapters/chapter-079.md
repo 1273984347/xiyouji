@@ -27,7 +27,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 79
   anchor: source-079
-  paragraph: null
+  paragraph: 12
+  alignment_anchor: source-079#p012
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [12, 1, 8, 4, 3, 15, 13, 19, 5, 17, 11, 10, 14, 20, 21, 6, 7]
 related:
 - chapter-078
 - chapter-080
@@ -37,7 +41,8 @@ related:
 - character-105
 - guide-003
 - character-167
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第079回-寻洞擒妖逢老寿当朝正主救婴儿.md
 word_count: 20884
 updated: null

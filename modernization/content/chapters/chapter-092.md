@@ -34,7 +34,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 92
   anchor: source-092
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-092#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15, 8, 26, 17, 6, 11, 3, 14, 21, 2, 22, 13, 29, 19, 9, 4, 30, 28, 7, 24]
 related:
 - chapter-091
 - chapter-093
@@ -47,7 +51,8 @@ related:
 - character-093
 - character-047
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第092回-三僧大战青龙山四星挟捉犀牛怪.md
 word_count: 20880
 updated: null

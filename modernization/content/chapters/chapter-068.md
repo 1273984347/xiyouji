@@ -32,7 +32,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 68
   anchor: source-068
-  paragraph: null
+  paragraph: 26
+  alignment_anchor: source-068#p026
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [26, 24, 18, 31, 17, 20, 30, 10, 2, 13, 25, 32, 12, 16, 11, 28, 33, 1, 9, 21]
 related:
 - chapter-067
 - chapter-069
@@ -42,7 +46,8 @@ related:
 - character-105
 - guide-003
 - character-167
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第068回-朱紫国唐僧论前世孙行者施为三折肱.md
 word_count: 26292
 updated: null

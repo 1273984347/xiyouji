@@ -38,7 +38,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 93
   anchor: source-093
-  paragraph: null
+  paragraph: 30
+  alignment_anchor: source-093#p030
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [30, 20, 28, 4, 2, 15, 23, 31, 27, 29, 32, 24, 5, 10, 8, 3, 9, 1, 6, 16]
 related:
 - chapter-092
 - chapter-094
@@ -47,7 +51,8 @@ related:
 - character-086
 - guide-003
 - character-105
-verification_status: 未核验
+verification_status: verified_with_variants
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第093回-给孤园问古谈因天竺国朝王遇偶.md
 word_count: 18575
 updated: null

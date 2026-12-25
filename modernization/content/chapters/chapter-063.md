@@ -34,7 +34,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 63
   anchor: source-063
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-063#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18, 28, 3, 22, 20, 6, 27, 12, 16, 14, 1, 25, 17, 10, 24, 5, 13, 7, 21, 4]
 related:
 - chapter-062
 - chapter-064
@@ -48,7 +52,8 @@ related:
 - character-167
 - character-010
 - character-128
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第063回-二僧荡怪闹龙宫群圣除邪获宝贝.md
 word_count: 20769
 updated: null

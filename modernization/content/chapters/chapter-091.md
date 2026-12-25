@@ -38,7 +38,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 91
   anchor: source-091
-  paragraph: null
+  paragraph: 23
+  alignment_anchor: source-091#p023
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [23, 14, 19, 3, 12, 31, 29, 24, 6, 21, 20, 26, 4, 1, 28, 9, 10, 2, 13, 11]
 related:
 - chapter-090
 - chapter-092
@@ -52,7 +56,8 @@ related:
 - character-047
 - character-103
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第091回-金平府元夜观灯玄英洞唐僧供状.md
 word_count: 20913
 updated: null

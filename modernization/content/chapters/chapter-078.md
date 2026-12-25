@@ -25,7 +25,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 78
   anchor: source-078
-  paragraph: null
+  paragraph: 25
+  alignment_anchor: source-078#p025
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [25, 13, 2, 11, 23, 7, 24, 19, 8, 28, 3, 14, 9, 4, 17, 15, 5, 29, 10, 12]
 related:
 - chapter-077
 - chapter-079
@@ -34,7 +38,8 @@ related:
 - character-086
 - character-167
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第078回-比丘怜子遣阴神.md
 word_count: 21326
 updated: null

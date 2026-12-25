@@ -34,7 +34,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 62
   anchor: source-062
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-062#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8, 16, 15, 13, 24, 27, 9, 18, 11, 17, 10, 20, 30, 29, 21, 23, 26, 25, 12, 19]
 related:
 - chapter-061
 - chapter-063
@@ -46,7 +50,8 @@ related:
 - guide-003
 - character-010
 - character-128
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第062回-涤垢洗心惟扫塔缚魔归正乃修身.md
 word_count: 28980
 updated: null

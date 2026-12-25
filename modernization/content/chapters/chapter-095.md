@@ -35,7 +35,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 95
   anchor: source-095
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-095#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17, 10, 16, 7, 23, 15, 4, 20, 8, 12, 6, 18, 22, 25, 3, 26, 1, 11, 14, 24]
 related:
 - chapter-094
 - chapter-096
@@ -46,7 +50,8 @@ related:
 - guide-003
 - character-054
 - character-167
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第095回-假合真形擒玉兔真阴归正会灵元.md
 word_count: 20792
 updated: null

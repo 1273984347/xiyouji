@@ -33,7 +33,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 85
   anchor: source-085
-  paragraph: null
+  paragraph: 13
+  alignment_anchor: source-085#p013
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [13, 25, 18, 16, 5, 28, 12, 31, 17, 8, 2, 30, 14, 9, 20, 3, 10, 19, 24, 11]
 related:
 - chapter-084
 - chapter-086
@@ -43,7 +47,8 @@ related:
 - character-086
 - guide-003
 - character-054
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第085回-心猿妒木母魔主计吞禅.md
 word_count: 23959
 updated: null

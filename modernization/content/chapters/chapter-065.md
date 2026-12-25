@@ -31,7 +31,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 65
   anchor: source-065
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-065#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15, 3, 8, 1, 6, 25, 18, 19, 13, 5, 11, 24, 14, 20, 12, 9, 10, 22, 4]
 related:
 - chapter-064
 - chapter-066
@@ -43,7 +47,8 @@ related:
 - character-128
 - guide-003
 - character-054
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第065回-妖邪假设小雷音四众皆遭大厄难.md
 word_count: 24331
 updated: null

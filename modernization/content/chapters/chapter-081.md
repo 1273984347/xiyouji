@@ -32,7 +32,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 81
   anchor: source-081
-  paragraph: null
+  paragraph: 3
+  alignment_anchor: source-081#p003
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [3, 36, 1, 19, 5, 2, 4, 29, 31, 18, 34, 25, 24, 35, 13, 9, 6, 16, 21, 11]
 related:
 - chapter-080
 - chapter-082
@@ -43,7 +47,8 @@ related:
 - character-024
 - guide-003
 - character-105
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第081回-镇海寺心猿知怪黑松林三众寻师.md
 word_count: 20500
 updated: null

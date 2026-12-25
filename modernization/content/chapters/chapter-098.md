@@ -50,7 +50,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 98
   anchor: source-098
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-098#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22, 6, 15, 4, 2, 27, 7, 24, 8, 10, 26, 17, 16, 19, 12, 13, 5, 21, 25, 3]
 related:
 - chapter-097
 - chapter-099
@@ -61,7 +65,8 @@ related:
 - guide-003
 - character-105
 - character-054
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第098回-猿熟马驯方脱壳功成行满见真如.md
 word_count: 30712
 updated: null

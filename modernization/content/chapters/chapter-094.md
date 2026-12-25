@@ -38,7 +38,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 94
   anchor: source-094
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-094#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18, 4, 14, 2, 13, 3, 11, 21, 12, 7, 15, 20, 1, 6]
 related:
 - chapter-093
 - chapter-095
@@ -48,7 +52,8 @@ related:
 - character-167
 - character-105
 - guide-003
-verification_status: 未核验
+verification_status: verified_with_variants
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第094回-四僧宴乐御花园一怪空怀情欲喜.md
 word_count: 16908
 updated: null

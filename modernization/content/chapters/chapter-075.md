@@ -37,7 +37,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 75
   anchor: source-075
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-075#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1, 15, 11, 6, 16, 27, 26, 12, 10, 5, 2, 24, 25, 22, 4, 17, 8, 13, 23, 7]
 related:
 - chapter-074
 - chapter-076
@@ -56,7 +60,8 @@ related:
 - character-103
 - character-037
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第075回-心猿钻透阴阳窍魔王还归大道真.md
 word_count: 21767
 updated: null

@@ -33,7 +33,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 96
   anchor: source-096
-  paragraph: null
+  paragraph: 3
+  alignment_anchor: source-096#p003
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [3, 12, 9, 23, 14, 6, 1, 4, 8, 5, 20, 21, 2, 22, 17, 11, 19, 15, 13, 7]
 related:
 - chapter-095
 - chapter-097
@@ -42,7 +46,8 @@ related:
 - character-086
 - character-105
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第096回-寇员外喜待高僧唐长老不贪富贵.md
 word_count: 10381
 updated: null

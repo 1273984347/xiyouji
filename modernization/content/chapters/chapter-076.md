@@ -27,7 +27,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 76
   anchor: source-076
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-076#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18, 11, 5, 6, 13, 17, 27, 4, 9, 8, 24, 26, 7, 2, 16, 3, 28, 29, 10, 25]
 related:
 - chapter-075
 - chapter-077
@@ -41,7 +45,8 @@ related:
 - character-211
 - character-103
 - guide-003
-verification_status: 未核验
+verification_status: verified_with_variants
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第076回-心神居舍魔归性木母同降怪体真.md
 word_count: 21742
 updated: null

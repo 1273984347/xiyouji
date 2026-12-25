@@ -31,7 +31,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 86
   anchor: source-086
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-086#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8, 9, 32, 4, 18, 1, 3, 33, 23, 6, 29, 24, 25, 2, 26, 15, 13, 31, 14, 20]
 related:
 - chapter-085
 - chapter-087
@@ -42,7 +46,8 @@ related:
 - guide-003
 - character-054
 - character-041
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第086回-木母助威征怪物金公施法灭妖邪.md
 word_count: 24087
 updated: null

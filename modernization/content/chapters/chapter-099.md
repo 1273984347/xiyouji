@@ -31,7 +31,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 99
   anchor: source-099
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-099#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 related:
 - chapter-098
 - chapter-100
@@ -40,7 +44,8 @@ related:
 - character-086
 - character-167
 - guide-003
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第099回-九九数完魔刬尽三三行满道归根.md
 word_count: 10719
 updated: null

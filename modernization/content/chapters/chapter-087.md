@@ -33,7 +33,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 87
   anchor: source-087
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-087#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8, 2, 12, 4, 7, 15, 24, 20, 11, 21, 1, 9, 10, 26, 14, 17, 5, 6, 23, 13]
 related:
 - character-061
 - character-028
@@ -43,7 +47,8 @@ related:
 - chapter-088
 - character-086
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第087回-凤仙郡冒天止雨孙大圣劝善施霖.md
 word_count: 21543
 updated: null

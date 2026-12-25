@@ -30,7 +30,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 77
   anchor: source-077
-  paragraph: null
+  paragraph: 37
+  alignment_anchor: source-077#p037
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [37, 6, 10, 35, 8, 5, 16, 28, 13, 14, 19, 31, 21, 30, 26, 4, 24, 29, 7, 12]
 related:
 - chapter-076
 - chapter-078
@@ -40,7 +44,8 @@ related:
 - character-105
 - character-054
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第077回-群魔欺本性一体拜真如.md
 word_count: 21768
 updated: null

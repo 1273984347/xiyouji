@@ -26,7 +26,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 64
   anchor: source-064
-  paragraph: null
+  paragraph: 9
+  alignment_anchor: source-064#p009
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [9, 22, 26, 14, 16, 34, 5, 23, 27, 3, 8, 30, 18, 29, 31, 11, 20, 10, 13, 4]
 related:
 - chapter-063
 - chapter-065
@@ -36,7 +40,8 @@ related:
 - guide-003
 - character-105
 - character-128
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第064回-荆棘岭悟能努力木仙庵三藏谈诗.md
 word_count: 22216
 updated: null

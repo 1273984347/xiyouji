@@ -25,7 +25,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 84
   anchor: source-084
-  paragraph: null
+  paragraph: 23
+  alignment_anchor: source-084#p023
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [23, 9, 13, 3, 26, 17, 14, 2, 7, 12, 24, 30, 20, 25, 8, 21, 4, 31, 11, 5]
 related:
 - chapter-083
 - chapter-085
@@ -36,7 +40,8 @@ related:
 - character-105
 - character-145
 - guide-003
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第084回-难灭伽持圆大觉法王成正体天然.md
 word_count: 20815
 updated: null

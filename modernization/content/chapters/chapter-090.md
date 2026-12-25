@@ -33,7 +33,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 90
   anchor: source-090
-  paragraph: null
+  paragraph: 14
+  alignment_anchor: source-090#p014
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [14, 7, 3, 16, 1, 2, 10, 6, 18, 11, 8, 9, 21, 4, 15, 13]
 related:
 - chapter-089
 - chapter-091
@@ -44,7 +48,8 @@ related:
 - character-041
 - guide-003
 - character-138
-verification_status: 未核验
+verification_status: verified_with_variants
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第090回-师狮授受同归一盗道缠禅静九灵.md
 word_count: 23828
 updated: null

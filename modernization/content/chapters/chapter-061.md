@@ -30,7 +30,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 61
   anchor: source-061
-  paragraph: null
+  paragraph: 16
+  alignment_anchor: source-061#p016
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [16, 13, 33, 24, 10, 30, 18, 26, 31, 25, 14, 1, 17, 19, 28, 15, 2, 6, 22, 29]
 related:
 - chapter-060
 - chapter-062
@@ -46,7 +50,8 @@ related:
 - character-167
 - character-192
 - character-138
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第061回-猪八戒助力败魔王孙行者三调芭蕉扇.md
 word_count: 34603
 updated: null

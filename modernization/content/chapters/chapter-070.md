@@ -31,7 +31,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 70
   anchor: source-070
-  paragraph: null
+  paragraph: 20
+  alignment_anchor: source-070#p020
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [20, 5, 16, 19, 10, 13, 11, 15, 1, 21, 18, 4, 22, 12, 9, 23, 3, 14]
 related:
 - chapter-069
 - chapter-071
@@ -42,7 +46,8 @@ related:
 - guide-003
 - character-105
 - character-167
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第070回-妖魔宝放烟沙火悟空计盗紫金铃.md
 word_count: 24178
 updated: null
