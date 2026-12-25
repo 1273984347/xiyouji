@@ -25,7 +25,7 @@ source_refs:
   alignment_method: exact
   aligned_paragraphs: [41]
 related: []
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: null
 original_path: source/原文/shendu/SD006.md
 word_count: 3404

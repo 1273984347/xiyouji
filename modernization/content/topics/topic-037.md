@@ -81,7 +81,7 @@ related:
 - reference-001
 - topic-095
 - topic-118
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/取经声音政治学专题.md
 word_count: 6868
@@ -128,7 +128,7 @@ track: 学术研究
 > 「趁如今星光月皎，也是有缘千里来相会，我和你到后园中交欢配鸾俦去也。」
 
 > 第100回 line 7085（五圣成真·加封金身·声音规训完成）：
-> 「圣僧汝前世真乃金蝉子，今取经功成，加升大职正果，汝为旃檀功德佛。」
+> **原文（第100回，source-100#p022）：**今喜皈依，秉我迦持，又乘吾教，取去真经，甚有功果，加升大职正果，汝为旃檀功德佛。
 
 ## 二、理论框架
 

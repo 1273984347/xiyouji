@@ -233,7 +233,7 @@ related:
 - topic-036
 - topic-040
 - topic-128
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/取经数字人文专题.md
 word_count: 6469
@@ -278,7 +278,7 @@ track: 学术研究
 > 「九九归真道行难，坚持笃志立玄关。」「金蝉遭贬第一难，出胎几杀第二难……凌云渡脱胎八十难。」
 
 > 第100回 line 55（五圣成真·角色终态的数据化）：
-> 「孙悟空……汝为斗战胜佛。」（"斗战胜佛"为连续原文子串）
+> 「孙悟空，汝因大闹天宫，吾以甚深法力，压在五行山下，幸天灾满足，归于释教，且喜汝隐恶扬善，在途中炼魔降怪有功，全终全始，加升大职正果，汝为斗战胜佛。」（第100回，source-100#p022）（"斗战胜佛"为连续原文子串）
 
 ## 二、理论框架
 

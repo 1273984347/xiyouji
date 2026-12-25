@@ -67,7 +67,7 @@ related:
 - culture-007
 - culture-033
 - guide-003
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/且听下回分解套语专题.md
 word_count: 4197

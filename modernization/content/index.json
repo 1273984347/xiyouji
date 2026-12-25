@@ -256,7 +256,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-002",
@@ -305,7 +305,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-003",
@@ -355,7 +355,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "chapter-004",
@@ -410,7 +410,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "chapter-005",
@@ -464,7 +464,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "chapter-006",
@@ -535,7 +535,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-007",
@@ -693,7 +693,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-010",
@@ -741,7 +741,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-011",
@@ -787,7 +787,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-012",
@@ -835,7 +835,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-013",
@@ -888,7 +888,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "chapter-014",
@@ -944,7 +944,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-015",
@@ -997,7 +997,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-016",
@@ -1044,7 +1044,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-017",
@@ -1107,7 +1107,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-018",
@@ -1273,7 +1273,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-021",
@@ -1331,7 +1331,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-022",
@@ -1385,7 +1385,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-023",
@@ -1438,7 +1438,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-024",
@@ -1488,7 +1488,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-025",
@@ -1534,7 +1534,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-026",
@@ -1584,7 +1584,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-027",
@@ -1636,7 +1636,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-028",
@@ -1692,7 +1692,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "chapter-029",
@@ -1740,7 +1740,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-030",
@@ -1789,7 +1789,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-031",
@@ -1852,7 +1852,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-032",
@@ -1906,7 +1906,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-033",
@@ -1955,7 +1955,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-034",
@@ -2009,7 +2009,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-035",
@@ -2074,7 +2074,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-036",
@@ -2124,7 +2124,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-037",
@@ -2172,7 +2172,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-038",
@@ -2222,7 +2222,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-039",
@@ -2278,7 +2278,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-040",
@@ -2336,7 +2336,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "chapter-041",
@@ -2390,7 +2390,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-042",
@@ -2448,7 +2448,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "chapter-043",
@@ -2512,7 +2512,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-044",
@@ -2567,7 +2567,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-045",
@@ -2617,7 +2617,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-046",
@@ -2664,7 +2664,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-047",
@@ -2714,7 +2714,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-048",
@@ -2773,7 +2773,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-049",
@@ -2825,7 +2825,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-050",
@@ -2874,7 +2874,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-051",
@@ -2921,7 +2921,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-052",
@@ -2978,7 +2978,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-053",
@@ -3029,7 +3029,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-054",
@@ -3087,7 +3087,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-055",
@@ -3148,7 +3148,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-056",
@@ -3197,7 +3197,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-057",
@@ -3253,7 +3253,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-058",
@@ -3311,7 +3311,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-059",
@@ -3370,7 +3370,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-060",
@@ -3425,7 +3425,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-061",
@@ -3482,7 +3482,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-062",
@@ -3539,7 +3539,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-063",
@@ -3598,7 +3598,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-064",
@@ -3645,7 +3645,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-065",
@@ -3699,7 +3699,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "chapter-066",
@@ -3754,7 +3754,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-067",
@@ -3799,7 +3799,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-068",
@@ -3852,7 +3852,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "chapter-069",
@@ -3958,7 +3958,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "chapter-071",
@@ -4018,7 +4018,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-072",
@@ -4066,7 +4066,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-073",
@@ -4126,7 +4126,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "chapter-074",
@@ -4185,7 +4185,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-075",
@@ -4252,7 +4252,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-076",
@@ -4355,7 +4355,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-078",
@@ -4400,7 +4400,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-079",
@@ -4448,7 +4448,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "chapter-080",
@@ -4499,7 +4499,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-081",
@@ -4553,7 +4553,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-082",
@@ -4608,7 +4608,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-083",
@@ -4663,7 +4663,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-084",
@@ -4710,7 +4710,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-085",
@@ -4764,7 +4764,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-086",
@@ -4817,7 +4817,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-087",
@@ -4871,7 +4871,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-088",
@@ -5092,7 +5092,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-092",
@@ -5150,7 +5150,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-093",
@@ -5324,7 +5324,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-096",
@@ -5377,7 +5377,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "chapter-097",
@@ -5427,7 +5427,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-098",
@@ -5499,7 +5499,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "chapter-099",
@@ -5691,7 +5691,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "character-001",
@@ -5810,7 +5810,7 @@
    "in_search_index": true,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "character-005",
@@ -6032,7 +6032,7 @@
    "in_search_index": false,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-012",
@@ -6112,7 +6112,7 @@
    "in_search_index": true,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-014",
@@ -6185,7 +6185,7 @@
    "in_search_index": true,
    "track": "教学讲解",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "character-015",
@@ -6218,7 +6218,7 @@
    "in_search_index": true,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-016",
@@ -6997,7 +6997,7 @@
    "is_primary": false,
    "in_search_index": true,
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-030",
@@ -7223,7 +7223,7 @@
    "facet": "多目怪",
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "character-037",
@@ -7332,7 +7332,7 @@
    "is_primary": true,
    "in_search_index": true,
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "character-040",
@@ -7377,7 +7377,7 @@
    "in_search_index": true,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-041",
@@ -7735,7 +7735,7 @@
    "in_search_index": true,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-051",
@@ -7818,7 +7818,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-053",
@@ -7928,7 +7928,7 @@
    "facet": "如来佛祖",
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-056",
@@ -8055,7 +8055,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "character-057",
@@ -8505,7 +8505,7 @@
    "is_primary": false,
    "in_search_index": true,
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-064",
@@ -8587,7 +8587,7 @@
    "in_search_index": true,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "character-067",
@@ -8722,7 +8722,7 @@
    "in_search_index": true,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "character-071",
@@ -8861,7 +8861,7 @@
    "in_search_index": true,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "character-076",
@@ -9234,7 +9234,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-086",
@@ -9514,7 +9514,7 @@
    "is_primary": false,
    "in_search_index": true,
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "character-089",
@@ -9712,7 +9712,7 @@
    "in_search_index": true,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-095",
@@ -9753,7 +9753,7 @@
    "in_search_index": true,
    "track": "教学讲解",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "character-096",
@@ -9818,7 +9818,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-098",
@@ -9853,7 +9853,7 @@
    "in_search_index": true,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-099",
@@ -10107,7 +10107,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "character-105",
@@ -10280,7 +10280,7 @@
    "is_primary": false,
    "in_search_index": true,
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "character-107",
@@ -10399,7 +10399,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-110",
@@ -10444,7 +10444,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-111",
@@ -10474,7 +10474,7 @@
    "is_primary": false,
    "in_search_index": true,
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "character-112",
@@ -10991,7 +10991,7 @@
    "is_primary": false,
    "in_search_index": true,
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "character-125",
@@ -11025,7 +11025,7 @@
    "in_search_index": true,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-126",
@@ -11076,7 +11076,7 @@
    "in_search_index": false,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-127",
@@ -11115,7 +11115,7 @@
    "in_search_index": false,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-128",
@@ -11323,7 +11323,7 @@
    "is_primary": false,
    "in_search_index": true,
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-131",
@@ -11493,7 +11493,7 @@
    "in_search_index": false,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-136",
@@ -11558,7 +11558,7 @@
    "in_search_index": true,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "character-138",
@@ -11874,7 +11874,7 @@
    "is_primary": false,
    "in_search_index": true,
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "character-148",
@@ -12418,7 +12418,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "character-165",
@@ -12480,7 +12480,7 @@
    "in_search_index": false,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-167",
@@ -12737,7 +12737,7 @@
    "in_search_index": true,
    "facet": "观音菩萨",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "character-171",
@@ -12846,7 +12846,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "character-174",
@@ -12934,7 +12934,7 @@
    "in_search_index": true,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "character-177",
@@ -12966,7 +12966,7 @@
    "is_primary": true,
    "in_search_index": true,
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "character-178",
@@ -13029,7 +13029,7 @@
    "in_search_index": true,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "character-180",
@@ -13062,7 +13062,7 @@
    "in_search_index": true,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "character-181",
@@ -13249,7 +13249,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-186",
@@ -13475,7 +13475,7 @@
    "in_search_index": true,
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "character-192",
@@ -13628,7 +13628,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "character-196",
@@ -14499,7 +14499,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "culture-003",
@@ -14617,7 +14617,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "culture-005",
@@ -17079,7 +17079,7 @@
    "related": [],
    "original_path": "docs/04-文化与历史背景/西游记大事年表.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "culture-044",
@@ -17158,7 +17158,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "dataset-81-hardships",
@@ -17620,7 +17620,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "deep-reading-007",
@@ -17670,7 +17670,7 @@
    "related": [],
    "original_path": "source/原文/shendu/SD008.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "deep-reading-009",
@@ -17725,7 +17725,7 @@
    ],
    "original_path": "source/原文/shendu/SD010.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "deep-reading-011",
@@ -18008,7 +18008,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "deep-reading-023",
@@ -18044,7 +18044,7 @@
    "related": [],
    "original_path": "source/原文/shendu/SD024.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "deep-reading-025",
@@ -18249,7 +18249,7 @@
    "related": [],
    "original_path": "source/原文/shendu/SD033.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "deep-reading-034",
@@ -18369,7 +18369,7 @@
    "related": [],
    "original_path": "source/原文/shendu/SD038.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "deep-reading-039",
@@ -18412,7 +18412,7 @@
    ],
    "original_path": "source/原文/shendu/SD039.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "deep-reading-040",
@@ -18725,7 +18725,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "deep-reading-050",
@@ -18848,7 +18848,7 @@
    ],
    "original_path": "source/原文/shendu/SD052.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "deep-reading-053",
@@ -18980,7 +18980,7 @@
    ],
    "original_path": "source/原文/shendu/SD056.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "deep-reading-057",
@@ -19277,7 +19277,7 @@
    ],
    "original_path": "source/原文/shendu/SD065.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "deep-reading-066",
@@ -19311,7 +19311,7 @@
    "related": [],
    "original_path": "source/原文/shendu/SD066.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "deep-reading-067",
@@ -19357,7 +19357,7 @@
    ],
    "original_path": "source/原文/shendu/SD067.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "deep-reading-068",
@@ -19536,7 +19536,7 @@
    ],
    "original_path": "source/原文/shendu/SD073.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "deep-reading-074",
@@ -19695,7 +19695,7 @@
    ],
    "original_path": "source/原文/shendu/SD076.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "deep-reading-077",
@@ -20218,7 +20218,7 @@
    "related": [],
    "original_path": "source/原文/shendu/SD097.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "deep-reading-098",
@@ -20390,7 +20390,7 @@
    ],
    "original_path": "docs/06-个人随笔/现代视角解读.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "essay-002",
@@ -22256,7 +22256,7 @@
    ],
    "original_path": "docs/00-导读/缘起总纲-取经是训练.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "guide-003",
@@ -22375,7 +22375,7 @@
    ],
    "original_path": "docs/00-导读/阅读指南.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "guide-004",
@@ -22391,7 +22391,7 @@
    "related": [],
    "original_path": "docs/00-导读/项目说明.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "poetry-001",
@@ -22427,7 +22427,7 @@
    ],
    "original_path": "docs/05-诗词歌赋/主题诗词创作.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "poetry-002",
@@ -22524,7 +22524,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "poetry-004",
@@ -22614,7 +22614,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "poetry-006",
@@ -23164,7 +23164,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "poetry-016",
@@ -23655,7 +23655,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "reference-001",
@@ -23689,7 +23689,7 @@
    ],
    "original_path": "source/引用与网络解读/学术论文索引.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "reference-002",
@@ -26051,7 +26051,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-002",
@@ -26140,7 +26140,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-005",
@@ -26449,7 +26449,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-011",
@@ -26563,7 +26563,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-012",
@@ -26615,7 +26615,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-013",
@@ -27071,7 +27071,7 @@
    "related": [],
    "original_path": "docs/03-主题与情节专题/兵器的自我修养专题.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-020",
@@ -27250,7 +27250,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-023",
@@ -27276,7 +27276,7 @@
    "related": [],
    "original_path": "docs/03-主题与情节专题/反抗与束缚的永恒循环专题.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "topic-024",
@@ -27324,7 +27324,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-025",
@@ -27368,7 +27368,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-026",
@@ -27470,7 +27470,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-028",
@@ -27985,7 +27985,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-036",
@@ -28117,7 +28117,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-038",
@@ -28194,7 +28194,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-039",
@@ -28245,7 +28245,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-040",
@@ -28268,7 +28268,7 @@
    "related": [],
    "original_path": "docs/03-主题与情节专题/取经情感结构专题.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-041",
@@ -28321,7 +28321,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-042",
@@ -28385,7 +28385,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-043",
@@ -28599,7 +28599,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-045",
@@ -28654,7 +28654,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-046",
@@ -28709,7 +28709,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-047",
@@ -28751,7 +28751,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-048",
@@ -28815,7 +28815,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-049",
@@ -28958,7 +28958,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-051",
@@ -29016,7 +29016,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-052",
@@ -29078,7 +29078,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-053",
@@ -29279,7 +29279,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-055",
@@ -29573,7 +29573,7 @@
    "related": [],
    "original_path": "docs/03-主题与情节专题/名字的政治学专题.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-059",
@@ -29707,7 +29707,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-061",
@@ -29758,7 +29758,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-062",
@@ -29809,7 +29809,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-063",
@@ -29900,7 +29900,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-065",
@@ -30211,7 +30211,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-078",
@@ -30337,7 +30337,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-080",
@@ -30730,7 +30730,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-088",
@@ -30853,7 +30853,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-091",
@@ -31120,7 +31120,7 @@
    "related": [],
    "original_path": "docs/03-主题与情节专题/时间的政治学专题.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-097",
@@ -31426,7 +31426,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-102",
@@ -31929,7 +31929,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-112",
@@ -32236,7 +32236,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-118",
@@ -32670,7 +32670,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-125",
@@ -32723,7 +32723,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-126",
@@ -32801,7 +32801,7 @@
    "related": [],
    "original_path": "docs/03-主题与情节专题/西游与信息论专题.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-129",
@@ -32931,7 +32931,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-131",
@@ -33106,7 +33106,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-134",
@@ -33175,7 +33175,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-135",
@@ -33246,7 +33246,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-137",
@@ -33324,7 +33324,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-138",
@@ -33542,7 +33542,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-140",
@@ -33581,7 +33581,7 @@
    ],
    "original_path": "docs/03-主题与情节专题/西游与社会理论延伸专题.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-141",
@@ -33660,7 +33660,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-142",
@@ -33703,7 +33703,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-143",
@@ -33780,7 +33780,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-145",
@@ -33900,7 +33900,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-147",
@@ -34082,7 +34082,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-149",
@@ -34592,7 +34592,7 @@
    "related": [],
    "original_path": "docs/03-主题与情节专题/西游渡第二讲专题.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-167",
@@ -34767,7 +34767,7 @@
    "related": [],
    "original_path": "docs/03-主题与情节专题/西游职场学第三讲专题.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "topic-175",
@@ -34841,7 +34841,7 @@
    "related": [],
    "original_path": "docs/03-主题与情节专题/西游职场学第六讲专题.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-178",
@@ -34871,7 +34871,7 @@
    "related": [],
    "original_path": "docs/03-主题与情节专题/西游职场学第四讲专题.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-179",
@@ -34953,7 +34953,7 @@
    "related": [],
    "original_path": "docs/03-主题与情节专题/西游记原著与黑神话悟空长生体系对比总结专题.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "topic-182",
@@ -35060,7 +35060,7 @@
    "related": [],
    "original_path": "docs/03-主题与情节专题/西游败局第二讲专题.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-187",
@@ -35122,7 +35122,7 @@
    "related": [],
    "original_path": "docs/03-主题与情节专题/西游败局第六讲专题.md",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "no_citations"
   },
   {
    "id": "topic-190",
@@ -35303,7 +35303,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-196",
@@ -35354,7 +35354,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified_with_variants"
   },
   {
    "id": "topic-197",
@@ -35425,7 +35425,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-198",
@@ -35907,7 +35907,7 @@
     }
    ],
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "topic-209",
@@ -36060,7 +36060,7 @@
    "derived_from": "character-126",
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-219",
@@ -36084,7 +36084,7 @@
    "derived_from": "character-126",
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-220",
@@ -36372,7 +36372,7 @@
    "derived_from": "character-135",
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-232",
@@ -36470,7 +36470,7 @@
    "derived_from": "character-135",
    "track": "个人创作",
    "verification_status_prev": null,
-   "verification_status": "needs_review"
+   "verification_status": "verified"
   },
   {
    "id": "character-236",

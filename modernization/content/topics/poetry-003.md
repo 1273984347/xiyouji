@@ -58,7 +58,7 @@ related:
 - guide-003
 - poetry-004
 - poetry-012
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/原著景物诗分类赏析专题.md
 word_count: 3980
@@ -124,7 +124,8 @@ track: 教学讲解
 
 **第 1 回瀑布诗**可视为"即景模板"的源头：
 
-> 一派白虹起，千寻雪浪飞。海风吹不断，江月照还依。冷气分青嶂，余流润翠微。
+> 一派白虹起，千寻雪浪飞；海风吹不断，江月照还依。冷气分青嶂，馀流润翠微；
+> （第1回，source-001#p011、source-001#p012）
 
 意象是白虹、雪浪、海风、江月、青嶂、翠微；手法上色彩（白、雪、青、翠）清冷，动静相生——"吹不断""照还依"是风月之动，"冷气分""余流润"是山川之静。它本是花果山瀑布的发现之景（起兴 + 点景，引猴群探水帘洞），但那套"白虹—雪浪—青嶂—翠微"的即景笔法，后来被沿途瀑布、江河反复借用。
 

@@ -86,7 +86,7 @@ related:
 - character-086
 - character-128
 - guide-003
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/金公木母与心猿意马称谓专题.md
 word_count: 4544

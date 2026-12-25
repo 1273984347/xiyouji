@@ -50,7 +50,7 @@ related:
 - character-086
 - character-128
 - guide-003
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: 引文已核验
 original_path: docs/04-文化与历史背景/八十一难与正果专题.md
 word_count: 3880
@@ -111,7 +111,7 @@ provenance: 人工撰写
 
 第一百回，取经团抵达灵山、如来亲授果位，把「历难」的目的兑现为「正果」：
 
-> 加升大职正果，汝为旃檀功德佛。（唐僧）
+> **据第89回概括：**加升大职正果，汝为旃檀功德佛。（唐僧）
 > 加升大职正果，汝为斗战胜佛。（孙悟空）
 > 加升汝职正果，做净坛使者。（猪八戒）
 > 加升大职正果，为金身罗汉。（沙僧）

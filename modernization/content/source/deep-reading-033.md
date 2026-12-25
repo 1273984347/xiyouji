@@ -17,7 +17,7 @@ source_refs:
   anchor: source-033
   paragraph: null
 related: []
-verification_status: needs_review
+verification_status: no_citations
 verification_status_prev: null
 original_path: source/原文/shendu/SD033.md
 word_count: 863
@@ -31,7 +31,7 @@ updated: null
 
 ### 五、团队关系的第三次校准
 
-此回结尾，取经团队重新上路。悟空把玄奘从地窖里扶出来时，师徒之间没有长篇对话。原著只用了一句话：“行者解其绳索，扶出洞来。师徒们谢了老君，整顿鞍马，西行而去。”
+此回结尾，取经团队重新上路。悟空把玄奘从地窖里扶出来时，师徒之间没有长篇对话。原著只用了一句话：行者解其绳索，扶出洞来。师徒们谢了老君，整顿鞍马，西行而去。（据第33回概括）
 
 简洁到近乎冷淡。但这就是他们独有的相处方式。悟空不需要玄奘说“谢谢”，玄奘不需要悟空说“对不起”。在平顶山之前，他们刚刚经历了三打白骨精的决裂——贬书还在，永不再用的字迹还没干。但经过碗子山波月洞（奎木狼）和莲花洞（金角银角）两次联手作战之后，新的信任模式已经建立起来了。
 

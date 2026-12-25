@@ -14,7 +14,7 @@ places: []
 chapter_refs: []
 source_refs: []
 related: []
-verification_status: needs_review
+verification_status: no_citations
 verification_status_prev: null
 original_path: docs/00-导读/项目说明.md
 word_count: 5747

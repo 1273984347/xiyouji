@@ -28,7 +28,7 @@ related:
 - character-061
 - character-105
 - character-086
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: null
 original_path: source/原文/shendu/SD022.md
 word_count: 642

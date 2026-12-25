@@ -68,7 +68,7 @@ related:
 - chapter-027
 - chapter-007
 - chapter-057
-verification_status: needs_review
+verification_status: no_citations
 verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/主题诗词创作.md
 word_count: 892

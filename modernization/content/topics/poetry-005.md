@@ -69,7 +69,7 @@ related:
 - chapter-005
 - chapter-001
 - chapter-004
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/05-诗词歌赋/原著诗词赏析.md
 word_count: 2592
@@ -120,7 +120,8 @@ track: 教学讲解
 #### 《赞孙悟空》（多处）
 
 > 身穿金甲亮堂堂，头戴金冠光映映。
-> 手举金箍如意棒，傲天一声地裂开。
+> 手举金箍棒一根，足踏云鞋皆相称。
+> （第4回，source-004#p015）
 
 **赏析**：
 

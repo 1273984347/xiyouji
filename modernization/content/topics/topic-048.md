@@ -69,7 +69,7 @@ related:
 - reference-001
 - topic-099
 - topic-095
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/取经神话政治学专题.md
 word_count: 6593
@@ -115,7 +115,7 @@ track: 学术研究
 > 「这白雄尊者见取了经包，怕唐僧来赶，恐怕水湿了经，倒摄去转回。」
 
 > 第100回 line 7085（五圣成真·真理事件完成）：
-> 「圣僧汝前世真乃金蝉子，今取经功成，加升大职正果，汝为旃檀功德佛。」
+> **原文（第100回，source-100#p022）：**今喜皈依，秉我迦持，又乘吾教，取去真经，甚有功果，加升大职正果，汝为旃檀功德佛。
 
 ## 二、理论框架
 
