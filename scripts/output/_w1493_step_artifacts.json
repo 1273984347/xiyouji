@@ -1,9 +1,0 @@
-{
-  "batch": "W1493",
-  "steps": {
-    "gate": [
-      "scripts/output/_vermilion_solid_cache.json",
-      "site/rss.xml"
-    ]
-  }
-}

@@ -1,0 +1,33 @@
+{
+  "batch": "W1539",
+  "steps": {
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json"
+    ],
+    "index": [
+      "site/rss.xml"
+    ],
+    "entrymap": [
+      "scripts/output/entry-map.json"
+    ],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json"
+    ],
+    "sync2": []
+  },
+  "step_seconds": {
+    "gate": 116.5,
+    "sync2": 0.6,
+    "closestatus": 20.7,
+    "refreshartifacts": 21.5,
+    "index": 3.9,
+    "entrymap": 2.2,
+    "docnums": 0.0,
+    "regsurface": 0.2,
+    "mutation": 55.0,
+    "csp": 5.5,
+    "cspcheck": 0.9,
+    "sync": 0.8
+  }
+}

@@ -15,8 +15,8 @@
 | changelog | `CHANGELOG-ARCHIVE-tier2-W875-W950.md` | 68 | W875–W950 | 210 KB | 在役 |
 | changelog | `CHANGELOG-ARCHIVE-tier2-W951-W1000.md` | 48 | W951–W1000 | 143 KB | 在役 |
 | changelog | `CHANGELOG-ARCHIVE-tier2.md` | 177 | W277–W672 | 1020 KB | **冻结（只读）** |
-| changelog | `CHANGELOG-ARCHIVE.md` | 315 | W1152–W1474 | 952 KB | 在役 |
-| changelog | *家族合计* | 1084 | W277–W1474 | — | 重复号 0 |
+| changelog | `CHANGELOG-ARCHIVE.md` | 316 | W1152–W1475 | 954 KB | 在役 |
+| changelog | *家族合计* | 1085 | W277–W1475 | — | 重复号 0 |
 | file-index | `file-index-ARCHIVE-tier2-W1080-W1151.md` | 59 | W1080–W1151 | 705 KB | 在役 |
 | file-index | `file-index-ARCHIVE-tier2-W335-W979.md` | 570 | W335–W979 | 806 KB | 在役 |
 | file-index | `file-index-ARCHIVE-tier2.md` | 115 | W980–W1169 | 901 KB | **冻结（只读）** |
@@ -32,7 +32,7 @@
 | `HANDOVER-ARCHIVE.md` | 336 KB |
 | `RULES-ARCHIVE.md` | 9 KB |
 | `STRUCTURE-ARCHIVE.md` | 84 KB |
-| `W批次编号对账表-ARCHIVE.md` | 926 KB |
+| `W批次编号对账表-ARCHIVE.md` | 927 KB |
 | `gates-detail-ARCHIVE.md` | 94 KB |
 | `pitfalls-detail-ARCHIVE.md` | 386 KB |
 

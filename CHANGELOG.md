@@ -1,3 +1,14 @@
+### W1539（2026-12-26）：A 级瘦身批 1：scripts/output 无引用历史快照删除（1169 件 / 16.63 MiB）
+
+> **来源**：用户 2026-12-26 令按建议先定唯一内容源与同步策略（W1538）再执行 A 级瘦身（W 批次分两批）；本批为批 1——scripts/output 无引用快照删除。
+> - **引用扫描**：扫描 scripts/、tests/、.github/、docs/、modernization/、Makefile 等面，提取静态引用（369 个）与白名单（baseline/allowlist/exemptions/perf-budget/chart-gates/file-index，34 个）、近批产物（W1536+，10 个），合成保留集 381 个。
+> - **删除**：`git rm` 1169 个无引用历史快照（16.63 MiB）——W1003-W1499 历史批产物（spec/cascade_files/step_artifacts 等）与旧 `_w*` 快照；保留 `_w15xx` 近批（113 个）、非下划线基线文件与子目录（data/、figures/）。
+> - **保守边界**：`docs`/`tests` 提及的路径、动态模式匹配的批产物、非 `_` 开头文件均保留；删除可从 git 历史恢复（不做历史重写）。
+> - **reader 重建**：W1538 引文修正回写 docs 后第 73 槽报 site/reader 陈旧（2026-12-24 < 2026-12-25 输入）——重跑 `build_reader.py` 重建 639 页。
+> - **验证（全绿）**：`verify_delivery.py --scope docs` 通过；台账行归档腾窗（迁出 W1479-W1480）；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1539·已提交·hash 待下批反填）。
+> - **文件**：CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1539_spec.json
+
 ### W1538（2026-12-26）：唯一内容源与同步策略：原目录为唯一编辑源 + content 派生只读 + 引文修正回写源 + 同步校验
 
 > **来源**：用户 2026-12-26 令按建议先定唯一内容源与同步策略再执行 A 级瘦身；拍板结果：原目录（docs/dataset/source）为唯一编辑源，modernization/content 转派生只读包。
@@ -698,24 +709,9 @@
 > - **文件**：docs/04-文化与历史背景/明代诸刊本异文对照专题.md、docs/INDEX.md、scripts/output/stats.json、site/dashboard.html、site/data/search-index-docs.js、site/data/search-index-zh.js、site/en/search-index-en.js、CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md
 
 
-### W1475（2026-12-15）：W1461 验证栏判据改块级 + 恢复 W1474 误删的 TODOS 章节
-
-**本批要点**（W1475·判据口径修正 + 数据恢复）：
-
-> **来源**：用户 2026-12-15 指令「W1461 那两行验证行一起改掉」。
-> - **病根**：`test_w1461_pitfall_backfill.py` 的验证栏判据要求**每一行**「**验证**」都含证据词 ⇒「一行写结论（974→975）+ 一行写证据（5 passed）」这种**合理写法**被误判成「声明先于验证」。W1474 实证：两行拆开即红，只能合并成一行绕过。
-> - **判据修正（块级·非放宽）**：抽出 `_verification_block_has_evidence(ver_lines)`——同段内所有「**验证**」行构成一个**块**，**块内至少一行**含可核对证据（`passed` / `EXIT=` / `OK` / `n/m` / `n ms` / `n 项` / 全绿）即通过；**整块无证据仍红**（W536 病根不退化）。
-> - **自测 4 形态**（`test_verification_block_evidence_semantics`）：① 单行「已验证通过」→ 红；② 两行结论+证据 → **绿**（原判据误判形态）；③ 单行含证据 → 绿；④ 空块 → 红。
-> - **附带恢复（本批发现的真数据丢失）**：W1474 我删 W1473 条目时用 `re.search(r'^- \*\*W1473.*?(?=^- \*\*W|^## 三)', s, re.S)`，`.*?` **跨段**吃到 `## 一之二、挂起交付` 与 `## 二、待办`（**T1-T6 六条待办全表**）⇒ HEAD 版 TODOS 只剩 §一/§三两节。已从 `HEAD~1` 精确恢复两节（874 字·T1/T2/T6 校验通过），章节恢复为 §一 / §一之二 / §二 / §三 四节。
-> - **教训（与 W1471/W1474 同源）**：**「按段删条目」的正则必须锚定段边界**——`.*?` + 跨行标志在 Markdown 里必然吃到相邻章节。本篇删条目的正法是「按行定位条目首尾」，不是「从头匹配到下一个任意 `## `」。
-> - **验证**：`pytest tests/unit/test_w1461_pitfall_backfill.py` **5 passed**（原 4 + 新自测 1）；`check_governance_docs.py` **0 FAIL**；TODOS 章节 4 节齐、T1-T6 全在。
-> - **改动分级**：1 处测试判据（块级化 + 4 形态自测）+ 恢复两张被误删的表。
-> - **文件**：tests/unit/test_w1461_pitfall_backfill.py、TODOS.md、docs/00-导读/W批次编号对账表.md、HANDOVER.md、CHANGELOG.md
-
-
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1538），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1539），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

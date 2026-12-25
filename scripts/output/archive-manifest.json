@@ -1,7 +1,7 @@
 {
  "families": {
   "changelog": {
-   "covered": 1084,
+   "covered": 1085,
    "duplicates": {},
    "volumes": [
     {
@@ -61,15 +61,15 @@
      "w_min": 277
     },
     {
-     "bytes": 974934,
+     "bytes": 977229,
      "file": "CHANGELOG-ARCHIVE.md",
      "frozen": false,
-     "segs": 315,
-     "w_max": 1474,
+     "segs": 316,
+     "w_max": 1475,
      "w_min": 1152
     }
    ],
-   "w_max": 1474,
+   "w_max": 1475,
    "w_min": 277
   },
   "file-index": {
@@ -119,7 +119,7 @@
  ],
  "others": [
   {
-   "bytes": 382827,
+   "bytes": 383136,
    "file": "AGENTS-ARCHIVE.md"
   },
   {
@@ -139,7 +139,7 @@
    "file": "STRUCTURE-ARCHIVE.md"
   },
   {
-   "bytes": 948089,
+   "bytes": 948925,
    "file": "W批次编号对账表-ARCHIVE.md"
   },
   {
