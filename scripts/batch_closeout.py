@@ -1343,7 +1343,7 @@ def flip_changelog_status_line(text, w):
     """
     import re as _re
     pat = _re.compile(
-        r"(> - \*\*状态\*\*：已落地（认领(?:登记)? [Ww]%04d·)待提交([^）]*)(）)" % w)
+        r"(> - \*\*状态\*\*：已落地（认领(?:登记)? [Ww]0*%d·)待提交([^）]*)(）)" % w)
     new_text, n = pat.subn(r"\g<1>已提交·hash 待下批反填\g<3>", text, count=1)
     return new_text, n > 0
 
@@ -1354,7 +1354,7 @@ def assert_changelog_status_closed(text, w):
     段不存在/无状态行 → 放行（落段形态由 cascade 契约另行保证，不在本断言面）。
     """
     import re as _re
-    m = _re.search(r"^### [Ww]%04d（" % w, text, _re.M)
+    m = _re.search(r"^### [Ww]0*%d（" % w, text, _re.M)
     if not m:
         return True, "本批段不存在（未落段·不判）"
     ms = _re.search(r"> - \*\*状态\*\*：[^\n]*", text[m.start():])

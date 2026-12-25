@@ -62,6 +62,19 @@ def test_flip_idempotent_and_scoped():
     assert not ch2
 
 
+def test_flip_and_assert_three_digit_batch():
+    """W1536（对抗审查 P2-3）：三位批次号 W999 不得因 %04d 产 w0999 而静默失效。"""
+    text = (
+        "### W999（2026-10-01）：三位批标题\n\n"
+        "> - **状态**：已落地（认领 W999·待提交·单笔模式）。\n"
+    )
+    new, ch = bc.flip_changelog_status_line(text, 999)
+    assert ch, "W999 状态行必须被翻转"
+    assert "已提交·hash 待下批反填" in new and "待提交" not in new
+    assert bc.assert_changelog_status_closed(text, 999)[0] is False, "W999 待提交必须判红（不得放行）"
+    assert bc.assert_changelog_status_closed(new, 999)[0] is True
+
+
 # ---------- 2. 断言 ----------
 
 def test_assert_red_on_pending():

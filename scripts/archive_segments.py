@@ -594,6 +594,12 @@ def main() -> int:
         # W1340（P1-2）：迁移台账（每面一条·只追加）。
         _append_archive_log([results[t]["record"] for t in faces if results[t]["record"]], args.batch_tag)
         print("[APPLY] 归档完成：%s" % ", ".join("%s→%d 段" % (t, len(w)) for t, w in moved_all.items()))
+        # W1536（对抗审查 P2-1）：段滚动会改归档卷谱系 ⇒ 立即重建清单，杜绝 gen_archive_manifest --check 漂移。
+        if any(moved_all.values()):
+            import gen_archive_manifest as _gam
+            _rc = _gam.refresh()
+            if _rc != 0:
+                return _rc
     return 0
 
 

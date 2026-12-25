@@ -909,6 +909,83 @@ def _agents_entry_wn(part):
 
 
 
+def _face_agents(ctx):
+    """AGENTS 脚注批次注记 + >5 条滚动迁 ARCHIVE（W721 内建机制；W1536 从 W1521 退役墓碑恢复薄版）。"""
+    # W1536（对抗审查 P2-4）：W1521 误将消费方退役但写入侧 agents_note 预检仍强制 ⇒ 死字段；
+    # 本版恢复该面，使 agents_note 重新落地并把脚注指针刷新到当前批（清掉 W1515-W1515 异常字面）。
+    p = "AGENTS.md"
+    s, nl = load(p)
+    tail = _AGENTS_TAIL
+    _m_tail = locate_agents_tail(s)
+    assert _m_tail is not None, "AGENTS 脚注尾锚点异常（尾句须恰好 1 处）"
+    _sep = "" if s[: _m_tail.start()].rstrip().endswith("；") else "；"
+    _note_text = ctx.spec["agents_note"].rstrip("。")
+    _spans = _locate_agents_note(s, ctx.batch)
+    if _spans:
+        for _st2, _en2 in reversed(_spans[1:]):
+            _cut = _st2
+            _semi = s.rfind("；", 0, _st2)
+            if _semi != -1:
+                _cut = _semi
+            s = s[:_cut] + s[_en2:]
+        _spans = _locate_agents_note(s, ctx.batch)
+        _st, _en = _spans[0]
+        _entry_new = _note_text + "。"
+        if s[_st:_en].strip() != _entry_new.strip():
+            s = s[:_st] + _entry_new + s[_en:]
+    else:
+        _fs0 = s.find("*本文件由")
+        assert _fs0 != -1, "AGENTS 脚注起点锚点缺失"
+        _bn = int(str(ctx.batch).lstrip("Ww"))
+        _target = None
+        for _m2 in re.finditer(
+                r"(?:20\d{2}-\d{2}-\d{2}|二〇[一二三四五六七八九〇零十廿卅]+年"
+                r"[一二三四五六七八九〇零十廿卅]+月[一二三四五六七八九〇零十廿卅]+日)"
+                r"（(?:v[\d.]+ )?W(\d{3,4})）", s[_fs0:]):
+            if int(_m2.group(1)) > _bn:
+                _target = _fs0 + _m2.start()
+                break
+        if _target is not None:
+            s = s[:_target] + _note_text + "；" + s[_target:]
+        else:
+            s = s[: _m_tail.start()] + compose_agents_entry(_note_text, _sep) + s[_m_tail.end():]
+    _fs = s.find("*本文件由")
+    _fline = s[_fs:].split(nl, 1)[0]
+    _segs = re.split(
+        r"；(?=(?:20\d{2}-\d{2}-\d{2}|二〇[一二三四五六七八九〇零十廿卅]+年[一二三四五六七八九〇零十廿卅]+月[一二三四五六七八九〇零十廿卅]+日)[（])",
+        _fline)
+    assert _fline.rstrip().endswith(tail) and len(_segs) >= 3, "脚注段解析异常（head/pointer/条目）"
+    _entries = list(_segs[1:])
+    _entries[-1] = _entries[-1][: -len(tail)]
+    if len(_entries) > 5:
+        _nums = [_agents_entry_wn(x) for x in _entries]
+        assert _nums == sorted(_nums), "脚注条目乱序: %s" % _nums
+        _overflow = len(_entries) - 5
+        _move, _keep = _entries[:_overflow], _entries[_overflow:]
+        _lo, _hi = _nums[0], _nums[_overflow - 1]
+        assert _agents_entry_wn(_keep[0]) > _hi, "滚动切分乱序（_keep 首条未严格大于 _hi——边界重复号或序错）"
+        _arc = "archive/docs/AGENTS-ARCHIVE.md"
+        _as, _anl = load(_arc)
+        if not _as.endswith(_anl):
+            _as += _anl
+        _as += (
+            "以下为 AGENTS.md 版本脚注早期条目（W%d-W%d）段的原文"
+            "（单行沿革链·W%d 起级联自动滚动迁入·grep 查勿通读）：%s%s```text%s%s%s```%s"
+            % (_lo, _hi, ctx.new_w, _anl, _anl, _anl, "；".join(_move), _anl, _anl)
+        )
+        ctx.pend.append((_arc, _as, _anl))
+        _newline = "；".join([_segs[0].split("；")[0], _segs[0].split("；", 1)[1], *_keep]) + tail
+        _note = "W%d-W%d 级联自动滚动·" % (_lo, _hi)
+        if re.search(r"W\d{3,4}-W\d{3,4} 级联自动滚动·", _newline):
+            _newline = re.sub(r"(?:W\d{3,4}-W\d{3,4} 级联自动滚动·)+", _note, _newline, count=1)
+        else:
+            assert "脚注保留最近 5 条" in _newline, "指针注记缺位且无插入锚点"
+            _newline = _newline.replace("脚注保留最近 5 条", _note + "脚注保留最近 5 条", 1)
+        assert _newline.endswith(tail) and "；".join(_keep) in _newline
+        s = s[:_fs] + _newline + s[_fs + len(_fline):]
+    ctx.pend.append((p, s, nl))
+
+
 def _face_citation(ctx):
     """CITATION.cff 版本/日期同步（第 10 面）。
 
@@ -1149,10 +1226,10 @@ def main():
         return _run_light_mode(ctx)
     _face_handover(ctx)
     # W1521 级联面收缩 10→4：CHANGELOG / HANDOVER / 页脚 4 页 / CITATION。
-    # 退役四面（函数体已删，本注释即墓碑）：
-    #   _face_three_docs（README/STRUCTURE/项目说明 版本行）、_face_workflows（workflows README
-    #   头部与里程碑行）、_face_agents（AGENTS 版本脚注滚动）、_face_file_index（file-index 段）
-    # ——四份文件的现役值字面量随级联面收缩冻结为历史快照（对应 verify 23/27 槽同批退役）。
+    # W1536（对抗审查 P2-4）：恢复 AGENTS 脚注面（agents_note 预检仍在 ⇒ 死字段归零）；
+    # 仍退役三面：_face_three_docs（README/STRUCTURE/项目说明 版本行）、_face_workflows
+    # （workflows README 头部与里程碑行）、_face_file_index（file-index 段）。
+    _face_agents(ctx)
     _face_footers(ctx)
     _face_citation(ctx)
     # ---------- 落盘 ----------

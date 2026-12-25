@@ -83,7 +83,7 @@ archive/
 | `archive/scripts/batches/w9xx/_w988_sync_87.py` | `scripts/_w988_sync_87.py` | W992 | 2026-10-27 | W988 并行批遗留一次性件·零引用·W992 定向退役 |
 
 ---
-| `archive/scripts/`（顶层存量 +53 件·W1520 加 1） | scripts/ 顶层工具与一次性件（W735 大归档直接落顶层·非批次段·含 w286 禁重跑族与目录 README/index；W1520 入 _retired_verify_chapters.py） | W735·W994 补登记·W1520 | 2026-10-28 | 存量组行补登记（W994 归档健康探针 T2 对账基线·此前仅结构树目录级提及） |
+| `archive/scripts/`（顶层存量 +51 件） | scripts/ 顶层工具与一次性件（W735 大归档直接落顶层·非批次段·含 w286 禁重跑族与目录 README/index；W1520 入 _retired_verify_chapters.py） | W735·W994 补登记·W1520·W1536 订正 | 2026-10-28 | 存量组行补登记（W994 归档健康探针 T2 对账基线·此前仅结构树目录级提及；W1536 订正计数 53→51 与正则形态） |
 | `archive/scripts/batches/w4xx/`（+11 件） | scripts/ 顶层 `_` 一次性件（W400 段·W735 迁入） | W735·W994 补登记 | 2026-10-28 | 存量组行补登记（W994 归档健康探针 T2 对账基线·此前仅结构树目录级提及） |
 | `archive/scripts/batches/w5xx/`（+149 件） | scripts/ 顶层 `_` 一次性件（W500 段·W735 迁入） | W735·W994 补登记 | 2026-10-28 | 存量组行补登记（W994 归档健康探针 T2 对账基线·此前仅结构树目录级提及） |
 
@@ -126,6 +126,7 @@ archive/
 | `archive/scripts/batches/w1331/`（3 件） | W1331 竖版图表专项（静态普查/双视口报告合并/T112 视觉遗留核验）的一次性脚本 | W1518 | 2026-12-20 | 段目录组行补登记（check_archive_health T2 体检「段目录缺组行」3 项清偿） |
 | `archive/scripts/batches/w1332/`（2 件） | W1332 暗色对比度专项（探针 + 深底浅字令牌误用根修）的一次性脚本 | W1518 | 2026-12-20 | 段目录组行补登记（同上） |
 | `archive/scripts/batches/w14xx/`（3 件） | W1413/W1415/W1422 设计一致性体检与圆角/间距令牌归并的一次性脚本 | W1518 | 2026-12-20 | 段目录组行补登记（同上） |
+| `archive/scripts/batches/w15xx/`（4 件） | W1530 慢步探针与 W1533 Rust 试点剖析/归因/双轨对拍的一次性脚本 | W1536 | 2026-12-26 | 段目录组行补登记（check_archive_health T2 体检「段目录缺组行」清偿） |
 
 ---
 | rchive/scripts/batches/w10xx/_w1016_pick.py（1 件·代收） | scripts/_w1016_pick.py（缺口 68 回角色谱选材一次性件） | W1017 代收 | 2026-10-29 | 并行会话遗留（随 7771c9d3 入库·自称 W1016 而本会话已占该号）；登记 W1017 后其降为历史批滞留，第 42 门禁 C4 判「被四面引用的转正候选超配额」即此件——按 W1013 代收先例入档，其产出 scripts/output/_w1016_pick.json 保留原处（对方数据不丢） |

@@ -483,7 +483,8 @@
     "tests/unit/test_w1314_handover_audit.py",
     "tests/unit/test_w1391_tool_batch.py",
     "tests/unit/test_w1455_mechanism_guards.py",
-    "tests/unit/test_w1465_spec_file_tokens.py"
+    "tests/unit/test_w1465_spec_file_tokens.py",
+    "tests/unit/test_w1536_audit_fixes.py"
    ],
    "weak_refs": [
     "backfill_changelog.py",
@@ -3280,6 +3281,7 @@
    "ci": [],
    "hook": [],
    "by_script": [
+    "archive_segments.py",
     "check_archive_health.py"
    ],
    "make": [
@@ -3292,6 +3294,7 @@
     "archive_tier2.py"
    ],
    "docs": [
+    "docs/00-导读/W批次编号对账表.md",
     "docs/10-方法论沉淀/归档分卷维护手册.md"
    ]
   },
@@ -3851,7 +3854,8 @@
     "tests/unit/test_mutation_specs.py",
     "tests/unit/test_w1383_mutation_step.py",
     "tests/unit/test_w1392_dep_security.py",
-    "tests/unit/test_w1530_parallel.py"
+    "tests/unit/test_w1530_parallel.py",
+    "tests/unit/test_w1536_audit_fixes.py"
    ],
    "weak_refs": [
     "batch_closeout.py"

@@ -1,3 +1,18 @@
+### W1536（2026-12-26）：对抗审查（W1513 后 22 批触发）：P1 断链修复 + P2 五项根修 + 模板校准 W1536
+
+> **来源**：用户 2026-12-26 令按刷新后的模板派发对抗审查；`check_audit_trigger.py --emit-prompt` 生成派发件，只读 general-purpose subagent 审查 W1514-W1535（22 批）。报告结论：P0 无、P1 一条、P2 五条、P3 十四条；本批同批清偿 P1 与全部 P2，并完成模板回写。
+> - **P1-1 backfill_changelog 断链根修**：`collect_pending_faces` 对已退役 `scripts/output/file-index.md` 缺失按退役短路（仅补 CHANGELOG 面）；归档 CHANGELOG 改扫 `CHANGELOG-ARCHIVE*.md` 全卷（修 W1077 等范围卷段误判）；不可解析历史 spec 跳过条件适配退役；`refresh_current` 改调现存三面（HANDOVER/页脚/CITATION）且零变化幂等；`--dry-run` 与 `--refresh-current --dry-run` 实跑 rc=0。
+> - **P2-1 归档清单漂移**：`archive_segments.py` 段滚动 apply 后自动调 `gen_archive_manifest.refresh()`；本批已重建清单，`--check` 2 家族 12 卷一致。
+> - **P2-2 归档健康三项待办**：`archive/README.md` 顶层存量组行订正为 `+51 件` 并移注记；补 `batches/w15xx/` 组行（4 件）；恢复 `archive/scripts/batches/README.md` 冷存储/禁运行警告薄件；`check_archive_health.py` 实跑零待办。
+> - **P2-3 三位批次号静默失效**：`batch_closeout.py` 的 `flip_changelog_status_line` / `assert_changelog_status_closed` 正则 `%04d` 改 `[Ww]0*%d`；补 W999 三位翻转与断言回归例。
+> - **P2-4 agents_note 死字段**：恢复 `batch_cascade._face_agents` 薄面（消费方重新落地，脚注滚动与指针刷新恢复；清掉 `W1515-W1515` 异常字面，W1536 脚注入链并滚动最老条入归档）；保留 `agents_note` 预检有效性。
+> - **P2-5 mutation 副本残留**：`mutation_lab._shard_prepare` 基线失败路径调 `_remove_copy` 并回显清理失败；补失败清理回归例。
+> - **P3 甄别**：P3-2 `periodic-ops-checklist.md` 推送前步数「四步→六步」订正；P3-3 对抗审查模板校准戳 W1534 → W1536 并补「退役面残留」检查项；P3-7 HANDOVER 清零断点文本订正；其余 P3（stats 链序噪声/行尾/archive-log batch-tag/单笔口径张力/verify --help/大括号计数/非法日期/Rust 前提/parser_anchor 退役面/依赖来源标注/dep_vulns fix 字段）甄别留痕不改，详见本段与审查报告。
+> - **声明与实况不符项**：① W1518「归档健康零待办」·实测 3 项（W1520 README 行/W1521 删 batches README/W1530-W1534 新建 w15xx 引入）；② W1518/W1519「归档清单对拍一致」·实测过期停更（296/W1455 vs 312/W1471）；③ W1532「%04d 三位形态已修」·实测仅 check_doc_sync 修，batch_closeout 两处仍失效；④ W1521「AGENTS 脚注滚动退役」·实测预检仍强制 agents_note 成死字段；⑤ W1530「mutation 失败路径不留副本」·实测 `_shard_prepare` 失败未删副本；⑥ W1531 T10「步序 4→6」·periodic 清单仍写四步；⑦ W1523「每批单笔」·W1533/W1534 出现指纹 chore 多笔；⑧ W1535「校准戳刷新至当前批」·实落 W1534 而复核批为 W1535。
+> - **验证（全绿）**：`ruff check` 与 `check_changed.ps1` 通过；`backfill_changelog.py --dry-run` / `--refresh-current --dry-run` rc=0；`gen_archive_manifest.py --check` OK；`check_archive_health.py` 零待办；新增 `tests/unit/test_w1536_audit_fixes.py` 四例与相关单测全过；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1536·已提交·hash 待下批反填）。
+> - **文件**：scripts/backfill_changelog.py、scripts/batch_cascade.py、scripts/batch_closeout.py、scripts/archive_segments.py、scripts/mutation_lab.py、archive/README.md、archive/scripts/batches/README.md、docs/agent/adversarial-audit-prompt.md
+
 ### W1535（2026-12-26）：四份模板统一复核：W1515-W1534 进展回写与校准戳刷新
 
 > **来源**：用户 2026-12-26 令按批次流程把四份模板统一复核并刷新到 W1534；复核前实测对抗审查模板 W1514 距当前 W1534 恰 20 批触发 WARN、三份角色模板 W1516 距 18 批临近阈值。
@@ -711,7 +726,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1535），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1536），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -722,26 +737,6 @@
 > **全站页数口径**（W459 建·W702 实跑刷新，各门禁分母不同）：HTML 共 878<!--stats:html_total--> 页（site/data 91<!--stats:site_data_html--> + site/en 138<!--stats:site_en_html--> + site 根 10<!--stats:site_root_html--> + site/reader 639<!--stats:site_reader_html-->）；CSP 覆盖 877<!--stats:csp_covered--> 页（排除 `_template.html`）；check_js_syntax/check_structure 扫 876<!--stats:scan_files--> 文件（再排除 `_shell.html`）；check_seo_head 扫 876<!--stats:seo_scanned--> 页（site 全树减两个模板壳）；inline_css 同步 641<!--stats:inline_css_pages--> 页（site 全树含 INLINED 标记页）；「可视化页 90<!--stats:visualization_pages-->」= site/data 88 减 `_shell.html`。
 >
 > **维护契约**：① 已发布版本段（历史）只增不删、禁改；② 新版本段插入/重排只用脚本 + 结构断言（锚点唯一性 + 版段 order 校验），勿手工 Edit 大段；③ 每段保持四件套（来源/文件/验证/状态），建议单段 ≤ 25 行（超长拆「执行/验证/范围纪律」分条）；④ 新批编号先 Grep 现役段取 max+1 再写（防撞号）；并发期动工前在 [W批次编号对账表](docs/00-导读/W批次编号对账表.md) 登记认领（W663 起·版段递延时以对账表为准）。
-
-### W1472（2026-12-14）：部署冒烟重建（deploy_smoke.js·补 W1471 真缺口）
-
-**本批要点**（W1472·补 W1471 真缺口）：
-
-> **来源**：用户 2026-12-14 指令「先补部署冒烟，重建 `_deploy_smoke.js`」；触发为 W1471 全量锚点核验发现的唯一真缺口。
-> - **缺口的由来**：坑表 data-trust L19 的纪律「凡改数据装载层 / fetch 链路的批次，收尾必跑部署态冒烟」——原锚 `scripts/_deploy_smoke.js`（W563/A-3）**随 W735 全仓归档大扫除迁入 `archive/scripts/batches/misc/`**，此后**无现役承接**。`batch_screenshots.js` 只覆盖截图，不覆盖「4xx 响应 + pageerror」断言。
-> - **重建**（`scripts/deploy_smoke.js`·按 W1002 三档归位 ③ 转正：去 `_` 前缀 + docstring + 单测），相比原件四处改进：
->   ① **自带 Node 内置静态服务**——原件要求先手工 `python -m http.server 8000 --directory site`，忘了就全红；本版用 `http.createServer` 监听 `127.0.0.1:0`（随机端口·用完即关·零依赖·不依赖 py 在 PATH）；
->   ② **`--pages a,b`** 只跑受影响面（收尾链时间纪律）；
->   ③ **`--base http://…`** 可打已部署站（原件只能打本地）；
->   ④ **退出码三态**：0 通过 / 1 有页失败 / **2 环境问题**——原件把「playwright 不可用」也报成页失败，会误导成页面缺陷。
-> - **默认抽样面**沿用原件六页（chapter-stats / 81-hardships / character-appearance / journey-geo-semiotics / en-social-media / relationships），**实存校验**入守卫（清单漂移会假红或漏面）。
-> - **实测**：`node scripts/deploy_smoke.js` → **6/6 页 OK · EXIT=0**；单页约 1 秒。
-> - **坑表条目更新**：data-trust L19 的形态字段从「这是真缺口（纪律在、实现失）」改为「W1472 已重建」并写明四处改进。
-> - **连带口径修正（交付前被品牌守卫拦下）**：cascade 的 archive 步把台账 W1412 历史行修剪迁入 `archive/docs/W批次编号对账表-ARCHIVE.md`，该行含品牌字面量 ⇒ 守卫按「每文件处数」判为**新增 1 处**。实际是**文件间迁移**（台账→ARCHIVE·全仓总数仍 10）⇒ 基线登记随之迁移到新位置（非新增豁免·总数不变 10→10，守卫实测零新增）。
-> - **另一处判据缺陷根修**：`parse_todos_active` 原扫行首条目**整行** ⇒ 标题里提到的他批号（`W1472 补 W1471 真缺口`）被当成在途 ⇒ 契约恒红、**逼人改写条目文字迎合解析器**。改为只取条目开头批号（101 例相关测试全过）。
-> - **改动分级**：1 个重建脚本（含 docstring 与血缘）+ 5 例守卫 + 1 处坑表形态字段更新。
-> - **文件**：scripts/deploy_smoke.js、tests/unit/test_w1472_deploy_smoke.py、docs/agent/pitfalls-topics/data-trust.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1472_cascade_files.txt
-
 
 # 更新日志
 

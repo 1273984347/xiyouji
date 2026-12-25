@@ -1,7 +1,7 @@
 {
  "families": {
   "changelog": {
-   "covered": 1065,
+   "covered": 1082,
    "duplicates": {},
    "volumes": [
     {
@@ -61,19 +61,19 @@
      "w_min": 277
     },
     {
-     "bytes": 926008,
+     "bytes": 968602,
      "file": "CHANGELOG-ARCHIVE.md",
      "frozen": false,
-     "segs": 296,
-     "w_max": 1455,
+     "segs": 313,
+     "w_max": 1472,
      "w_min": 1152
     }
    ],
-   "w_max": 1455,
+   "w_max": 1472,
    "w_min": 277
   },
   "file-index": {
-   "covered": 1022,
+   "covered": 1023,
    "duplicates": {},
    "volumes": [
     {
@@ -101,15 +101,15 @@
      "w_min": 980
     },
     {
-     "bytes": 738415,
+     "bytes": 738958,
      "file": "file-index-ARCHIVE.md",
      "frozen": false,
-     "segs": 278,
-     "w_max": 1455,
+     "segs": 279,
+     "w_max": 1456,
      "w_min": 1170
     }
    ],
-   "w_max": 1455,
+   "w_max": 1456,
    "w_min": 335
   }
  },
@@ -119,7 +119,7 @@
  ],
  "others": [
   {
-   "bytes": 381656,
+   "bytes": 382236,
    "file": "AGENTS-ARCHIVE.md"
   },
   {
@@ -131,15 +131,23 @@
    "file": "HANDOVER-ARCHIVE.md"
   },
   {
+   "bytes": 9203,
+   "file": "RULES-ARCHIVE.md"
+  },
+  {
    "bytes": 86479,
    "file": "STRUCTURE-ARCHIVE.md"
   },
   {
-   "bytes": 937828,
+   "bytes": 947162,
    "file": "W批次编号对账表-ARCHIVE.md"
   },
   {
-   "bytes": 388131,
+   "bytes": 95944,
+   "file": "gates-detail-ARCHIVE.md"
+  },
+  {
+   "bytes": 395430,
    "file": "pitfalls-detail-ARCHIVE.md"
   }
  ],

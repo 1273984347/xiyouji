@@ -61,6 +61,14 @@ def load(path):
     return raw.replace("\r\n", "\n"), nl
 
 
+def _load_optional(path):
+    """读可选面：文件缺失返回 None（W1521 起 file-index 退役；W1536 修断链）。"""
+    try:
+        return load(path)
+    except FileNotFoundError:
+        return None
+
+
 def segments(text):
     """CHANGELOG 已立段：[(W 号, 段标题起点)]，按文中顺序（即 W 号降序）。"""
     return [(int(m.group(1) or m.group(2)), m.start()) for m in RE_SEG.finditer(text)]
@@ -134,16 +142,29 @@ def collect_pending_faces():
     """
     cl, _ = load("CHANGELOG.md")
     established = {w for w, _ in segments(cl)}
-    arc_p = os.path.join(ROOT, ARCHIVE_CHANGELOG)
-    if os.path.exists(arc_p):
-        arc, _ = load(ARCHIVE_CHANGELOG)
+    # W1536（对抗审查 P1-1 根修）：归档 CHANGELOG 须扫全卷（一级 + tier2 范围卷，W1518 同族口径），
+    # 只读单卷会把 W1077 等已迁入范围卷的段误判未立段 ⇒ 历史 spec 缺字段阻断整个工具。
+    for arc_p in sorted(glob.glob(os.path.join(ROOT, "archive", "docs", "CHANGELOG-ARCHIVE*.md"))):
+        if not os.path.basename(arc_p).startswith("CHANGELOG-ARCHIVE"):
+            continue  # 单测会 monkeypatch glob.glob 注入临时 spec 路径·按名前缀过滤
+        try:
+            rel = os.path.relpath(arc_p, ROOT)
+        except ValueError:
+            continue
+        arc, _ = load(rel)
         established |= {w for w, _ in segments(arc)}
-    fi, _ = load("scripts/output/file-index.md")
-    fi_established = fi_segments(fi)
-    fi_arc_p = os.path.join(ROOT, ARCHIVE_FILE_INDEX)
-    if os.path.exists(fi_arc_p):
-        fi_arc, _ = load(ARCHIVE_FILE_INDEX)
-        fi_established |= fi_segments(fi_arc)
+    # W1536（对抗审查 P1-1）：file-index 面自 W1521 退役（文件不存在）⇒ 不再视为待补面；
+    # 存在时保持双面独立判定（单测注入合成 file-index 仍走原语义）。
+    fi_pair = _load_optional("scripts/output/file-index.md")
+    fi_active = fi_pair is not None
+    fi_established = set()
+    if fi_active:
+        fi, _ = fi_pair
+        fi_established = fi_segments(fi)
+        fi_arc_p = os.path.join(ROOT, ARCHIVE_FILE_INDEX)
+        if os.path.exists(fi_arc_p):
+            fi_arc, _ = load(ARCHIVE_FILE_INDEX)
+            fi_established |= fi_segments(fi_arc)
     out = []
     for p in sorted(glob.glob(os.path.join(ROOT, "scripts", "output", "_w*_spec.json"))):
         try:
@@ -153,15 +174,17 @@ def collect_pending_faces():
             # W1122：跳过条件由「CHANGELOG 已立段」收紧为「**两面皆已立段**」
             # ⇒ 一面已立一面未立的坏件仍阻断（该件确实需要补段 ⇒ fail-closed）。
             m = re.search(r"_w(\d+)_spec\.json$", os.path.basename(p))
-            if m and int(m.group(1)) in established and int(m.group(1)) in fi_established:
-                continue
+            if m:
+                _w = int(m.group(1))
+                if _w in established and (not fi_active or _w in fi_established):
+                    continue
             raise
         batch = spec.get("batch")
         if not batch:
             continue
         w = int(batch[1:])
         need_cl = w not in established
-        need_fi = w not in fi_established
+        need_fi = fi_active and w not in fi_established
         if not need_cl and not need_fi:
             continue
         missing = []
@@ -187,12 +210,10 @@ def collect_pending():
 
 
 def refresh_current(apply):
-    """把「当前态」六面统一推进到最高已立段。
+    """把「当前态」现存三面（HANDOVER / 页脚 / CITATION）统一推进到最高已立段。
 
-    补段只补历史，不动版本行等「现在是什么」的面；但一旦补完，顶段号变了，
-    这些面就必须跟着走，否则 C1（README 抬头 ≡ 顶段）当场红。
-    这里直接复用 batch_cascade 的面函数——它们是纯函数，只吃 ctx，
-    不碰「插段」逻辑，所以补段场景下可以安全调用。
+    W1521 级联面收缩 10→4 后，六文档版本行/workflows/AGENTS 脚注/file-index 四面已退役；
+    W1536（对抗审查 P1-1）同步清理此处对已删面函数的引用，并改为零变化幂等通过。
     """
     import importlib.util
     cl, _ = load("CHANGELOG.md")
@@ -204,7 +225,7 @@ def refresh_current(apply):
             "顶段 W%d 没有对应 spec（%s）——当前态同步需要该批的 desc/标题；"
             "若顶段是手工立的，请先补 spec" % (top_w, spec_path))
     spec = json.load(open(spec_path, encoding="utf-8"))
-    print("[SYNC] 顶段 W%d · 用 %s 同步当前态六面" % (top_w, os.path.basename(spec_path)))
+    print("[SYNC] 顶段 W%d · 用 %s 同步当前态现存三面" % (top_w, os.path.basename(spec_path)))
 
     sp = importlib.util.spec_from_file_location(
         "batch_cascade", os.path.join(ROOT, "scripts", "batch_cascade.py"))
@@ -215,14 +236,14 @@ def refresh_current(apply):
     ctx.new_w = top_w
     ctx.new_rule = "（W001-W%d）" % top_w
     ctx.cl_src = cl  # 交接文档面断言需要 CHANGELOG 原文
-    for face in (bc._face_three_docs, bc._face_handover, bc._face_workflows,
-                 bc._face_agents, bc._face_citation, bc._face_footers):
+    for face in (bc._face_handover, bc._face_footers, bc._face_citation):
         before = len(ctx.pend)
         face(ctx)
-        assert len(ctx.pend) > before, "%s 未产生落盘项" % face.__name__
         print("  OK  %s（+%d 面）" % (face.__name__, len(ctx.pend) - before))
 
-    assert ctx.pend, "当前态同步未产生任何落盘项"
+    if not ctx.pend:
+        print("[SYNC] 当前态已一致（零变化）")
+        return 0
     if not apply:
         print("[DRY-RUN] 将改 %d 个文件：%s" % (len(ctx.pend), [p for p, _, _ in ctx.pend]))
         return 0
@@ -231,12 +252,47 @@ def refresh_current(apply):
     return 0
 
 
+def _assert_backfill_faces(cl, pending_faces, seg_before, n_cl, fi, fi_active, fi_before, n_fi):
+    """落盘前全量断言（W1536 从 main 提取降复杂度·行为不变）。"""
+    ws = [w for w, _ in segments(cl)]
+    assert len(ws) == seg_before + n_cl, \
+        "段数不符：%d + %d != %d" % (seg_before, n_cl, len(ws))
+    assert ws == sorted(ws, reverse=True), "段序未保持严格降序：%s" % ws[:20]
+    assert len(set(ws)) == len(ws), "出现重复段号"
+    for w, spec, need_cl, _need_fi in pending_faces:
+        if not need_cl:
+            continue
+        title_body = re.sub(r"^W\d+\s+", "", spec["title"]).strip()
+        head = "### %s（%s）：%s" % (spec["batch"], spec["date"], title_body)
+        assert cl.count(head) == 1, "W%d 段标题命中 %d 次（应为 1）" % (w, cl.count(head))
+    if fi_active:
+        assert len(RE_FI_SEG.findall(fi)) == fi_before + n_fi, "file-index 段数不符"
+        fi_ws = [int(x[1:]) for x in RE_FI_SEG.findall(fi)]
+        assert fi_ws == sorted(fi_ws, reverse=True), "file-index 段序未保持降序"
+    else:
+        assert n_fi == 0, "file-index 已退役但仍有待补面（判定错误）"
+        fi_ws = []
+        print("[BACKFILL] NOTE file-index 面已随 W1521 退役（文件不存在）⇒ 仅补 CHANGELOG 面")
+    return ws, fi_ws
+
+
+def _write_backfill_faces(cl, cl_nl, fi, fi_nl, fi_active):
+    """写回现存面（file-index 退役则只写 CHANGELOG）。"""
+    write_faces = [("CHANGELOG.md", cl, cl_nl)]
+    if fi_active:
+        write_faces.append(("scripts/output/file-index.md", fi, fi_nl))
+    for path, text, nl in write_faces:
+        with open(os.path.join(ROOT, path), "w", encoding="utf-8", newline="") as f:
+            f.write(text.replace("\n", nl))
+        print("  写入 %s（%s）" % (path, "CRLF" if nl == "\r\n" else "LF"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--refresh-current", action="store_true",
-                    help="把 README/STRUCTURE/项目说明/交接/AGENTS/CITATION/页脚推进到最高已立段")
+                    help="把现存三面（交接/页脚/CITATION）推进到最高已立段（W1521 后口径）")
     ap.add_argument("--only", default="",
                     help="只补指定 W 号（逗号分隔·W956 新增）——其余「未立段」spec 属让号遗留"
                          "（工作已改号落库·如 W908/W910→W912·W939→W941）不立段，留档不动")
@@ -279,9 +335,11 @@ def main():
              " ".join("W%d" % t[0] for t in pending_faces)))
 
     cl, cl_nl = load("CHANGELOG.md")
-    fi, fi_nl = load("scripts/output/file-index.md")
+    fi_pair = _load_optional("scripts/output/file-index.md")
+    fi_active = fi_pair is not None
+    fi, fi_nl = fi_pair if fi_active else ("", "\n")
     seg_before = len(segments(cl))
-    fi_before = len(RE_FI_SEG.findall(fi))
+    fi_before = len(RE_FI_SEG.findall(fi)) if fi_active else 0
     max_w = max(max(established), max(fi_established) if fi_established else 0,
                 max(t[0] for t in pending_faces))
 
@@ -307,22 +365,8 @@ def main():
         print("  规则：不变（已是 W001-W%d）" % old_max)
 
     # ---------- 落盘前全量断言 ----------
-    segs = segments(cl)
-    ws = [w for w, _ in segs]
-    assert len(ws) == seg_before + n_cl, \
-        "段数不符：%d + %d != %d" % (seg_before, n_cl, len(ws))
-    assert ws == sorted(ws, reverse=True), "段序未保持严格降序：%s" % ws[:20]
-    assert len(set(ws)) == len(ws), "出现重复段号"
-    for w, spec, need_cl, _need_fi in pending_faces:
-        if not need_cl:
-            continue
-        title_body = re.sub(r"^W\d+\s+", "", spec["title"]).strip()
-        head = "### %s（%s）：%s" % (spec["batch"], spec["date"], title_body)
-        assert cl.count(head) == 1, "W%d 段标题命中 %d 次（应为 1）" % (w, cl.count(head))
-    assert len(RE_FI_SEG.findall(fi)) == fi_before + n_fi, "file-index 段数不符"
-    fi_ws = [int(x[1:]) for x in RE_FI_SEG.findall(fi)]
-    assert fi_ws == sorted(fi_ws, reverse=True), "file-index 段序未保持降序"
-
+    ws, fi_ws = _assert_backfill_faces(
+        cl, pending_faces, seg_before, n_cl, fi, fi_active, fi_before, n_fi)
     print("[BACKFILL] 断言全过：CHANGELOG %d->%d 段（降序完好）· file-index %d->%d 段"
           % (seg_before, len(ws), fi_before, len(fi_ws)))
 
@@ -330,11 +374,7 @@ def main():
         print("[DRY-RUN] 未落盘。加 --apply 写回。")
         return 0
 
-    for path, text, nl in (("CHANGELOG.md", cl, cl_nl),
-                           ("scripts/output/file-index.md", fi, fi_nl)):
-        with open(os.path.join(ROOT, path), "w", encoding="utf-8", newline="") as f:
-            f.write(text.replace("\n", nl))
-        print("  写入 %s（%s）" % (path, "CRLF" if nl == "\r\n" else "LF"))
+    _write_backfill_faces(cl, cl_nl, fi, fi_nl, fi_active)
     print("[APPLY] 补段完成：%d 段" % len(pending_faces))
     return 0
 

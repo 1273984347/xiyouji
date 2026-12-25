@@ -31,6 +31,25 @@
 
 > **2026-12-20（W1335 迁出 135 段·W1001-W1151 至 CHANGELOG-ARCHIVE-tier2-W1001-W1151.md·§11.2 tier-2）**：一级归档超 1MB 触发二级归档，最老段按键序前缀迁出（archive_tier2.py·守恒五道）。
 
+### W1472（2026-12-14）：部署冒烟重建（deploy_smoke.js·补 W1471 真缺口）
+
+**本批要点**（W1472·补 W1471 真缺口）：
+
+> **来源**：用户 2026-12-14 指令「先补部署冒烟，重建 `_deploy_smoke.js`」；触发为 W1471 全量锚点核验发现的唯一真缺口。
+> - **缺口的由来**：坑表 data-trust L19 的纪律「凡改数据装载层 / fetch 链路的批次，收尾必跑部署态冒烟」——原锚 `scripts/_deploy_smoke.js`（W563/A-3）**随 W735 全仓归档大扫除迁入 `archive/scripts/batches/misc/`**，此后**无现役承接**。`batch_screenshots.js` 只覆盖截图，不覆盖「4xx 响应 + pageerror」断言。
+> - **重建**（`scripts/deploy_smoke.js`·按 W1002 三档归位 ③ 转正：去 `_` 前缀 + docstring + 单测），相比原件四处改进：
+>   ① **自带 Node 内置静态服务**——原件要求先手工 `python -m http.server 8000 --directory site`，忘了就全红；本版用 `http.createServer` 监听 `127.0.0.1:0`（随机端口·用完即关·零依赖·不依赖 py 在 PATH）；
+>   ② **`--pages a,b`** 只跑受影响面（收尾链时间纪律）；
+>   ③ **`--base http://…`** 可打已部署站（原件只能打本地）；
+>   ④ **退出码三态**：0 通过 / 1 有页失败 / **2 环境问题**——原件把「playwright 不可用」也报成页失败，会误导成页面缺陷。
+> - **默认抽样面**沿用原件六页（chapter-stats / 81-hardships / character-appearance / journey-geo-semiotics / en-social-media / relationships），**实存校验**入守卫（清单漂移会假红或漏面）。
+> - **实测**：`node scripts/deploy_smoke.js` → **6/6 页 OK · EXIT=0**；单页约 1 秒。
+> - **坑表条目更新**：data-trust L19 的形态字段从「这是真缺口（纪律在、实现失）」改为「W1472 已重建」并写明四处改进。
+> - **连带口径修正（交付前被品牌守卫拦下）**：cascade 的 archive 步把台账 W1412 历史行修剪迁入 `archive/docs/W批次编号对账表-ARCHIVE.md`，该行含品牌字面量 ⇒ 守卫按「每文件处数」判为**新增 1 处**。实际是**文件间迁移**（台账→ARCHIVE·全仓总数仍 10）⇒ 基线登记随之迁移到新位置（非新增豁免·总数不变 10→10，守卫实测零新增）。
+> - **另一处判据缺陷根修**：`parse_todos_active` 原扫行首条目**整行** ⇒ 标题里提到的他批号（`W1472 补 W1471 真缺口`）被当成在途 ⇒ 契约恒红、**逼人改写条目文字迎合解析器**。改为只取条目开头批号（101 例相关测试全过）。
+> - **改动分级**：1 个重建脚本（含 docstring 与血缘）+ 5 例守卫 + 1 处坑表形态字段更新。
+> - **文件**：scripts/deploy_smoke.js、tests/unit/test_w1472_deploy_smoke.py、docs/agent/pitfalls-topics/data-trust.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md、scripts/output/_w1472_cascade_files.txt
+
 ### W1471（2026-12-13）：坑表锚点全量核验（435 条·4 真失效）
 
 **本批要点**（W1471·435 条全量核验）：

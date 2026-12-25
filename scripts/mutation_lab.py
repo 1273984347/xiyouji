@@ -702,12 +702,13 @@ def _remove_copy(wt):
 
 
 def _shard_prepare(wt):
-    """建副本 + 副本基线（返回错误文本·空串=成功）。"""
+    """建副本 + 副本基线（返回错误文本·空串=成功）。W1536：失败路径必须删副本（防 GB 级残留）。"""
     err = _create_copy(wt)
     if err:
         return err
     if cmd_prepare(wt) != 0:
-        return "副本基线失败：%s" % wt
+        rem = _remove_copy(wt)
+        return "副本基线失败：%s%s" % (wt, ("（清理失败：%s）" % rem) if rem else "")
     return ""
 
 
