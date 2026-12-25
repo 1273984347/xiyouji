@@ -1,0 +1,511 @@
+{
+  "source_profile": "scripts/output/_w1533_rust_profile.json",
+  "gate_rc": 0,
+  "timed_segments": 78,
+  "declared_sections": 88,
+  "inline_untimed_segments": 10,
+  "total_segment_seconds": 365.21,
+  "parallel_body_wall_seconds": 64.28,
+  "parallel_leverage": 5.68,
+  "categories": {
+    "python_text": {
+      "segments": 68,
+      "seconds": 188.98,
+      "pct": 51.7
+    },
+    "python_browser_or_image": {
+      "segments": 4,
+      "seconds": 61.04,
+      "pct": 16.7
+    },
+    "bespoke_browser": {
+      "segments": 1,
+      "seconds": 60.58,
+      "pct": 16.6
+    },
+    "node": {
+      "segments": 4,
+      "seconds": 50.55,
+      "pct": 13.8
+    },
+    "bespoke_other": {
+      "segments": 1,
+      "seconds": 4.05,
+      "pct": 1.1
+    }
+  },
+  "python_text_pct": 51.7,
+  "go_threshold_pct": 40.0,
+  "decision": "Go",
+  "caveat": "段合计口径；并行墙钟收益受 4 路并行关键路径约束，上限不超过 python_text_pct。",
+  "rows": [
+    {
+      "section": "a11y对比",
+      "seconds": 60.58,
+      "category": "bespoke_browser",
+      "script": ""
+    },
+    {
+      "section": "可视化数据",
+      "seconds": 48.56,
+      "category": "node",
+      "script": "check_chart_values.js"
+    },
+    {
+      "section": "emoji残留棘轮",
+      "seconds": 26.38,
+      "category": "python_browser_or_image",
+      "script": "check_emoji_icons.py"
+    },
+    {
+      "section": "明暗两态截图差异",
+      "seconds": 25.05,
+      "category": "python_browser_or_image",
+      "script": "check_screenshot_theme_delta.py"
+    },
+    {
+      "section": "动效禁令",
+      "seconds": 20.17,
+      "category": "python_text",
+      "script": "check_motion_ban.py"
+    },
+    {
+      "section": "文档口径",
+      "seconds": 19.23,
+      "category": "python_text",
+      "script": "check_doc_sync.py"
+    },
+    {
+      "section": "CSS平衡",
+      "seconds": 16.19,
+      "category": "python_text",
+      "script": "check_structure.py"
+    },
+    {
+      "section": "内嵌残留",
+      "seconds": 11.91,
+      "category": "python_text",
+      "script": "check_embedded_stale_markers.py"
+    },
+    {
+      "section": "产物服务地址",
+      "seconds": 10.21,
+      "category": "python_text",
+      "script": "check_no_hardcoded_endpoint.py"
+    },
+    {
+      "section": "脚本覆盖",
+      "seconds": 9.81,
+      "category": "python_text",
+      "script": "check_script_coverage.py"
+    },
+    {
+      "section": "图表自洽",
+      "seconds": 8.75,
+      "category": "python_text",
+      "script": "check_chart_data.py"
+    },
+    {
+      "section": "数据一致",
+      "seconds": 7.74,
+      "category": "python_text",
+      "script": "check_content_consistency.py"
+    },
+    {
+      "section": "tooltip 多行间距",
+      "seconds": 6.5,
+      "category": "python_browser_or_image",
+      "script": "check_tooltip_spacing.py"
+    },
+    {
+      "section": "引文核验",
+      "seconds": 6.41,
+      "category": "python_text",
+      "script": "check_citations.py"
+    },
+    {
+      "section": "回退块保真",
+      "seconds": 4.9,
+      "category": "python_text",
+      "script": "check_fallback_fidelity.py"
+    },
+    {
+      "section": "搜索索引",
+      "seconds": 4.66,
+      "category": "python_text",
+      "script": "check_search_index_fresh.py"
+    },
+    {
+      "section": "INLINED完整",
+      "seconds": 4.2,
+      "category": "python_text",
+      "script": "check_inlined_css.py"
+    },
+    {
+      "section": "docs链接",
+      "seconds": 4.05,
+      "category": "bespoke_other",
+      "script": ""
+    },
+    {
+      "section": "GSAP写法",
+      "seconds": 3.39,
+      "category": "python_text",
+      "script": "check_gsap_motion.py"
+    },
+    {
+      "section": "腐蚀插件",
+      "seconds": 3.2,
+      "category": "python_text",
+      "script": "check_corruption.py"
+    },
+    {
+      "section": "SEOhead",
+      "seconds": 3.11,
+      "category": "python_browser_or_image",
+      "script": "check_seo_head.py"
+    },
+    {
+      "section": "readerRSS新鲜度",
+      "seconds": 3.09,
+      "category": "python_text",
+      "script": "check_reader_rss_fresh.py"
+    },
+    {
+      "section": "色盲安全",
+      "seconds": 3.08,
+      "category": "python_text",
+      "script": "check_chart_colorblind.py"
+    },
+    {
+      "section": "入口索引",
+      "seconds": 3.01,
+      "category": "python_text",
+      "script": "gen_entry_map.py"
+    },
+    {
+      "section": "页面引用闭合",
+      "seconds": 2.86,
+      "category": "python_text",
+      "script": "check_json_copies.py"
+    },
+    {
+      "section": "reader完整性",
+      "seconds": 2.85,
+      "category": "python_text",
+      "script": "check_reader_integrity.py"
+    },
+    {
+      "section": "索引健康",
+      "seconds": 2.81,
+      "category": "python_text",
+      "script": "check_index_health.py"
+    },
+    {
+      "section": "动态链接",
+      "seconds": 2.42,
+      "category": "python_text",
+      "script": "check_dynamic_links.py"
+    },
+    {
+      "section": "设计令牌对账",
+      "seconds": 2.4,
+      "category": "python_text",
+      "script": "check_design_doc_drift.py"
+    },
+    {
+      "section": "图表内容完备度",
+      "seconds": 2.19,
+      "category": "python_text",
+      "script": "check_chart_content_completeness.py"
+    },
+    {
+      "section": "CSS变量自引用",
+      "seconds": 1.82,
+      "category": "python_text",
+      "script": "check_css_var_selfref.py"
+    },
+    {
+      "section": "治理契约",
+      "seconds": 1.65,
+      "category": "python_text",
+      "script": "check_governance_docs.py"
+    },
+    {
+      "section": "EN数据源隔离",
+      "seconds": 1.63,
+      "category": "python_text",
+      "script": "check_en_data_source.py"
+    },
+    {
+      "section": "声明分隔",
+      "seconds": 1.62,
+      "category": "python_text",
+      "script": "check_css_decl_separators.py"
+    },
+    {
+      "section": "英文站",
+      "seconds": 1.43,
+      "category": "python_text",
+      "script": "validate_en.py"
+    },
+    {
+      "section": "CSS变量引用",
+      "seconds": 1.4,
+      "category": "python_text",
+      "script": "check_css_var_refs.py"
+    },
+    {
+      "section": "公共层样式覆盖率",
+      "seconds": 1.37,
+      "category": "python_text",
+      "script": "check_public_layer_coverage.py"
+    },
+    {
+      "section": "PowerShell解析",
+      "seconds": 1.36,
+      "category": "python_text",
+      "script": "check_powershell_parse.py"
+    },
+    {
+      "section": "术语一致",
+      "seconds": 1.27,
+      "category": "python_text",
+      "script": "check_glossary.py"
+    },
+    {
+      "section": "占位符哈希载体",
+      "seconds": 1.22,
+      "category": "python_text",
+      "script": "check_placeholder_hash_carrier.py"
+    },
+    {
+      "section": "统计事件契约",
+      "seconds": 1.18,
+      "category": "python_text",
+      "script": "check_stat_events.py"
+    },
+    {
+      "section": "动效守卫覆盖",
+      "seconds": 1.15,
+      "category": "python_text",
+      "script": "check_motion_guard.py"
+    },
+    {
+      "section": "CSP漂移",
+      "seconds": 1.11,
+      "category": "python_text",
+      "script": "generate_csp.py"
+    },
+    {
+      "section": "token覆盖",
+      "seconds": 1.07,
+      "category": "python_text",
+      "script": "check_token_coverage.py"
+    },
+    {
+      "section": "CSP增量漂移",
+      "seconds": 0.97,
+      "category": "python_text",
+      "script": "check_csp_drift.py"
+    },
+    {
+      "section": "内联语法",
+      "seconds": 0.95,
+      "category": "node",
+      "script": "check_js_syntax.js"
+    },
+    {
+      "section": "视觉身份判据",
+      "seconds": 0.87,
+      "category": "python_text",
+      "script": "check_design_identity.py"
+    },
+    {
+      "section": "坑表编号唯一",
+      "seconds": 0.82,
+      "category": "python_text",
+      "script": "check_pitfall_id_unique.py"
+    },
+    {
+      "section": "chapter双源",
+      "seconds": 0.79,
+      "category": "python_text",
+      "script": "check_chapter_stats_sync.py"
+    },
+    {
+      "section": "可引用性",
+      "seconds": 0.78,
+      "category": "python_text",
+      "script": "check_citability.py"
+    },
+    {
+      "section": "head内容",
+      "seconds": 0.71,
+      "category": "python_text",
+      "script": "check_html_head_content.py"
+    },
+    {
+      "section": "双源漂移",
+      "seconds": 0.71,
+      "category": "node",
+      "script": "check_data_drift.js"
+    },
+    {
+      "section": "导航一致性",
+      "seconds": 0.7,
+      "category": "python_text",
+      "script": "check_nav_parity.py"
+    },
+    {
+      "section": "降级声明",
+      "seconds": 0.67,
+      "category": "python_text",
+      "script": "check_chart_degrade.py"
+    },
+    {
+      "section": "孤立选择",
+      "seconds": 0.57,
+      "category": "python_text",
+      "script": "check_css_orphan_selectors.py"
+    },
+    {
+      "section": "SVG标签裁切",
+      "seconds": 0.56,
+      "category": "python_text",
+      "script": "check_chart_label_clipping.py"
+    },
+    {
+      "section": "kpi基类",
+      "seconds": 0.55,
+      "category": "python_text",
+      "script": "check_kpi_card_base.py"
+    },
+    {
+      "section": "性能影子",
+      "seconds": 0.53,
+      "category": "python_text",
+      "script": "check_perf_shadow.py"
+    },
+    {
+      "section": "提交范围",
+      "seconds": 0.51,
+      "category": "python_text",
+      "script": "check_commit_scope.py"
+    },
+    {
+      "section": "元信息块",
+      "seconds": 0.47,
+      "category": "python_text",
+      "script": "check_frontmatter.py"
+    },
+    {
+      "section": "计划方案合规",
+      "seconds": 0.47,
+      "category": "python_text",
+      "script": "check_plan_template.py"
+    },
+    {
+      "section": "归档覆盖",
+      "seconds": 0.45,
+      "category": "python_text",
+      "script": "check_archive_health.py"
+    },
+    {
+      "section": "移动视口",
+      "seconds": 0.44,
+      "category": "python_text",
+      "script": "check_mobile_viewport.py"
+    },
+    {
+      "section": "人物出场双源",
+      "seconds": 0.41,
+      "category": "python_text",
+      "script": "check_character_appearance_sync.py"
+    },
+    {
+      "section": "SVG文字对比度",
+      "seconds": 0.35,
+      "category": "python_text",
+      "script": "check_svg_text_contrast.py"
+    },
+    {
+      "section": "数据集清单",
+      "seconds": 0.35,
+      "category": "python_text",
+      "script": "check_dataset_manifest.py"
+    },
+    {
+      "section": "朱砂实底",
+      "seconds": 0.33,
+      "category": "node",
+      "script": "check_vermilion_solid.js"
+    },
+    {
+      "section": "仓库布局",
+      "seconds": 0.31,
+      "category": "python_text",
+      "script": "check_repo_layout.py"
+    },
+    {
+      "section": "CLAUDE速查",
+      "seconds": 0.28,
+      "category": "python_text",
+      "script": "check_claude_md.py"
+    },
+    {
+      "section": "数据徽标",
+      "seconds": 0.27,
+      "category": "python_text",
+      "script": "check_data_badge_coverage.py"
+    },
+    {
+      "section": "AGENTS分层",
+      "seconds": 0.23,
+      "category": "python_text",
+      "script": "check_agents_layers.py"
+    },
+    {
+      "section": "治理文档体积窗口",
+      "seconds": 0.19,
+      "category": "python_text",
+      "script": "check_doc_size_budget.py"
+    },
+    {
+      "section": "design 资产清单",
+      "seconds": 0.18,
+      "category": "python_text",
+      "script": "check_design_asset_manifest.py"
+    },
+    {
+      "section": "时间线双源",
+      "seconds": 0.18,
+      "category": "python_text",
+      "script": "check_story_timeline_sync.py"
+    },
+    {
+      "section": "数据集溯源",
+      "seconds": 0.18,
+      "category": "python_text",
+      "script": "check_dataset_provenance.py"
+    },
+    {
+      "section": "图表中英对拍",
+      "seconds": 0.17,
+      "category": "python_text",
+      "script": "check_chart_design_parity.py"
+    },
+    {
+      "section": "模板结构契约",
+      "seconds": 0.15,
+      "category": "python_text",
+      "script": "check_template_contract.py"
+    },
+    {
+      "section": "dashboard KPI",
+      "seconds": 0.14,
+      "category": "python_text",
+      "script": "check_dashboard_kpi.py"
+    }
+  ]
+}

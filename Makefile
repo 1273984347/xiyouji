@@ -12,7 +12,7 @@
 #   - 任一命令失败即整体退出（makefile 默认行为）
 #   - 目标注释 `## ` 由 help 目标自动解析
 
-.PHONY: help analyze analyze-list analyze-only screenshots slice audit lint links test ci clean release data-validate docs-index validate-en ledger cross-line lfs-text-purity gate
+.PHONY: help analyze analyze-list analyze-only screenshots slice audit lint links rust-build rust-check test ci clean release data-validate docs-index validate-en ledger cross-line lfs-text-purity gate
 
 gate: ## W1215：推送前一命令真全量（guardrails→verify full→pytest→ci_sim）
 	python scripts/pre_push_gate.py
@@ -58,10 +58,16 @@ lfs-text-purity: ## LFS 文本纯净性门禁（索引 blob 口径·文本文件
 	python scripts/check_lfs_text_purity.py --gate
 	@echo "==> lfs-text-purity 完成"
 
-links: ## 链接校验（全仓库 HTML href/src + Markdown，排除 node_modules/_template.html）
-	@echo "==> links: 全仓库链接校验（排除第三方包/模板）"
-	python scripts/lint_links.py --dir .
+links: ## 链接校验（Rust 等价实现·4.42×；外链探测/自动修复请用 python scripts/lint_links.py --external/--fix）
+	@echo "==> links: 全仓库链接校验（Rust 等价入口·排除第三方包/模板）"
+	python scripts/lint_links_rs/build.py --run --dir .
 	@echo "==> links 完成"
+
+rust-build: ## 构建 lint_links_rs 零依赖 Rust 二进制（默认缓存 tmpe/rust-target）
+	python scripts/lint_links_rs/build.py
+
+rust-check: ## 构建并对全仓 --dir . 做 Python/Rust 双轨逐行等价对拍
+	python scripts/lint_links_rs/build.py --check --check-dir .
 
 data-validate: ## JSON 数据完整性校验（output/data/ 131 个文件）
 	@echo "==> data-validate: JSON 结构完整性"

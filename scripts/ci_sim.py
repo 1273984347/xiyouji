@@ -66,7 +66,7 @@ GATES = [
     ("计划方案合规(第48槽)", "{py} scripts/check_plan_template.py --gate"),
     ("跨行改写(W1014建)", "{py} scripts/check_cross_line_rewrite.py --gate"),
     ("CSP 零漂移", "{py} scripts/generate_csp.py --check"),
-    ("全仓链接", "{py} scripts/lint_links.py --dir ."),
+    ("全仓链接", "{py} scripts/lint_links_rs/build.py --run --dir ."),
     ("交互绑定(W908建)", "{py} scripts/check_interaction_binding.py --gate"),
     ("页准入(W916建)", "{py} scripts/check_page_admission.py --gate"),
     ("DB schema(W917建)", "{py} scripts/check_db_schema.py --gate"),

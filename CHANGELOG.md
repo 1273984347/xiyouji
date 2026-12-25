@@ -1,3 +1,15 @@
+### W1533（2026-12-24）：Rust 分层渐进改造·阶段 0 剖析证伪（Go 51.7%）、阶段 1 零依赖试点通过（20/20 对拍 0 差异·4.42×）与双轨接入落地
+
+> - **来源**：用户 2026-12-24 指令「先按照项目内的模板写计划方案然后再按照优先级顺序开始执行」；上游调研 `docs/11-方案报告/调研与数据复盘/Rust重写可行性调研报告-2026-12-24.md`（HEAD `29c2467f4`），权威模板 `docs/12-提示词库/04-任务执行提示词.md`。
+> - **文件**：docs/11-方案报告/计划方案/执行前计划-T142-Rust分层渐进改造.md、docs/11-方案报告/计划方案/T142-任务计划执行与经验沉淀报告-2026-12-24.md、docs/11-方案报告/README.md、scripts/lint_links_rs/Cargo.toml、scripts/lint_links_rs/src/main.rs、scripts/lint_links_rs/build.py、scripts/lint_links_rs/README.md、docs/11-方案报告/调研与数据复盘/Rust试点性能实测与语义修复复盘-2026-12-25.md、scripts/_w1533_profile.py、scripts/_w1533_attrib.py、scripts/_w1533_dual_check.py、scripts/output/_w1533_rust_profile.json、scripts/output/_w1533_rust_attribution.json、scripts/output/_w1533_dual_check.json、scripts/output/_w1533_perf.json、scripts/output/_w1533_profile.txt、scripts/output/_w1533_profile_full.txt、scripts/output/_w1533_dual_py_site.txt、scripts/output/_w1533_dual_rs_site.txt、scripts/output/_w1533_dual_py_all.txt、scripts/output/_w1533_dual_rs_all.txt、Makefile、scripts/ci_sim.py、scripts/ENTRY-MAP.md、scripts/output/entry-map.json、site/data/search-index-docs.js、site/rss.xml、HANDOVER.md、CHANGELOG.md、CITATION.cff、docs/00-导读/W批次编号对账表.md、archive/docs/W批次编号对账表-ARCHIVE.md
+> - **模板先行**：按权威模板出 T142《执行前计划》（8 条 AC、6 条 ASM、7 步 ST、6 项 V、4 条 R、4 条 D、12 项自包含检查、2 条 PRE）+ 配套《任务计划执行与经验沉淀报告》，第 48 门禁两件均「新增文件·全项符合」、0 模糊词。
+> - **阶段 0 P0（Go）**：`python scripts/verify_delivery.py --scope full --profile` 88/88 全绿；无侵入脚本 `scripts/_w1533_profile.py` 包装 `_print_summary` 捕获 78 个可计时段（10 内联段不经 `_scoped_run` 无单独计时，双口径记录）；`scripts/_w1533_attrib.py` AST 解析 `_SimpleGate`/`_StrictGate`/`_BespokeGate` 得段→脚本映射并读 import 分五类——段合计 365.21s、并行主体墙钟 64.28s（杠杆 5.68×），其中 `python_text` 68 段 188.98s = **51.7% ≥ 40% ⇒ Go**；同时限定墙钟收益上限不超过 51.7%（受 4 路并行关键路径约束），不构成墙钟降幅承诺。
+> - **阶段 1 P1（P-01 解除 → 试点通过）**：初测 `rustc`/`cargo` 双 127 登记 P-01；用户 2026-12-24 23:59 批准安装后执行 winget（退出码 6 但二进制已落盘于 `C:\Users\<USER>\.cargo\bin` 且用户 PATH 含该目录），复验 `rustc 1.99.1` / `cargo 1.99.1`。按 ASM-06 选 `scripts/lint_links.py`（575 行纯标准库）优于 `scripts/check_doc_sync.py`（1,581 行跨模块），实现零外部 crate 的 `scripts/lint_links_rs/`（358.5 KB 单二进制，覆盖站内只读校验，`--external`/`--all`/`--fix` 显式 fail-closed）。双轨对拍 `python scripts/_w1533_dual_check.py --limit 20 --step 36`：20 个历史提交集 × site/docs = **40 组逐行 0 差异、退出码全等**（含 1 个 `rc=1` broken 分支）；当前 HEAD 25,383 行逐字节一致。对拍中根因修复五处跨平台语义偏差（Windows `\\?\` 前缀 / UTF-8 字节边界切片 / WindowsPath 部件排序 / `git check-ignore` 双向管道并发死锁 / 根目录相对路径显示）。墙钟中位数 23.741s → 5.367s = **4.42×（−77.4%）**。
+> - **构建入口、专题复盘与双轨接入落地**：补仓内正式构建入口 `scripts/lint_links_rs/build.py`（自动定位 cargo、默认 `CARGO_TARGET_DIR=tmpe/rust-target` 可用 `--path` 覆盖；`--run --dir .` 构建并执行、`--check --check-dir .` 双轨逐行对拍）与 `scripts/lint_links_rs/README.md`；专题文档 `docs/11-方案报告/调研与数据复盘/Rust试点性能实测与语义修复复盘-2026-12-25.md` 记录 4.42× 三拍实测、五处跨平台语义根因修复与接入记录。按用户令启动接入专项并采**双轨接入**：`Makefile links` 与 `scripts/ci_sim.py`「全仓链接」切到 `build.py --run --dir .`，`Makefile` 增 `rust-build`/`rust-check`；`scripts/lint_links.py` 保留为全功能正本（`--external`/`--all`/`--fix` 零功能损失），理由＝零外部 crate 约束下实现 TLS/HTTP 客户端不现实且两处接入点均只调用站内只读模式。
+> - **验证**：`python scripts/lint_links_rs/build.py --check --check-dir .` 全仓 32,628 行 0 差异、`--run --dir .` 32,621 链接 0 broken；`verify_delivery.py --scope full` 88 段全绿、CSP 877 页 916 哈希 0 漂移、`pytest` 相关 54 passed / 全量 2295 passed（接入后单测首红 4 例已按根因修复：HANDOVER 历史指针归位 W1528 + 本批文档 `<USER>` 脱敏）、第 48 门禁两件全项符合、入口索引 257 脚本 0 FAIL；`ci_sim.py` 15 项 14 PASS、「全仓链接」因 W1533 未提交致 HEAD 干净检出无 Rust 试点而 fail-closed 报 `can't open file ...build.py`（预期红，提交后复跑归绿）。
+> - **状态**：已落地（认领 W1533·已提交·hash 待下批反填）。
+>
+> **形态判据增量（本批实证）**：`verify_delivery.py` 的 `--profile` 计时仅覆盖 subprocess 委托段（78/88），并行流水线判据须同时报段合计占比与并行主体墙钟杠杆；新增 `scripts/` 下 `_` 前缀一次性脚本仍触发入口索引契约；跨语言等价重写须复刻 WindowsPath 部件排序、盘符形态与 stdin/stdout 双向管道并发，并用 ≥20 历史提交集 + 全仓 `--dir .` 双轨对拍证伪语义漂移（E-05 / PRE-03）。
 ### W1532（2026-12-24）：两观察项根治批：R3 CHANGELOG 状态行死字段 + 第 73 槽口径消歧
 
 > - **来源**：W1531 段留两观察项，用户令「根治」——R3 CHANGELOG 状态行死字段（登记后全史零回写·读者按字面误判未提交）与第 73 槽「重跑归绿但提交史笔序仍落后」无害假绿面。根治二经分析定形：提交史口径会制造「内容无 diff 不可提交」的死红，根治形态=链内机制联动消除笔序成因 + 口径显性化。
@@ -679,7 +691,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1532），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1533），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -741,25 +753,6 @@
 > - **处置建议（清单 §三，按优先级）**：① 改锚 4 条失效（30 分钟·幽灵锚点最危险）→ ② 回填 C 组 3 条（15 分钟）→ ③ 批量回填 A 组 30 条（1 小时）→ ④ 全量扫其余 397 条锚点有效性（单独批）。
 > - **改动分级**：两份文档（清单 + 说明），无代码与判据改动。
 > - **文件**：docs/11-方案报告/治理与核查/w1470-坑表锚点抽查清单.md、docs/11-方案报告/治理与核查/w1469-四陷阱处理说明.md、docs/11-方案报告/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
-### W1469（2026-12-13）：取证枚举四陷阱判据化（①③④可判·②无机器判据）
-
-**本批要点**（W1469·14 条复发梯队的最后一条）：
-
-> **来源**：用户 2026-12-13 指令「接着做取证枚举四陷阱」。
-> - **四陷阱逐条定状态**（原条目 W563-W566 三犯沉淀·④ W649 补录）：
->   | # | 陷阱 | 可判性 | 处置 |
->   |---|---|---|---|
->   | ① | 仓级枚举用 shell 单层 glob（`for f in *.md` 只扫当前层·曾漏 `scripts/B_人物/`） | **可判** | `find_toplevel_glob` 检测器 + 全仓 `.sh` 扫描 + 负样本自测（单层必检 / 带目录前缀与 `**` 放行） |
->   | ② | `grep -n` 行号前缀与其他输出混读 | **不可判** | 这是**人读错**不是代码错——机器无法判定「某次人眼把行号当内容」；只保留纪律并写明理由 |
->   | ③ | ugrep 循环失真 | **可判** | 扫 `scripts/**/*.py|sh` 的 ugrep **调用**形态（注释提及不拦） |
->   | ④ | 磁盘存在 ≠ 已跟踪 | **可判** | 「判仓库归属」的函数必须含 `ls-files` + 端到端探针（磁盘有而 `ls-files` 无） |
-> - **④ 的首版误报（本批主要教训）**：按「docstring 含『跟踪』」收取语义，把 **12 个无关函数**判进来（`t2_coverage` / `disp` / `load_doc_ignores` / `_check_c4_commit_ledger` 等）——它们只是**顺带提到**「跟踪」这个词。收窄为「函数名含 `track` 或 docstring 含『是否跟踪 / 是否入库 / 在仓库内 / 已入库』」后归零。**这是「按词面写判据必返工」的第六次实证**（前五：E-82 / SCRIPT_RE / goatcounter / 验证栏证据 / E-34）。
-> - **① 的检测器也踩了一次**：首版 `if "echo" in s: continue` 会把 `for f in *.md; do echo $f; done` 这种**最常见形态**漏掉（循环体里就有 echo）。改为只豁免「以 echo 起首」的提示文案。
-> - **实测现状**：四条的触发面**全为 0**——本批是「防回退」而非「修缺陷」。
-> - **改动分级**：5 例新增判据 + 1 条坑表条目形态字段；无生产代码改动。
-> - **文件**：docs/agent/pitfalls-topics/flow-collab.md、tests/unit/test_w1469_forensics_traps.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
 # 更新日志

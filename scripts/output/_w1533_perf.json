@@ -1,0 +1,19 @@
+{
+  "target": "--dir site",
+  "python_runs": [
+    25.771,
+    23.741,
+    23.549
+  ],
+  "rust_runs": [
+    5.274,
+    5.367,
+    5.537
+  ],
+  "python_median_s": 23.741,
+  "rust_median_s": 5.367,
+  "speedup": 4.42,
+  "reduction_pct": 77.4,
+  "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13) / cargo 1.99.1",
+  "binary": "tmpe/rust-target/release/lint_links_rs.exe"
+}

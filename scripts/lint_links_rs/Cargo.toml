@@ -1,0 +1,7 @@
+[package]
+name = "lint_links_rs"
+version = "0.1.0"
+edition = "2021"
+description = "ST-05 Rust equivalent pilot for scripts/lint_links.py (zero external crates)"
+
+[dependencies]

@@ -1,0 +1,634 @@
+{
+  "limit": 20,
+  "step": 36,
+  "targets": [
+    "site",
+    "docs"
+  ],
+  "commits": 20,
+  "passed": 20,
+  "failed": 0,
+  "verdict": "PASS",
+  "results": [
+    {
+      "sha": "29c2467f48fa9013f6e5df24d565632c1e070bac",
+      "short": "29c2467f4",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 25383,
+          "rs_lines": 25383,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 25377 链接, 0 broken",
+          "rs_summary": "校验完成: 25377 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 6676,
+          "rs_lines": 6676,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 6671 链接, 0 broken",
+          "rs_summary": "校验完成: 6671 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "0142f99cc2884baf054091b3d04d86f968613abd",
+      "short": "0142f99cc",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 1,
+          "rs_rc": 1,
+          "py_lines": 25388,
+          "rs_lines": 25388,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 25382 链接, 4 broken",
+          "rs_summary": "校验完成: 25382 链接, 4 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 6747,
+          "rs_lines": 6747,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 6742 链接, 0 broken",
+          "rs_summary": "校验完成: 6742 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "ade4938dbad0aa216e61eb7e3195e2415eb40e57",
+      "short": "ade4938db",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 25372,
+          "rs_lines": 25372,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 25366 链接, 0 broken",
+          "rs_summary": "校验完成: 25366 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 6716,
+          "rs_lines": 6716,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 6711 链接, 0 broken",
+          "rs_summary": "校验完成: 6711 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "be233b9d1a0dcf0f8fdaed67267d2417203ff28f",
+      "short": "be233b9d1",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 25352,
+          "rs_lines": 25352,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 25346 链接, 0 broken",
+          "rs_summary": "校验完成: 25346 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 6709,
+          "rs_lines": 6709,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 6704 链接, 0 broken",
+          "rs_summary": "校验完成: 6704 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "0c6e6f40429de64a160a5e8ba46b0d9ff55e4737",
+      "short": "0c6e6f404",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 25312,
+          "rs_lines": 25312,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 25306 链接, 0 broken",
+          "rs_summary": "校验完成: 25306 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 6682,
+          "rs_lines": 6682,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 6677 链接, 0 broken",
+          "rs_summary": "校验完成: 6677 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "44c9a31984f551002b5b594fce3f06d5598b9263",
+      "short": "44c9a3198",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 25312,
+          "rs_lines": 25312,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 25306 链接, 0 broken",
+          "rs_summary": "校验完成: 25306 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 6669,
+          "rs_lines": 6669,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 6664 链接, 0 broken",
+          "rs_summary": "校验完成: 6664 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "f78bb67a70809699871215cdb35f0cc6b91eef86",
+      "short": "f78bb67a7",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 25312,
+          "rs_lines": 25312,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 25306 链接, 0 broken",
+          "rs_summary": "校验完成: 25306 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 6666,
+          "rs_lines": 6666,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 6661 链接, 0 broken",
+          "rs_summary": "校验完成: 6661 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "64d7c9c9e84deaac19671576190940570226092c",
+      "short": "64d7c9c9e",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 25312,
+          "rs_lines": 25312,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 25306 链接, 0 broken",
+          "rs_summary": "校验完成: 25306 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 6664,
+          "rs_lines": 6664,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 6659 链接, 0 broken",
+          "rs_summary": "校验完成: 6659 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "11e362f93e384fea0c4dd2f93a34240c9bcbcdff",
+      "short": "11e362f93",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 25312,
+          "rs_lines": 25312,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 25306 链接, 0 broken",
+          "rs_summary": "校验完成: 25306 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 6662,
+          "rs_lines": 6662,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 6657 链接, 0 broken",
+          "rs_summary": "校验完成: 6657 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "e23f0368152743e57c83f8121a35d021f977422c",
+      "short": "e23f03681",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 25312,
+          "rs_lines": 25312,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 25306 链接, 0 broken",
+          "rs_summary": "校验完成: 25306 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 6662,
+          "rs_lines": 6662,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 6657 链接, 0 broken",
+          "rs_summary": "校验完成: 6657 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "d7e2a01dbce219ac372471c31f70f3519f7b3b78",
+      "short": "d7e2a01db",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 25312,
+          "rs_lines": 25312,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 25306 链接, 0 broken",
+          "rs_summary": "校验完成: 25306 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 6653,
+          "rs_lines": 6653,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 6648 链接, 0 broken",
+          "rs_summary": "校验完成: 6648 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "9e6faecf61bd7fc1fb45ec26fbd65bee6e659db0",
+      "short": "9e6faecf6",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 25312,
+          "rs_lines": 25312,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 25306 链接, 0 broken",
+          "rs_summary": "校验完成: 25306 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 6585,
+          "rs_lines": 6585,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 6580 链接, 0 broken",
+          "rs_summary": "校验完成: 6580 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "1161e606154625e35618f947ec2695977d460012",
+      "short": "1161e6061",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 24683,
+          "rs_lines": 24683,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 24677 链接, 0 broken",
+          "rs_summary": "校验完成: 24677 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 5908,
+          "rs_lines": 5908,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 5903 链接, 0 broken",
+          "rs_summary": "校验完成: 5903 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "cf1e040efcba086e9b55010e5c134373933d3418",
+      "short": "cf1e040ef",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 24683,
+          "rs_lines": 24683,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 24677 链接, 0 broken",
+          "rs_summary": "校验完成: 24677 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 5861,
+          "rs_lines": 5861,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 5856 链接, 0 broken",
+          "rs_summary": "校验完成: 5856 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "1779461f2cf98afa754fc6e946cce23ea58f18cb",
+      "short": "1779461f2",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 24119,
+          "rs_lines": 24119,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 24113 链接, 0 broken",
+          "rs_summary": "校验完成: 24113 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 5833,
+          "rs_lines": 5833,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 5828 链接, 0 broken",
+          "rs_summary": "校验完成: 5828 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "193769fb02ecc9eff6270d466825a1d02f03f2da",
+      "short": "193769fb0",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 24119,
+          "rs_lines": 24119,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 24113 链接, 0 broken",
+          "rs_summary": "校验完成: 24113 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 5710,
+          "rs_lines": 5710,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 5705 链接, 0 broken",
+          "rs_summary": "校验完成: 5705 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "f6ff8c9a0ce887a42ae891d04401d90f48ef62bf",
+      "short": "f6ff8c9a0",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 23525,
+          "rs_lines": 23525,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 23519 链接, 0 broken",
+          "rs_summary": "校验完成: 23519 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 5681,
+          "rs_lines": 5681,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 5676 链接, 0 broken",
+          "rs_summary": "校验完成: 5676 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "ae2221d0a9f1f8e63fee6d3459e128069ad434db",
+      "short": "ae2221d0a",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 23252,
+          "rs_lines": 23252,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 23246 链接, 0 broken",
+          "rs_summary": "校验完成: 23246 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 5631,
+          "rs_lines": 5631,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 5626 链接, 0 broken",
+          "rs_summary": "校验完成: 5626 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "b1640ac427a470f3378300b4c451aae5bf026fca",
+      "short": "b1640ac42",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 23252,
+          "rs_lines": 23252,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 23246 链接, 0 broken",
+          "rs_summary": "校验完成: 23246 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 5603,
+          "rs_lines": 5603,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 5598 链接, 0 broken",
+          "rs_summary": "校验完成: 5598 链接, 0 broken"
+        }
+      ]
+    },
+    {
+      "sha": "31bea7a870a4e165433d0bc4fe1283eea7379b80",
+      "short": "31bea7a87",
+      "ok": true,
+      "cases": [
+        {
+          "target": "site",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 23252,
+          "rs_lines": 23252,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 23246 链接, 0 broken",
+          "rs_summary": "校验完成: 23246 链接, 0 broken"
+        },
+        {
+          "target": "docs",
+          "ok": true,
+          "py_rc": 0,
+          "rs_rc": 0,
+          "py_lines": 5595,
+          "rs_lines": 5595,
+          "diff_count": 0,
+          "first_diff": null,
+          "py_summary": "校验完成: 5590 链接, 0 broken",
+          "rs_summary": "校验完成: 5590 链接, 0 broken"
+        }
+      ]
+    }
+  ]
+}

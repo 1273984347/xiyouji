@@ -1,0 +1,65 @@
+{
+  "batch": "W1533",
+  "steps": {
+    "cascade": [
+      "scripts/output/_w1533_cascade_files.txt",
+      "scripts/output/stats.json",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html",
+      "site/index.html"
+    ],
+    "add": [
+      "scripts/lint_links_rs/Cargo.lock",
+      "scripts/lint_links_rs/Cargo.toml",
+      "scripts/lint_links_rs/README.md",
+      "scripts/lint_links_rs/build.py",
+      "scripts/lint_links_rs/src/main.rs"
+    ],
+    "stats": [
+      "STRUCTURE.md",
+      "docs/11-方案报告/治理与核查/w1441-项目口径量化对比报告.md",
+      "docs/11-方案报告/设计与架构方案/系统架构方案-分层模块与部署-2026-10-20.md",
+      "docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md",
+      "scripts/output/stats-changelog.json",
+      "scripts/output/stats-index.md"
+    ],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "docs/INDEX.md"
+    ],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json"
+    ],
+    "sync2": []
+  },
+  "step_seconds": {
+    "gate": 158.7,
+    "sync2": 0.5,
+    "closestatus": 36.3,
+    "cascade": 13.1,
+    "archive": 0.3,
+    "rebuild": 0.2,
+    "precheck": 1.7,
+    "selfref": 1.7,
+    "add": 0.5,
+    "pycompile": 0.3,
+    "backfill": 0.8,
+    "stats": 9.0,
+    "versions": 0.2,
+    "refreshartifacts": 49.8,
+    "index": 6.0,
+    "entrymap": 3.0,
+    "docnums": 0.0,
+    "regsurface": 0.3,
+    "mutation": 77.4,
+    "csp": 1.8,
+    "cspcheck": 1.4,
+    "sync": 0.6
+  }
+}
