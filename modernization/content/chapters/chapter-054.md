@@ -51,7 +51,7 @@ related:
 - character-105
 - character-167
 - guide-003
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第054回-法性西来逢女国心猿定计脱烟花.md
 word_count: 31443

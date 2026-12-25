@@ -47,7 +47,7 @@ related:
 - character-167
 - character-041
 - character-138
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第032回-平顶山功曹传信.md
 word_count: 11766
@@ -170,7 +170,7 @@ couplet:
 
 悟空编的谎。**他用一套比真葫芦还"真"的来历，骗走了银角的真葫芦。** 这是全书"以假乱真"最妙的一笔——妖怪信"混沌初分"那套话，因为他们自己就是"混沌初分"那套体系里的。
 
-> 那八戒巡山，走了一二十里，寻个山凹，草深之处，倒头便睡。
+> **据第32回概括：**那八戒巡山，走了一二十里，寻个山凹，草深之处，倒头便睡。
 
 "倒头便睡"四个字，是八戒的全部哲学。**他不是不想干，他是"能不干就不干"。** 这是一种生存智慧——不是懒，是"省"。八戒省了一路，也活了一路。
 

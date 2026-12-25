@@ -51,7 +51,7 @@ related:
 - character-138
 - character-094
 - guide-003
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第042回-大圣殷勤拜南海观音慈善缚红孩.md
 word_count: 14432

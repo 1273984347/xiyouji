@@ -47,7 +47,7 @@ related:
 - guide-003
 - character-100
 - character-138
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第041回-心猿遭火败木母被魔擒.md
 word_count: 15670

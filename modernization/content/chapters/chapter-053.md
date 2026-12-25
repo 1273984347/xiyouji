@@ -44,7 +44,7 @@ related:
 - character-167
 - guide-003
 - character-138
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第053回-禅主吞餐怀鬼孕.md
 word_count: 21875

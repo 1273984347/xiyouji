@@ -39,7 +39,7 @@ related:
 - character-028
 - character-054
 - character-167
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第009回-袁守诚妙算无私曲老龙王拙计犯天条.md
 word_count: 11120

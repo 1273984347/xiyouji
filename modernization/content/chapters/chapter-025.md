@@ -39,7 +39,7 @@ related:
 - character-105
 - guide-003
 - character-197
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第025回-镇元仙赶捉取经僧孙行者大闹五庄观.md
 word_count: 12761

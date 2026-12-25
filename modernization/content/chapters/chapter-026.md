@@ -43,7 +43,7 @@ related:
 - character-167
 - guide-003
 - character-041
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第026回-孙悟空三岛求方观世音甘泉活树.md
 word_count: 11810

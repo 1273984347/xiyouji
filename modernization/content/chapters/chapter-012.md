@@ -41,7 +41,7 @@ related:
 - character-167
 - guide-003
 - character-054
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第012回-玄奘秉诚建大会观音显象化金蝉.md
 word_count: 13201

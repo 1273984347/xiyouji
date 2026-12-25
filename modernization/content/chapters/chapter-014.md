@@ -49,7 +49,7 @@ related:
 - character-167
 - guide-003
 - character-054
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第014回-心猿归正六贼无踪.md
 word_count: 12242
@@ -116,7 +116,7 @@ couplet:
 
 ## 名句赏析
 
-> 一个唤作眼看喜，一个唤作耳听怒，一个唤作鼻嗅爱，一个唤作舌尝思，一个唤作意见欲，一个唤作身本忧。
+> 一个唤做眼看喜，一个唤做耳听怒，一个唤做鼻嗅爱，一个唤作舌尝思，一个唤作意见欲，一个唤作身本忧
 
 ——六贼自报家门，是全书最直白的佛学寓言。六个名字合成一张"感官心智图"：眼耳鼻舌身意，对应喜怒爱思忧欲。**"贼"不在外，在感官之内**。吴承恩让六个毛贼以"自报家门"的方式登场，等于把佛学义理以戏剧化手段演出——读者若只看打杀场面，便错过了全回最深的机关。
 

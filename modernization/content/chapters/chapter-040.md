@@ -51,7 +51,7 @@ related:
 - character-105
 - character-167
 - character-192
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第040回-婴儿戏化禅心乱.md
 word_count: 13791
@@ -140,7 +140,7 @@ couplet:
 
 ## 名句赏析
 
-> 这火非天火，非地火，亦非凡火，乃真火也。一筋斗打十万八千里，这火也打得他筋斗里去。
+> **据第40回概括：**这火非天火，非地火，亦非凡火，乃真火也。一筋斗打十万八千里，这火也打得他筋斗里去。
 
 吴承恩写火，极冷静。**他不说火有多可怕，他说连筋斗云都逃不掉。** 真正危险的东西，不是凶猛，是逃不掉。
 

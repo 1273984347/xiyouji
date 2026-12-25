@@ -52,7 +52,7 @@ related:
 - character-094
 - character-103
 - guide-003
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第048回-魔弄寒风飘大雪僧思拜佛履层冰.md
 word_count: 16407

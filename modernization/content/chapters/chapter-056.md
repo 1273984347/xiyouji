@@ -42,7 +42,7 @@ related:
 - character-105
 - character-112
 - guide-003
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第056回-神狂诛草寇道昧放心猿.md
 word_count: 16436
@@ -154,7 +154,7 @@ couplet:
 
 ## 名句赏析
 
-> 三藏祝云："拜惟好汉，听祷原因……他姓孙，我姓陈，各居异姓。冤有头，债有主，切莫告我取经僧人。"
+> **原文（第56回，source-056#p017）：**你到森罗殿下兴词，倒树寻根，他姓孙，我姓陈，各居异姓。冤有头，债有主，切莫告我取经僧人。
 
 "各居异姓"四字，是全书师徒关系最凉的一刀。取经路上师徒同食同宿数百难，到了阴司门口，唐僧一句"各居异姓"把关系撇得干干净净。**他用的是户籍逻辑——异姓即异责。** 可取经之路本就是"异姓"组合而成，若异姓可免责，那师徒之义何在？唐僧这一祝，祝断的是自己的立身之本。
 

@@ -40,7 +40,7 @@ related:
 - character-086
 - guide-003
 - character-105
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第046回-外道弄强欺正法心猿显圣灭诸邪.md
 word_count: 18852

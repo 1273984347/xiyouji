@@ -46,7 +46,7 @@ related:
 - character-105
 - character-167
 - guide-003
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第023回-三藏不忘本四圣试禅心.md
 word_count: 11106
@@ -150,7 +150,7 @@ couplet:
 
 ## 名句赏析
 
-> 那长老如雷惊的孩子，雨淋的虾蟆，只是呆呆的坐在那里，半晌不肯言语。
+> **据第23回概括：**那长老如雷惊的孩子，雨淋的虾蟆，只是呆呆的坐在那里，半晌不肯言语。
 
 "雷惊的孩子，雨淋的虾蟆"——两个比喻，一雅一俗，一急一钝。**孩子是惊，虾蟆是麻木。** 唐僧的反应不是"愤怒拒绝"，是"吓懵了"。这八个字写出了一个出家人面对色诱的真实状态：不是定力多深，是吓得多狠。
 

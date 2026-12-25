@@ -48,7 +48,7 @@ related:
 - character-093
 - character-174
 - guide-003
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第044回-法身元运逢车力心正妖邪度脊关.md
 word_count: 15257

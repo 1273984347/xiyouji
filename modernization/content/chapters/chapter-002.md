@@ -42,7 +42,7 @@ related:
 - character-151
 - guide-003
 - character-041
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第002回-悟彻菩提真妙理.md
 word_count: 10840

@@ -47,7 +47,7 @@ related:
 - guide-003
 - character-128
 - character-054
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第022回-八戒大战流沙河.md
 word_count: 11274
@@ -155,7 +155,7 @@ couplet:
 
 ## 名句赏析
 
-> 那长老恐惧，不容分说，且到河边看时，只见上溜头，有一幅石碣，上有三行篆字，乃是：「八百流沙界，三千弱水深。鹅毛飘不起，芦花定底沉。」
+> **原文（第22回，source-022#p004）：**三众齐来看时，见上有三个篆字，乃流沙河，腹上有小小的四行真字云：八百流沙界，三千弱水深。鹅毛飘不起，芦花定底沉。
 
 这首碣诗是流沙河的"说明书"。**八百流沙界，是空间；三千弱水深，是深度；鹅毛飘不起，是检验；芦花定底沉，是结论。** 四句诗把一道河的全部"不可能"说尽了。
 

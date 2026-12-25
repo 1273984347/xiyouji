@@ -43,7 +43,7 @@ related:
 - guide-003
 - character-105
 - character-167
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第047回-圣僧夜阻通天水.md
 word_count: 15910
@@ -142,7 +142,8 @@ couplet:
 
 ## 名句赏析
 
-> 那老者道：「此处属车迟国元会县所管，唤做陈家庄。」
+> 老者道：“……此处属车迟国元会县所管，唤做陈家庄。”
+> （第47回，source-047#p019）
 
 这一句平淡到极致。**老者讲自己的家，只用了一个行政编号、一个村名。** 可他没讲的是：这个庄子每年要把一对童男童女献给河里的妖怪，而他说这话时平静得像在报户籍。最深的恶，藏在最日常的介绍里。
 

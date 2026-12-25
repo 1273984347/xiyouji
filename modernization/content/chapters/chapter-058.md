@@ -51,7 +51,7 @@ related:
 - character-054
 - character-105
 - character-128
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第058回-二心搅乱大乾坤.md
 word_count: 19628
@@ -102,7 +102,7 @@ couplet:
 
 ## 名句赏析
 
-> "汝等俱是一心·且看汝之心何如。"
+> **原文（第58回，source-058#p015）：**概众稽首皈依，流通诵读之际，如来降天花普散缤纷，即离宝座，对大众道：汝等俱是一心，且看二心竞斗而来也。
 
 ——如来之言。一个"俱是一心"，将真假悟空的本质点破——他们本是一心，只是其中一个起了"二心"。这是佛家"万法唯心造"的核心思想，也是全书心性主题的最高表达。
 

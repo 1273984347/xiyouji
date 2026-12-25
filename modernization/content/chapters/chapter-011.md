@@ -39,7 +39,7 @@ related:
 - character-086
 - character-054
 - character-167
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/01-全书逐回解读/第011回-还受生唐王遵善果度孤魂萧瑀正空门.md
 word_count: 13756
