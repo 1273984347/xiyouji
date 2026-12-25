@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "monster-victims-network",
+  "type": "object",
+  "properties": {
+    "victims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "chapter": {
+            "type": "string"
+          },
+          "perpetrator": {
+            "type": "string"
+          },
+          "bystander": {
+            "type": "string"
+          },
+          "rescuer": {
+            "type": "string"
+          },
+          "fate": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "wound": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bystander",
+          "chapter",
+          "color",
+          "desc",
+          "fate",
+          "key",
+          "name",
+          "perpetrator",
+          "rescuer",
+          "tag",
+          "type",
+          "wound"
+        ]
+      }
+    },
+    "network": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sub": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "type"
+            ]
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "weight": {
+                "type": "integer"
+              },
+              "kind": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "source",
+              "target",
+              "weight"
+            ]
+          }
+        }
+      },
+      "required": [
+        "links",
+        "nodes"
+      ]
+    },
+    "sankey": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "cat": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "cat",
+              "name"
+            ]
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "source",
+              "target",
+              "value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "links",
+        "nodes"
+      ]
+    },
+    "radar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "victim": {
+            "type": "string"
+          },
+          "身体": {
+            "type": "integer"
+          },
+          "心理": {
+            "type": "integer"
+          },
+          "社会": {
+            "type": "integer"
+          },
+          "法律": {
+            "type": "integer"
+          },
+          "叙事": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "victim",
+          "叙事",
+          "心理",
+          "法律",
+          "社会",
+          "身体"
+        ]
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "integer"
+          },
+          "chapter": {
+            "type": "integer"
+          },
+          "victim": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "event": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapter",
+          "desc",
+          "event",
+          "order",
+          "stage",
+          "victim"
+        ]
+      }
+    },
+    "_schema": {
+      "type": "object",
+      "properties": {
+        "weight_scale": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "weight_scale"
+      ]
+    }
+  },
+  "required": [
+    "_schema",
+    "network",
+    "radar",
+    "sankey",
+    "timeline",
+    "victims"
+  ]
+}

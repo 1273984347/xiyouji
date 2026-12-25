@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "81-hardships",
+  "type": "object",
+  "properties": {
+    "total": {
+      "type": "integer"
+    },
+    "by_cause": {
+      "type": "object",
+      "properties": {
+        "如来/观音安排": {
+          "type": "integer"
+        },
+        "真正野怪": {
+          "type": "integer"
+        },
+        "人心自生的魔障": {
+          "type": "integer"
+        },
+        "天界/西天坐骑下凡": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "人心自生的魔障",
+        "天界/西天坐骑下凡",
+        "如来/观音安排",
+        "真正野怪"
+      ]
+    },
+    "by_ending": {
+      "type": "object",
+      "properties": {
+        "被接走（有背景）": {
+          "type": "integer"
+        },
+        "被打死（无背景）": {
+          "type": "integer"
+        },
+        "被收编": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "被打死（无背景）",
+        "被接走（有背景）",
+        "被收编"
+      ]
+    },
+    "by_difficulty": {
+      "type": "object",
+      "properties": {
+        "悟空独立解决": {
+          "type": "integer"
+        },
+        "需要搬救兵": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "悟空独立解决",
+        "需要搬救兵"
+      ]
+    },
+    "cross_cause_ending": {
+      "type": "object",
+      "properties": {
+        "如来/观音安排": {
+          "type": "object",
+          "properties": {
+            "被接走（有背景）": {
+              "type": "integer"
+            },
+            "被打死（无背景）": {
+              "type": "integer"
+            },
+            "被收编": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "被打死（无背景）",
+            "被接走（有背景）",
+            "被收编"
+          ]
+        },
+        "真正野怪": {
+          "type": "object",
+          "properties": {
+            "被接走（有背景）": {
+              "type": "integer"
+            },
+            "被打死（无背景）": {
+              "type": "integer"
+            },
+            "被收编": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "被打死（无背景）",
+            "被接走（有背景）",
+            "被收编"
+          ]
+        },
+        "天界/西天坐骑下凡": {
+          "type": "object",
+          "properties": {
+            "被接走（有背景）": {
+              "type": "integer"
+            },
+            "被打死（无背景）": {
+              "type": "integer"
+            },
+            "被收编": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "被打死（无背景）",
+            "被接走（有背景）",
+            "被收编"
+          ]
+        },
+        "人心自生的魔障": {
+          "type": "object",
+          "properties": {
+            "被接走（有背景）": {
+              "type": "integer"
+            },
+            "被打死（无背景）": {
+              "type": "integer"
+            },
+            "被收编": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "被打死（无背景）",
+            "被接走（有背景）",
+            "被收编"
+          ]
+        }
+      },
+      "required": [
+        "人心自生的魔障",
+        "天界/西天坐骑下凡",
+        "如来/观音安排",
+        "真正野怪"
+      ]
+    },
+    "hardships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ending": {
+            "type": "string"
+          },
+          "chapter": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "cause": {
+            "type": "string"
+          },
+          "n": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "difficulty": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "cause",
+          "chapter",
+          "difficulty",
+          "ending",
+          "n",
+          "name"
+        ]
+      }
+    }
+  },
+  "required": [
+    "by_cause",
+    "by_difficulty",
+    "by_ending",
+    "cross_cause_ending",
+    "hardships",
+    "total"
+  ]
+}

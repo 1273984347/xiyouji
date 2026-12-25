@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "theological-intervention-network",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "w_id": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "theme": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "theme",
+        "title",
+        "version",
+        "w_id"
+      ]
+    },
+    "network": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "religion": {
+                "type": "string"
+              },
+              "size": {
+                "type": "integer"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "id",
+              "size",
+              "type"
+            ]
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "source",
+              "target",
+              "value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "links",
+        "nodes"
+      ]
+    },
+    "sankey": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "name"
+            ]
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "integer"
+              },
+              "target": {
+                "type": "integer"
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "source",
+              "target",
+              "value"
+            ]
+          }
+        },
+        "link_endpoint_schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "link_endpoint_schema",
+        "links",
+        "nodes"
+      ]
+    },
+    "radar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "color",
+          "name",
+          "values"
+        ]
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "chapter": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer"
+          },
+          "deity": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapter",
+          "deity",
+          "desc",
+          "line",
+          "type"
+        ]
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "network",
+    "radar",
+    "sankey",
+    "timeline"
+  ]
+}

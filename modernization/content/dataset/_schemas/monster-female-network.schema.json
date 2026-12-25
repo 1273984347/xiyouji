@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "monster-female-network",
+  "type": "object",
+  "properties": {
+    "monsterFemale": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "chapter_scope": {
+                "type": "string"
+              },
+              "简介": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "命运": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              },
+              "回目": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "自主性": {
+                "type": "integer"
+              },
+              "悲剧性": {
+                "type": "integer"
+              },
+              "战斗力": {
+                "type": "integer"
+              },
+              "居所": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "智慧": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "color",
+              "id",
+              "name",
+              "type",
+              "命运",
+              "回目",
+              "居所",
+              "悲剧性",
+              "战斗力",
+              "智慧",
+              "简介",
+              "自主性"
+            ]
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "强度": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "source",
+              "target",
+              "type",
+              "强度"
+            ]
+          }
+        },
+        "sankey": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "source",
+              "target",
+              "value"
+            ]
+          }
+        },
+        "radar": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "名字": {
+                "type": "string"
+              },
+              "自主性": {
+                "type": "integer"
+              },
+              "战斗力": {
+                "type": "integer"
+              },
+              "智慧": {
+                "type": "integer"
+              },
+              "悲剧性": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "名字",
+              "悲剧性",
+              "战斗力",
+              "智慧",
+              "自主性"
+            ]
+          }
+        },
+        "timeline": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "名字": {
+                "type": "string"
+              },
+              "回目": {
+                "type": "integer"
+              },
+              "回目名": {
+                "type": "string"
+              },
+              "命运": {
+                "type": "string"
+              },
+              "类型": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              },
+              "综合分": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "color",
+              "名字",
+              "命运",
+              "回目",
+              "回目名",
+              "类型",
+              "综合分"
+            ]
+          }
+        }
+      },
+      "required": [
+        "links",
+        "nodes",
+        "radar",
+        "sankey",
+        "timeline"
+      ]
+    }
+  },
+  "required": [
+    "monsterFemale"
+  ]
+}

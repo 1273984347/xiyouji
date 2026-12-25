@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "music-structure",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "object",
+      "properties": {
+        "total_sounds": {
+          "type": "integer"
+        },
+        "total_chapters": {
+          "type": "integer"
+        },
+        "total_symmetries": {
+          "type": "integer"
+        },
+        "total_movements": {
+          "type": "integer"
+        },
+        "avg_rhythm": {
+          "type": "number"
+        },
+        "max_rhythm": {
+          "type": "integer"
+        },
+        "min_rhythm": {
+          "type": "integer"
+        },
+        "phase_distribution": {
+          "type": "object",
+          "properties": {
+            "序曲": {
+              "type": "integer"
+            },
+            "交响": {
+              "type": "integer"
+            },
+            "尾声": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "交响",
+            "尾声",
+            "序曲"
+          ]
+        }
+      },
+      "required": [
+        "avg_rhythm",
+        "max_rhythm",
+        "min_rhythm",
+        "phase_distribution",
+        "total_chapters",
+        "total_movements",
+        "total_sounds",
+        "total_symmetries"
+      ]
+    },
+    "sounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "sound_text": {
+            "type": "string"
+          },
+          "intensity": {
+            "type": "integer"
+          },
+          "frequency": {
+            "type": "string"
+          },
+          "chapter_first": {
+            "type": "integer"
+          },
+          "feature": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "chapter_first",
+          "feature",
+          "frequency",
+          "intensity",
+          "name",
+          "owner",
+          "sound_text"
+        ]
+      }
+    },
+    "rhythm": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "chapter": {
+            "type": "integer"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "rhythm": {
+            "type": "integer"
+          },
+          "feature": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapter",
+          "feature",
+          "phase",
+          "rhythm"
+        ]
+      }
+    },
+    "symmetry": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pair_name": {
+            "type": "string"
+          },
+          "item_a": {
+            "type": "string"
+          },
+          "item_b": {
+            "type": "string"
+          },
+          "owner_a": {
+            "type": "string"
+          },
+          "owner_b": {
+            "type": "string"
+          },
+          "chapter_a": {
+            "type": "integer"
+          },
+          "chapter_b": {
+            "type": "integer"
+          },
+          "principle": {
+            "type": "string"
+          },
+          "symmetry_type": {
+            "type": "string"
+          },
+          "feature": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapter_a",
+          "chapter_b",
+          "feature",
+          "item_a",
+          "item_b",
+          "owner_a",
+          "owner_b",
+          "pair_name",
+          "principle",
+          "symmetry_type"
+        ]
+      }
+    },
+    "movement": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "movement": {
+            "type": "string"
+          },
+          "chapters": {
+            "type": "string"
+          },
+          "tempo": {
+            "type": "string"
+          },
+          "duration_chapters": {
+            "type": "integer"
+          },
+          "feature": {
+            "type": "string"
+          },
+          "musical_parallel": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapters",
+          "duration_chapters",
+          "feature",
+          "movement",
+          "musical_parallel",
+          "tempo"
+        ]
+      }
+    }
+  },
+  "required": [
+    "movement",
+    "rhythm",
+    "sounds",
+    "summary",
+    "symmetry"
+  ]
+}

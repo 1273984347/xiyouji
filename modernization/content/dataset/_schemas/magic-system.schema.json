@@ -1,0 +1,355 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "magic-system",
+  "type": "object",
+  "properties": {
+    "magic_system": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "alias": {
+            "type": "string"
+          },
+          "practitioner": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "nature": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "philosophy": {
+            "type": "string"
+          },
+          "pros": {
+            "type": "string"
+          },
+          "cons": {
+            "type": "string"
+          },
+          "rival": {
+            "type": "string"
+          },
+          "chapter_first": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "alias",
+          "chapter_first",
+          "cons",
+          "count",
+          "name",
+          "nature",
+          "origin",
+          "philosophy",
+          "practitioner",
+          "pros",
+          "rival"
+        ]
+      }
+    },
+    "magic_fire": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "intensity": {
+            "type": "integer"
+          },
+          "range": {
+            "type": "string"
+          },
+          "weakness": {
+            "type": "string"
+          },
+          "combat_record": {
+            "type": "string"
+          },
+          "chapter": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "chapter",
+          "combat_record",
+          "intensity",
+          "name",
+          "origin",
+          "owner",
+          "range",
+          "weakness"
+        ]
+      }
+    },
+    "magic_energy_sankey": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "category",
+              "name"
+            ]
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "source",
+              "target",
+              "value"
+            ]
+          }
+        },
+        "energy_law": {
+          "type": "string"
+        },
+        "tianting_budget": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "revenue": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "integer"
+                  },
+                  "unit": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "amount",
+                  "note",
+                  "source",
+                  "unit"
+                ]
+              }
+            },
+            "expense": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "integer"
+                  },
+                  "unit": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "amount",
+                  "target",
+                  "unit"
+                ]
+              }
+            },
+            "surplus": {
+              "type": "integer"
+            },
+            "surplus_unit": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "expense",
+            "note",
+            "revenue",
+            "surplus",
+            "surplus_unit",
+            "title"
+          ]
+        },
+        "top_consumers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "consumer": {
+                "type": "string"
+              },
+              "consumption_per_act": {
+                "type": "integer"
+              },
+              "act": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "act",
+              "consumer",
+              "consumption_per_act",
+              "note"
+            ]
+          }
+        }
+      },
+      "required": [
+        "energy_law",
+        "links",
+        "nodes",
+        "tianting_budget",
+        "top_consumers"
+      ]
+    },
+    "magic_arrays": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "chapter": {
+            "type": "integer"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "structure": {
+            "type": "string"
+          },
+          "principle": {
+            "type": "string"
+          },
+          "weakness": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          },
+          "feature": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapter",
+          "feature",
+          "name",
+          "owner",
+          "principle",
+          "result",
+          "structure",
+          "type",
+          "weakness"
+        ]
+      }
+    },
+    "magic_treasures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "power_source": {
+            "type": "string"
+          },
+          "principle": {
+            "type": "string"
+          },
+          "user_driven": {
+            "type": "boolean"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "rank": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "evidence",
+          "name",
+          "owner",
+          "power_source",
+          "principle",
+          "rank",
+          "user_driven"
+        ]
+      }
+    }
+  },
+  "required": [
+    "magic_arrays",
+    "magic_energy_sankey",
+    "magic_fire",
+    "magic_system",
+    "magic_treasures"
+  ]
+}

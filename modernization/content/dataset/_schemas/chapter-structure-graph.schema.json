@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "chapter-structure-graph",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "w_id": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "title",
+        "version",
+        "w_id"
+      ]
+    },
+    "kpi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "desc",
+          "label",
+          "value"
+        ]
+      }
+    },
+    "cluster": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              },
+              "range": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "range",
+              "value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "children",
+        "name"
+      ]
+    },
+    "heatmap": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      }
+    },
+    "wordCount": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "chapter": {
+            "type": "integer"
+          },
+          "words": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "chapter",
+          "words"
+        ]
+      }
+    }
+  },
+  "required": [
+    "cluster",
+    "heatmap",
+    "kpi",
+    "meta",
+    "wordCount"
+  ]
+}

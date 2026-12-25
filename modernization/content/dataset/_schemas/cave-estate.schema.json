@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cave-estate",
+  "type": "object",
+  "properties": {
+    "caves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "furnishings": {
+            "type": "string"
+          },
+          "treasures": {
+            "type": "string"
+          },
+          "luxury": {
+            "type": "integer"
+          },
+          "owner_rank": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "feature": {
+            "type": "string"
+          },
+          "territory": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "subordinates_status": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "chapter": {
+            "type": "integer"
+          },
+          "environment": {
+            "type": "string"
+          },
+          "subordinates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "minions_count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "chapter",
+          "environment",
+          "feature",
+          "furnishings",
+          "location",
+          "luxury",
+          "minions_count",
+          "name",
+          "owner",
+          "owner_rank",
+          "region",
+          "subordinates",
+          "territory",
+          "treasures"
+        ]
+      }
+    },
+    "by_owner_rank": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rank": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "count",
+          "label",
+          "rank"
+        ]
+      }
+    },
+    "by_region": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string"
+          },
+          "luxury": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "luxury",
+          "name",
+          "region"
+        ]
+      }
+    },
+    "top_luxury": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rank": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "luxury": {
+            "type": "integer"
+          },
+          "chapter": {
+            "type": "integer"
+          },
+          "feature": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapter",
+          "feature",
+          "luxury",
+          "name",
+          "owner",
+          "rank"
+        ]
+      }
+    }
+  },
+  "required": [
+    "by_owner_rank",
+    "by_region",
+    "caves",
+    "top_luxury"
+  ]
+}

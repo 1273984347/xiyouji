@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "glossary",
+  "type": "object",
+  "properties": {
+    "source": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "usage": {
+                  "type": "string"
+                },
+                "variants": {
+                  "type": "array",
+                  "items": {}
+                },
+                "meaning": {
+                  "type": "string"
+                },
+                "canonical": {
+                  "type": "string"
+                },
+                "term": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": []
+            }
+          },
+          "type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "entries",
+          "name",
+          "type"
+        ]
+      }
+    }
+  },
+  "required": [
+    "groups",
+    "note",
+    "source"
+  ]
+}

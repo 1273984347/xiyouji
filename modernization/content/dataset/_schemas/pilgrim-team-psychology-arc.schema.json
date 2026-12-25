@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pilgrim-team-psychology-arc",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "w_id": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "title",
+        "version",
+        "w_id"
+      ]
+    },
+    "kpi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "unit",
+          "value"
+        ]
+      }
+    },
+    "radar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "character": {
+            "type": "string"
+          },
+          "fear": {
+            "type": "integer"
+          },
+          "resolve": {
+            "type": "integer"
+          },
+          "anger": {
+            "type": "integer"
+          },
+          "wisdom": {
+            "type": "integer"
+          },
+          "obedience": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "anger",
+          "character",
+          "fear",
+          "obedience",
+          "resolve",
+          "wisdom"
+        ]
+      }
+    },
+    "psychology_arc": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "chapter": {
+            "type": "integer"
+          },
+          "wukong": {
+            "type": "integer"
+          },
+          "tang": {
+            "type": "integer"
+          },
+          "bajie": {
+            "type": "integer"
+          },
+          "sha": {
+            "type": "integer"
+          },
+          "bai": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "bai",
+          "bajie",
+          "chapter",
+          "sha",
+          "tang",
+          "wukong"
+        ]
+      }
+    },
+    "cohesion_heatmap": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "character": {
+            "type": "string"
+          },
+          "ch7": {
+            "type": "integer"
+          },
+          "ch14": {
+            "type": "integer"
+          },
+          "ch22": {
+            "type": "integer"
+          },
+          "ch27": {
+            "type": "integer"
+          },
+          "ch31": {
+            "type": "integer"
+          },
+          "ch41": {
+            "type": "integer"
+          },
+          "ch58": {
+            "type": "integer"
+          },
+          "ch81": {
+            "type": "integer"
+          },
+          "ch100": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ch100",
+          "ch14",
+          "ch22",
+          "ch27",
+          "ch31",
+          "ch41",
+          "ch58",
+          "ch7",
+          "ch81",
+          "character"
+        ]
+      }
+    },
+    "turning_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "chapter": {
+            "type": "integer"
+          },
+          "event": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapter",
+          "event"
+        ]
+      }
+    },
+    "boxplot": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "character": {
+            "type": "string"
+          },
+          "q1": {
+            "type": "integer"
+          },
+          "median": {
+            "type": "integer"
+          },
+          "q3": {
+            "type": "integer"
+          },
+          "min": {
+            "type": "integer"
+          },
+          "max": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "character",
+          "max",
+          "median",
+          "min",
+          "q1",
+          "q3"
+        ]
+      }
+    }
+  },
+  "required": [
+    "boxplot",
+    "cohesion_heatmap",
+    "kpi",
+    "meta",
+    "psychology_arc",
+    "radar",
+    "turning_points"
+  ]
+}

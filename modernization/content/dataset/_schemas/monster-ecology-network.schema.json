@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "monster-ecology-network",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "w_id": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "theme": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "theme",
+        "title",
+        "version",
+        "w_id"
+      ]
+    },
+    "kpi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "unit",
+          "value"
+        ]
+      }
+    },
+    "network": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "habitat": {
+                "type": "string"
+              },
+              "size": {
+                "type": "integer"
+              },
+              "strategy": {
+                "type": "string"
+              },
+              "ending": {
+                "type": "string"
+              },
+              "desc": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "desc",
+              "ending",
+              "habitat",
+              "id",
+              "name",
+              "size",
+              "strategy"
+            ]
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "source",
+              "target",
+              "type",
+              "value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "links",
+        "nodes"
+      ]
+    },
+    "sankey": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "integer"
+              },
+              "target": {
+                "type": "integer"
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "source",
+              "target",
+              "value"
+            ]
+          }
+        },
+        "link_endpoint_schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "link_endpoint_schema",
+        "links",
+        "nodes"
+      ]
+    },
+    "radar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "monster": {
+            "type": "string"
+          },
+          "habitat": {
+            "type": "integer"
+          },
+          "diet": {
+            "type": "integer"
+          },
+          "sociality": {
+            "type": "integer"
+          },
+          "magic": {
+            "type": "integer"
+          },
+          "ending": {
+            "type": "integer"
+          },
+          "strategy": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "diet",
+          "ending",
+          "habitat",
+          "magic",
+          "monster",
+          "sociality",
+          "strategy"
+        ]
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "chapter": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          },
+          "monster": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "event": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapter",
+          "count",
+          "event",
+          "monster",
+          "type"
+        ]
+      }
+    }
+  },
+  "required": [
+    "kpi",
+    "meta",
+    "network",
+    "radar",
+    "sankey",
+    "timeline"
+  ]
+}

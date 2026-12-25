@@ -1,0 +1,415 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "material-archaeology",
+  "type": "object",
+  "properties": {
+    "artifact_materials": {
+      "type": "object",
+      "properties": {
+        "concept_name": {
+          "type": "string"
+        },
+        "english_name": {
+          "type": "string"
+        },
+        "definition": {
+          "type": "string"
+        },
+        "core_case": {
+          "type": "string"
+        },
+        "artifact_material_reports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "artifact_name": {
+                "type": "string"
+              },
+              "english_name": {
+                "type": "string"
+              },
+              "owner": {
+                "type": "string"
+              },
+              "raw_material_description": {
+                "type": "string"
+              },
+              "material_classification": {
+                "type": "string"
+              },
+              "modern_equivalent": {
+                "type": "string"
+              },
+              "chemical_composition_guess": {
+                "type": "string"
+              },
+              "physical_properties": {
+                "type": "object",
+                "properties": {
+                  "hardness": {
+                    "type": "string"
+                  },
+                  "density": {
+                    "type": "string"
+                  },
+                  "magnetic": {
+                    "type": "string"
+                  },
+                  "conductivity": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "conductivity",
+                  "density",
+                  "hardness",
+                  "magnetic"
+                ]
+              },
+              "crafting_process": {
+                "type": "array",
+                "items": {}
+              },
+              "function_principle": {
+                "type": "string"
+              },
+              "estimated_value": {
+                "type": "string"
+              },
+              "archaeological_parallel": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "archaeological_parallel",
+              "artifact_name",
+              "chemical_composition_guess",
+              "crafting_process",
+              "english_name",
+              "estimated_value",
+              "function_principle",
+              "material_classification",
+              "modern_equivalent",
+              "owner",
+              "physical_properties",
+              "raw_material_description"
+            ]
+          }
+        },
+        "material_classification_stats": {
+          "type": "object",
+          "properties": {
+            "total_artifacts": {
+              "type": "integer"
+            },
+            "metallic_artifacts": {
+              "type": "integer"
+            },
+            "composite_artifacts": {
+              "type": "integer"
+            },
+            "avg_hardness": {
+              "type": "number"
+            },
+            "avg_density": {
+              "type": "integer"
+            },
+            "hardest_artifact": {
+              "type": "string"
+            },
+            "softest_artifact": {
+              "type": "string"
+            },
+            "densest_artifact": {
+              "type": "string"
+            },
+            "lightest_artifact": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "avg_density",
+            "avg_hardness",
+            "composite_artifacts",
+            "densest_artifact",
+            "hardest_artifact",
+            "lightest_artifact",
+            "metallic_artifacts",
+            "softest_artifact",
+            "total_artifacts"
+          ]
+        },
+        "material_insights": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "artifact_material_reports",
+        "concept_name",
+        "core_case",
+        "definition",
+        "english_name",
+        "material_classification_stats",
+        "material_insights"
+      ]
+    },
+    "costume_archaeology": {
+      "type": "object",
+      "properties": {
+        "concept_name": {
+          "type": "string"
+        },
+        "english_name": {
+          "type": "string"
+        },
+        "definition": {
+          "type": "string"
+        },
+        "core_case": {
+          "type": "string"
+        },
+        "character_costumes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "character": {
+                "type": "string"
+              },
+              "costume_evolution": {
+                "type": "array",
+                "items": {}
+              },
+              "evolution_pattern": {
+                "type": "string"
+              },
+              "social_meaning": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "character",
+              "costume_evolution",
+              "evolution_pattern",
+              "social_meaning"
+            ]
+          }
+        },
+        "costume_insights": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ming_dynasty_parallel": {
+          "type": "object",
+          "properties": {
+            "imperial_robess": {
+              "type": "string"
+            },
+            "monk_robes": {
+              "type": "string"
+            },
+            "military_uniforms": {
+              "type": "string"
+            },
+            "commoner_clothing": {
+              "type": "string"
+            },
+            "official_uniforms": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "commoner_clothing",
+            "imperial_robess",
+            "military_uniforms",
+            "monk_robes",
+            "official_uniforms"
+          ]
+        }
+      },
+      "required": [
+        "character_costumes",
+        "concept_name",
+        "core_case",
+        "costume_insights",
+        "definition",
+        "english_name",
+        "ming_dynasty_parallel"
+      ]
+    },
+    "cave_architecture": {
+      "type": "object",
+      "properties": {
+        "concept_name": {
+          "type": "string"
+        },
+        "english_name": {
+          "type": "string"
+        },
+        "definition": {
+          "type": "string"
+        },
+        "core_case": {
+          "type": "string"
+        },
+        "architectural_types": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type_name": {
+                "type": "string"
+              },
+              "english_name": {
+                "type": "string"
+              },
+              "features": {
+                "type": "array",
+                "items": {}
+              },
+              "representative_caves": {
+                "type": "array",
+                "items": {}
+              },
+              "archaeological_parallel": {
+                "type": "string"
+              },
+              "architectural_significance": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "archaeological_parallel",
+              "architectural_significance",
+              "english_name",
+              "features",
+              "representative_caves",
+              "type_name"
+            ]
+          }
+        },
+        "architecture_insights": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "architectural_classification_stats": {
+          "type": "object",
+          "properties": {
+            "total_caves": {
+              "type": "integer"
+            },
+            "type_distribution": {
+              "type": "object",
+              "properties": {
+                "天然溶洞型": {
+                  "type": "integer"
+                },
+                "崖墓型": {
+                  "type": "integer"
+                },
+                "水景别墅型": {
+                  "type": "integer"
+                },
+                "地下迷宫型": {
+                  "type": "integer"
+                },
+                "山中宫殿型": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "地下迷宫型",
+                "天然溶洞型",
+                "山中宫殿型",
+                "崖墓型",
+                "水景别墅型"
+              ]
+            },
+            "avg_luxury": {
+              "type": "number"
+            },
+            "most_luxurious": {
+              "type": "string"
+            },
+            "least_luxurious": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "avg_luxury",
+            "least_luxurious",
+            "most_luxurious",
+            "total_caves",
+            "type_distribution"
+          ]
+        }
+      },
+      "required": [
+        "architectural_classification_stats",
+        "architectural_types",
+        "architecture_insights",
+        "concept_name",
+        "core_case",
+        "definition",
+        "english_name"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "artifact_reports": {
+          "type": "integer"
+        },
+        "metallic_artifacts": {
+          "type": "integer"
+        },
+        "composite_artifacts": {
+          "type": "integer"
+        },
+        "avg_hardness": {
+          "type": "number"
+        },
+        "character_costumes": {
+          "type": "integer"
+        },
+        "total_costume_stages": {
+          "type": "integer"
+        },
+        "architectural_types": {
+          "type": "integer"
+        },
+        "total_caves_classified": {
+          "type": "integer"
+        },
+        "avg_luxury": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "architectural_types",
+        "artifact_reports",
+        "avg_hardness",
+        "avg_luxury",
+        "character_costumes",
+        "composite_artifacts",
+        "metallic_artifacts",
+        "total_caves_classified",
+        "total_costume_stages"
+      ]
+    }
+  },
+  "required": [
+    "artifact_materials",
+    "cave_architecture",
+    "costume_archaeology",
+    "summary"
+  ]
+}

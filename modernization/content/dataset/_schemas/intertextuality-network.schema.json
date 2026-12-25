@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "intertextuality-network",
+  "type": "object",
+  "properties": {
+    "intertextuality": {
+      "type": "object",
+      "properties": {
+        "texts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "类型": {
+                "type": "string"
+              },
+              "年代": {
+                "type": "string"
+              },
+              "年份": {
+                "type": "integer"
+              },
+              "互文强度": {
+                "type": "integer"
+              },
+              "color": {
+                "type": "string"
+              },
+              "简介": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "id",
+              "name",
+              "互文强度",
+              "年代",
+              "年份",
+              "简介",
+              "类型"
+            ]
+          }
+        },
+        "theorists": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "英文名": {
+                "type": "string"
+              },
+              "国籍": {
+                "type": "string"
+              },
+              "理论": {
+                "type": "string"
+              },
+              "代表作": {
+                "type": "string"
+              },
+              "活跃年代": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              },
+              "学派": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "id",
+              "name",
+              "代表作",
+              "国籍",
+              "学派",
+              "活跃年代",
+              "理论",
+              "英文名"
+            ]
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "年代": {
+                "type": "string"
+              },
+              "subtype": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "id",
+              "name",
+              "type"
+            ]
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "强度": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "source",
+              "target",
+              "type",
+              "强度"
+            ]
+          }
+        },
+        "matrix": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "文本": {
+                "type": "string"
+              },
+              "引用": {
+                "type": "integer"
+              },
+              "暗用": {
+                "type": "integer"
+              },
+              "评论": {
+                "type": "integer"
+              },
+              "改造": {
+                "type": "integer"
+              },
+              "翻译": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "引用",
+              "改造",
+              "文本",
+              "暗用",
+              "翻译",
+              "评论"
+            ]
+          }
+        },
+        "radar": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "文本": {
+                "type": "string"
+              },
+              "结构借用": {
+                "type": "integer"
+              },
+              "主题继承": {
+                "type": "integer"
+              },
+              "人物转化": {
+                "type": "integer"
+              },
+              "情节改写": {
+                "type": "integer"
+              },
+              "语言引用": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "主题继承",
+              "人物转化",
+              "情节改写",
+              "文本",
+              "结构借用",
+              "语言引用"
+            ]
+          }
+        },
+        "timeline": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "文本": {
+                "type": "string"
+              },
+              "年代": {
+                "type": "string"
+              },
+              "年份": {
+                "type": "integer"
+              },
+              "互文类型": {
+                "type": "string"
+              },
+              "类型": {
+                "type": "string"
+              },
+              "互文强度": {
+                "type": "integer"
+              },
+              "color": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "互文强度",
+              "互文类型",
+              "年代",
+              "年份",
+              "文本",
+              "类型"
+            ]
+          }
+        },
+        "sankey": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "source",
+              "target",
+              "value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "links",
+        "matrix",
+        "nodes",
+        "radar",
+        "sankey",
+        "texts",
+        "theorists",
+        "timeline"
+      ]
+    }
+  },
+  "required": [
+    "intertextuality"
+  ]
+}

@@ -1,0 +1,51 @@
+# xiyouji 现代化不变量检查（GitHub Actions workflow 草案）
+#
+# 用法：把本文件放到仓库 .github/workflows/modernization-invariants.yml，
+# 并确保以下文件已在仓库中（随 PR #190 的 modernization/ 一起或单独追加）：
+#   modernization/tools/check_invariants.py
+#   modernization/stats/invariants.json        （或 modernization/invariants.json）
+#   modernization/content/**、modernization/stats/*.json（已有）
+# 注：Muse 的 GitHub App 无 Workflows 写权限，本文件需作者手动添加，
+#     或在日后有权限时推送。检查器仅用 Python 标准库，无需 pip install。
+name: modernization-invariants
+
+on:
+  pull_request:
+    paths:
+      - "modernization/**"
+      - ".github/workflows/modernization-invariants.yml"
+  push:
+    branches: [main]
+    paths:
+      - "modernization/**"
+      - ".github/workflows/modernization-invariants.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  invariants:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: "3.12"
+
+      - name: Check invariants
+        run: |
+          set -o pipefail
+          python3 modernization/tools/check_invariants.py \
+            --root . --json | tee invariants-result.json
+          echo "----- human readable -----"
+          python3 modernization/tools/check_invariants.py --root .
+
+      - name: Upload result
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: invariants-result
+          path: invariants-result.json
+          if-no-files-found: ignore

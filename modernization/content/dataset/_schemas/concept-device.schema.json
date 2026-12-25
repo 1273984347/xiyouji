@@ -1,0 +1,385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "concept-device",
+  "type": "object",
+  "properties": {
+    "nav": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "num": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "desc",
+          "en",
+          "name",
+          "num",
+          "target"
+        ]
+      }
+    },
+    "prism": {
+      "type": "object",
+      "properties": {
+        "spectrum": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "viewer": {
+                "type": "string"
+              },
+              "school": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              },
+              "core": {
+                "type": "string"
+              },
+              "havoc": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "core",
+              "havoc",
+              "school",
+              "viewer"
+            ]
+          }
+        }
+      },
+      "required": [
+        "spectrum"
+      ]
+    },
+    "radio": {
+      "type": "object",
+      "properties": {
+        "eras": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "era": {
+                "type": "string"
+              },
+              "year": {
+                "type": "string"
+              },
+              "speaker": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "caption",
+              "era",
+              "quote",
+              "speaker",
+              "year"
+            ]
+          }
+        }
+      },
+      "required": [
+        "eras"
+      ]
+    },
+    "mobius": {
+      "type": "object",
+      "properties": {
+        "front": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "era": {
+                "type": "string"
+              },
+              "side": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              },
+              "thesis": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "era",
+              "name",
+              "side",
+              "thesis"
+            ]
+          }
+        },
+        "back": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "era": {
+                "type": "string"
+              },
+              "side": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              },
+              "thesis": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "era",
+              "name",
+              "side",
+              "thesis"
+            ]
+          }
+        }
+      },
+      "required": [
+        "back",
+        "front"
+      ]
+    },
+    "cipher": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "cards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "front": {
+                "type": "string"
+              },
+              "back": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "back",
+              "front"
+            ]
+          }
+        }
+      },
+      "required": [
+        "cards",
+        "source"
+      ]
+    },
+    "danmaku": {
+      "type": "object",
+      "properties": {
+        "source_text": {
+          "type": "string"
+        },
+        "source_meta": {
+          "type": "string"
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "delay": {
+                "type": "number"
+              },
+              "color": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "duration": {
+                "type": "integer"
+              },
+              "top": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "color",
+              "delay",
+              "duration",
+              "text",
+              "top"
+            ]
+          }
+        }
+      },
+      "required": [
+        "bullets",
+        "source_meta",
+        "source_text"
+      ]
+    },
+    "detective": {
+      "type": "object",
+      "properties": {
+        "investigator": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "year": {
+              "type": "string"
+            },
+            "work": {
+              "type": "string"
+            },
+            "conclusion": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "conclusion",
+            "name",
+            "work",
+            "year"
+          ]
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "identity": {
+                "type": "string"
+              },
+              "verdict": {
+                "type": "string"
+              },
+              "era": {
+                "type": "string"
+              },
+              "rot": {
+                "type": "number"
+              },
+              "against": {
+                "type": "array",
+                "items": {}
+              },
+              "for_": {
+                "type": "array",
+                "items": {}
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "against",
+              "era",
+              "for_",
+              "identity",
+              "name",
+              "rot",
+              "verdict"
+            ]
+          }
+        }
+      },
+      "required": [
+        "candidates",
+        "investigator"
+      ]
+    },
+    "commentators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "era": {
+            "type": "string"
+          },
+          "school": {
+            "type": "string"
+          },
+          "thesis": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "era",
+          "name",
+          "school",
+          "thesis"
+        ]
+      }
+    },
+    "insights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "device",
+          "text"
+        ]
+      }
+    }
+  },
+  "required": [
+    "cipher",
+    "commentators",
+    "danmaku",
+    "detective",
+    "insights",
+    "mobius",
+    "nav",
+    "prism",
+    "radio"
+  ]
+}

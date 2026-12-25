@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "six-senses-narratology-network",
+  "type": "object",
+  "properties": {
+    "sixSenses": {
+      "type": "object",
+      "properties": {
+        "senses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "sense": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              },
+              "专题": {
+                "type": "string"
+              },
+              "理论家数": {
+                "type": "integer"
+              },
+              "术语数": {
+                "type": "integer"
+              },
+              "案例数": {
+                "type": "integer"
+              },
+              "引用度": {
+                "type": "integer"
+              },
+              "理论年代": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "id",
+              "name",
+              "sense",
+              "专题",
+              "引用度",
+              "术语数",
+              "案例数",
+              "理论家数",
+              "理论年代"
+            ]
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "案例数": {
+                "type": "integer"
+              },
+              "color": {
+                "type": "string"
+              },
+              "sense": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "parent": {
+                "type": "string"
+              },
+              "术语数": {
+                "type": "integer"
+              },
+              "专题": {
+                "type": "string"
+              },
+              "理论家数": {
+                "type": "integer"
+              },
+              "type": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ]
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "target"
+            ]
+          }
+        },
+        "radar": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sense": {
+                "type": "string"
+              },
+              "术语数": {
+                "type": "integer"
+              },
+              "案例数": {
+                "type": "integer"
+              },
+              "理论家数": {
+                "type": "integer"
+              },
+              "引用度": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "sense",
+              "引用度",
+              "术语数",
+              "案例数",
+              "理论家数"
+            ]
+          }
+        },
+        "sankey": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "source",
+              "target",
+              "value"
+            ]
+          }
+        },
+        "timeline": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "专题": {
+                "type": "string"
+              },
+              "感官": {
+                "type": "string"
+              },
+              "理论家": {
+                "type": "string"
+              },
+              "创建": {
+                "type": "string"
+              },
+              "理论年代": {
+                "type": "string"
+              },
+              "年代起点": {
+                "type": "integer"
+              },
+              "年代终点": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "专题",
+              "创建",
+              "年代终点",
+              "年代起点",
+              "感官",
+              "理论家",
+              "理论年代"
+            ]
+          }
+        }
+      },
+      "required": [
+        "links",
+        "nodes",
+        "radar",
+        "sankey",
+        "senses",
+        "timeline"
+      ]
+    }
+  },
+  "required": [
+    "sixSenses"
+  ]
+}

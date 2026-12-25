@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ming-political-thought-comparison",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "w_id": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "source_doc": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "source_doc",
+        "title",
+        "version",
+        "w_id"
+      ]
+    },
+    "kpi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "unit",
+          "value"
+        ]
+      }
+    },
+    "radar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string"
+          },
+          "axis": {
+            "type": "string"
+          },
+          "value_ming": {
+            "type": "integer"
+          },
+          "value_xy": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "axis",
+          "group",
+          "value_ming",
+          "value_xy"
+        ]
+      }
+    },
+    "heatmap": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string"
+          },
+          "dimension": {
+            "type": "string"
+          },
+          "score": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "dimension",
+          "group",
+          "score"
+        ]
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer"
+          },
+          "event": {
+            "type": "string"
+          },
+          "figure": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "event",
+          "figure",
+          "year"
+        ]
+      }
+    },
+    "sankey": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "integer"
+              },
+              "target": {
+                "type": "integer"
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "source",
+              "target",
+              "value"
+            ]
+          }
+        },
+        "link_endpoint_schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "link_endpoint_schema",
+        "links",
+        "nodes"
+      ]
+    },
+    "polar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string"
+          },
+          "axis": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "axis",
+          "group",
+          "value"
+        ]
+      }
+    },
+    "_schema": {
+      "type": "object",
+      "properties": {
+        "weight_scale": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "weight_scale"
+      ]
+    }
+  },
+  "required": [
+    "_schema",
+    "heatmap",
+    "kpi",
+    "meta",
+    "polar",
+    "radar",
+    "sankey",
+    "timeline"
+  ]
+}

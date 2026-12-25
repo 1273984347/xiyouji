@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "edge-wukong-tangseng",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "coding_version": {
+          "type": "string"
+        },
+        "provenance_batch": {
+          "type": "string"
+        },
+        "coder": {
+          "type": "string"
+        },
+        "updated": {
+          "type": "string"
+        },
+        "text_source": {
+          "type": "string"
+        },
+        "coding_doc": {
+          "type": "string"
+        },
+        "quote_probe": {
+          "type": "string"
+        },
+        "evidence_policy": {
+          "type": "string"
+        },
+        "weight_method": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "coder",
+        "coding_doc",
+        "coding_version",
+        "evidence_policy",
+        "note",
+        "provenance_batch",
+        "quote_probe",
+        "text_source",
+        "title",
+        "updated",
+        "version",
+        "weight_method"
+      ]
+    },
+    "edge": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "integer"
+        },
+        "target": {
+          "type": "integer"
+        },
+        "source_name": {
+          "type": "string"
+        },
+        "target_name": {
+          "type": "string"
+        },
+        "relation": {
+          "type": "string"
+        },
+        "rule": {
+          "type": "string"
+        },
+        "weight": {
+          "type": "number"
+        },
+        "weight_basis": {
+          "type": "string"
+        },
+        "weight_basis_label": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "disputed": {
+          "type": "boolean"
+        },
+        "chapters": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "source_note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "chapters",
+        "disputed",
+        "evidence",
+        "relation",
+        "rule",
+        "source",
+        "source_name",
+        "source_note",
+        "target",
+        "target_name",
+        "weight",
+        "weight_basis",
+        "weight_basis_label"
+      ]
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event_weight": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "chapters": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "title": {
+            "type": "string"
+          },
+          "disputed": {
+            "type": "boolean"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "chapter_end": {
+            "type": "integer"
+          },
+          "weight_basis": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "chapter_start": {
+            "type": "integer"
+          },
+          "quotes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "speaker": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "chapter": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "chapter",
+                "note",
+                "speaker",
+                "text"
+              ]
+            }
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "quote_note": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "quote_status": {
+            "type": "string"
+          },
+          "disputed_note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapter_end",
+          "chapter_start",
+          "chapters",
+          "disputed",
+          "disputed_note",
+          "event_weight",
+          "evidence",
+          "id",
+          "quote_status",
+          "quotes",
+          "rationale",
+          "rule",
+          "summary",
+          "title",
+          "type",
+          "weight_basis"
+        ]
+      }
+    },
+    "aggregate": {
+      "type": "object",
+      "properties": {
+        "formula": {
+          "type": "string"
+        },
+        "edge_weight": {
+          "type": "number"
+        },
+        "event_weight_max": {
+          "type": "number"
+        },
+        "event_weight_mean": {
+          "type": "number"
+        },
+        "event_count": {
+          "type": "integer"
+        },
+        "event_weight_sum": {
+          "type": "number"
+        },
+        "sensitivity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "method": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "method",
+              "note",
+              "value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "edge_weight",
+        "event_count",
+        "event_weight_max",
+        "event_weight_mean",
+        "event_weight_sum",
+        "formula",
+        "sensitivity"
+      ]
+    },
+    "disputed_points": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quote_policy": {
+      "type": "string"
+    },
+    "_schema": {
+      "type": "object",
+      "properties": {
+        "weight_scale": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "weight_scale"
+      ]
+    }
+  },
+  "required": [
+    "_schema",
+    "aggregate",
+    "disputed_points",
+    "edge",
+    "events",
+    "meta",
+    "quote_policy"
+  ]
+}

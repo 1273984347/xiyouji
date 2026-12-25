@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "character-relationship-3d",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "w_id": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "coding_version": {
+          "type": "string"
+        },
+        "provenance_batch": {
+          "type": "string"
+        },
+        "coder": {
+          "type": "string"
+        },
+        "updated": {
+          "type": "string"
+        },
+        "text_source": {
+          "type": "string"
+        },
+        "coding_doc": {
+          "type": "string"
+        },
+        "evidence_policy": {
+          "type": "string"
+        },
+        "weight_method": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "coder",
+        "coding_doc",
+        "coding_version",
+        "direction",
+        "evidence_policy",
+        "note",
+        "provenance_batch",
+        "text_source",
+        "title",
+        "updated",
+        "version",
+        "w_id",
+        "weight_method"
+      ]
+    },
+    "kpi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "desc",
+          "label",
+          "value"
+        ]
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "group": {
+            "type": "integer"
+          },
+          "importance": {
+            "type": "integer"
+          },
+          "desc": {
+            "type": "string"
+          },
+          "faction": {
+            "type": "string"
+          },
+          "chapter_range": {
+            "type": "string"
+          },
+          "source_chapters": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "note": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapter_range",
+          "desc",
+          "evidence",
+          "faction",
+          "group",
+          "id",
+          "importance",
+          "name",
+          "note",
+          "source_chapters"
+        ]
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "integer"
+          },
+          "target": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "chapters": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "summary": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number"
+          },
+          "weight_basis": {
+            "type": "string"
+          },
+          "disputed": {
+            "type": "boolean"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "source_note": {
+            "type": "string"
+          },
+          "weight_basis_label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapters",
+          "disputed",
+          "evidence",
+          "rationale",
+          "relation",
+          "rule",
+          "source",
+          "source_note",
+          "summary",
+          "target",
+          "type",
+          "weight",
+          "weight_basis",
+          "weight_basis_label"
+        ]
+      }
+    },
+    "_schema": {
+      "type": "object",
+      "properties": {
+        "weight_scale": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "weight_scale"
+      ]
+    }
+  },
+  "required": [
+    "_schema",
+    "kpi",
+    "links",
+    "meta",
+    "nodes"
+  ]
+}

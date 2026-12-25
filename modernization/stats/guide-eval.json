@@ -1,0 +1,943 @@
+{
+  "summary": {
+    "questions": 36,
+    "answerable_questions": 32,
+    "recall_at_5": 1.0,
+    "hit_at_1_rate": 0.812,
+    "refusal_questions": 4,
+    "refusal_accuracy": 1.0,
+    "failures": []
+  },
+  "results": [
+    {
+      "question": "孙悟空为什么被赶走",
+      "category": "情节",
+      "expected_doc_ids": [
+        "chapter-027"
+      ],
+      "expected_chapters": [
+        27
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "chapter-027",
+        "chapter-028",
+        "character-063",
+        "chapter-058",
+        "topic-011"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 1.0,
+      "top_score": 126.41,
+      "pass": true
+    },
+    {
+      "question": "白骨精为什么要吃唐僧肉",
+      "category": "情节",
+      "expected_doc_ids": [
+        "chapter-027",
+        "character-122"
+      ],
+      "expected_chapters": [
+        27
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "character-122",
+        "chapter-027",
+        "chapter-024",
+        "topic-011",
+        "chapter-028"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 0.639,
+      "top_score": 578.58,
+      "pass": true
+    },
+    {
+      "question": "罗刹女为什么不借芭蕉扇",
+      "category": "别名/情节",
+      "expected_doc_ids": [
+        "character-192",
+        "character-191"
+      ],
+      "expected_chapters": [
+        59,
+        60,
+        61
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "chapter-061",
+        "chapter-060",
+        "chapter-059",
+        "source-061",
+        "character-192"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 1.0,
+      "top_score": 554.94,
+      "pass": true
+    },
+    {
+      "question": "悟空被压在五行山下多少年",
+      "category": "细节",
+      "expected_doc_ids": [
+        "chapter-007",
+        "chapter-014"
+      ],
+      "expected_chapters": [
+        7,
+        14
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "chapter-007",
+        "topic-006",
+        "character-081",
+        "topic-087",
+        "topic-001"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "medium",
+      "coverage": 0.402,
+      "top_score": 341.69,
+      "pass": true
+    },
+    {
+      "question": "真假美猴王最后谁被打死",
+      "category": "情节",
+      "expected_doc_ids": [
+        "topic-113",
+        "topic-114",
+        "character-016"
+      ],
+      "expected_chapters": [
+        58
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "topic-114",
+        "character-061",
+        "topic-113",
+        "character-016",
+        "topic-032"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 0.807,
+      "top_score": 440.47,
+      "pass": true
+    },
+    {
+      "question": "六耳猕猴和孙悟空是什么关系",
+      "category": "人物",
+      "expected_doc_ids": [
+        "character-016",
+        "topic-113"
+      ],
+      "expected_chapters": [
+        58
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "character-016",
+        "character-017",
+        "character-061",
+        "topic-114",
+        "character-063"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "medium",
+      "coverage": 0.474,
+      "top_score": 645.53,
+      "pass": true
+    },
+    {
+      "question": "火焰山在第几回",
+      "category": "地点/回目",
+      "expected_doc_ids": [
+        "chapter-059"
+      ],
+      "expected_chapters": [
+        59
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "chapter-059",
+        "chapter-061",
+        "chapter-060",
+        "deep-reading-050",
+        "topic-108"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "medium",
+      "coverage": 0.208,
+      "top_score": 237.6,
+      "pass": true
+    },
+    {
+      "question": "火焰山的火是怎么来的",
+      "category": "地点/考据",
+      "expected_doc_ids": [
+        "chapter-059",
+        "character-092"
+      ],
+      "expected_chapters": [
+        59,
+        60,
+        61
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "chapter-059",
+        "chapter-061",
+        "chapter-060",
+        "deep-reading-050",
+        "deep-reading-057"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "medium",
+      "coverage": 0.309,
+      "top_score": 275.2,
+      "pass": true
+    },
+    {
+      "question": "女儿国国王为什么想嫁唐僧",
+      "category": "人物/情节",
+      "expected_doc_ids": [
+        "character-051",
+        "character-050"
+      ],
+      "expected_chapters": [
+        54,
+        55
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "character-051",
+        "character-052",
+        "deep-reading-054",
+        "chapter-055",
+        "chapter-053"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 1.0,
+      "top_score": 921.21,
+      "pass": true
+    },
+    {
+      "question": "红孩儿的父母是谁",
+      "category": "人物关系",
+      "expected_doc_ids": [
+        "character-138",
+        "character-100",
+        "character-192"
+      ],
+      "expected_chapters": [
+        40,
+        41,
+        42
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "character-138",
+        "character-140",
+        "deep-reading-038",
+        "topic-078",
+        "topic-060"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 1.0,
+      "top_score": 1012.41,
+      "pass": true
+    },
+    {
+      "question": "牛魔王和铁扇公主是什么关系",
+      "category": "人物关系",
+      "expected_doc_ids": [
+        "character-100",
+        "character-192"
+      ],
+      "expected_chapters": [
+        59,
+        60,
+        61
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "character-192",
+        "character-100",
+        "chapter-060",
+        "character-193",
+        "character-101"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "medium",
+      "coverage": 0.474,
+      "top_score": 789.7,
+      "pass": true
+    },
+    {
+      "question": "金角银角的法宝有哪些",
+      "category": "细节",
+      "expected_doc_ids": [
+        "character-187",
+        "character-195",
+        "character-188"
+      ],
+      "expected_chapters": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "character-190",
+        "character-187",
+        "character-188",
+        "character-195",
+        "chapter-034"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 1.0,
+      "top_score": 478.27,
+      "pass": true
+    },
+    {
+      "question": "奎木狼为什么下凡",
+      "category": "人物",
+      "expected_doc_ids": [
+        "character-048"
+      ],
+      "expected_chapters": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "character-209",
+        "chapter-028",
+        "character-049",
+        "chapter-031",
+        "character-102"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 1.0,
+      "top_score": 184.11,
+      "pass": true
+    },
+    {
+      "question": "黄袍怪和百花羞是什么关系",
+      "category": "别名/人物",
+      "expected_doc_ids": [
+        "character-209",
+        "character-048"
+      ],
+      "expected_chapters": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "character-209",
+        "character-134",
+        "deep-reading-010",
+        "character-208",
+        "chapter-030"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "medium",
+      "coverage": 0.474,
+      "top_score": 1091.11,
+      "pass": true
+    },
+    {
+      "question": "五庄观人参果为什么珍贵",
+      "category": "细节",
+      "expected_doc_ids": [
+        "topic-008"
+      ],
+      "expected_chapters": [
+        24,
+        25,
+        26
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "chapter-024",
+        "chapter-026",
+        "chapter-025",
+        "source-026",
+        "poetry-004"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 0.614,
+      "top_score": 254.18,
+      "pass": true
+    },
+    {
+      "question": "孙悟空大闹天宫的结果是什么",
+      "category": "情节",
+      "expected_doc_ids": [
+        "topic-076",
+        "chapter-007"
+      ],
+      "expected_chapters": [
+        5,
+        6,
+        7
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "chapter-007",
+        "chapter-005",
+        "character-063",
+        "topic-075",
+        "character-081"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 0.69,
+      "top_score": 216.41,
+      "pass": true
+    },
+    {
+      "question": "唐僧师徒在通天河遇到了什么",
+      "category": "地点/情节",
+      "expected_doc_ids": [],
+      "expected_chapters": [
+        47,
+        48,
+        49
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "chapter-048",
+        "chapter-099",
+        "chapter-049",
+        "chapter-047",
+        "character-095"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "medium",
+      "coverage": 0.253,
+      "top_score": 312.05,
+      "pass": true
+    },
+    {
+      "question": "盘丝洞蜘蛛精为什么抓唐僧",
+      "category": "情节",
+      "expected_doc_ids": [
+        "character-158"
+      ],
+      "expected_chapters": [
+        72,
+        73
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "character-158",
+        "character-160",
+        "chapter-072",
+        "deep-reading-062",
+        "chapter-073"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 0.761,
+      "top_score": 536.78,
+      "pass": true
+    },
+    {
+      "question": "狮驼岭三魔的背景是什么",
+      "category": "人物",
+      "expected_doc_ids": [
+        "character-103"
+      ],
+      "expected_chapters": [
+        74,
+        75,
+        76,
+        77
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "character-103",
+        "character-201",
+        "topic-060",
+        "topic-078",
+        "character-083"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "medium",
+      "coverage": 0.25,
+      "top_score": 586.42,
+      "pass": true
+    },
+    {
+      "question": "小雷音寺的黄眉老佛是谁",
+      "category": "人物",
+      "expected_doc_ids": [
+        "character-207"
+      ],
+      "expected_chapters": [
+        65,
+        66
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "character-207",
+        "chapter-065",
+        "topic-188",
+        "chapter-066",
+        "source-065"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 1.0,
+      "top_score": 794.4,
+      "pass": true
+    },
+    {
+      "question": "观音在取经中起什么作用",
+      "category": "主题",
+      "expected_doc_ids": [
+        "character-168",
+        "character-169"
+      ],
+      "expected_chapters": [],
+      "answerable": true,
+      "ranked_top5": [
+        "character-170",
+        "character-169",
+        "source-049",
+        "chapter-049",
+        "character-095"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "system_answerable": true,
+      "confidence": "medium",
+      "coverage": 0.293,
+      "top_score": 189.4,
+      "pass": true
+    },
+    {
+      "question": "紧箍咒是谁给唐僧的",
+      "category": "细节",
+      "expected_doc_ids": [
+        "topic-122",
+        "topic-121"
+      ],
+      "expected_chapters": [
+        14
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "character-228",
+        "topic-122",
+        "character-119",
+        "character-124",
+        "deep-reading-056"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 1.0,
+      "top_score": 148.83,
+      "pass": true
+    },
+    {
+      "question": "沙僧原来是什么身份",
+      "category": "人物",
+      "expected_doc_ids": [
+        "character-086"
+      ],
+      "expected_chapters": [
+        22
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "character-086",
+        "topic-104",
+        "character-088",
+        "essay-028",
+        "topic-096"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "medium",
+      "coverage": 0.44,
+      "top_score": 218.37,
+      "pass": true
+    },
+    {
+      "question": "猪八戒为什么被贬下凡",
+      "category": "人物",
+      "expected_doc_ids": [
+        "character-105"
+      ],
+      "expected_chapters": [
+        19
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "character-106",
+        "topic-109",
+        "character-104",
+        "chapter-019",
+        "character-105"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 1.0,
+      "top_score": 278.11,
+      "pass": true
+    },
+    {
+      "question": "白龙马为什么变成马",
+      "category": "人物",
+      "expected_doc_ids": [
+        "character-128",
+        "character-217"
+      ],
+      "expected_chapters": [
+        15
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "topic-112",
+        "character-130",
+        "character-128",
+        "topic-059",
+        "topic-021"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 1.0,
+      "top_score": 268.8,
+      "pass": true
+    },
+    {
+      "question": "车迟国三国师的下场如何",
+      "category": "情节",
+      "expected_doc_ids": [
+        "character-174",
+        "character-175"
+      ],
+      "expected_chapters": [
+        44,
+        45,
+        46
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "character-174",
+        "chapter-045",
+        "character-175",
+        "chapter-046",
+        "chapter-044"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "medium",
+      "coverage": 0.0,
+      "top_score": 544.49,
+      "pass": true
+    },
+    {
+      "question": "祭赛国金光寺佛宝被谁偷走",
+      "category": "情节",
+      "expected_doc_ids": [
+        "character-005",
+        "character-001"
+      ],
+      "expected_chapters": [
+        62,
+        63
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "chapter-063",
+        "chapter-062",
+        "deep-reading-051",
+        "source-063",
+        "deep-reading-052"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 0.751,
+      "top_score": 281.05,
+      "pass": true
+    },
+    {
+      "question": "比丘国国王为什么要吃小孩心肝",
+      "category": "情节",
+      "expected_doc_ids": [],
+      "expected_chapters": [
+        78,
+        79
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "chapter-078",
+        "chapter-079",
+        "deep-reading-065",
+        "culture-013",
+        "culture-015"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 0.778,
+      "top_score": 267.82,
+      "pass": true
+    },
+    {
+      "question": "凤仙郡为什么三年不下雨",
+      "category": "情节",
+      "expected_doc_ids": [
+        "chapter-087"
+      ],
+      "expected_chapters": [
+        87
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "chapter-087",
+        "chapter-086",
+        "source-087",
+        "deep-reading-067",
+        "chapter-085"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 1.0,
+      "top_score": 383.54,
+      "pass": true
+    },
+    {
+      "question": "取经一共经历了多少难",
+      "category": "主题",
+      "expected_doc_ids": [
+        "topic-015",
+        "culture-004"
+      ],
+      "expected_chapters": [],
+      "answerable": true,
+      "ranked_top5": [
+        "topic-015",
+        "topic-034",
+        "topic-176",
+        "topic-016",
+        "essay-022"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 0.649,
+      "top_score": 97.13,
+      "pass": true
+    },
+    {
+      "question": "第二十七回原文里唐僧为什么念紧箍咒",
+      "category": "原文/回目",
+      "expected_doc_ids": [
+        "source-027",
+        "chapter-027"
+      ],
+      "expected_chapters": [
+        27
+      ],
+      "answerable": true,
+      "ranked_top5": [
+        "chapter-027",
+        "chapter-057",
+        "source-027",
+        "chapter-026",
+        "chapter-056"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "medium",
+      "coverage": 0.466,
+      "top_score": 267.88,
+      "pass": true
+    },
+    {
+      "question": "玄奘的真实身份是什么",
+      "category": "别名/人物",
+      "expected_doc_ids": [
+        "character-028"
+      ],
+      "expected_chapters": [],
+      "answerable": true,
+      "ranked_top5": [
+        "character-028",
+        "topic-059",
+        "topic-063",
+        "character-029",
+        "character-131"
+      ],
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "system_answerable": true,
+      "confidence": "high",
+      "coverage": 1.0,
+      "top_score": 176.28,
+      "pass": true
+    },
+    {
+      "question": "孙悟空的手机号码是多少",
+      "category": "无答案",
+      "expected_doc_ids": [],
+      "expected_chapters": [],
+      "answerable": false,
+      "ranked_top5": [
+        "character-061",
+        "character-063",
+        "topic-114",
+        "topic-113",
+        "topic-004"
+      ],
+      "hit_at_5": false,
+      "hit_at_1": false,
+      "system_answerable": false,
+      "confidence": "insufficient",
+      "coverage": 0.0,
+      "top_score": 99.45,
+      "pass": true
+    },
+    {
+      "question": "唐僧开的是什么牌子的汽车",
+      "category": "无答案",
+      "expected_doc_ids": [],
+      "expected_chapters": [],
+      "answerable": false,
+      "ranked_top5": [
+        "topic-011",
+        "chapter-055",
+        "character-029",
+        "topic-059",
+        "character-027"
+      ],
+      "hit_at_5": false,
+      "hit_at_1": false,
+      "system_answerable": false,
+      "confidence": "insufficient",
+      "coverage": 0.0,
+      "top_score": 60.57,
+      "pass": true
+    },
+    {
+      "question": "猪八戒的银行账户余额有多少",
+      "category": "无答案",
+      "expected_doc_ids": [],
+      "expected_chapters": [],
+      "answerable": false,
+      "ranked_top5": [
+        "character-105",
+        "topic-109",
+        "character-106",
+        "chapter-019",
+        "topic-059"
+      ],
+      "hit_at_5": false,
+      "hit_at_1": false,
+      "system_answerable": false,
+      "confidence": "insufficient",
+      "coverage": 0.0,
+      "top_score": 133.66,
+      "pass": true
+    },
+    {
+      "question": "西游记里谁发明了互联网",
+      "category": "无答案",
+      "expected_doc_ids": [],
+      "expected_chapters": [],
+      "answerable": false,
+      "ranked_top5": [
+        "topic-128",
+        "topic-120",
+        "topic-051",
+        "topic-119",
+        "topic-052"
+      ],
+      "hit_at_5": false,
+      "hit_at_1": false,
+      "system_answerable": false,
+      "confidence": "insufficient",
+      "coverage": 0.403,
+      "top_score": 48.91,
+      "pass": true
+    }
+  ]
+}

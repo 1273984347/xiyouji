@@ -1,0 +1,431 @@
+{
+  "note": "期望基于内容包实有文档/回目；chapter/source/deep-reading按回目判定见guide_retrieval.run_eval（deep-reading不计回目命中）",
+  "questions": [
+    {
+      "question": "孙悟空为什么被赶走",
+      "category": "情节",
+      "expected_doc_ids": [
+        "chapter-027"
+      ],
+      "expected_chapters": [
+        27
+      ],
+      "answerable": true
+    },
+    {
+      "question": "白骨精为什么要吃唐僧肉",
+      "category": "情节",
+      "expected_doc_ids": [
+        "chapter-027",
+        "character-122"
+      ],
+      "expected_chapters": [
+        27
+      ],
+      "answerable": true
+    },
+    {
+      "question": "罗刹女为什么不借芭蕉扇",
+      "category": "别名/情节",
+      "expected_doc_ids": [
+        "character-192",
+        "character-191"
+      ],
+      "expected_chapters": [
+        59,
+        60,
+        61
+      ],
+      "answerable": true
+    },
+    {
+      "question": "悟空被压在五行山下多少年",
+      "category": "细节",
+      "expected_doc_ids": [
+        "chapter-007",
+        "chapter-014"
+      ],
+      "expected_chapters": [
+        7,
+        14
+      ],
+      "answerable": true
+    },
+    {
+      "question": "真假美猴王最后谁被打死",
+      "category": "情节",
+      "expected_doc_ids": [
+        "topic-113",
+        "topic-114",
+        "character-016"
+      ],
+      "expected_chapters": [
+        58
+      ],
+      "answerable": true
+    },
+    {
+      "question": "六耳猕猴和孙悟空是什么关系",
+      "category": "人物",
+      "expected_doc_ids": [
+        "character-016",
+        "topic-113"
+      ],
+      "expected_chapters": [
+        58
+      ],
+      "answerable": true
+    },
+    {
+      "question": "火焰山在第几回",
+      "category": "地点/回目",
+      "expected_doc_ids": [
+        "chapter-059"
+      ],
+      "expected_chapters": [
+        59
+      ],
+      "answerable": true
+    },
+    {
+      "question": "火焰山的火是怎么来的",
+      "category": "地点/考据",
+      "expected_doc_ids": [
+        "chapter-059",
+        "character-092"
+      ],
+      "expected_chapters": [
+        59,
+        60,
+        61
+      ],
+      "answerable": true
+    },
+    {
+      "question": "女儿国国王为什么想嫁唐僧",
+      "category": "人物/情节",
+      "expected_doc_ids": [
+        "character-051",
+        "character-050"
+      ],
+      "expected_chapters": [
+        54,
+        55
+      ],
+      "answerable": true
+    },
+    {
+      "question": "红孩儿的父母是谁",
+      "category": "人物关系",
+      "expected_doc_ids": [
+        "character-138",
+        "character-100",
+        "character-192"
+      ],
+      "expected_chapters": [
+        40,
+        41,
+        42
+      ],
+      "answerable": true
+    },
+    {
+      "question": "牛魔王和铁扇公主是什么关系",
+      "category": "人物关系",
+      "expected_doc_ids": [
+        "character-100",
+        "character-192"
+      ],
+      "expected_chapters": [
+        59,
+        60,
+        61
+      ],
+      "answerable": true
+    },
+    {
+      "question": "金角银角的法宝有哪些",
+      "category": "细节",
+      "expected_doc_ids": [
+        "character-187",
+        "character-195",
+        "character-188"
+      ],
+      "expected_chapters": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "answerable": true
+    },
+    {
+      "question": "奎木狼为什么下凡",
+      "category": "人物",
+      "expected_doc_ids": [
+        "character-048"
+      ],
+      "expected_chapters": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "answerable": true
+    },
+    {
+      "question": "黄袍怪和百花羞是什么关系",
+      "category": "别名/人物",
+      "expected_doc_ids": [
+        "character-209",
+        "character-048"
+      ],
+      "expected_chapters": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "answerable": true
+    },
+    {
+      "question": "五庄观人参果为什么珍贵",
+      "category": "细节",
+      "expected_doc_ids": [
+        "topic-008"
+      ],
+      "expected_chapters": [
+        24,
+        25,
+        26
+      ],
+      "answerable": true
+    },
+    {
+      "question": "孙悟空大闹天宫的结果是什么",
+      "category": "情节",
+      "expected_doc_ids": [
+        "topic-076",
+        "chapter-007"
+      ],
+      "expected_chapters": [
+        5,
+        6,
+        7
+      ],
+      "answerable": true
+    },
+    {
+      "question": "唐僧师徒在通天河遇到了什么",
+      "category": "地点/情节",
+      "expected_doc_ids": [],
+      "expected_chapters": [
+        47,
+        48,
+        49
+      ],
+      "answerable": true
+    },
+    {
+      "question": "盘丝洞蜘蛛精为什么抓唐僧",
+      "category": "情节",
+      "expected_doc_ids": [
+        "character-158"
+      ],
+      "expected_chapters": [
+        72,
+        73
+      ],
+      "answerable": true
+    },
+    {
+      "question": "狮驼岭三魔的背景是什么",
+      "category": "人物",
+      "expected_doc_ids": [
+        "character-103"
+      ],
+      "expected_chapters": [
+        74,
+        75,
+        76,
+        77
+      ],
+      "answerable": true
+    },
+    {
+      "question": "小雷音寺的黄眉老佛是谁",
+      "category": "人物",
+      "expected_doc_ids": [
+        "character-207"
+      ],
+      "expected_chapters": [
+        65,
+        66
+      ],
+      "answerable": true
+    },
+    {
+      "question": "观音在取经中起什么作用",
+      "category": "主题",
+      "expected_doc_ids": [
+        "character-168",
+        "character-169"
+      ],
+      "expected_chapters": [],
+      "answerable": true
+    },
+    {
+      "question": "紧箍咒是谁给唐僧的",
+      "category": "细节",
+      "expected_doc_ids": [
+        "topic-122",
+        "topic-121"
+      ],
+      "expected_chapters": [
+        14
+      ],
+      "answerable": true
+    },
+    {
+      "question": "沙僧原来是什么身份",
+      "category": "人物",
+      "expected_doc_ids": [
+        "character-086"
+      ],
+      "expected_chapters": [
+        22
+      ],
+      "answerable": true
+    },
+    {
+      "question": "猪八戒为什么被贬下凡",
+      "category": "人物",
+      "expected_doc_ids": [
+        "character-105"
+      ],
+      "expected_chapters": [
+        19
+      ],
+      "answerable": true
+    },
+    {
+      "question": "白龙马为什么变成马",
+      "category": "人物",
+      "expected_doc_ids": [
+        "character-128",
+        "character-217"
+      ],
+      "expected_chapters": [
+        15
+      ],
+      "answerable": true
+    },
+    {
+      "question": "车迟国三国师的下场如何",
+      "category": "情节",
+      "expected_doc_ids": [
+        "character-174",
+        "character-175"
+      ],
+      "expected_chapters": [
+        44,
+        45,
+        46
+      ],
+      "answerable": true
+    },
+    {
+      "question": "祭赛国金光寺佛宝被谁偷走",
+      "category": "情节",
+      "expected_doc_ids": [
+        "character-005",
+        "character-001"
+      ],
+      "expected_chapters": [
+        62,
+        63
+      ],
+      "answerable": true
+    },
+    {
+      "question": "比丘国国王为什么要吃小孩心肝",
+      "category": "情节",
+      "expected_doc_ids": [],
+      "expected_chapters": [
+        78,
+        79
+      ],
+      "answerable": true
+    },
+    {
+      "question": "凤仙郡为什么三年不下雨",
+      "category": "情节",
+      "expected_doc_ids": [
+        "chapter-087"
+      ],
+      "expected_chapters": [
+        87
+      ],
+      "answerable": true
+    },
+    {
+      "question": "取经一共经历了多少难",
+      "category": "主题",
+      "expected_doc_ids": [
+        "topic-015",
+        "culture-004"
+      ],
+      "expected_chapters": [],
+      "answerable": true
+    },
+    {
+      "question": "第二十七回原文里唐僧为什么念紧箍咒",
+      "category": "原文/回目",
+      "expected_doc_ids": [
+        "source-027",
+        "chapter-027"
+      ],
+      "expected_chapters": [
+        27
+      ],
+      "answerable": true
+    },
+    {
+      "question": "玄奘的真实身份是什么",
+      "category": "别名/人物",
+      "expected_doc_ids": [
+        "character-028"
+      ],
+      "expected_chapters": [],
+      "answerable": true
+    },
+    {
+      "question": "孙悟空的手机号码是多少",
+      "category": "无答案",
+      "expected_doc_ids": [],
+      "expected_chapters": [],
+      "answerable": false
+    },
+    {
+      "question": "唐僧开的是什么牌子的汽车",
+      "category": "无答案",
+      "expected_doc_ids": [],
+      "expected_chapters": [],
+      "answerable": false
+    },
+    {
+      "question": "猪八戒的银行账户余额有多少",
+      "category": "无答案",
+      "expected_doc_ids": [],
+      "expected_chapters": [],
+      "answerable": false
+    },
+    {
+      "question": "西游记里谁发明了互联网",
+      "category": "无答案",
+      "expected_doc_ids": [],
+      "expected_chapters": [],
+      "answerable": false
+    }
+  ]
+}

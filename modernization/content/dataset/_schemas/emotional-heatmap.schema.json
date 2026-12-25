@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "emotional-heatmap",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "scholar_count": {
+          "type": "integer"
+        },
+        "hardship_count": {
+          "type": "integer"
+        },
+        "reaction_count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "hardship_count",
+        "reaction_count",
+        "scholar_count",
+        "title"
+      ]
+    },
+    "scholars": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "era": {
+            "type": "string"
+          },
+          "school": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "motto": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "color",
+          "era",
+          "key",
+          "motto",
+          "name",
+          "school"
+        ]
+      }
+    },
+    "hardships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "idx": {
+            "type": "integer"
+          },
+          "chapter": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapter",
+          "idx",
+          "subtitle",
+          "title"
+        ]
+      }
+    },
+    "reactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scholar": {
+            "type": "string"
+          },
+          "chapter": {
+            "type": "integer"
+          },
+          "hardship": {
+            "type": "string"
+          },
+          "sentiment": {
+            "type": "string"
+          },
+          "intensity": {
+            "type": "integer"
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapter",
+          "hardship",
+          "intensity",
+          "quote",
+          "scholar",
+          "sentiment"
+        ]
+      }
+    }
+  },
+  "required": [
+    "hardships",
+    "meta",
+    "reactions",
+    "scholars"
+  ]
+}

@@ -56,6 +56,7 @@ TOP_DIRS = {
     "dataset": "结构化数据（从站点提取）",
     "docs": "内容与方法论（编号板块 + 00-导读 + agent）",
     "mcp-server": "MCP 服务端",
+    "modernization": "现代化审计与规范化内容包（2026-12-25）",
     "packaging": "打包与分发",
     "scripts": "生成器 / 门禁 / 工具",
     "site": "交付站点（855 页）",

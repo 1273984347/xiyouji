@@ -1,0 +1,3777 @@
+{
+  "name": "xiyouji-entities",
+  "version": 1,
+  "note": "实体聚合层：条目原文/ID/路径不变，实体只做聚合与导航。variant_type: primary/deep_dive/gaiden/academic/comparison/facet/archive/collection；archive 与 collection 不入 AI 检索索引。",
+  "entity_count": 129,
+  "entry_count": 241,
+  "entities": [
+    {
+      "entity_id": "angri-xingguan",
+      "name": "昴日星官",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-078"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-078",
+          "title": "昴日星官",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-079",
+          "title": "昴日星官：天亮的人",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "aoguang",
+      "name": "敖广",
+      "aliases": [
+        "东海龙王"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-074"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-074",
+          "title": "敖广：金箍棒原来是我的",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "bagualu",
+      "name": "八卦炉",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [
+        "character-237"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-237",
+          "title": "八卦炉",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ],
+      "related_entities": [
+        "taishang-laojun"
+      ]
+    },
+    {
+      "entity_id": "baigujing",
+      "name": "白骨精",
+      "aliases": [
+        "白骨夫人"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-122"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-122",
+          "title": "白骨精",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-121",
+          "title": "白骨精：她变三次，每次都是你没有保护好的人",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-123",
+          "title": "白骨精·外传：那具白骨在遇见取经人之前",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-124",
+          "title": "白骨精深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "baihuaxiu",
+      "name": "百花羞",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-134"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-134",
+          "title": "百花羞外传：被解救后，她去了哪里？",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-133",
+          "title": "百花羞：被解救后，她去了哪里？",
+          "variant_type": "archive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": false
+        }
+      ]
+    },
+    {
+      "entity_id": "bailongma",
+      "name": "白龙马",
+      "aliases": [
+        "小白龙",
+        "玉龙三太子"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-128"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-128",
+          "title": "白龙马",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-126",
+          "title": "白龙马：被遗忘的第五人",
+          "variant_type": "collection",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": false,
+          "contains": [
+            {
+              "title": "白龙马：被遗忘的第五人",
+              "entry_id": "character-217",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "通关文牒：被越界、被烧焦、被留白的旅程档案",
+              "entry_id": "character-218",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "西游记里的吃",
+              "entry_id": "character-219",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "“变”的哲学：七十二变的能力边界",
+              "entry_id": "character-023",
+              "relation": "duplicate-of-independent"
+            }
+          ]
+        },
+        {
+          "entry_id": "character-127",
+          "title": "白龙马（B 稿）：被遗忘的第五人",
+          "variant_type": "archive",
+          "genre": "deep_dive",
+          "is_primary": false,
+          "in_search_index": false
+        },
+        {
+          "entry_id": "character-129",
+          "title": "白龙马·外传：龙鳞",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-130",
+          "title": "白龙马深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-217",
+          "title": "白龙马：被遗忘的第五人",
+          "variant_type": "deep_dive",
+          "genre": "deep_dive",
+          "is_primary": false,
+          "in_search_index": true,
+          "derived_from": "character-126"
+        }
+      ]
+    },
+    {
+      "entity_id": "bailongma-titie",
+      "name": "白龙马的马蹄铁",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [
+        "character-224"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-224",
+          "title": "白龙马的马蹄铁",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ],
+      "related_entities": [
+        "bailongma"
+      ]
+    },
+    {
+      "entity_id": "bailujing",
+      "name": "白鹿精",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-125"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-125",
+          "title": "白鹿精：一千一百一十一个心洞",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "baixiangjing",
+      "name": "白象精",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-120"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-120",
+          "title": "白象精",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "baiyan-mojun",
+      "name": "百眼魔君",
+      "aliases": [
+        "多目怪"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-131"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-131",
+          "title": "百眼魔君",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-036",
+          "title": "多目怪：用毒茶留住师妹的人",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "多目怪"
+        },
+        {
+          "entry_id": "character-132",
+          "title": "百眼魔君：千只眼与一根针",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "bajiaoshan",
+      "name": "芭蕉扇",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [
+        "character-148"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-148",
+          "title": "芭蕉扇：那把扇子扇了两次火，一次风",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ],
+      "related_entities": [
+        "tieshan-gongzhu"
+      ]
+    },
+    {
+      "entity_id": "baoxiangguo-guwang",
+      "name": "宝象国国王",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-065"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-065",
+          "title": "宝象国国王：十三年",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "baoxiangguo-wanghou",
+      "name": "宝象国国王后",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-064"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-064",
+          "title": "宝象国国王后：绣鞋",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "bian-zhexue",
+      "name": "变的哲学",
+      "aliases": [
+        "七十二变"
+      ],
+      "entity_type": "topic",
+      "primary_entry": [
+        "character-023"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-023",
+          "title": "“变”的哲学：七十二变的能力边界",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "bianyuan-shenqi",
+      "name": "边缘神祇",
+      "aliases": [],
+      "entity_type": "group",
+      "primary_entry": [
+        "character-177"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-177",
+          "title": "边缘神祇深化专题",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "change",
+      "name": "嫦娥",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-059"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-059",
+          "title": "嫦娥：广寒宫没有兔子",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "chechi-sanguoshi",
+      "name": "车迟国三国师",
+      "aliases": [
+        "虎力大仙",
+        "鹿力大仙",
+        "羊力大仙"
+      ],
+      "entity_type": "group",
+      "primary_entry": [
+        "character-174"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-174",
+          "title": "车迟国三国师：被抛弃的正统",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-175",
+          "title": "车迟国三国师：靠技术吃饭的人，被体制扔下了",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "chenguanbao",
+      "name": "陈关保",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-199"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-199",
+          "title": "陈关保：供桌上的那一夜",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "chi-ziyuan-tixi",
+      "name": "西游记里的吃",
+      "aliases": [],
+      "entity_type": "topic",
+      "primary_entry": [
+        "character-219"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-219",
+          "title": "西游记里的吃：蟠桃、金丹、人参果与唐僧肉的长生资源体系",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-126"
+        }
+      ]
+    },
+    {
+      "entity_id": "ciyao-renwu-wangluo",
+      "name": "次要人物关系网络",
+      "aliases": [],
+      "entity_type": "system",
+      "primary_entry": [
+        "character-083"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-083",
+          "title": "次要人物关系网络深化",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "dapeng-jinchi-diao",
+      "name": "大鹏金翅雕",
+      "aliases": [
+        "金翅大鹏"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-037"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-037",
+          "title": "大鹏金翅雕",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-038",
+          "title": "大鹏金翅雕·外传：在如来的光头上盘旋",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "difu-tixi",
+      "name": "地府体系",
+      "aliases": [],
+      "entity_type": "system",
+      "primary_entry": [
+        "character-035"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-035",
+          "title": "地府体系深化专题",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "dujiaosi-dawang",
+      "name": "独角兕大王",
+      "aliases": [
+        "青牛精"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-102"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-102",
+          "title": "独角兕大王",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-200",
+          "title": "青牛精：金刚琢套住的，到底是谁？",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "青牛精"
+        }
+      ]
+    },
+    {
+      "entity_id": "erlangshen",
+      "name": "二郎神",
+      "aliases": [
+        "杨戬",
+        "二郎真君"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-010"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-010",
+          "title": "二郎神",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-009",
+          "title": "二郎神：听调不听宣的孤独者",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-011",
+          "title": "二郎神：听调不听宣的人",
+          "variant_type": "archive",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": false
+        },
+        {
+          "entry_id": "character-012",
+          "title": "二郎神深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "ershiba-xiu",
+      "name": "二十八宿",
+      "aliases": [],
+      "entity_type": "group",
+      "primary_entry": [
+        "character-008"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-008",
+          "title": "二十八宿·外传：星图上的盲点",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "gaocuilan",
+      "name": "高翠兰",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-205"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-205",
+          "title": "高翠兰深化专题",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-203",
+          "title": "高翠兰：高老庄的门后",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-204",
+          "title": "高翠兰：那个等了他一辈子的人",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "geigudu-zhangzhe",
+      "name": "给孤独长者",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-142"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-142",
+          "title": "给孤独长者：金砖",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "guanyin",
+      "name": "观音",
+      "aliases": [
+        "观音菩萨",
+        "鱼篮观音"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-167"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-167",
+          "title": "观音",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-168",
+          "title": "观音：取经工程项目经理的孤独",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-169",
+          "title": "观音菩萨：取经工程的全项目复盘",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "观音菩萨"
+        },
+        {
+          "entry_id": "character-170",
+          "title": "观音菩萨深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "观音菩萨"
+        },
+        {
+          "entry_id": "character-206",
+          "title": "鱼篮观音：那个竹林里编竹篮的女人",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "鱼篮观音"
+        }
+      ]
+    },
+    {
+      "entity_id": "guiju",
+      "name": "规矩",
+      "aliases": [],
+      "entity_type": "topic",
+      "primary_entry": [
+        "character-171"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-171",
+          "title": "“规矩”在西游世界的多重面孔",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "guoshiwang-pusa",
+      "name": "国师王菩萨",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-033"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-033",
+          "title": "国师王菩萨",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "heixiong-jing",
+      "name": "黑熊精",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-215"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-215",
+          "title": "黑熊精",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-214",
+          "title": "黑熊精：一座山的守门人",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "honghaier",
+      "name": "红孩儿",
+      "aliases": [
+        "圣婴大王"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-138"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-138",
+          "title": "红孩儿",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-137",
+          "title": "红孩儿：膝盖上的刀疤，是成佛的代价",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-139",
+          "title": "红孩儿·外传：号山没有圣婴大王了",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-140",
+          "title": "红孩儿深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "hongmangjing",
+      "name": "红蟒精",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-141"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-141",
+          "title": "红蟒精",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "huangfeng-guai",
+      "name": "黄风怪",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-211"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-211",
+          "title": "黄风怪：当一个小恶被判了重刑",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-212",
+          "title": "黄风怪·外传：那盏被偷走的灯油，烧成了三昧神风",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "huangmei-laofo",
+      "name": "黄眉老佛",
+      "aliases": [
+        "黄眉大王"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-207"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-207",
+          "title": "黄眉老佛：假如灵山是假的",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "huoyanshan-tudi",
+      "name": "火焰山土地",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-220"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-220",
+          "title": "火焰山土地：那场火不是我放的，但我守了一辈子",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-092"
+        },
+        {
+          "entry_id": "character-092",
+          "title": "火焰山土地：那场火不是我放的，但我守了一辈子",
+          "variant_type": "collection",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": false,
+          "contains": [
+            {
+              "title": "火焰山土地：那场火不是我放的，但我守了一辈子",
+              "entry_id": "character-220",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "菩提祖师·外传：方寸山的空教室（附录两遍）",
+              "entry_id": "character-152",
+              "relation": "duplicate-of-independent-x2"
+            }
+          ],
+          "duplicate_suspect": "092 文件尾部整段附录 152 两遍；已抽出 092 独有部分为 character-220，092 标 collection 不入检索，152 保留原位"
+        }
+      ],
+      "related_entities": [
+        "tieshan-gongzhu"
+      ]
+    },
+    {
+      "entity_id": "husong-dui",
+      "name": "护送队",
+      "aliases": [
+        "四值功曹",
+        "五方揭谛",
+        "六丁六甲"
+      ],
+      "entity_type": "group",
+      "primary_entry": [
+        "character-030"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-030",
+          "title": "四值功曹、五方揭谛、六丁六甲：看不见的护送队",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "huxianfeng",
+      "name": "虎先锋",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-154"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-154",
+          "title": "虎先锋：那张虎皮",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-233",
+          "title": "虎先锋",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ]
+    },
+    {
+      "entity_id": "jiaye",
+      "name": "迦叶",
+      "aliases": [
+        "阿傩",
+        "阿傩·迦叶"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-198"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-198",
+          "title": "阿傩·迦叶：伸手要钱的佛",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-178",
+          "title": "迦叶：拈花的人",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "jieyin-fozu",
+      "name": "接引佛祖",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-072"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-072",
+          "title": "接引佛祖：无底船",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "jinchi-zhanglao",
+      "name": "金池长老",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-184"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-184",
+          "title": "金池长老：袈裟与长生",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "jingangzhuo",
+      "name": "金刚琢",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [
+        "character-180"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-180",
+          "title": "金刚琢·外传：被套走的一切还留在套子里",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ],
+      "related_entities": [
+        "taishang-laojun",
+        "dujiaosi-dawang"
+      ]
+    },
+    {
+      "entity_id": "jinghe-longwang",
+      "name": "泾河龙王",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-090"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-090",
+          "title": "泾河龙王：一失足成千古恨",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "jingjiling",
+      "name": "荆棘岭",
+      "aliases": [],
+      "entity_type": "place",
+      "primary_entry": [
+        "character-149"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-149",
+          "title": "荆棘岭：语言",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ],
+      "related_entities": [
+        "xingxian"
+      ]
+    },
+    {
+      "entity_id": "jingubang",
+      "name": "金箍棒",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [
+        "character-185"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-185",
+          "title": "金箍棒：一万三千五百斤的孤独",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-225",
+          "title": "金箍棒的棒纹",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ],
+      "related_entities": [
+        "sunwukong"
+      ]
+    },
+    {
+      "entity_id": "jinguer",
+      "name": "紧箍儿",
+      "aliases": [
+        "紧箍"
+      ],
+      "entity_type": "artifact",
+      "primary_entry": [
+        "character-221"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-221",
+          "title": "紧箍儿的内侧",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        },
+        {
+          "entry_id": "character-135",
+          "title": "紧箍儿的内侧",
+          "variant_type": "collection",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": false,
+          "contains": [
+            {
+              "title": "紧箍儿的内侧",
+              "entry_id": "character-221",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "沙僧的念珠",
+              "entry_id": "character-222",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "沙僧的扁担",
+              "entry_id": "character-223",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "白龙马的马蹄铁",
+              "entry_id": "character-224",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "金箍棒的棒纹",
+              "entry_id": "character-225",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "南天门",
+              "entry_id": "character-226",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "五行山",
+              "entry_id": "character-227",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "紧箍咒",
+              "entry_id": "character-228",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "紫金钵盂",
+              "entry_id": "character-229",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "九环锡杖",
+              "entry_id": "character-230",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "通关文牒",
+              "entry_id": "character-231",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "斜月三星洞",
+              "entry_id": "character-232",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "虎先锋",
+              "entry_id": "character-233",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "玄奘的脚",
+              "entry_id": "character-234",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "天蓬元帅",
+              "entry_id": "character-235",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "卷帘大将",
+              "entry_id": "character-236",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "八卦炉",
+              "entry_id": "character-237",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "紧箍儿",
+              "entry_id": "character-238",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "托塔李天王的塔",
+              "entry_id": "character-239",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "月宫",
+              "entry_id": "character-240",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "蟠桃园的土地",
+              "entry_id": "character-241",
+              "relation": "extracted-unique"
+            }
+          ]
+        },
+        {
+          "entry_id": "character-238",
+          "title": "紧箍儿",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ],
+      "related_entities": [
+        "sunwukong",
+        "tangseng"
+      ]
+    },
+    {
+      "entity_id": "jinguzhou",
+      "name": "紧箍咒",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [
+        "character-228"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-228",
+          "title": "紧箍咒",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ]
+    },
+    {
+      "entity_id": "jinjiao-yinjiao",
+      "name": "金角银角",
+      "aliases": [
+        "金角大王",
+        "银角大王"
+      ],
+      "entity_type": "group",
+      "primary_entry": [
+        "character-187",
+        "character-195"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-187",
+          "title": "金角大王",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true,
+          "facet": "金角大王"
+        },
+        {
+          "entry_id": "character-195",
+          "title": "银角大王",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true,
+          "facet": "银角大王"
+        },
+        {
+          "entry_id": "character-188",
+          "title": "金角银角：一场被安排的劫难",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-189",
+          "title": "金角银角·外传：莲花洞的账本",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-190",
+          "title": "金角银角深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "jinsheng-gong-niangniang",
+      "name": "金圣宫娘娘",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-183"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-183",
+          "title": "金圣宫娘娘深化专题",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-181",
+          "title": "金圣宫娘娘：穿棕衣的人",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-182",
+          "title": "金圣宫娘娘·外传：那件棕衣穿了三年的纹理",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "jiuhuan-xizhang",
+      "name": "九环锡杖",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [
+        "character-230"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-230",
+          "title": "九环锡杖",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ],
+      "related_entities": [
+        "tangseng"
+      ]
+    },
+    {
+      "entity_id": "jiuling-yuansheng",
+      "name": "九灵元圣",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-007"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-007",
+          "title": "九灵元圣：不关心正义，只关心孙子",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "jiutou-chong",
+      "name": "九头虫",
+      "aliases": [
+        "九头驸马"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-005"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-005",
+          "title": "九头虫",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-006",
+          "title": "九头驸马：从暗河里逃走的偷光者",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "九头驸马"
+        }
+      ]
+    },
+    {
+      "entity_id": "kuimulang",
+      "name": "奎木狼",
+      "aliases": [
+        "黄袍怪"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-209"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-209",
+          "title": "黄袍怪",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true,
+          "facet": "黄袍怪"
+        },
+        {
+          "entry_id": "character-047",
+          "title": "奎木狼：“情缘”叙事如何把囚禁者包装成痴情者",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-048",
+          "title": "奎木狼：不负前情",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-049",
+          "title": "奎木狼·外传：兜率宫的炭火",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-208",
+          "title": "黄袍怪：碗子山波月洞里的十三载日常",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "黄袍怪"
+        },
+        {
+          "entry_id": "character-210",
+          "title": "黄袍怪外传：碗子山波月洞里的十三载日常",
+          "variant_type": "archive",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": false,
+          "facet": "黄袍怪"
+        }
+      ]
+    },
+    {
+      "entity_id": "laoshu-jing",
+      "name": "老鼠精",
+      "aliases": [
+        "地涌夫人"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-146"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-146",
+          "title": "老鼠精（地涌夫人）",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-145",
+          "title": "老鼠精：被赦免但被遗忘的人",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-147",
+          "title": "老鼠精深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "laoyuan",
+      "name": "老鼋",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-144"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-144",
+          "title": "老鼋：问",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "linggan-dawang",
+      "name": "灵感大王",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-095"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-095",
+          "title": "灵感大王",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-094",
+          "title": "灵感大王：当勒索被制度化以后",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-096",
+          "title": "灵感大王·外传：冰层下面的供桌",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "lingji-pusa",
+      "name": "灵吉菩萨",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-093"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-093",
+          "title": "灵吉菩萨",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "lishan-laomu",
+      "name": "黎山老母",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-213"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-213",
+          "title": "黎山老母：她来试你的真心，不让你知道她是谁",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "liuboqin",
+      "name": "刘伯钦",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-018"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-018",
+          "title": "刘伯钦：那个不知道自己在护送的猎人",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "liuer-mihou",
+      "name": "六耳猕猴",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-016"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-016",
+          "title": "六耳猕猴",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-015",
+          "title": "六耳猕猴：打自己",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-017",
+          "title": "六耳猕猴深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "milefo",
+      "name": "弥勒佛",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-068"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-068",
+          "title": "弥勒佛：笑和尚的布袋",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "mingdai-yuanxing-duizhao",
+      "name": "明代历史原型对照",
+      "aliases": [],
+      "entity_type": "topic",
+      "primary_entry": [
+        "character-077"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-077",
+          "title": "西游与明代历史原型对照专题",
+          "variant_type": "primary",
+          "genre": "comparison",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "nanji-xianweng",
+      "name": "南极仙翁",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-019"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-019",
+          "title": "南极仙翁：坐骑跑了，徒弟的心被换成了蜂王浆",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "nantianmen",
+      "name": "南天门",
+      "aliases": [],
+      "entity_type": "place",
+      "primary_entry": [
+        "character-226"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-226",
+          "title": "南天门",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ]
+    },
+    {
+      "entity_id": "nezha",
+      "name": "哪吒",
+      "aliases": [
+        "哪吒三太子"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-024"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-024",
+          "title": "哪吒",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-025",
+          "title": "哪吒：藕",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-026",
+          "title": "哪吒深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "niqiu",
+      "name": "泥鳅",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-089"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-089",
+          "title": "泥鳅：流沙河里的另一双眼睛",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "niumowang",
+      "name": "牛魔王",
+      "aliases": [
+        "平天大圣"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-100"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-100",
+          "title": "牛魔王",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-002",
+          "title": "严嵩与牛魔王对照专题",
+          "variant_type": "comparison",
+          "genre": "comparison",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-098",
+          "title": "牛魔王：不闹天宫的悟空，后来怎样了？",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-099",
+          "title": "牛魔王：另一个版本的悟空",
+          "variant_type": "archive",
+          "genre": "deep_dive",
+          "is_primary": false,
+          "in_search_index": false
+        },
+        {
+          "entry_id": "character-101",
+          "title": "牛魔王深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "nverguo-guwang",
+      "name": "女儿国国王",
+      "aliases": [
+        "西梁女王"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-051"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-051",
+          "title": "女儿国国王",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-050",
+          "title": "女儿国国王：她的问题，整本《西游记》没有人回答",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-052",
+          "title": "女儿国国王深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "ouerjie",
+      "name": "卵二姐",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-020"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-020",
+          "title": "卵二姐：猪刚鬣的第一任妻子",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "pantaoyuan-tudi",
+      "name": "蟠桃园的土地",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-241"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-241",
+          "title": "蟠桃园的土地",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ]
+    },
+    {
+      "entity_id": "pihan-pishu-pichen",
+      "name": "辟寒辟暑辟尘",
+      "aliases": [],
+      "entity_type": "group",
+      "primary_entry": [
+        "character-176"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-176",
+          "title": "辟寒、辟暑、辟尘：当抢劫变成了惯例",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "puti-zushi",
+      "name": "菩提祖师",
+      "aliases": [
+        "须菩提"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-151"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-151",
+          "title": "菩提祖师",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-150",
+          "title": "菩提祖师：斜月三星洞的最后一课",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-152",
+          "title": "菩提祖师·外传：方寸山的空教室",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true,
+          "duplicate_suspect": "092 文件尾部整段附录 152 两遍；已抽出 092 独有部分为 character-220，092 标 collection 不入检索，152 保留原位"
+        },
+        {
+          "entry_id": "character-153",
+          "title": "菩提祖师深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "qingshijing",
+      "name": "青狮精",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-201"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-201",
+          "title": "青狮精",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "qujing-tuandui",
+      "name": "取经团队动力学",
+      "aliases": [
+        "取经团队"
+      ],
+      "entity_type": "group",
+      "primary_entry": [
+        "character-022"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-022",
+          "title": "取经团队动力学深化专题",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "qujing-wuzhong",
+      "name": "取经五众",
+      "aliases": [
+        "取经团队"
+      ],
+      "entity_type": "group",
+      "primary_entry": [
+        "character-021"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-021",
+          "title": "取经五众关系网络深化",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "randeng-gufo",
+      "name": "燃灯古佛",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-097"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-097",
+          "title": "燃灯古佛：过去现在未来的修补者",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "renwu-fenlei-zengbu",
+      "name": "人物分类增补",
+      "aliases": [],
+      "entity_type": "system",
+      "primary_entry": [
+        "character-013"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-013",
+          "title": "人物分类增补专题",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "renwu-puxi",
+      "name": "人物谱系",
+      "aliases": [
+        "人物谱系表"
+      ],
+      "entity_type": "system",
+      "primary_entry": [
+        "character-014"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-014",
+          "title": "人物谱系表",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "rizhi-gongcao",
+      "name": "日值功曹",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-076"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-076",
+          "title": "日值功曹：那一次，我破了例",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "rulai",
+      "name": "如来",
+      "aliases": [
+        "如来佛祖",
+        "释迦牟尼"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-054"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-054",
+          "title": "如来",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-055",
+          "title": "如来佛祖——最极致的理想主义者，还是最冷血的精算师？",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "如来佛祖"
+        },
+        {
+          "entry_id": "character-056",
+          "title": "如来佛祖：布局者的成本核算",
+          "variant_type": "collection",
+          "genre": "deep_dive",
+          "is_primary": false,
+          "in_search_index": false,
+          "facet": "如来佛祖",
+          "contains": [
+            {
+              "title": "如来佛祖：布局者的成本核算（本体）",
+              "entry_id": "character-216",
+              "relation": "extracted-unique"
+            },
+            {
+              "title": "牛魔王：另一个版本的悟空",
+              "entry_id": "character-099",
+              "relation": "duplicate-of-independent"
+            },
+            {
+              "title": "青牛精：金刚琢套住的，到底是谁？",
+              "entry_id": "character-200",
+              "relation": "duplicate-of-independent"
+            },
+            {
+              "title": "六耳猕猴：打自己",
+              "entry_id": "character-015",
+              "relation": "duplicate-of-independent"
+            },
+            {
+              "title": "灵感大王：当勒索被制度化以后",
+              "entry_id": "character-094",
+              "relation": "duplicate-of-independent"
+            },
+            {
+              "title": "狮驼岭三魔：罪责的蒸发",
+              "entry_id": "character-103",
+              "relation": "duplicate-of-independent"
+            },
+            {
+              "title": "辟寒、辟暑、辟尘：当抢劫变成了惯例",
+              "entry_id": "character-176",
+              "relation": "duplicate-of-independent"
+            },
+            {
+              "title": "白鹿精：一千一百一十一个心洞",
+              "entry_id": "character-125",
+              "relation": "duplicate-of-independent"
+            },
+            {
+              "title": "孙悟空：从石头到石头",
+              "entry_id": "character-060",
+              "relation": "duplicate-of-independent"
+            },
+            {
+              "title": "猪八戒：那个随时准备散伙的人",
+              "entry_id": "character-104",
+              "relation": "duplicate-of-independent"
+            },
+            {
+              "title": "沙僧：从不惹事的人",
+              "entry_id": "character-085",
+              "relation": "duplicate-of-independent"
+            },
+            {
+              "title": "白龙马：被遗忘的第五人",
+              "entry_id": "character-126",
+              "relation": "duplicate-of-independent"
+            },
+            {
+              "title": "观音菩萨：取经工程的全项目复盘",
+              "entry_id": "character-169",
+              "relation": "duplicate-of-independent"
+            },
+            {
+              "title": "太上老君：兜率宫的炼丹人",
+              "entry_id": "character-040",
+              "relation": "duplicate-of-independent"
+            }
+          ]
+        },
+        {
+          "entry_id": "character-216",
+          "title": "如来佛祖：布局者的成本核算",
+          "variant_type": "deep_dive",
+          "genre": "deep_dive",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "如来佛祖",
+          "derived_from": "character-056"
+        }
+      ]
+    },
+    {
+      "entity_id": "ruyi-zhenxian",
+      "name": "如意真仙",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-053"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-053",
+          "title": "如意真仙：落胎泉",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "saitaisui",
+      "name": "赛太岁",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-173"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-173",
+          "title": "赛太岁",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-172",
+          "title": "赛太岁：偷走紫金铃的人，不想再被骑",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "saotaren",
+      "name": "扫塔人",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-071"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-071",
+          "title": "扫塔人：扫塔",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "shaseng",
+      "name": "沙僧",
+      "aliases": [
+        "沙和尚",
+        "卷帘大将"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-086"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-086",
+          "title": "沙僧",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-085",
+          "title": "沙僧：从不惹事的人",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-087",
+          "title": "沙僧·外传：吃师父的人",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-088",
+          "title": "沙僧深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-236",
+          "title": "卷帘大将",
+          "variant_type": "facet",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "卷帘大将",
+          "derived_from": "character-135"
+        }
+      ]
+    },
+    {
+      "entity_id": "shaseng-biandan",
+      "name": "沙僧的扁担",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [
+        "character-223"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-223",
+          "title": "沙僧的扁担",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ],
+      "related_entities": [
+        "shaseng"
+      ]
+    },
+    {
+      "entity_id": "shaseng-nianzhu",
+      "name": "沙僧的念珠",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [
+        "character-222"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-222",
+          "title": "沙僧的念珠",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ],
+      "related_entities": [
+        "shaseng"
+      ]
+    },
+    {
+      "entity_id": "shituoling-sanmo",
+      "name": "狮驼岭三魔",
+      "aliases": [
+        "青狮",
+        "白象",
+        "大鹏"
+      ],
+      "entity_type": "group",
+      "primary_entry": [
+        "character-103"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-103",
+          "title": "狮驼岭三魔：罪责的蒸发",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "sida-tianwang",
+      "name": "四大天王",
+      "aliases": [],
+      "entity_type": "group",
+      "primary_entry": [
+        "character-031"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-031",
+          "title": "四大天王合集专题",
+          "variant_type": "primary",
+          "genre": "collection",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "sihai-longwang",
+      "name": "四海龙王",
+      "aliases": [],
+      "entity_type": "group",
+      "primary_entry": [
+        "character-032"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-032",
+          "title": "四海龙王：下雨的人",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "sunwukong",
+      "name": "孙悟空",
+      "aliases": [
+        "悟空",
+        "齐天大圣",
+        "行者",
+        "美猴王"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-061"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-061",
+          "title": "孙悟空",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-060",
+          "title": "孙悟空：从石头到石头",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-062",
+          "title": "孙悟空：成佛之后，他先摸了摸头",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-063",
+          "title": "孙悟空深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-069",
+          "title": "悟空：自由的五个阶段",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "悟空"
+        },
+        {
+          "entry_id": "character-081",
+          "title": "李贽与悟空对照专题",
+          "variant_type": "comparison",
+          "genre": "comparison",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-091",
+          "title": "海瑞与悟空直谏对照专题",
+          "variant_type": "comparison",
+          "genre": "comparison",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "taibai-jinxing",
+      "name": "太白金星",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-046"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-046",
+          "title": "太白金星",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-045",
+          "title": "太白金星：体制内最会办事的人",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "taishang-laojun",
+      "name": "太上老君",
+      "aliases": [
+        "老君"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-041"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-041",
+          "title": "太上老君",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-040",
+          "title": "太上老君：兜率宫的炼丹人",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-042",
+          "title": "太上老君·外传：那扇没补的炉门",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-043",
+          "title": "太上老君深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "taizong-lishimin",
+      "name": "太宗李世民",
+      "aliases": [
+        "唐太宗"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-044"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-044",
+          "title": "太宗李世民·外传：那捻土在龙案上的重量",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "tangseng",
+      "name": "唐僧",
+      "aliases": [
+        "玄奘",
+        "金蝉子",
+        "唐三藏"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-028"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-028",
+          "title": "唐僧",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-027",
+          "title": "唐僧：十世轮回与佛性执念",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-029",
+          "title": "唐僧深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-107",
+          "title": "玄奘：凡人之躯",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "玄奘"
+        },
+        {
+          "entry_id": "character-108",
+          "title": "玄奘·外传：舌苔",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "玄奘"
+        },
+        {
+          "entry_id": "character-119",
+          "title": "王阳明与唐僧心学对照专题",
+          "variant_type": "comparison",
+          "genre": "comparison",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-186",
+          "title": "金蝉子：被吃了十次的师父",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "金蝉子"
+        },
+        {
+          "entry_id": "character-234",
+          "title": "玄奘的脚",
+          "variant_type": "facet",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "玄奘",
+          "derived_from": "character-135"
+        }
+      ]
+    },
+    {
+      "entity_id": "tianting-tixi",
+      "name": "天庭体系",
+      "aliases": [
+        "天庭"
+      ],
+      "entity_type": "system",
+      "primary_entry": [
+        "character-039"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-039",
+          "title": "天庭体系深化专题",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "tieshan-gongzhu",
+      "name": "铁扇公主",
+      "aliases": [
+        "罗刹女"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-192"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-192",
+          "title": "铁扇公主",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-143",
+          "title": "罗刹女：那个修成了人的女妖",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "罗刹女"
+        },
+        {
+          "entry_id": "character-191",
+          "title": "铁扇公主：她的拒绝，是全书最站得住脚的理由",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-193",
+          "title": "铁扇公主深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "tongbi-yuanhou",
+      "name": "通臂猿猴",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-179"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-179",
+          "title": "通臂猿猴：花果山上，那只最老的猴子",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "tongguan-wendie",
+      "name": "通关文牒",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [
+        "character-218"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-218",
+          "title": "通关文牒：被越界、被烧焦、被留白的旅程档案",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-126"
+        },
+        {
+          "entry_id": "character-231",
+          "title": "通关文牒",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ],
+      "related_entities": [
+        "tangseng"
+      ]
+    },
+    {
+      "entity_id": "tongtaifu",
+      "name": "铜台府",
+      "aliases": [],
+      "entity_type": "place",
+      "primary_entry": [
+        "character-194"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-194",
+          "title": "铜台府：善行翻转",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "tudigong",
+      "name": "土地公",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-034"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-034",
+          "title": "土地公：夹缝中的眼睛",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "tuiyun-tongzi",
+      "name": "推云童子",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-073"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-073",
+          "title": "推云童子：云",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "tuoluozhuang",
+      "name": "驼罗庄",
+      "aliases": [],
+      "entity_type": "place",
+      "primary_entry": [
+        "character-202"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-202",
+          "title": "驼罗庄：恐惧",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "tuota-litianwang",
+      "name": "托塔李天王",
+      "aliases": [
+        "李靖"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-070"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-070",
+          "title": "托塔李天王：塔",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "tuota-tianwang-ta",
+      "name": "托塔李天王的塔",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [
+        "character-239"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-239",
+          "title": "托塔李天王的塔",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ],
+      "related_entities": [
+        "tuota-litianwang",
+        "nezha"
+      ]
+    },
+    {
+      "entity_id": "wangmu-niangniang",
+      "name": "王母娘娘",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-117"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-117",
+          "title": "王母娘娘",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-118",
+          "title": "王母娘娘深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "wansheng-gongzhu",
+      "name": "万圣公主",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-001"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-001",
+          "title": "万圣公主：碧波潭里那尾没有名字的红鲤",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "wenshu-puxian",
+      "name": "文殊与普贤",
+      "aliases": [
+        "文殊菩萨",
+        "普贤菩萨"
+      ],
+      "entity_type": "group",
+      "primary_entry": [
+        "character-075"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-075",
+          "title": "文殊与普贤：沉默的菩萨",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "wuchao-chanshi",
+      "name": "乌巢禅师",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-003"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-003",
+          "title": "乌巢禅师：那棵树上的袈裟",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "wujiguo-guwang",
+      "name": "乌鸡国国王",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-004"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-004",
+          "title": "乌鸡国国王：当替代品比你更称职",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "wuxingshan",
+      "name": "五行山",
+      "aliases": [],
+      "entity_type": "place",
+      "primary_entry": [
+        "character-227"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-227",
+          "title": "五行山",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ]
+    },
+    {
+      "entity_id": "xiabing",
+      "name": "虾兵",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-155"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-155",
+          "title": "虾兵·外传：碧波潭的最后一条暗河",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-156",
+          "title": "虾兵：碧波潭里那个没有名字的兵",
+          "variant_type": "archive",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": false
+        }
+      ]
+    },
+    {
+      "entity_id": "xiaoyao",
+      "name": "小妖",
+      "aliases": [
+        "被借来的道具"
+      ],
+      "entity_type": "group",
+      "primary_entry": [
+        "character-066"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-066",
+          "title": "小妖：被借来的道具——西游世界里那些没有自己故事的人",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-166",
+          "title": "被借来的道具：西游世界里那些没有自己故事的人",
+          "variant_type": "archive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": false
+        }
+      ]
+    },
+    {
+      "entity_id": "xieyue-sanxingdong",
+      "name": "斜月三星洞",
+      "aliases": [],
+      "entity_type": "place",
+      "primary_entry": [
+        "character-232"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-232",
+          "title": "斜月三星洞",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ]
+    },
+    {
+      "entity_id": "xiezi-jing",
+      "name": "蝎子精",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-163"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-163",
+          "title": "蝎子精",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-162",
+          "title": "蝎子精：能破如来金身的野妖精，死于鸡叫",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-164",
+          "title": "蝎子精深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "xingxian",
+      "name": "杏仙",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-082"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-082",
+          "title": "杏仙：荆棘岭上，那个只想谈诗的女人",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "yaoguai-puxi",
+      "name": "妖怪谱系",
+      "aliases": [],
+      "entity_type": "system",
+      "primary_entry": [
+        "character-058"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-058",
+          "title": "妖怪谱系深度分析",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "yaoguai-qunti-xingtai",
+      "name": "妖怪群体组织形态",
+      "aliases": [],
+      "entity_type": "system",
+      "primary_entry": [
+        "character-057"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-057",
+          "title": "妖怪群体组织形态深化",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "yinwenjiao",
+      "name": "殷温娇",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-084"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-084",
+          "title": "殷温娇：抛球",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "youlai-youqu",
+      "name": "有来有去",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-080"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-080",
+          "title": "有来有去：我领的是大王的俸禄",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "yuanshoucheng",
+      "name": "袁守诚",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-165"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-165",
+          "title": "袁守诚：那张卦桌上，摆着天庭的天气预报",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "yudi",
+      "name": "玉帝",
+      "aliases": [
+        "玉皇大帝"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-112"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-112",
+          "title": "玉帝",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-067",
+          "title": "张居正与玉帝权术对照专题",
+          "variant_type": "comparison",
+          "genre": "comparison",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-113",
+          "title": "玉帝深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-114",
+          "title": "玉皇大帝：三界至尊的统治逻辑",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "玉皇大帝"
+        },
+        {
+          "entry_id": "character-115",
+          "title": "玉皇大帝·外传：那张供桌",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "玉皇大帝"
+        }
+      ]
+    },
+    {
+      "entity_id": "yuegong",
+      "name": "月宫",
+      "aliases": [],
+      "entity_type": "place",
+      "primary_entry": [
+        "character-240"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-240",
+          "title": "月宫",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ]
+    },
+    {
+      "entity_id": "yumian-huli",
+      "name": "玉面狐狸",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-116"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-116",
+          "title": "玉面狐狸深化专题",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "yutu-jing",
+      "name": "玉兔精",
+      "aliases": [
+        "玉兔"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-110"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-110",
+          "title": "玉兔精",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-109",
+          "title": "玉兔精：月宫太冷，所以偷跑下来",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-111",
+          "title": "玉兔精深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "zhenyuan-daxian",
+      "name": "镇元大仙",
+      "aliases": [
+        "镇元子"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-197"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-197",
+          "title": "镇元大仙",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-196",
+          "title": "镇元大仙：地仙之祖的孤独",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "zhizhujing",
+      "name": "蜘蛛精",
+      "aliases": [
+        "蜘蛛精七姐妹"
+      ],
+      "entity_type": "group",
+      "primary_entry": [
+        "character-158"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-158",
+          "title": "蜘蛛精",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-157",
+          "title": "蜘蛛精：七个共享同一根丝的人",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-159",
+          "title": "蜘蛛精七姐妹合集专题",
+          "variant_type": "collection",
+          "genre": "collection",
+          "is_primary": false,
+          "in_search_index": false,
+          "contains": []
+        },
+        {
+          "entry_id": "character-160",
+          "title": "蜘蛛精七姐妹深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-161",
+          "title": "蜘蛛精·外传：七根丝的共振频率",
+          "variant_type": "gaiden",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true
+        }
+      ]
+    },
+    {
+      "entity_id": "zhubajie",
+      "name": "猪八戒",
+      "aliases": [
+        "天蓬元帅",
+        "猪刚鬣"
+      ],
+      "entity_type": "character",
+      "primary_entry": [
+        "character-105"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-105",
+          "title": "猪八戒",
+          "variant_type": "primary",
+          "genre": "zhengchuan",
+          "is_primary": true,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-104",
+          "title": "猪八戒：那个随时准备散伙的人",
+          "variant_type": "deep_dive",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-106",
+          "title": "猪八戒深化专题",
+          "variant_type": "academic",
+          "genre": "academic",
+          "is_primary": false,
+          "in_search_index": true
+        },
+        {
+          "entry_id": "character-235",
+          "title": "天蓬元帅",
+          "variant_type": "facet",
+          "genre": "gaiden",
+          "is_primary": false,
+          "in_search_index": true,
+          "facet": "天蓬元帅",
+          "derived_from": "character-135"
+        }
+      ]
+    },
+    {
+      "entity_id": "zijin-boyu",
+      "name": "紫金钵盂",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [
+        "character-229"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-229",
+          "title": "紫金钵盂",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true,
+          "derived_from": "character-135"
+        }
+      ],
+      "related_entities": [
+        "tangseng"
+      ]
+    },
+    {
+      "entity_id": "zijinling",
+      "name": "紫金铃",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [
+        "character-136"
+      ],
+      "entries": [
+        {
+          "entry_id": "character-136",
+          "title": "紫金铃：那三个铃铛，摇响的是因果",
+          "variant_type": "primary",
+          "genre": "gaiden",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ],
+      "related_entities": [
+        "saitaisui"
+      ]
+    }
+  ]
+}

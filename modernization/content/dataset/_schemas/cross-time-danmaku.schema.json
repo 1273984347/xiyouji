@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cross-time-danmaku",
+  "type": "object",
+  "properties": {
+    "celebrity_profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "era": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "modern_translation": {
+            "type": "string"
+          },
+          "suitable_age": {
+            "type": "string"
+          },
+          "historical_detail": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "era",
+          "historical_detail",
+          "id",
+          "modern_translation",
+          "name",
+          "quote",
+          "role",
+          "suitable_age"
+        ]
+      }
+    },
+    "age_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "age_group": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "form": {
+            "type": "string"
+          },
+          "content": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "modern_translation": {
+                  "type": "string"
+                },
+                "age_tag": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "age_tag",
+                "modern_translation",
+                "name",
+                "quote"
+              ]
+            }
+          }
+        },
+        "required": [
+          "age_group",
+          "content",
+          "form",
+          "title"
+        ]
+      }
+    },
+    "mouthpiece_quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "character": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "modern_translation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "character",
+          "modern_translation",
+          "quote",
+          "role"
+        ]
+      }
+    },
+    "modern_commentary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "celebrity": {
+            "type": "string"
+          },
+          "era": {
+            "type": "string"
+          },
+          "modern_topic": {
+            "type": "string"
+          },
+          "commentary": {
+            "type": "string"
+          },
+          "aside": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "aside",
+          "celebrity",
+          "commentary",
+          "era",
+          "modern_topic"
+        ]
+      }
+    },
+    "international_critics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "flag": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "work": {
+            "type": "string"
+          },
+          "viewpoint": {
+            "type": "string"
+          },
+          "contribution": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "contribution",
+          "country",
+          "flag",
+          "name",
+          "role",
+          "viewpoint",
+          "work"
+        ]
+      }
+    },
+    "global_adaptations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "flag": {
+            "type": "string"
+          },
+          "work": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "country",
+          "flag",
+          "note",
+          "type",
+          "work"
+        ]
+      }
+    }
+  },
+  "required": [
+    "age_groups",
+    "celebrity_profiles",
+    "global_adaptations",
+    "international_critics",
+    "modern_commentary",
+    "mouthpiece_quotes"
+  ]
+}
