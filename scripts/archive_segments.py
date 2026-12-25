@@ -147,15 +147,19 @@ def _tail_block_start(src_text):
     + 全站页数口径 + 维护契约）也被一起搬走 => 正本不再含编号规则串
     => 版本面推进器 fail-closed「编号规则段上限未找到锚点」=> 整条收官链停摆。
     正确行为：末尾块不属于任何批段 => 必须留在正本，不得随段迁出。
+
+    W1537 根修（对抗审查同族·`## [Unreleased]` 被吞）：原实现先找 `# 更新日志`，
+    命中即返回；但现行布局 `## [Unreleased]` 块沉在 `# 更新日志` **之前**（W1473 段之后），
+    ⇒ tail 取到 `# 更新日志` ⇒ 迁出块 s[cut:tail] 把 Unreleased 整块（编号规则行/全站页数口径/
+    维护契约）一并搬进归档 ⇒ versions 步 `advance_changelog_rule` fail-closed（W1537 实证）。
+    修法：两锚都找、取**最早**者（文件级块 = 从最早的文件级分节起到底）。
     """
-    m = re.search(r"(?m)^# 更新日志\s*$", src_text)
-    if m:
-        return m.start()
-    # W1233 增锚：级联滚动把现役段推顶后，尾部「## [Unreleased] 段」（编号规则行 +
-    # 全站页数口径等文件级块·W1232 实证其被随段迁走 ⇒ 版本面推进器 fail-closed 复现）
-    # 同属「非批段的末尾文件级块」——同规则留守正本。
-    m2 = re.search(r"(?m)^## \[Unreleased\]\s*$", src_text)
-    return m2.start() if m2 else None
+    cands = []
+    for pat in (r"(?m)^# 更新日志\s*$", r"(?m)^## \[Unreleased\]\s*$"):
+        m = re.search(pat, src_text)
+        if m:
+            cands.append(m.start())
+    return min(cands) if cands else None
 
 
 def split_tail_block(src_text, cut, tail_start):

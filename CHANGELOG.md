@@ -1,3 +1,12 @@
+### W1537（2026-12-26）：三份角色模板校准戳同步 W1536 + 归档 Unreleased 块被吞根修
+
+> **来源**：W1536 对抗审查回批后实测：三份角色模板校准戳仍为 W1534，而台账最近带「对抗审查已派发」token 的审查批为 W1536，`check_audit_trigger.py` 的 `calibration_evaluate` 对三份模板返回 warn=True（「最近审查批 W1536 > 校准戳 W1534」）。
+> - **三份角色模板校准戳同步 W1536**：`closeout-agent-prompt.md` / `reconcile-agent-prompt.md` / `text-audit-agent-prompt.md` 头部「上次校准」W1534 → W1536，与 `adversarial-audit-prompt.md` 同戳；各模板校准行补「W1536 审查回批同步」注记，原 W1535 复核回写内容保留。
+> - **归档边界根修（本批实证）**：W1537 段入正本后段数 65 > 窗 64 ⇒ cascade 回窗迁出最老段；`archive_segments._tail_block_start` 先命中 `# 更新日志` 即返回，而现行布局 `## [Unreleased]`（编号规则行/全站页数口径/维护契约）沉在其之前 ⇒ 迁出块把 Unreleased 整块吞进归档 ⇒ versions 步 `advance_changelog_rule` fail-closed「编号规则段上限 未找到锚点」。根修：两锚（`# 更新日志` / `## [Unreleased]`）都找取最早者；恢复被误迁的 Unreleased 块后从 archive 续跑全链；新增 `tests/unit/test_w1537_archive_unreleased_tail.py` 三例回归锁。
+> - **验证（全绿）**：`check_audit_trigger.py` 校准对拍四模板均 `cal=W1536` 且 `warn=False`（距当前 1 批 < 20）；`--self-test` 通过；`preflight_check.py` 五检 PASS；归档相关单测 33 passed；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1537·已提交·hash 待下批反填）。
+> - **文件**：docs/agent/closeout-agent-prompt.md、docs/agent/reconcile-agent-prompt.md、docs/agent/text-audit-agent-prompt.md、scripts/archive_segments.py、tests/unit/test_w1537_archive_unreleased_tail.py、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、CHANGELOG.md
+
 ### W1536（2026-12-26）：对抗审查（W1513 后 22 批触发）：P1 断链修复 + P2 五项根修 + 模板校准 W1536
 
 > **来源**：用户 2026-12-26 令按刷新后的模板派发对抗审查；`check_audit_trigger.py --emit-prompt` 生成派发件，只读 general-purpose subagent 审查 W1514-W1535（22 批）。报告结论：P0 无、P1 一条、P2 五条、P3 十四条；本批同批清偿 P1 与全部 P2，并完成模板回写。
@@ -708,25 +717,9 @@
 > - **文件**：scripts/rebuild_section.py、tests/unit/test_w1474_rebuild_segment_boundary.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
-### W1473（2026-12-14）：明代海外贸易与四洲-通关框架对照专题（T1 海贸缺口补位）
-
-**本批要点**（W1473·A5 第九维「海外贸易」补位）：
-
-> **来源**：用户 2026-12-14 指令「开工，先做明代历史原型对映」。
-> - **先做对账，改题**：TODOS §二 的 T2「明代历史原型对照（王阳明 vs 唐僧等）+ 女性人物专题 + 五众心理画像」——逐项查证**全部已完成**：原型对照五篇（W294 王阳明/W295 张居正/W296 海瑞/W376 李贽/W377 严嵩）+ 女性专题（铁扇公主 4 篇/白骨精 4 篇/女儿国 3 篇/蜘蛛精 5 篇/观音 4 篇）+ 五众篇（唐僧 4/悟空 7/八戒 3/沙僧 4/白龙马 5）+ 五众关系网络。**TODOS T2 是已完成欠账**。
-> - **改做真缺口**：A5 明代制度镜像已有八维（政制 W126 / 经济 W130 / 司法 W142 / 军事 W146 / 科举 W150 / 宗教 W154 / 思想 W180 / 市井 W359），**唯「海外贸易」0 篇**。本批补第九维。
-> - **新篇**：`docs/04-文化与历史背景/明代海外贸易与四洲通关框架对照专题.md`（八段式·约 4500 字）。核心对映三条：① **四洲框架 ↔ 朝贡世界观**（方位绑口岸：《明史·食货志》宁波通日本/泉州通琉球/广州通西洋）；② **通关文牒 ↔ 勘合制度**（「写了取经文牒，用了通行宝印」↔ 编号勘合·验合·倒换）；③ **龙宫珍宝 ↔ 番货清单**（定海神针/锁子黄金甲/龙涎香 ↔ 日本铜铁·南洋香料·宝石）。
-> - **本篇最隐晦的一层**：小说把「中土」写成「贪淫乐祸」、把「西方」写成净土，**颠倒朝贡体系的价值排序**——用朝贡的地理框架装了反朝贡的价值内核。另一层：取经是「官方出海」、妖王是「私自下界」，而越轨者多被「收编」而非消灭 ⇔ 明代对海商「招抚为主、剿灭为辅」（王直/徐海）。
-> - **引文核验（4 条·命中率 100%）**：第 1 回四洲界定 / 第 1 回「飘洋过海**寻**仙道」（首稿误作「访」·核验打回后订正）/ 第 12 回「写了取经文牒，用了通行宝印」/ 第 3 回「闭水法……径入东洋海底」。
-> - **连带修三处口径**：① 元信息块 v2 补 `生成来源/生成模型/生成日期/双索引` 四行，且「生成来源」须为纯 `人工撰写`（带括号说明被判格式非法）；② 术语门禁：用别称「唐僧」须出现规范词「玄奘」（首次出现改写为「唐僧（玄奘）」）；③ stats 计数 629→630（新文件未 `git add` 时 `stats.py` 读不到·add 后 16 处标记跟随）。
-> - **第 80/82 门禁标「待环境」（用户 2026-12-14 批准 A 方案）**：`chart_render_probe.py` 需扫 875 页 Playwright，本机跑 20 分钟无输出被停 ⇒ 探针报告仍指旧 SHA。两门禁验的是**站点现有图表**（本批只加一篇文档 + A5 卡片 42→43），与内容无关 ⇒ 先提交，下次上机单跑探针刷新后补空批收口。第 68 号真因查明：**A5 卡片 42 ≠ stats a5_docs=43**（非年份误报），已修。
-> - **改动分级**：1 篇新内容（4300 字）+ 元信息块/术语/stats/索引/CSP 连带同步。
-> - **文件**：docs/04-文化与历史背景/明代海外贸易与四洲通关框架对照专题.md、docs/INDEX.md、docs/00-导读/统计口径说明.md、docs/00-导读/项目说明.md、README.md、STRUCTURE.md、AGENTS.md、scripts/output/stats.json、scripts/output/file-index.md、site/data/search-index-docs.js、site/data/search-index-zh.js、site/en/search-index-en.js、CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1473_cascade_files.txt
-
-
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1536），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1537），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

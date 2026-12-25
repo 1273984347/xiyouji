@@ -339,7 +339,8 @@
     "tests/unit/test_archive_segments_plan_scope.py",
     "tests/unit/test_archive_segments_transaction.py",
     "tests/unit/test_w1142_volume_remedies.py",
-    "tests/unit/test_w1230_execution_faces.py"
+    "tests/unit/test_w1230_execution_faces.py",
+    "tests/unit/test_w1537_archive_unreleased_tail.py"
    ],
    "weak_refs": [
     "archive_ledger_rows.py",
@@ -1857,9 +1858,7 @@
    "weak_refs": [
     "pre_push_gate.py"
    ],
-   "docs": [
-    "HANDOVER.md"
-   ]
+   "docs": []
   },
   {
    "script": "scripts/check_glossary.py",

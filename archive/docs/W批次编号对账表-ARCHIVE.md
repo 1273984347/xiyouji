@@ -1520,3 +1520,6 @@
 | W1475 | W1461 验证栏判据改块级（多行验证误判修正） | f932e1f3aa4bdb9c38a3902f95a158efba5abbaf | W1475 | **已收官**（git 反填） | 本会话（W1475） | tests/unit/test_w1461_pitfall_backfill.py | 本会话（W1475） | tests/unit/test_w1461_pitfall_backfill.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
 - 2026-12-26（修剪迁入 1 行·W1476-W1476·号序切分）
 | W1476 | 明代诸刊本异文对照专题（版本谱系补遗第二篇） | f66da3aa586e35aba53befa2eddb88c7a840851f | W1476 | **已收官**（git 反填） | 本会话（W1476） | docs/04-文化与历史背景/明代诸刊本异文对照专题.md | 本会话（W1476） | docs/04-文化与历史背景/明代诸刊本异文对照专题.md · docs/INDEX.md · scripts/output/stats.json · site/dashboard.html · site/data/search-index-*.js · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+- 2026-12-26（修剪迁入 2 行·W1477-W1478·号序切分）
+| W1477 | A4 引用缺口补《五行理论》+ 明刊层补唐僧本朱本杨本 + 聚星堂纠正 | be233b9d1a0dcf0f8fdaed67267d2417203ff28f | W1477 | **已收官**（git 反填） | 本会话（W1477） | docs/03-主题与情节专题/五行理论.md | 本会话（W1477） | docs/03-主题与情节专题/五行理论.md · docs/04-文化与历史背景/明代诸刊本异文对照专题.md · docs/INDEX.md · scripts/output/stats.json · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |
+| W1478 | T4 E9 治理移植·门禁纪律 A4（ci_sim 去 shell 包装） | 68a7a25b4d6e6f5acd0ea2883a686e3f78cb5374 | W1478 | **已收官**（git 反填） | 本会话（W1478） | scripts/ci_sim.py | 本会话（W1478） | scripts/ci_sim.py · docs/00-导读/W批次编号对账表.md · TODOS.md · HANDOVER.md · CHANGELOG.md |

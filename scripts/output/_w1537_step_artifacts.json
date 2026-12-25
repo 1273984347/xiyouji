@@ -1,0 +1,57 @@
+{
+  "batch": "W1537",
+  "steps": {
+    "rebuild": [],
+    "precheck": [],
+    "selfref": [],
+    "add": [],
+    "pycompile": [],
+    "backfill": [],
+    "stats": [
+      "docs/11-方案报告/治理与核查/w1441-项目口径量化对比报告.md",
+      "docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md",
+      "pytest.ini",
+      "scripts/output/stats-changelog.json",
+      "scripts/output/stats-index.md"
+    ],
+    "versions": [],
+    "refreshartifacts": [
+      "scripts/output/chart-legend-render-audit.md"
+    ],
+    "index": [],
+    "entrymap": [],
+    "docnums": [],
+    "regsurface": [],
+    "mutation": [],
+    "csp": [],
+    "cspcheck": [],
+    "sync": [],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json",
+      "scripts/output/_vermilion_solid_cache.json"
+    ],
+    "sync2": []
+  },
+  "step_seconds": {
+    "rebuild": 0.1,
+    "precheck": 1.0,
+    "selfref": 1.0,
+    "add": 0.1,
+    "pycompile": 0.2,
+    "backfill": 0.3,
+    "stats": 4.1,
+    "versions": 0.1,
+    "refreshartifacts": 5.7,
+    "index": 2.4,
+    "entrymap": 1.5,
+    "docnums": 0.0,
+    "regsurface": 0.1,
+    "mutation": 41.3,
+    "csp": 0.7,
+    "cspcheck": 0.7,
+    "sync": 0.5,
+    "gate": 118.5,
+    "sync2": 0.4,
+    "closestatus": 15.8
+  }
+}

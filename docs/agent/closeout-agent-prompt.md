@@ -1,6 +1,6 @@
 # 收官官职责书（沙悟净位 · W1035 建）
 
-> **上次校准：W1534**（W1535 复核回写：单笔 hash 下批反填、C11 状态行、TODOS §一 退役、六文档收敛核心 2；同族模板机器对拍：`check_audit_trigger.py` 扫描本戳 ≥20 批 WARN / ≥40 批 preflight FAIL；派发 prompt 用 `python scripts/check_audit_trigger.py --emit-role-prompt closeout` 自动填充占位符）
+> **上次校准：W1536**（W1536 审查回批同步：与对抗审查模板同戳，清偿「最近审查批 W1536 > 校准戳」警告；W1535 复核回写：单笔 hash 下批反填、C11 状态行、TODOS §一 退役、六文档收敛核心 2；同族模板机器对拍：`check_audit_trigger.py` 扫描本戳 ≥20 批 WARN / ≥40 批 preflight FAIL；派发 prompt 用 `python scripts/check_audit_trigger.py --emit-role-prompt closeout` 自动填充占位符）
 > **何时用**：批次提交前，把「验与补」外包给 subagent 时派发本职责书。
 > **编制位出处**：《取经编制表》§2 甲组 · **沙悟净 · 收官官**（回目锚点 22 · 29 · 100）。
 
