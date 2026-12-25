@@ -1,4 +1,4 @@
-# xiyouji 现代化：审计、内容规范化与人物聚合层
+# xiyouji 现代化：审计、内容规范化、人物聚合层与引文对齐核验
 
 本目录是 2026-12-25 对本仓库做的一次现代化梳理的全部成果，**只新增文件，未改动仓库现有任何文件**。它不替换现有站点与形态，而是先把「内容资产」从治理机器与生成产物中分离出来，整理成一份干净、结构化、可被新阅读站、AI 导读或 MCP 直接消费的内容包，供后续决策使用。
 
@@ -10,10 +10,10 @@
 
 | 目录 | 内容 |
 |---|---|
-| `reports/` | 5 份报告：现代化审计、全量清点、内容规范化、人物变体聚合分析、聚合层执行结果 |
+| `reports/` | 7 份报告：现代化审计、全量清点、内容规范化、人物变体聚合分析、聚合层执行结果、段落级引用对齐、引文核验 |
 | `content/` | 规范化内容包：878 篇 Markdown（逐回解读 100、原文 100、人物等条目）+ 44 个数据集 JSON 与 schema + `index.json`（922 条）+ `entities.json`（129 实体 / 241 条目） |
-| `tools/` | 规范化、聚合、校验三个脚本（`normalize.py`、`aggregate.py`、`validate.py`） |
-| `stats/` | 规范化与聚合的统计/校验 JSON |
+| `tools/` | 规范化、聚合、校验、引用对齐、引文核验五个脚本（`normalize.py`、`aggregate.py`、`validate.py`、`align_citations.py`、`verify_citations.py`） |
+| `stats/` | 规范化、聚合、引用对齐与引文核验的统计/逐条结果 JSON |
 
 ## 关键数字（提交前复检实测）
 
@@ -21,12 +21,15 @@
 - 逐回解读 1–100 回齐全，原文 1–100 回齐全并带段落锚点（`source-001#p012` 形式）。
 - 人物聚合：129 个实体覆盖 241 条条目，无遗漏、无重复归属；主条目 130 个（金角银角双主条目）；`in_search_index` 为 true 229 / false 12（存档变体与合集退出检索）。
 - 内部链接 resolved 3,764 / broken 147；147 条为指向被排除过程文档的已知链接，非新增断链。
+- 段落级引用对齐：5,699 条 `source_refs` 中 644 条（高置信 600、中置信 44）已回写段落锚点，覆盖 275 篇文档；逐回解读 100/100 回全部高置信对齐；497 条显式原文引文误引 0 条。详见 `reports/xiyouji-citation-alignment.md`。
+- 引文核验：15,891 条候选引文逐条分级（exact 10,405 / near 266 / paraphrase 309 / not_found 362 / other_source 4,549）；文档核验状态已回写（verified 131、verified_with_variants 26、needs_review 236、no_citations 385）。详见 `reports/xiyouji-citation-verification.md`。
 
 ## 如何使用
 
 - 读报告：从 `reports/xiyouji-modernization-audit.md` 开始，清点细节在 `reports/xiyouji-inventory.md`。
 - 用内容：`content/README.md` 是内容包规范（ID、frontmatter、原文锚点、实体层）；`content/index.json` 是全量索引，`content/entities.json` 是人物实体层。
 - 复跑校验：`python3 tools/validate.py content`（在本目录下运行）。
+- 复跑对齐/核验（默认 dry-run）：`python3 tools/align_citations.py --out stats/citation-alignment.json`、`python3 tools/verify_citations.py --out stats/citation-verification.json`。
 - 重新生成：`tools/normalize.py` 与 `tools/aggregate.py` 记录了从原仓库内容到内容包的转换逻辑；聚合脚本幂等。
 
 ## 与原仓库的关系
@@ -38,11 +41,11 @@
 ## 未做事项
 
 - 未做新版阅读站（原型已按维护者决定删除，不在本 PR 内）。
-- 未删除或移动仓库现有文件，未处理依赖漏洞 issue，未做段落级引用语义对齐（`source_refs[].paragraph` 待 AI 导读阶段回填）。
-- 核验状态 81% 为「未核验」、人物合集个别未拆分等遗留问题见各报告。
+- 未删除或移动仓库现有文件，未处理依赖漏洞 issue。段落级引用对齐与引文核验已追加（见上）；无引文证据的回级引用保持回级，未强行对齐。
+- 236 篇文档核验状态为 needs_review、人物合集个别未拆分等遗留问题见各报告。
 
 ## 后续建议
 
 1. 维护者 review 本目录与审计结论，决定目标形态（一份结构化内容 + 一个 Web/PWA + 带原文引用的 AI 导读 + 薄 MCP）。
 2. 若采纳，再分阶段处理生成产物入库、治理瘦身与形态退役；每阶段独立 PR。
-3. 内容层下一步：段落级引用对齐、核验状态补齐、dataset 字段异构治理。
+3. 内容层下一步：处理 needs_review 清单、跨回直引补登记、dataset 字段异构治理。
