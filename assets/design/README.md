@@ -180,14 +180,14 @@ assets/design/
 ├── index.html                 预览页（零外域依赖 · file:// 可开 · 深浅底切换）
 ├── README.md                  本文件（生成件 · 由 tools/build_assets.py 写盘）
 ├── ai-concepts/               AI 概念稿（入库 16 张 · 640×640）
-│   ├── concept-01-ruyi-staff.png · concept-02-ruyi-cloud.png
-│   ├── concept-03-scroll.png · concept-04-mountains.png
-│   ├── c2-01-ruyi-staff-v2.png · c2-02-nine-ring-staff.png
-│   ├── c2-03-lotus.png · c2-04-eave.png
-│   ├── c2-05-prayer-beads.png · c2-06-vase-willow.png
-│   ├── c2-07-moon-spade.png · c2-08-itinerary-map.png
-│   ├── c2-09-sinan-compass.png · c2-10-jade-seal.png
-│   ├── c2-11-banana-fan.png · c2-12-bell.png
+    已移出（W1540）: concept-01-ruyi-staff.png · concept-02-ruyi-cloud.png
+    已移出（W1540）: concept-03-scroll.png · concept-04-mountains.png
+    已移出（W1540）: c2-01-ruyi-staff-v2.png · c2-02-nine-ring-staff.png
+    已移出（W1540）: c2-03-lotus.png · c2-04-eave.png
+    已移出（W1540）: c2-05-prayer-beads.png · c2-06-vase-willow.png
+    已移出（W1540）: c2-07-moon-spade.png · c2-08-itinerary-map.png
+    已移出（W1540）: c2-09-sinan-compass.png · c2-10-jade-seal.png
+    已移出（W1540）: c2-11-banana-fan.png · c2-12-bell.png
 │   └── README.md
 ├── alternatives/              备选方向矢量（浅底版）
 │   ├── e-mark-light.svg · f-mark-light.svg
@@ -197,19 +197,19 @@ assets/design/
 │   ├── logo-mark-light.svg            图形标（山形）矢量源
 │   ├── logo-lockup-light.svg          组合标（图形 + 字标）矢量源
 │   ├── logo-lockup-light-sub.svg      组合标（带副标）
-│   ├── current-icon-512.png           现有站点图标（对比用）
-│   ├── favicon-16.png · favicon-32.png · favicon-48.png · favicon.ico
-│   ├── icon-192.png · icon-512.png · icon-maskable-512.png
+    已移出（W1540）: current-icon-512.png           现有站点图标（对比用）
+    已移出（W1540）: favicon-16.png · favicon-32.png · favicon-48.png · favicon.ico
+    已移出（W1540）: icon-192.png · icon-512.png · icon-maskable-512.png
 │   └── README.md
 ├── process/                   过程留痕
 │   ├── w0855-receipt.md
 │   └── README.md
 ├── screenshots/               派生证据截图（源在 tools/）
-│   ├── preview-sheet.png · concept-sheet.png · concept-sheet2.png
-│   ├── dir-e.png · dir-f.png · dir-g.png · dir-h.png
-│   ├── landing-icons.png · logo-lockup-light-preview.png
-│   ├── logo-lockup-light-sub-preview.png · mark-i-check.png
-│   ├── site-home-after.png · full-page-light.png
+    已移出（W1540）: preview-sheet.png · concept-sheet.png · concept-sheet2.png
+    已移出（W1540）: dir-e.png · dir-f.png · dir-g.png · dir-h.png
+    已移出（W1540）: landing-icons.png · logo-lockup-light-preview.png
+    已移出（W1540）: logo-lockup-light-sub-preview.png · mark-i-check.png
+    已移出（W1540）: site-home-after.png · full-page-light.png
 │   └── README.md
 └── tools/                     生成工具（资产的唯一来源）
     ├── brush.py               楔形笔触引擎（中线 + 宽度函数 + 平滑轮廓）
@@ -253,7 +253,7 @@ python scripts/preflight_check.py --touches "site/static/icons/,site/manifest.we
 
 - [ ] 在对账表登记 W856 认领行（touches 声明上述 6 项）
 - [ ] 按选定方向 + 品牌名重新导出（字标随名字变，图形不变）
-- [ ] 替换 `site/static/icons/icon-{16,32,192,512}.png` 与 `site/static/icons/icon-maskable-512.png`
+    已移出（W1540）: - [ ] 替换 `site/static/icons/icon-{16,32,192,512}.png` 与 site/static/icons/icon-maskable-512.png
 - [ ] 更新 `site/manifest.webmanifest` 的图标引用
 - [ ] `site/index.html` 页眉换成组合标，hero 深色区块用深底版
 - [ ] 桌面端应用图标（`xiyouji-desktop/`）同步

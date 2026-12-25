@@ -1,0 +1,70 @@
+{
+  "batch": "W1540",
+  "steps": {
+    "cascade": [
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "archive/docs/AGENTS-ARCHIVE.md",
+      "archive/docs/ARCHIVE-MANIFEST.md",
+      "archive/docs/CHANGELOG-ARCHIVE.md",
+      "archive/docs/archive-log.jsonl",
+      "scripts/output/_w1540_cascade_files.txt",
+      "scripts/output/archive-manifest.json",
+      "scripts/output/stats.json",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html",
+      "site/index.html"
+    ],
+    "add": [
+      "modernization/brand/README.md",
+      "modernization/brand/assets/favicon-32.svg",
+      "modernization/brand/assets/icon-512.svg",
+      "modernization/brand/assets/icon-maskable-512.svg",
+      "modernization/brand/assets/og-cover.svg",
+      "modernization/brand/assets/seal-mark.svg",
+      "modernization/brand/assets/wordmark-light.svg",
+      "modernization/brand/generate_assets.py",
+      "modernization/brand/preview.html"
+    ],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "site/rss.xml",
+      "site/sitemap.xml"
+    ],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json"
+    ],
+    "sync2": []
+  },
+  "step_seconds": {
+    "gate": 229.8,
+    "sync2": 0.6,
+    "closestatus": 27.6,
+    "cascade": 6.0,
+    "archive": 0.1,
+    "rebuild": 0.1,
+    "precheck": 1.0,
+    "selfref": 1.0,
+    "add": 0.3,
+    "pycompile": 0.2,
+    "backfill": 0.4,
+    "stats": 4.1,
+    "versions": 0.2,
+    "refreshartifacts": 37.4,
+    "index": 2.8,
+    "entrymap": 1.6,
+    "docnums": 0.0,
+    "regsurface": 0.1,
+    "mutation": 52.3,
+    "csp": 1.5,
+    "cspcheck": 1.0,
+    "sync": 0.5
+  }
+}

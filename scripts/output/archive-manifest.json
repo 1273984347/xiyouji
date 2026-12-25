@@ -1,7 +1,7 @@
 {
  "families": {
   "changelog": {
-   "covered": 1085,
+   "covered": 1086,
    "duplicates": {},
    "volumes": [
     {
@@ -61,15 +61,15 @@
      "w_min": 277
     },
     {
-     "bytes": 977229,
+     "bytes": 979640,
      "file": "CHANGELOG-ARCHIVE.md",
      "frozen": false,
-     "segs": 316,
-     "w_max": 1475,
+     "segs": 317,
+     "w_max": 1476,
      "w_min": 1152
     }
    ],
-   "w_max": 1475,
+   "w_max": 1476,
    "w_min": 277
   },
   "file-index": {
@@ -119,7 +119,7 @@
  ],
  "others": [
   {
-   "bytes": 383136,
+   "bytes": 383474,
    "file": "AGENTS-ARCHIVE.md"
   },
   {

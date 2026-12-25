@@ -931,3 +931,46 @@ if (!data || data.length === 0) {
 - [CHANGELOG.md](CHANGELOG.md) — W010 / W010.1 变更记录
 - scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log） — 反向索引
 - project_memory.md（Trae memory 项目级设计约定补充，路径见本地 memory 目录）
+
+---
+
+## 12. 品牌识别系统（新中式 · 2026-12-26）
+
+> 品牌层规范；细则与资产见 [modernization/brand/README.md](modernization/brand/README.md)。
+> 执行层（token / 组件 / 动效 / 无障碍）仍以 §1–§11 为准；本章不推翻既有「宣纸刻本」符号，
+> 只把它从「风格描述」升级为「品牌系统」。
+
+### 12.1 品牌名与定位
+
+- **品牌名：取经录**（唯一；页眉 / 字标 / OG / 图标 / favicon 一律用它）；副标「详解西游记 · 一百回数字人文」。
+- 基调：**新中式**——现代平面秩序（栅格 / 留白 / 无衬线正文）+ 中式符号抽象化（纸色·墨·朱砂 / 印 / 界行 / 回目 / 圈点批注）。
+  不做复古刻本（纸纹 / 线装 / 拟物），不做国潮流行（金边 / 祥云 / 飞檐 / 宫墙红）。
+- `MOYUN_RM` 仅作历史动效契约前缀保留在代码，不再作品牌露出。
+
+### 12.2 品牌三锚点
+
+| 锚点 | 定义 | 出现位置 |
+|---|---|---|
+| 印 Seal | 朱砂方印 + 纸色内框线 + 宋体单字「取」 | 页眉左、favicon、PWA 图标、OG 左上、图表角批点 |
+| 字 Type | 宋体标题（Noto Serif SC）/ 无衬线正文与数据（Noto Sans SC）/ 等宽仅代码与引文（JetBrains Mono） | 全站 |
+| 线 Rule | 1px 界行线（`#DCD3BF`）+ 大留白（计白当黑，留白 ≥ 1/3） | 版面边界与图表 |
+
+### 12.3 品牌色（沿用既有 token）
+
+- 宣纸 `#F5F0E4`（`--surface-canvas`）· 墨 `#1C1A17`（`--text-primary`）· 朱砂 `#C0392B`（`--accent-primary`，唯一强调）
+- 辅助：靛 `#40619E`（`--series-2`）· 赭 `#8E7D62`（`--series-3`）
+
+### 12.4 品牌层禁用（叠加 §10）
+
+- ❌ 水墨晕染 / 纸纹噪点 / 笔刷纹理（复古拟物）
+- ❌ 金色描边 / 渐变 / 发光 / 霓虹
+- ❌ 祥云 / 飞檐 / 灯笼 / 宫墙红（国潮符号）
+- ❌ 毛玻璃 / 3D 浮卡 / 大圆角卡片
+- ❌ 多色强调（只留朱砂单点）
+
+### 12.5 品牌资产
+
+`modernization/brand/assets/`：`seal-mark.svg` / `wordmark-light.svg` / `og-cover.svg` / `icon-512.svg` /
+`icon-maskable-512.svg` / `favicon-32.svg`（SVG 矢量源）。
+生成：`python modernization/brand/generate_assets.py`；预览：`modernization/brand/preview.html`。
+落地顺序（改页面）见 `modernization/brand/README.md` §9，另批执行。

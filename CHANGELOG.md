@@ -1,3 +1,14 @@
+### W1540（2026-12-26）：A 级瘦身批 2：源字体 3 ttf + 截图 PNG 159 个移出 64.92 MiB 并改写链接
+
+> **来源**：用户 2026-12-26 令继续 W1540 处理剩余 A 级文件并改写链接；批 1（W1539）已删 scripts/output 无引用历史快照 1169 件，本批处理源字体与截图 PNG。
+> - **源字体移出**：`assets/fonts/source/` 的 3 个 ttf（NotoSerifSC-var.ttf 23.96 MiB、JetBrainsMono-Medium/Regular.ttf）git rm（24.48 MiB）；保留 woff2 3 件与 font-subset-guide.md；文档规范禁改清单行更新（用户 2026-12-26 批准·git 历史可恢复）；font-subset-guide.md 加 W1540 注记。
+> - **docs/11 截图 PNG 移出**：121 个 PNG（27.10 MiB）git rm；`读者数据复盘.md` 3 处 PNG 链接改写为文字（截图已移出·W1540）；3 个视觉重设计样板 HTML 的 img 标签（19 处 src）改写为文字占位。
+> - **assets/design PNG 移出**：38 个 PNG（13.34 MiB）git rm；README 4 份声明改写（目录树 PNG 行去树前缀 + 反引号条目去反引号）；index.html 3 处 img 改写为文字占位；`check_design_asset_manifest.py` 0 FAIL。
+> - **合计**：162 个文件 / 64.92 MiB 移出（A 级两批累计 1331 件 / 81.55 MiB）；均从 git 历史可恢复（不做历史重写）。
+> - **验证（全绿）**：`verify_delivery.py --scope docs` 除提交范围外全绿；`check_design_asset_manifest.py` 0 FAIL；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1540·已提交·hash 待下批反填）。
+> - **文件**：CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/文档规范.md、assets/fonts/font-subset-guide.md、scripts/output/_w1540_spec.json
+
 ### W1539（2026-12-26）：A 级瘦身批 1：scripts/output 无引用历史快照删除（1169 件 / 16.63 MiB）
 
 > **来源**：用户 2026-12-26 令按建议先定唯一内容源与同步策略（W1538）再执行 A 级瘦身（W 批次分两批）；本批为批 1——scripts/output 无引用快照删除。
@@ -693,25 +704,9 @@
 > - **文件**：docs/03-主题与情节专题/五行理论.md、docs/04-文化与历史背景/明代诸刊本异文对照专题.md、docs/INDEX.md、scripts/output/stats.json、CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md
 
 
-### W1476（2026-12-15）：明代诸刊本异文对照专题（版本谱系补遗第二篇）
-
-**本批要点**（W1476·T1 文化篇小口子）：
-
-> **来源**：用户 2026-12-15 指令「接着做 T1，版本演变补遗这类小口子」「接着写明代诸刊本异文对照专题」。
-> - **缺口**：版本谱系纵向六阶段（《版本演变》）与纵向断口（W344 平话层）皆备，唯**横向明刊层**缺独立篇——杨闽斋/李卓吾仅被别篇零星提及（各 1 篇），聚星堂 0 次。本批补《明代诸刊本异文对照专题》（约 2400 字·八段式）。
-> - **四维对照**：① 世德堂本（1592·金陵唐氏·一百回·现存最早最完整·华阳洞天主人校）为基准线；② 杨闽斋本（1603·建阳·二十卷·**简本**）= 商业链下游——删易增难，不能拿简本校全本；③ 李卓吾评本（万历·**评点**）=「心猿」读法，评点层再评价（并辨真伪）；④ 外证：《永乐大典》卷 13139「梦斩泾河龙」↔ 第 9-10 回；《朴通事谚解》（约 1347）↔ 第 44 回车迟国。
-> - **异文四型**：删 / 改 / 增 / 移——最易误读的是「删」（简本通顺易被当成原貌）。
-> - **引文核验**：4 条 **100% 命中**（第 9 回金衣力士敕旨 / 第 10 回「是臣才一梦斩的」/ 第 12 回「写了取经文牒，用了通行宝印」/ 第 44 回车迟国名）。
-> - **术语**：首次「心猿」处补「孙悟空」（规范词）；引文 100%。
-> - **连带同步**：A5 卡片 43→44 · 段落 630→631 · 探针重跑（body 单页 + graphic 172 页）· 渲染档案刷新 · stats/stats 标记 16 处 · INDEX 988 篇 · sitemap 871 · RSS · reader 638 页 · 搜索索引 · CSP 零漂移。
-> - **验证**：`check_citations --file` 4 条 **100% 命中**；`check_glossary` **PASS**；`check_dashboard_kpi` **0 违规**；第 80/82 探针 **0 违例**；`verify_delivery --scope docs` **0 FAIL**。
-> - **改动分级**：1 篇新内容（2400 字）+ 元信息块/术语/探针/数字连带同步。
-> - **文件**：docs/04-文化与历史背景/明代诸刊本异文对照专题.md、docs/INDEX.md、scripts/output/stats.json、site/dashboard.html、site/data/search-index-docs.js、site/data/search-index-zh.js、site/en/search-index-en.js、CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md
-
-
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1539），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1540），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
