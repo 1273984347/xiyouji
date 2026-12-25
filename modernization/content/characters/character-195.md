@@ -48,7 +48,7 @@ related:
 - character-187
 - character-209
 - character-005
-verification_status: needs_review
+verification_status: no_citations
 verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/银角大王.md
 word_count: 2767

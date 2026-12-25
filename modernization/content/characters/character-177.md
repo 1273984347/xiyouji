@@ -23,7 +23,7 @@ places:
 chapter_refs: []
 source_refs: []
 related: []
-verification_status: needs_review
+verification_status: no_citations
 verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/边缘神祇深化专题.md
 word_count: 14242
@@ -43,7 +43,7 @@ in_search_index: true
 
 ## 一、引言：边缘神祇的天庭体制定位
 
-> "那土地慌忙迎进，施礼道：'大圣，小神不知大圣临凡，有失远迎。'"——第三十二回
+> **据第32回概括：**那土地慌忙迎进，施礼道：'大圣，小神不知大圣临凡，有失远迎。'（据第32回概括）
 
 在《西游记》的神祇谱系中，有一类角色始终站在聚光灯的边缘。他们不是如来那样端坐灵山定义规则的立法者，不是玉帝那样据守天庭行使主权的最高权力者，不是太上老君那样以道门长者之姿旁观的元老，也不是观音那样在路上全程操盘的项目经理。他们是土地、山神、城隍、灶王——天庭体制最末端的执行者，神谱里最底层的"公务员"。
 

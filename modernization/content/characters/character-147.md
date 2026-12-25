@@ -33,7 +33,7 @@ source_refs:
   anchor: source-083
   paragraph: null
 related: []
-verification_status: needs_review
+verification_status: no_citations
 verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/老鼠精深化专题.md
 word_count: 9420

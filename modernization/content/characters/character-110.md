@@ -36,7 +36,7 @@ related:
 - character-163
 - character-158
 - character-014
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/玉兔精.md
 word_count: 5949

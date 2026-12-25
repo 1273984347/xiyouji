@@ -36,7 +36,7 @@ source_refs:
   anchor: source-097
   paragraph: null
 related: []
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/白鹿精-方向二深化.md
 word_count: 4896

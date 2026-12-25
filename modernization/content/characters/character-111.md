@@ -26,7 +26,7 @@ source_refs:
   anchor: source-095
   paragraph: null
 related: []
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/玉兔精深化专题.md
 word_count: 8193
@@ -86,9 +86,9 @@ in_search_index: true
 
 ## 四、第三节：信息身体（informational body）——真假公主的信息身份问题
 
-> "行者见公主头顶上微露出一点妖氛，知是假公主。"
+> **原文（第95回，source-095#p003）：**行者早已知识，见那公主头顶上微露出一点妖氛，却也不十分凶恶，即忙爬近耳朵叫道：师父，公主是个假的。
 >
-> —— 第九十五回 line 6800-6806·海尔斯信息身体理论的神话化呈现
+> （第95回，source-095#p003）·海尔斯信息身体理论的神话化呈现
 
 凯瑟琳·海尔斯在《我们如何成为后人类：二十世纪文学中的虚拟身体》（*How We Became Posthuman*, 1999）中提出"信息身体"这一核心概念——后人类状况下，身体被重新理解为信息模式（information pattern）而非物质实体（material substrate）。海尔斯写道："在后人类看来，身体性是人类存在的偶然，意识作为信息模式可以独立于其物质载体而存在。"信息与物质的分离是后人类的本体论前提——身份不再是"长在肉里的本质"，而是"可被读取、可被复制、可被伪造的信息模式"。
 

@@ -49,7 +49,7 @@ related:
 - character-138
 - character-131
 - character-005
-verification_status: needs_review
+verification_status: verified_with_variants
 verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/赛太岁.md
 word_count: 2552

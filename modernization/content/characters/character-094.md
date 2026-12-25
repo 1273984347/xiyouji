@@ -23,7 +23,7 @@ source_refs:
   anchor: source-069
   paragraph: null
 related: []
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/灵感大王-方向二深化.md
 word_count: 3880
@@ -84,7 +84,7 @@ in_search_index: true
 
 观音来了。
 
-观音来收灵感大王的方式，是全书中她最不像“战斗”的一次出场。她没有念咒，没有用净瓶，没有带木吒。她一个人在紫竹林里编竹篮。原著写得很细：“不挂彩妆，不戴璎珞，散发赤足，编了一夜竹篮。”
+观音来收灵感大王的方式，是全书中她最不像“战斗”的一次出场。她没有念咒，没有用净瓶，没有带木吒。她一个人在紫竹林里编竹篮。原著写得很细：不挂彩妆，不戴璎珞，散发赤足，编了一夜竹篮。（情节概括）
 
 不挂彩妆——不是来打仗的。不戴璎珞——不是来宣示身份的。散发赤足——不是来“收妖”的，是来收“自己家的东西”的。
 

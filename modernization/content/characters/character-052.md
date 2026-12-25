@@ -33,7 +33,7 @@ source_refs:
   anchor: source-055
   paragraph: null
 related: []
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: 未核验
 original_path: docs/02-人物深度分析/女儿国国王深化专题.md
 word_count: 8012
@@ -127,7 +127,7 @@ in_search_index: true
 
 第55回 line 4231，女王送别唐僧：
 
-> 女王送至西关外，舍泪拭眼，强忍耐着。
+> **情节概括：**女王送至西关外，舍泪拭眼，强忍耐着。
 
 这一行是全书最安静的告别之一。沃纳（Michael Warner）在《异性恋的恐惧》（The Trouble with Normal）以及酷儿理论的一系列论述中提出"酷儿时间"（queer temporality）概念——指那些偏离异性婚姻、生育、传承这一正统时间表的时间体验。沃纳指出，异性正统时间表假设人应当在某一年龄结婚、某一年龄生育、某一年龄传宗接代，所有偏离这一时间表的生存方式——独身、无子、晚婚、不育、同性爱——都被视为"时间出了问题"。
 
