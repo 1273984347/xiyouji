@@ -212,5 +212,5 @@ site/data/business-model.html 写得清楚："5 大妖怪集团 100% 被收购·
 
 **Preflight 修正一项**：任务清单中"蟠桃稀缺度 9.5"实际为 Preflight 误记。据 site/data/power-resources.html 验证：蟠桃稀缺度=10（满分，最稀缺），9.5 是"平均获取难度"而非蟠桃单项稀缺度。本文已按真实数据修正为"蟠桃稀缺度满分（10 分）"，并保留"获取难度 9.5"语义于创作说明。
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [返回个人随笔](essay-001.md) · [关联随笔：西游与项目管理](essay-043.md) · [关联随笔：西游与现代组织管理](essay-031.md) · [关联数据：商业模型](../../site/data/business-model.html) · [关联数据：权力资源](../../site/data/power-resources.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回个人随笔](essay-001.md) · [关联随笔：西游与项目管理](essay-043.md) · [关联随笔：西游与现代组织管理](essay-031.md) · [关联数据：商业模型](../../site/data/business-model.html) · [关联数据：权力资源](../../site/data/power-resources.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [白龙马](../characters/character-128.md) · [第4回](../chapters/chapter-004.md) · [第74回](../chapters/chapter-074.md) · [第24回](../chapters/chapter-024.md)

@@ -195,5 +195,5 @@ line 1472 悟空试探唐僧。他口里答应"听教了"，心里却"怀不善"
 
 ---
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [认知心理学](../../site/data/cognitive-psychology.html) · [心猿哲学](../../site/data/philosophy.html) · [方法论矩阵](../../site/data/methodology-matrix.html) · [人物关系图](../../site/data/relationships.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [认知心理学](../../site/data/cognitive-psychology.html) · [心猿哲学](../../site/data/philosophy.html) · [方法论矩阵](../../site/data/methodology-matrix.html) · [人物关系图](../../site/data/relationships.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [菩提祖师](../characters/character-151.md) · [观音](../characters/character-167.md) · [第1回](../chapters/chapter-001.md) · [第4回](../chapters/chapter-004.md) · [第5回](../chapters/chapter-005.md)

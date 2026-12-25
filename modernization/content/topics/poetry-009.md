@@ -222,7 +222,7 @@ track: 教学讲解
 
 ## 关联文档
 
-**正向索引**：[CHANGELOG.md v2.2.37 W288](../../CHANGELOG.md)
+**正向索引**：CHANGELOG.md v2.2.37 W288
 **反向索引**：file-index.md W288（file-index 已于 W1521 退役·反向检索用 git log）
 
 ### 同方向专题
@@ -238,5 +238,5 @@ track: 教学讲解
 
 > **W288 | A6 诗词·词牌赏析四专题第四篇·水调歌头篇 | v2.2.37 | 水调歌头篇** · 四理论家（王国维+叶嘉莹+龙榆生+缪钺）+ 四核心概念（境界说+兴发感动+水调歌头格律+词体演进）+ 4 line 号（522/864/1393/7085）· 与 W226"西江月-水调歌头"词牌对话 + 与 W227"临江仙-水调歌头"词牌对话 + 与 W228"满庭芳-水调歌头"词牌对话 + 与 W192"思想-词牌"对话 + 与 W194"景物-词牌"对话
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [观音](../characters/character-167.md) · [第5回](../chapters/chapter-005.md) · [第22回](../chapters/chapter-022.md)

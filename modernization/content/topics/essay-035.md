@@ -265,5 +265,5 @@ J.L. 奥斯汀 1962 年《如何以言行事》提出：有些话语不是"描�
 - 与《西游与心理学》区分：心理学讲六耳猕猴的阴影整合（荣格），符号学讲六耳猕猴的拟像身份（鲍德里亚 hyperreal）
 - 与《西游与美学》区分：美学讲形式与意象（王国维有我之境/无我之境 + 本雅明灵光），符号学讲能指追所指的轨迹与所指的虚空（无字真经）
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [菩提祖师](../characters/character-151.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [第4回](../chapters/chapter-004.md) · [第57回](../chapters/chapter-057.md) · [第1回](../chapters/chapter-001.md)

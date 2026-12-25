@@ -188,5 +188,5 @@ track: 个人创作
 - 与《西游与社会学》区分：社会学讲科层制（弼马温/小妖牌号），音乐学讲仪轨的声音（礼乐/钟鼓）
 - 与《西游与美学》区分：美学讲形式与意象，音乐学讲声音的政治性
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [第4回](../chapters/chapter-004.md) · [第7回](../chapters/chapter-007.md) · [第91回](../chapters/chapter-091.md)

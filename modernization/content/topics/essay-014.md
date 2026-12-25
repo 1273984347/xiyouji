@@ -166,5 +166,5 @@ track: 个人创作
 
 ---
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [版本演变可视化](../../site/data/text-evolution.html) · [批评史长卷](../../site/data/criticism-history.html) · [解构作品](../../site/data/deconstruction.html) · [方法论矩阵](../../site/data/methodology-matrix.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [版本演变可视化](../../site/data/text-evolution.html) · [批评史长卷](../../site/data/criticism-history.html) · [解构作品](../../site/data/deconstruction.html) · [方法论矩阵](../../site/data/methodology-matrix.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [第4回](../chapters/chapter-004.md) · [第22回](../chapters/chapter-022.md)

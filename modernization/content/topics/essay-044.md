@@ -199,5 +199,5 @@ line 5120："八百八味每味三斤，共计二千四百二十四斤。"
 
 —— 详解西游记项目 · 2026-07
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-012.md)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-012.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [玉帝](../characters/character-112.md) · [如来](../characters/character-054.md) · [第4回](../chapters/chapter-004.md) · [第24回](../chapters/chapter-024.md) · [第53回](../chapters/chapter-053.md)

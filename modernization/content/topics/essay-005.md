@@ -223,5 +223,5 @@ track: 个人创作
 
 ---
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-014.md)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-014.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [白骨精](../characters/character-122.md) · [第1回](../chapters/chapter-001.md) · [第27回](../chapters/chapter-027.md) · [第22回](../chapters/chapter-022.md)

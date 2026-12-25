@@ -175,5 +175,5 @@ track: 个人创作
 
 风格遵循克制留白 melancholic：使用破折号/停顿/暗示，无稚气开头。加粗金句 3 处。
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-044.md)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-044.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [玉帝](../characters/character-112.md) · [第4回](../chapters/chapter-004.md) · [第24回](../chapters/chapter-024.md) · [第29回](../chapters/chapter-029.md)

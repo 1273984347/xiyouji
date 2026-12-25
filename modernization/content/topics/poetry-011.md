@@ -213,7 +213,7 @@ track: 教学讲解
 
 ## 关联文档
 
-**正向索引**：[CHANGELOG.md v2.2.36 W226](../../CHANGELOG.md)
+**正向索引**：CHANGELOG.md v2.2.36 W226
 **反向索引**：file-index.md W226（file-index 已于 W1521 退役·反向检索用 git log）
 
 ### 同方向专题
@@ -261,5 +261,5 @@ track: 教学讲解
 | 24 | 起承转合 | 龙榆生词牌结构学 | 四大节点对应西江月"起-承-转-合"四句结构 |
 | 25 | 兴发感动三层 | 叶嘉莹词学概念 | 形式之美+内容之美+生命之美三层词之美感 |
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [第5回](../chapters/chapter-005.md) · [第1回](../chapters/chapter-001.md) · [第7回](../chapters/chapter-007.md)

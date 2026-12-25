@@ -167,5 +167,5 @@ track: 个人创作
 - **与其他随笔关联**：与 W085 西游与化学（八卦炉化学反应器）形成"化学→物理"学科互补；与 W074 西游与数学（五千零四十八卷数字美学）形成"数学结构→物理涌现"基础互补
 - **物理学新维度开启**：A2 方向从 38 维度扩展到 39 维度
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [太上老君](../characters/character-041.md) · [六耳猕猴](../characters/character-016.md) · [第5回](../chapters/chapter-005.md) · [第7回](../chapters/chapter-007.md) · [第57回](../chapters/chapter-057.md)

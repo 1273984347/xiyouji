@@ -222,5 +222,5 @@ Preflight 事实核查发现一处偏差，已修正：
 
 跨回目情节检查：紧箍咒首次念动锚定第14回；真假美猴王锚定第58回；如来掌心锚定第7回；菩提赶徒锚定第2回；项目验收锚定第99回。无跨回目侵入。
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [西游与 AI 时代](essay-002.md) · [西游与项目管理](essay-043.md) · [西游与流亡者](essay-028.md) · [认知心理学视角](../../site/data/cognitive-psychology.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [西游与 AI 时代](essay-002.md) · [西游与项目管理](essay-043.md) · [西游与流亡者](essay-028.md) · [认知心理学视角](../../site/data/cognitive-psychology.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [白龙马](../characters/character-128.md) · [第22回](../chapters/chapter-022.md) · [第57回](../chapters/chapter-057.md) · [第1回](../chapters/chapter-001.md)

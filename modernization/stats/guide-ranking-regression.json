@@ -1,0 +1,11 @@
+{
+  "note": "现索引（16,682 块，2026-12-25 重建）上的 dev20+old36 排序回归基线。漂移诊断见 goals/xiyouji/files/xiyouji-guide-ranking-drift.md：dev20 Hit@1 0.833->0.722 根因为引文阶段 verification_status 升级改变核验先验乘数（needs_review 0.96 -> verified 1.06 / verified_with_variants 1.03），非构建不确定性、非 summary/链接修复、非拒答否决层。test20 不重跑（留出纪律），INV-14 的 0.944 为旧索引历史结果。",
+  "index_chunk_count": 16682,
+  "index_doc_count": 910,
+  "dev20": {"questions": 20, "answerable": 18, "recall_at_5": 1.0, "hit_at_1": 0.722, "hit_at_1_n": 13, "refusal_accuracy": 1.0},
+  "old36": {"questions": 36, "answerable": 32, "recall_at_5": 1.0, "hit_at_1": 0.812, "hit_at_1_n": 26, "refusal_accuracy": 1.0},
+  "flips_vs_old_index": [
+    {"question": "沙僧在流沙河为什么要吃取经人", "old_top1": "character-086", "new_top1": "character-088", "new_top1_score": 277.4, "expected_score": 275.71},
+    {"question": "黑水河的鼍龙是谁的外甥", "old_top1": "chapter-043", "new_top1": "deep-reading-039", "new_top1_score": 303.51, "expected_score": 301.6}
+  ]
+}

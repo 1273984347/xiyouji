@@ -180,5 +180,5 @@ track: 个人创作
 
 ---
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [白骨精](../characters/character-122.md) · [第27回](../chapters/chapter-027.md) · [第7回](../chapters/chapter-007.md) · [第57回](../chapters/chapter-057.md)

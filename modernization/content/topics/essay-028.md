@@ -222,5 +222,5 @@ track: 个人创作
 
 ---
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [返回个人随笔](essay-001.md) · [关联：角色思维模型](cognition-003.md) · [关系](../../site/data/relationships.html) · [哲学](../../site/data/philosophy.html) · [命运与轮回](../../site/data/karma-reincarnation.html) · [打工人职场](../../site/data/workplace.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回个人随笔](essay-001.md) · [关联：角色思维模型](cognition-003.md) · [关系](../../site/data/relationships.html) · [哲学](../../site/data/philosophy.html) · [命运与轮回](../../site/data/karma-reincarnation.html) · [打工人职场](../../site/data/workplace.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [白龙马](../characters/character-128.md) · [第22回](../chapters/chapter-022.md) · [第4回](../chapters/chapter-004.md) · [第5回](../chapters/chapter-005.md)

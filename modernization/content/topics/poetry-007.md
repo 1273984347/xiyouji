@@ -291,5 +291,5 @@ fullTitle: "第1回 灵根育孕源流出 心性修持大道生"
 >   - 第22回 title@line1936 ✓ num:22@line1935 ✓
 >   - 第100回 title@line7086 ✓ num:100@line7085 ✓（任务原值 7085 已修正为 7086）
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [白龙马](../characters/character-128.md) · [如来](../characters/character-054.md) · [第1回](../chapters/chapter-001.md) · [第5回](../chapters/chapter-005.md) · [第7回](../chapters/chapter-007.md) · [开篇诗专题](topic-086.md)

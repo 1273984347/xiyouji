@@ -1,0 +1,1570 @@
+{
+  "generated": "2026-12-25",
+  "method": "纯文本stat/read盘点，未运行仓库代码；token估算=文本字符数/1.8（中文md粗估，±30%）；mtime为克隆检出时间，不作新旧依据",
+  "repo_root": "/home/hatch/workspace/xiyouji-audit/repo-full",
+  "categories": {
+    "root_governance_md": {
+      "files": 9,
+      "bytes": 326125,
+      "text_files": 9,
+      "text_bytes": 326125,
+      "text_chars": 197642,
+      "est_tokens_chars_div_1.8": 109801,
+      "largest": [
+        {
+          "path": "CHANGELOG.md",
+          "bytes": 169133,
+          "ext": ".md",
+          "chars": 103300
+        },
+        {
+          "path": "DESIGN.md",
+          "bytes": 56878,
+          "ext": ".md",
+          "chars": 36484
+        },
+        {
+          "path": "HANDOVER.md",
+          "bytes": 40383,
+          "ext": ".md",
+          "chars": 21633
+        },
+        {
+          "path": "STRUCTURE.md",
+          "bytes": 35706,
+          "ext": ".md",
+          "chars": 21524
+        },
+        {
+          "path": "AGENTS.md",
+          "bytes": 11837,
+          "ext": ".md",
+          "chars": 6892
+        },
+        {
+          "path": "pitfalls.md",
+          "bytes": 4957,
+          "ext": ".md",
+          "chars": 3923
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "bytes": 3343,
+          "ext": ".md",
+          "chars": 1878
+        },
+        {
+          "path": "TODOS.md",
+          "bytes": 3070,
+          "ext": ".md",
+          "chars": 1570
+        },
+        {
+          "path": "CLAUDE.md",
+          "bytes": 818,
+          "ext": ".md",
+          "chars": 438
+        }
+      ]
+    },
+    "root_all_md": {
+      "files": 14,
+      "bytes": 382497,
+      "text_files": 14,
+      "text_bytes": 382497,
+      "text_chars": 238417,
+      "est_tokens_chars_div_1.8": 132454,
+      "largest": [
+        {
+          "path": "CHANGELOG.md",
+          "bytes": 169133,
+          "ext": ".md",
+          "chars": 103300
+        },
+        {
+          "path": "DESIGN.md",
+          "bytes": 56878,
+          "ext": ".md",
+          "chars": 36484
+        },
+        {
+          "path": "HANDOVER.md",
+          "bytes": 40383,
+          "ext": ".md",
+          "chars": 21633
+        },
+        {
+          "path": "STRUCTURE.md",
+          "bytes": 35706,
+          "ext": ".md",
+          "chars": 21524
+        },
+        {
+          "path": "README.en.md",
+          "bytes": 23898,
+          "ext": ".md",
+          "chars": 22698
+        },
+        {
+          "path": "README.md",
+          "bytes": 23046,
+          "ext": ".md",
+          "chars": 13465
+        },
+        {
+          "path": "AGENTS.md",
+          "bytes": 11837,
+          "ext": ".md",
+          "chars": 6892
+        },
+        {
+          "path": "pitfalls.md",
+          "bytes": 4957,
+          "ext": ".md",
+          "chars": 3923
+        },
+        {
+          "path": "SECURITY.md",
+          "bytes": 4341,
+          "ext": ".md",
+          "chars": 2206
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "bytes": 3343,
+          "ext": ".md",
+          "chars": 1878
+        }
+      ]
+    },
+    "dot_agent": {
+      "files": 2,
+      "bytes": 12963,
+      "text_files": 2,
+      "text_bytes": 12963,
+      "text_chars": 6775,
+      "est_tokens_chars_div_1.8": 3764,
+      "largest": [
+        {
+          "path": ".agent/skills/puti-shouye/SKILL.md",
+          "bytes": 6550,
+          "ext": ".md",
+          "chars": 3220
+        },
+        {
+          "path": ".agent/skills/huoyan-jinjing/SKILL.md",
+          "bytes": 6413,
+          "ext": ".md",
+          "chars": 3555
+        }
+      ]
+    },
+    "tmpe": {
+      "files": 2,
+      "bytes": 5651,
+      "text_files": 2,
+      "text_bytes": 5651,
+      "text_chars": 3979,
+      "est_tokens_chars_div_1.8": 2211,
+      "largest": [
+        {
+          "path": "tmpe/README.md",
+          "bytes": 2849,
+          "ext": ".md",
+          "chars": 1507
+        },
+        {
+          "path": "tmpe/policy.yml",
+          "bytes": 2802,
+          "ext": ".yml",
+          "chars": 2472
+        }
+      ]
+    },
+    "github": {
+      "files": 21,
+      "bytes": 146397,
+      "text_files": 20,
+      "text_bytes": 145287,
+      "text_chars": 114061,
+      "est_tokens_chars_div_1.8": 63367,
+      "largest": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "bytes": 36922,
+          "ext": ".yml",
+          "chars": 29341
+        },
+        {
+          "path": ".github/workflows/screenshot-review.yml",
+          "bytes": 24443,
+          "ext": ".yml",
+          "chars": 19835
+        },
+        {
+          "path": ".github/workflows/README.md",
+          "bytes": 22564,
+          "ext": ".md",
+          "chars": 15790
+        },
+        {
+          "path": ".github/workflows/release.yml",
+          "bytes": 15357,
+          "ext": ".yml",
+          "chars": 12775
+        },
+        {
+          "path": ".github/workflows/perf.yml",
+          "bytes": 11454,
+          "ext": ".yml",
+          "chars": 10009
+        },
+        {
+          "path": ".github/workflows/security.yml",
+          "bytes": 8450,
+          "ext": ".yml",
+          "chars": 6600
+        },
+        {
+          "path": ".github/workflows/workflow-lint.yml",
+          "bytes": 5488,
+          "ext": ".yml",
+          "chars": 3941
+        },
+        {
+          "path": ".github/workflows/dependency-audit.yml",
+          "bytes": 4769,
+          "ext": ".yml",
+          "chars": 4138
+        },
+        {
+          "path": ".github/workflows/ci-sim.yml",
+          "bytes": 2290,
+          "ext": ".yml",
+          "chars": 1637
+        },
+        {
+          "path": ".github/README-internal.md",
+          "bytes": 1875,
+          "ext": ".md",
+          "chars": 991
+        }
+      ]
+    },
+    "docs00_governance": {
+      "files": 10,
+      "bytes": 208403,
+      "text_files": 10,
+      "text_bytes": 208403,
+      "text_chars": 120686,
+      "est_tokens_chars_div_1.8": 67048,
+      "largest": [
+        {
+          "path": "docs/00-导读/W批次编号对账表.md",
+          "bytes": 68543,
+          "ext": ".md",
+          "chars": 40589
+        },
+        {
+          "path": "docs/00-导读/文档规范.md",
+          "bytes": 62935,
+          "ext": ".md",
+          "chars": 33757
+        },
+        {
+          "path": "docs/00-导读/遗留总账.md",
+          "bytes": 31127,
+          "ext": ".md",
+          "chars": 17305
+        },
+        {
+          "path": "docs/00-导读/design.md",
+          "bytes": 14031,
+          "ext": ".md",
+          "chars": 11607
+        },
+        {
+          "path": "docs/00-导读/项目说明.md",
+          "bytes": 12105,
+          "ext": ".md",
+          "chars": 6530
+        },
+        {
+          "path": "docs/00-导读/统计口径说明.md",
+          "bytes": 7290,
+          "ext": ".md",
+          "chars": 3966
+        },
+        {
+          "path": "docs/00-导读/新Agent启动Prompt.md",
+          "bytes": 5471,
+          "ext": ".md",
+          "chars": 2942
+        },
+        {
+          "path": "docs/00-导读/协议边界速查.md",
+          "bytes": 5052,
+          "ext": ".md",
+          "chars": 2951
+        },
+        {
+          "path": "docs/00-导读/INDEX.md",
+          "bytes": 971,
+          "ext": ".md",
+          "chars": 560
+        },
+        {
+          "path": "docs/00-导读/README.md",
+          "bytes": 878,
+          "ext": ".md",
+          "chars": 479
+        }
+      ]
+    },
+    "docs00_all": {
+      "files": 14,
+      "bytes": 229490,
+      "text_files": 14,
+      "text_bytes": 229490,
+      "text_chars": 130038,
+      "est_tokens_chars_div_1.8": 72243,
+      "largest": [
+        {
+          "path": "docs/00-导读/W批次编号对账表.md",
+          "bytes": 68543,
+          "ext": ".md",
+          "chars": 40589
+        },
+        {
+          "path": "docs/00-导读/文档规范.md",
+          "bytes": 62935,
+          "ext": ".md",
+          "chars": 33757
+        },
+        {
+          "path": "docs/00-导读/遗留总账.md",
+          "bytes": 31127,
+          "ext": ".md",
+          "chars": 17305
+        },
+        {
+          "path": "docs/00-导读/design.md",
+          "bytes": 14031,
+          "ext": ".md",
+          "chars": 11607
+        },
+        {
+          "path": "docs/00-导读/项目说明.md",
+          "bytes": 12105,
+          "ext": ".md",
+          "chars": 6530
+        },
+        {
+          "path": "docs/00-导读/统计口径说明.md",
+          "bytes": 7290,
+          "ext": ".md",
+          "chars": 3966
+        },
+        {
+          "path": "docs/00-导读/缘起总纲-取经是训练.md",
+          "bytes": 6714,
+          "ext": ".md",
+          "chars": 2916
+        },
+        {
+          "path": "docs/00-导读/新Agent启动Prompt.md",
+          "bytes": 5471,
+          "ext": ".md",
+          "chars": 2942
+        },
+        {
+          "path": "docs/00-导读/术语表.md",
+          "bytes": 5439,
+          "ext": ".md",
+          "chars": 2419
+        },
+        {
+          "path": "docs/00-导读/版本概览.md",
+          "bytes": 5406,
+          "ext": ".md",
+          "chars": 2149
+        }
+      ]
+    },
+    "docs10_methodology": {
+      "files": 30,
+      "bytes": 285933,
+      "text_files": 30,
+      "text_bytes": 285933,
+      "text_chars": 154749,
+      "est_tokens_chars_div_1.8": 85972,
+      "largest": [
+        {
+          "path": "docs/10-方法论沉淀/素材批处理与判据自证方法论.md",
+          "bytes": 32165,
+          "ext": ".md",
+          "chars": 15206
+        },
+        {
+          "path": "docs/10-方法论沉淀/E1铁律.md",
+          "bytes": 31451,
+          "ext": ".md",
+          "chars": 18201
+        },
+        {
+          "path": "docs/10-方法论沉淀/批次交付流水线.md",
+          "bytes": 23585,
+          "ext": ".md",
+          "chars": 13028
+        },
+        {
+          "path": "docs/10-方法论沉淀/Preflight与Subagent模板.md",
+          "bytes": 20195,
+          "ext": ".md",
+          "chars": 12518
+        },
+        {
+          "path": "docs/10-方法论沉淀/README.md",
+          "bytes": 17502,
+          "ext": ".md",
+          "chars": 9553
+        },
+        {
+          "path": "docs/10-方法论沉淀/DRL真循环.md",
+          "bytes": 14454,
+          "ext": ".md",
+          "chars": 8707
+        },
+        {
+          "path": "docs/10-方法论沉淀/白屏三连根因复盘与防回归清单.md",
+          "bytes": 11607,
+          "ext": ".md",
+          "chars": 6233
+        },
+        {
+          "path": "docs/10-方法论沉淀/归档分卷维护手册.md",
+          "bytes": 11092,
+          "ext": ".md",
+          "chars": 6967
+        },
+        {
+          "path": "docs/10-方法论沉淀/CI提速与门禁健壮性方法论.md",
+          "bytes": 11074,
+          "ext": ".md",
+          "chars": 5553
+        },
+        {
+          "path": "docs/10-方法论沉淀/多Agent干扰治理与touches纪律.md",
+          "bytes": 10055,
+          "ext": ".md",
+          "chars": 5058
+        }
+      ]
+    },
+    "docs11_reports_all": {
+      "files": 506,
+      "bytes": 37330648,
+      "text_files": 280,
+      "text_bytes": 7005808,
+      "text_chars": 3946840,
+      "est_tokens_chars_div_1.8": 2192689,
+      "largest": [
+        {
+          "path": "docs/11-方案报告/设计与架构方案/视觉重设计样板/己-零参考甲-读数台/shots/landing-full-dark.png",
+          "bytes": 1047825,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "docs/11-方案报告/设计与架构方案/视觉重设计样板/己-零参考甲-读数台/shots/landing-full-light.png",
+          "bytes": 1037272,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "docs/11-方案报告/审查与评审/图表审查截图/customs-dark.png",
+          "bytes": 504028,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "docs/11-方案报告/审查与评审/图表审查截图/customs-light.png",
+          "bytes": 499508,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "docs/11-方案报告/审查与评审/图表审查截图/benchmark-dark.png",
+          "bytes": 493903,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "docs/11-方案报告/审查与评审/图表审查截图/benchmark-light.png",
+          "bytes": 493903,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "docs/11-方案报告/设计与架构方案/视觉重设计样板/壬-零参考乙2-墨栏/shots/reader-dark-1280.png",
+          "bytes": 488172,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "docs/11-方案报告/审查与评审/图表审查截图/ecology-dark.png",
+          "bytes": 487260,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "docs/11-方案报告/审查与评审/图表审查截图/ecology-light.png",
+          "bytes": 485796,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "docs/11-方案报告/设计与架构方案/视觉重设计样板/壬-零参考乙2-墨栏/shots/reader-light-1280.png",
+          "bytes": 485193,
+          "ext": ".png",
+          "chars": null
+        }
+      ]
+    },
+    "docs11_reports_md": {
+      "files": 280,
+      "bytes": 7005808,
+      "text_files": 280,
+      "text_bytes": 7005808,
+      "text_chars": 3946840,
+      "est_tokens_chars_div_1.8": 2192689,
+      "largest": [
+        {
+          "path": "docs/11-方案报告/README.md",
+          "bytes": 279639,
+          "ext": ".md",
+          "chars": 145495
+        },
+        {
+          "path": "docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md",
+          "bytes": 110843,
+          "ext": ".md",
+          "chars": 62930
+        },
+        {
+          "path": "docs/11-方案报告/调研与数据复盘/西游记GitHub生态全景调研报告-2026-10-31.md",
+          "bytes": 80017,
+          "ext": ".md",
+          "chars": 48963
+        },
+        {
+          "path": "docs/11-方案报告/计划方案/T09-任务计划执行与经验沉淀报告-2026-10-22.md",
+          "bytes": 73342,
+          "ext": ".md",
+          "chars": 42559
+        },
+        {
+          "path": "docs/11-方案报告/设计与架构方案/系统架构方案-分层模块与部署-2026-10-20.md",
+          "bytes": 63516,
+          "ext": ".md",
+          "chars": 38311
+        },
+        {
+          "path": "docs/11-方案报告/计划方案/T10-任务计划执行与经验沉淀报告-2026-10-22.md",
+          "bytes": 63198,
+          "ext": ".md",
+          "chars": 37002
+        },
+        {
+          "path": "docs/11-方案报告/计划方案/T15-任务计划执行与经验沉淀报告-2026-10-23.md",
+          "bytes": 59363,
+          "ext": ".md",
+          "chars": 32606
+        },
+        {
+          "path": "docs/11-方案报告/计划方案/执行前计划-T04-站内阅读入口打通与阅读页体验封装.md",
+          "bytes": 58258,
+          "ext": ".md",
+          "chars": 34627
+        },
+        {
+          "path": "docs/11-方案报告/计划方案/T87-任务计划执行与经验沉淀报告-2026-11-05.md",
+          "bytes": 56089,
+          "ext": ".md",
+          "chars": 31076
+        },
+        {
+          "path": "docs/11-方案报告/计划方案/T21-任务计划执行与经验沉淀报告-2026-10-25.md",
+          "bytes": 55732,
+          "ext": ".md",
+          "chars": 30528
+        }
+      ]
+    },
+    "docs12_prompts": {
+      "files": 14,
+      "bytes": 71000,
+      "text_files": 14,
+      "text_bytes": 71000,
+      "text_chars": 33037,
+      "est_tokens_chars_div_1.8": 18354,
+      "largest": [
+        {
+          "path": "docs/12-提示词库/03-工作复盘提示词.md",
+          "bytes": 22513,
+          "ext": ".md",
+          "chars": 9892
+        },
+        {
+          "path": "docs/12-提示词库/04-任务执行提示词.md",
+          "bytes": 13214,
+          "ext": ".md",
+          "chars": 6270
+        },
+        {
+          "path": "docs/12-提示词库/05-项目审查任务书.md",
+          "bytes": 7023,
+          "ext": ".md",
+          "chars": 3121
+        },
+        {
+          "path": "docs/12-提示词库/00-总目录.md",
+          "bytes": 6237,
+          "ext": ".md",
+          "chars": 3194
+        },
+        {
+          "path": "docs/12-提示词库/09-导师提问流程.md",
+          "bytes": 3846,
+          "ext": ".md",
+          "chars": 1578
+        },
+        {
+          "path": "docs/12-提示词库/11-colors.md",
+          "bytes": 3764,
+          "ext": ".md",
+          "chars": 2350
+        },
+        {
+          "path": "docs/12-提示词库/07-安全架构准则.md",
+          "bytes": 3434,
+          "ext": ".md",
+          "chars": 1399
+        },
+        {
+          "path": "docs/12-提示词库/08-团队角色分工.md",
+          "bytes": 2367,
+          "ext": ".md",
+          "chars": 1060
+        },
+        {
+          "path": "docs/12-提示词库/02-写作与输出规范.md",
+          "bytes": 2226,
+          "ext": ".md",
+          "chars": 983
+        },
+        {
+          "path": "docs/12-提示词库/10-创意写作题.md",
+          "bytes": 1902,
+          "ext": ".md",
+          "chars": 821
+        }
+      ]
+    },
+    "docs_agent": {
+      "files": 16,
+      "bytes": 441908,
+      "text_files": 16,
+      "text_bytes": 441908,
+      "text_chars": 232544,
+      "est_tokens_chars_div_1.8": 129191,
+      "largest": [
+        {
+          "path": "docs/agent/pitfalls-topics/flow-collab.md",
+          "bytes": 144623,
+          "ext": ".md",
+          "chars": 72988
+        },
+        {
+          "path": "docs/agent/pitfalls-topics/css-visual.md",
+          "bytes": 68950,
+          "ext": ".md",
+          "chars": 32072
+        },
+        {
+          "path": "docs/agent/gates.md",
+          "bytes": 60976,
+          "ext": ".md",
+          "chars": 36750
+        },
+        {
+          "path": "docs/agent/agent-relay-protocol.md",
+          "bytes": 36149,
+          "ext": ".md",
+          "chars": 22243
+        },
+        {
+          "path": "docs/agent/pitfalls-topics/git-concurrency.md",
+          "bytes": 30613,
+          "ext": ".md",
+          "chars": 16043
+        },
+        {
+          "path": "docs/agent/pitfalls-topics/data-trust.md",
+          "bytes": 25294,
+          "ext": ".md",
+          "chars": 12483
+        },
+        {
+          "path": "docs/agent/pitfalls-topics/cascade-changelog.md",
+          "bytes": 21814,
+          "ext": ".md",
+          "chars": 11144
+        },
+        {
+          "path": "docs/agent/pitfalls-topics/js-csp-runtime.md",
+          "bytes": 10507,
+          "ext": ".md",
+          "chars": 5839
+        },
+        {
+          "path": "docs/agent/MAINTAINING.md",
+          "bytes": 9492,
+          "ext": ".md",
+          "chars": 5255
+        },
+        {
+          "path": "docs/agent/adversarial-audit-prompt.md",
+          "bytes": 7979,
+          "ext": ".md",
+          "chars": 3978
+        }
+      ]
+    },
+    "docs_guardrails": {
+      "files": 2,
+      "bytes": 9723,
+      "text_files": 2,
+      "text_bytes": 9723,
+      "text_chars": 6124,
+      "est_tokens_chars_div_1.8": 3402,
+      "largest": [
+        {
+          "path": "docs/agent-guardrails/merge-patch.md",
+          "bytes": 7382,
+          "ext": ".md",
+          "chars": 4826
+        },
+        {
+          "path": "docs/agent-guardrails/self-check.md",
+          "bytes": 2341,
+          "ext": ".md",
+          "chars": 1298
+        }
+      ]
+    },
+    "docs_superpowers": {
+      "files": 12,
+      "bytes": 200862,
+      "text_files": 12,
+      "text_bytes": 200862,
+      "text_chars": 116583,
+      "est_tokens_chars_div_1.8": 64768,
+      "largest": [
+        {
+          "path": "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
+          "bytes": 51926,
+          "ext": ".md",
+          "chars": 31655
+        },
+        {
+          "path": "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md",
+          "bytes": 44048,
+          "ext": ".md",
+          "chars": 26110
+        },
+        {
+          "path": "docs/superpowers/plans/2026-10-14-interference-governance-roadmap.md",
+          "bytes": 24914,
+          "ext": ".md",
+          "chars": 12748
+        },
+        {
+          "path": "docs/superpowers/plans/w0728-code-refactor.md",
+          "bytes": 19085,
+          "ext": ".md",
+          "chars": 13008
+        },
+        {
+          "path": "docs/superpowers/plans/2026-09-30-maintenance-backlog-registry.md",
+          "bytes": 16265,
+          "ext": ".md",
+          "chars": 8644
+        },
+        {
+          "path": "docs/superpowers/plans/2026-10-11-version-space-inventory.md",
+          "bytes": 10180,
+          "ext": ".md",
+          "chars": 5634
+        },
+        {
+          "path": "docs/superpowers/plans/2026-10-18-pd3-heuristic-review-report.md",
+          "bytes": 9814,
+          "ext": ".md",
+          "chars": 5325
+        },
+        {
+          "path": "docs/superpowers/plans/2026-12-02-reader-data-source-recovery.md",
+          "bytes": 8100,
+          "ext": ".md",
+          "chars": 4313
+        },
+        {
+          "path": "docs/superpowers/plans/2026-10-11-agents-layered-restructure.md",
+          "bytes": 7847,
+          "ext": ".md",
+          "chars": 4201
+        },
+        {
+          "path": "docs/superpowers/plans/2026-12-02-lfs-text-purity-failclosed-fix.md",
+          "bytes": 3067,
+          "ext": ".md",
+          "chars": 1920
+        }
+      ]
+    },
+    "docs_templates_index": {
+      "files": 3,
+      "bytes": 129883,
+      "text_files": 2,
+      "text_bytes": 123476,
+      "text_chars": 58208,
+      "est_tokens_chars_div_1.8": 32338,
+      "largest": [
+        {
+          "path": "docs/INDEX.md",
+          "bytes": 121723,
+          "ext": ".md",
+          "chars": 57095
+        },
+        {
+          "path": "docs/_templates/duipai/duipai.py",
+          "bytes": 6407,
+          "ext": ".py",
+          "chars": null
+        },
+        {
+          "path": "docs/_templates/duipai/README.md",
+          "bytes": 1753,
+          "ext": ".md",
+          "chars": 1113
+        }
+      ]
+    },
+    "archive_all": {
+      "files": 1738,
+      "bytes": 60211032,
+      "text_files": 501,
+      "text_bytes": 11166865,
+      "text_chars": 6858887,
+      "est_tokens_chars_div_1.8": 3810493,
+      "largest": [
+        {
+          "path": "archive/scripts/batches/w8xx/_w876_baseline_after.json",
+          "bytes": 9456084,
+          "ext": ".json",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w8xx/_w876_baseline_before.json",
+          "bytes": 9456069,
+          "ext": ".json",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w8xx/_w851_visual_snapshot_after.json",
+          "bytes": 8022249,
+          "ext": ".json",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w8xx/_w851_visual_snapshot_before.json",
+          "bytes": 8022249,
+          "ext": ".json",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w9xx/_w999_sheet.png",
+          "bytes": 3329683,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "archive/docs/CHANGELOG-ARCHIVE-tier2.md",
+          "bytes": 1044485,
+          "ext": ".md",
+          "chars": 582241
+        },
+        {
+          "path": "archive/docs/CHANGELOG-ARCHIVE.md",
+          "bytes": 957929,
+          "ext": ".md",
+          "chars": 575909
+        },
+        {
+          "path": "archive/docs/W批次编号对账表-ARCHIVE.md",
+          "bytes": 945037,
+          "ext": ".md",
+          "chars": 589917
+        },
+        {
+          "path": "archive/docs/file-index-ARCHIVE-tier2.md",
+          "bytes": 922907,
+          "ext": ".md",
+          "chars": 601564
+        },
+        {
+          "path": "archive/scripts/batches/w9xx/_w986_chap_sheet.png",
+          "bytes": 840604,
+          "ext": ".png",
+          "chars": null
+        }
+      ]
+    },
+    "archive_md": {
+      "files": 118,
+      "bytes": 10668802,
+      "text_files": 118,
+      "text_bytes": 10668802,
+      "text_chars": 6508689,
+      "est_tokens_chars_div_1.8": 3615938,
+      "largest": [
+        {
+          "path": "archive/docs/CHANGELOG-ARCHIVE-tier2.md",
+          "bytes": 1044485,
+          "ext": ".md",
+          "chars": 582241
+        },
+        {
+          "path": "archive/docs/CHANGELOG-ARCHIVE.md",
+          "bytes": 957929,
+          "ext": ".md",
+          "chars": 575909
+        },
+        {
+          "path": "archive/docs/W批次编号对账表-ARCHIVE.md",
+          "bytes": 945037,
+          "ext": ".md",
+          "chars": 589917
+        },
+        {
+          "path": "archive/docs/file-index-ARCHIVE-tier2.md",
+          "bytes": 922907,
+          "ext": ".md",
+          "chars": 601564
+        },
+        {
+          "path": "archive/docs/file-index-ARCHIVE-tier2-W335-W979.md",
+          "bytes": 825556,
+          "ext": ".md",
+          "chars": 559617
+        },
+        {
+          "path": "archive/docs/file-index-ARCHIVE.md",
+          "bytes": 738958,
+          "ext": ".md",
+          "chars": 503167
+        },
+        {
+          "path": "archive/docs/file-index-ARCHIVE-tier2-W1080-W1151.md",
+          "bytes": 722295,
+          "ext": ".md",
+          "chars": 506924
+        },
+        {
+          "path": "archive/docs/CHANGELOG-ARCHIVE-tier2-W1001-W1151.md",
+          "bytes": 496705,
+          "ext": ".md",
+          "chars": 311153
+        },
+        {
+          "path": "archive/docs/CHANGELOG-ARCHIVE-tier2-W673-W813.md",
+          "bytes": 436783,
+          "ext": ".md",
+          "chars": 255770
+        },
+        {
+          "path": "archive/docs/pitfalls-detail-ARCHIVE.md",
+          "bytes": 395430,
+          "ext": ".md",
+          "chars": 189585
+        }
+      ]
+    },
+    "archive_docs": {
+      "files": 111,
+      "bytes": 11171762,
+      "text_files": 100,
+      "text_bytes": 10660498,
+      "text_chars": 6469641,
+      "est_tokens_chars_div_1.8": 3594245,
+      "largest": [
+        {
+          "path": "archive/docs/CHANGELOG-ARCHIVE-tier2.md",
+          "bytes": 1044485,
+          "ext": ".md",
+          "chars": 582241
+        },
+        {
+          "path": "archive/docs/CHANGELOG-ARCHIVE.md",
+          "bytes": 957929,
+          "ext": ".md",
+          "chars": 575909
+        },
+        {
+          "path": "archive/docs/W批次编号对账表-ARCHIVE.md",
+          "bytes": 945037,
+          "ext": ".md",
+          "chars": 589917
+        },
+        {
+          "path": "archive/docs/file-index-ARCHIVE-tier2.md",
+          "bytes": 922907,
+          "ext": ".md",
+          "chars": 601564
+        },
+        {
+          "path": "archive/docs/file-index-ARCHIVE-tier2-W335-W979.md",
+          "bytes": 825556,
+          "ext": ".md",
+          "chars": 559617
+        },
+        {
+          "path": "archive/docs/file-index-ARCHIVE.md",
+          "bytes": 738958,
+          "ext": ".md",
+          "chars": 503167
+        },
+        {
+          "path": "archive/docs/file-index-ARCHIVE-tier2-W1080-W1151.md",
+          "bytes": 722295,
+          "ext": ".md",
+          "chars": 506924
+        },
+        {
+          "path": "archive/docs/CHANGELOG-ARCHIVE-tier2-W1001-W1151.md",
+          "bytes": 496705,
+          "ext": ".md",
+          "chars": 311153
+        },
+        {
+          "path": "archive/docs/CHANGELOG-ARCHIVE-tier2-W673-W813.md",
+          "bytes": 436783,
+          "ext": ".md",
+          "chars": 255770
+        },
+        {
+          "path": "archive/docs/pitfalls-detail-ARCHIVE.md",
+          "bytes": 395430,
+          "ext": ".md",
+          "chars": 189585
+        }
+      ]
+    },
+    "archive_scripts": {
+      "files": 1619,
+      "bytes": 48921623,
+      "text_files": 399,
+      "text_bytes": 482673,
+      "text_chars": 374214,
+      "est_tokens_chars_div_1.8": 207897,
+      "largest": [
+        {
+          "path": "archive/scripts/batches/w8xx/_w876_baseline_after.json",
+          "bytes": 9456084,
+          "ext": ".json",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w8xx/_w876_baseline_before.json",
+          "bytes": 9456069,
+          "ext": ".json",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w8xx/_w851_visual_snapshot_after.json",
+          "bytes": 8022249,
+          "ext": ".json",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w8xx/_w851_visual_snapshot_before.json",
+          "bytes": 8022249,
+          "ext": ".json",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w9xx/_w999_sheet.png",
+          "bytes": 3329683,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w9xx/_w986_chap_sheet.png",
+          "bytes": 840604,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w9xx/_w986_family_sheet.png",
+          "bytes": 635224,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w8xx/_w851_visual_snapshot_freeze_after.json",
+          "bytes": 185329,
+          "ext": ".json",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w8xx/_w851_visual_snapshot_freeze_before.json",
+          "bytes": 184972,
+          "ext": ".json",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w8xx/_w886_en_audit.json",
+          "bytes": 178411,
+          "ext": ".json",
+          "chars": null
+        }
+      ]
+    },
+    "scripts_docs": {
+      "files": 75,
+      "bytes": 221086,
+      "text_files": 75,
+      "text_bytes": 221086,
+      "text_chars": 174312,
+      "est_tokens_chars_div_1.8": 96840,
+      "largest": [
+        {
+          "path": "scripts/requirements-hashed.txt",
+          "bytes": 95903,
+          "ext": ".txt",
+          "chars": 95001
+        },
+        {
+          "path": "scripts/ENTRY-MAP.md",
+          "bytes": 19961,
+          "ext": ".md",
+          "chars": 18119
+        },
+        {
+          "path": "scripts/rag/README.md",
+          "bytes": 19877,
+          "ext": ".md",
+          "chars": 11763
+        },
+        {
+          "path": "scripts/content-consistency-baseline.txt",
+          "bytes": 11630,
+          "ext": ".txt",
+          "chars": 6446
+        },
+        {
+          "path": "scripts/README.md",
+          "bytes": 10061,
+          "ext": ".md",
+          "chars": 6875
+        },
+        {
+          "path": "scripts/guardrails/rewrite-integrity-allowlist.txt",
+          "bytes": 5039,
+          "ext": ".txt",
+          "chars": 3846
+        },
+        {
+          "path": "scripts/requirements.txt",
+          "bytes": 4295,
+          "ext": ".txt",
+          "chars": 2816
+        },
+        {
+          "path": "scripts/AC_方法论矩阵/README.md",
+          "bytes": 877,
+          "ext": ".md",
+          "chars": 451
+        },
+        {
+          "path": "scripts/H_风险与项目/README.md",
+          "bytes": 875,
+          "ext": ".md",
+          "chars": 449
+        },
+        {
+          "path": "scripts/I_妖怪社会学/README.md",
+          "bytes": 875,
+          "ext": ".md",
+          "chars": 449
+        }
+      ]
+    },
+    "scripts_output": {
+      "files": 1468,
+      "bytes": 66021857,
+      "text_files": 564,
+      "text_bytes": 628679,
+      "text_chars": 528941,
+      "est_tokens_chars_div_1.8": 293856,
+      "largest": [
+        {
+          "path": "scripts/output/_w1076_j2_after",
+          "bytes": 8193334,
+          "ext": "",
+          "chars": null
+        },
+        {
+          "path": "scripts/output/_w1076_j2_before",
+          "bytes": 7950582,
+          "ext": "",
+          "chars": null
+        },
+        {
+          "path": "scripts/output/_w1080_j2_before",
+          "bytes": 6921842,
+          "ext": "",
+          "chars": null
+        },
+        {
+          "path": "scripts/output/_w0984_sheet.png",
+          "bytes": 2536413,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "scripts/output/_w0983_sheet.png",
+          "bytes": 2480057,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "scripts/output/_w0988_card_sheet.png",
+          "bytes": 2232186,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "scripts/output/_w1080_j2_after",
+          "bytes": 2044483,
+          "ext": "",
+          "chars": null
+        },
+        {
+          "path": "scripts/output/_w0988_sheet-banner.png",
+          "bytes": 1610169,
+          "ext": ".png",
+          "chars": null
+        },
+        {
+          "path": "scripts/output/_w1078_color_inventory.json",
+          "bytes": 1545744,
+          "ext": ".json",
+          "chars": null
+        },
+        {
+          "path": "scripts/output/_w0986_sheet.png",
+          "bytes": 1296489,
+          "ext": ".png",
+          "chars": null
+        }
+      ]
+    },
+    "docs_content_01_09_reference_only": {
+      "files": 661,
+      "bytes": 16586685,
+      "text_files": 655,
+      "text_bytes": 16586685,
+      "text_chars": 6144507,
+      "est_tokens_chars_div_1.8": 3413615,
+      "largest": [
+        {
+          "path": "docs/02-人物深度分析/紧箍儿的内侧-器物传记.md",
+          "bytes": 361080,
+          "ext": ".md",
+          "chars": 122161
+        },
+        {
+          "path": "docs/03-主题与情节专题/西游渡第二讲专题.md",
+          "bytes": 303352,
+          "ext": ".md",
+          "chars": 102028
+        },
+        {
+          "path": "docs/03-主题与情节专题/倒果为因专题.md",
+          "bytes": 237793,
+          "ext": ".md",
+          "chars": 82989
+        },
+        {
+          "path": "docs/02-人物深度分析/如来佛祖-方向二深化B.md",
+          "bytes": 220971,
+          "ext": ".md",
+          "chars": 75897
+        },
+        {
+          "path": "docs/03-主题与情节专题/混世四猴专题.md",
+          "bytes": 147587,
+          "ext": ".md",
+          "chars": 49536
+        },
+        {
+          "path": "docs/03-主题与情节专题/兵器的自我修养专题.md",
+          "bytes": 127837,
+          "ext": ".md",
+          "chars": 43040
+        },
+        {
+          "path": "docs/01-全书逐回解读/第055回-色邪淫戏唐三藏性正修持不坏身.md",
+          "bytes": 123545,
+          "ext": ".md",
+          "chars": 42905
+        },
+        {
+          "path": "docs/03-主题与情节专题/时间的政治学专题.md",
+          "bytes": 122809,
+          "ext": ".md",
+          "chars": 41302
+        },
+        {
+          "path": "docs/01-全书逐回解读/第061回-猪八戒助力败魔王孙行者三调芭蕉扇.md",
+          "bytes": 101439,
+          "ext": ".md",
+          "chars": 35570
+        },
+        {
+          "path": "docs/01-全书逐回解读/第060回-牛魔王罢战赴华筵孙行者二调芭蕉扇.md",
+          "bytes": 99818,
+          "ext": ".md",
+          "chars": 34972
+        }
+      ]
+    },
+    "repo_total": {
+      "files": 8026,
+      "bytes": 389036837,
+      "text_files": 2524,
+      "text_bytes": 41153612,
+      "text_chars": 20123099,
+      "est_tokens_chars_div_1.8": 11179499,
+      "largest": [
+        {
+          "path": "assets/fonts/source/NotoSerifSC-var.ttf",
+          "bytes": 25125512,
+          "ext": ".ttf",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w8xx/_w876_baseline_after.json",
+          "bytes": 9456084,
+          "ext": ".json",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w8xx/_w876_baseline_before.json",
+          "bytes": 9456069,
+          "ext": ".json",
+          "chars": null
+        },
+        {
+          "path": "scripts/output/_w1076_j2_after",
+          "bytes": 8193334,
+          "ext": "",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w8xx/_w851_visual_snapshot_after.json",
+          "bytes": 8022249,
+          "ext": ".json",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w8xx/_w851_visual_snapshot_before.json",
+          "bytes": 8022249,
+          "ext": ".json",
+          "chars": null
+        },
+        {
+          "path": "scripts/output/_w1076_j2_before",
+          "bytes": 7950582,
+          "ext": "",
+          "chars": null
+        },
+        {
+          "path": "scripts/output/_w1080_j2_before",
+          "bytes": 6921842,
+          "ext": "",
+          "chars": null
+        },
+        {
+          "path": "assets/fonts/source/NotoSerifSC-VF.woff2",
+          "bytes": 3636496,
+          "ext": ".woff2",
+          "chars": null
+        },
+        {
+          "path": "archive/scripts/batches/w9xx/_w999_sheet.png",
+          "bytes": 3329683,
+          "ext": ".png",
+          "chars": null
+        }
+      ]
+    }
+  },
+  "agents_md_rules": [
+    {
+      "rule": 1,
+      "title": "六文档同步（核心2）",
+      "class": "可机械执行·已覆盖",
+      "basis": "doc-sync门禁/第22槽等；批次流程本身是流程判断，W体系退役则整条退役"
+    },
+    {
+      "rule": 2,
+      "title": "E1声明≠落地，改后spot-check",
+      "class": "不可约判断（可部分下沉）",
+      "basis": "验证习惯不可全机械化；可下沉为提交前diff/证据清单检查"
+    },
+    {
+      "rule": 3,
+      "title": "改内联脚本重跑generate_csp.py",
+      "class": "可机械执行·已覆盖",
+      "basis": "CSP漂移门禁（gates结构与加载类）"
+    },
+    {
+      "rule": 4,
+      "title": "批量改CSS/JS验括号引号平衡",
+      "class": "可机械执行·已覆盖",
+      "basis": "check_structure.py/结构平衡门禁"
+    },
+    {
+      "rule": 5,
+      "title": "file://零外域依赖+具名例外",
+      "class": "可机械执行·已覆盖+产品判断",
+      "basis": "例外全集已在generate_csp.py单源定义，第56/67槽拦截；file://形态本身是产品决策，现代化新站后需重审"
+    },
+    {
+      "rule": 6,
+      "title": "新页落地位置/禁遗留目录",
+      "class": "可机械执行·部分覆盖",
+      "basis": "sitemap/索引门禁可查结果；落位规则可转lint路径检查，尚未见单源强制"
+    },
+    {
+      "rule": 7,
+      "title": "先取证再假设（前端诊断SOP）",
+      "class": "不可约判断",
+      "basis": "诊断纪律，保留指针即可"
+    },
+    {
+      "rule": 8,
+      "title": "禁止擅改清单",
+      "class": "可机械执行·部分覆盖",
+      "basis": "文档规范§11.2清单；可转CODEOWNERS/CI路径守卫，未确认全覆盖"
+    },
+    {
+      "rule": 9,
+      "title": "禁重跑w286_merge脚本",
+      "class": "可机械执行·未覆盖",
+      "basis": "一次性不可逆操作；可加CI/脚本自锁（重跑即报错），散文是最弱防线"
+    },
+    {
+      "rule": 10,
+      "title": "批量改后diff对比范围",
+      "class": "不可约判断（可部分下沉）",
+      "basis": "safe_commit/范围漂移门禁部分覆盖；判断必要改动仍靠人/Agent"
+    },
+    {
+      "rule": 11,
+      "title": "双协议MIT+CC BY-NC",
+      "class": "复述事实",
+      "basis": "LICENSE文件为正本，AGENTS只留一行指针即可"
+    },
+    {
+      "rule": 12,
+      "title": "动效契约≤600ms/reduced-motion/tooltip",
+      "class": "可机械执行·已覆盖+设计判断",
+      "basis": "duration扫描+CSP重跑已机械化；DESIGN§5保留设计理由"
+    },
+    {
+      "rule": 13,
+      "title": "内容可信度轨（元信息/术语/引文门禁）",
+      "class": "可机械执行·已覆盖",
+      "basis": "第18/19/20门禁；现代化侧对应INV-07/08引文不变量"
+    },
+    {
+      "rule": 14,
+      "title": "修实例必修根/禁排期收尾",
+      "class": "不可约判断",
+      "basis": "用户协作偏好，保留"
+    },
+    {
+      "rule": 15,
+      "title": "禁补丁加补丁/教训转机器判据",
+      "class": "不可约判断",
+      "basis": "与土豆姐方法同源，保留极简版"
+    },
+    {
+      "rule": 16,
+      "title": "协作与环境六则+豁免须批准",
+      "class": "不可约判断（用户约束）",
+      "basis": "automation/GPU/豁免批准等是授权边界，不可下沉删除"
+    },
+    {
+      "rule": 19,
+      "title": "禁用CodeBuddy/WorkBuddy",
+      "class": "不可约判断（用户决策）+可机械辅助",
+      "basis": "可加grep门禁查品牌残留，但决策本身保留"
+    },
+    {
+      "rule": 25,
+      "title": "续接可见性HANDOVER单源",
+      "class": "可机械执行·已覆盖+流程判断",
+      "basis": "第22槽C8+preflight第8检；W批次退役后需改PR/issue单源"
+    }
+  ],
+  "agents_rules_class_counts": {
+    "可机械执行·已覆盖": 4,
+    "不可约判断（可部分下沉）": 2,
+    "可机械执行·已覆盖+产品判断": 1,
+    "可机械执行·部分覆盖": 2,
+    "不可约判断": 3,
+    "可机械执行·未覆盖": 1,
+    "复述事实": 1,
+    "可机械执行·已覆盖+设计判断": 1,
+    "不可约判断（用户约束）": 1,
+    "不可约判断（用户决策）+可机械辅助": 1,
+    "可机械执行·已覆盖+流程判断": 1
+  },
+  "disposal_estimate": {
+    "note": "与瘦身方案A/B/C不重复计数：此处只算文本层处置，体积为文本字节；截图/快照二进制已在瘦身A/B级计",
+    "migrate_to_archive_branch": {
+      "scope": "archive md + docs11 md + superpowers plans",
+      "files": 410,
+      "text_bytes": 17875472
+    },
+    "delete_or_regenerate": {
+      "scope": "scripts/output文本快照 + docs/INDEX生成索引 + stats字面量",
+      "files": 565,
+      "text_bytes": 752155
+    },
+    "sink_to_checks_or_data": {
+      "scope": "gates.md/文档规范/W对账表/STRUCTURE/pitfalls判据层等（保留薄层）",
+      "text_bytes_approx": 513184
+    },
+    "keep_irreducible": {
+      "scope": "AGENTS极简版/CLAUDE/MAINTAINING/HANDOVER当前态/TODOS/CONTRIBUTING/LICENSE/README精简/术语与版本（读者向）",
+      "text_bytes_approx": 120000
+    }
+  },
+  "file_list_note": "文件级清单仅保留每类largest 10，避免清单本身成为文本债；全量可由报告口径复算"
+}

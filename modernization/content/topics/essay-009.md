@@ -224,5 +224,5 @@ line 880，"炉中久炼非铅汞，物外长生是本仙"——**这七个字�
 - 与《西游与医学》区分：医学讲比丘国小儿心肝 + 朱紫国悬丝诊脉（生命政治学），化学讲八卦炉 + 金丹（化学反应器与矿物崇拜）
 - 与《西游与数学》区分：数学讲八十一难结构学 + 五千零四十八卷数字美学，化学讲八卦炉温度梯度 + 铅汞论化学谱系
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [太上老君](../characters/character-041.md) · [镇元大仙](../characters/character-197.md) · [第5回](../chapters/chapter-005.md) · [第24回](../chapters/chapter-024.md) · [第4回](../chapters/chapter-004.md)

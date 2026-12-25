@@ -242,5 +242,5 @@ track: 个人创作
 - 与《西游与心理学》区分：心理学讲真假美猴王的阴影整合（荣格），博弈论讲真假美猴王的信息不对称 + 信号博弈失效
 - 与《西游与社会学》区分：社会学讲科层制（弼马温/小妖牌号），博弈论讲多方合作的结构性脆弱（狮驼岭三魔）
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [菩提祖师](../characters/character-151.md) · [如来](../characters/character-054.md) · [第74回](../chapters/chapter-074.md) · [第1回](../chapters/chapter-001.md) · [第57回](../chapters/chapter-057.md)

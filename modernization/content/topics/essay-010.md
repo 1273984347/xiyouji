@@ -245,5 +245,5 @@ track: 个人创作
 
 ---
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-017.md)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-017.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [白龙马](../characters/character-128.md) · [第78回](../chapters/chapter-078.md) · [第68回](../chapters/chapter-068.md) · [第70回](../chapters/chapter-070.md)

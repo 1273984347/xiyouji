@@ -171,5 +171,5 @@ track: 个人创作
 - 与《西游与伦理学》区分：伦理学讲杀与不杀（白骨精/六耳猕猴），体育学讲器械与身体的关系
 - 与《西游与医学》区分：医学讲生命政治（比丘国小儿心肝/朱紫国医患），体育学讲训练与器械的合一
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [观音](../characters/character-167.md) · [六耳猕猴](../characters/character-016.md) · [第4回](../chapters/chapter-004.md) · [第3回](../chapters/chapter-003.md) · [第5回](../chapters/chapter-005.md)

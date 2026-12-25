@@ -250,5 +250,5 @@ line 1394-1395 的悟空给出另一种可能：如果"看见更少"才是清净
 
 ---
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-034.md)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-034.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [菩提祖师](../characters/character-151.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [第1回](../chapters/chapter-001.md) · [第57回](../chapters/chapter-057.md)

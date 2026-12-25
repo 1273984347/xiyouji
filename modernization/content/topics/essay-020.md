@@ -193,5 +193,5 @@ track: 个人创作
 
 ---
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [返回个人随笔](essay-001.md) · [关联：打工人职场](../../site/data/workplace.html) · [关系](../../site/data/relationships.html) · [认知心理](../../site/data/cognitive-psychology.html) · [角色思维模型](cognition-003.md)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回个人随笔](essay-001.md) · [关联：打工人职场](../../site/data/workplace.html) · [关系](../../site/data/relationships.html) · [认知心理](../../site/data/cognitive-psychology.html) · [角色思维模型](cognition-003.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [白龙马](../characters/character-128.md) · [第27回](../chapters/chapter-027.md) · [第57回](../chapters/chapter-057.md) · [第1回](../chapters/chapter-001.md)

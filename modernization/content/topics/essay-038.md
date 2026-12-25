@@ -199,5 +199,5 @@ line 7044 的佛祖，早已替两种伦理下了判语。"无字真经，倒也
 
 ---
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-025.md)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-025.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [如来](../characters/character-054.md) · [第7回](../chapters/chapter-007.md) · [第22回](../chapters/chapter-022.md)

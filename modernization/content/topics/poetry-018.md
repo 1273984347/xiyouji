@@ -528,6 +528,6 @@ provenance: 人工撰写
 
 - [第五批（收官）：第 81-100 回 · 附全书总表](poetry-019.md)
 - [第一批：第 1-20 回](poetry-015.md) · [第二批：第 21-40 回](poetry-016.md) · [第三批：第 41-60 回](poetry-017.md)
-- [A6 目录](README.md)
+- [A6 目录](../README.md)
 - [西游与临江仙词牌赏析专题](poetry-008.md)
-- 双索引：[CHANGELOG](../../CHANGELOG.md) · file-index（file-index 已于 W1521 退役·反向检索用 git log）
+- 双索引：CHANGELOG · file-index（file-index 已于 W1521 退役·反向检索用 git log）

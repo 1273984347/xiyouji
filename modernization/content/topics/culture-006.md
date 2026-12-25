@@ -99,7 +99,7 @@ provenance: 人工撰写
 > 生成来源：人工撰写
 > 生成模型：不适用（人工撰写）
 > 生成日期：2026-11-09
-> 双索引：正向 [CHANGELOG.md](../../CHANGELOG.md) W1184 段 · 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
+> 双索引：正向 CHANGELOG.md W1184 段 · 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
 
 ---
 
@@ -182,7 +182,7 @@ provenance: 人工撰写
 | [天罡地煞与变化之术专题](culture-007.md) | 数目趣味与「可清点结构」 |
 | [法器与兵器器物体系专题](culture-033.md) | 器物克制链 vs 空间权限 |
 | [西游东传与译介专题](culture-042.md) | 第 8 回「永传东土」与文本移送的书外延长 |
-| [板块索引](README.md) | A5 近期专题系列（W1180–W1184） |
+| [板块索引](../README.md) | A5 近期专题系列（W1180–W1184） |
 
 ## 九、延伸思考
 
@@ -197,6 +197,6 @@ provenance: 人工撰写
 
 - [孙悟空](../characters/character-061.md) · [如来](../characters/character-054.md)
 
-> 双索引：正向 [CHANGELOG.md](../../CHANGELOG.md) W1184 段（四件套：来源 / 文件 / 验证 / 状态）· 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [板块索引](README.md)
+> 双索引：正向 CHANGELOG.md W1184 段（四件套：来源 / 文件 / 验证 / 状态）· 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
+> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [板块索引](../README.md)
 > **W1184 · A5 近期专题系列第 4 篇**：按用户「继续在本项目、不换线」指令定题写作；引文由 `_cite_probe.py` 实提并逐字校验，索引未载处留白，文本内证与可视化层分开标注。

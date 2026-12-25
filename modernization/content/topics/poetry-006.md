@@ -316,5 +316,5 @@ track: 学术研究
 >   - 第58回 title@line4432 ✓ num:58@line4431 ✓
 >   - 第100回 title@line7086 ✓ num:100@line7085 ✓（任务原值 7085 已修正为 7086；标题"径回东土 五圣成真"含空格已校正）
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [观音](../characters/character-167.md) · [第22回](../chapters/chapter-022.md) · [第57回](../chapters/chapter-057.md) · [开篇诗专题深化](poetry-007.md) · [八十一难结构学专题](topic-016.md)

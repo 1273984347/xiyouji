@@ -204,5 +204,5 @@ track: 个人创作
 - 与《西游与伦理学》区分：伦理学讲个体道德（杀与不杀），人类学讲群体关系的交换结构（婚姻/师徒/礼物）
 - 与《西游与民俗学》区分：民俗学讲明代节庆与禁忌，人类学讲礼物交换与亲属结构
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[唐僧](../characters/character-028.md) · [观音](../characters/character-167.md) · [第23回](../chapters/chapter-023.md) · [第47回](../chapters/chapter-047.md) · [第88回](../chapters/chapter-088.md)

@@ -5,7 +5,7 @@ title: 如来佛祖：布局者的成本核算
 slug: character-216
 category: 人物分析
 chapter_no: null
-summary: 'is_primary: false in_search_index: false facet: 如来佛祖 ---'
+summary: '如果说观音是取经工程冲锋在前的项目经理，那如来就是坐在灵山雷音寺里的首席架构师兼投资人。他的一举一动，从不以“善恶”为出发点，而是以“值不值”为度量衡。取经这件震动三界的大事，在他眼中，是一场经过精密计算的因果投资。'
 tags:
 - 人物分析
 - 个人创作

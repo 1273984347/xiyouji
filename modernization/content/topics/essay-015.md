@@ -203,5 +203,5 @@ track: 个人创作
 - 与《西游与伦理学》区分：伦理学讲个体道德（杀与不杀），宗教学讲信仰体系的合流与分裂
 - 与《西游与神话学》区分：神话学讲原型比较（坎贝尔/荣格/弗雷泽），宗教学讲教义政治与三教合流
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [六耳猕猴](../characters/character-016.md) · [第57回](../chapters/chapter-057.md)

@@ -752,8 +752,8 @@ Abraham Seidenberg 在《The Ritual Origin of Geometry》（1962）中提出："
 
 ### 7.3 方法论沉淀
 
-- [DRL真循环.md](../10-方法论沉淀/DRL真循环.md)：本专题 Preflight 三轨验证第八次完整执行 + DRL R1b 主代理 spot-check 真收敛
-- [Preflight与Subagent模板.md](../10-方法论沉淀/Preflight与Subagent模板.md)：本专题 Preflight 三轨验证（line 号归属 + 内容匹配 + chapter 归属 Grep num:N）
+- DRL真循环.md：本专题 Preflight 三轨验证第八次完整执行 + DRL R1b 主代理 spot-check 真收敛
+- Preflight与Subagent模板.md：本专题 Preflight 三轨验证（line 号归属 + 内容匹配 + chapter 归属 Grep num:N）
 
 ### 7.4 原文锚点
 

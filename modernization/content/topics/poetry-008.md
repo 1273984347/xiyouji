@@ -258,7 +258,7 @@ track: 教学讲解
 
 ## 关联文档
 
-**正向索引**：[CHANGELOG.md v2.2.36 W227](../../CHANGELOG.md)
+**正向索引**：CHANGELOG.md v2.2.36 W227
 **反向索引**：file-index.md W227（file-index 已于 W1521 退役·反向检索用 git log）
 
 ### 同方向专题
@@ -274,5 +274,5 @@ track: 教学讲解
 - 与 W192 三教合一明代思想史深化形成"思想-词牌"对话
 - 与 W221 荣格分析心理学形成"心理-词牌"对话（兴发感动与原型）
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [六耳猕猴](../characters/character-016.md) · [第27回](../chapters/chapter-027.md) · [第57回](../chapters/chapter-057.md)

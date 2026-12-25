@@ -564,7 +564,7 @@ provenance: 人工撰写
 ## 七、关联
 
 - 前四批：[第 1-20 回](poetry-015.md) · [第 21-40 回](poetry-016.md) · [第 41-60 回](poetry-017.md) · [第 61-80 回](poetry-018.md)
-- [A6 目录](README.md)
+- [A6 目录](../README.md)
 - 词牌专题：[临江仙](poetry-008.md) · [西江月](poetry-011.md) · [满庭芳](poetry-010.md) · [水调歌头](poetry-009.md)
 - [西游诗词意象谱系专题](poetry-012.md)
-- 双索引：[CHANGELOG](../../CHANGELOG.md) · file-index（file-index 已于 W1521 退役·反向检索用 git log）
+- 双索引：CHANGELOG · file-index（file-index 已于 W1521 退役·反向检索用 git log）

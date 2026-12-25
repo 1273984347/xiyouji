@@ -631,8 +631,8 @@ T_凡间 = γ × T_神话  (γ = 时间膨胀因子)
 
 ### 8.3 方法论沉淀
 
-- [DRL真循环.md](../10-方法论沉淀/DRL真循环.md)：本专题 Preflight 三轨验证第十一次完整执行 + DRL R1b 主代理 spot-check 真收敛
-- [Preflight与Subagent模板.md](../10-方法论沉淀/Preflight与Subagent模板.md)：本专题 Preflight 三轨验证（line 号归属 + 内容匹配 + chapter 归属 Grep num:N）
+- DRL真循环.md：本专题 Preflight 三轨验证第十一次完整执行 + DRL R1b 主代理 spot-check 真收敛
+- Preflight与Subagent模板.md：本专题 Preflight 三轨验证（line 号归属 + 内容匹配 + chapter 归属 Grep num:N）
 
 ### 8.4 原文锚点
 

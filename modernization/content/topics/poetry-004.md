@@ -253,5 +253,5 @@ track: 教学讲解
 | 29 | 人-境双轴 | 本专题诗学概念 | 人物赋写"人"+景物诗写"境" |
 | 30 | 山水复魅 | 当代诗学回应 | 当代自然写作对谢灵运山水悟道的复魅 |
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [如来](../characters/character-054.md) · [镇元大仙](../characters/character-197.md) · [第24回](../chapters/chapter-024.md) · [第1回](../chapters/chapter-001.md)

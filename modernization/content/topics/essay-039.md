@@ -176,5 +176,5 @@ track: 个人创作
 - 与《西游与建筑学》区分：建筑学讲空间政治（洞府/无底洞/芭蕉洞），考古学讲器物的物质性与归属政治
 - 与《西游与服饰学》区分：服饰学讲服饰符号（性别/身份/阶层），考古学讲器物的物质能动性与归属判定
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [观音](../characters/character-167.md) · [第68回](../chapters/chapter-068.md) · [第78回](../chapters/chapter-078.md) · [第81回](../chapters/chapter-081.md)

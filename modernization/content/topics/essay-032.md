@@ -152,5 +152,5 @@ line 4762："可怜血溅潭中红水泛，尸飘浪上败鳞浮！唬得那龙�
 
 ---
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [妖怪社会学](../../site/data/monster-sociology.html) · [权力资源链](../../site/data/power-resources.html) · [商业模型](../../site/data/business-model.html) · [生态学维度](../../site/data/ecology.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [妖怪社会学](../../site/data/monster-sociology.html) · [权力资源链](../../site/data/power-resources.html) · [商业模型](../../site/data/business-model.html) · [生态学维度](../../site/data/ecology.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [猪八戒](../characters/character-105.md) · [二郎神](../characters/character-010.md) · [第62回](../chapters/chapter-062.md) · [第6回](../chapters/chapter-006.md) · [第63回](../chapters/chapter-063.md)

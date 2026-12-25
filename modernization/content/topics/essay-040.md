@@ -544,5 +544,5 @@ track: 个人创作
 - **与其他随笔关联**：与 W085 西游与符号学（能指/所指二分）形成"符号学→认知科学"学科互补；与 W074 西游与心理学形成"心理学浅尝→认知科学深化"双层结构；与 W086 西游与物理学（物质涌现）形成"物理涌现→认知涌现"基础互补
 - **认知科学新维度开启**：A2 方向从 39 维度扩展到 40 维度
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [六耳猕猴](../characters/character-016.md) · [第4回](../chapters/chapter-004.md) · [第7回](../chapters/chapter-007.md) · [第57回](../chapters/chapter-057.md)

@@ -192,5 +192,5 @@ line 1312，玄奘抖开袈裟披在身上，手持锡杖，侍立阶前。
 
 —— 详解西游记项目 · 2026-07
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-044.md)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-044.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [观音](../characters/character-167.md) · [第16回](../chapters/chapter-016.md) · [第47回](../chapters/chapter-047.md)

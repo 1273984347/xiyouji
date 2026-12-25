@@ -277,7 +277,7 @@ track: 教学讲解
 
 ## 关联文档
 
-**正向索引**：[CHANGELOG.md v2.2.36 W228](../../CHANGELOG.md)
+**正向索引**：CHANGELOG.md v2.2.36 W228
 **反向索引**：file-index.md W228（file-index 已于 W1521 退役·反向检索用 git log）
 
 ### 同方向专题
@@ -294,5 +294,5 @@ track: 教学讲解
 - 与 W225 民间信仰形成"民间-词牌"对话（樵夫文化的民间性）
 - 与 W194 景物诗赏析形成"景物-词牌"对话（满庭芳的景物描写功能）
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [如来](../characters/character-054.md) · [第64回](../chapters/chapter-064.md) · [第22回](../chapters/chapter-022.md)

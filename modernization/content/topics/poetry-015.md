@@ -278,8 +278,8 @@ A6 现有十三篇的组织维度是**专题**：词牌（西江月/临江仙/�
 ## 六、关联
 
 - [第二批：第 21-40 回](poetry-016.md)
-- [A6 目录](README.md)
+- [A6 目录](../README.md)
 - [西游诗词意象谱系专题](poetry-012.md)
 - [西游与临江仙词牌赏析专题](poetry-008.md)
 - [回目对联分析专题](poetry-006.md)
-- 双索引：[CHANGELOG](../../CHANGELOG.md) · file-index（file-index 已于 W1521 退役·反向检索用 git log）
+- 双索引：CHANGELOG · file-index（file-index 已于 W1521 退役·反向检索用 git log）

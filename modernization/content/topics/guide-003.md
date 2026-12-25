@@ -496,7 +496,7 @@ track: 教学讲解
 
 ## 关于勘误
 
-如有错误或不同见解，欢迎记录到 [CHANGELOG.md](../../CHANGELOG.md) 或单独开 Issue。
+如有错误或不同见解，欢迎记录到 CHANGELOG.md 或单独开 Issue。
 
 ---
 

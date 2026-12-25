@@ -198,5 +198,5 @@ PM 的最高境界，不是管好项目，是让团队感觉不到自己在被�
 
 ---
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [返回个人随笔](essay-001.md) · [关联：风险与项目](../../site/data/risk-project.html) · [关联：商业模型](../../site/data/business-model.html) · [关联：打工人职场](../../site/data/workplace.html) · [关联：方法论矩阵](../../site/data/methodology-matrix.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回个人随笔](essay-001.md) · [关联：风险与项目](../../site/data/risk-project.html) · [关联：商业模型](../../site/data/business-model.html) · [关联：打工人职场](../../site/data/workplace.html) · [关联：方法论矩阵](../../site/data/methodology-matrix.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [白龙马](../characters/character-128.md) · [第22回](../chapters/chapter-022.md) · [第39回](../chapters/chapter-039.md) · [第40回](../chapters/chapter-040.md)

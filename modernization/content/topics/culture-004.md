@@ -79,7 +79,7 @@ provenance: 人工撰写
 > 生成来源：人工撰写
 > 生成模型：不适用（人工撰写）
 > 生成日期：2026-11-09
-> 双索引：正向 [CHANGELOG.md](../../CHANGELOG.md) W1187 段 · 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
+> 双索引：正向 CHANGELOG.md W1187 段 · 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
 
 ---
 
@@ -152,6 +152,6 @@ provenance: 人工撰写
 
 - [唐僧](../characters/character-028.md) · [观音](../characters/character-167.md) · [孙悟空](../characters/character-061.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [白龙马](../characters/character-128.md)
 
-> 双索引：正向 [CHANGELOG.md](../../CHANGELOG.md) W1187 段（四件套：来源 / 文件 / 验证 / 状态）· 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [板块索引](README.md)
+> 双索引：正向 CHANGELOG.md W1187 段（四件套：来源 / 文件 / 验证 / 状态）· 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
+> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [板块索引](../README.md)
 > **W1187 · A5 佛教术语专题**：术语表「二、佛教术语」组的劫难—正果轴，引文逐字校验，文本内证不作教义断言。

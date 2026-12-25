@@ -280,7 +280,7 @@ track: 学术研究
 
 ## 双索引
 
-- 正向：[CHANGELOG.md](../../CHANGELOG.md) v2.2.35 W223 段（来源/文件/验证/状态四件套）
+- 正向：CHANGELOG.md v2.2.35 W223 段（来源/文件/验证/状态四件套）
 - 反向：file-index.md（file-index 已于 W1521 退役·反向检索用 git log） W223 条目
 - 同方向：[三教合一明代思想史深化专题.md](culture-001.md)（W192·"合一-全真派"分化）
 - 同方向：[明代宗教制度对照专题.md](culture-014.md)（W154·"制度-教派"双轨）

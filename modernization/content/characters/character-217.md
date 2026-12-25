@@ -5,7 +5,7 @@ title: 白龙马：被遗忘的第五人
 slug: character-217
 category: 人物分析
 chapter_no: null
-summary: 'is_primary: false in_search_index: false ---'
+summary: '在取经团队里，白龙马是最容易被遗忘的成员。唐僧是师父，悟空是大师兄，八戒是二师兄，沙僧是三师兄——白龙马没有排行。他不是“师弟”，不是“徒弟”，不是“取经人”。他是坐骑。'
 tags:
 - 人物分析
 - 个人创作

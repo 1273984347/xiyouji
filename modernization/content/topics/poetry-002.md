@@ -222,5 +222,5 @@ track: 教学讲解
 
 > **关键术语表**：赋者铺也 / 铺采摛文 / 体物写志 / 大赋 / 小赋 / 滋味说 / 指事造形 / 穷情写物 / 韵味说 / 不着一字尽得风流 / 二十四诗品 / 雄浑 / 冲淡 / 沉著 / 高古 / 境界说 / 有我之境 / 无我之境 / 造境 / 写境 / 定像赋 / 变化赋 / 点化赋 / 封圣赋 / 工笔白描 / 七十二变 / 心经赋 / 复古运动 / 文必秦汉诗必盛唐 / 性灵说 / 独抒性灵不拘格套 / 唱白 / 昆曲 / 弋阳腔
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [白龙马](../characters/character-128.md) · [第4回](../chapters/chapter-004.md) · [第5回](../chapters/chapter-005.md) · [第6回](../chapters/chapter-006.md)

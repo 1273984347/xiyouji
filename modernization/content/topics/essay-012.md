@@ -157,5 +157,5 @@ track: 个人创作
 
 —— 详解西游记项目 · 2026-07
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-038.md)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-038.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [第22回](../chapters/chapter-022.md) · [第29回](../chapters/chapter-029.md) · [第36回](../chapters/chapter-036.md)

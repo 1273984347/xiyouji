@@ -5,7 +5,7 @@ title: 火焰山土地：那场火不是我放的，但我守了一辈子
 slug: character-220
 category: 人物分析
 chapter_no: null
-summary: 'is_primary: false in_search_index: false ---'
+summary: '火焰山土地，是一个被反复提起但从未被正面描写的角色。'
 tags:
 - 人物分析
 - 个人创作

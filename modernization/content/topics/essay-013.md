@@ -171,5 +171,5 @@ track: 个人创作
 - 与《西游与建筑学》区分：建筑学讲空间政治（洞府/无底洞），天文学讲天空政治（蟠桃会/八卦炉/星宿名册）
 - 与《西游与地理学》区分：地理学讲地理坐标（山川/河海），天文学讲天体与政治合法性（星位/历法/钦天监）
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [观音](../characters/character-167.md) · [太上老君](../characters/character-041.md) · [二郎神](../characters/character-010.md) · [第4回](../chapters/chapter-004.md) · [第5回](../chapters/chapter-005.md) · [第6回](../chapters/chapter-006.md)

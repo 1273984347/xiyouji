@@ -1,0 +1,297 @@
+{
+  "invariants": [
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_doc_id_unique",
+        "type": "check"
+      },
+      "id": "INV-01-doc-id-unique",
+      "origin": "内容规范化阶段（852 文档统一 ID）；ID 冲突会让 index/entities/引用全部错位",
+      "severity": "error",
+      "statement": "内容包每篇 Markdown 文档有唯一 id，且 id 与 slug、文件名一致",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_chapters_sources",
+        "type": "check"
+      },
+      "id": "INV-02-chapters-sources-complete",
+      "origin": "内容规范化验收口径（100 回解读+100 回原文齐全）",
+      "severity": "error",
+      "statement": "逐回解读 chapter-001..100 与原文 source-001..100 各 100 篇，回目 1-100 齐全无缺号",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_source_anchors",
+        "type": "check"
+      },
+      "id": "INV-03-source-anchors-sequential",
+      "origin": "段落级引用对齐的地基；锚点跳号会让 source_refs 静默指错段落",
+      "severity": "error",
+      "statement": "每回原文的段落锚点 <!-- pNNN --> 从 p001 起连续编号，且与 frontmatter paragraph_count 一致",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_index_consistency",
+        "type": "check"
+      },
+      "id": "INV-04-index-consistency",
+      "origin": "实体聚合后 index v2（922 条）；index 与内容包漂移是早期五形态重复维护的典型病",
+      "severity": "error",
+      "statement": "index.json 条目 id 唯一、path 全部存在、非 dataset 条目与 Markdown 文档 id 集合相等、counts 与实际类型计数一致",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_entities_coverage",
+        "type": "check"
+      },
+      "id": "INV-05-entities-coverage",
+      "origin": "人物变体聚合层（129 实体覆盖 241 条目）；重复归属会让变体导航自相矛盾",
+      "severity": "error",
+      "statement": "entities.json 的实体数/entry_count 字段与实际一致；241 条目无遗漏、无重复归属；每个 entry_id 存在于 index；primary_entry 属于该实体条目",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_source_refs",
+        "type": "check"
+      },
+      "id": "INV-06-source-refs-anchors-exist",
+      "origin": "段落级引用对齐（644 条高/中置信回写）；指错段落的引用比没有引用更糟",
+      "severity": "error",
+      "statement": "所有 source_refs 的回级锚点 source-NNN 在 1-100 内；段落级 alignment_anchor 的段落号不超过该回原文实际段落数；aligned_paragraphs 全部在范围内",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_citation_status",
+        "type": "check"
+      },
+      "id": "INV-07-citation-needs-review-zero",
+      "origin": "引文核验全链（15,891 条分级→复核→混合→D/F 处理，needs_review 236→0）；转述冒充引文是这一阶段修掉的主要 bug 类",
+      "severity": "error",
+      "statement": "index.json 中 verification_status 为 needs_review 的文档数为 0；状态只取 verified/verified_with_variants/no_citations 且三者计数之和等于应核验文档数（778）",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_citation_grades",
+        "note": "仓库布局下该数据拆为 summary+part 文件时，若找不到 citation-verification*.json 则报告 skipped 而非假装通过",
+        "type": "check"
+      },
+      "id": "INV-08-citation-grade-counts",
+      "origin": "引文核验流水线自洽性；注意该文件的 doc_status_counts 是 stage1 快照（needs_review=236），已被后续阶段取代，最终状态以 INV-07 的 index 口径为准",
+      "severity": "error",
+      "statement": "citation-verification 数据中 by_grade 五档计数之和等于 citations 条数与 stage1.candidates（15,891）",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_graph_edges",
+        "type": "check"
+      },
+      "id": "INV-09-graph-edges-evidence",
+      "origin": "人物关系图谱（129 节点/738 边：显式 107 带证据、共现 631 标推断）；抽样曾发现 2 条误抽显式边",
+      "severity": "error",
+      "statement": "人物关系图谱每条边：layer=explicit 必须有非空 evidence；layer=cooccurrence 必须标 relation=共现（推断不得冒充真实关系）；边端点必须是已声明节点；stats 计数与实际一致",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_route",
+        "type": "check"
+      },
+      "id": "INV-10-route-coverage-and-coord-honesty",
+      "origin": "取经路线（42 站覆盖 12-100 回；真实 3/半虚构 5/纯虚构 34 的地理诚实口径）",
+      "severity": "error",
+      "statement": "取经路线站点 order 连续；站点回目区间并集覆盖第 12-100 回无缺口；place_type=fictional 的站 coord_type 不得为 real_approx（虚构地点不编真实经纬度）；stats 与实际一致",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "also": "tools/validate.py（schema 全校验）",
+        "ci": "modernization-invariants.yml",
+        "function": "check_datasets",
+        "type": "check"
+      },
+      "id": "INV-11-datasets-parse",
+      "origin": "内容规范化（44 数据集）；完整 JSON-Schema 校验由 tools/validate.py 负责（需第三方依赖），本检查器仅标准库做存在性/可解析/顶层键",
+      "severity": "error",
+      "statement": "dataset/catalog.json 中 status=included 的 44 个数据集文件与 schema 文件全部存在且可 JSON 解析，顶层键与 catalog 记录一致",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_internal_links",
+        "type": "check"
+      },
+      "id": "INV-12-internal-links-zero",
+      "origin": "链接改写 3,764/3,911，剩余 147 条为包外历史链接；2026-12-25 清零：77 条导航链接（返回本辑/板块索引/原文分回）改指内容包 README，70 条包外治理引用（CHANGELOG/文档规范/方法论等）去链接保留文字。备份 pre-link-fix-backup/，清单 link-fix-manifest.json",
+      "params": {
+        "max_broken_links": 0
+      },
+      "severity": "error",
+      "statement": "内容包 Markdown 的 .md 内部链接断链数为 0（内容包自包含：包外治理文件只以纯文本提及，不作链接）",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_status_agreement",
+        "type": "check"
+      },
+      "id": "INV-13-frontmatter-index-status-agreement",
+      "origin": "2026-12-25 建注册表时实查发现 4 篇不一致；根因并非字段缺失，而是 character-216/217/220/221 的 summary 泄漏 frontmatter 残片（含 ---）截断了旧解析器。同日已修复：summary 恢复为 index 中的正文摘要，解析器改为整行锚定分隔符，基线归零转 enforced",
+      "params": {
+        "max_mismatches": 0
+      },
+      "severity": "error",
+      "statement": "每篇文档 frontmatter 的 verification_status 与 index.json 一致，不一致数为 0",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_guide_ranking",
+        "note": "历史留出结果存档检查，不代表现索引；现索引回归见 INV-21（guide-ranking-regression.json）。索引 38MB 未入仓，CI 不重跑检索",
+        "type": "check"
+      },
+      "id": "INV-14-guide-ranking-holdout",
+      "origin": "导读排序 v2 留出评测；防后续改动让检索质量静默回退",
+      "params": {
+        "min_hit_at_1": 0.9,
+        "min_recall_at_5": 0.95
+      },
+      "severity": "error",
+      "statement": "AI 导读留出集 test20（旧索引 16,678 块，历史结果）：Recall@5 >= 0.95 且 Hit@1 >= 0.90（记录值 1.0 / 0.944）。现索引已重建、test20 按留出纪律不重跑，现索引排序回归由 INV-21 的 dev20+old36 基线守",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_guide_refusal",
+        "note": "读 guide-refusal-results.json final_test；缺失时回退旧 guide-eval-v2 口径并报 known-gap",
+        "type": "check"
+      },
+      "id": "INV-15-guide-refusal",
+      "origin": "原 known-gap：留出拒答 0.5（n=2）。2026-12-25 扩充专项集（无答案48+对照24，seed=20261225），dev 调参加拒答否决层，test 只跑一次：拒答 23/24=0.958、对照 12/12=1.0，转 enforced",
+      "params": {
+        "min_control_accuracy": 0.9,
+        "min_refusal_accuracy": 0.95,
+        "min_refusal_n": 20
+      },
+      "severity": "error",
+      "statement": "AI 导读拒答：专项评测 test 集无答案拒答率 >=0.95（n>=20）且可回答对照正确回答率 >=0.9；结果文件 guide-refusal-results.json",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "type": "manual"
+      },
+      "id": "INV-16-textual-honesty-manual",
+      "origin": "引文 D/F 处理与总报告决策清单第 7 项；学术判断不可机器判定",
+      "severity": "warning",
+      "statement": "异本（第九回陈光蕊故事）维持标注不删内容；「上届/上界」等讹字无对校证据不改底本；评论文字旧措辞与引文不一致处由作者斟酌",
+      "status": "manual"
+    },
+    {
+      "enforcement": {
+        "type": "manual"
+      },
+      "id": "INV-17-variants-aggregate-not-merge-manual",
+      "origin": "人物变体分析结论（组内相似度最高 0.083）与作者资产口径；不可机器判定",
+      "severity": "warning",
+      "statement": "人物变体条目聚合不合并（互补视角）；逐回解读与专题的观点不由 AI 重写，AI 只做核验/结构/检索",
+      "status": "manual"
+    },
+    {
+      "enforcement": {
+        "also": "tools/guide_retrieval.py --build",
+        "type": "manual"
+      },
+      "id": "INV-18-guide-index-rebuildable-manual",
+      "origin": "PR #190 二进制未提交的已知局限；重建耗时与体积不适合每次 CI 跑，靠手动/定期验证",
+      "severity": "warning",
+      "statement": "导读索引 guide-index.json.gz（约 38MB）不入仓时，必须可由 tools/guide_retrieval.py --build 从内容包重建；图谱/路线 PNG 可由 draw_graph.py/draw_route.py 重绘",
+      "status": "manual"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_summary_sanity",
+        "type": "check"
+      },
+      "id": "INV-19-summary-no-frontmatter-leak",
+      "origin": "2026-12-25 INV-13 事故回归：4 篇抽取条目 summary 泄漏残片，既污染摘要又截断旧解析器；每个 bug 变检查",
+      "params": {},
+      "severity": "error",
+      "statement": "每篇文档 summary 非空，且不含 is_primary/in_search_index/--- 等 frontmatter 残片",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_site_links",
+        "type": "known-gap"
+      },
+      "id": "INV-20-site-links-known-gap",
+      "origin": "2026-12-25 清 .md 断链时实查发现：validate.py 的 non_md=1,143 中 1,142 条指向旧站可视化页（站点首页 234、哲学可视化等），原 docs 布局下可达、内容包布局下断链。旧站现由 Pages 直接部署、去留未定，故记 known-gap 棘轮而非擅自去链接",
+      "params": {
+        "max_broken_site_links": 1142
+      },
+      "severity": "warning",
+      "statement": "内容包指向旧站 site/*.html 的相对链接在包内可达；当前 1,142 条在规范化布局下断链，待新站方向定后改指新站路由或去链接，在此之前不得新增",
+      "status": "known-gap"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_guide_ranking_regression",
+        "note": "读 guide-ranking-regression.json 记录结果；索引未入仓，CI 不重跑检索，靠变更时更新结果文件触发复检",
+        "type": "check"
+      },
+      "id": "INV-21-guide-ranking-regression",
+      "origin": "2026-12-25 索引重建漂移诊断：dev20 Hit@1 0.833->0.722，根因为引文阶段 verification_status 升级改变核验先验（0.96->1.03/1.06），2 题险胜翻转（分差 1.69/1.91）；构建确定性、summary/链接修复、拒答否决层均已排除。接受新基线并设回归门槛防静默漂移",
+      "params": {
+        "min_dev_hit_at_1": 0.722,
+        "min_dev_recall_at_5": 1.0,
+        "min_old_hit_at_1": 0.812,
+        "min_old_recall_at_5": 1.0
+      },
+      "severity": "error",
+      "statement": "现索引（16,682 块）dev20 与 old36 排序不低于 2026-12-25 漂移诊断基线：两集 Recall@5 >= 1.0，dev20 Hit@1 >= 0.722，old36 Hit@1 >= 0.812；结果文件 guide-ranking-regression.json，内容/索引变更后须重跑 dev+old 并更新该文件",
+      "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_graph_entities_mirror",
+        "type": "check"
+      },
+      "id": "INV-22-graph-entities-mirror",
+      "origin": "2026-12-25 消融任务②③微差：登记沙僧别名时 C1 漏同步 character-graph，B 组无一补 source_refs 对齐；文本提醒不可靠，纠错往上推为机器检查。建立时实查 129 实体与 129 节点完全镜像",
+      "severity": "error",
+      "statement": "character-graph.json 节点与 content/entities.json 实体一一对应（无多无缺无重复），且每对的名称、类型、别名集合、primary_entry 集合、条目数一致；登记/修改实体别名后必须同步 graph 或重建 graph",
+      "status": "enforced"
+    }
+  ],
+  "name": "xiyouji-invariants",
+  "note": "不变量注册表：每条要么由 tools/check_invariants.py 机器强制，要么诚实标注 known-gap（有基线棘轮，变差即失败）或 manual（不可机器判定）。examined=0 的机器检查视为失败，防 vacuously true 假校验。",
+  "updated": "2026-12-25",
+  "version": 1
+}

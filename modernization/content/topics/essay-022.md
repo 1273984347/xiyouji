@@ -201,5 +201,5 @@ track: 个人创作
 - 与《西游与体育学》区分：体育学讲身体规训（13500 斤金箍棒），数学讲数字的仪式美学（八十一难/五千零四十八卷）
 - 与《西游与经济学》区分：经济学讲交易与货币（铜钱/银两/封赏），数学讲数字的校验逻辑（九九归真/哈希校验）
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [第3回](../chapters/chapter-003.md) · [第5回](../chapters/chapter-005.md) · [第27回](../chapters/chapter-027.md)

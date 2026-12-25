@@ -135,7 +135,7 @@ provenance: 人工撰写
 > 生成来源：人工撰写
 > 生成模型：不适用（人工撰写）
 > 生成日期：2026-11-09
-> 双索引：正向 [CHANGELOG.md](../../CHANGELOG.md) W1180 段 · 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
+> 双索引：正向 CHANGELOG.md W1180 段 · 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
 
 ---
 
@@ -238,7 +238,7 @@ provenance: 人工撰写
 | [成书背景](culture-008.md) · [版本演变](culture-034.md) | 世代累积说与版本谱系，界定「明代文本」与「清代评本」的层次差别 |
 | [学术论文索引](reference-001.md) | V04 / V05 / C03 / P04 / P05 / A10 各条的完整书目信息 |
 
-**系列关联**（W1180–W1182）：[西游东传与译介专题](culture-042.md)（译介史与图文载体）、[法器与兵器器物体系专题](culture-033.md)（法宝兵器组与数目趣味）——三篇同属 A5 近期专题系列，索引见 [板块 README](README.md)。
+**系列关联**（W1180–W1182）：[西游东传与译介专题](culture-042.md)（译介史与图文载体）、[法器与兵器器物体系专题](culture-033.md)（法宝兵器组与数目趣味）——三篇同属 A5 近期专题系列，索引见 [板块 README](../README.md)。
 
 ## 七、延伸思考
 
@@ -253,6 +253,6 @@ provenance: 人工撰写
 
 - [孙悟空](../characters/character-061.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [菩提祖师](../characters/character-151.md)
 
-> 双索引：正向 [CHANGELOG.md](../../CHANGELOG.md) W1180 段（四件套：来源 / 文件 / 验证 / 状态）· 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [板块索引](README.md)
+> 双索引：正向 CHANGELOG.md W1180 段（四件套：来源 / 文件 / 验证 / 状态）· 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
+> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [板块索引](../README.md)
 > **W1180 · A5 内容深化首批**：缺口由全库检索复算，引文由 `_cite_probe.py` 实提并逐字校验，推测与文本内证分层标注。

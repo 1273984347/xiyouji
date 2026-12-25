@@ -195,7 +195,7 @@ track: 个人创作
 
 ---
 
-[← 返回首页](../../README.md)
+← 返回首页
 
 **关联阅读**：
 - [西游与流亡者](essay-028.md)
@@ -203,5 +203,5 @@ track: 个人创作
 - [人物关系可视化](../../site/data/relationships.html)
 - [哲学可视化](../../site/data/philosophy.html)
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [玉帝](../characters/character-112.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [第4回](../chapters/chapter-004.md) · [第28回](../chapters/chapter-028.md) · [第32回](../chapters/chapter-032.md)

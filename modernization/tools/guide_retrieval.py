@@ -8,10 +8,10 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
-INDEX_PATH = ROOT / "stats" / "guide-index.json.gz"
-EVAL_PATH = ROOT / "stats" / "guide-eval.json"
-EVAL_SET_PATH = ROOT / "stats" / "guide-eval-set.json"
-HOLDOUT_PATH = ROOT / "stats" / "guide-eval-holdout.json"
+INDEX_PATH = ROOT / "guide-index.json.gz"
+EVAL_PATH = ROOT / "guide-eval.json"
+EVAL_SET_PATH = ROOT / "guide-eval-set.json"
+HOLDOUT_PATH = ROOT / "guide-eval-holdout.json"
 
 def _disabled(feature):
     return feature in {x.strip() for x in os.environ.get("GUIDE_DISABLE_FEATURES", "").split(",") if x.strip()}
@@ -196,8 +196,8 @@ class Guide:
         self.N = len(self.chunks)
         self.avg_len = index["avg_len"]
         self.entities = json.loads((CONTENT / "entities.json").read_text(encoding="utf-8"))["entities"]
-        self.graph = json.loads((ROOT / "stats" / "character-graph.json").read_text(encoding="utf-8"))
-        self.route = json.loads((ROOT / "stats" / "journey-route.json").read_text(encoding="utf-8"))
+        self.graph = json.loads((ROOT / "character-graph.json").read_text(encoding="utf-8"))
+        self.route = json.loads((ROOT / "journey-route.json").read_text(encoding="utf-8"))
         self.alias_map = {}
         for ent in self.entities:
             for name in [ent["name"]] + (ent.get("aliases") or []):
@@ -459,6 +459,110 @@ class Guide:
             cov = min(1.0, cov + 0.25)
         return cov
 
+
+    # ---------- refusal vetoes (2026-12-25, dev-tuned) ----------
+    # 基线误判模式：实体信号捷径绕过覆盖率（问抖音账号 cov=0 仍答）、
+    # 词在包内分别出现就凑满覆盖（假前提）。否决层只做「证据不存在则拒」，
+    # 不改排序；每条否决都要求在 top 证据里找不到对应证据才触发。
+    MODERN_TERMS = ["身份证", "手机", "微信", "抖音", "直播", "带货", "银行卡",
+        "密码", "车牌", "高铁", "电子邮箱", "互联网", "汽车", "小区", "二维码",
+        "扫码", "外卖", "快递", "飞机票", "火车票"]
+    CROSS_WORK_TERMS = ["林黛玉", "贾宝玉", "姜子牙", "武松", "诸葛亮", "白娘子",
+        "梁山伯", "祝英台", "红楼梦", "水浒传", "三国演义", "封神演义", "雷峰塔",
+        "西门庆", "潘金莲", "刘备", "关羽", "张飞", "曹操"]
+    AUTHOR_ATTR_TERMS = ["妻子", "儿子", "女儿", "稿费", "食物", "小区", "手机",
+        "每天写", "进士", "见过面", "墓地", "收入", "工资"]
+    KINSHIP_TERMS = ["儿子", "女儿", "妻子", "丈夫", "妹妹", "弟弟", "姐姐",
+        "哥哥", "母亲", "父亲", "皇后", "王后", "父母"]
+    STRONG_ACTIONS = ["杀了", "娶了", "打倒了", "吃掉了", "送给了", "嫁给了",
+        "偷走了", "烧了", "砸了"]
+
+    def _refusal_veto(self, q, entities, scored):
+        texts = [c["title"] + " " + c["text"] for _, c in scored[:80]]
+        joined = "\n".join(texts)
+        ent_names = [e["matched"] for e in entities] + [e["name"] for e in entities]
+        # 1) 现代事物：问的是现代标识/服务，包内不可能有据
+        for t in self.MODERN_TERMS:
+            if t in q:
+                return f"现代事物「{t}」不在内容包证据范围内"
+        # 2) 跨作品人物/作品名（包内实体除外，如哪吒本身在包内）
+        for t in self.CROSS_WORK_TERMS:
+            if t in q and t not in ent_names:
+                return f"跨作品对象「{t}」不在内容包证据范围内"
+        # 3) 作者生平细节：包内只有作者归属/版本信息，无生活细节
+        if "吴承恩" in q and any(t in q for t in self.AUTHOR_ATTR_TERMS):
+            return "作者生平细节不在内容包证据范围内"
+        # 4) 亲属关系：问 X 的亲属，证据里须有「X…的亲属」近距离共现
+        for kin in self.KINSHIP_TERMS:
+            if f"的{kin}" in q or f"{kin}是谁" in q or f"{kin}叫什么" in q:
+                # 证据须是名字+所有格/存在式近距离共现（红孩儿有父母），
+                # 对话里「你的儿子胡说」之类不算；全索引查（top 证据可能漏检）
+                found = False
+                for name in set(ent_names):
+                    pat = re.escape(name) + r".{0,8}(?:的|有|其)" + kin
+                    for c in self.chunks:
+                        for mm in re.finditer(pat, c["text"]):
+                            if any(x + kin in mm.group(0) for x in ("你的", "他的", "我的")):
+                                continue
+                            found = True
+                            break
+                        if found:
+                            break
+                    if found:
+                        break
+                if not found:
+                    return f"证据中无该人物的「{kin}」记载"
+        # 5) 年龄/生日：须有数字+岁或生日记载
+        if any(t in q for t in ["多少岁", "今年多大", "生日是哪", "哪天生日"]):
+            if not re.search(r"[零一二三四五六七八九十百千\d]+岁", joined) and "生日" not in joined:
+                return "证据中无年龄/生日记载"
+        # 6) 精确数量：问多少步/斤/针/件/几个，证据须有数字+该单位
+        m = re.search(r"多少(步|斤|针|件|根|两)|几个|几点几分|具体时辰", q)
+        if m:
+            unit = m.group(1) or ("个" if "几个" in q else None)
+            if unit is None:
+                return "证据中无所问的精确数量记载"
+            # 数字+单位须与所问对象共现（别处出现的「几步/几件」不算证据）
+            obj = q[m.end():].strip("？?。 ")
+            ctx_words = [obj[:3]] if obj else []
+            ctx_words += [w for w in ["一共", "总共", "师徒", "取经"] if w in q]
+            pat = r"[零一二三四五六七八九十百千万\d]+" + unit
+            found = False
+            for mm in re.finditer(pat, joined):
+                window = joined[max(0, mm.start() - 30):mm.end() + 30]
+                if not ctx_words or any(w and w in window for w in ctx_words):
+                    found = True
+                    break
+            if not found:
+                return "证据中无所问的精确数量记载"
+        # 7) 假前提强动作：X 为什么<强动作>Y，证据句须含 X+动作+对象共现
+        for act in self.STRONG_ACTIONS:
+            if act in q and "为什么" in q:
+                stem = act[:-1]  # 杀/娶/打倒…
+                subj = q.split("为什么")[0]
+                obj = q.split(act, 1)[1].strip("？?。 ")
+                names = [n for n in set(ent_names) if n in subj] or [subj[-3:]]
+                obj_key = obj[:4]
+                found = any(
+                    re.search(re.escape(n) + r".{0,25}" + stem + r".{0,15}" + re.escape(obj_key[:2]), t)
+                    for n in names for t in texts)
+                if not found:
+                    return f"证据中无「{subj}{act}{obj}」这一事件，前提可能不成立"
+        # 8) 被动颠倒：X 为什么被 Y 压/打/杀…，证据须有被动语序共现
+        m = re.search(r"为什么被(.{2,6}?)(压|打|杀|抓|吃)", q)
+        if m:
+            agent, verb = m.group(1), m.group(2)
+            if not re.search(r"被" + re.escape(agent[:3]) + r".{0,10}" + verb, joined):
+                return "证据中无该被动事件，前提可能颠倒"
+        # 9) 留下成亲/主动赠送类假前提
+        if "留在" in q and "成亲" in q and not re.search(r"留.{0,10}成亲|成亲.{0,10}留", joined):
+            return "证据中无留下成亲的记载，前提可能不成立"
+        if "主动把" in q and "送给" in q:
+            obj = q.split("主动把", 1)[1].split("送给")[0]
+            if not re.search(re.escape(obj[:3]) + r".{0,15}(送给|赠)", joined):
+                return "证据中无主动赠送的记载，前提可能不成立"
+        return None
+
     def answer(self, q):
         scored, entities, stations, chapter, neigh = self.search(q, topk=300)
         intent = self._intent(q)
@@ -483,7 +587,8 @@ class Guide:
             or (chapter and docs and docs[0][1][0][1]["chapter_no"] == chapter and top_score >= 100)
             or (entities and docs and any(e["name"] in docs[0][1][0][1]["title"] for e in entities) and coverage >= 0.2 and top_score >= 180)
         )
-        answerable = bool(docs) and (signal or (coverage >= 0.34 and top_score >= 50) or (coverage >= 0.55 and top_score >= 35) or (entities and coverage >= 0.2 and top_score >= 200) or not terms)
+        veto = self._refusal_veto(q, entities, scored)
+        answerable = bool(docs) and not veto and (signal or (coverage >= 0.34 and top_score >= 50) or (coverage >= 0.55 and top_score >= 35) or (entities and coverage >= 0.2 and top_score >= 200) or not terms)
         interp, seen_docs = [], set()
         for total, cs in docs:
             c = cs[0][1]
@@ -595,7 +700,8 @@ class Guide:
             "interpretation": interp if answerable else [],
             "source_evidence": source_ev if answerable else [],
             "relations": [n for n in neigh if n["layer"] == "explicit"][:8] if answerable else [],
-            "note": None if answerable else "内容包中未找到足够证据回答该问题，不做推测。",
+            "refusal_reason": veto,
+            "note": None if answerable else (f"拒答：{veto}。" if veto else "内容包中未找到足够证据回答该问题，不做推测。"),
             "_ranked_doc_ids": [cs[0][1]["doc_id"] for _, cs in docs[:10]],
         }
 

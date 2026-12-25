@@ -5,7 +5,7 @@ title: 紧箍儿的内侧
 slug: character-221
 category: 器物传记
 chapter_no: null
-summary: 'is_primary: false in_search_index: false ---'
+summary: '紧箍儿的正面，佛经上讲是“金线镶边，光照十方”。'
 tags:
 - 器物传记
 - 个人创作

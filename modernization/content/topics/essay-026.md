@@ -213,5 +213,5 @@ track: 个人创作
 - 与《西游与社会学》区分：社会学讲官僚层级与制度（弼马温/小妖牌号），民俗学讲民间日常的政治（节庆/婚俗/禁忌）
 - 与《西游与宗教学》区分：宗教学讲三教合一与信仰体系，民俗学讲节庆与禁忌的规范性
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[唐僧](../characters/character-028.md) · [第23回](../chapters/chapter-023.md) · [第91回](../chapters/chapter-091.md) · [第4回](../chapters/chapter-004.md)

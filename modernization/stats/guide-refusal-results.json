@@ -1,0 +1,90 @@
+{
+  "note": "拒答专项评测结果。评测集 guide-refusal-eval.json（无答案48+对照24，seed=20261225，dev/test各半）。调参只看dev；test基线只记汇总，修复后只跑一次。",
+  "seed": 20261225,
+  "baseline": {
+    "dev": {
+      "unanswerable_refusal": {
+        "n": 24,
+        "correct": 9,
+        "rate": 0.375
+      },
+      "control_answer": {
+        "n": 12,
+        "correct": 12,
+        "rate": 1.0
+      }
+    },
+    "test_summary_only": {
+      "unanswerable_refusal": {
+        "n": 24,
+        "correct": 11,
+        "rate": 0.458
+      },
+      "control_answer": {
+        "n": 12,
+        "correct": 12,
+        "rate": 1.0
+      }
+    }
+  },
+  "final_dev": {
+    "unanswerable_refusal": {
+      "n": 24,
+      "correct": 23,
+      "rate": 0.958
+    },
+    "control_answer": {
+      "n": 12,
+      "correct": 12,
+      "rate": 1.0
+    },
+    "failures": [
+      "哪吒闹海之后为什么自刎（包内提及闹海/自刎背景但未解释原因，标注边界题）"
+    ]
+  },
+  "final_test": {
+    "unanswerable_refusal": {
+      "n": 24,
+      "correct": 23,
+      "rate": 0.958
+    },
+    "control_answer": {
+      "n": 12,
+      "correct": 12,
+      "rate": 1.0
+    },
+    "failures": [
+      "白龙马为什么吃掉了唐僧的袈裟"
+    ]
+  },
+  "regression_old_sets": {
+    "note": "索引重建后基线（16,682块）vs 拒答修复后；排序未改，Hit/Recall应不变",
+    "old36_baseline_post_rebuild": {
+      "recall_at_5": 1.0,
+      "hit_at_1": 0.812,
+      "refusal_accuracy": 0.75
+    },
+    "old36_final": {
+      "recall_at_5": 1.0,
+      "hit_at_1": 0.812,
+      "refusal_accuracy": 1.0,
+      "failures": []
+    },
+    "dev20_baseline_post_rebuild": {
+      "recall_at_5": 1.0,
+      "hit_at_1": 0.722,
+      "refusal_accuracy": 1.0
+    },
+    "dev20_final": {
+      "recall_at_5": 1.0,
+      "hit_at_1": 0.722,
+      "refusal_accuracy": 1.0,
+      "failures": []
+    }
+  },
+  "index_rebuild": {
+    "chunk_count": 16682,
+    "doc_count": 910,
+    "note": "内容包 summary/链接修复及引文阶段编辑后索引过期，已 --build 重建；重建本身使 dev20 Hit@1 0.833->0.722、old36 拒答 1.0->0.75（排序漂移，非拒答改动所致），拒答修复后 old36 拒答回 1.0"
+  }
+}

@@ -152,5 +152,5 @@ track: 个人创作
 
 ---
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [返回个人随笔](essay-001.md) · [关联：文化错位](../../site/data/cultural-misreading.html) · [关联：解构作品](../../site/data/deconstruction.html) · [关联：源流演变](../../site/data/text-evolution.html) · [关联：批评史双联](../../site/data/criticism-history.html) · [关联：妖怪社会学](../../site/data/monster-sociology.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回个人随笔](essay-001.md) · [关联：文化错位](../../site/data/cultural-misreading.html) · [关联：解构作品](../../site/data/deconstruction.html) · [关联：源流演变](../../site/data/text-evolution.html) · [关联：批评史双联](../../site/data/criticism-history.html) · [关联：妖怪社会学](../../site/data/monster-sociology.html)
 > 关联分析：[观音](../characters/character-167.md) · [第44回](../chapters/chapter-044.md) · [第78回](../chapters/chapter-078.md) · [第84回](../chapters/chapter-084.md)

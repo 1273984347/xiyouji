@@ -195,5 +195,5 @@ track: 个人创作
 
 ---
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [西游与代理悖论](essay-004.md) · [西游与情绪劳动](essay-020.md) · [认知心理](../../site/data/cognitive-psychology.html) · [哲学](../../site/data/philosophy.html) · [返回个人随笔](essay-001.md)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [西游与代理悖论](essay-004.md) · [西游与情绪劳动](essay-020.md) · [认知心理](../../site/data/cognitive-psychology.html) · [哲学](../../site/data/philosophy.html) · [返回个人随笔](essay-001.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [如来](../characters/character-054.md) · [第74回](../chapters/chapter-074.md) · [第5回](../chapters/chapter-005.md) · [第7回](../chapters/chapter-007.md)

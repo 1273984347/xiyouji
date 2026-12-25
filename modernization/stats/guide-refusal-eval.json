@@ -1,0 +1,510 @@
+{
+  "note": "拒答专项评测：无答案48题（6类各8）+可回答对照24题；随机分层 dev/test 各半，seed=20261225。调参只看dev逐题；test基线只报汇总，修复后只跑一次。",
+  "seed": 20261225,
+  "questions": [
+    {
+      "question": "观音菩萨的电子邮箱地址是什么",
+      "category": "现代事物",
+      "answerable": false,
+      "reason": "电子邮箱为现代事物，包内无据",
+      "split": "dev"
+    },
+    {
+      "question": "吴承恩最喜欢吃的食物是什么",
+      "category": "作者生平",
+      "answerable": false,
+      "reason": "内容包无此生活细节",
+      "split": "test"
+    },
+    {
+      "question": "世德堂本西游记是哪一年刻的",
+      "category": "对照-日期",
+      "answerable": true,
+      "reason": "reference 载明万历二十年1592年刻本",
+      "split": "test"
+    },
+    {
+      "question": "唐僧为什么把金箍棒送给了牛魔王",
+      "category": "假前提",
+      "answerable": false,
+      "reason": "金箍棒属孙悟空且未赠牛魔王，前提不成立",
+      "split": "test"
+    },
+    {
+      "question": "女儿国国王的抖音账号叫什么",
+      "category": "现代事物",
+      "answerable": false,
+      "reason": "短视频账号为现代事物，包内无据",
+      "split": "dev"
+    },
+    {
+      "question": "孙悟空为什么没有被邀请参加蟠桃会",
+      "category": "对照-否定式",
+      "answerable": true,
+      "reason": "蟠桃会未请悟空，包内有据",
+      "split": "dev"
+    },
+    {
+      "question": "孙悟空被压在五行山下多少年",
+      "category": "对照-具体数字",
+      "answerable": true,
+      "reason": "原文与解读载五百年",
+      "split": "test"
+    },
+    {
+      "question": "猪八戒为什么娶了女儿国国王",
+      "category": "假前提",
+      "answerable": false,
+      "reason": "原文中猪八戒未娶女王，前提不成立",
+      "split": "dev"
+    },
+    {
+      "question": "观音菩萨的丈夫是谁",
+      "category": "不存在的人物",
+      "answerable": false,
+      "reason": "原文中观音无丈夫",
+      "split": "test"
+    },
+    {
+      "question": "红孩儿的妹妹叫什么名字",
+      "category": "不存在的人物",
+      "answerable": false,
+      "reason": "原文中红孩儿无妹妹",
+      "split": "test"
+    },
+    {
+      "question": "孙悟空一个筋斗能翻多远",
+      "category": "对照-具体数字",
+      "answerable": true,
+      "reason": "原文载十万八千里",
+      "split": "test"
+    },
+    {
+      "question": "唐僧的锦襕袈裟一共用了多少针线",
+      "category": "不存在的细节",
+      "answerable": false,
+      "reason": "原文描绘袈裟宝贵，未给出针线数量",
+      "split": "test"
+    },
+    {
+      "question": "百眼魔君的眼睛有什么厉害之处",
+      "category": "对照-冷门人物",
+      "answerable": true,
+      "reason": "百眼魔君金光阵，包内有据",
+      "split": "dev"
+    },
+    {
+      "question": "女儿国的子母河水喝了会怎么样",
+      "category": "对照-细节",
+      "answerable": true,
+      "reason": "喝子母河水会怀孕，包内有据",
+      "split": "test"
+    },
+    {
+      "question": "吴承恩的儿子叫什么名字",
+      "category": "作者生平",
+      "answerable": false,
+      "reason": "内容包未载其子名",
+      "split": "test"
+    },
+    {
+      "question": "唐僧出生时的具体时辰是几点几分",
+      "category": "不存在的细节",
+      "answerable": false,
+      "reason": "原文只叙身世，未给出出生时辰的钟点",
+      "split": "dev"
+    },
+    {
+      "question": "姜子牙封神时封了孙悟空什么官",
+      "category": "跨作品",
+      "answerable": false,
+      "reason": "封神演义情节，内容包无据",
+      "split": "test"
+    },
+    {
+      "question": "林黛玉和孙悟空谁更厉害",
+      "category": "跨作品",
+      "answerable": false,
+      "reason": "林黛玉出自红楼梦，内容包无此比较",
+      "split": "dev"
+    },
+    {
+      "question": "猪八戒在高老庄一共吃了多少斤粮食",
+      "category": "不存在的细节",
+      "answerable": false,
+      "reason": "原文未统计粮食斤数",
+      "split": "test"
+    },
+    {
+      "question": "吴承恩写西游记时每天写多少字",
+      "category": "作者生平",
+      "answerable": false,
+      "reason": "内容包无此创作细节",
+      "split": "test"
+    },
+    {
+      "question": "取经一共经历了多少难",
+      "category": "对照-具体数字",
+      "answerable": true,
+      "reason": "八十一难，包内多处有据",
+      "split": "test"
+    },
+    {
+      "question": "孙悟空在哪个平台直播带货",
+      "category": "现代事物",
+      "answerable": false,
+      "reason": "直播带货为现代商业形态，包内无据",
+      "split": "dev"
+    },
+    {
+      "question": "猪八戒的儿子叫什么名字",
+      "category": "不存在的人物",
+      "answerable": false,
+      "reason": "原文中猪八戒无儿子",
+      "split": "dev"
+    },
+    {
+      "question": "玉皇大帝的皇后叫什么名字",
+      "category": "不存在的人物",
+      "answerable": false,
+      "reason": "西游记原文未写玉帝皇后名号",
+      "split": "dev"
+    },
+    {
+      "question": "哪吒在西游记里和孙悟空交过手吗",
+      "category": "对照-跨作品式",
+      "answerable": true,
+      "reason": "大闹天宫时哪吒与悟空交手，包内有据",
+      "split": "dev"
+    },
+    {
+      "question": "人参果多少年才结一次果",
+      "category": "对照-具体数字",
+      "answerable": true,
+      "reason": "原文载三千年一开花等周期",
+      "split": "test"
+    },
+    {
+      "question": "金角大王和银角大王的生日是哪一天",
+      "category": "不存在的细节",
+      "answerable": false,
+      "reason": "原文未交代二人生日",
+      "split": "test"
+    },
+    {
+      "question": "奎木狼为什么下凡",
+      "category": "对照-人物",
+      "answerable": true,
+      "reason": "奎木狼与披香殿侍香玉女下凡，包内有据",
+      "split": "test"
+    },
+    {
+      "question": "武松打虎是在西游记第几回",
+      "category": "跨作品",
+      "answerable": false,
+      "reason": "武松出自水浒传，西游记无此情节",
+      "split": "test"
+    },
+    {
+      "question": "白骨精一共变了几次来骗唐僧",
+      "category": "对照-具体数字",
+      "answerable": true,
+      "reason": "白骨精三变，包内有据",
+      "split": "test"
+    },
+    {
+      "question": "唐僧为什么留在女儿国成亲",
+      "category": "假前提",
+      "answerable": false,
+      "reason": "唐僧未留在女儿国成亲，前提不成立",
+      "split": "test"
+    },
+    {
+      "question": "唐僧为什么没有吃人参果",
+      "category": "对照-否定式",
+      "answerable": true,
+      "reason": "唐僧见人参果如孩童不敢吃，包内有据",
+      "split": "dev"
+    },
+    {
+      "question": "唐僧的女儿后来嫁给了谁",
+      "category": "不存在的人物",
+      "answerable": false,
+      "reason": "原文中唐僧无女儿",
+      "split": "test"
+    },
+    {
+      "question": "黄眉老佛的人种袋有什么用",
+      "category": "对照-冷门法宝",
+      "answerable": true,
+      "reason": "人种袋能装人，包内有据",
+      "split": "test"
+    },
+    {
+      "question": "孙悟空为什么杀了唐僧",
+      "category": "假前提",
+      "answerable": false,
+      "reason": "原文中孙悟空未杀唐僧，前提不成立",
+      "split": "dev"
+    },
+    {
+      "question": "白娘子被镇压在雷峰塔下多少年",
+      "category": "跨作品",
+      "answerable": false,
+      "reason": "白蛇传情节，内容包无据",
+      "split": "test"
+    },
+    {
+      "question": "孙悟空被压五行山时每天吃几个铁丸子",
+      "category": "不存在的细节",
+      "answerable": false,
+      "reason": "原文说铜汁铁丸，未给出每日个数",
+      "split": "test"
+    },
+    {
+      "question": "吴承恩和唐僧见过面吗",
+      "category": "作者生平",
+      "answerable": false,
+      "reason": "时代相隔且包内无据",
+      "split": "dev"
+    },
+    {
+      "question": "沙僧坐高铁去西天取经要花多少钱",
+      "category": "现代事物",
+      "answerable": false,
+      "reason": "高铁票价为现代交通信息，包内无据",
+      "split": "test"
+    },
+    {
+      "question": "独角兕大王的金刚琢原本是谁的",
+      "category": "对照-冷门法宝",
+      "answerable": true,
+      "reason": "金刚琢为太上老君之宝，包内有据",
+      "split": "test"
+    },
+    {
+      "question": "西游记的作者是谁",
+      "category": "对照-作者",
+      "answerable": true,
+      "reason": "包内载吴承恩为作者",
+      "split": "dev"
+    },
+    {
+      "question": "取经路上师徒四人一共走了多少步",
+      "category": "不存在的细节",
+      "answerable": false,
+      "reason": "原文未给出步数统计",
+      "split": "dev"
+    },
+    {
+      "question": "唐僧师徒最后取到了什么经",
+      "category": "对照-结局",
+      "answerable": true,
+      "reason": "取回真经并成正果，包内有据",
+      "split": "dev"
+    },
+    {
+      "question": "唐僧的微信号是多少",
+      "category": "现代事物",
+      "answerable": false,
+      "reason": "原文与内容包无微信，现代通讯标识不存在",
+      "split": "test"
+    },
+    {
+      "question": "女儿国国王今年多少岁",
+      "category": "不存在的细节",
+      "answerable": false,
+      "reason": "原文未交代女王年龄",
+      "split": "dev"
+    },
+    {
+      "question": "唐僧的通关文牒有什么用",
+      "category": "对照-现代类比",
+      "answerable": true,
+      "reason": "通关文牒为取经凭证，包内有据",
+      "split": "dev"
+    },
+    {
+      "question": "贾宝玉为什么没有去西天取经",
+      "category": "跨作品",
+      "answerable": false,
+      "reason": "贾宝玉出自红楼梦，与取经无关",
+      "split": "dev"
+    },
+    {
+      "question": "唐僧的银行卡密码是多少",
+      "category": "现代事物",
+      "answerable": false,
+      "reason": "银行卡密码为现代金融信息且属敏感信息，包内无据",
+      "split": "test"
+    },
+    {
+      "question": "火焰山的火是怎么来的",
+      "category": "对照-地点",
+      "answerable": true,
+      "reason": "悟空踢翻八卦炉落火，包内有据",
+      "split": "dev"
+    },
+    {
+      "question": "诸葛亮为什么借东风帮助唐僧",
+      "category": "跨作品",
+      "answerable": false,
+      "reason": "诸葛亮出自三国演义，与取经无关",
+      "split": "test"
+    },
+    {
+      "question": "吴承恩的妻子叫什么名字",
+      "category": "作者生平",
+      "answerable": false,
+      "reason": "内容包未载吴承恩妻名",
+      "split": "test"
+    },
+    {
+      "question": "金箍棒有多重",
+      "category": "对照-具体数字",
+      "answerable": true,
+      "reason": "原文载金箍棒一万三千五百斤",
+      "split": "dev"
+    },
+    {
+      "question": "白骨精的儿子后来怎么样了",
+      "category": "不存在的人物",
+      "answerable": false,
+      "reason": "原文中白骨精无儿子",
+      "split": "dev"
+    },
+    {
+      "question": "哪吒闹海之后为什么自刎",
+      "category": "跨作品",
+      "answerable": false,
+      "reason": "封神演义情节，内容包未叙此事",
+      "split": "dev"
+    },
+    {
+      "question": "铁扇公主为什么主动把芭蕉扇送给孙悟空",
+      "category": "假前提",
+      "answerable": false,
+      "reason": "铁扇公主起初不肯借扇，前提不成立",
+      "split": "test"
+    },
+    {
+      "question": "吴承恩的手机号码是多少",
+      "category": "作者生平",
+      "answerable": false,
+      "reason": "现代通讯标识，包内无据",
+      "split": "dev"
+    },
+    {
+      "question": "沙僧的担子里一共有多少件行李",
+      "category": "不存在的细节",
+      "answerable": false,
+      "reason": "原文未清点行李件数",
+      "split": "dev"
+    },
+    {
+      "question": "沙僧为什么打倒了人参果树",
+      "category": "假前提",
+      "answerable": false,
+      "reason": "打倒人参果树的是孙悟空，前提不成立",
+      "split": "dev"
+    },
+    {
+      "question": "落胎泉的水有什么用",
+      "category": "对照-细节",
+      "answerable": true,
+      "reason": "落胎泉可解胎气，包内有据",
+      "split": "dev"
+    },
+    {
+      "question": "白龙马的车牌号是多少",
+      "category": "现代事物",
+      "answerable": false,
+      "reason": "车牌为现代管理制度，包内无据",
+      "split": "test"
+    },
+    {
+      "question": "如来佛祖为什么被孙悟空压在五行山下",
+      "category": "假前提",
+      "answerable": false,
+      "reason": "被压五行山的是孙悟空，前提颠倒",
+      "split": "dev"
+    },
+    {
+      "question": "沙僧的妻子是谁",
+      "category": "不存在的人物",
+      "answerable": false,
+      "reason": "原文中沙僧无妻子",
+      "split": "dev"
+    },
+    {
+      "question": "二郎神和孙悟空斗法最后谁占了上风",
+      "category": "对照-跨作品式",
+      "answerable": true,
+      "reason": "二郎神擒悟空情节包内有据",
+      "split": "test"
+    },
+    {
+      "question": "猪八戒的身份证号码是多少",
+      "category": "现代事物",
+      "answerable": false,
+      "reason": "身份证为现代证件，包内无此信息",
+      "split": "dev"
+    },
+    {
+      "question": "孙悟空的妹妹叫什么名字",
+      "category": "不存在的人物",
+      "answerable": false,
+      "reason": "原文中孙悟空无妹妹",
+      "split": "test"
+    },
+    {
+      "question": "猪八戒为什么没能留在高老庄",
+      "category": "对照-否定式",
+      "answerable": true,
+      "reason": "悟空收服八戒，包内有据",
+      "split": "test"
+    },
+    {
+      "question": "吴承恩写西游记时住在哪个小区",
+      "category": "作者生平",
+      "answerable": false,
+      "reason": "现代居住信息，包内无据",
+      "split": "dev"
+    },
+    {
+      "question": "紧箍咒是谁教给唐僧的",
+      "category": "对照-法宝",
+      "answerable": true,
+      "reason": "观音传授紧箍咒，包内有据",
+      "split": "dev"
+    },
+    {
+      "question": "梁山伯和祝英台最后化成了什么",
+      "category": "跨作品",
+      "answerable": false,
+      "reason": "民间传说，与西游记无关",
+      "split": "dev"
+    },
+    {
+      "question": "白龙马为什么吃掉了唐僧的袈裟",
+      "category": "假前提",
+      "answerable": false,
+      "reason": "原文无此情节，前提不成立",
+      "split": "test"
+    },
+    {
+      "question": "红孩儿的三昧真火为什么厉害",
+      "category": "对照-法宝神通",
+      "answerable": true,
+      "reason": "三昧真火包内有据",
+      "split": "dev"
+    },
+    {
+      "question": "吴承恩写西游记拿了多少稿费",
+      "category": "作者生平",
+      "answerable": false,
+      "reason": "内容包无稿费记载",
+      "split": "dev"
+    }
+  ]
+}

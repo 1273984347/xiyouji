@@ -118,7 +118,7 @@ provenance: 人工撰写
 > 生成来源：人工撰写
 > 生成模型：不适用（人工撰写）
 > 生成日期：2026-11-09
-> 双索引：正向 [CHANGELOG.md](../../CHANGELOG.md) W1182 段 · 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
+> 双索引：正向 CHANGELOG.md W1182 段 · 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
 
 ---
 
@@ -208,6 +208,6 @@ A5 已有多篇制度专题（舆服、军事、神祇官僚、市井百态、�
 
 - [金箍棒](../characters/character-185.md) · [芭蕉扇](../characters/character-148.md) · [紧箍](../characters/character-135.md) · [铁扇公主](../characters/character-192.md) · [太上老君](../characters/character-041.md) · [猪八戒（九齿钉耙）](../characters/character-105.md)
 
-> 双索引：正向 [CHANGELOG.md](../../CHANGELOG.md) W1182 段（四件套：来源 / 文件 / 验证 / 状态）· 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [板块索引](README.md)
+> 双索引：正向 CHANGELOG.md W1182 段（四件套：来源 / 文件 / 验证 / 状态）· 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
+> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [板块索引](../README.md)
 > **W1182 · A5 文化专题第二篇**：按用户指定方向直接写作，未做缺口检索；引文由 `_cite_probe.py` 实提并逐字校验，文本内证 / 学界方向 / 索引未载处三层分开标注。

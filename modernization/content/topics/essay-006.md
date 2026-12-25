@@ -262,5 +262,5 @@ line 5782 的国丈，本质就是一个"有效利他主义者"。
 
 主题与 W069 医学随笔区分：医学聚焦福柯生命政治学+阿甘本赤裸生命+阿伦特平庸之恶（政治哲学/生命政治框架）；本篇聚焦边沁/康德/电车难题（伦理学经典框架）。第78回两文共用同一回目但理论框架与切入角度不同。
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-041.md)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-041.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [如来](../characters/character-054.md) · [六耳猕猴](../characters/character-016.md) · [白骨精](../characters/character-122.md) · [第27回](../chapters/chapter-027.md) · [第57回](../chapters/chapter-057.md) · [第1回](../chapters/chapter-001.md)

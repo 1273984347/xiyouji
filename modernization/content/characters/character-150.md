@@ -48,7 +48,7 @@ in_search_index: true
 
 > 轨标：个人创作
 > 双索引链接：
-> - 正向：[CHANGELOG.md](../../CHANGELOG.md) W505 段
+> - 正向：CHANGELOG.md W505 段
 > - 反向：file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
 > 生成来源：创意三明治管线@f44acfe
 > 生成模型：未记录

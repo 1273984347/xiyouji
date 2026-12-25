@@ -220,7 +220,7 @@ track: 教学讲解
 
 ## 关联文档
 
-**正向索引**：[CHANGELOG.md v2.2.37 W288](../../CHANGELOG.md)
+**正向索引**：CHANGELOG.md v2.2.37 W288
 **反向索引**：file-index.md W288（file-index 已于 W1521 退役·反向检索用 git log）
 
 ### 同方向专题
@@ -240,5 +240,5 @@ track: 教学讲解
 
 > **W288 | A6 诗词·韵律分析维度 | v2.2.37 | 韵律分析篇** · 四理论家（王力+启功+周振甫+朱光潜）+ 四核心概念（平仄分析+声律+对仗+节奏）+ 4 line 号（522/864/1393/7085）· 与 W226/W227/W228/W288"词牌-韵律"维度对话 + 与 W097"开篇-韵律"对话 + 与 W098"对联-韵律"对话 + 与 W194"景物-韵律"对话
 
-> 导航：[返回本辑](README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [观音](../characters/character-167.md) · [太上老君](../characters/character-041.md) · [第5回](../chapters/chapter-005.md)
