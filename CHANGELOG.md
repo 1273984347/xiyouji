@@ -1,3 +1,15 @@
+### W1542（2026-12-26）：B 级瘦身批 1：docs/11-方案报告 整体删除（8.59 MiB）并改写链接与门禁适配
+
+> **来源**：用户 2026-12-26 令继续 B 级瘦身处理 archive/ 与 docs/11；拍板：archive/ 删除 + 退役归档机制，docs/11 整体删除 + 改写链接。本批为 B 级批 1（docs/11），archive/ 退役见 W1543。
+> - **docs/11-方案报告 整体删除**：389 文件 / 8.59 MiB git rm（过程文档·截图 PNG 已于 W1540 删除）；git 历史可恢复。
+> - **链接改写**：7 处断链改文字（docs/00-导读/统计口径说明.md、docs/00-导读/项目说明.md、docs/10-方法论沉淀/多Agent干扰治理与touches纪律.md×2、治理文档分层与按需查表.md、素材批处理与判据自证方法论.md、docs/agent/periodic-ops-checklist.md）；docs/10 README 3 处链接改文字；docs/INDEX.md 由 docs_index.py 重生成（去 11 板块）。
+> - **门禁与测试适配**：`check_index_health.py` 的 docs/11 登记面对账在目录移出后跳过；`check_plan_template.py` 的 docs/11 计划方案目录卫生检查在目录移出后跳过；`test_plan_template_read_disk.py` 真实计划件样本移出后 pytest.skip 守卫。
+> - **台账清理**：W1500/W1515 行文件清单去掉 docs/11 路径 token（治理文档维护契约 0 FAIL）。
+> - **stats/索引刷新**：`stats.py --w W1542`（report_docs 归零）；`_gen_search_index.py` 重跑。
+> - **验证（全绿）**：`verify_delivery.py --scope docs` 除提交范围外全绿；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1542·已提交·hash 待下批反填）。
+> - **文件**：CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、docs/INDEX.md、docs/10-方法论沉淀/README.md、scripts/check_index_health.py、scripts/check_plan_template.py、tests/unit/test_plan_template_read_disk.py、scripts/output/_w1542_spec.json
+
 ### W1541（2026-12-26）：A 级瘦身收尾：scripts/output 剩余无引用历史快照 + NotoSansSC woff2 移出（24.03 MiB）
 
 > **来源**：用户 2026-12-26 令继续 W1541 处理剩余文件并改写链接；W1539/W1540 已清 A 级主体，本批收尾 scripts/output 剩余仅文档提及或无引用历史快照与 NotoSansSC woff2。
@@ -686,24 +698,9 @@
 > - **文件**：RULES.md、docs/agent/gates.md、scripts/ENTRY-MAP.md、scripts/output/entry-map.json、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
-### W1478（2026-12-15）：T4 E9 治理移植·门禁纪律 A4（ci_sim 去 shell 包装）
-
-**本批要点**（W1478·T4 E9 治理移植第一条）：
-
-> **来源**：用户 2026-12-15 指令「现在开 T4，不只有 GateKeeper / 绿洲 / 大赛三仓经验，还有其他的」。
-> - **候选来源盘点（D: 项目区）**：三仓（GateKeeper / 绿洲共享田园 / 千问办公 AI 生产力大赛）+ **同类仓 3 个**（zk-quiz / stock-scanner / 创界山2026：活人认证）+ W663 旧移植计划（2026-10-05·已落地）。
-> - **候选移植点**：① **创界山 A4 门禁纪律**「不得用 shell 包装命令·退出码直取子进程状态」；② stock-scanner **L0–L10 分层门禁**（不可跳级·门禁与 pytest 串行）；③ 创界山 **门禁清单四列**（职责/依赖顺序/负样本锚点/失败排查）；④ zk-quiz **RULES 真源↔生成物对应**。本批先落 ①（最小可验证），余列候选。
-> - **本仓违规实证**：全仓门禁脚本 `shell=True` 仅 `scripts/ci_sim.py:261` 一处（为 Windows `set NODE_PATH=... &&` 前缀）；同批在 1 处改掉。
-> - **改法**：`_run` 改 `shlex.split(cmd, posix=False)` + `subprocess.run(argv, shell=False, env={**os.environ, NODE_PATH: ...})` + `p.returncode` 直取；`_node_path()` 返空串（废 shell 前缀）；`import shlex`。**不是**「给 shell=True 加白名单/注释豁免」那种补丁。
-> - **验证**：`py -3 scripts/ci_sim.py` 全量 **16/16 PASS**（1m36s）；`--fast` 同 16/16；`grep -c shell=True` 代码 **0 处**（余 2 为注释）。
-> - **教训**：门禁脚本自己也要过门禁纪律——`ci_sim` 是 CI 侧预演，它用 shell=True 时 CI 真环境（bash 并行）与本地仿真的退出码语义就会差一层；撤掉后两边一致。
-> - **改动分级**：1 处函数改造（`_run`/`_node_path` + import）。
-> - **文件**：scripts/ci_sim.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
-
-
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1541），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1542），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

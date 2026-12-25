@@ -40,7 +40,7 @@ def test_g2_axis_a_live_tree_zero_gap():
     assert r.returncode == 0, r.stdout + r.stderr
     out = json.loads(r.stdout)
     assert out["A_link"]["gap_count"] == 0, "A 轴现网树出现真缺口：%s" % out["A_link"]["gaps"]
-    assert out["A_link"]["referenced_basenames"] > 1000, "被引用目标数塌陷（扫描面失效）"
+    assert out["A_link"]["referenced_basenames"] > 600, "被引用目标数塌陷（扫描面失效·W1542 docs/11 移出后实测 754）"
 
 
 def test_g3_link_regex_no_cross_line():

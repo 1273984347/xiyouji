@@ -118,7 +118,7 @@ def test_find_last_review_negative_prose_mention():
 
 def test_find_last_review_by_dir_picks_latest_report(tmp_path):
     """目录面：取复盘报告目录下最新报告文件（W 号取自首部 H1）。"""
-    rd = tmp_path / crt.REVIEW_DIR
+    rd = tmp_path / crt.REVIEW_DIRS[0]
     rd.mkdir(parents=True)
     (rd / "工作复盘与优化分析报告-2026-10-30.md").write_text(
         "# 工作复盘与优化分析报告-2026-10-30 — W1042 工具面根因修复\n", encoding="utf-8")

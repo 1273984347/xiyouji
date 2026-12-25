@@ -105,23 +105,27 @@ def run_gate():
     lines = []
     # W1044 补：目录卫生（原判据只扫 *.md ⇒ 无扩展名/0 字节坏件天然免检·W1043 实证）。
     plan_dir = os.path.join(ROOT, PLAN_REL)
-    try:
-        bad = []
-        for name in sorted(os.listdir(plan_dir)):
-            p = os.path.join(plan_dir, name)
-            if not os.path.isfile(p):
-                continue
-            if not name.endswith('.md'):
-                bad.append((name, '无 .md 扩展名'))
-            elif os.path.getsize(p) == 0:
-                bad.append((name, '0 字节'))
-        for name, why in bad:
+    if not os.path.isdir(plan_dir):
+        # W1542（B 级瘦身批 1）：docs/11-方案报告 整体移出（git 历史可恢复）⇒ 目录卫生检查退役
+        lines.append('  SKIP %s：目录已移出（W1542 B 级瘦身）' % PLAN_REL)
+    else:
+        try:
+            bad = []
+            for name in sorted(os.listdir(plan_dir)):
+                p = os.path.join(plan_dir, name)
+                if not os.path.isfile(p):
+                    continue
+                if not name.endswith('.md'):
+                    bad.append((name, '无 .md 扩展名'))
+                elif os.path.getsize(p) == 0:
+                    bad.append((name, '0 字节'))
+            for name, why in bad:
+                fails += 1
+                lines.append('  FAIL %s/%s：%s（计划件坏件·W1044 补目录卫生判据）'
+                             % (PLAN_REL, name, why))
+        except OSError as e:
             fails += 1
-            lines.append('  FAIL %s/%s：%s（计划件坏件·W1044 补目录卫生判据）'
-                         % (PLAN_REL, name, why))
-    except OSError as e:
-        fails += 1
-        lines.append('  FAIL %s：目录不可读（%s·fail-closed）' % (PLAN_REL, e))
+            lines.append('  FAIL %s：目录不可读（%s·fail-closed）' % (PLAN_REL, e))
     for rel in files:
         # W1261: 本批移除的路径（删除 / 改名旧名）不在增量判定面内——
         # 它不可能「引入」不符合项，且磁盘上已不存在 ⇒ 读文件必抛。

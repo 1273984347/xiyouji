@@ -464,25 +464,6 @@
       "note": "把内嵌真值块改名成 MOCK 形态。风险：回退块用示例数据冒充真值 ⇒ file:// 直开时读者看到的是假数据，且没有任何报错。"
     },
     {
-      "id": "MUT-030",
-      "slot": 48,
-      "section": "计划方案合规",
-      "script": "scripts/check_plan_template.py",
-      "args": [
-        "--gate"
-      ],
-      "mutations": [
-        {
-          "type": "create_file",
-          "target": "docs/11-方案报告/计划方案/zz-mut-zero.md",
-          "content": ""
-        }
-      ],
-      "expect": "FAIL",
-      "expect_marker": "0 字节",
-      "note": "在计划目录放一个 0 字节计划件。风险：空壳计划看似「已立项」，实际没有任何判据/验收，等于把待办伪装成方案（W1043 实证）。"
-    },
-    {
       "id": "MUT-031",
       "slot": 18,
       "section": "元信息块",

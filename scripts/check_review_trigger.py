@@ -51,7 +51,7 @@ REVIEW_DIR = os.path.join("docs", "11-方案报告", "工作复盘与优化分�
 #   触发器每批都报「距上篇复盘 4 天」并在 2× 阈值（6 天/60 批/160 提交）时**硬拦假阻塞**（W1164）。
 #   修法：两址并扫、取最新（登记面/目录面双源 thereafter 仍由 pick_latest_review 合并）。
 REVIEW_DIR_ARCHIVE = os.path.join("archive", "docs", "复盘报告")
-REVIEW_DIRS = (REVIEW_DIR, REVIEW_DIR_ARCHIVE)
+REVIEW_DIRS = (REVIEW_DIR_ARCHIVE,)  # W1542：docs/11 现役目录已移出（B 级瘦身），仅迁档目录
 # W1051 新增：段正文「认领复盘批角色」标记（信号 C）——带否定词前瞻，
 #   「本批不认领复盘批角色」不命中；允许「认领**复盘批**角色」的加粗标记形态。
 RE_REVIEW_BODY = re.compile(
@@ -403,7 +403,7 @@ def _self_test_dir_and_merge_cases():
     # 目录面：最新报告文件（W1051 新增独立证据源）
     import tempfile
     with tempfile.TemporaryDirectory() as td:
-        rd = os.path.join(td, REVIEW_DIR)
+        rd = os.path.join(td, REVIEW_DIRS[0])
         os.makedirs(rd)
         for fn, head in (("工作复盘与优化分析报告-2026-10-30.md",
                           "# 工作复盘与优化分析报告-2026-10-30 — W1042 工具面根因修复\n"),

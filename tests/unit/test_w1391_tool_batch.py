@@ -124,13 +124,13 @@ def test_resume_from_rejects_dry_run():
 
 
 def test_required_refresh_surfaces_shape():
-    """清单形态锁：3 件 = stats 纪元面（W1521 起 refresh 面 5 件随目录文档层退役）。"""
+    """清单形态锁：2 件 = stats 纪元面（W1542 起 docs/11 系统架构方案v2 面随 B 级瘦身退役）。"""
     items = bc_cascade.REQUIRED_REFRESH_SURFACES
-    assert len(items) == 3
+    assert len(items) == 2
     epoch = [p for p in items if p in ("pytest.ini",
                                        "scripts/output/_vermilion_solid_cache.json")]
     assert len(epoch) == 2
-    assert any(p.endswith("系统架构方案v2-目标态与落地路线-2026-10-25.md") for p in items)
+    assert not any(p.startswith("docs/11-方案报告/") for p in items)
     # W1521 反例锁：目录文档面（INDEX/README/tools-inventory）**不属于**本清单——
     #   该层已退役，若回流清单即判据瞎（refresh 不再改写它们，登记即失义）
     assert not [p for p in items if p.endswith(("INDEX.md", "README.md"))
@@ -188,6 +188,6 @@ def test_review_dirs_covers_both_homes():
     """形态锁：第一址保持原常量（向后兼容），第二址为迁档目录。"""
     import check_review_trigger as crt
 
-    assert crt.REVIEW_DIRS[0] == crt.REVIEW_DIR
-    assert len(crt.REVIEW_DIRS) == 2
+    # W1542：docs/11 现役目录已移出（B 级瘦身）⇒ 仅剩迁档目录一址
+    assert len(crt.REVIEW_DIRS) == 1
     assert all((ROOT / d).is_dir() for d in crt.REVIEW_DIRS)

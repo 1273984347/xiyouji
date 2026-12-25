@@ -88,6 +88,10 @@ def check_docs11_registration(errors: list[str]) -> None:
     """
     base = ROOT / "docs" / "11-方案报告"
     readme = base / "README.md"
+    if not readme.is_file():
+        # W1542（B 级瘦身批 1）：docs/11-方案报告 整体移出（git 历史可恢复）⇒ 登记面对账退役
+        print("docs/11 登记：目录已移出（W1542 B 级瘦身）·跳过")
+        return
     text = readme.read_text(encoding="utf-8-sig")
     missing = []
     for sub in ("审查与评审", "设计与架构方案", "治理与核查", "计划方案",

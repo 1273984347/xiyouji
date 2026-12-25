@@ -41,7 +41,7 @@ REQUIRED_REFRESH_SURFACES = (
     # W1521：原 refresh 面 5 件（scripts|tests 的 INDEX/README + tools-inventory）随
     #   目录文档双轨层退役（第 45 槽同批退役）——该清单不再每批改写，登记即失义。
     "pytest.ini",
-    "docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md",
+    # W1542（B 级瘦身批 1）：docs/11-方案报告 整体移出 ⇒ 原「系统架构方案v2」面退役
     "scripts/output/_vermilion_solid_cache.json",
 )
 
