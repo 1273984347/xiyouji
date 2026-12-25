@@ -54,6 +54,10 @@ jobs:
               "scripts/output/*exemptions*",
               "scripts/output/perf-budget.json",
               "scripts/output/chart-gates.json",
+              # W 批次流程必需产物（与 .gitignore 白名单例外同步·batch_closeout add 步无 -f）
+              "scripts/output/_w*_spec.json",
+              "scripts/output/_w*_cascade_files.txt",
+              "scripts/output/_w*_step_artifacts.json",
           ]
           # 路径豁免：有意版本化的基线与已 LFS 化的素材目录
           EXEMPT_PREFIXES = ("tests/e2e/baseline/", "assets/promo/")

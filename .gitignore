@@ -259,6 +259,11 @@ scripts/output/*
 !scripts/output/*exemptions*
 !scripts/output/perf-budget.json
 !scripts/output/chart-gates.json
+# W 批次流程必需产物（batch_closeout add 步用 git add 无 -f·被忽略会 rc=1 断链）：
+# 每批新增的 spec / 级联清单 / 步产物面须可入库（仅新增批次号文件·生成物大件仍默认忽略）
+!scripts/output/_w*_spec.json
+!scripts/output/_w*_cascade_files.txt
+!scripts/output/_w*_step_artifacts.json
 # 过程截图不再入库（存量截图由瘦身 A 级迁出；站点正式图片在 site/static 不受影响）
 docs/11-方案报告/**/*.png
 assets/design/**/*.png
