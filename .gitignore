@@ -245,3 +245,26 @@ scripts/output/_verify_replay_state.json
 
 # W1301（L-02）跨 run 增量缓存（探针中间产物·不入库·由 CI actions/cache 跨 run 携带）
 scripts/output/_svg_probe_cache_*.json
+
+# ---- 仓库瘦身批0：防回潮（2026-12-25）----
+# 背景：全量清点 389MB 中核心内容仅 5.9%，大头是生成物/快照/截图入库。
+# 本节只影响未跟踪文件：已跟踪文件（如 scripts/output 现有 1,468 个、site/ 部署源）
+# 不受 gitignore 影响，其去留由后续瘦身批次（A/B/C 级）单独 PR 处理。
+# scripts/output 白名单制：默认不入库，仅基线/allowlist/预算类确需版本化的文件例外。
+# 新增例外请在此登记并说明引用方（CI 或脚本），否则走 CI 体积门禁豁免标签。
+scripts/output/*
+!scripts/output/file-index.md
+!scripts/output/*baseline*
+!scripts/output/*allowlist*
+!scripts/output/*exemptions*
+!scripts/output/perf-budget.json
+!scripts/output/chart-gates.json
+# 过程截图不再入库（存量截图由瘦身 A 级迁出；站点正式图片在 site/static 不受影响）
+docs/11-方案报告/**/*.png
+assets/design/**/*.png
+# 源字体不再入库（站点用 site/static/fonts 子集 woff2；源字体走 Release/LFS）
+assets/fonts/*.ttf
+assets/fonts/*.otf
+# 大型二进制生成物（向量/索引类可重建产物）
+*.npy
+*.npz
