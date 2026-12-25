@@ -49,7 +49,7 @@ source_refs:
   aligned_paragraphs: [8]
 related:
 - reference-001
-verification_status: needs_review
+verification_status: verified
 verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/翻译学专题.md
 word_count: 23958

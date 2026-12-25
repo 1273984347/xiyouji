@@ -20,7 +20,7 @@ source_refs:
   anchor: source-027
   paragraph: null
 related: []
-verification_status: needs_review
+verification_status: no_citations
 verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/西游职场学第三讲专题.md
 word_count: 4356
