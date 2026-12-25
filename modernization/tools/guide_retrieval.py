@@ -18,7 +18,7 @@ def _disabled(feature):
 
 
 _PUNCT = re.compile(r"[\s，。、；：？！·…—\-「」『』《》〈〉【】()（）\[\]{}<>\"'“”‘’`~!@#$%^&*+=|\\/]+")
-_MD = re.compile(r"\[([^\]]+)\]\([^)]*\)|<!--.*?-->|^#{1,6}\s*|^\s*>\s?|\*\*|__|`", re.M)
+_MD = re.compile(r"\[([^\]]+)\]\([^)]*\)|<!--.*?-->|^#{1,6}\s*|^\s*>\s?|\*\*|__|`", re.M | re.S)
 
 def clean_md(text):
     return _MD.sub(lambda m: m.group(1) or "", text).strip()

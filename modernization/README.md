@@ -10,7 +10,7 @@
 
 | 目录 | 内容 |
 |---|---|
-| `reports/` | 15 份报告：现代化审计、全量清点、内容规范化、人物变体聚合分析、聚合层执行结果、段落级引用对齐、引文核验、人物关系图谱、取经路线、AI 导读检索原型、AI 导读排序改进、引文待复核处理、引文混合方案、引文 D/F 类处理、仓库瘦身方案 |
+| `reports/` | 16 份报告：现代化总报告、现代化审计、全量清点、内容规范化、人物变体聚合分析、聚合层执行结果、段落级引用对齐、引文核验、人物关系图谱、取经路线、AI 导读检索原型、AI 导读排序改进、引文待复核处理、引文混合方案、引文 D/F 类处理、仓库瘦身方案 |
 | `content/` | 规范化内容包：878 篇 Markdown（逐回解读 100、原文 100、人物等条目）+ 44 个数据集 JSON 与 schema + `index.json`（922 条）+ `entities.json`（129 实体 / 241 条目） |
 | `tools/` | 十一个脚本：规范化、聚合、校验、引用对齐、引文核验、引文复核处理、图谱构建/绘图、路线构建/绘图、AI 导读检索（`normalize.py`、`aggregate.py`、`validate.py`、`align_citations.py`、`verify_citations.py`、`review_citations.py`、`build_graph.py`、`draw_graph.py`、`build_route.py`、`draw_route.py`、`guide_retrieval.py`） |
 | `stats/` | 统计/逐条结果 JSON：规范化、聚合、引用对齐、引文核验，以及 `character-graph.json`、`journey-route.json`、导读评测集/留出集/结果/示例、引文复核/混合/D-F 处理逐条数据 |
@@ -33,7 +33,7 @@
 
 ## 如何使用
 
-- 读报告：从 `reports/xiyouji-modernization-audit.md` 开始，清点细节在 `reports/xiyouji-inventory.md`。
+- 读报告：先读总报告 `reports/xiyouji-modernization-summary.md`，审计细节从 `reports/xiyouji-modernization-audit.md` 开始，清点细节在 `reports/xiyouji-inventory.md`。
 - 用内容：`content/README.md` 是内容包规范（ID、frontmatter、原文锚点、实体层）；`content/index.json` 是全量索引，`content/entities.json` 是人物实体层。
 - 复跑校验：`python3 tools/validate.py content`（在本目录下运行）。
 - 复跑对齐/核验（默认 dry-run）：`python3 tools/align_citations.py --out stats/citation-alignment.json`、`python3 tools/verify_citations.py --out stats/citation-verification.json`（提交的逐条数据因单文件过大拆为 `stats/citation-verification-summary.json` 与 `part{1,2,3}`）。
