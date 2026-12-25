@@ -1,3 +1,14 @@
+### W1541（2026-12-26）：A 级瘦身收尾：scripts/output 剩余无引用历史快照 + NotoSansSC woff2 移出（24.03 MiB）
+
+> **来源**：用户 2026-12-26 令继续 W1541 处理剩余文件并改写链接；W1539/W1540 已清 A 级主体，本批收尾 scripts/output 剩余仅文档提及或无引用历史快照与 NotoSansSC woff2。
+> - **scripts/output 剩余无引用历史快照**：按「代码面引用（scripts/tests/.github/Makefile/modernization-tools）+ 白名单 + 近批 W1536+」重算保留集，其余 44 件（21.83 MiB）git rm——含 `_w1080_j2_before` 6.60 MiB、`_w0984_sheet.png` 2.42 MiB、`_w0983_sheet.png` 2.37 MiB、`_w0988_card_sheet.png` 2.13 MiB、`_w1080_j2_after` 1.95 MiB、`_w0988_sheet-banner.png` 1.54 MiB、`_w1078_color_inventory.json` 1.47 MiB 等；docs 提及均为纯文本（无链接形态），删除不断链。
+> - **NotoSansSC woff2 移出**：`NotoSansSC-Medium.woff2` 与 `NotoSansSC-Regular.woff2`（2.20 MiB）无任何引用，git rm；`NotoSerifSC-VF.woff2` 保留（`assets/promo/xiyouji-flyer-a4*.html` 的 @font-face 引用）。
+> - **观测基线快照**：`scripts/output/观测基线快照.md` 一并移出。
+> - **合计**：47 件 / 24.03 MiB 移出（A 级三批累计 1378 件 / 105.58 MiB）；文档规范禁改清单行与 font-subset-guide 注记同步更新（W1540/W1541）。
+> - **验证（全绿）**：`verify_delivery.py --scope docs` 除提交范围外全绿；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1541·已提交·hash 待下批反填）。
+> - **文件**：CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/文档规范.md、assets/fonts/font-subset-guide.md、scripts/output/_w1541_spec.json
+
 ### W1540（2026-12-26）：A 级瘦身批 2：源字体 3 ttf + 截图 PNG 159 个移出 64.92 MiB 并改写链接
 
 > **来源**：用户 2026-12-26 令继续 W1540 处理剩余 A 级文件并改写链接；批 1（W1539）已删 scripts/output 无引用历史快照 1169 件，本批处理源字体与截图 PNG。
@@ -690,23 +701,9 @@
 > - **文件**：scripts/ci_sim.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 
 
-### W1477（2026-12-15）：A4 补《五行理论》+ 明刊层补唐僧本朱本杨本 + 聚星堂纠正
-
-**本批要点**（W1477·T3 A4 按需补齐 + 明刊层补遗）：
-
-> **来源**：用户 2026-12-15 指令「T3 先按 A4 补齐，剩下的再往下做；明刊层再补几条，把聚星堂也覆盖上」。
-> - **A4 引用缺口（全仓扫描）**：212 个被引用专题名中指向不存在文件的**仅 1 个**——`五行理论.md`（被 `docs/00-导读/协议边界速查.md` 引用）。另一处 `取经团队动力学.md` 是我扫描正则被相对路径串误捕（链接原文本正常），非缺篇。⇒ **补《五行理论》专题**（`docs/03-主题与情节专题/五行理论.md`·约 2000 字·八段式）：五行配属表（金公孙悟空/木母猪八戒/黄婆沙僧/意马白龙马/唐僧玄奘元神）+ 五行山（如来五指化五座联山）+ 内丹读法（陈士斌《西游真诠》/刘一明《西游原旨》）+ 生克叙事（金克木=悟空压八戒）+ 争议（逐字密码附会不可取）。**引文 4 条 100% 命中**。
-> - **明刊层补遗（W1476 篇扩写）**：据曹炳建《〈西游记〉版本研究小史》系统，补三种未入表——**唐僧本**（明刊《唐僧西游记》·蔡敬吾本/朱继源本 · 繁本异本）· **朱本**（朱鼎臣《唐三藏西游释厄传》10 卷·简本·前详后略）· **杨本**（杨致和《西游记传》4 卷 40 回·简本）。明刊全表扩到 6 系统：世德堂/清白堂/唐僧/李评/朱本/杨本。
-> - **聚星堂纠正（重要）**：两次联网检索**无任何《西游记》版本学出处** ⇒ **「聚星堂」不是《西游记》明刊本**，系 W1476 复核时我自行列入候选词（自引之误），非学界称谓。本批 CHANGELOG 注记纠正，**不付篇**（不编造）。真缺口以曹炳建系统的三种明刊为准。
-> - **术语**：五行篇/明刊篇均补规范词「玄奘」（新段用「唐僧」触发别称规则）；`check_glossary` PASS。
-> - **验证**：`check_citations --file` 两篇 **100% 命中**（4+4 条）；`check_glossary` **PASS**；`verify_delivery --scope docs` **0 FAIL**。
-> - **改动分级**：1 篇新内容（A4 缺口）+ 1 篇扩写（明刊层补遗）+ 聚星堂纠正注记 + 连带同步。
-> - **文件**：docs/03-主题与情节专题/五行理论.md、docs/04-文化与历史背景/明代诸刊本异文对照专题.md、docs/INDEX.md、scripts/output/stats.json、CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md
-
-
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1540），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1541），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

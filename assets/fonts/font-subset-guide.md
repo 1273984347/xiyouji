@@ -1,6 +1,6 @@
 # 字体子集化方案 · W230 E3
 
-> **W1540（2026-12-26）**：源字体 ttf 母本 3 件（`NotoSerifSC-var.ttf` / `JetBrainsMono-*.ttf`）已按 A 级瘦身移出仓库（用户批准），可从 git 历史恢复；本目录保留 woff2 与子集化说明。
+> **W1540/W1541（2026-12-26）**：源字体 ttf 母本 3 件（`NotoSerifSC-var.ttf` / `JetBrainsMono-*.ttf`）已按 A 级瘦身移出仓库（用户批准），可从 git 历史恢复；本目录保留 NotoSerifSC-VF.woff2（promo 传单依赖）与子集化说明。
 
 > **目标**：将本项目使用的 CJK 网页字体（Noto Serif SC / Source Han Serif SC / Songti SC）通过子集化技术压缩到合理体积，降低首屏字体加载耗时。
 >

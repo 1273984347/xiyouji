@@ -177,8 +177,6 @@
 
 
 
-| W1481 | J1 裁决批：C1/C6 现行 W 匹配改锚（首条匹配被历史行致盲的根治）+ 多行守卫 + README 历史抬头行迁出 | eb8bf4e791341e983f51583c1c228ac71a397df1 | W1481 | **已收官**（git 反填） | 本会话（W1481） | — | 本会话（W1481） | — |
-| W1482 | 计数链清偿批：协议边界速查 A4/A5 与新Agent启动Prompt a1_a6_docs 三处漂移订正（preflight N1/N5 WARN 清零） | 314ab2d11 | W1482 | **已收官**（314ab2d11·git 反填·共 1 笔·P-43-01） | 本会话（W1482） | — | 本会话（W1482） | — |
 | W1483 | Harness 队列③：归因合格判定批（28 场景回放·D1-D6 后复测）+ CSP adapter 扩面（若判定合格） | d0a24a36a | W1483 | **已收官**（d0a24a36a·git 反填·共 1 笔·P-43-01） | 本会话（W1483） | — | 本会话（W1483） | — |
 | W1484 | Lv.4-1 双Agent手动接力：三 schema（findings/handoff/verification）+ 协议校验器 + 真实任务 T7 跑通（审查→修复→复验） | 989d2d2e6 | W1484 | **已收官**（989d2d2e6·git 反填·共 1 笔·P-43-01） | 本会话（W1484） | — | 本会话（W1484） | scripts/a11y_audit.py · tests/unit/test_a11y_audit.py · docs/agent/agent-relay-protocol.md · scripts/agent_protocol.py |
 | W1485 | Lv.4-2 协同协议化：agent_relay 调度器（选角色/传契约/记录状态）+ 任务记忆与项目记忆分区 + 换实现实测（scripted verifier 换 Agent） | 1ee3e49aa | W1485 | **已收官**（1ee3e49aa·git 反填·共 1 笔·P-43-01） | 本会话（W1485） | — | 本会话（W1485） | docs/agent/agent-relay-protocol.md · scripts/agent_relay.py |
@@ -236,4 +234,5 @@
 | W1537 | 三份角色模板校准戳同步 W1536（清偿最近审查批 W1536 > 校准戳 W1534 告警） | a3a1d275b185f59559cf3d44127871fa37ae43f8 | W1537 | **已收官**（git 反填） | 本会话（W1537） | — | 本会话（W1537） | docs/agent/closeout-agent-prompt.md · docs/agent/reconcile-agent-prompt.md · docs/agent/text-audit-agent-prompt.md · scripts/archive_segments.py · tests/unit/test_w1537_archive_unreleased_tail.py |
 | W1538 | 唯一内容源与同步策略：原 docs/dataset/source 为唯一编辑源 + modernization/content 派生只读 + 引文修正回写源 + 漂移校验 | 3b406a2aab8992780a573d02405a271b60c0b694 | W1538 | **已收官**（git 反填） | 本会话（W1538） | — | 本会话（W1538） | modernization/CONTENT-SOURCE.md · modernization/tools/backwrite_source.py · modernization/tools/check_content_sync.py · modernization/tools/check_invariants.py · modernization/stats/invariants.json · modernization/README.md |
 | W1539 | A 级瘦身批 1：scripts/output 无引用快照删除（先重算引用清单、保留被引用与动态产物） | 251dcdda9e8f7649e0d03eb4abe3fdc28bb754e6 | W1539 | **已收官**（git 反填） | 本会话（W1539） | — | 本会话（W1539） | scripts/output/ 无引用快照删除 · scripts/output/_w1539_refscan 临时脚本（删除） |
-| W1540 | A 级瘦身批 2：源字体 + 截图 PNG 移出（git rm）并改写文档链接 | — | W1540 | **已收官**（hash 待下批反填） | 本会话（W1540） | — | 本会话（W1540） | assets/fonts/ 源字体 · docs/11-方案报告 PNG · assets/design PNG · 链接改写 |
+| W1540 | A 级瘦身批 2：源字体 + 截图 PNG 移出（git rm）并改写文档链接 | 07c4de80e64e1e1ea708519a53a8567f98c4f51b | W1540 | **已收官**（git 反填） | 本会话（W1540） | — | 本会话（W1540） | assets/fonts/ 源字体 · docs/11-方案报告 PNG · assets/design PNG · 链接改写 |
+| W1541 | A 级瘦身收尾：scripts/output 剩余无引用历史快照 + NotoSansSC woff2 移出（24.03 MiB） | — | W1541 | **已收官**（hash 待下批反填） | 本会话（W1541） | — | 本会话（W1541） | scripts/output/ 剩余无引用快照 · assets/fonts/source/NotoSansSC-*.woff2 · docs/00-导读/文档规范.md · assets/fonts/font-subset-guide.md |
