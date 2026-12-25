@@ -25,22 +25,39 @@ chapter_refs:
 source_refs:
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-007#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24]
 - chapter_no: 14
   anchor: source-014
-  paragraph: null
+  paragraph: 37
+  alignment_anchor: source-014#p037
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [37]
 - chapter_no: 82
   anchor: source-082
   paragraph: null
 - chapter_no: 98
   anchor: source-098
-  paragraph: null
+  paragraph: 6
+  alignment_anchor: source-098#p006
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [6]
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 28
+  alignment_anchor: source-100#p028
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [28]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/招安对比重写专题.md
 word_count: 5225
 updated: null

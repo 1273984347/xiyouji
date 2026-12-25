@@ -33,7 +33,8 @@ source_refs:
   anchor: source-097
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/根器专题.md
 word_count: 4320
 updated: null

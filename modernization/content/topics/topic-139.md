@@ -123,7 +123,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 9
+  alignment_anchor: source-001#p009
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [9]
 - chapter_no: 2
   anchor: source-002
   paragraph: null
@@ -141,7 +145,11 @@ source_refs:
   paragraph: null
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 21
+  alignment_anchor: source-007#p021
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [21]
 - chapter_no: 8
   anchor: source-008
   paragraph: null
@@ -422,7 +430,8 @@ source_refs:
   anchor: source-100
   paragraph: null
 related: []
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/西游与游戏学专题.md
 word_count: 10878
 updated: null

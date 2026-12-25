@@ -32,12 +32,17 @@ source_refs:
   paragraph: null
 - chapter_no: 58
   anchor: source-058
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-058#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17, 15]
 related:
 - reference-001
 - guide-003
 - culture-003
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/真假美猴王专题.md
 word_count: 3721
 updated: null

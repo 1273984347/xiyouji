@@ -34,7 +34,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 10
+  alignment_anchor: source-003#p010
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [10]
 - chapter_no: 33
   anchor: source-033
   paragraph: null
@@ -52,7 +56,11 @@ source_refs:
   paragraph: null
 - chapter_no: 52
   anchor: source-052
-  paragraph: null
+  paragraph: 32
+  alignment_anchor: source-052#p032
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [32]
 - chapter_no: 66
   anchor: source-066
   paragraph: null
@@ -61,10 +69,18 @@ source_refs:
   paragraph: null
 - chapter_no: 71
   anchor: source-071
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-071#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17]
 - chapter_no: 74
   anchor: source-074
-  paragraph: null
+  paragraph: 21
+  alignment_anchor: source-074#p021
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [21]
 - chapter_no: 75
   anchor: source-075
   paragraph: null
@@ -80,7 +96,8 @@ related:
 - character-102
 - topic-031
 - topic-106
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/法宝政治学专题.md
 word_count: 7042
 updated: null

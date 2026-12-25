@@ -22,7 +22,8 @@ related:
 - topic-124
 - topic-210
 - guide-002
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/缘起即算法-章节体.md
 word_count: 2973
 updated: null

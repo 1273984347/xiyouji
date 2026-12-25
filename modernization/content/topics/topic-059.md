@@ -36,19 +36,31 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-001#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8]
 - chapter_no: 2
   anchor: source-002
   paragraph: null
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 10
+  alignment_anchor: source-003#p010
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [10]
 - chapter_no: 7
   anchor: source-007
   paragraph: null
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 35
+  alignment_anchor: source-008#p035
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [35, 29]
 - chapter_no: 12
   anchor: source-012
   paragraph: null
@@ -75,7 +87,8 @@ related:
 - topic-031
 - topic-114
 - topic-076
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/后人类主义专题.md
 word_count: 22465
 updated: null

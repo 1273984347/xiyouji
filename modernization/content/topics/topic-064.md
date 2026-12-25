@@ -35,19 +35,36 @@ chapter_refs:
 source_refs:
 - chapter_no: 5
   anchor: source-005
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-005#p005
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [5, 4, 15]
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 4
+  alignment_anchor: source-007#p004
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [4, 5]
 - chapter_no: 27
   anchor: source-027
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-027#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8, 10]
 - chapter_no: 59
   anchor: source-059
-  paragraph: null
+  paragraph: 3
+  alignment_anchor: source-059#p003
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [3]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/嗅觉叙事学专题.md
 word_count: 14413
 updated: null

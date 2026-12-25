@@ -26,10 +26,18 @@ chapter_refs:
 source_refs:
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 47
+  alignment_anchor: source-008#p047
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [47, 14, 29]
 - chapter_no: 12
   anchor: source-012
-  paragraph: null
+  paragraph: 23
+  alignment_anchor: source-012#p023
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [23]
 - chapter_no: 98
   anchor: source-098
   paragraph: null
@@ -38,7 +46,11 @@ source_refs:
   paragraph: null
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-100#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22]
 related:
 - reference-001
 - topic-082
@@ -50,7 +62,8 @@ related:
 - essay-025
 - guide-004
 - guide-003
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/西游与全球神话比较专题.md
 word_count: 11002
 updated: null

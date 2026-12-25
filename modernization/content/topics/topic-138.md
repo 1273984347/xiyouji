@@ -36,10 +36,18 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 29
+  alignment_anchor: source-001#p029
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [29]
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-003#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17]
 - chapter_no: 5
   anchor: source-005
   paragraph: null
@@ -60,7 +68,11 @@ source_refs:
   paragraph: null
 - chapter_no: 27
   anchor: source-027
-  paragraph: null
+  paragraph: 6
+  alignment_anchor: source-027#p006
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [6, 7]
 - chapter_no: 32
   anchor: source-032
   paragraph: null
@@ -72,16 +84,25 @@ source_refs:
   paragraph: null
 - chapter_no: 98
   anchor: source-098
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-098#p008
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [8]
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-100#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22]
 related:
 - topic-095
 - topic-134
 - topic-203
 - topic-202
-verification_status: 未核验
+verification_status: verified_with_variants
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/西游与死亡研究专题.md
 word_count: 7160
 updated: null

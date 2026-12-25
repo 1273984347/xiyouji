@@ -31,16 +31,29 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-001#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18, 9]
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-003#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17]
 - chapter_no: 98
   anchor: source-098
-  paragraph: null
+  paragraph: 6
+  alignment_anchor: source-098#p006
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [6, 4]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/空间叙事学专题.md
 word_count: 7962
 updated: null

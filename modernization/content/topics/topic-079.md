@@ -42,7 +42,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 9
+  alignment_anchor: source-001#p009
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [9]
 - chapter_no: 3
   anchor: source-003
   paragraph: null
@@ -51,7 +55,11 @@ source_refs:
   paragraph: null
 - chapter_no: 27
   anchor: source-027
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-027#p008
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [8, 10]
 - chapter_no: 34
   anchor: source-034
   paragraph: null
@@ -78,7 +86,8 @@ related:
 - topic-046
 - topic-111
 - character-022
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/妖怪生态学专题.md
 word_count: 13017
 updated: null

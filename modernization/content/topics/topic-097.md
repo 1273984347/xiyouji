@@ -40,13 +40,21 @@ chapter_refs:
 source_refs:
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-003#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18, 16]
 - chapter_no: 9
   anchor: source-009
   paragraph: null
 - chapter_no: 10
   anchor: source-010
-  paragraph: null
+  paragraph: 14
+  alignment_anchor: source-010#p014
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [14]
 - chapter_no: 11
   anchor: source-011
   paragraph: null
@@ -74,7 +82,8 @@ related:
 - topic-031
 - topic-076
 - topic-015
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/明代司法制度镜像专题.md
 word_count: 5577
 updated: null

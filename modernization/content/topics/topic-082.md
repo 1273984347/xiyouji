@@ -42,7 +42,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-008#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18]
 - chapter_no: 14
   anchor: source-014
   paragraph: null
@@ -66,25 +70,41 @@ source_refs:
   paragraph: null
 - chapter_no: 35
   anchor: source-035
-  paragraph: null
+  paragraph: 28
+  alignment_anchor: source-035#p028
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [28]
 - chapter_no: 42
   anchor: source-042
   paragraph: null
 - chapter_no: 49
   anchor: source-049
-  paragraph: null
+  paragraph: 31
+  alignment_anchor: source-049#p031
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [31]
 - chapter_no: 50
   anchor: source-050
   paragraph: null
 - chapter_no: 53
   anchor: source-053
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-053#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 65
   anchor: source-065
   paragraph: null
 - chapter_no: 66
   anchor: source-066
-  paragraph: null
+  paragraph: 14
+  alignment_anchor: source-066#p014
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [14]
 - chapter_no: 70
   anchor: source-070
   paragraph: null
@@ -99,7 +119,8 @@ related:
 - topic-057
 - topic-031
 - topic-015
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/妖魔谱系政治学专题.md
 word_count: 7595
 updated: null

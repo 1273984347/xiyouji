@@ -25,16 +25,29 @@ chapter_refs:
 source_refs:
 - chapter_no: 5
   anchor: source-005
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-005#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15, 5, 4]
 - chapter_no: 24
   anchor: source-024
-  paragraph: null
+  paragraph: 3
+  alignment_anchor: source-024#p003
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [3, 24]
 - chapter_no: 42
   anchor: source-042
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-042#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/味觉叙事学专题.md
 word_count: 22446
 updated: null

@@ -25,16 +25,29 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 21
+  alignment_anchor: source-001#p021
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [21, 8, 16]
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-007#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18]
 - chapter_no: 14
   anchor: source-014
-  paragraph: null
+  paragraph: 37
+  alignment_anchor: source-014#p037
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [37]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/听觉叙事学专题.md
 word_count: 11835
 updated: null

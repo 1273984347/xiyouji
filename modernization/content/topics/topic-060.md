@@ -34,19 +34,36 @@ chapter_refs:
 source_refs:
 - chapter_no: 40
   anchor: source-040
-  paragraph: null
+  paragraph: 21
+  alignment_anchor: source-040#p021
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [21]
 - chapter_no: 41
   anchor: source-041
-  paragraph: null
+  paragraph: 3
+  alignment_anchor: source-041#p003
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [3]
 - chapter_no: 44
   anchor: source-044
-  paragraph: null
+  paragraph: 3
+  alignment_anchor: source-044#p003
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [3]
 - chapter_no: 77
   anchor: source-077
-  paragraph: null
+  paragraph: 33
+  alignment_anchor: source-077#p033
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [33]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/后殖民叙事学专题.md
 word_count: 19516
 updated: null

@@ -39,10 +39,18 @@ chapter_refs:
 source_refs:
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 10
+  alignment_anchor: source-003#p010
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [10]
 - chapter_no: 24
   anchor: source-024
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-024#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24, 3]
 - chapter_no: 25
   anchor: source-025
   paragraph: null
@@ -57,7 +65,11 @@ source_refs:
   paragraph: null
 - chapter_no: 59
   anchor: source-059
-  paragraph: null
+  paragraph: 16
+  alignment_anchor: source-059#p016
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [16]
 - chapter_no: 60
   anchor: source-060
   paragraph: null
@@ -74,7 +86,8 @@ related:
 - topic-122
 - topic-046
 - topic-103
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/物质生态学专题.md
 word_count: 26011
 updated: null

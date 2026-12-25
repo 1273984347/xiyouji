@@ -43,10 +43,18 @@ source_refs:
   paragraph: null
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 4
+  alignment_anchor: source-007#p004
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [4]
 - chapter_no: 13
   anchor: source-013
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-013#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 14
   anchor: source-014
   paragraph: null
@@ -73,7 +81,11 @@ source_refs:
   paragraph: null
 - chapter_no: 59
   anchor: source-059
-  paragraph: null
+  paragraph: 3
+  alignment_anchor: source-059#p003
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [3]
 - chapter_no: 60
   anchor: source-060
   paragraph: null
@@ -88,7 +100,8 @@ source_refs:
   paragraph: null
 related:
 - topic-142
-verification_status: 未核验
+verification_status: verified_with_variants
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/西游与复杂性科学专题.md
 word_count: 6593
 updated: null

@@ -60,7 +60,11 @@ source_refs:
   paragraph: null
 - chapter_no: 13
   anchor: source-013
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-013#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 14
   anchor: source-014
   paragraph: null
@@ -72,19 +76,31 @@ source_refs:
   paragraph: null
 - chapter_no: 22
   anchor: source-022
-  paragraph: null
+  paragraph: 40
+  alignment_anchor: source-022#p040
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [40]
 - chapter_no: 30
   anchor: source-030
   paragraph: null
 - chapter_no: 39
   anchor: source-039
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-039#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18]
 - chapter_no: 44
   anchor: source-044
   paragraph: null
 - chapter_no: 54
   anchor: source-054
-  paragraph: null
+  paragraph: 7
+  alignment_anchor: source-054#p007
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [7]
 - chapter_no: 68
   anchor: source-068
   paragraph: null
@@ -116,7 +132,8 @@ related:
 - topic-129
 - topic-097
 - topic-105
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/取经路径地理符号学专题.md
 word_count: 8658
 updated: null

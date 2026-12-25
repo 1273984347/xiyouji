@@ -57,7 +57,8 @@ related:
 - topic-197
 - topic-141
 - topic-148
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/西游与社会理论延伸专题.md
 word_count: 12048
 updated: null

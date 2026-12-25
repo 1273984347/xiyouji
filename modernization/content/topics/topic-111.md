@@ -44,13 +44,21 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 9
+  alignment_anchor: source-001#p009
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [9, 7]
 - chapter_no: 4
   anchor: source-004
   paragraph: null
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-007#p024
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [24]
 - chapter_no: 14
   anchor: source-014
   paragraph: null
@@ -65,10 +73,18 @@ source_refs:
   paragraph: null
 - chapter_no: 49
   anchor: source-049
-  paragraph: null
+  paragraph: 37
+  alignment_anchor: source-049#p037
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [37]
 - chapter_no: 59
   anchor: source-059
-  paragraph: null
+  paragraph: 3
+  alignment_anchor: source-059#p003
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [3]
 - chapter_no: 60
   anchor: source-060
   paragraph: null
@@ -80,7 +96,11 @@ source_refs:
   paragraph: null
 - chapter_no: 99
   anchor: source-099
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-099#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 related:
 - reference-001
 - topic-055
@@ -89,7 +109,8 @@ related:
 - topic-045
 - topic-046
 - topic-095
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/生态批评专题.md
 word_count: 21052
 updated: null

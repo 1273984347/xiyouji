@@ -32,7 +32,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 9
+  alignment_anchor: source-001#p009
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [9]
 - chapter_no: 7
   anchor: source-007
   paragraph: null
@@ -71,7 +75,8 @@ related:
 - topic-041
 - topic-045
 - topic-143
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/取经考古学专题.md
 word_count: 6566
 updated: null

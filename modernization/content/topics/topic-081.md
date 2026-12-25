@@ -24,19 +24,35 @@ chapter_refs:
 source_refs:
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 21
+  alignment_anchor: source-007#p021
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [21]
 - chapter_no: 14
   anchor: source-014
-  paragraph: null
+  paragraph: 27
+  alignment_anchor: source-014#p027
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [27]
 - chapter_no: 16
   anchor: source-016
   paragraph: null
 - chapter_no: 17
   anchor: source-017
-  paragraph: null
+  paragraph: 41
+  alignment_anchor: source-017#p041
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [41]
 - chapter_no: 27
   anchor: source-027
-  paragraph: null
+  paragraph: 29
+  alignment_anchor: source-027#p029
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [29]
 related:
 - reference-001
 - topic-099
@@ -44,7 +60,8 @@ related:
 - topic-097
 - topic-082
 - topic-118
-verification_status: 引文已核验
+verification_status: verified_with_variants
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/妖怪身份政治专题.md
 word_count: 3969
 updated: null

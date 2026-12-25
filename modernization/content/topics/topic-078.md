@@ -52,7 +52,11 @@ source_refs:
   paragraph: null
 - chapter_no: 35
   anchor: source-035
-  paragraph: null
+  paragraph: 27
+  alignment_anchor: source-035#p027
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [27, 28]
 - chapter_no: 40
   anchor: source-040
   paragraph: null
@@ -82,9 +86,14 @@ source_refs:
   paragraph: null
 - chapter_no: 77
   anchor: source-077
-  paragraph: null
+  paragraph: 33
+  alignment_anchor: source-077#p033
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [33, 32]
 related: []
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/妖怪伦理学专题.md
 word_count: 12758
 updated: null

@@ -31,7 +31,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-003#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17]
 - chapter_no: 11
   anchor: source-011
   paragraph: null
@@ -55,16 +59,25 @@ source_refs:
   paragraph: null
 - chapter_no: 99
   anchor: source-099
-  paragraph: null
+  paragraph: 1
+  alignment_anchor: source-099#p001
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [1]
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 3
+  alignment_anchor: source-100#p003
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [3]
 related:
 - topic-091
 - topic-198
 - topic-199
 - topic-208
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/西游与记忆技术专题.md
 word_count: 6748
 updated: null

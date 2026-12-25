@@ -36,7 +36,11 @@ source_refs:
   paragraph: null
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-008#p015
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [15]
 - chapter_no: 14
   anchor: source-014
   paragraph: null
@@ -57,7 +61,8 @@ related:
 - topic-142
 - topic-128
 - topic-141
-verification_status: 未核验
+verification_status: needs_review
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/西游与经济学派深化专题.md
 word_count: 15637
 updated: null

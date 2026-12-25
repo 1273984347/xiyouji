@@ -49,7 +49,8 @@ source_refs:
 related:
 - guide-003
 - culture-031
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/大闹天宫专题.md
 word_count: 2119
 updated: null

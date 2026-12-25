@@ -30,22 +30,46 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 9
+  alignment_anchor: source-001#p009
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [9]
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-003#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18]
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 21
+  alignment_anchor: source-007#p021
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [21]
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 14
+  alignment_anchor: source-008#p014
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [14]
 - chapter_no: 11
   anchor: source-011
-  paragraph: null
+  paragraph: 3
+  alignment_anchor: source-011#p003
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [3]
 - chapter_no: 14
   anchor: source-014
-  paragraph: null
+  paragraph: 37
+  alignment_anchor: source-014#p037
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [37]
 - chapter_no: 58
   anchor: source-058
   paragraph: null
@@ -58,7 +82,8 @@ related:
 - topic-097
 - culture-018
 - topic-141
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/西游与政治思想史专题.md
 word_count: 13297
 updated: null

@@ -42,13 +42,21 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 8
+  alignment_anchor: source-001#p008
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [8]
 - chapter_no: 3
   anchor: source-003
   paragraph: null
 - chapter_no: 7
   anchor: source-007
-  paragraph: null
+  paragraph: 4
+  alignment_anchor: source-007#p004
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [4]
 - chapter_no: 8
   anchor: source-008
   paragraph: null
@@ -63,13 +71,21 @@ source_refs:
   paragraph: null
 - chapter_no: 26
   anchor: source-026
-  paragraph: null
+  paragraph: 26
+  alignment_anchor: source-026#p026
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [26, 27]
 - chapter_no: 42
   anchor: source-042
   paragraph: null
 - chapter_no: 58
   anchor: source-058
-  paragraph: null
+  paragraph: 17
+  alignment_anchor: source-058#p017
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [17]
 - chapter_no: 77
   anchor: source-077
   paragraph: null
@@ -78,7 +94,8 @@ source_refs:
   paragraph: null
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/神话学专题.md
 word_count: 14603
 updated: null

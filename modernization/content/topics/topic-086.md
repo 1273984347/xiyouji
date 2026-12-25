@@ -20,11 +20,16 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 2
+  alignment_anchor: source-001#p002
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [2, 3, 4, 5]
 related:
 - guide-003
 - topic-076
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/开篇诗专题.md
 word_count: 3068
 updated: null

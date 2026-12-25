@@ -28,16 +28,29 @@ chapter_refs:
 source_refs:
 - chapter_no: 21
   anchor: source-021
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-021#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18]
 - chapter_no: 34
   anchor: source-034
-  paragraph: null
+  paragraph: 10
+  alignment_anchor: source-034#p010
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [10, 6, 18]
 - chapter_no: 47
   anchor: source-047
-  paragraph: null
+  paragraph: 19
+  alignment_anchor: source-047#p019
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [19]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/底层叙事学专题.md
 word_count: 15380
 updated: null

@@ -43,13 +43,21 @@ source_refs:
   paragraph: null
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 14
+  alignment_anchor: source-008#p014
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [14]
 - chapter_no: 11
   anchor: source-011
   paragraph: null
 - chapter_no: 12
   anchor: source-012
-  paragraph: null
+  paragraph: 5
+  alignment_anchor: source-012#p005
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [5]
 - chapter_no: 14
   anchor: source-014
   paragraph: null
@@ -70,7 +78,11 @@ source_refs:
   paragraph: null
 - chapter_no: 52
   anchor: source-052
-  paragraph: null
+  paragraph: 34
+  alignment_anchor: source-052#p034
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [34]
 - chapter_no: 58
   anchor: source-058
   paragraph: null
@@ -91,7 +103,11 @@ source_refs:
   paragraph: null
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-100#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22]
 related:
 - reference-001
 - culture-001
@@ -106,7 +122,8 @@ related:
 - topic-093
 - topic-114
 - topic-032
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/神学干预机制专题.md
 word_count: 11795
 updated: null

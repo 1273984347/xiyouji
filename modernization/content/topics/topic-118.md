@@ -38,10 +38,18 @@ chapter_refs:
 source_refs:
 - chapter_no: 1
   anchor: source-001
-  paragraph: null
+  paragraph: 18
+  alignment_anchor: source-001#p018
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [18]
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 19
+  alignment_anchor: source-003#p019
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [19, 18]
 - chapter_no: 7
   anchor: source-007
   paragraph: null
@@ -56,7 +64,11 @@ source_refs:
   paragraph: null
 - chapter_no: 84
   anchor: source-084
-  paragraph: null
+  paragraph: 2
+  alignment_anchor: source-084#p002
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [2]
 related:
 - reference-001
 - topic-095
@@ -68,7 +80,8 @@ related:
 - topic-016
 - topic-129
 - topic-033
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/空间政治学专题.md
 word_count: 7879
 updated: null

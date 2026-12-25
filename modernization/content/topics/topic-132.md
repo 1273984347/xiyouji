@@ -26,10 +26,18 @@ chapter_refs:
 source_refs:
 - chapter_no: 3
   anchor: source-003
-  paragraph: null
+  paragraph: 12
+  alignment_anchor: source-003#p012
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [12]
 - chapter_no: 14
   anchor: source-014
-  paragraph: null
+  paragraph: 27
+  alignment_anchor: source-014#p027
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [27]
 - chapter_no: 27
   anchor: source-027
   paragraph: null
@@ -41,16 +49,28 @@ source_refs:
   paragraph: null
 - chapter_no: 52
   anchor: source-052
-  paragraph: null
+  paragraph: 31
+  alignment_anchor: source-052#p031
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [31]
 - chapter_no: 54
   anchor: source-054
-  paragraph: null
+  paragraph: 7
+  alignment_anchor: source-054#p007
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [7]
 - chapter_no: 59
   anchor: source-059
   paragraph: null
 - chapter_no: 98
   anchor: source-098
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-098#p015
+  alignment_confidence: medium
+  alignment_method: exact-short
+  aligned_paragraphs: [15]
 - chapter_no: 100
   anchor: source-100
   paragraph: null
@@ -58,7 +78,8 @@ related:
 - topic-025
 - topic-038
 - topic-128
-verification_status: 未核验
+verification_status: verified
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/西游与媒介理论专题.md
 word_count: 6152
 updated: null

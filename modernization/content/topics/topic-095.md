@@ -31,7 +31,11 @@ chapter_refs:
 source_refs:
 - chapter_no: 8
   anchor: source-008
-  paragraph: null
+  paragraph: 43
+  alignment_anchor: source-008#p043
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [43]
 - chapter_no: 9
   anchor: source-009
   paragraph: null
@@ -40,19 +44,31 @@ source_refs:
   paragraph: null
 - chapter_no: 77
   anchor: source-077
-  paragraph: null
+  paragraph: 34
+  alignment_anchor: source-077#p034
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [34]
 - chapter_no: 88
   anchor: source-088
   paragraph: null
 - chapter_no: 98
   anchor: source-098
-  paragraph: null
+  paragraph: 24
+  alignment_anchor: source-098#p024
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [24]
 - chapter_no: 99
   anchor: source-099
   paragraph: null
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 9
+  alignment_anchor: source-100#p009
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [9]
 related:
 - reference-001
 - topic-016
@@ -63,7 +79,8 @@ related:
 - essay-022
 - essay-015
 - essay-013
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/时间哲学专题.md
 word_count: 15668
 updated: null

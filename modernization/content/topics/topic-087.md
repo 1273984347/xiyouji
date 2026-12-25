@@ -29,16 +29,29 @@ chapter_refs:
 source_refs:
 - chapter_no: 14
   anchor: source-014
-  paragraph: null
+  paragraph: 39
+  alignment_anchor: source-014#p039
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [39, 2, 3]
 - chapter_no: 59
   anchor: source-059
-  paragraph: null
+  paragraph: 12
+  alignment_anchor: source-059#p012
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [12]
 - chapter_no: 72
   anchor: source-072
-  paragraph: null
+  paragraph: 14
+  alignment_anchor: source-072#p014
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [14]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: needs_review
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/情感叙事学专题.md
 word_count: 20871
 updated: null

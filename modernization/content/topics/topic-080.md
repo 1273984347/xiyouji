@@ -71,7 +71,8 @@ related:
 - topic-097
 - topic-057
 - topic-082
-verification_status: 未核验
+verification_status: no_citations
+verification_status_prev: 未核验
 original_path: docs/03-主题与情节专题/妖怪经济学专题.md
 word_count: 6729
 updated: null

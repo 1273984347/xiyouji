@@ -23,19 +23,36 @@ chapter_refs:
 source_refs:
 - chapter_no: 12
   anchor: source-012
-  paragraph: null
+  paragraph: 15
+  alignment_anchor: source-012#p015
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [15, 17]
 - chapter_no: 27
   anchor: source-027
-  paragraph: null
+  paragraph: 6
+  alignment_anchor: source-027#p006
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [6]
 - chapter_no: 98
   anchor: source-098
-  paragraph: null
+  paragraph: 16
+  alignment_anchor: source-098#p016
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [16, 22]
 - chapter_no: 100
   anchor: source-100
-  paragraph: null
+  paragraph: 22
+  alignment_anchor: source-100#p022
+  alignment_confidence: high
+  alignment_method: exact
+  aligned_paragraphs: [22]
 related:
 - reference-001
-verification_status: 引文已核验
+verification_status: verified
+verification_status_prev: 引文已核验
 original_path: docs/03-主题与情节专题/文化记忆专题.md
 word_count: 14212
 updated: null
