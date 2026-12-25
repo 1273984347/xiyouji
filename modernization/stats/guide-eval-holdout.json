@@ -1,0 +1,488 @@
+{
+  "note": "独立留出集：40题（可回答36+无答案4），随机分层 dev20/test20，seed=20251225。调参只看dev与旧36题；test仅最后运行一次。期望基于内容包实有文档/回目。",
+  "seed": 20251225,
+  "questions": [
+    {
+      "question": "红孩儿为什么要抓唐僧",
+      "category": "人物/情节",
+      "expected_doc_ids": [
+        "character-138"
+      ],
+      "expected_chapters": [
+        40,
+        41,
+        42
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "黄眉老佛的人种袋有什么厉害之处",
+      "category": "法宝",
+      "expected_doc_ids": [
+        "character-207"
+      ],
+      "expected_chapters": [
+        65,
+        66
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "玉华州黄狮精为什么要偷走孙悟空他们的兵器",
+      "category": "情节",
+      "expected_doc_ids": [],
+      "expected_chapters": [
+        88,
+        89,
+        90
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "狮驼国为什么满城都是妖怪",
+      "category": "地点/情节",
+      "expected_doc_ids": [
+        "character-103"
+      ],
+      "expected_chapters": [
+        74,
+        75,
+        76,
+        77
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "车迟国为什么尊道灭佛",
+      "category": "地点/情节",
+      "expected_doc_ids": [
+        "character-174"
+      ],
+      "expected_chapters": [
+        44,
+        45,
+        46
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "荆棘岭木仙庵的树精为什么找唐僧谈诗",
+      "category": "地点/情节",
+      "expected_doc_ids": [],
+      "expected_chapters": [
+        64
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "紫金红葫芦为什么能把人装进去",
+      "category": "细节/法宝",
+      "expected_doc_ids": [],
+      "expected_chapters": [
+        33,
+        34,
+        35
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "沙僧在流沙河为什么要吃取经人",
+      "category": "人物",
+      "expected_doc_ids": [
+        "character-086"
+      ],
+      "expected_chapters": [
+        22
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "朱紫国国王为什么病了三年",
+      "category": "情节",
+      "expected_doc_ids": [
+        "character-181"
+      ],
+      "expected_chapters": [
+        68,
+        69,
+        70,
+        71
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "黑水河的鼍龙是谁的外甥",
+      "category": "人物关系",
+      "expected_doc_ids": [],
+      "expected_chapters": [
+        43
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "灵感大王为什么每年要吃童男童女",
+      "category": "人物/情节",
+      "expected_doc_ids": [
+        "character-095"
+      ],
+      "expected_chapters": [
+        47,
+        48,
+        49
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "西游记里谁创办了快递公司",
+      "category": "无答案",
+      "expected_doc_ids": [],
+      "expected_chapters": [],
+      "answerable": false,
+      "split": "test"
+    },
+    {
+      "question": "孙悟空为什么没有被邀请参加蟠桃会",
+      "category": "情节",
+      "expected_doc_ids": [
+        "topic-127"
+      ],
+      "expected_chapters": [
+        5
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "孙悟空两次被唐僧赶走分别发生在哪几回",
+      "category": "跨回/情节",
+      "expected_doc_ids": [],
+      "expected_chapters": [
+        27,
+        56
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "泾河龙王为什么被魏征斩首",
+      "category": "情节",
+      "expected_doc_ids": [
+        "character-090"
+      ],
+      "expected_chapters": [
+        9,
+        10
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "寇员外被杀后唐僧师徒为什么被当成凶手",
+      "category": "情节",
+      "expected_doc_ids": [],
+      "expected_chapters": [
+        96,
+        97
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "孙悟空的微信号是多少",
+      "category": "无答案",
+      "expected_doc_ids": [],
+      "expected_chapters": [],
+      "answerable": false,
+      "split": "dev"
+    },
+    {
+      "question": "金平府的犀牛精为什么假冒佛祖收取灯油",
+      "category": "情节",
+      "expected_doc_ids": [],
+      "expected_chapters": [
+        91,
+        92
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "祭赛国国王为什么把金光寺的和尚下狱",
+      "category": "情节",
+      "expected_doc_ids": [],
+      "expected_chapters": [
+        62,
+        63
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "二郎神捉拿孙悟空时谁在暗中帮了他",
+      "category": "情节",
+      "expected_doc_ids": [
+        "character-010",
+        "topic-003"
+      ],
+      "expected_chapters": [
+        6
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "蝎子精为什么要抓唐僧成亲",
+      "category": "人物/情节",
+      "expected_doc_ids": [
+        "character-163"
+      ],
+      "expected_chapters": [
+        55
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "猪八戒最喜欢玩什么手机游戏",
+      "category": "无答案",
+      "expected_doc_ids": [],
+      "expected_chapters": [],
+      "answerable": false,
+      "split": "dev"
+    },
+    {
+      "question": "天竺国的假公主是什么妖怪变的",
+      "category": "人物/情节",
+      "expected_doc_ids": [
+        "character-110"
+      ],
+      "expected_chapters": [
+        93,
+        94,
+        95
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "乌鸡国国王为什么会被推到井里",
+      "category": "情节",
+      "expected_doc_ids": [
+        "character-004"
+      ],
+      "expected_chapters": [
+        37,
+        38,
+        39
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "心猿意马在西游记里指什么",
+      "category": "主题",
+      "expected_doc_ids": [
+        "culture-044"
+      ],
+      "expected_chapters": [],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "回程经过通天河时唐僧为什么又落水",
+      "category": "跨回/情节",
+      "expected_doc_ids": [],
+      "expected_chapters": [
+        99
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "女儿国的子母河水为什么不能喝",
+      "category": "地点/细节",
+      "expected_doc_ids": [],
+      "expected_chapters": [
+        53
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "镇元大仙为什么要抓唐僧师徒",
+      "category": "情节",
+      "expected_doc_ids": [
+        "character-197"
+      ],
+      "expected_chapters": [
+        24,
+        25,
+        26
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "孙悟空最后被封为什么佛",
+      "category": "人物/细节",
+      "expected_doc_ids": [
+        "character-061"
+      ],
+      "expected_chapters": [
+        100
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "菩提祖师为什么把孙悟空赶出师门",
+      "category": "人物/情节",
+      "expected_doc_ids": [
+        "character-151"
+      ],
+      "expected_chapters": [
+        2
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "多目怪为什么要用毒茶害唐僧师徒",
+      "category": "别名/情节",
+      "expected_doc_ids": [
+        "character-131"
+      ],
+      "expected_chapters": [
+        73
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "灭法国国王为什么要杀一万个和尚",
+      "category": "情节",
+      "expected_doc_ids": [],
+      "expected_chapters": [
+        84
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "唐僧师徒第一次取到的为什么是无字经",
+      "category": "主题/情节",
+      "expected_doc_ids": [
+        "topic-092",
+        "topic-093"
+      ],
+      "expected_chapters": [
+        98
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "唐僧的身份证号码是多少",
+      "category": "无答案",
+      "expected_doc_ids": [],
+      "expected_chapters": [],
+      "answerable": false,
+      "split": "test"
+    },
+    {
+      "question": "青牛精的金刚琢为什么能收走神仙的兵器",
+      "category": "别名/法宝",
+      "expected_doc_ids": [
+        "character-200",
+        "character-102"
+      ],
+      "expected_chapters": [
+        50,
+        51,
+        52
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "地涌夫人为什么称唐僧为夫君",
+      "category": "人物/情节",
+      "expected_doc_ids": [
+        "character-146"
+      ],
+      "expected_chapters": [
+        80,
+        81,
+        82,
+        83
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "猪八戒在高老庄为什么要强娶高翠兰",
+      "category": "人物/情节",
+      "expected_doc_ids": [
+        "character-203"
+      ],
+      "expected_chapters": [
+        18,
+        19
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "黄袍怪把唐僧变成了什么动物",
+      "category": "别名/情节",
+      "expected_doc_ids": [
+        "character-209",
+        "character-048"
+      ],
+      "expected_chapters": [
+        30,
+        31
+      ],
+      "answerable": true,
+      "split": "dev"
+    },
+    {
+      "question": "孙悟空的金箍棒原来是谁的宝贝",
+      "category": "考据/细节",
+      "expected_doc_ids": [
+        "character-185",
+        "character-074"
+      ],
+      "expected_chapters": [
+        3
+      ],
+      "answerable": true,
+      "split": "test"
+    },
+    {
+      "question": "唐僧的锦襕袈裟被谁偷走了",
+      "category": "情节",
+      "expected_doc_ids": [
+        "character-215",
+        "character-184"
+      ],
+      "expected_chapters": [
+        16,
+        17
+      ],
+      "answerable": true,
+      "split": "test"
+    }
+  ]
+}

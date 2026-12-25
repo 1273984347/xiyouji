@@ -1,0 +1,5213 @@
+{
+ "generated_by": "tools/review_citations.py --apply-hybrid",
+ "applied": true,
+ "criteria": "core: 名句赏析/开篇引文/韵文石碣/短关键对白 + best_ratio>=0.52或seg>=0.35 + 回目一致 + 原句20-140字逐字单段 + 句相似>=0.45(短名句>=0.30) + 条款覆盖>=0.30 + 至多一处省略号; 其余去引号改概括标注",
+ "total_c": 261,
+ "by_treatment": {
+  "replace_original": 19,
+  "dequote_paraphrase": 241,
+  "dequote_author_phrase": 1
+ },
+ "occurrences": 270,
+ "items_without_occurrence": [],
+ "doc_status_before": {
+  "verified_with_variants": 89,
+  "needs_review": 103,
+  "verified": 170,
+  "no_citations": 416
+ },
+ "doc_status_after": {
+  "verified_with_variants": 119,
+  "verified": 207,
+  "needs_review": 30,
+  "no_citations": 422
+ },
+ "doc_transitions": {
+  "needs_review -> verified": 37,
+  "needs_review -> verified_with_variants": 30,
+  "needs_review -> no_citations": 6
+ },
+ "new_doc_statuses": {
+  "chapter-001": "verified_with_variants",
+  "chapter-002": "verified_with_variants",
+  "chapter-003": "verified",
+  "chapter-004": "verified",
+  "chapter-005": "verified",
+  "chapter-006": "verified_with_variants",
+  "chapter-007": "verified_with_variants",
+  "chapter-008": "verified_with_variants",
+  "chapter-009": "verified_with_variants",
+  "chapter-010": "verified_with_variants",
+  "chapter-011": "verified_with_variants",
+  "chapter-012": "verified_with_variants",
+  "chapter-013": "verified",
+  "chapter-014": "verified_with_variants",
+  "chapter-015": "verified_with_variants",
+  "chapter-016": "verified_with_variants",
+  "chapter-017": "verified_with_variants",
+  "chapter-018": "verified_with_variants",
+  "chapter-019": "verified_with_variants",
+  "chapter-020": "verified_with_variants",
+  "chapter-021": "verified_with_variants",
+  "chapter-022": "verified_with_variants",
+  "chapter-023": "verified_with_variants",
+  "chapter-024": "needs_review",
+  "chapter-025": "verified_with_variants",
+  "chapter-026": "verified_with_variants",
+  "chapter-027": "verified_with_variants",
+  "chapter-028": "verified",
+  "chapter-029": "verified_with_variants",
+  "chapter-030": "verified_with_variants",
+  "chapter-031": "verified_with_variants",
+  "chapter-032": "verified_with_variants",
+  "chapter-033": "verified_with_variants",
+  "chapter-034": "verified_with_variants",
+  "chapter-035": "verified_with_variants",
+  "chapter-036": "verified_with_variants",
+  "chapter-037": "verified_with_variants",
+  "chapter-038": "verified_with_variants",
+  "chapter-039": "verified_with_variants",
+  "chapter-040": "verified",
+  "chapter-041": "verified_with_variants",
+  "chapter-042": "verified",
+  "chapter-043": "verified_with_variants",
+  "chapter-044": "verified_with_variants",
+  "chapter-045": "verified_with_variants",
+  "chapter-046": "verified_with_variants",
+  "chapter-047": "needs_review",
+  "chapter-048": "verified_with_variants",
+  "chapter-049": "verified_with_variants",
+  "chapter-050": "verified_with_variants",
+  "chapter-051": "verified_with_variants",
+  "chapter-052": "verified_with_variants",
+  "chapter-053": "verified_with_variants",
+  "chapter-054": "verified_with_variants",
+  "chapter-055": "verified_with_variants",
+  "chapter-056": "verified_with_variants",
+  "chapter-057": "verified_with_variants",
+  "chapter-058": "verified_with_variants",
+  "chapter-059": "verified_with_variants",
+  "chapter-060": "verified_with_variants",
+  "chapter-061": "verified_with_variants",
+  "chapter-062": "verified_with_variants",
+  "chapter-063": "verified_with_variants",
+  "chapter-064": "verified_with_variants",
+  "chapter-065": "verified",
+  "chapter-066": "verified_with_variants",
+  "chapter-067": "verified_with_variants",
+  "chapter-068": "verified",
+  "chapter-069": "verified",
+  "chapter-070": "verified",
+  "chapter-071": "verified_with_variants",
+  "chapter-072": "verified_with_variants",
+  "chapter-073": "verified",
+  "chapter-074": "needs_review",
+  "chapter-075": "verified_with_variants",
+  "chapter-076": "verified_with_variants",
+  "chapter-077": "verified_with_variants",
+  "chapter-078": "needs_review",
+  "chapter-079": "verified",
+  "chapter-080": "verified_with_variants",
+  "chapter-081": "verified_with_variants",
+  "chapter-082": "verified_with_variants",
+  "chapter-083": "verified_with_variants",
+  "chapter-084": "verified_with_variants",
+  "chapter-085": "verified_with_variants",
+  "chapter-086": "verified_with_variants",
+  "chapter-087": "verified_with_variants",
+  "chapter-088": "verified_with_variants",
+  "chapter-089": "verified_with_variants",
+  "chapter-090": "verified_with_variants",
+  "chapter-091": "verified_with_variants",
+  "chapter-092": "verified_with_variants",
+  "chapter-093": "verified_with_variants",
+  "chapter-094": "verified_with_variants",
+  "chapter-095": "verified_with_variants",
+  "chapter-096": "verified",
+  "chapter-097": "verified_with_variants",
+  "chapter-098": "verified_with_variants",
+  "chapter-099": "verified",
+  "chapter-100": "verified_with_variants",
+  "character-001": "no_citations",
+  "character-002": "no_citations",
+  "character-003": "verified",
+  "character-004": "no_citations",
+  "character-005": "no_citations",
+  "character-006": "no_citations",
+  "character-007": "no_citations",
+  "character-008": "no_citations",
+  "character-009": "verified",
+  "character-010": "no_citations",
+  "character-011": "verified",
+  "character-012": "no_citations",
+  "character-013": "verified",
+  "character-014": "no_citations",
+  "character-015": "verified",
+  "character-016": "no_citations",
+  "character-017": "no_citations",
+  "character-018": "no_citations",
+  "character-019": "no_citations",
+  "character-020": "no_citations",
+  "character-021": "no_citations",
+  "character-022": "verified",
+  "character-023": "verified",
+  "character-024": "no_citations",
+  "character-025": "no_citations",
+  "character-026": "no_citations",
+  "character-027": "no_citations",
+  "character-028": "no_citations",
+  "character-029": "needs_review",
+  "character-030": "no_citations",
+  "character-031": "no_citations",
+  "character-032": "no_citations",
+  "character-033": "no_citations",
+  "character-034": "no_citations",
+  "character-035": "no_citations",
+  "character-036": "no_citations",
+  "character-037": "no_citations",
+  "character-038": "verified",
+  "character-039": "needs_review",
+  "character-040": "verified",
+  "character-041": "no_citations",
+  "character-042": "no_citations",
+  "character-043": "no_citations",
+  "character-044": "verified",
+  "character-045": "verified",
+  "character-046": "no_citations",
+  "character-047": "verified",
+  "character-048": "no_citations",
+  "character-049": "no_citations",
+  "character-050": "verified",
+  "character-051": "verified",
+  "character-052": "verified",
+  "character-053": "no_citations",
+  "character-054": "no_citations",
+  "character-055": "verified",
+  "character-056": "verified_with_variants",
+  "character-057": "verified",
+  "character-058": "no_citations",
+  "character-059": "no_citations",
+  "character-060": "verified",
+  "character-061": "no_citations",
+  "character-062": "no_citations",
+  "character-063": "needs_review",
+  "character-064": "no_citations",
+  "character-065": "no_citations",
+  "character-066": "no_citations",
+  "character-067": "no_citations",
+  "character-068": "no_citations",
+  "character-069": "verified",
+  "character-070": "no_citations",
+  "character-071": "no_citations",
+  "character-072": "no_citations",
+  "character-073": "no_citations",
+  "character-074": "no_citations",
+  "character-075": "no_citations",
+  "character-076": "verified",
+  "character-077": "no_citations",
+  "character-078": "no_citations",
+  "character-079": "no_citations",
+  "character-080": "verified",
+  "character-081": "no_citations",
+  "character-082": "no_citations",
+  "character-083": "no_citations",
+  "character-084": "no_citations",
+  "character-085": "verified",
+  "character-086": "no_citations",
+  "character-087": "no_citations",
+  "character-088": "verified_with_variants",
+  "character-089": "no_citations",
+  "character-090": "no_citations",
+  "character-091": "no_citations",
+  "character-092": "verified",
+  "character-093": "no_citations",
+  "character-094": "verified",
+  "character-095": "no_citations",
+  "character-096": "no_citations",
+  "character-097": "verified",
+  "character-098": "verified",
+  "character-099": "no_citations",
+  "character-100": "no_citations",
+  "character-101": "no_citations",
+  "character-102": "no_citations",
+  "character-103": "verified",
+  "character-104": "verified_with_variants",
+  "character-105": "no_citations",
+  "character-106": "needs_review",
+  "character-107": "verified",
+  "character-108": "verified",
+  "character-109": "verified",
+  "character-110": "verified",
+  "character-111": "verified_with_variants",
+  "character-112": "no_citations",
+  "character-113": "no_citations",
+  "character-114": "verified",
+  "character-115": "no_citations",
+  "character-116": "no_citations",
+  "character-117": "no_citations",
+  "character-118": "no_citations",
+  "character-119": "no_citations",
+  "character-120": "no_citations",
+  "character-121": "no_citations",
+  "character-122": "no_citations",
+  "character-123": "verified",
+  "character-124": "verified_with_variants",
+  "character-125": "verified",
+  "character-126": "needs_review",
+  "character-127": "verified",
+  "character-128": "no_citations",
+  "character-129": "no_citations",
+  "character-130": "needs_review",
+  "character-131": "verified",
+  "character-132": "no_citations",
+  "character-133": "no_citations",
+  "character-134": "no_citations",
+  "character-135": "verified",
+  "character-136": "no_citations",
+  "character-137": "no_citations",
+  "character-138": "no_citations",
+  "character-139": "no_citations",
+  "character-140": "no_citations",
+  "character-141": "no_citations",
+  "character-142": "no_citations",
+  "character-143": "no_citations",
+  "character-144": "no_citations",
+  "character-145": "no_citations",
+  "character-146": "verified_with_variants",
+  "character-147": "no_citations",
+  "character-148": "no_citations",
+  "character-149": "no_citations",
+  "character-150": "verified",
+  "character-151": "no_citations",
+  "character-152": "verified",
+  "character-153": "no_citations",
+  "character-154": "no_citations",
+  "character-155": "no_citations",
+  "character-156": "no_citations",
+  "character-157": "no_citations",
+  "character-158": "no_citations",
+  "character-159": "no_citations",
+  "character-160": "no_citations",
+  "character-161": "no_citations",
+  "character-162": "no_citations",
+  "character-163": "verified",
+  "character-164": "verified_with_variants",
+  "character-165": "no_citations",
+  "character-166": "verified",
+  "character-167": "no_citations",
+  "character-168": "no_citations",
+  "character-169": "verified",
+  "character-170": "no_citations",
+  "character-171": "verified",
+  "character-172": "verified",
+  "character-173": "verified_with_variants",
+  "character-174": "no_citations",
+  "character-175": "no_citations",
+  "character-176": "no_citations",
+  "character-177": "no_citations",
+  "character-178": "no_citations",
+  "character-179": "no_citations",
+  "character-180": "no_citations",
+  "character-181": "no_citations",
+  "character-182": "no_citations",
+  "character-183": "no_citations",
+  "character-184": "no_citations",
+  "character-185": "verified",
+  "character-186": "no_citations",
+  "character-187": "verified_with_variants",
+  "character-188": "verified",
+  "character-189": "no_citations",
+  "character-190": "no_citations",
+  "character-191": "no_citations",
+  "character-192": "no_citations",
+  "character-193": "no_citations",
+  "character-194": "no_citations",
+  "character-195": "no_citations",
+  "character-196": "verified",
+  "character-197": "no_citations",
+  "character-198": "no_citations",
+  "character-199": "no_citations",
+  "character-200": "no_citations",
+  "character-201": "no_citations",
+  "character-202": "no_citations",
+  "character-203": "verified",
+  "character-204": "no_citations",
+  "character-205": "no_citations",
+  "character-206": "no_citations",
+  "character-207": "no_citations",
+  "character-208": "no_citations",
+  "character-209": "verified",
+  "character-210": "no_citations",
+  "character-211": "verified",
+  "character-212": "no_citations",
+  "character-213": "no_citations",
+  "character-214": "verified",
+  "character-215": "no_citations",
+  "character-216": "verified",
+  "character-217": "verified",
+  "character-218": "verified",
+  "character-219": "needs_review",
+  "character-220": "no_citations",
+  "character-221": "no_citations",
+  "character-222": "no_citations",
+  "character-223": "verified",
+  "character-224": "no_citations",
+  "character-225": "no_citations",
+  "character-226": "no_citations",
+  "character-227": "no_citations",
+  "character-228": "verified",
+  "character-229": "verified",
+  "character-230": "verified",
+  "character-231": "verified",
+  "character-232": "verified",
+  "character-233": "no_citations",
+  "character-234": "no_citations",
+  "character-235": "verified",
+  "character-236": "no_citations",
+  "character-237": "no_citations",
+  "character-238": "verified",
+  "character-239": "no_citations",
+  "character-240": "no_citations",
+  "character-241": "no_citations",
+  "deep-reading-001": "verified_with_variants",
+  "deep-reading-002": "no_citations",
+  "deep-reading-003": "no_citations",
+  "deep-reading-004": "no_citations",
+  "deep-reading-005": "no_citations",
+  "deep-reading-006": "verified_with_variants",
+  "deep-reading-007": "no_citations",
+  "deep-reading-008": "verified",
+  "deep-reading-009": "no_citations",
+  "deep-reading-010": "verified",
+  "deep-reading-011": "no_citations",
+  "deep-reading-012": "no_citations",
+  "deep-reading-013": "no_citations",
+  "deep-reading-014": "no_citations",
+  "deep-reading-015": "no_citations",
+  "deep-reading-016": "no_citations",
+  "deep-reading-017": "no_citations",
+  "deep-reading-018": "no_citations",
+  "deep-reading-019": "verified",
+  "deep-reading-020": "no_citations",
+  "deep-reading-021": "no_citations",
+  "deep-reading-022": "verified",
+  "deep-reading-023": "no_citations",
+  "deep-reading-024": "needs_review",
+  "deep-reading-025": "no_citations",
+  "deep-reading-026": "no_citations",
+  "deep-reading-027": "verified",
+  "deep-reading-028": "no_citations",
+  "deep-reading-029": "no_citations",
+  "deep-reading-030": "no_citations",
+  "deep-reading-031": "no_citations",
+  "deep-reading-032": "no_citations",
+  "deep-reading-033": "no_citations",
+  "deep-reading-034": "no_citations",
+  "deep-reading-035": "no_citations",
+  "deep-reading-036": "no_citations",
+  "deep-reading-037": "verified",
+  "deep-reading-038": "no_citations",
+  "deep-reading-039": "verified",
+  "deep-reading-040": "no_citations",
+  "deep-reading-041": "no_citations",
+  "deep-reading-042": "no_citations",
+  "deep-reading-043": "no_citations",
+  "deep-reading-044": "no_citations",
+  "deep-reading-045": "no_citations",
+  "deep-reading-046": "no_citations",
+  "deep-reading-047": "no_citations",
+  "deep-reading-048": "no_citations",
+  "deep-reading-049": "no_citations",
+  "deep-reading-050": "no_citations",
+  "deep-reading-051": "no_citations",
+  "deep-reading-052": "no_citations",
+  "deep-reading-053": "no_citations",
+  "deep-reading-054": "no_citations",
+  "deep-reading-055": "no_citations",
+  "deep-reading-056": "no_citations",
+  "deep-reading-057": "no_citations",
+  "deep-reading-058": "no_citations",
+  "deep-reading-059": "verified",
+  "deep-reading-060": "no_citations",
+  "deep-reading-061": "no_citations",
+  "deep-reading-062": "no_citations",
+  "deep-reading-063": "verified",
+  "deep-reading-064": "no_citations",
+  "deep-reading-065": "no_citations",
+  "deep-reading-066": "no_citations",
+  "deep-reading-067": "no_citations",
+  "deep-reading-068": "no_citations",
+  "deep-reading-069": "no_citations",
+  "deep-reading-070": "verified",
+  "deep-reading-071": "no_citations",
+  "deep-reading-072": "no_citations",
+  "deep-reading-073": "verified",
+  "deep-reading-074": "verified",
+  "deep-reading-075": "no_citations",
+  "deep-reading-076": "no_citations",
+  "deep-reading-077": "no_citations",
+  "deep-reading-078": "no_citations",
+  "deep-reading-079": "no_citations",
+  "deep-reading-080": "no_citations",
+  "deep-reading-081": "no_citations",
+  "deep-reading-082": "no_citations",
+  "deep-reading-083": "no_citations",
+  "deep-reading-084": "no_citations",
+  "deep-reading-085": "no_citations",
+  "deep-reading-086": "no_citations",
+  "deep-reading-087": "no_citations",
+  "deep-reading-088": "no_citations",
+  "deep-reading-089": "no_citations",
+  "deep-reading-090": "no_citations",
+  "deep-reading-091": "no_citations",
+  "deep-reading-092": "no_citations",
+  "deep-reading-093": "no_citations",
+  "deep-reading-094": "no_citations",
+  "deep-reading-095": "no_citations",
+  "deep-reading-096": "no_citations",
+  "deep-reading-097": "no_citations",
+  "deep-reading-098": "no_citations",
+  "deep-reading-099": "no_citations",
+  "deep-reading-100": "no_citations",
+  "deep-reading-101": "no_citations",
+  "deep-reading-102": "no_citations",
+  "deep-reading-103": "no_citations",
+  "applied-001": "no_citations",
+  "applied-002": "no_citations",
+  "applied-003": "no_citations",
+  "applied-004": "no_citations",
+  "cognition-001": "no_citations",
+  "cognition-002": "no_citations",
+  "cognition-003": "no_citations",
+  "culture-001": "verified",
+  "culture-002": "verified_with_variants",
+  "culture-003": "verified",
+  "culture-004": "verified",
+  "culture-005": "verified",
+  "culture-006": "verified",
+  "culture-007": "verified",
+  "culture-008": "verified",
+  "culture-009": "verified",
+  "culture-010": "verified",
+  "culture-011": "verified",
+  "culture-012": "verified",
+  "culture-013": "verified",
+  "culture-014": "verified",
+  "culture-015": "verified",
+  "culture-016": "verified",
+  "culture-017": "verified",
+  "culture-018": "verified",
+  "culture-019": "verified",
+  "culture-020": "verified",
+  "culture-021": "verified",
+  "culture-022": "verified",
+  "culture-023": "verified",
+  "culture-024": "verified",
+  "culture-025": "verified",
+  "culture-026": "verified",
+  "culture-027": "verified",
+  "culture-028": "verified",
+  "culture-029": "verified",
+  "culture-030": "verified",
+  "culture-031": "no_citations",
+  "culture-032": "verified",
+  "culture-033": "verified",
+  "culture-034": "verified",
+  "culture-035": "verified",
+  "culture-036": "verified",
+  "culture-037": "verified",
+  "culture-038": "verified",
+  "culture-039": "verified",
+  "culture-040": "verified",
+  "culture-041": "verified",
+  "culture-042": "verified",
+  "culture-043": "no_citations",
+  "culture-044": "verified",
+  "essay-001": "no_citations",
+  "essay-002": "no_citations",
+  "essay-003": "no_citations",
+  "essay-004": "no_citations",
+  "essay-005": "no_citations",
+  "essay-006": "no_citations",
+  "essay-007": "no_citations",
+  "essay-008": "no_citations",
+  "essay-009": "no_citations",
+  "essay-010": "no_citations",
+  "essay-011": "no_citations",
+  "essay-012": "no_citations",
+  "essay-013": "no_citations",
+  "essay-014": "no_citations",
+  "essay-015": "no_citations",
+  "essay-016": "no_citations",
+  "essay-017": "no_citations",
+  "essay-018": "no_citations",
+  "essay-019": "no_citations",
+  "essay-020": "verified",
+  "essay-021": "no_citations",
+  "essay-022": "no_citations",
+  "essay-023": "no_citations",
+  "essay-024": "no_citations",
+  "essay-025": "no_citations",
+  "essay-026": "no_citations",
+  "essay-027": "no_citations",
+  "essay-028": "no_citations",
+  "essay-029": "no_citations",
+  "essay-030": "no_citations",
+  "essay-031": "no_citations",
+  "essay-032": "no_citations",
+  "essay-033": "no_citations",
+  "essay-034": "no_citations",
+  "essay-035": "no_citations",
+  "essay-036": "no_citations",
+  "essay-037": "no_citations",
+  "essay-038": "no_citations",
+  "essay-039": "no_citations",
+  "essay-040": "no_citations",
+  "essay-041": "no_citations",
+  "essay-042": "no_citations",
+  "essay-043": "no_citations",
+  "essay-044": "no_citations",
+  "guide-001": "no_citations",
+  "guide-002": "no_citations",
+  "guide-003": "no_citations",
+  "guide-004": "no_citations",
+  "poetry-001": "no_citations",
+  "poetry-002": "no_citations",
+  "poetry-003": "needs_review",
+  "poetry-004": "no_citations",
+  "poetry-005": "needs_review",
+  "poetry-006": "verified_with_variants",
+  "poetry-007": "verified_with_variants",
+  "poetry-008": "no_citations",
+  "poetry-009": "no_citations",
+  "poetry-010": "no_citations",
+  "poetry-011": "no_citations",
+  "poetry-012": "no_citations",
+  "poetry-013": "no_citations",
+  "poetry-014": "verified",
+  "poetry-015": "verified",
+  "poetry-016": "verified",
+  "poetry-017": "verified",
+  "poetry-018": "verified",
+  "poetry-019": "verified",
+  "reference-001": "no_citations",
+  "reference-002": "no_citations",
+  "spirit-001": "no_citations",
+  "spirit-002": "no_citations",
+  "spirit-003": "no_citations",
+  "spirit-004": "no_citations",
+  "topic-001": "verified_with_variants",
+  "topic-002": "no_citations",
+  "topic-003": "no_citations",
+  "topic-004": "needs_review",
+  "topic-005": "no_citations",
+  "topic-006": "no_citations",
+  "topic-007": "verified",
+  "topic-008": "no_citations",
+  "topic-009": "no_citations",
+  "topic-010": "needs_review",
+  "topic-011": "verified",
+  "topic-012": "verified",
+  "topic-013": "no_citations",
+  "topic-014": "verified",
+  "topic-015": "no_citations",
+  "topic-016": "verified_with_variants",
+  "topic-017": "no_citations",
+  "topic-018": "no_citations",
+  "topic-019": "verified",
+  "topic-020": "verified",
+  "topic-021": "verified",
+  "topic-022": "verified",
+  "topic-023": "no_citations",
+  "topic-024": "verified",
+  "topic-025": "verified",
+  "topic-026": "verified",
+  "topic-027": "needs_review",
+  "topic-028": "no_citations",
+  "topic-029": "no_citations",
+  "topic-030": "verified",
+  "topic-031": "no_citations",
+  "topic-032": "no_citations",
+  "topic-033": "no_citations",
+  "topic-034": "no_citations",
+  "topic-035": "needs_review",
+  "topic-036": "verified_with_variants",
+  "topic-037": "verified_with_variants",
+  "topic-038": "verified",
+  "topic-039": "verified",
+  "topic-040": "verified",
+  "topic-041": "verified",
+  "topic-042": "needs_review",
+  "topic-043": "verified",
+  "topic-044": "needs_review",
+  "topic-045": "verified",
+  "topic-046": "verified",
+  "topic-047": "needs_review",
+  "topic-048": "verified_with_variants",
+  "topic-049": "verified_with_variants",
+  "topic-050": "needs_review",
+  "topic-051": "verified",
+  "topic-052": "verified",
+  "topic-053": "verified",
+  "topic-054": "verified",
+  "topic-055": "verified",
+  "topic-056": "no_citations",
+  "topic-057": "no_citations",
+  "topic-058": "verified",
+  "topic-059": "verified",
+  "topic-060": "verified",
+  "topic-061": "needs_review",
+  "topic-062": "needs_review",
+  "topic-063": "no_citations",
+  "topic-064": "needs_review",
+  "topic-065": "no_citations",
+  "topic-066": "no_citations",
+  "topic-067": "no_citations",
+  "topic-068": "no_citations",
+  "topic-069": "no_citations",
+  "topic-070": "no_citations",
+  "topic-071": "no_citations",
+  "topic-072": "no_citations",
+  "topic-073": "no_citations",
+  "topic-074": "no_citations",
+  "topic-075": "no_citations",
+  "topic-076": "no_citations",
+  "topic-077": "verified",
+  "topic-078": "no_citations",
+  "topic-079": "needs_review",
+  "topic-080": "no_citations",
+  "topic-081": "verified_with_variants",
+  "topic-082": "verified",
+  "topic-083": "no_citations",
+  "topic-084": "verified",
+  "topic-085": "no_citations",
+  "topic-086": "verified",
+  "topic-087": "verified_with_variants",
+  "topic-088": "verified",
+  "topic-089": "no_citations",
+  "topic-090": "verified",
+  "topic-091": "verified",
+  "topic-092": "no_citations",
+  "topic-093": "no_citations",
+  "topic-094": "verified_with_variants",
+  "topic-095": "verified",
+  "topic-096": "verified",
+  "topic-097": "verified",
+  "topic-098": "no_citations",
+  "topic-099": "verified_with_variants",
+  "topic-100": "no_citations",
+  "topic-101": "needs_review",
+  "topic-102": "no_citations",
+  "topic-103": "no_citations",
+  "topic-104": "no_citations",
+  "topic-105": "verified",
+  "topic-106": "no_citations",
+  "topic-107": "no_citations",
+  "topic-108": "verified",
+  "topic-109": "no_citations",
+  "topic-110": "no_citations",
+  "topic-111": "verified_with_variants",
+  "topic-112": "no_citations",
+  "topic-113": "no_citations",
+  "topic-114": "verified",
+  "topic-115": "verified",
+  "topic-116": "verified",
+  "topic-117": "verified",
+  "topic-118": "verified",
+  "topic-119": "no_citations",
+  "topic-120": "no_citations",
+  "topic-121": "no_citations",
+  "topic-122": "no_citations",
+  "topic-123": "no_citations",
+  "topic-124": "verified_with_variants",
+  "topic-125": "verified",
+  "topic-126": "no_citations",
+  "topic-127": "no_citations",
+  "topic-128": "verified",
+  "topic-129": "verified",
+  "topic-130": "verified_with_variants",
+  "topic-131": "verified_with_variants",
+  "topic-132": "verified",
+  "topic-133": "verified",
+  "topic-134": "verified_with_variants",
+  "topic-135": "no_citations",
+  "topic-136": "verified_with_variants",
+  "topic-137": "verified_with_variants",
+  "topic-138": "verified_with_variants",
+  "topic-139": "verified_with_variants",
+  "topic-140": "verified",
+  "topic-141": "verified_with_variants",
+  "topic-142": "verified",
+  "topic-143": "no_citations",
+  "topic-144": "needs_review",
+  "topic-145": "no_citations",
+  "topic-146": "needs_review",
+  "topic-147": "verified",
+  "topic-148": "verified",
+  "topic-149": "verified",
+  "topic-150": "no_citations",
+  "topic-151": "no_citations",
+  "topic-152": "verified",
+  "topic-153": "no_citations",
+  "topic-154": "verified_with_variants",
+  "topic-155": "no_citations",
+  "topic-156": "no_citations",
+  "topic-157": "no_citations",
+  "topic-158": "no_citations",
+  "topic-159": "no_citations",
+  "topic-160": "no_citations",
+  "topic-161": "no_citations",
+  "topic-162": "no_citations",
+  "topic-163": "no_citations",
+  "topic-164": "no_citations",
+  "topic-165": "no_citations",
+  "topic-166": "verified",
+  "topic-167": "no_citations",
+  "topic-168": "no_citations",
+  "topic-169": "no_citations",
+  "topic-170": "no_citations",
+  "topic-171": "no_citations",
+  "topic-172": "no_citations",
+  "topic-173": "no_citations",
+  "topic-174": "no_citations",
+  "topic-175": "verified",
+  "topic-176": "verified",
+  "topic-177": "verified",
+  "topic-178": "verified",
+  "topic-179": "no_citations",
+  "topic-180": "no_citations",
+  "topic-181": "no_citations",
+  "topic-182": "no_citations",
+  "topic-183": "no_citations",
+  "topic-184": "no_citations",
+  "topic-185": "no_citations",
+  "topic-186": "verified",
+  "topic-187": "no_citations",
+  "topic-188": "no_citations",
+  "topic-189": "no_citations",
+  "topic-190": "no_citations",
+  "topic-191": "no_citations",
+  "topic-192": "no_citations",
+  "topic-193": "verified",
+  "topic-194": "no_citations",
+  "topic-195": "needs_review",
+  "topic-196": "verified_with_variants",
+  "topic-197": "verified",
+  "topic-198": "verified",
+  "topic-199": "verified",
+  "topic-200": "verified",
+  "topic-201": "no_citations",
+  "topic-202": "no_citations",
+  "topic-203": "verified",
+  "topic-204": "verified_with_variants",
+  "topic-205": "no_citations",
+  "topic-206": "verified",
+  "topic-207": "verified",
+  "topic-208": "verified",
+  "topic-209": "no_citations",
+  "topic-210": "verified_with_variants"
+ },
+ "items": [
+  {
+   "doc_id": "chapter-003",
+   "kind": "blockquote",
+   "text": "悟空将簿子拿来，看了一看，检开魂字一千三百五十号，注着：「天产石猴，该寿三百四十二岁，善终。」",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 75,
+     "old_fragment": "> 悟空将簿子拿来，看了一看，检开魂字一千三百五十号，注着：「天产石猴，该寿三百四十二岁，善终。」",
+     "new_fragment": "> **原文（第3回，source-003#p017）：**另有个簿子，悟空亲自检阅，直到那魂字一千三百五十号上，方注着孙悟空名字，乃天产石猴，该寿三百四十二岁，善终。"
+    }
+   ],
+   "anchor": "source-003#p017",
+   "chapter": 3,
+   "replacement": "另有个簿子，悟空亲自检阅，直到那魂字一千三百五十号上，方注着孙悟空名字，乃天产石猴，该寿三百四十二岁，善终。",
+   "sentence_ratio": 0.659,
+   "clause_coverage": 0.368
+  },
+  {
+   "doc_id": "chapter-004",
+   "kind": "blockquote",
+   "text": "不算官，不算官。唤做未入流。......这样官，最低最小，只可与他养马。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 34,
+     "old_fragment": "> \"不算官，不算官。唤做未入流。......这样官，最低最小，只可与他养马。\"",
+     "new_fragment": "> **原文（第4回，source-004#p010）：**猴王道：“怎么叫做‘未入流’？”众道：末等。这样官儿，最低最小，只可与他看马。"
+    }
+   ],
+   "anchor": "source-004#p010",
+   "chapter": 4,
+   "replacement": "猴王道：“怎么叫做‘未入流’？”众道：末等。这样官儿，最低最小，只可与他看马。",
+   "sentence_ratio": 0.615,
+   "clause_coverage": 0.333
+  },
+  {
+   "doc_id": "chapter-005",
+   "kind": "blockquote",
+   "text": "我这葫芦内是九转金丹·乃仙家至宝。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 46,
+     "old_fragment": "> \"我这葫芦内是九转金丹·乃仙家至宝。\"",
+     "new_fragment": "> **据第5回概括：**我这葫芦内是九转金丹·乃仙家至宝。"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-006",
+   "kind": "blockquote",
+   "text": "他将我这葫芦内的金丹，倾出来都吃了。......这番撞下祸，比天还大。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 101,
+     "old_fragment": "> \"他将我这葫芦内的金丹，倾出来都吃了。......这番撞下祸，比天还大。\"",
+     "new_fragment": "> **据第6回概括：**他将我这葫芦内的金丹，倾出来都吃了。......这番撞下祸，比天还大。"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-006",
+   "kind": "blockquote",
+   "text": "我当年劈山救母，与你这般手段。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 105,
+     "old_fragment": "> \"我当年劈山救母，与你这般手段。\"",
+     "new_fragment": "> **据第6回概括：**我当年劈山救母，与你这般手段。"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-010",
+   "kind": "blockquote",
+   "text": "崔珏看完信，说：「陛下放心。微臣管送陛下还阳。」",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 101,
+     "old_fragment": "> 崔珏看完信，说：「陛下宽心，微臣管送陛下还阳」",
+     "new_fragment": "> **原文（第10回，source-010#p015）：**又蒙他早晚看顾臣的子孙，今日既有书来，陛下宽心，微臣管送陛下还阳，重登玉阙。"
+    }
+   ],
+   "anchor": "source-010#p015",
+   "chapter": 10,
+   "replacement": "又蒙他早晚看顾臣的子孙，今日既有书来，陛下宽心，微臣管送陛下还阳，重登玉阙。",
+   "sentence_ratio": 0.471,
+   "clause_coverage": 1.0
+  },
+  {
+   "doc_id": "chapter-010",
+   "kind": "curly",
+   "text": "若救得公主，愿将江山与你平分",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“若救得公主，愿将江山与你平分”",
+     "new_fragment": "若救得公主，愿将江山与你平分（据第10回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-010",
+   "kind": "curly",
+   "text": "这妖怪好手段，怎么和我一般？",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“这妖怪好手段，怎么和我一般？”",
+     "new_fragment": "这妖怪好手段，怎么和我一般？（据第10回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-013",
+   "kind": "blockquote",
+   "text": "那老者（金星）道：\"你且前行，自有神明护佑。我非凡人，乃是太白金星。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 102,
+     "old_fragment": "> 那老者（金星）道：\"你且前行，自有神明护佑。我非凡人，乃是太白金星。\"",
+     "new_fragment": "> **据第13回概括：**那老者（金星）道：\"你且前行，自有神明护佑。我非凡人，乃是太白金星。\""
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-017",
+   "kind": "blockquote",
+   "text": "菩萨道：\"你这猴子，还是这般躁急。......你不晓得，那怪物有许多神通，却也不亚于你。便是你师父的袈裟，也是他偷的。你若与他硬斗，决难取胜。我如今有个计较。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 94,
+     "old_fragment": "> 菩萨道：\"你这猴子，还是这般躁急。......你不晓得，那怪物有许多神通，却也不亚于你。便是你师父的袈裟，也是他偷的。你若与他硬斗，决难取胜。我如今有个计较。\"",
+     "new_fragment": "> **据第17回概括：**菩萨道：\"你这猴子，还是这般躁急。......你不晓得，那怪物有许多神通，却也不亚于你。便是你师父的袈裟，也是他偷的。你若与他硬斗，决难取胜。我如今有个计较。\""
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-017",
+   "kind": "blockquote",
+   "text": "那怪（黑熊）才待扯衣，那行者（所化仙丹）就在肚里生事，翻跟斗、竖蜻蜓，痛得那怪打滚。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 98,
+     "old_fragment": "> 那怪（黑熊）才待扯衣，那行者（所化仙丹）就在肚里生事，翻跟斗、竖蜻蜓，痛得那怪打滚。",
+     "new_fragment": "> **据第17回概括：**那怪（黑熊）才待扯衣，那行者（所化仙丹）就在肚里生事，翻跟斗、竖蜻蜓，痛得那怪打滚。"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-022",
+   "kind": "blockquote",
+   "text": "那长老恐惧，不容分说，且到河边看时，只见上溜头，有一幅石碣，上有三行篆字，乃是：「八百流沙界，三千弱水深。鹅毛飘不起，芦花定底沉。」",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 98,
+     "old_fragment": "> 那长老恐惧，不容分说，且到河边看时，只见上溜头，有一幅石碣，上有三行篆字，乃是：「八百流沙界，三千弱水深。鹅毛飘不起，芦花定底沉。」",
+     "new_fragment": "> **原文（第22回，source-022#p004）：**三众齐来看时，见上有三个篆字，乃流沙河，腹上有小小的四行真字云：八百流沙界，三千弱水深。鹅毛飘不起，芦花定底沉。"
+    }
+   ],
+   "anchor": "source-022#p004",
+   "chapter": 22,
+   "replacement": "三众齐来看时，见上有三个篆字，乃流沙河，腹上有小小的四行真字云：八百流沙界，三千弱水深。鹅毛飘不起，芦花定底沉。",
+   "sentence_ratio": 0.574,
+   "clause_coverage": 0.377
+  },
+  {
+   "doc_id": "chapter-023",
+   "kind": "blockquote",
+   "text": "那长老如雷惊的孩子，雨淋的虾蟆，只是呆呆的坐在那里，半晌不肯言语。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 94,
+     "old_fragment": "> 那长老如雷惊的孩子，雨淋的虾蟆，只是呆呆的坐在那里，半晌不肯言语。",
+     "new_fragment": "> **据第23回概括：**那长老如雷惊的孩子，雨淋的虾蟆，只是呆呆的坐在那里，半晌不肯言语。"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-027",
+   "kind": "blockquote",
+   "text": "你是好人·这猴子分明是欺你。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 43,
+     "old_fragment": "> \"你是好人·这猴子分明是欺你。\"",
+     "new_fragment": "> **据第27回概括：**你是好人·这猴子分明是欺你。"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-027",
+   "kind": "blockquote",
+   "text": "我回去也罢·只是我不曾打得妖怪·救不得师父。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 47,
+     "old_fragment": "> \"我回去也罢·只是我不曾打得妖怪·救不得师父。\"",
+     "new_fragment": "> **据第27回概括：**我回去也罢·只是我不曾打得妖怪·救不得师父。"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-028",
+   "kind": "blockquote",
+   "text": "大圣在那半空里看时，原来是花果山。那山：峰岩倒塌，林树焦枯，昔日飞瀑，今成涓流。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 99,
+     "old_fragment": "> 大圣在那半空里看时，原来是花果山。那山：峰岩倒塌，林树焦枯，昔日飞瀑，今成涓流。",
+     "new_fragment": "> **据第28回概括：**大圣在那半空里看时，原来是花果山。那山：峰岩倒塌，林树焦枯，昔日飞瀑，今成涓流。"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-028",
+   "kind": "blockquote",
+   "text": "那长老在洞中悲泣，自思：「自出了长安，到今几载，何曾受这等苦楚！」",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 103,
+     "old_fragment": "> 那长老在洞中悲泣，自思：「自出了长安，到今几载，何曾受这等苦楚！」",
+     "new_fragment": "> **据第28回概括：**那长老在洞中悲泣，自思：「自出了长安，到今几载，何曾受这等苦楚！」"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-032",
+   "kind": "blockquote",
+   "text": "那八戒巡山，走了一二十里，寻个山凹，草深之处，倒头便睡。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 113,
+     "old_fragment": "> 那八戒巡山，走了一二十里，寻个山凹，草深之处，倒头便睡。",
+     "new_fragment": "> **据第32回概括：**那八戒巡山，走了一二十里，寻个山凹，草深之处，倒头便睡。"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-040",
+   "kind": "blockquote",
+   "text": "这火非天火，非地火，亦非凡火，乃真火也。一筋斗打十万八千里，这火也打得他筋斗里去。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 79,
+     "old_fragment": "> 这火非天火，非地火，亦非凡火，乃真火也。一筋斗打十万八千里，这火也打得他筋斗里去。",
+     "new_fragment": "> **据第40回概括：**这火非天火，非地火，亦非凡火，乃真火也。一筋斗打十万八千里，这火也打得他筋斗里去。"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-043",
+   "kind": "curly",
+   "text": "师徒们离了号山，又值三春景候。",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“师徒们离了号山，又值三春景候。”",
+     "new_fragment": "师徒们离了号山，又值三春景候。（据第43回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-043",
+   "kind": "curly",
+   "text": "那老者头戴箬笠，身披蓑衣，手撑竹篙，划着一只小船，从下游摇橹而来。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“那老者头戴箬笠，身披蓑衣，手撑竹篙，划着一只小船，从下游摇橹而来。”",
+     "new_fragment": "那老者头戴箬笠，身披蓑衣，手撑竹篙，划着一只小船，从下游摇橹而来。（据第43回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-043",
+   "kind": "curly",
+   "text": "那船儿打个漩，如一叶浮萍，没入水中。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“那船儿打个漩，如一叶浮萍，没入水中。”",
+     "new_fragment": "那船儿打个漩，如一叶浮萍，没入水中。（据第43回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-045",
+   "kind": "blockquote",
+   "text": "那虎力大仙拜毕，走上前，将一道符在这炉里烧了。那符烧过，只见半空中，风响处，邓天君领着雷公电母，推云童子，布雾郎君，一齐而至。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 89,
+     "old_fragment": "> 那虎力大仙拜毕，走上前，将一道符在这炉里烧了。那符烧过，只见半空中，风响处，邓天君领着雷公电母，推云童子，布雾郎君，一齐而至。",
+     "new_fragment": "> **据第45回概括：**那虎力大仙拜毕，走上前，将一道符在这炉里烧了。那符烧过，只见半空中，风响处，邓天君领着雷公电母，推云童子，布雾郎君，一齐而至。"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-056",
+   "kind": "blockquote",
+   "text": "三藏祝云：\"拜惟好汉，听祷原因……他姓孙，我姓陈，各居异姓。冤有头，债有主，切莫告我取经僧人。",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 102,
+     "old_fragment": "> 三藏祝云：\"拜惟好汉，听祷原因……他姓孙，我姓陈，各居异姓。冤有头，债有主，切莫告我取经僧人。\"",
+     "new_fragment": "> **原文（第56回，source-056#p017）：**你到森罗殿下兴词，倒树寻根，他姓孙，我姓陈，各居异姓。冤有头，债有主，切莫告我取经僧人。"
+    }
+   ],
+   "anchor": "source-056#p017",
+   "chapter": 56,
+   "replacement": "你到森罗殿下兴词，倒树寻根，他姓孙，我姓陈，各居异姓。冤有头，债有主，切莫告我取经僧人。",
+   "sentence_ratio": 0.667,
+   "clause_coverage": 1.0
+  },
+  {
+   "doc_id": "chapter-058",
+   "kind": "blockquote",
+   "text": "汝等俱是一心·且看汝之心何如。",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 41,
+     "old_fragment": "> \"汝等俱是一心·且看汝之心何如。\"",
+     "new_fragment": "> **原文（第58回，source-058#p015）：**概众稽首皈依，流通诵读之际，如来降天花普散缤纷，即离宝座，对大众道：汝等俱是一心，且看二心竞斗而来也。"
+    }
+   ],
+   "anchor": "source-058#p015",
+   "chapter": 58,
+   "replacement": "概众稽首皈依，流通诵读之际，如来降天花普散缤纷，即离宝座，对大众道：汝等俱是一心，且看二心竞斗而来也。",
+   "sentence_ratio": 0.316,
+   "clause_coverage": 0.615
+  },
+  {
+   "doc_id": "chapter-059",
+   "kind": "blockquote",
+   "text": "大圣宽心。我有一粒定风丹，送与大圣，含在口中，任他怎么扇，也扇你不动。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 51,
+     "old_fragment": "> \"大圣宽心。我有一粒定风丹，送与大圣，含在口中，任他怎么扇，也扇你不动。\"",
+     "new_fragment": "> **据第59回概括：**大圣宽心。我有一粒定风丹，送与大圣，含在口中，任他怎么扇，也扇你不动。"
+    }
+   ]
+  },
+  {
+   "doc_id": "chapter-078",
+   "kind": "blockquote",
+   "text": "行者将身一摇，自腔子内滚出那心来，血淋淋的，满地上打滚。那些文武百官，尽皆悚俱。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 102,
+     "old_fragment": "> 行者将身一摇，自腔子内滚出那心来，血淋淋的，满地上打滚。那些文武百官，尽皆悚俱。",
+     "new_fragment": "> **据第78回概括：**行者将身一摇，自腔子内滚出那心来，血淋淋的，满地上打滚。那些文武百官，尽皆悚俱。"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-029",
+   "kind": "blockquote",
+   "text": "那菩萨带了木叉，飞上高台，遂踏祥云，直至九霄，现出救苦救难观世音菩萨本相。…玄奘见了吗，连忙下拜。",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 111,
+     "old_fragment": "> \"那菩萨带了木叉，飞上高台，遂踏祥云，直至九霄，现出救苦救难观世音菩萨本相。…玄奘见了吗，连忙下拜。\"——第十二回",
+     "new_fragment": "> **原文（第12回，source-012#p019）：**那菩萨带了木叉，飞上高台，遂踏祥云，直至九霄，现出救苦原身，托了净瓶杨柳。左边是木叉惠岸，执着棍，抖擞精神。"
+    }
+   ],
+   "anchor": "source-012#p019",
+   "chapter": 12,
+   "replacement": "那菩萨带了木叉，飞上高台，遂踏祥云，直至九霄，现出救苦原身，托了净瓶杨柳。左边是木叉惠岸，执着棍，抖擞精神。",
+   "sentence_ratio": 0.558,
+   "clause_coverage": 0.561
+  },
+  {
+   "doc_id": "character-029",
+   "kind": "blockquote",
+   "text": "佛祖道：'圣僧，汝前世是我二徒，名唤金蝉子。…今加升大职正果，汝为旃檀功德佛。'",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 141,
+     "old_fragment": "> \"佛祖道：'圣僧，汝前世是我二徒，名唤金蝉子。…今加升大职正果，汝为旃檀功德佛。'\"——第一百回",
+     "new_fragment": "> **原文（第100回，source-100#p022）：**如来道：圣僧，汝前世原是我之二徒，名唤金蝉子。因为汝不听说法，轻慢我之大教，故贬汝之真灵，转生东土。今喜皈依，秉我迦持，又乘吾教，取去真经，甚有功果，加升大职正果，汝为旃檀功德佛。"
+    }
+   ],
+   "anchor": "source-100#p022",
+   "chapter": 100,
+   "replacement": "如来道：圣僧，汝前世原是我之二徒，名唤金蝉子。因为汝不听说法，轻慢我之大教，故贬汝之真灵，转生东土。今喜皈依，秉我迦持，又乘吾教，取去真经，甚有功果，加升大职正果，汝为旃檀功德佛。",
+   "sentence_ratio": 0.547,
+   "clause_coverage": 0.419
+  },
+  {
+   "doc_id": "character-036",
+   "kind": "curly",
+   "text": "把针一弹，刺入他胁下，封住了他一百只眼睛",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“把针一弹，刺入他胁下，封住了他一百只眼睛”",
+     "new_fragment": "把针一弹，刺入他胁下，封住了他一百只眼睛（情节概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-039",
+   "kind": "blockquote",
+   "text": "李天王谢恩出朝，径回本部，点起三军，发号施令。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 81,
+     "old_fragment": "> \"李天王谢恩出朝，径回本部，点起三军，发号施令。\"——第五回",
+     "new_fragment": "> **据第5回概括：**李天王谢恩出朝，径回本部，点起三军，发号施令。（据第5回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-039",
+   "kind": "blockquote",
+   "text": "那赤脚大仙闻言，心中欢喜，径到宝殿，不见一人，只见筵席狼藉。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 157,
+     "old_fragment": "> \"那赤脚大仙闻言，心中欢喜，径到宝殿，不见一人，只见筵席狼藉。\"——第五回",
+     "new_fragment": "> **据第5回概括：**那赤脚大仙闻言，心中欢喜，径到宝殿，不见一人，只见筵席狼藉。（据第5回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-052",
+   "kind": "blockquote",
+   "text": "女王送至西关外，舍泪拭眼，强忍耐着。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 84,
+     "old_fragment": "> 女王送至西关外，舍泪拭眼，强忍耐着。",
+     "new_fragment": "> **情节概括：**女王送至西关外，舍泪拭眼，强忍耐着。"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-055",
+   "kind": "blockquote",
+   "text": "“我为此畜，损了许多生灵，今须收回。但他是凤凰之子，孔雀之弟，不可轻慢。”",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 60,
+     "old_fragment": "> “我为此畜，损了许多生灵，今须收回。但他是凤凰之子，孔雀之弟，不可轻慢。”",
+     "new_fragment": "> **情节概括：**我为此畜，损了许多生灵，今须收回。但他是凤凰之子，孔雀之弟，不可轻慢。"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-056",
+   "kind": "curly",
+   "text": "不挂彩妆，不戴璎珞，散发赤足，编了一夜竹篮。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“不挂彩妆，不戴璎珞，散发赤足，编了一夜竹篮。”",
+     "new_fragment": "不挂彩妆，不戴璎珞，散发赤足，编了一夜竹篮。（情节概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-063",
+   "kind": "blockquote",
+   "text": "玉帝传旨，就除他做个弼马温。那猴欢喜，依言谢恩。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 111,
+     "old_fragment": "> \"玉帝传旨，就除他做个弼马温。那猴欢喜，依言谢恩。\"——第四回",
+     "new_fragment": "> **据第4回概括：**玉帝传旨，就除他做个弼马温。那猴欢喜，依言谢恩。（据第4回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-063",
+   "kind": "blockquote",
+   "text": "大圣只得接了酒，二人对饮。大圣即变做赤脚大仙模样，先赴蟠桃会。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 129,
+     "old_fragment": "> \"大圣只得接了酒，二人对饮。大圣即变做赤脚大仙模样，先赴蟠桃会。\"——第五回",
+     "new_fragment": "> **据第5回概括：**大圣只得接了酒，二人对饮。大圣即变做赤脚大仙模样，先赴蟠桃会。（据第5回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-063",
+   "kind": "blockquote",
+   "text": "如来辞了玉帝，回至雷音宝刹。径将猴王推出八卦炉，推向西方，唤土地神祇，会同五方揭谛，居住此山，押居此猴，待他灾愆满日，自有人救。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 153,
+     "old_fragment": "> \"如来辞了玉帝，回至雷音宝刹。径将猴王推出八卦炉，推向西方，唤土地神祇，会同五方揭谛，居住此山，押居此猴，待他灾愆满日，自有人救。\"——第七回",
+     "new_fragment": "> **据第7回概括：**如来辞了玉帝，回至雷音宝刹。径将猴王推出八卦炉，推向西方，唤土地神祇，会同五方揭谛，居住此山，押居此猴，待他灾愆满日，自有人救。（据第7回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-063",
+   "kind": "blockquote",
+   "text": "只闻得一声响喨，真个是：劈开太古，凭借洪蒙。万仞崩然，千古应龙。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 179,
+     "old_fragment": "> \"只闻得一声响喨，真个是：劈开太古，凭借洪蒙。万仞崩然，千古应龙。\"——第十四回",
+     "new_fragment": "> **据第14回概括：**只闻得一声响喨，真个是：劈开太古，凭借洪蒙。万仞崩然，千古应龙。（据第14回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-063",
+   "kind": "blockquote",
+   "text": "行者道：'我姓陈，我也有俗名。'三藏道：'俗名什么？'行者道：'我俗名陈玄奘。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 193,
+     "old_fragment": "> \"行者道：'我姓陈，我也有俗名。'三藏道：'俗名什么？'行者道：'我俗名陈玄奘。'\"——第十四回（注：此为戏谑，行者实指唐僧为同道）",
+     "new_fragment": "> **据第14回概括：**行者道：'我姓陈，我也有俗名。'三藏道：'俗名什么？'行者道：'我俗名陈玄奘。'（据第14回概括）（注：此为戏谑，行者实指唐僧为同道）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-066",
+   "kind": "curly",
+   "text": "现出本相，取出金箍棒，将两个小妖打死",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“现出本相，取出金箍棒，将两个小妖打死”",
+     "new_fragment": "现出本相，取出金箍棒，将两个小妖打死（情节概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-088",
+   "kind": "blockquote",
+   "text": "如来因班徒众，念牟尼文，旁边又过沙悟净，如来道：'沙悟净，汝本是卷帘大将，先因蟠桃会上打碎琉璃盏，吾甚怪汝，又恐遭汝毒手，幸得吾身救护，贬汝深流沙界，受诸苦恼。今皈吾教，保护圣僧，登山牵马有功，加升大职正果，为金身罗汉。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 15,
+     "old_fragment": "> \"如来因班徒众，念牟尼文，旁边又过沙悟净，如来道：'沙悟净，汝本是卷帘大将，先因蟠桃会上打碎琉璃盏，吾甚怪汝，又恐遭汝毒手，幸得吾身救护，贬汝深流沙界，受诸苦恼。今皈吾教，保护圣僧，登山牵马有功，加升大职正果，为金身罗汉。'\"——第一百回（径回东土五圣成真·金身罗汉敕封）",
+     "new_fragment": "> **原文（第100回，source-100#p022）：**沙悟净，汝本是卷帘大将，先因蟠桃会上打碎玻璃盏，贬汝下界，汝落于流沙河，伤生吃人造孽，幸皈吾教，诚敬迦持、保护圣僧，登山牵马有功，加升大职正果，为金身罗汉。"
+    }
+   ],
+   "anchor": "source-100#p022",
+   "chapter": 100,
+   "replacement": "沙悟净，汝本是卷帘大将，先因蟠桃会上打碎玻璃盏，贬汝下界，汝落于流沙河，伤生吃人造孽，幸皈吾教，诚敬迦持、保护圣僧，登山牵马有功，加升大职正果，为金身罗汉。",
+   "sentence_ratio": 0.608,
+   "clause_coverage": 0.311
+  },
+  {
+   "doc_id": "character-088",
+   "kind": "blockquote",
+   "text": "那呆子卸了担子，无明火起，发放出来……沙僧却才放下担子，搀了师父。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 93,
+     "old_fragment": "> \"那呆子卸了担子，无明火起，发放出来……沙僧却才放下担子，搀了师父。\"——第四十回（婴儿戏化禅心乱）",
+     "new_fragment": "> **据第40回概括：**那呆子卸了担子，无明火起，发放出来……沙僧却才放下担子，搀了师父。（据第40回概括）（婴儿戏化禅心乱）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-088",
+   "kind": "blockquote",
+   "text": "沙僧闻说大怒，掣出宝杖，把那假行者打了一下，道：'我师父是好是歹，你这泼猴，怎敢乱言！'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 111,
+     "old_fragment": "> \"沙僧闻说大怒，掣出宝杖，把那假行者打了一下，道：'我师父是好是歹，你这泼猴，怎敢乱言！'\"——第五十七回（真行者落伽山诉苦假猴王水帘洞誊文）",
+     "new_fragment": "> **据第57回概括：**沙僧闻说大怒，掣出宝杖，把那假行者打了一下，道：'我师父是好是歹，你这泼猴，怎敢乱言！'（据第57回概括）（真行者落伽山诉苦假猴王水帘洞誊文）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-088",
+   "kind": "blockquote",
+   "text": "沙僧道：'哥哥，那妖精有一般一般，也有一般一般。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 131,
+     "old_fragment": "> \"沙僧道：'哥哥，那妖精有一般一般，也有一般一般。'\"——第四十回（婴儿戏化禅心乱·沙僧少数发言）",
+     "new_fragment": "> **据第40回概括：**沙僧道：'哥哥，那妖精有一般一般，也有一般一般。'（据第40回概括）（婴儿戏化禅心乱·沙僧少数发言）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-088",
+   "kind": "blockquote",
+   "text": "如来道：'沙悟净，汝本是卷帘大将，先因蟠桃会上打碎琉璃盏，吾甚怪汝，又恐遭汝毒手，幸得吾身救护，贬汝深流沙界，受诸苦恼。今皈吾教，保护圣僧，登山牵马有功，加升大职正果，为金身罗汉。'",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 165,
+     "old_fragment": "> \"如来道：'沙悟净，汝本是卷帘大将，先因蟠桃会上打碎琉璃盏，吾甚怪汝，又恐遭汝毒手，幸得吾身救护，贬汝深流沙界，受诸苦恼。今皈吾教，保护圣僧，登山牵马有功，加升大职正果，为金身罗汉。'\"——第一百回",
+     "new_fragment": "> **原文（第100回，source-100#p022）：**沙悟净，汝本是卷帘大将，先因蟠桃会上打碎玻璃盏，贬汝下界，汝落于流沙河，伤生吃人造孽，幸皈吾教，诚敬迦持、保护圣僧，登山牵马有功，加升大职正果，为金身罗汉。"
+    }
+   ],
+   "anchor": "source-100#p022",
+   "chapter": 100,
+   "replacement": "沙悟净，汝本是卷帘大将，先因蟠桃会上打碎玻璃盏，贬汝下界，汝落于流沙河，伤生吃人造孽，幸皈吾教，诚敬迦持、保护圣僧，登山牵马有功，加升大职正果，为金身罗汉。",
+   "sentence_ratio": 0.681,
+   "clause_coverage": 0.396
+  },
+  {
+   "doc_id": "character-094",
+   "kind": "curly",
+   "text": "不挂彩妆，不戴璎珞，散发赤足，编了一夜竹篮。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“不挂彩妆，不戴璎珞，散发赤足，编了一夜竹篮。”",
+     "new_fragment": "不挂彩妆，不戴璎珞，散发赤足，编了一夜竹篮。（情节概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-106",
+   "kind": "blockquote",
+   "text": "如来道：'猪悟能，本是一员大将军，因醉戏嫦娥，贬下凡尘，转了猪胎。保护圣僧，路上却挑担有功，加升大职正果，汝作净坛使者。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 15,
+     "old_fragment": "> \"如来道：'猪悟能，本是一员大将军，因醉戏嫦娥，贬下凡尘，转了猪胎。保护圣僧，路上却挑担有功，加升大职正果，汝作净坛使者。'\"——第一百回（五圣成真）",
+     "new_fragment": "> **据第100回概括：**如来道：'猪悟能，本是一员大将军，因醉戏嫦娥，贬下凡尘，转了猪胎。保护圣僧，路上却挑担有功，加升大职正果，汝作净坛使者。'（据第100回概括）（五圣成真）"
+    },
+    {
+     "form": "blockquote",
+     "start_line": 73,
+     "old_fragment": "> \"如来道：'猪悟能，本是一员大将军，因醉戏嫦娥，贬下凡尘，转了猪胎。保护圣僧，路上却挑担有功，加升大职正果，汝作净坛使者。'\"——第一百回",
+     "new_fragment": "> **据第100回概括：**如来道：'猪悟能，本是一员大将军，因醉戏嫦娥，贬下凡尘，转了猪胎。保护圣僧，路上却挑担有功，加升大职正果，汝作净坛使者。'（据第100回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-106",
+   "kind": "blockquote",
+   "text": "那八戒道：'从长计较，从长计较。'……那妇人道：'是我这庄上，等闲之辈，也不敢请。今幸得圣僧降临，欲以家资与小女招整。'那八戒闻得这般富贵，这般美色，他却心痒难挠。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 93,
+     "old_fragment": "> \"那八戒道：'从长计较，从长计较。'……那妇人道：'是我这庄上，等闲之辈，也不敢请。今幸得圣僧降临，欲以家资与小女招整。'那八戒闻得这般富贵，这般美色，他却心痒难挠。\"——第二十三回",
+     "new_fragment": "> **据第23回概括：**那八戒道：'从长计较，从长计较。'……那妇人道：'是我这庄上，等闲之辈，也不敢请。今幸得圣僧降临，欲以家资与小女招整。'那八戒闻得这般富贵，这般美色，他却心痒难挠。（据第23回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-106",
+   "kind": "blockquote",
+   "text": "那呆子扑的跳下水来，那个剥衣服的女子，也扑的跳下水来。那呆子一发摇头摇脑，支了半晌，说道：'你们洗澡，我也洗澡。'……那呆子笑道：'天气炎热，我也洗洗。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 101,
+     "old_fragment": "> \"那呆子扑的跳下水来，那个剥衣服的女子，也扑的跳下水来。那呆子一发摇头摇脑，支了半晌，说道：'你们洗澡，我也洗澡。'……那呆子笑道：'天气炎热，我也洗洗。'\"——第七十二回",
+     "new_fragment": "> **据第72回概括：**那呆子扑的跳下水来，那个剥衣服的女子，也扑的跳下水来。那呆子一发摇头摇脑，支了半晌，说道：'你们洗澡，我也洗澡。'……那呆子笑道：'天气炎热，我也洗洗。'（据第72回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-106",
+   "kind": "blockquote",
+   "text": "那呆子道：'大家散伙！……你回流沙河，还去吃人；我回高老庄，去看我那浑家；他把白马卖了，步行回去；师父骑着随风赶路。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 119,
+     "old_fragment": "> \"那呆子道：'大家散伙！……你回流沙河，还去吃人；我回高老庄，去看我那浑家；他把白马卖了，步行回去；师父骑着随风赶路。'\"——第三十九回（多次重复的散伙宣言）",
+     "new_fragment": "> **据第39回概括：**那呆子道：'大家散伙！……你回流沙河，还去吃人；我回高老庄，去看我那浑家；他把白马卖了，步行回去；师父骑着随风赶路。'（据第39回概括）（多次重复的散伙宣言）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-106",
+   "kind": "blockquote",
+   "text": "八戒道：'师父，常言道：干鱼可好与猫儿作枕头？就不守了，到半夜猫儿不觉睡着了，也要吃他。我们不若往那茅庵草舍，吃些茶汤，问那里有路，明日也好打点前进。'……行者骂道：'你这呆子，全没一些儿本事，只会吃酒贪嘴，懒惰睡觉，又要散伙。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 133,
+     "old_fragment": "> \"八戒道：'师父，常言道：干鱼可好与猫儿作枕头？就不守了，到半夜猫儿不觉睡着了，也要吃他。我们不若往那茅庵草舍，吃些茶汤，问那里有路，明日也好打点前进。'……行者骂道：'你这呆子，全没一些儿本事，只会吃酒贪嘴，懒惰睡觉，又要散伙。'\"——第八十五回",
+     "new_fragment": "> **据第85回概括：**八戒道：'师父，常言道：干鱼可好与猫儿作枕头？就不守了，到半夜猫儿不觉睡着了，也要吃他。我们不若往那茅庵草舍，吃些茶汤，问那里有路，明日也好打点前进。'……行者骂道：'你这呆子，全没一些儿本事，只会吃酒贪嘴，懒惰睡觉，又要散伙。'（据第85回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-106",
+   "kind": "blockquote",
+   "text": "那呆子道：'我这钯也不是凡铁，还是那蟠桃会时，老君亲手锤炼的。我本是天蓬元帅，督理天河八万水军大众。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 159,
+     "old_fragment": "> \"那呆子道：'我这钯也不是凡铁，还是那蟠桃会时，老君亲手锤炼的。我本是天蓬元帅，督理天河八万水军大众。'\"——第六十七回",
+     "new_fragment": "> **据第67回概括：**那呆子道：'我这钯也不是凡铁，还是那蟠桃会时，老君亲手锤炼的。我本是天蓬元帅，督理天河八万水军大众。'（据第67回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-111",
+   "kind": "blockquote",
+   "text": "行者见公主头顶上微露出一点妖氛，知是假公主。",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 50,
+     "old_fragment": "> \"行者见公主头顶上微露出一点妖氛，知是假公主。\"\n>\n> —— 第九十五回 line 6800-6806·海尔斯信息身体理论的神话化呈现",
+     "new_fragment": "> **原文（第95回，source-095#p003）：**行者早已知识，见那公主头顶上微露出一点妖氛，却也不十分凶恶，即忙爬近耳朵叫道：师父，公主是个假的。\n>\n> （第95回，source-095#p003）·海尔斯信息身体理论的神话化呈现"
+    }
+   ],
+   "anchor": "source-095#p003",
+   "chapter": 95,
+   "replacement": "行者早已知识，见那公主头顶上微露出一点妖氛，却也不十分凶恶，即忙爬近耳朵叫道：师父，公主是个假的。",
+   "sentence_ratio": 0.54,
+   "clause_coverage": 0.6
+  },
+  {
+   "doc_id": "character-124",
+   "kind": "blockquote",
+   "text": "行者取棒幌一幌，唤作'来得正好'，那村姑才待要谈，被行者照头一棒，就打死了。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 22,
+     "old_fragment": "> \"行者取棒幌一幌，唤作'来得正好'，那村姑才待要谈，被行者照头一棒，就打死了。\"\n>\n> —— 第二十七回 line 2305-2307·三打白骨精·穆尔维电影凝视理论的神话化呈现",
+     "new_fragment": "> **据第27回概括：**行者取棒幌一幌，唤作'来得正好'，那村姑才待要谈，被行者照头一棒，就打死了。\n>\n> （据第27回概括）·三打白骨精·穆尔维电影凝视理论的神话化呈现"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-124",
+   "kind": "blockquote",
+   "text": "却说常言有云：山高必有怪，岭峻却生精。这山中有一洞，叫做白骨洞。洞中那个妖精，自穿披挂，结束整齐，绰着长枪，独自个儿，在洞门前往来叹息。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 36,
+     "old_fragment": "> \"却说常言有云：山高必有怪，岭峻却生精。这山中有一洞，叫做白骨洞。洞中那个妖精，自穿披挂，结束整齐，绰着长枪，独自个儿，在洞门前往来叹息。\"\n>\n> —— 第二十七回 line 2380·白骨精独自行动无后台·拉康对象a的具身化",
+     "new_fragment": "> **据第27回概括：**却说常言有云：山高必有怪，岭峻却生精。这山中有一洞，叫做白骨洞。洞中那个妖精，自穿披挂，结束整齐，绰着长枪，独自个儿，在洞门前往来叹息。\n>\n> （据第27回概括）·白骨精独自行动无后台·拉康对象a的具身化"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-130",
+   "kind": "blockquote",
+   "text": "菩萨却收了柳枝，只见那龙婆龙女，在半空中叫道：'娘娘，娘娘，饶了我每性命，情愿把这坐骑送与菩萨，驮取经人去也。'菩萨大喜，叫木叉上前，把那小白龙锯了角，退了鳞，变了壹匹白马。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 13,
+     "old_fragment": "> \"菩萨却收了柳枝，只见那龙婆龙女，在半空中叫道：'娘娘，娘娘，饶了我每性命，情愿把这坐骑送与菩萨，驮取经人去也。'菩萨大喜，叫木叉上前，把那小白龙锯了角，退了鳞，变了壹匹白马。\"——第十五回（蛇盘山诸神暗佑鹰愁涧意马收缰）",
+     "new_fragment": "> **据第15回概括：**菩萨却收了柳枝，只见那龙婆龙女，在半空中叫道：'娘娘，娘娘，饶了我每性命，情愿把这坐骑送与菩萨，驮取经人去也。'菩萨大喜，叫木叉上前，把那小白龙锯了角，退了鳞，变了壹匹白马。（据第15回概括）（蛇盘山诸神暗佑鹰愁涧意马收缰）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-130",
+   "kind": "blockquote",
+   "text": "如来道：'汝本是西洋大海广晋龙王之子，因汝违逆父命，犯了不孝之罪。幸得皈身皈命，皈我佛门，保护圣僧，一路登山涉水，跋涉艰难。今加升大职正果，为八部天龙马。'那马叩谢恩命，待立于旁。须臾，化龙池里，那马长啸一声，忽生金鳞银鬣，依旧化为金龙。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 15,
+     "old_fragment": "> \"如来道：'汝本是西洋大海广晋龙王之子，因汝违逆父命，犯了不孝之罪。幸得皈身皈命，皈我佛门，保护圣僧，一路登山涉水，跋涉艰难。今加升大职正果，为八部天龙马。'那马叩谢恩命，待立于旁。须臾，化龙池里，那马长啸一声，忽生金鳞银鬣，依旧化为金龙。\"——第一百回（径回东土五圣成真）",
+     "new_fragment": "> **原文（第100回，source-100#p022）：**又叫那白马：“汝本是西洋大海广晋龙王之子，因汝违逆父命，犯了不孝之罪，幸得皈身皈法，皈我沙门，每日家亏你驮负圣僧来西，又亏你驮负圣经去东，亦有功者，加升汝职正果，为八部天龙马。”长老四众，俱各叩头谢恩。马亦谢恩讫，仍命揭谛引了马下灵山后崖化龙池边，将马推入池中。"
+    }
+   ],
+   "anchor": "source-100#p022",
+   "chapter": 100,
+   "replacement": "又叫那白马：“汝本是西洋大海广晋龙王之子，因汝违逆父命，犯了不孝之罪，幸得皈身皈法，皈我沙门，每日家亏你驮负圣僧来西，又亏你驮负圣经去东，亦有功者，加升汝职正果，为八部天龙马。”长老四众，俱各叩头谢恩。马亦谢恩讫，仍命揭谛引了马下灵山后崖化龙池边，将马推入池中。",
+   "sentence_ratio": 0.509,
+   "clause_coverage": 0.419
+  },
+  {
+   "doc_id": "character-130",
+   "kind": "blockquote",
+   "text": "菩萨道：'那龙太子，我今教你送与取经人做个脚力，你可肯么？'那龙道：'我情愿受菩萨戒法，愿与取经人做个脚力。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 103,
+     "old_fragment": "> \"菩萨道：'那龙太子，我今教你送与取经人做个脚力，你可肯么？'那龙道：'我情愿受菩萨戒法，愿与取经人做个脚力。'\"——第八回",
+     "new_fragment": "> **据第8回概括：**菩萨道：'那龙太子，我今教你送与取经人做个脚力，你可肯么？'那龙道：'我情愿受菩萨戒法，愿与取经人做个脚力。'（据第8回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-130",
+   "kind": "blockquote",
+   "text": "那龙一见唐僧的马，张口便吞，那马被龙一口吞下肚去。三藏大惊道：'悟空，我那马哪里去了？'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 113,
+     "old_fragment": "> \"那龙一见唐僧的马，张口便吞，那马被龙一口吞下肚去。三藏大惊道：'悟空，我那马哪里去了？'\"——第十五回",
+     "new_fragment": "> **据第15回概括：**那龙一见唐僧的马，张口便吞，那马被龙一口吞下肚去。三藏大惊道：'悟空，我那马哪里去了？'（据第15回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-130",
+   "kind": "blockquote",
+   "text": "菩萨叫木叉上前，把那小白龙锯了角，退了鳞，变了一匹白马。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 123,
+     "old_fragment": "> \"菩萨叫木叉上前，把那小白龙锯了角，退了鳞，变了一匹白马。\"——第十五回",
+     "new_fragment": "> **据第15回概括：**菩萨叫木叉上前，把那小白龙锯了角，退了鳞，变了一匹白马。（据第15回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-130",
+   "kind": "blockquote",
+   "text": "那白马忽然长啸一声，变作宫女，提着钢刀，径到黄袍怪洞中，要刺杀那怪。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 151,
+     "old_fragment": "> \"那白马忽然长啸一声，变作宫女，提着钢刀，径到黄袍怪洞中，要刺杀那怪。\"——第三十回",
+     "new_fragment": "> **据第30回概括：**那白马忽然长啸一声，变作宫女，提着钢刀，径到黄袍怪洞中，要刺杀那怪。（据第30回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-130",
+   "kind": "blockquote",
+   "text": "行者道：'兄弟，你若肯给我半盏龙尿，我便配成此药。'那白马只是不肯。行者怒道：'你这马，也有悭吝的！'……那白马方才撒了半盏龙尿。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 161,
+     "old_fragment": "> \"行者道：'兄弟，你若肯给我半盏龙尿，我便配成此药。'那白马只是不肯。行者怒道：'你这马，也有悭吝的！'……那白马方才撒了半盏龙尿。\"——第六十九回",
+     "new_fragment": "> **据第69回概括：**行者道：'兄弟，你若肯给我半盏龙尿，我便配成此药。'那白马只是不肯。行者怒道：'你这马，也有悭吝的！'……那白马方才撒了半盏龙尿。（据第69回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-130",
+   "kind": "blockquote",
+   "text": "那马长啸一声，忽生金鳞银鬣，依旧化为金龙。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 175,
+     "old_fragment": "> \"那马长啸一声，忽生金鳞银鬣，依旧化为金龙。\"——第一百回",
+     "new_fragment": "> **据第100回概括：**那马长啸一声，忽生金鳞银鬣，依旧化为金龙。（据第100回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-130",
+   "kind": "blockquote",
+   "text": "如来道：'今加升大职正果，为八部天龙马。'那马叩谢恩命，待立于旁。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 185,
+     "old_fragment": "> \"如来道：'今加升大职正果，为八部天龙马。'那马叩谢恩命，待立于旁。\"——第一百回",
+     "new_fragment": "> **据第100回概括：**如来道：'今加升大职正果，为八部天龙马。'那马叩谢恩命，待立于旁。（据第100回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-137",
+   "kind": "curly",
+   "text": "那山神土地，被他磨得一个也安身不得。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“那山神土地，被他磨得一个也安身不得。”",
+     "new_fragment": "那山神土地，被他磨得一个也安身不得。（情节概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-137",
+   "kind": "curly",
+   "text": "私雨只能灭凡火，三昧真火愈浇愈旺。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“私雨只能灭凡火，三昧真火愈浇愈旺。”",
+     "new_fragment": "私雨只能灭凡火，三昧真火愈浇愈旺。（据第39回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-164",
+   "kind": "blockquote",
+   "text": "性别麻烦不是一种偏离，而是暴露规范本身如何运作的契机。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 10,
+     "old_fragment": "> \"性别麻烦不是一种偏离，而是暴露规范本身如何运作的契机。\"",
+     "new_fragment": "> **据第55回概括：**性别麻烦不是一种偏离，而是暴露规范本身如何运作的契机。"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-164",
+   "kind": "blockquote",
+   "text": "我做夫人，你做先生，谐和情性，完匹配之义。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 24,
+     "old_fragment": "> \"我做夫人，你做先生，谐和情性，完匹配之义。\"",
+     "new_fragment": "> **情节概括：**我做夫人，你做先生，谐和情性，完匹配之义。"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-164",
+   "kind": "blockquote",
+   "text": "那星官...径到毒敌山琵琶洞外...只听得星官一叫，那妖精就现了本相...星官再叫一声，那妖精浑身酥软，死在坡前。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 64,
+     "old_fragment": "> 那星官...径到毒敌山琵琶洞外...只听得星官一叫，那妖精就现了本相...星官再叫一声，那妖精浑身酥软，死在坡前。",
+     "new_fragment": "> **据第55回概括：**那星官...径到毒敌山琵琶洞外...只听得星官一叫，那妖精就现了本相...星官再叫一声，那妖精浑身酥软，死在坡前。"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-177",
+   "kind": "blockquote",
+   "text": "那土地慌忙迎进，施礼道：'大圣，小神不知大圣临凡，有失远迎。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 10,
+     "old_fragment": "> \"那土地慌忙迎进，施礼道：'大圣，小神不知大圣临凡，有失远迎。'\"——第三十二回",
+     "new_fragment": "> **据第32回概括：**那土地慌忙迎进，施礼道：'大圣，小神不知大圣临凡，有失远迎。'（据第32回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-185",
+   "kind": "curly",
+   "text": "画了唐僧师徒的图形，写着‘大唐取经僧人唐三藏’，并画了三个徒弟一个马的样貌",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“画了唐僧师徒的图形，写着‘大唐取经僧人唐三藏’，并画了三个徒弟一个马的样貌”",
+     "new_fragment": "画了唐僧师徒的图形，写着‘大唐取经僧人唐三藏’，并画了三个徒弟一个马的样貌（情节概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "character-185",
+   "kind": "curly",
+   "text": "我只道要打要杀的都是难，不想到这老奶奶也遭我一棒。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“我只道要打要杀的都是难，不想到这老奶奶也遭我一棒。”",
+     "new_fragment": "我只道要打要杀的都是难，不想到这老奶奶也遭我一棒。（情节概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "deep-reading-008",
+   "kind": "curly",
+   "text": "与行者结为兄弟，情投意合，两下里称兄道弟",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“与行者结为兄弟，情投意合，两下里称兄道弟”",
+     "new_fragment": "与行者结为兄弟，情投意合，两下里称兄道弟（据第27回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "deep-reading-010",
+   "kind": "curly",
+   "text": "若救得公主，愿将江山与你平分",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“若救得公主，愿将江山与你平分”",
+     "new_fragment": "若救得公主，愿将江山与你平分（据第10回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "deep-reading-010",
+   "kind": "curly",
+   "text": "这妖怪好手段，怎么和我一般？",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“这妖怪好手段，怎么和我一般？”",
+     "new_fragment": "这妖怪好手段，怎么和我一般？（据第10回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "deep-reading-033",
+   "kind": "curly",
+   "text": "行者解其绳索，扶出洞来。师徒们谢了老君，整顿鞍马，西行而去。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“行者解其绳索，扶出洞来。师徒们谢了老君，整顿鞍马，西行而去。”",
+     "new_fragment": "行者解其绳索，扶出洞来。师徒们谢了老君，整顿鞍马，西行而去。（据第33回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "deep-reading-038",
+   "kind": "curly",
+   "text": "你好生看守师父，我去落伽山。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“你好生看守师父，我去落伽山。”",
+     "new_fragment": "你好生看守师父，我去落伽山。（据第40回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "deep-reading-039",
+   "kind": "curly",
+   "text": "师徒们离了号山，又值三春景候。",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“师徒们离了号山，又值三春景候。”",
+     "new_fragment": "师徒们离了号山，又值三春景候。（据第43回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "deep-reading-039",
+   "kind": "curly",
+   "text": "那老者头戴箬笠，身披蓑衣，手撑竹篙，划着一只小船，从下游摇橹而来。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“那老者头戴箬笠，身披蓑衣，手撑竹篙，划着一只小船，从下游摇橹而来。”",
+     "new_fragment": "那老者头戴箬笠，身披蓑衣，手撑竹篙，划着一只小船，从下游摇橹而来。（据第43回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "deep-reading-039",
+   "kind": "curly",
+   "text": "那船儿打个漩，如一叶浮萍，没入水中。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "“那船儿打个漩，如一叶浮萍，没入水中。”",
+     "new_fragment": "那船儿打个漩，如一叶浮萍，没入水中。（据第43回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "culture-004",
+   "kind": "blockquote",
+   "text": "加升大职正果，汝为旃檀功德佛。（唐僧）加升大职正果，汝为斗战胜佛。（孙悟空）加升汝职正果，做净坛使者。（猪八戒）加升大职正果，为金身罗汉。（沙僧）加升汝职正果，为八部天龙马。（白龙马）",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 52,
+     "old_fragment": "> 加升大职正果，汝为旃檀功德佛。（唐僧）\n> 加升大职正果，汝为斗战胜佛。（孙悟空）\n> 加升汝职正果，做净坛使者。（猪八戒）\n> 加升大职正果，为金身罗汉。（沙僧）\n> 加升汝职正果，为八部天龙马。（白龙马）",
+     "new_fragment": "> **据第89回概括：**加升大职正果，汝为旃檀功德佛。（唐僧）\n> 加升大职正果，汝为斗战胜佛。（孙悟空）\n> 加升汝职正果，做净坛使者。（猪八戒）\n> 加升大职正果，为金身罗汉。（沙僧）\n> 加升汝职正果，为八部天龙马。（白龙马）"
+    }
+   ]
+  },
+  {
+   "doc_id": "poetry-019",
+   "kind": "corner",
+   "text": "有没有一个只能用韵文写的场面",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_author_phrase",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "「有没有一个只能用韵文写的场面」",
+     "new_fragment": "有没有一个只能用韵文写的场面"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-001",
+   "kind": "blockquote",
+   "text": "那猴王自知先年来历，开口便道：'俺乃五百年前大闹天宫的齐天大圣是也！因大事不成，被佛祖压在五行山下；今幸观音菩萨劝化，皈依沙门，保那唐三藏西天取经。'那老者听见'大闹天宫'四字，唬得魂不附体，只管磕头。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 21,
+     "old_fragment": "> \"那猴王自知先年来历，开口便道：'俺乃五百年前大闹天宫的齐天大圣是也！因大事不成，被佛祖压在五行山下；今幸观音菩萨劝化，皈依沙门，保那唐三藏西天取经。'那老者听见'大闹天宫'四字，唬得魂不附体，只管磕头。\"\n>\n> —— 第十四回（心猿归正　六贼无踪）·孙悟空自述身世的夸耀性叙事",
+     "new_fragment": "> **据第14回概括：**那猴王自知先年来历，开口便道：'俺乃五百年前大闹天宫的齐天大圣是也！因大事不成，被佛祖压在五行山下；今幸观音菩萨劝化，皈依沙门，保那唐三藏西天取经。'那老者听见'大闹天宫'四字，唬得魂不附体，只管磕头。\n>\n> （据第14回概括）（心猿归正　六贼无踪）·孙悟空自述身世的夸耀性叙事"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-001",
+   "kind": "blockquote",
+   "text": "三藏闻说，倒也信他，遂又问：'悟空，你才说妖怪，怎么又不见？'行者道：'我若不打死他，他就要害你性命。我这是为你除害，你怎么反倒怨我？'三藏道：'你这猴子，十分凶恶！你说是妖精，我见他是个好人，怎么能害我？你这等无故伤生，去不得西天，做不得和尚！'……三藏自此就不念同根之义，写了贬书，教他回去。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 25,
+     "old_fragment": "> \"三藏闻说，倒也信他，遂又问：'悟空，你才说妖怪，怎么又不见？'行者道：'我若不打死他，他就要害你性命。我这是为你除害，你怎么反倒怨我？'三藏道：'你这猴子，十分凶恶！你说是妖精，我见他是个好人，怎么能害我？你这等无故伤生，去不得西天，做不得和尚！'……三藏自此就不念同根之义，写了贬书，教他回去。\"\n>\n> —— 第二十七回（尸魔三戏唐三藏　圣僧恨逐美猴王）·唐僧误判孙悟空的伦理不可靠",
+     "new_fragment": "> **据第27回概括：**三藏闻说，倒也信他，遂又问：'悟空，你才说妖怪，怎么又不见？'行者道：'我若不打死他，他就要害你性命。我这是为你除害，你怎么反倒怨我？'三藏道：'你这猴子，十分凶恶！你说是妖精，我见他是个好人，怎么能害我？你这等无故伤生，去不得西天，做不得和尚！'……三藏自此就不念同根之义，写了贬书，教他回去。\n>\n> （据第27回概括）（尸魔三戏唐三藏　圣僧恨逐美猴王）·唐僧误判孙悟空的伦理不可靠"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-001",
+   "kind": "blockquote",
+   "text": "罗刹女听见'孙悟空'三字，便似火上浇油，泼油撼燎，恨不能碎刷万段。见那猴王，掣开长剑，劈脸就砍。猴王笑道：'嫂嫂休得推辞，我老孙有话对你说。'罗刹女骂道：'你这泼猴！你欺负我母子，害得我子不能相见，今又来骗我扇子！'行者道：'嫂嫂错怪老孙。令郎红孩儿在火云洞作怪，要蒸我师父，我请观音菩萨收他，做了善财童子，这是好事，怎么说我欺负？'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 29,
+     "old_fragment": "> \"罗刹女听见'孙悟空'三字，便似火上浇油，泼油撼燎，恨不能碎刷万段。见那猴王，掣开长剑，劈脸就砍。猴王笑道：'嫂嫂休得推辞，我老孙有话对你说。'罗刹女骂道：'你这泼猴！你欺负我母子，害得我子不能相见，今又来骗我扇子！'行者道：'嫂嫂错怪老孙。令郎红孩儿在火云洞作怪，要蒸我师父，我请观音菩萨收他，做了善财童子，这是好事，怎么说我欺负？'\"\n>\n> —— 第五十九回（唐三藏路阻火焰山　孙行者一调芭蕉扇）·铁扇公主的受害者自述",
+     "new_fragment": "> **据第59回概括：**罗刹女听见'孙悟空'三字，便似火上浇油，泼油撼燎，恨不能碎刷万段。见那猴王，掣开长剑，劈脸就砍。猴王笑道：'嫂嫂休得推辞，我老孙有话对你说。'罗刹女骂道：'你这泼猴！你欺负我母子，害得我子不能相见，今又来骗我扇子！'行者道：'嫂嫂错怪老孙。令郎红孩儿在火云洞作怪，要蒸我师父，我请观音菩萨收他，做了善财童子，这是好事，怎么说我欺负？'\n>\n> （据第59回概括）（唐三藏路阻火焰山　孙行者一调芭蕉扇）·铁扇公主的受害者自述"
+    },
+    {
+     "form": "blockquote",
+     "start_line": 147,
+     "old_fragment": "> 罗刹女听见'孙悟空'三字，便似火上浇油，泼油撼燎，恨不能碎刷万段。见那猴王，掣开长剑，劈脸就砍。猴王笑道：'嫂嫂休得推辞，我老孙有话对你说。'罗刹女骂道：'你这泼猴！你欺负我母子，害得我子不能相见，今又来骗我扇子！'行者道：'嫂嫂错怪老孙。令郎红孩儿在火云洞作怪，要蒸我师父，我请观音菩萨收他，做了善财童子，这是好事，怎么说我欺负？'\n>\n> —— 第五十九回",
+     "new_fragment": "> **据第59回概括：**罗刹女听见'孙悟空'三字，便似火上浇油，泼油撼燎，恨不能碎刷万段。见那猴王，掣开长剑，劈脸就砍。猴王笑道：'嫂嫂休得推辞，我老孙有话对你说。'罗刹女骂道：'你这泼猴！你欺负我母子，害得我子不能相见，今又来骗我扇子！'行者道：'嫂嫂错怪老孙。令郎红孩儿在火云洞作怪，要蒸我师父，我请观音菩萨收他，做了善财童子，这是好事，怎么说我欺负？'\n>\n> （据第59回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-001",
+   "kind": "blockquote",
+   "text": "那牛魔王……变作八戒的嘴脸，诳行者道：'师兄，我奉师父之命，特来接你。'行者大喜，递扇与他。那牛王接扇，化作本相，笑骂道：'泼猢狲！你骗我妻，又骗我妾，今又骗我扇子！'行者大怒，赶上前要打，牛王挥扇一扇，将行者扇得无影无踪。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 33,
+     "old_fragment": "> \"那牛魔王……变作八戒的嘴脸，诳行者道：'师兄，我奉师父之命，特来接你。'行者大喜，递扇与他。那牛王接扇，化作本相，笑骂道：'泼猢狲！你骗我妻，又骗我妾，今又骗我扇子！'行者大怒，赶上前要打，牛王挥扇一扇，将行者扇得无影无踪。\"\n>\n> —— 第六十一回（猪八戒助力败魔王　孙行者三调芭蕉扇）·牛魔王盗用猪八戒身份的叙述欺骗",
+     "new_fragment": "> **据第61回概括：**那牛魔王……变作八戒的嘴脸，诳行者道：'师兄，我奉师父之命，特来接你。'行者大喜，递扇与他。那牛王接扇，化作本相，笑骂道：'泼猢狲！你骗我妻，又骗我妾，今又骗我扇子！'行者大怒，赶上前要打，牛王挥扇一扇，将行者扇得无影无踪。\n>\n> （据第61回概括）（猪八戒助力败魔王　孙行者三调芭蕉扇）·牛魔王盗用猪八戒身份的叙述欺骗"
+    },
+    {
+     "form": "blockquote",
+     "start_line": 161,
+     "old_fragment": "> 那牛魔王……变作八戒的嘴脸，诳行者道：'师兄，我奉师父之命，特来接你。'行者大喜，递扇与他。那牛王接扇，化作本相，笑骂道：'泼猢狲！你骗我妻，又骗我妾，今又骗我扇子！'行者大怒，赶上前要打，牛王挥扇一扇，将行者扇得无影无踪。\n>\n> —— 第六十一回",
+     "new_fragment": "> **据第61回概括：**那牛魔王……变作八戒的嘴脸，诳行者道：'师兄，我奉师父之命，特来接你。'行者大喜，递扇与他。那牛王接扇，化作本相，笑骂道：'泼猢狲！你骗我妻，又骗我妾，今又骗我扇子！'行者大怒，赶上前要打，牛王挥扇一扇，将行者扇得无影无踪。\n>\n> （据第61回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-001",
+   "kind": "blockquote",
+   "text": "俺乃五百年前大闹天宫的齐天大圣是也！因大事不成，被佛祖压在五行山下；今幸观音菩萨劝化，皈依沙门，保那唐三藏西天取经。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 119,
+     "old_fragment": "> \"俺乃五百年前大闹天宫的齐天大圣是也！因大事不成，被佛祖压在五行山下；今幸观音菩萨劝化，皈依沙门，保那唐三藏西天取经。\"\n>\n> —— 第十四回",
+     "new_fragment": "> **据第14回概括：**俺乃五百年前大闹天宫的齐天大圣是也！因大事不成，被佛祖压在五行山下；今幸观音菩萨劝化，皈依沙门，保那唐三藏西天取经。\n>\n> （据第14回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-001",
+   "kind": "blockquote",
+   "text": "三藏闻说，倒也信他，遂又问：'悟空，你才说妖怪，怎么又不见？'行者道：'我若不打死他，他就要害你性命。我这是为你除害，你怎么反倒怨我？'三藏道：'你这猴子，十分凶恶！你说是妖精，我见他是个好人，怎么能害我？你这等无故伤生，去不得西天，做不得和尚！'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 133,
+     "old_fragment": "> 三藏闻说，倒也信他，遂又问：'悟空，你才说妖怪，怎么又不见？'行者道：'我若不打死他，他就要害你性命。我这是为你除害，你怎么反倒怨我？'三藏道：'你这猴子，十分凶恶！你说是妖精，我见他是个好人，怎么能害我？你这等无故伤生，去不得西天，做不得和尚！'\n>\n> —— 第二十七回",
+     "new_fragment": "> **据第27回概括：**三藏闻说，倒也信他，遂又问：'悟空，你才说妖怪，怎么又不见？'行者道：'我若不打死他，他就要害你性命。我这是为你除害，你怎么反倒怨我？'三藏道：'你这猴子，十分凶恶！你说是妖精，我见他是个好人，怎么能害我？你这等无故伤生，去不得西天，做不得和尚！'\n>\n> （据第27回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-004",
+   "kind": "blockquote",
+   "text": "那长老唤仙童奉茶，那童儿捧着一个玛瑙盘子，有十数个果子，三藏辞不敢受。……八戒道：'我老猪自从跟了师父，这一向不曾吃得个饱。今日好造化，到了这里，且受用些儿。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 33,
+     "old_fragment": "> \"那长老唤仙童奉茶，那童儿捧着一个玛瑙盘子，有十数个果子，三藏辞不敢受。……八戒道：'我老猪自从跟了师父，这一向不曾吃得个饱。今日好造化，到了这里，且受用些儿。'\"\n>\n> —— 第二十四回（万寿山大仙留故友　五庄观行者窃人参）·化斋叙事与《大唐三藏取经诗话》化斋母题的互文",
+     "new_fragment": "> **据第24回概括：**那长老唤仙童奉茶，那童儿捧着一个玛瑙盘子，有十数个果子，三藏辞不敢受。……八戒道：'我老猪自从跟了师父，这一向不曾吃得个饱。今日好造化，到了这里，且受用些儿。'\n>\n> （据第24回概括）（万寿山大仙留故友　五庄观行者窃人参）·化斋叙事与《大唐三藏取经诗话》化斋母题的互文"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-004",
+   "kind": "blockquote",
+   "text": "那怪是个黑汉子，生得十分凶恶：磕额金睛幌亮，圆头黑脸如漆。身穿黑罗衫，腰束黑丝绦，脚踏黑云履，手执黑缨枪。……行者见说他是个黑熊精，心中暗笑道：'我老孙五百年前大闹天宫，普天神将都让我三分，今日这等一个黑熊精，竟敢和我斗口！'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 130,
+     "old_fragment": "> \"那怪是个黑汉子，生得十分凶恶：磕额金睛幌亮，圆头黑脸如漆。身穿黑罗衫，腰束黑丝绦，脚踏黑云履，手执黑缨枪。……行者见说他是个黑熊精，心中暗笑道：'我老孙五百年前大闹天宫，普天神将都让我三分，今日这等一个黑熊精，竟敢和我斗口！'\"\n>\n> —— 第十七回（孙行者大闹黑风山　观世音收伏熊罴怪）",
+     "new_fragment": "> **据第17回概括：**那怪是个黑汉子，生得十分凶恶：磕额金睛幌亮，圆头黑脸如漆。身穿黑罗衫，腰束黑丝绦，脚踏黑云履，手执黑缨枪。……行者见说他是个黑熊精，心中暗笑道：'我老孙五百年前大闹天宫，普天神将都让我三分，今日这等一个黑熊精，竟敢和我斗口！'\n>\n> （据第17回概括）（孙行者大闹黑风山　观世音收伏熊罴怪）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-004",
+   "kind": "blockquote",
+   "text": "那果子真像个不满三朝的小孩儿，四肢俱全，五官咸备，四肢俱在，长不满尺，皮下俱是肉，但觉香气馥郁，闻了一闻，却像是不曾吃过的物事，倒有些毛骨悚然之意。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 142,
+     "old_fragment": "> \"那果子真像个不满三朝的小孩儿，四肢俱全，五官咸备，四肢俱在，长不满尺，皮下俱是肉，但觉香气馥郁，闻了一闻，却像是不曾吃过的物事，倒有些毛骨悚然之意。\"\n>\n> —— 第二十四回（万寿山大仙留故友　五庄观行者窃人参）",
+     "new_fragment": "> **据第24回概括：**那果子真像个不满三朝的小孩儿，四肢俱全，五官咸备，四肢俱在，长不满尺，皮下俱是肉，但觉香气馥郁，闻了一闻，却像是不曾吃过的物事，倒有些毛骨悚然之意。\n>\n> （据第24回概括）（万寿山大仙留故友　五庄观行者窃人参）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-004",
+   "kind": "blockquote",
+   "text": "次早，太宗设朝，聚集文武，传旨要水陆大会。选高僧，建道场。……共举一僧，姓陈名玄奘，是海内名僧。……玄奘自带袈裟钵盂入宫，朝见太宗。太宗赐坐，问曰：'法师今去取经，几时可回？'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 156,
+     "old_fragment": "> \"次早，太宗设朝，聚集文武，传旨要水陆大会。选高僧，建道场。……共举一僧，姓陈名玄奘，是海内名僧。……玄奘自带袈裟钵盂入宫，朝见太宗。太宗赐坐，问曰：'法师今去取经，几时可回？'\"\n>\n> —— 第十二回（玄奘秉诚建大会　观音显象化金蝉）",
+     "new_fragment": "> **据第12回概括：**次早，太宗设朝，聚集文武，传旨要水陆大会。选高僧，建道场。……共举一僧，姓陈名玄奘，是海内名僧。……玄奘自带袈裟钵盂入宫，朝见太宗。太宗赐坐，问曰：'法师今去取经，几时可回？'\n>\n> （据第12回概括）（玄奘秉诚建大会　观音显象化金蝉）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-004",
+   "kind": "blockquote",
+   "text": "三藏闻言，长袂高揖，曰：'贫僧奉旨西去，路遇宝方，特来参拜。'四老俱答礼毕，那三藏与四老讲论禅理，吟诗联句，不觉天明。那木仙庵四老者：一曰劲节公、一曰孤直公、一曰凌空子、一曰拂云叟。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 168,
+     "old_fragment": "> \"三藏闻言，长袂高揖，曰：'贫僧奉旨西去，路遇宝方，特来参拜。'四老俱答礼毕，那三藏与四老讲论禅理，吟诗联句，不觉天明。那木仙庵四老者：一曰劲节公、一曰孤直公、一曰凌空子、一曰拂云叟。\"\n>\n> —— 第六十四回（荆棘岭悟能努力　木仙庵三藏谈诗）",
+     "new_fragment": "> **据第64回概括：**三藏闻言，长袂高揖，曰：'贫僧奉旨西去，路遇宝方，特来参拜。'四老俱答礼毕，那三藏与四老讲论禅理，吟诗联句，不觉天明。那木仙庵四老者：一曰劲节公、一曰孤直公、一曰凌空子、一曰拂云叟。\n>\n> （据第64回概括）（荆棘岭悟能努力　木仙庵三藏谈诗）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-004",
+   "kind": "blockquote",
+   "text": "却说三藏师徒，自送法王，到了长安，正值太宗驾幸望陵楼。三藏朝见，拜舞已毕，太宗道：'御弟，取经远劳。今已回朝，朕甚喜悦。'……三藏乃陈其中经过之事，自贞观十三年离长安，今已贞观二十七年矣。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 180,
+     "old_fragment": "> \"却说三藏师徒，自送法王，到了长安，正值太宗驾幸望陵楼。三藏朝见，拜舞已毕，太宗道：'御弟，取经远劳。今已回朝，朕甚喜悦。'……三藏乃陈其中经过之事，自贞观十三年离长安，今已贞观二十七年矣。\"\n>\n> —— 第一百回（径回东土　五圣成真）",
+     "new_fragment": "> **据第100回概括：**却说三藏师徒，自送法王，到了长安，正值太宗驾幸望陵楼。三藏朝见，拜舞已毕，太宗道：'御弟，取经远劳。今已回朝，朕甚喜悦。'……三藏乃陈其中经过之事，自贞观十三年离长安，今已贞观二十七年矣。\n>\n> （据第100回概括）（径回东土　五圣成真）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-004",
+   "kind": "blockquote",
+   "text": "那猴在山中，却会行走跳跃，食草木，饮涧泉，采山花，觅树果；与狼虫为伴，虎豹为群，獐鹿为友，猕猿为亲；夜宿石崖之下，朝游峰洞之中。……感盘古开辟，三皇治世，五帝定伦，世界之间，遂分为四大部洲：曰东胜神洲，曰西牛贺洲，曰南赡部洲，曰北俱芦洲。",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 194,
+     "old_fragment": "> \"那猴在山中，却会行走跳跃，食草木，饮涧泉，采山花，觅树果；与狼虫为伴，虎豹为群，獐鹿为友，猕猿为亲；夜宿石崖之下，朝游峰洞之中。……感盘古开辟，三皇治世，五帝定伦，世界之间，遂分为四大部洲：曰东胜神洲，曰西牛贺洲，曰南赡部洲，曰北俱芦洲。\"\n>\n> —— 第一回（灵根育孕源流出）",
+     "new_fragment": "> **原文（第1回，source-001#p007）：**感盘古开辟，三皇治世，五帝定伦，世界之间，遂分为四大部洲：曰东胜神洲，曰西牛贺洲，曰南赡部洲，曰北俱芦洲。"
+    }
+   ],
+   "anchor": "source-001#p007",
+   "chapter": 1,
+   "replacement": "感盘古开辟，三皇治世，五帝定伦，世界之间，遂分为四大部洲：曰东胜神洲，曰西牛贺洲，曰南赡部洲，曰北俱芦洲。",
+   "sentence_ratio": 0.629,
+   "clause_coverage": 0.458
+  },
+  {
+   "doc_id": "topic-004",
+   "kind": "blockquote",
+   "text": "行者道：'你念的是那卷经？'三藏道：'我念的是《摩诃般若波罗蜜多心经》。'行者道：'此经旧曾转来，旧来曾念，今何故念？'三藏道：'……适间乌巢禅师传授与我，云'此经乃修真之总径，作佛之会门'。我故常念。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 206,
+     "old_fragment": "> \"行者道：'你念的是那卷经？'三藏道：'我念的是《摩诃般若波罗蜜多心经》。'行者道：'此经旧曾转来，旧来曾念，今何故念？'三藏道：'……适间乌巢禅师传授与我，云'此经乃修真之总径，作佛之会门'。我故常念。'\"\n>\n> —— 第十四回（心猿归正　六贼无踪）",
+     "new_fragment": "> **据第14回概括：**行者道：'你念的是那卷经？'三藏道：'我念的是《摩诃般若波罗蜜多心经》。'行者道：'此经旧曾转来，旧来曾念，今何故念？'三藏道：'……适间乌巢禅师传授与我，云'此经乃修真之总径，作佛之会门'。我故常念。'\n>\n> （据第14回概括）（心猿归正　六贼无踪）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-004",
+   "kind": "blockquote",
+   "text": "那罗刹女……说道：'我本是兜率宫罗刹女。因丈夫牛魔王二百年来无信，今日送他一个蒲扇，权当夫妻之谊。'……行者笑道：'嫂嫂，这芭蕉扇是我令兄牛大哥之物，我借去用用，何如？'罗刹道：'你是什么人，敢来借扇？'行者道：'我是牛大哥的结义兄弟孙悟空。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 256,
+     "old_fragment": "> \"那罗刹女……说道：'我本是兜率宫罗刹女。因丈夫牛魔王二百年来无信，今日送他一个蒲扇，权当夫妻之谊。'……行者笑道：'嫂嫂，这芭蕉扇是我令兄牛大哥之物，我借去用用，何如？'罗刹道：'你是什么人，敢来借扇？'行者道：'我是牛大哥的结义兄弟孙悟空。'\"\n>\n> —— 第五十九回（唐三藏路阻火焰山　孙行者一调芭蕉扇）",
+     "new_fragment": "> **据第59回概括：**那罗刹女……说道：'我本是兜率宫罗刹女。因丈夫牛魔王二百年来无信，今日送他一个蒲扇，权当夫妻之谊。'……行者笑道：'嫂嫂，这芭蕉扇是我令兄牛大哥之物，我借去用用，何如？'罗刹道：'你是什么人，敢来借扇？'行者道：'我是牛大哥的结义兄弟孙悟空。'\n>\n> （据第59回概括）（唐三藏路阻火焰山　孙行者一调芭蕉扇）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-010",
+   "kind": "blockquote",
+   "text": "那行者一路上抖擞精神，奋武威，行勾有五六十里，忽见一座高山。行者道：'师父，那前面高山险峻，必有妖魔。'三藏闻言，大惊失色，浑身肉颤，战战兢兢的道：'悟空，我与你赶早赶早，怎么又见此高山险峻？必有妖魔！'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 21,
+     "old_fragment": "> \"那行者一路上抖擞精神，奋武威，行勾有五六十里，忽见一座高山。行者道：'师父，那前面高山险峻，必有妖魔。'三藏闻言，大惊失色，浑身肉颤，战战兢兢的道：'悟空，我与你赶早赶早，怎么又见此高山险峻？必有妖魔！'\"\n>\n> —— 第七十四回（长庚传报魔头狠　行者施为变化能）·反讽修辞·凡惧与神勇的语调错位",
+     "new_fragment": "> **据第74回概括：**那行者一路上抖擞精神，奋武威，行勾有五六十里，忽见一座高山。行者道：'师父，那前面高山险峻，必有妖魔。'三藏闻言，大惊失色，浑身肉颤，战战兢兢的道：'悟空，我与你赶早赶早，怎么又见此高山险峻？必有妖魔！'\n>\n> （据第74回概括）（长庚传报魔头狠　行者施为变化能）·反讽修辞·凡惧与神勇的语调错位"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-010",
+   "kind": "blockquote",
+   "text": "佛祖笑曰：'我是西方极乐世界释迦牟尼尊者，南无阿弥陀佛。今闻你猖狂村野，屡反天宫，实乃天数，非人力所能治也。'……如来佛祖按指一压，那大圣被压在五行山下，五指化作出金、木、水、火、土五座联山。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 25,
+     "old_fragment": "> \"佛祖笑曰：'我是西方极乐世界释迦牟尼尊者，南无阿弥陀佛。今闻你猖狂村野，屡反天宫，实乃天数，非人力所能治也。'……如来佛祖按指一压，那大圣被压在五行山下，五指化作出金、木、水、火、土五座联山。\"\n>\n> —— 第七回（八卦炉中逃大圣　五行山下定心猿）·佯谬修辞·佛祖\"轻轻压住\"与五行山的反差",
+     "new_fragment": "> **据第7回概括：**佛祖笑曰：'我是西方极乐世界释迦牟尼尊者，南无阿弥陀佛。今闻你猖狂村野，屡反天宫，实乃天数，非人力所能治也。'……如来佛祖按指一压，那大圣被压在五行山下，五指化作出金、木、水、火、土五座联山。\n>\n> （据第7回概括）（八卦炉中逃大圣　五行山下定心猿）·佯谬修辞·佛祖\"轻轻压住\"与五行山的反差"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-010",
+   "kind": "blockquote",
+   "text": "好妖精，停下阴风，在那山凹里，摇身一变，变做个月貌花容的女儿……行者睁睛看处，原来是个粉骷髅，将他一棒打死。",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 29,
+     "old_fragment": "> \"好妖精，停下阴风，在那山凹里，摇身一变，变做个月貌花容的女儿……行者睁睛看处，原来是个粉骷髅，将他一棒打死。\"\n>\n> —— 第二十七回（尸魔三戏唐三藏　圣僧恨逐美猴王）·隐喻修辞·粉骷髅作为表象与本相的隐喻分裂",
+     "new_fragment": "> **原文（第27回，source-027#p008）：**好妖精，停下阴风，在那山凹里，摇身一变，变做个月貌花容的女儿，说不尽那眉清目秀，齿白唇红，左手提着一个青砂罐儿，右手提着一个绿磁瓶儿，从西向东，径奔唐僧。"
+    }
+   ],
+   "anchor": "source-027#p008",
+   "chapter": 27,
+   "replacement": "好妖精，停下阴风，在那山凹里，摇身一变，变做个月貌花容的女儿，说不尽那眉清目秀，齿白唇红，左手提着一个青砂罐儿，右手提着一个绿磁瓶儿，从西向东，径奔唐僧。",
+   "sentence_ratio": 0.505,
+   "clause_coverage": 0.578
+  },
+  {
+   "doc_id": "topic-010",
+   "kind": "blockquote",
+   "text": "那八戒见他生得俊俏，呆子就动了凡心，忍不住胡言乱语……那呆子吓得战战兢兢，伏在地上，磕头如捣蒜，叫道：'师兄饶我！师兄饶我！'",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 33,
+     "old_fragment": "> \"那八戒见他生得俊俏，呆子就动了凡心，忍不住胡言乱语……那呆子吓得战战兢兢，伏在地上，磕头如捣蒜，叫道：'师兄饶我！师兄饶我！'\"\n>\n> —— 第十八回（观音院唐僧脱难　高老庄大圣除魔）·滑稽修辞·八戒求饶的身体喜剧",
+     "new_fragment": "> **据第18回概括：**那八戒见他生得俊俏，呆子就动了凡心，忍不住胡言乱语……那呆子吓得战战兢兢，伏在地上，磕头如捣蒜，叫道：'师兄饶我！师兄饶我！'\n>\n> （据第18回概括）（观音院唐僧脱难　高老庄大圣除魔）·滑稽修辞·八戒求饶的身体喜剧"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-010",
+   "kind": "blockquote",
+   "text": "玉帝垂赐恩慈曰：'朕即着你监押火部兵器，委四位神君，随汝点用。'……那玉帝传旨，即差天神天将，捉拿妖猴。……玉帝闻言大怒，即差四大天王，协同李天王并哪吒太子，点二十八宿、九曜星官、十二元辰、五方揭谛、四值功曹，使花刀花枪，花弓花弩，去拿妖猴。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 120,
+     "old_fragment": "> \"玉帝垂赐恩慈曰：'朕即着你监押火部兵器，委四位神君，随汝点用。'……那玉帝传旨，即差天神天将，捉拿妖猴。……玉帝闻言大怒，即差四大天王，协同李天王并哪吒太子，点二十八宿、九曜星官、十二元辰、五方揭谛、四值功曹，使花刀花枪，花弓花弩，去拿妖猴。\"\n>\n> —— 第五回至第六回（乱蟠桃大圣偷丹　反天宫诸神捉怪）",
+     "new_fragment": "> **据第5-6回概括：**玉帝垂赐恩慈曰：'朕即着你监押火部兵器，委四位神君，随汝点用。'……那玉帝传旨，即差天神天将，捉拿妖猴。……玉帝闻言大怒，即差四大天王，协同李天王并哪吒太子，点二十八宿、九曜星官、十二元辰、五方揭谛、四值功曹，使花刀花枪，花弓花弩，去拿妖猴。\n>\n> （据第5-6回概括）（乱蟠桃大圣偷丹　反天宫诸神捉怪）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-010",
+   "kind": "blockquote",
+   "text": "三藏道：'你既从此处经过，何不敬畏性命？你将此猴打死，岂不犯杀戒？'……三藏大怒，念紧箍咒，逐走悟空。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 132,
+     "old_fragment": "> \"三藏道：'你既从此处经过，何不敬畏性命？你将此猴打死，岂不犯杀戒？'……三藏大怒，念紧箍咒，逐走悟空。\"\n>\n> —— 第二十七回（尸魔三戏唐三藏　圣僧恨逐美猴王）",
+     "new_fragment": "> **据第27回概括：**三藏道：'你既从此处经过，何不敬畏性命？你将此猴打死，岂不犯杀戒？'……三藏大怒，念紧箍咒，逐走悟空。\n>\n> （据第27回概括）（尸魔三戏唐三藏　圣僧恨逐美猴王）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-010",
+   "kind": "blockquote",
+   "text": "那国王道：'国师，你也与他赌一赌。'虎力大仙道：'我与他赌祈雨。'……那行者暗笑：'这等泥塑木雕的道士，也敢与我赌祈雨？'……那虎力大仙上台，念动咒语，烧了符檄，击了令牌。那云端里，果有风云出现，半天下了一阵大雨。行者道：'这雨是他求来的，还是我求来的？'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 144,
+     "old_fragment": "> \"那国王道：'国师，你也与他赌一赌。'虎力大仙道：'我与他赌祈雨。'……那行者暗笑：'这等泥塑木雕的道士，也敢与我赌祈雨？'……那虎力大仙上台，念动咒语，烧了符檄，击了令牌。那云端里，果有风云出现，半天下了一阵大雨。行者道：'这雨是他求来的，还是我求来的？'\"\n>\n> —— 第四十五回至第四十六回（三清观大圣留名　车迟国猴王显法）",
+     "new_fragment": "> **据第45-46回概括：**那国王道：'国师，你也与他赌一赌。'虎力大仙道：'我与他赌祈雨。'……那行者暗笑：'这等泥塑木雕的道士，也敢与我赌祈雨？'……那虎力大仙上台，念动咒语，烧了符檄，击了令牌。那云端里，果有风云出现，半天下了一阵大雨。行者道：'这雨是他求来的，还是我求来的？'\n>\n> （据第45-46回概括）（三清观大圣留名　车迟国猴王显法）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-010",
+   "kind": "blockquote",
+   "text": "如来道：'我有《法》一藏，论《天》之根本；有《论》一藏，说《地》之根本；有《经》一藏，度鬼之根本。共计三十五部，一万五千一百四十四卷。乃是修真之经，正善之门。我今有三藏真经，可以劝化众生。'……那唐僧历尽千辛万苦，行了十万八千里，方到灵山，求取真经。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 164,
+     "old_fragment": "> \"如来道：'我有《法》一藏，论《天》之根本；有《论》一藏，说《地》之根本；有《经》一藏，度鬼之根本。共计三十五部，一万五千一百四十四卷。乃是修真之经，正善之门。我今有三藏真经，可以劝化众生。'……那唐僧历尽千辛万苦，行了十万八千里，方到灵山，求取真经。\"\n>\n> —— 第八回+第九十八回",
+     "new_fragment": "> **据第8回概括：**如来道：'我有《法》一藏，论《天》之根本；有《论》一藏，说《地》之根本；有《经》一藏，度鬼之根本。共计三十五部，一万五千一百四十四卷。乃是修真之经，正善之门。我今有三藏真经，可以劝化众生。'……那唐僧历尽千辛万苦，行了十万八千里，方到灵山，求取真经。\n>\n> （据第8回概括）+第九十八回"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-010",
+   "kind": "blockquote",
+   "text": "那虎力大仙、鹿力大仙、羊力大仙，三人齐齐跪下，磕头道：'贫道在此修道多年，今见国王，欲求国师之位。'……那三妖与行者赌祈雨、赌下油锅、赌剖腹剜心，皆败而死。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 176,
+     "old_fragment": "> \"那虎力大仙、鹿力大仙、羊力大仙，三人齐齐跪下，磕头道：'贫道在此修道多年，今见国王，欲求国师之位。'……那三妖与行者赌祈雨、赌下油锅、赌剖腹剜心，皆败而死。\"\n>\n> —— 第四十四回至第四十六回（法身元漏怎离母　婴儿戏化禅心乱）",
+     "new_fragment": "> **据第44-46回概括：**那虎力大仙、鹿力大仙、羊力大仙，三人齐齐跪下，磕头道：'贫道在此修道多年，今见国王，欲求国师之位。'……那三妖与行者赌祈雨、赌下油锅、赌剖腹剜心，皆败而死。\n>\n> （据第44-46回概括）（法身元漏怎离母　婴儿戏化禅心乱）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-010",
+   "kind": "blockquote",
+   "text": "佛祖笑道：'白本者，乃无字真经也。倒也是好的。'……阿傩、迦叶，传了无字真经。燃灯古佛在宝华龛上，暗暗的看，说道：'东土众生，愚迷不悟，只可传真经，不可传无字之本。'即命白雄尊者，作起神威，把无字经取了，换有字真经。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 186,
+     "old_fragment": "> \"佛祖笑道：'白本者，乃无字真经也。倒也是好的。'……阿傩、迦叶，传了无字真经。燃灯古佛在宝华龛上，暗暗的看，说道：'东土众生，愚迷不悟，只可传真经，不可传无字之本。'即命白雄尊者，作起神威，把无字经取了，换有字真经。\"\n>\n> —— 第九十八回（猿熟马驯方脱壳　功成行满见真如）",
+     "new_fragment": "> **据第98回概括：**佛祖笑道：'白本者，乃无字真经也。倒也是好的。'……阿傩、迦叶，传了无字真经。燃灯古佛在宝华龛上，暗暗的看，说道：'东土众生，愚迷不悟，只可传真经，不可传无字之本。'即命白雄尊者，作起神威，把无字经取了，换有字真经。\n>\n> （据第98回概括）（猿熟马驯方脱壳　功成行满见真如）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-010",
+   "kind": "blockquote",
+   "text": "（观音）递与唐僧一个金箍儿，……那行者浑身疼痛，口里哼哼的道：'师父，莫念了！我疼！我疼！'……三藏道：'你既不任性，我便不念。'行者头上的箍儿，自然而然的退了。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 208,
+     "old_fragment": "> \"（观音）递与唐僧一个金箍儿，……那行者浑身疼痛，口里哼哼的道：'师父，莫念了！我疼！我疼！'……三藏道：'你既不任性，我便不念。'行者头上的箍儿，自然而然的退了。\"\n>\n> —— 第十四回（心猿归正　六贼无踪）",
+     "new_fragment": "> **据第14回概括：**（观音）递与唐僧一个金箍儿，……那行者浑身疼痛，口里哼哼的道：'师父，莫念了！我疼！我疼！'……三藏道：'你既不任性，我便不念。'行者头上的箍儿，自然而然的退了。\n>\n> （据第14回概括）（心猿归正　六贼无踪）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-010",
+   "kind": "blockquote",
+   "text": "那行者将身一变，变做三头六臂，……把如意金箍棒，幌一幌，变作三条，……那行者又拔一把毫毛，嚼啐一口，叫'变！'那毫毛变做千百个小猴，乱扑乱打。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 252,
+     "old_fragment": "> \"那行者将身一变，变做三头六臂，……把如意金箍棒，幌一幌，变作三条，……那行者又拔一把毫毛，嚼啐一口，叫'变！'那毫毛变做千百个小猴，乱扑乱打。\"\n>\n> —— 第三回+第六回（四海千山皆拱伏　九幽十类尽除名）",
+     "new_fragment": "> **据第3回概括：**那行者将身一变，变做三头六臂，……把如意金箍棒，幌一幌，变作三条，……那行者又拔一把毫毛，嚼啐一口，叫'变！'那毫毛变做千百个小猴，乱扑乱打。\n>\n> （据第3回概括）+第六回（四海千山皆拱伏　九幽十类尽除名）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-010",
+   "kind": "blockquote",
+   "text": "那行者在山中观看，只见那山高万丈，更喜无人守把。行不上三五十里，只见那山凹里有一座大洞。……那妖精一封书到灵山，五百阿罗都来迎接；一封书到天宫，十一曜星官都来请他。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 264,
+     "old_fragment": "> \"那行者在山中观看，只见那山高万丈，更喜无人守把。行不上三五十里，只见那山凹里有一座大洞。……那妖精一封书到灵山，五百阿罗都来迎接；一封书到天宫，十一曜星官都来请他。\"\n>\n> —— 第七十四回至第七十七回（长庚传报魔头狠　行者施为变化能）",
+     "new_fragment": "> **据第74-77回概括：**那行者在山中观看，只见那山高万丈，更喜无人守把。行不上三五十里，只见那山凹里有一座大洞。……那妖精一封书到灵山，五百阿罗都来迎接；一封书到天宫，十一曜星官都来请他。\n>\n> （据第74-77回概括）（长庚传报魔头狠　行者施为变化能）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-010",
+   "kind": "blockquote",
+   "text": "那八戒听见，忙将人参果一口吞下，……那八戒吃了一口，道：'哥哥，这是什么果子？我怎么没尝出滋味？'行者道：'你这呆子，整个吞下，怎么尝得滋味？'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 274,
+     "old_fragment": "> \"那八戒听见，忙将人参果一口吞下，……那八戒吃了一口，道：'哥哥，这是什么果子？我怎么没尝出滋味？'行者道：'你这呆子，整个吞下，怎么尝得滋味？'\"\n>\n> —— 第二十四回至第二十五回（万寿山大仙留故友　五庄观行者窃人参）",
+     "new_fragment": "> **据第24-25回概括：**那八戒听见，忙将人参果一口吞下，……那八戒吃了一口，道：'哥哥，这是什么果子？我怎么没尝出滋味？'行者道：'你这呆子，整个吞下，怎么尝得滋味？'\n>\n> （据第24-25回概括）（万寿山大仙留故友　五庄观行者窃人参）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-010",
+   "kind": "blockquote",
+   "text": "佛祖道：'你那元婴，乃是一个石猴，名唤孙悟空。你须叫他做心猿。'……那龙马乃西海龙王之子，因犯天条，贬在此间，化作白马，与唐僧做个脚力。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 286,
+     "old_fragment": "> \"佛祖道：'你那元婴，乃是一个石猴，名唤孙悟空。你须叫他做心猿。'……那龙马乃西海龙王之子，因犯天条，贬在此间，化作白马，与唐僧做个脚力。\"\n>\n> —— 第七回+第八回+第十五回",
+     "new_fragment": "> **据第7回概括：**佛祖道：'你那元婴，乃是一个石猴，名唤孙悟空。你须叫他做心猿。'……那龙马乃西海龙王之子，因犯天条，贬在此间，化作白马，与唐僧做个脚力。\n>\n> （据第7回概括）+第八回+第十五回"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-010",
+   "kind": "blockquote",
+   "text": "那行者一棒打来，这行者一棒打去，两个棒交加，不分胜负。……那观音暗念紧箍咒，两个一齐叫苦。……那如来对众笑道：'汝等俱是一心，且看二心竞斗而来也。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 298,
+     "old_fragment": "> \"那行者一棒打来，这行者一棒打去，两个棒交加，不分胜负。……那观音暗念紧箍咒，两个一齐叫苦。……那如来对众笑道：'汝等俱是一心，且看二心竞斗而来也。'\"\n>\n> —— 第五十八回（二心搅乱大乾坤　一体难修真寂灭）",
+     "new_fragment": "> **据第58回概括：**那行者一棒打来，这行者一棒打去，两个棒交加，不分胜负。……那观音暗念紧箍咒，两个一齐叫苦。……那如来对众笑道：'汝等俱是一心，且看二心竞斗而来也。'\n>\n> （据第58回概括）（二心搅乱大乾坤　一体难修真寂灭）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-012",
+   "kind": "blockquote",
+   "text": "此时积雷山畔，有人言语。却说那牛魔王正在那里静修……那女子有一女怪，唤做玉面公主……这大圣泊然不见。却说那大众，正自惊疑，忽见那行者从空落下。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 23,
+     "old_fragment": "> \"此时积雷山畔，有人言语。却说那牛魔王正在那里静修……那女子有一女怪，唤做玉面公主……这大圣泊然不见。却说那大众，正自惊疑，忽见那行者从空落下。\"\n>\n> —— 第六十回（牛魔王罢战赴华筵　孙行者二调芭蕉扇）·叙事者\"却说\"的元叙事干预",
+     "new_fragment": "> **据第60回概括：**此时积雷山畔，有人言语。却说那牛魔王正在那里静修……那女子有一女怪，唤做玉面公主……这大圣泊然不见。却说那大众，正自惊疑，忽见那行者从空落下。\n>\n> （据第60回概括）（牛魔王罢战赴华筵　孙行者二调芭蕉扇）·叙事者\"却说\"的元叙事干预"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-012",
+   "kind": "blockquote",
+   "text": "那行者一条棒，不打上前，却把那铁棒丢下，叫六贼:'你等认得我老孙么？'那六贼道：'你是那厮？'行者道：'你等是那六个？'那六贼道：'我们乃是眼看得喜、耳听得怒、鼻嗅得爱、舌尝得思、意见得欲、身本得忧，名为六贼。'行者大怒道：'我老孙作千日强盗，今逢真六贼，岂可容他！'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 27,
+     "old_fragment": "> \"那行者一条棒，不打上前，却把那铁棒丢下，叫六贼:'你等认得我老孙么？'那六贼道：'你是那厮？'行者道：'你等是那六个？'那六贼道：'我们乃是眼看得喜、耳听得怒、鼻嗅得爱、舌尝得思、意见得欲、身本得忧，名为六贼。'行者大怒道：'我老孙作千日强盗，今逢真六贼，岂可容他！'\"\n>\n> —— 第十四回（心猿归正　六贼无踪）·命名的元叙事游戏",
+     "new_fragment": "> **据第14回概括：**那行者一条棒，不打上前，却把那铁棒丢下，叫六贼:'你等认得我老孙么？'那六贼道：'你是那厮？'行者道：'你等是那六个？'那六贼道：'我们乃是眼看得喜、耳听得怒、鼻嗅得爱、舌尝得思、意见得欲、身本得忧，名为六贼。'行者大怒道：'我老孙作千日强盗，今逢真六贼，岂可容他！'\n>\n> （据第14回概括）（心猿归正　六贼无踪）·命名的元叙事游戏"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-012",
+   "kind": "blockquote",
+   "text": "话表唐僧师徒四众，径回东土。先在通天河边……那白鼋知是取经人，又来驮他们过去……那唐僧脱了凡胎，那白鼋见唐僧脱了凡胎，便将唐僧师徒淬在水中……及至上岸，那唐僧已自忘了经……那经本有五千零四十八卷，乃一藏之数。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 31,
+     "old_fragment": "> \"话表唐僧师徒四众，径回东土。先在通天河边……那白鼋知是取经人，又来驮他们过去……那唐僧脱了凡胎，那白鼋见唐僧脱了凡胎，便将唐僧师徒淬在水中……及至上岸，那唐僧已自忘了经……那经本有五千零四十八卷，乃一藏之数。\"\n>\n> —— 第九十九回（九九数完魔划尽　三三行满道归根）·径回东土的元结局自反",
+     "new_fragment": "> **据第99回概括：**话表唐僧师徒四众，径回东土。先在通天河边……那白鼋知是取经人，又来驮他们过去……那唐僧脱了凡胎，那白鼋见唐僧脱了凡胎，便将唐僧师徒淬在水中……及至上岸，那唐僧已自忘了经……那经本有五千零四十八卷，乃一藏之数。\n>\n> （据第99回概括）（九九数完魔划尽　三三行满道归根）·径回东土的元结局自反"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-012",
+   "kind": "blockquote",
+   "text": "话表唐僧师徒四众，径回东土……那白鼋知是取经人，又来驮他们过去……及至上岸，那唐僧已自忘了经……那经本有五千零四十八卷，乃一藏之数。\"\"如来佛祖道：'圣僧，你前世是我二徒金蝉子，因为汝不听说法，轻慢大教，故贬汝灵魂转生东土。今喜皈依，秉我迦持，又乘吾教，取去真经，甚有功果。加升大职正果，汝为旃檀功德佛。'……孙悟空，汝因大闹天宫，吾以甚深法力压在五行山下。今喜归于佛门，保护圣僧，一路降妖除怪。加升大职正果，汝为斗战胜佛。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 165,
+     "old_fragment": "> \"话表唐僧师徒四众，径回东土……那白鼋知是取经人，又来驮他们过去……及至上岸，那唐僧已自忘了经……那经本有五千零四十八卷，乃一藏之数。\"\n> \"如来佛祖道：'圣僧，你前世是我二徒金蝉子，因为汝不听说法，轻慢大教，故贬汝灵魂转生东土。今喜皈依，秉我迦持，又乘吾教，取去真经，甚有功果。加升大职正果，汝为旃檀功德佛。'……孙悟空，汝因大闹天宫，吾以甚深法力压在五行山下。今喜归于佛门，保护圣僧，一路降妖除怪。加升大职正果，汝为斗战胜佛。'\"\n>\n> —— 第一百回（径回东土　五圣成真）·元结局的自反性封号",
+     "new_fragment": "> **据第100回概括：**话表唐僧师徒四众，径回东土……那白鼋知是取经人，又来驮他们过去……及至上岸，那唐僧已自忘了经……那经本有五千零四十八卷，乃一藏之数。\"\n> \"如来佛祖道：'圣僧，你前世是我二徒金蝉子，因为汝不听说法，轻慢大教，故贬汝灵魂转生东土。今喜皈依，秉我迦持，又乘吾教，取去真经，甚有功果。加升大职正果，汝为旃檀功德佛。'……孙悟空，汝因大闹天宫，吾以甚深法力压在五行山下。今喜归于佛门，保护圣僧，一路降妖除怪。加升大职正果，汝为斗战胜佛。'\n>\n> （据第100回概括）（径回东土　五圣成真）·元结局的自反性封号"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-022",
+   "kind": "blockquote",
+   "text": "彼时太宗自长安至法门寺送行，萧管喧阗，旌旗蔽日。太宗赐玄奘马匹银两与通关文牒，亲赐国号'三藏'，又赐紫金钵盂一个。太宗道：'日久年深，山遥路远，御弟可进此酒，宁恋本乡一捻土，莫爱他乡万两金。'三藏方悟捻土之意，复饮毕，辞谢出关而去。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 19,
+     "old_fragment": "> \"彼时太宗自长安至法门寺送行，萧管喧阗，旌旗蔽日。太宗赐玄奘马匹银两与通关文牒，亲赐国号'三藏'，又赐紫金钵盂一个。太宗道：'日久年深，山遥路远，御弟可进此酒，宁恋本乡一捻土，莫爱他乡万两金。'三藏方悟捻土之意，复饮毕，辞谢出关而去。\"\n>\n> —— 第十二回（玄奘秉诚建大会　观音显象化金蝉）·贞观十三年的历史锚点·小说将\"贞观元年\"偷渡改为\"贞观十三年奉诏\"",
+     "new_fragment": "> **原文（第12回，source-012#p027）：**太宗笑道：“御弟呵，这一去，到西天，几时可回？”三藏道：“只在三年，径回上国。”太宗道：“日久年深，山遥路远，御弟可进此酒：宁恋本乡一捻土，莫爱他乡万两金。”三藏方悟捻土之意，复谢恩饮尽，辞谢出关而去。"
+    }
+   ],
+   "anchor": "source-012#p027",
+   "chapter": 12,
+   "replacement": "太宗笑道：“御弟呵，这一去，到西天，几时可回？”三藏道：“只在三年，径回上国。”太宗道：“日久年深，山遥路远，御弟可进此酒：宁恋本乡一捻土，莫爱他乡万两金。”三藏方悟捻土之意，复谢恩饮尽，辞谢出关而去。",
+   "sentence_ratio": 0.583,
+   "clause_coverage": 0.453
+  },
+  {
+   "doc_id": "topic-022",
+   "kind": "blockquote",
+   "text": "那魏徵在棋枰之间，朦胧睡去，斩了泾河龙。龙径来太宗梦中讨命，太宗因此得病。魏徵又写书一封，令太宗寄与崔判官。及至地府，崔判官见信大惊，急取生死簿看时，见太宗注定贞观一十三年。判官吃了一惊，急取笔将'一'字上加两画，却变作'三十三年'。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 23,
+     "old_fragment": "> \"那魏徵在棋枰之间，朦胧睡去，斩了泾河龙。龙径来太宗梦中讨命，太宗因此得病。魏徵又写书一封，令太宗寄与崔判官。及至地府，崔判官见信大惊，急取生死簿看时，见太宗注定贞观一十三年。判官吃了一惊，急取笔将'一'字上加两画，却变作'三十三年'。\"\n>\n> —— 第十回至第十一回（老龙王拙计犯天条　魏丞相遗书托冥吏）·李世民游地府的历史政治隐喻·崔判官改生死簿的\"史官笔法\"",
+     "new_fragment": "> **据第10-11回概括：**那魏徵在棋枰之间，朦胧睡去，斩了泾河龙。龙径来太宗梦中讨命，太宗因此得病。魏徵又写书一封，令太宗寄与崔判官。及至地府，崔判官见信大惊，急取生死簿看时，见太宗注定贞观一十三年。判官吃了一惊，急取笔将'一'字上加两画，却变作'三十三年'。\n>\n> （据第10-11回概括）（老龙王拙计犯天条　魏丞相遗书托冥吏）·李世民游地府的历史政治隐喻·崔判官改生死簿的\"史官笔法\""
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-022",
+   "kind": "blockquote",
+   "text": "灵根育孕源流出，心性修持大道生。……自从盘古破鸿蒙，开辟从兹清浊辨。……欲知造化会元功，须看西游释厄传。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 27,
+     "old_fragment": "> \"灵根育孕源流出，心性修持大道生。……自从盘古破鸿蒙，开辟从兹清浊辨。……欲知造化会元功，须看西游释厄传。\"\n>\n> —— 第一回（灵根育孕源流出　心性修持大道生）·开篇即将佛教劫波与邵雍《皇极经世》元会运世相合·历史时间的神话化装置",
+     "new_fragment": "> **据第1回概括：**灵根育孕源流出，心性修持大道生。……自从盘古破鸿蒙，开辟从兹清浊辨。……欲知造化会元功，须看西游释厄传。\n>\n> （据第1回概括）（灵根育孕源流出　心性修持大道生）·开篇即将佛教劫波与邵雍《皇极经世》元会运世相合·历史时间的神话化装置"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-022",
+   "kind": "blockquote",
+   "text": "那猴王闻得人参果之名，访至五庄观，见二童子打下来两个果子，却如三朝未满的孩童，四肢俱全，五官咸备。行者道：'拿与老孙试试。'八戒闻得香气，整吞下肚。悟空往地下打下一枚，土地道：'这果子遇金而落，遇木而枯，遇水而化，遇火而焦，遇土而入。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 31,
+     "old_fragment": "> \"那猴王闻得人参果之名，访至五庄观，见二童子打下来两个果子，却如三朝未满的孩童，四肢俱全，五官咸备。行者道：'拿与老孙试试。'八戒闻得香气，整吞下肚。悟空往地下打下一枚，土地道：'这果子遇金而落，遇木而枯，遇水而化，遇火而焦，遇土而入。'\"\n>\n> —— 第二十四回至第二十五回（万寿山大仙留故友　镇元仙赶捉取经僧）·五行历史时间观的物质化叙事·五庄观与人参果的明代方术投射",
+     "new_fragment": "> **据第24-25回概括：**那猴王闻得人参果之名，访至五庄观，见二童子打下来两个果子，却如三朝未满的孩童，四肢俱全，五官咸备。行者道：'拿与老孙试试。'八戒闻得香气，整吞下肚。悟空往地下打下一枚，土地道：'这果子遇金而落，遇木而枯，遇水而化，遇火而焦，遇土而入。'\n>\n> （据第24-25回概括）（万寿山大仙留故友　镇元仙赶捉取经僧）·五行历史时间观的物质化叙事·五庄观与人参果的明代方术投射"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-024",
+   "kind": "blockquote",
+   "text": "我佛造经传极乐，观图劝化度苦人。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 20,
+     "old_fragment": "> 我佛造经传极乐，观图劝化度苦人。\n>\n> —— 第8回 line 840（佛祖讲法·宗教仪式起点·三藏真经作为神圣仪式对象·取经项目作为跨文化宗教实践·东土众生作为仪式参与者）",
+     "new_fragment": "> **据第8回概括：**我佛造经传极乐，观图劝化度苦人。\n>\n> （据第8回概括）（佛祖讲法·宗教仪式起点·三藏真经作为神圣仪式对象·取经项目作为跨文化宗教实践·东土众生作为仪式参与者）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-024",
+   "kind": "blockquote",
+   "text": "那女子在镇海寺中和尚们连宵妄想，思量那半夜里寻了几个轮转。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 24,
+     "old_fragment": "> 那女子在镇海寺中和尚们连宵妄想，思量那半夜里寻了几个轮转。\n>\n> —— 第81回 line 5952（镇海寺·文化相对主义起点·老鼠精诱惑作为文化冲突·寺院规训 vs 妖性欲望·米德文化相对主义视角）",
+     "new_fragment": "> **据第81回概括：**那女子在镇海寺中和尚们连宵妄想，思量那半夜里寻了几个轮转。\n>\n> （据第81回概括）（镇海寺·文化相对主义起点·老鼠精诱惑作为文化冲突·寺院规训 vs 妖性欲望·米德文化相对主义视角）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-024",
+   "kind": "blockquote",
+   "text": "五圣高升真极乐，专心合掌敬三宝。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 28,
+     "old_fragment": "> 五圣高升真极乐，专心合掌敬三宝。\n>\n> —— 第100回 line 7085（五圣成真·经济交换完成·功德作为库拉式交换媒介·取经项目作为跨文化交换协议·五圣成真作为仪式完成）",
+     "new_fragment": "> **据第100回概括：**五圣高升真极乐，专心合掌敬三宝。\n>\n> （据第100回概括）（五圣成真·经济交换完成·功德作为库拉式交换媒介·取经项目作为跨文化交换协议·五圣成真作为仪式完成）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-025",
+   "kind": "blockquote",
+   "text": "我佛造经传极乐，观图劝化度苦人。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 20,
+     "old_fragment": "> 我佛造经传极乐，观图劝化度苦人。\n>\n> —— 第8回 line 840（佛祖讲法·传播渠道起点·三藏真经作为神圣讯息·取经项目作为跨国传播协议·东土众生作为终极受众）",
+     "new_fragment": "> **据第8回概括：**我佛造经传极乐，观图劝化度苦人。\n>\n> （据第8回概括）（佛祖讲法·传播渠道起点·三藏真经作为神圣讯息·取经项目作为跨国传播协议·东土众生作为终极受众）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-025",
+   "kind": "blockquote",
+   "text": "那长老在地下哼声叫道：徒弟，救我。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 24,
+     "old_fragment": "> 那长老在地下哼声叫道：徒弟，救我。\n>\n> —— 第58回 line 4950（真假美猴王·传播效果起点·唐僧求救讯息的传播失败·六耳猕猴作为讯息干扰源·真假美猴王作为传播学真伪辨识难题）",
+     "new_fragment": "> **据第58回概括：**那长老在地下哼声叫道：徒弟，救我。\n>\n> （据第58回概括）（真假美猴王·传播效果起点·唐僧求救讯息的传播失败·六耳猕猴作为讯息干扰源·真假美猴王作为传播学真伪辨识难题）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-025",
+   "kind": "blockquote",
+   "text": "五圣高升真极乐，专心合掌敬三宝。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 28,
+     "old_fragment": "> 五圣高升真极乐，专心合掌敬三宝。\n>\n> —— 第100回 line 7085（五圣成真·传播效果完成·取经讯息成功抵达灵山受众·五圣成真作为传播效果的终极证明·东土佛法传播作为后续议程设置）",
+     "new_fragment": "> **据第100回概括：**五圣高升真极乐，专心合掌敬三宝。\n>\n> （据第100回概括）（五圣成真·传播效果完成·取经讯息成功抵达灵山受众·五圣成真作为传播效果的终极证明·东土佛法传播作为后续议程设置）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-027",
+   "kind": "blockquote",
+   "text": "那长老在地下哼声叫道：徒弟，救我。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 28,
+     "old_fragment": "> 那长老在地下哼声叫道：徒弟，救我。\n>\n> —— 第58回 line 4950（真假美猴王·叙事史起点·六耳猕猴作为\"叙事史\"的张力·历史现场感的极限）",
+     "new_fragment": "> **据第58回概括：**那长老在地下哼声叫道：徒弟，救我。\n>\n> （据第58回概括）（真假美猴王·叙事史起点·六耳猕猴作为\"叙事史\"的张力·历史现场感的极限）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-027",
+   "kind": "blockquote",
+   "text": "五圣高升真极乐，专心合掌敬三宝。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 32,
+     "old_fragment": "> 五圣高升真极乐，专心合掌敬三宝。\n>\n> —— 第100回 line 7085（五圣成真·历史记忆起点·取经项目作为\"历史记忆\"的具身化·神话化的历史收束）",
+     "new_fragment": "> **据第100回概括：**五圣高升真极乐，专心合掌敬三宝。\n>\n> （据第100回概括）（五圣成真·历史记忆起点·取经项目作为\"历史记忆\"的具身化·神话化的历史收束）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-035",
+   "kind": "blockquote",
+   "text": "那长老在地下哼声叫道：徒弟，救我。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 29,
+     "old_fragment": "> 那长老在地下哼声叫道：徒弟，救我。\n>\n> —— 第58回 line 4950（真假美猴王·空间正义起点·六耳猕猴作为悟空的\"空间镜像\"·地方感的极限张力）",
+     "new_fragment": "> **据第58回概括：**那长老在地下哼声叫道：徒弟，救我。\n>\n> （据第58回概括）（真假美猴王·空间正义起点·六耳猕猴作为悟空的\"空间镜像\"·地方感的极限张力）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-035",
+   "kind": "blockquote",
+   "text": "五圣高升真极乐，专心合掌敬三宝。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 33,
+     "old_fragment": "> 五圣高升真极乐，专心合掌敬三宝。\n>\n> —— 第100回 line 7085（五圣成真·全球地方感起点·取经项目作为\"全球地方感\"的具身化·从大唐到灵山的地理跨越收束）",
+     "new_fragment": "> **据第100回概括：**五圣高升真极乐，专心合掌敬三宝。\n>\n> （据第100回概括）（五圣成真·全球地方感起点·取经项目作为\"全球地方感\"的具身化·从大唐到灵山的地理跨越收束）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-037",
+   "kind": "corner",
+   "text": "圣僧汝前世真乃金蝉子，今取经功成，加升大职正果，汝为旃檀功德佛。",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "「圣僧汝前世真乃金蝉子，今取经功成，加升大职正果，汝为旃檀功德佛。」",
+     "new_fragment": "**原文（第100回，source-100#p022）：**今喜皈依，秉我迦持，又乘吾教，取去真经，甚有功果，加升大职正果，汝为旃檀功德佛。"
+    }
+   ],
+   "anchor": "source-100#p022",
+   "chapter": 100,
+   "replacement": "今喜皈依，秉我迦持，又乘吾教，取去真经，甚有功果，加升大职正果，汝为旃檀功德佛。",
+   "sentence_ratio": 0.525,
+   "clause_coverage": 0.565
+  },
+  {
+   "doc_id": "topic-038",
+   "kind": "blockquote",
+   "text": "我佛造经传极乐，观图劝化度苦人。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 29,
+     "old_fragment": "> 我佛造经传极乐，观图劝化度苦人。\n>\n> —— 第8回 line 981（佛祖讲法·经卷媒介起源·三藏真经作为神圣媒介出世）",
+     "new_fragment": "> **据第8回概括：**我佛造经传极乐，观图劝化度苦人。\n>\n> （据第8回概括）（佛祖讲法·经卷媒介起源·三藏真经作为神圣媒介出世）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-038",
+   "kind": "blockquote",
+   "text": "这猴王扯起诏书字句，分饰怪胎，打绝天宫。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 33,
+     "old_fragment": "> 这猴王扯起诏书字句，分饰怪胎，打绝天宫。\n>\n> —— 第7回（悟空反诏书·诏书媒介的反向使用）",
+     "new_fragment": "> **据第7回概括：**这猴王扯起诏书字句，分饰怪胎，打绝天宫。\n>\n> （据第7回概括）（悟空反诏书·诏书媒介的反向使用）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-039",
+   "kind": "blockquote",
+   "text": "你这泼猴，再三不听我说，故此我把你逐回去了。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 24,
+     "old_fragment": "> 你这泼猴，再三不听我说，故此我把你逐回去了。\n>\n> —— 第14回 line 1393（紧箍儿·编码具身化·紧箍咒作为密码协议·悟空作为解码主体）",
+     "new_fragment": "> **据第14回概括：**你这泼猴，再三不听我说，故此我把你逐回去了。\n>\n> （据第14回概括）（紧箍儿·编码具身化·紧箍咒作为密码协议·悟空作为解码主体）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-039",
+   "kind": "blockquote",
+   "text": "那行者急忙驾筋斗，跳起去，他也淆了个隐身法，径赶回洞。看见那女妖邪低着头，褪了罗裳，解了宝包皮，褪了亵衣，露出了雪白身子。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 28,
+     "old_fragment": "> 那行者急忙驾筋斗，跳起去，他也淆了个隐身法，径赶回洞。看见那女妖邪低着头，褪了罗裳，解了宝包皮，褪了亵衣，露出了雪白身子。\n>\n> —— 第27回 line 2890（三打白骨精·解码与伪装·白骨精的拟像伪装·悟空的解码识别）",
+     "new_fragment": "> **据第27回概括：**那行者急忙驾筋斗，跳起去，他也淆了个隐身法，径赶回洞。看见那女妖邪低着头，褪了罗裳，解了宝包皮，褪了亵衣，露出了雪白身子。\n>\n> （据第27回概括）（三打白骨精·解码与伪装·白骨精的拟像伪装·悟空的解码识别）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-039",
+   "kind": "blockquote",
+   "text": "那长老在地下哼声叫道：徒弟，救我。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 32,
+     "old_fragment": "> 那长老在地下哼声叫道：徒弟，救我。\n>\n> —— 第58回 line 4950（真假美猴王·同构密码·六耳猕猴作为不可区分的密文·如来的元层解码）",
+     "new_fragment": "> **据第58回概括：**那长老在地下哼声叫道：徒弟，救我。\n>\n> （据第58回概括）（真假美猴王·同构密码·六耳猕猴作为不可区分的密文·如来的元层解码）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-039",
+   "kind": "blockquote",
+   "text": "五圣高升真极乐，专心合掌敬三宝。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 40,
+     "old_fragment": "> 五圣高升真极乐，专心合掌敬三宝。\n>\n> —— 第100回 line 7085（五圣成真·密码完成·真经作为终极密文·成佛作为解码达成）",
+     "new_fragment": "> **据第100回概括：**五圣高升真极乐，专心合掌敬三宝。\n>\n> （据第100回概括）（五圣成真·密码完成·真经作为终极密文·成佛作为解码达成）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-040",
+   "kind": "blockquote",
+   "text": "三藏见行者戴上箍儿，便念了一遍咒语。行者疼得打滚，只教：'莫念！莫念！'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 15,
+     "old_fragment": "> \"三藏见行者戴上箍儿，便念了一遍咒语。行者疼得打滚，只教：'莫念！莫念！'\"——第十四回（心猿归正六贼无踪·紧箍咒·权力情感结构的具身化）",
+     "new_fragment": "> **据第14回概括：**三藏见行者戴上箍儿，便念了一遍咒语。行者疼得打滚，只教：'莫念！莫念！'（据第14回概括）（心猿归正六贼无踪·紧箍咒·权力情感结构的具身化）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-041",
+   "kind": "blockquote",
+   "text": "那行者急忙驾筋斗，跳起去，他也淆了个隐身法，径赶回洞。看见那女妖邪低着头，褪了罗裳，解了宝包皮，褪了亵衣，露出了雪白身子。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 24,
+     "old_fragment": "> 那行者急忙驾筋斗，跳起去，他也淆了个隐身法，径赶回洞。看见那女妖邪低着头，褪了罗裳，解了宝包皮，褪了亵衣，露出了雪白身子。\n>\n> —— 第27回 line 2890（三打白骨精·伦理拓扑具象化·白骨精面容的虚假性·悟空识别真伪的拓扑直觉）",
+     "new_fragment": "> **据第27回概括：**那行者急忙驾筋斗，跳起去，他也淆了个隐身法，径赶回洞。看见那女妖邪低着头，褪了罗裳，解了宝包皮，褪了亵衣，露出了雪白身子。\n>\n> （据第27回概括）（三打白骨精·伦理拓扑具象化·白骨精面容的虚假性·悟空识别真伪的拓扑直觉）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-041",
+   "kind": "blockquote",
+   "text": "那长老在地下哼声叫道：徒弟，救我。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 28,
+     "old_fragment": "> 那长老在地下哼声叫道：徒弟，救我。\n>\n> —— 第58回 line 4950（真假美猴王·身份拓扑高潮·六耳猕猴作为悟空的拓扑镜像·同伦等价的极限）",
+     "new_fragment": "> **据第58回概括：**那长老在地下哼声叫道：徒弟，救我。\n>\n> （据第58回概括）（真假美猴王·身份拓扑高潮·六耳猕猴作为悟空的拓扑镜像·同伦等价的极限）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-041",
+   "kind": "blockquote",
+   "text": "五圣高升真极乐，专心合掌敬三宝。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 36,
+     "old_fragment": "> 五圣高升真极乐，专心合掌敬三宝。\n>\n> —— 第100回 line 7085（五圣成真·拓扑收敛·身份拓扑稳定·取经团队作为同伦等价稳态）",
+     "new_fragment": "> **据第100回概括：**五圣高升真极乐，专心合掌敬三宝。\n>\n> （据第100回概括）（五圣成真·拓扑收敛·身份拓扑稳定·取经团队作为同伦等价稳态）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-042",
+   "kind": "blockquote",
+   "text": "那长老在地下哼声叫道：徒弟，救我。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 29,
+     "old_fragment": "> 那长老在地下哼声叫道：徒弟，救我。\n>\n> —— 第58回 line 4950（真假美猴王·契约起点·六耳猕猴作为\"合法性危机\"·取经团队的契约张力）",
+     "new_fragment": "> **据第58回概括：**那长老在地下哼声叫道：徒弟，救我。\n>\n> （据第58回概括）（真假美猴王·契约起点·六耳猕猴作为\"合法性危机\"·取经团队的契约张力）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-042",
+   "kind": "blockquote",
+   "text": "五圣高升真极乐，专心合掌敬三宝。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 33,
+     "old_fragment": "> 五圣高升真极乐，专心合掌敬三宝。\n>\n> —— 第100回 line 7085（五圣成真·民主起点·五圣成真作为\"民主\"的具身化·取经项目的政治收束）",
+     "new_fragment": "> **据第100回概括：**五圣高升真极乐，专心合掌敬三宝。\n>\n> （据第100回概括）（五圣成真·民主起点·五圣成真作为\"民主\"的具身化·取经项目的政治收束）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-045",
+   "kind": "blockquote",
+   "text": "你这泼猴，再三不听我说，故此我把你逐回去了。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 24,
+     "old_fragment": "> 你这泼猴，再三不听我说，故此我把你逐回去了。\n>\n> —— 第14回 line 1393（紧箍儿·气候规训·紧箍儿作为气候控制技术·取经团队作为移动气候单元）",
+     "new_fragment": "> **据第14回概括：**你这泼猴，再三不听我说，故此我把你逐回去了。\n>\n> （据第14回概括）（紧箍儿·气候规训·紧箍儿作为气候控制技术·取经团队作为移动气候单元）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-045",
+   "kind": "blockquote",
+   "text": "三藏见说得是，就叫行者拿一碗水来。那行者捧着水，递与三藏。三藏念动避水咒，把水一口噀在地下。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 28,
+     "old_fragment": "> 三藏见说得是，就叫行者拿一碗水来。那行者捧着水，递与三藏。三藏念动避水咒，把水一口噀在地下。\n>\n> —— 第33回 line 3450（莲花洞·气候操控·避水咒作为气候技术·取经团队作为气候操控者）",
+     "new_fragment": "> **据第33回概括：**三藏见说得是，就叫行者拿一碗水来。那行者捧着水，递与三藏。三藏念动避水咒，把水一口噀在地下。\n>\n> （据第33回概括）（莲花洞·气候操控·避水咒作为气候技术·取经团队作为气候操控者）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-045",
+   "kind": "blockquote",
+   "text": "那长老在地下哼声叫道：徒弟，救我。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 32,
+     "old_fragment": "> 那长老在地下哼声叫道：徒弟，救我。\n>\n> —— 第59回 line 4980（火焰山·气候高潮·火焰山作为极端气候事件·芭蕉扇作为气候调节装置）",
+     "new_fragment": "> **据第59回概括：**那长老在地下哼声叫道：徒弟，救我。\n>\n> （据第59回概括）（火焰山·气候高潮·火焰山作为极端气候事件·芭蕉扇作为气候调节装置）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-045",
+   "kind": "blockquote",
+   "text": "五圣高升真极乐，专心合掌敬三宝。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 40,
+     "old_fragment": "> 五圣高升真极乐，专心合掌敬三宝。\n>\n> —— 第100回 line 7085（五圣成真·气候稳态·成佛作为气候平衡·灵山作为终极气候系统）",
+     "new_fragment": "> **据第100回概括：**五圣高升真极乐，专心合掌敬三宝。\n>\n> （据第100回概括）（五圣成真·气候稳态·成佛作为气候平衡·灵山作为终极气候系统）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-046",
+   "kind": "blockquote",
+   "text": "我佛造经传极乐，观图劝化度苦人。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 20,
+     "old_fragment": "> 我佛造经传极乐，观图劝化度苦人。\n>\n> —— 第8回 line 840（佛祖讲法·伴侣生态起点·三藏真经作为跨物种伴侣契约·取经项目作为共同进化协议）",
+     "new_fragment": "> **据第8回概括：**我佛造经传极乐，观图劝化度苦人。\n>\n> （据第8回概括）（佛祖讲法·伴侣生态起点·三藏真经作为跨物种伴侣契约·取经项目作为共同进化协议）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-046",
+   "kind": "blockquote",
+   "text": "五圣高升真极乐，专心合掌敬三宝。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 28,
+     "old_fragment": "> 五圣高升真极乐，专心合掌敬三宝。\n>\n> —— 第100回 line 7085（五圣成真·熵增生态完成·负熵达成·取经团队作为生态系统稳态）",
+     "new_fragment": "> **据第100回概括：**五圣高升真极乐，专心合掌敬三宝。\n>\n> （据第100回概括）（五圣成真·熵增生态完成·负熵达成·取经团队作为生态系统稳态）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-047",
+   "kind": "blockquote",
+   "text": "那长老在地下哼声叫道：徒弟，救我。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 24,
+     "old_fragment": "> 那长老在地下哼声叫道：徒弟，救我。\n>\n> —— 第58回 line 4950（真假美猴王·文化悲剧起点·六耳猕猴作为\"惯习\"的张力·身份认同的社会建构）",
+     "new_fragment": "> **据第58回概括：**那长老在地下哼声叫道：徒弟，救我。\n>\n> （据第58回概括）（真假美猴王·文化悲剧起点·六耳猕猴作为\"惯习\"的张力·身份认同的社会建构）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-047",
+   "kind": "blockquote",
+   "text": "五圣高升真极乐，专心合掌敬三宝。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 28,
+     "old_fragment": "> 五圣高升真极乐，专心合掌敬三宝。\n>\n> —— 第100回 line 7085（五圣成真·惯习起点·五圣成真作为\"文化再生产\"的具身化·取经项目的社会学收束）",
+     "new_fragment": "> **据第100回概括：**五圣高升真极乐，专心合掌敬三宝。\n>\n> （据第100回概括）（五圣成真·惯习起点·五圣成真作为\"文化再生产\"的具身化·取经项目的社会学收束）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-048",
+   "kind": "corner",
+   "text": "圣僧汝前世真乃金蝉子，今取经功成，加升大职正果，汝为旃檀功德佛。",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "inline",
+     "old_fragment": "「圣僧汝前世真乃金蝉子，今取经功成，加升大职正果，汝为旃檀功德佛。」",
+     "new_fragment": "**原文（第100回，source-100#p022）：**今喜皈依，秉我迦持，又乘吾教，取去真经，甚有功果，加升大职正果，汝为旃檀功德佛。"
+    }
+   ],
+   "anchor": "source-100#p022",
+   "chapter": 100,
+   "replacement": "今喜皈依，秉我迦持，又乘吾教，取去真经，甚有功果，加升大职正果，汝为旃檀功德佛。",
+   "sentence_ratio": 0.525,
+   "clause_coverage": 0.565
+  },
+  {
+   "doc_id": "topic-050",
+   "kind": "blockquote",
+   "text": "那长老在地下哼声叫道：徒弟，救我。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 29,
+     "old_fragment": "> 那长老在地下哼声叫道：徒弟，救我。\n>\n> —— 第58回 line 4950（真假美猴王·诠释起点·六耳猕猴作为悟空的符号镜像·诠释项的极限张力·读者解码的不确定性高峰）",
+     "new_fragment": "> **据第58回概括：**那长老在地下哼声叫道：徒弟，救我。\n>\n> （据第58回概括）（真假美猴王·诠释起点·六耳猕猴作为悟空的符号镜像·诠释项的极限张力·读者解码的不确定性高峰）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-050",
+   "kind": "blockquote",
+   "text": "五圣高升真极乐，专心合掌敬三宝。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 33,
+     "old_fragment": "> 五圣高升真极乐，专心合掌敬三宝。\n>\n> —— 第100回 line 7085（五圣成真·解码起点·取经项目作为完整符号系统收束·五圣成真作为终极所指的具身化）",
+     "new_fragment": "> **据第100回概括：**五圣高升真极乐，专心合掌敬三宝。\n>\n> （据第100回概括）（五圣成真·解码起点·取经项目作为完整符号系统收束·五圣成真作为终极所指的具身化）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-051",
+   "kind": "blockquote",
+   "text": "那观音菩萨奉如来佛旨，往东土寻取经人。于半云端中，见一尊神将，乃天蓬元帅，因罪贬下凡间，投胎错路，今在福陵山云栈洞为妖，名唤猪悟能。……菩萨道：'我奉佛旨，上东土寻取经人。你肯跟那取经人做个徒弟，往西天拜佛求经么？'那怪道：'我愿随去。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 19,
+     "old_fragment": "> \"那观音菩萨奉如来佛旨，往东土寻取经人。于半云端中，见一尊神将，乃天蓬元帅，因罪贬下凡间，投胎错路，今在福陵山云栈洞为妖，名唤猪悟能。……菩萨道：'我奉佛旨，上东土寻取经人。你肯跟那取经人做个徒弟，往西天拜佛求经么？'那怪道：'我愿随去。'\"\n>\n> —— 第八回（我佛造经传极乐　观音奉旨上长安）·观音招募网络节点的扩张逻辑",
+     "new_fragment": "> **据第8回概括：**那观音菩萨奉如来佛旨，往东土寻取经人。于半云端中，见一尊神将，乃天蓬元帅，因罪贬下凡间，投胎错路，今在福陵山云栈洞为妖，名唤猪悟能。……菩萨道：'我奉佛旨，上东土寻取经人。你肯跟那取经人做个徒弟，往西天拜佛求经么？'那怪道：'我愿随去。'\n>\n> （据第8回概括）（我佛造经传极乐　观音奉旨上长安）·观音招募网络节点的扩张逻辑"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-051",
+   "kind": "blockquote",
+   "text": "那行者见说起菩萨，急纵云赴海。菩萨道：'悟空，我这净瓶里的甘露水，与你那棒上一点，相仿佛。……你若保那唐朝和尚下西天，可捉此怪，与那太子报仇。'行者道：'谨领法旨。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 23,
+     "old_fragment": "> \"那行者见说起菩萨，急纵云赴海。菩萨道：'悟空，我这净瓶里的甘露水，与你那棒上一点，相仿佛。……你若保那唐朝和尚下西天，可捉此怪，与那太子报仇。'行者道：'谨领法旨。'\"\n>\n> —— 第四十二回（大圣殷勤拜南海　观音慈善缚红孩）·跨网络节点协同（悟空-观音-善财童子）的生成认知",
+     "new_fragment": "> **据第42回概括：**那行者见说起菩萨，急纵云赴海。菩萨道：'悟空，我这净瓶里的甘露水，与你那棒上一点，相仿佛。……你若保那唐朝和尚下西天，可捉此怪，与那太子报仇。'行者道：'谨领法旨。'\n>\n> （据第42回概括）（大圣殷勤拜南海　观音慈善缚红孩）·跨网络节点协同（悟空-观音-善财童子）的生成认知"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-051",
+   "kind": "blockquote",
+   "text": "那猴王得了性命，跳出世网，顿然摆脱羁缠，直至灵台方寸山。……菩提祖师道：'你这猢狲，又不弄嘴。你今日到此，有何心愿？'悟空道：'弟子愿求长生之道。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 27,
+     "old_fragment": "> \"那猴王得了性命，跳出世网，顿然摆脱羁缠，直至灵台方寸山。……菩提祖师道：'你这猢狲，又不弄嘴。你今日到此，有何心愿？'悟空道：'弟子愿求长生之道。'\"\n>\n> —— 第一回（灵根育孕源流出　心性修持大道生）·悟空进入\"师徒网络\"的最初接入",
+     "new_fragment": "> **据第1回概括：**那猴王得了性命，跳出世网，顿然摆脱羁缠，直至灵台方寸山。……菩提祖师道：'你这猢狲，又不弄嘴。你今日到此，有何心愿？'悟空道：'弟子愿求长生之道。'\n>\n> （据第1回概括）（灵根育孕源流出　心性修持大道生）·悟空进入\"师徒网络\"的最初接入"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-052",
+   "kind": "blockquote",
+   "text": "那观音菩萨奉如来佛旨，往东土寻取经人……菩萨道：'你肯跟那取经人做个徒弟么？'那怪道：'我愿随去。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 19,
+     "old_fragment": "> \"那观音菩萨奉如来佛旨，往东土寻取经人……菩萨道：'你肯跟那取经人做个徒弟么？'那怪道：'我愿随去。'\"\n>\n> —— 第八回（我佛造经传极乐　观音奉旨上长安）·观音招募网络节点的扩张逻辑",
+     "new_fragment": "> **据第8回概括：**那观音菩萨奉如来佛旨，往东土寻取经人……菩萨道：'你肯跟那取经人做个徒弟么？'那怪道：'我愿随去。'\n>\n> （据第8回概括）（我佛造经传极乐　观音奉旨上长安）·观音招募网络节点的扩张逻辑"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-054",
+   "kind": "blockquote",
+   "text": "我佛造经传极乐，观图劝化度苦人。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 20,
+     "old_fragment": "> 我佛造经传极乐，观图劝化度苦人。\n>\n> —— 第8回 line 840（佛祖讲法·知识考古学起点·三藏真经作为话语陈述·佛法作为知识型·取经项目作为话语形成）",
+     "new_fragment": "> **据第8回概括：**我佛造经传极乐，观图劝化度苦人。\n>\n> （据第8回概括）（佛祖讲法·知识考古学起点·三藏真经作为话语陈述·佛法作为知识型·取经项目作为话语形成）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-054",
+   "kind": "blockquote",
+   "text": "那长老在地下哼声叫道：徒弟，救我。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 24,
+     "old_fragment": "> 那长老在地下哼声叫道：徒弟，救我。\n>\n> —— 第58回 line 4950（真假美猴王·器物类型学起点·六耳猕猴作为\"复制品\"的真伪辨识难题·考古学真伪鉴定难题的文学投射）",
+     "new_fragment": "> **据第58回概括：**那长老在地下哼声叫道：徒弟，救我。\n>\n> （据第58回概括）（真假美猴王·器物类型学起点·六耳猕猴作为\"复制品\"的真伪辨识难题·考古学真伪鉴定难题的文学投射）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-054",
+   "kind": "blockquote",
+   "text": "五圣高升真极乐，专心合掌敬三宝。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 28,
+     "old_fragment": "> 五圣高升真极乐，专心合掌敬三宝。\n>\n> —— 第100回 line 7085（五圣成真·文化层完成·取经项目作为完整文化层·五圣成真作为物质文化的神圣化遗存）",
+     "new_fragment": "> **据第100回概括：**五圣高升真极乐，专心合掌敬三宝。\n>\n> （据第100回概括）（五圣成真·文化层完成·取经项目作为完整文化层·五圣成真作为物质文化的神圣化遗存）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-060",
+   "kind": "blockquote",
+   "text": "那牛魔王乃罗刹女之夫，红孩儿之父，自号平天大圣，与悟空当年结为七兄弟。后因悟空借扇不应，化作牛魔王之相，骗得芭蕉扇。那牛魔王闻之大怒，变作八戒之相，复夺其扇。二人赌斗，不分胜负。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 21,
+     "old_fragment": "> \"那牛魔王乃罗刹女之夫，红孩儿之父，自号平天大圣，与悟空当年结为七兄弟。后因悟空借扇不应，化作牛魔王之相，骗得芭蕉扇。那牛魔王闻之大怒，变作八戒之相，复夺其扇。二人赌斗，不分胜负。\"\n>\n> —— 第六十回至第六十一回（牛魔王罢战赴华筵　孙行者二调芭蕉扇）·他者化的家族叙事·妖魔家族被边缘化的他者身份",
+     "new_fragment": "> **据第60-61回概括：**那牛魔王乃罗刹女之夫，红孩儿之父，自号平天大圣，与悟空当年结为七兄弟。后因悟空借扇不应，化作牛魔王之相，骗得芭蕉扇。那牛魔王闻之大怒，变作八戒之相，复夺其扇。二人赌斗，不分胜负。\n>\n> （据第60-61回概括）（牛魔王罢战赴华筵　孙行者二调芭蕉扇）·他者化的家族叙事·妖魔家族被边缘化的他者身份"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-060",
+   "kind": "blockquote",
+   "text": "那三大王，乃如来佛祖的舅舅，大鹏金翅雕是也。二大王乃普贤菩萨的坐骑，六牙白象是也。大大王乃文殊菩萨的坐骑，青毛狮子是也。三个魔王，盘踞狮驼岭狮驼洞，专吃人肉。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 25,
+     "old_fragment": "> \"那三大王，乃如来佛祖的舅舅，大鹏金翅雕是也。二大王乃普贤菩萨的坐骑，六牙白象是也。大大王乃文殊菩萨的坐骑，青毛狮子是也。三个魔王，盘踞狮驼岭狮驼洞，专吃人肉。\"\n>\n> —— 第七十四回至第七十七回（长庚传报魔头狠　行者施为变化能）·殖民权力的三角结构·神圣中心与妖魔边缘的合谋",
+     "new_fragment": "> **据第74-77回概括：**那三大王，乃如来佛祖的舅舅，大鹏金翅雕是也。二大王乃普贤菩萨的坐骑，六牙白象是也。大大王乃文殊菩萨的坐骑，青毛狮子是也。三个魔王，盘踞狮驼岭狮驼洞，专吃人肉。\n>\n> （据第74-77回概括）（长庚传报魔头狠　行者施为变化能）·殖民权力的三角结构·神圣中心与妖魔边缘的合谋"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-060",
+   "kind": "blockquote",
+   "text": "那车迟国国王敬道灭僧，三大仙乃虎力大仙、鹿力大仙、羊力大仙。国王听信其言，拆毁寺庙，罚僧人道役。那众僧人哭哭啼啼，告行者救济。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 29,
+     "old_fragment": "> \"那车迟国国王敬道灭僧，三大仙乃虎力大仙、鹿力大仙、羊力大仙。国王听信其言，拆毁寺庙，罚僧人道役。那众僧人哭哭啼啼，告行者救济。\"\n>\n> —— 第四十四回至第四十六回（法身元漏怎离母　婴儿戏化禅心乱）·本土宗教的他者化·道教话语对佛教的边缘化",
+     "new_fragment": "> **据第44-46回概括：**那车迟国国王敬道灭僧，三大仙乃虎力大仙、鹿力大仙、羊力大仙。国王听信其言，拆毁寺庙，罚僧人道役。那众僧人哭哭啼啼，告行者救济。\n>\n> （据第44-46回概括）（法身元漏怎离母　婴儿戏化禅心乱）·本土宗教的他者化·道教话语对佛教的边缘化"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-060",
+   "kind": "blockquote",
+   "text": "那红孩儿乃牛魔王之子，自号圣婴大王，于火云洞占山为王。他听见唐僧肉可延寿，便设计捉拿唐僧。后被观音菩萨收伏，做善财童子，永居南海。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 33,
+     "old_fragment": "> \"那红孩儿乃牛魔王之子，自号圣婴大王，于火云洞占山为王。他听见唐僧肉可延寿，便设计捉拿唐僧。后被观音菩萨收伏，做善财童子，永居南海。\"\n>\n> —— 第四十回至第四十二回（婴儿戏化禅心乱　大圣殷勤拜南海）·子代殖民者的身份危机·妖童被收编为神圣童子",
+     "new_fragment": "> **据第40-42回概括：**那红孩儿乃牛魔王之子，自号圣婴大王，于火云洞占山为王。他听见唐僧肉可延寿，便设计捉拿唐僧。后被观音菩萨收伏，做善财童子，永居南海。\n>\n> （据第40-42回概括）（婴儿戏化禅心乱　大圣殷勤拜南海）·子代殖民者的身份危机·妖童被收编为神圣童子"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-060",
+   "kind": "blockquote",
+   "text": "那牛魔王乃罗刹女之夫，红孩儿之父，自号平天大圣，与悟空当年结为七兄弟。那罗刹女住在翠云山芭蕉洞，有芭蕉扇一柄，能灭火焰山之火。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 107,
+     "old_fragment": "> \"那牛魔王乃罗刹女之夫，红孩儿之父，自号平天大圣，与悟空当年结为七兄弟。那罗刹女住在翠云山芭蕉洞，有芭蕉扇一柄，能灭火焰山之火。\"\n>\n> —— 第五十九回至第六十一回（唐三藏路阻火焰山　孙行者一调芭蕉扇）",
+     "new_fragment": "> **据第59-61回概括：**那牛魔王乃罗刹女之夫，红孩儿之父，自号平天大圣，与悟空当年结为七兄弟。那罗刹女住在翠云山芭蕉洞，有芭蕉扇一柄，能灭火焰山之火。\n>\n> （据第59-61回概括）（唐三藏路阻火焰山　孙行者一调芭蕉扇）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-060",
+   "kind": "blockquote",
+   "text": "那牛魔王常在积雷山摩云洞，与玉面狐狸一处。那玉面狐狸乃万年狐王之女，家有万贯家财。牛魔王撇了罗刹女，在此居住。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 111,
+     "old_fragment": "> \"那牛魔王常在积雷山摩云洞，与玉面狐狸一处。那玉面狐狸乃万年狐王之女，家有万贯家财。牛魔王撇了罗刹女，在此居住。\"\n>\n> —— 第六十回（牛魔王罢战赴华筵　孙行者二调芭蕉扇）",
+     "new_fragment": "> **据第60回概括：**那牛魔王常在积雷山摩云洞，与玉面狐狸一处。那玉面狐狸乃万年狐王之女，家有万贯家财。牛魔王撇了罗刹女，在此居住。\n>\n> （据第60回概括）（牛魔王罢战赴华筵　孙行者二调芭蕉扇）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-060",
+   "kind": "blockquote",
+   "text": "那三大王，乃如来佛祖的舅舅，大鹏金翅雕是也。当年如来在雪山顶上，修成丈六金身，被孔雀吸入腹中。如来剖开孔雀脊背，跨上灵山。后孔雀封为佛母孔雀大明王菩萨。大鹏与孔雀一母所生，故为如来舅舅。二大王乃普贤菩萨的坐骑，六牙白象是也。大大王乃文殊菩萨的坐骑，青毛狮子是也。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 125,
+     "old_fragment": "> \"那三大王，乃如来佛祖的舅舅，大鹏金翅雕是也。当年如来在雪山顶上，修成丈六金身，被孔雀吸入腹中。如来剖开孔雀脊背，跨上灵山。后孔雀封为佛母孔雀大明王菩萨。大鹏与孔雀一母所生，故为如来舅舅。二大王乃普贤菩萨的坐骑，六牙白象是也。大大王乃文殊菩萨的坐骑，青毛狮子是也。\"\n>\n> —— 第七十四回至第七十七回（长庚传报魔头狠　行者施为变化能）",
+     "new_fragment": "> **据第74-77回概括：**那三大王，乃如来佛祖的舅舅，大鹏金翅雕是也。当年如来在雪山顶上，修成丈六金身，被孔雀吸入腹中。如来剖开孔雀脊背，跨上灵山。后孔雀封为佛母孔雀大明王菩萨。大鹏与孔雀一母所生，故为如来舅舅。二大王乃普贤菩萨的坐骑，六牙白象是也。大大王乃文殊菩萨的坐骑，青毛狮子是也。\n>\n> （据第74-77回概括）（长庚传报魔头狠　行者施为变化能）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-060",
+   "kind": "blockquote",
+   "text": "三个魔王，盘踞狮驼岭狮驼洞，专吃人肉。那狮驼岭八百里，人肉堆积如山。后行者请来佛祖，佛祖亲临，大鹏金翅雕方才归伏。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 129,
+     "old_fragment": "> \"三个魔王，盘踞狮驼岭狮驼洞，专吃人肉。那狮驼岭八百里，人肉堆积如山。后行者请来佛祖，佛祖亲临，大鹏金翅雕方才归伏。\"\n>\n> —— 第七十七回（群魔欺本性　一体拜真如）",
+     "new_fragment": "> **据第77回概括：**三个魔王，盘踞狮驼岭狮驼洞，专吃人肉。那狮驼岭八百里，人肉堆积如山。后行者请来佛祖，佛祖亲临，大鹏金翅雕方才归伏。\n>\n> （据第77回概括）（群魔欺本性　一体拜真如）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-060",
+   "kind": "blockquote",
+   "text": "那车迟国国王敬道灭僧，三大仙乃虎力大仙、鹿力大仙、羊力大仙。国王听信其言，拆毁寺庙，罚僧人道役。那众僧人哭哭啼啼，告行者救济。那三仙与行者赌祈雨、赌下油锅、赌剖腹剜心，皆败而死。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 143,
+     "old_fragment": "> \"那车迟国国王敬道灭僧，三大仙乃虎力大仙、鹿力大仙、羊力大仙。国王听信其言，拆毁寺庙，罚僧人道役。那众僧人哭哭啼啼，告行者救济。那三仙与行者赌祈雨、赌下油锅、赌剖腹剜心，皆败而死。\"\n>\n> —— 第四十四回至第四十六回（法身元漏怎离母　婴儿戏化禅心乱）",
+     "new_fragment": "> **据第44-46回概括：**那车迟国国王敬道灭僧，三大仙乃虎力大仙、鹿力大仙、羊力大仙。国王听信其言，拆毁寺庙，罚僧人道役。那众僧人哭哭啼啼，告行者救济。那三仙与行者赌祈雨、赌下油锅、赌剖腹剜心，皆败而死。\n>\n> （据第44-46回概括）（法身元漏怎离母　婴儿戏化禅心乱）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-060",
+   "kind": "blockquote",
+   "text": "那红孩儿乃牛魔王之子，自号圣婴大王，于火云洞占山为王。他听见唐僧肉可延寿，便设计捉拿唐僧。那红孩儿使三昧真火，烧得行者大败。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 161,
+     "old_fragment": "> \"那红孩儿乃牛魔王之子，自号圣婴大王，于火云洞占山为王。他听见唐僧肉可延寿，便设计捉拿唐僧。那红孩儿使三昧真火，烧得行者大败。\"\n>\n> —— 第四十回至第四十二回（婴儿戏化禅心乱　大圣殷勤拜南海）",
+     "new_fragment": "> **据第40-42回概括：**那红孩儿乃牛魔王之子，自号圣婴大王，于火云洞占山为王。他听见唐僧肉可延寿，便设计捉拿唐僧。那红孩儿使三昧真火，烧得行者大败。\n>\n> （据第40-42回概括）（婴儿戏化禅心乱　大圣殷勤拜南海）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-060",
+   "kind": "blockquote",
+   "text": "那观音菩萨用金箍咒五个，套住红孩儿手足，使他不能施法。又令他一步一拜，拜到南海。那红孩儿方才皈依，做善财童子，永居南海。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 165,
+     "old_fragment": "> \"那观音菩萨用金箍咒五个，套住红孩儿手足，使他不能施法。又令他一步一拜，拜到南海。那红孩儿方才皈依，做善财童子，永居南海。\"\n>\n> —— 第四十二回（八戒大战流沙河　木叉奉法收悟达）",
+     "new_fragment": "> **据第42回概括：**那观音菩萨用金箍咒五个，套住红孩儿手足，使他不能施法。又令他一步一拜，拜到南海。那红孩儿方才皈依，做善财童子，永居南海。\n>\n> （据第42回概括）（八戒大战流沙河　木叉奉法收悟达）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-061",
+   "kind": "blockquote",
+   "text": "翠藓堆蓝，白云浮玉，光摇片片烟霞。虚窗静室，长凳长生，石盆石座石床真。描金处，明月三五；有松盖，剪碎云天。一派白虹起，千寻雪浪飞。海风吹不断，江月照还依。冷气分青嶂，余流润翠微。潺湲名瀑布，真似挂帘帷。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 99,
+     "old_fragment": "> \"翠藓堆蓝，白云浮玉，光摇片片烟霞。虚窗静室，长凳长生，石盆石座石床真。描金处，明月三五；有松盖，剪碎云天。一派白虹起，千寻雪浪飞。海风吹不断，江月照还依。冷气分青嶂，余流润翠微。潺湲名瀑布，真似挂帘帷。\"——第一回（灵根育孕源流出 心性修持大道生）",
+     "new_fragment": "> **据第1回概括：**翠藓堆蓝，白云浮玉，光摇片片烟霞。虚窗静室，长凳长生，石盆石座石床真。描金处，明月三五；有松盖，剪碎云天。一派白虹起，千寻雪浪飞。海风吹不断，江月照还依。冷气分青嶂，余流润翠微。潺湲名瀑布，真似挂帘帷。（据第1回概括）（灵根育孕源流出 心性修持大道生）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-061",
+   "kind": "blockquote",
+   "text": "那如来佛祖直至灵霄门外，传法旨道：'叫悟空出来，看他怎么妆琢。'……如来笑曰：'我是西方极乐世界释迦牟尼尊者，南无阿弥陀佛。今闻你猖狂村野，屡反天宫，实乃天数，非人力所能治也。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 114,
+     "old_fragment": "> \"那如来佛祖直至灵霄门外，传法旨道：'叫悟空出来，看他怎么妆琢。'……如来笑曰：'我是西方极乐世界释迦牟尼尊者，南无阿弥陀佛。今闻你猖狂村野，屡反天宫，实乃天数，非人力所能治也。'\"——第七回（八卦炉中逃大圣 五行山下定心猿）",
+     "new_fragment": "> **据第7回概括：**那如来佛祖直至灵霄门外，传法旨道：'叫悟空出来，看他怎么妆琢。'……如来笑曰：'我是西方极乐世界释迦牟尼尊者，南无阿弥陀佛。今闻你猖狂村野，屡反天宫，实乃天数，非人力所能治也。'（据第7回概括）（八卦炉中逃大圣 五行山下定心猿）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-061",
+   "kind": "blockquote",
+   "text": "我有《法》一藏，谈天《论》一藏，度鬼《经》一藏，可以济拔幽魂。汝等远来，且暂在此安歇。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 118,
+     "old_fragment": "> \"我有《法》一藏，谈天《论》一藏，度鬼《经》一藏，可以济拔幽魂。汝等远来，且暂在此安歇。\"——第八回（我佛造经传极乐 观音奉旨上长安）",
+     "new_fragment": "> **据第8回概括：**我有《法》一藏，谈天《论》一藏，度鬼《经》一藏，可以济拔幽魂。汝等远来，且暂在此安歇。（据第8回概括）（我佛造经传极乐 观音奉旨上长安）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-061",
+   "kind": "blockquote",
+   "text": "三藏道：'我自从小生吃斋，所以不晓得这等勾当。你既要吃，待我这骂你一程，到那村店，你便去买些香蕈、蘑菇、茶芽、竹笋、豆腐、面筋、米食、蔬菜，离了这荒郊野地，吃一顿饱斋。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 132,
+     "old_fragment": "> \"三藏道：'我自从小生吃斋，所以不晓得这等勾当。你既要吃，待我这骂你一程，到那村店，你便去买些香蕈、蘑菇、茶芽、竹笋、豆腐、面筋、米食、蔬菜，离了这荒郊野地，吃一顿饱斋。'\"——第三十九回（一粒金丹天上得 三年故主世间生）",
+     "new_fragment": "> **据第39回概括：**三藏道：'我自从小生吃斋，所以不晓得这等勾当。你既要吃，待我这骂你一程，到那村店，你便去买些香蕈、蘑菇、茶芽、竹笋、豆腐、面筋、米食、蔬菜，离了这荒郊野地，吃一顿饱斋。'（据第39回概括）（一粒金丹天上得 三年故主世间生）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-061",
+   "kind": "blockquote",
+   "text": "行者道：'我老孙一生不会弄虚头，只管老实。'……八戒道：'哥啊，你只知道你走路，又不管我重担子有斤两，怎么妖精也寻思要吃你师父，连我也不曾饶过。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 136,
+     "old_fragment": "> \"行者道：'我老孙一生不会弄虚头，只管老实。'……八戒道：'哥啊，你只知道你走路，又不管我重担子有斤两，怎么妖精也寻思要吃你师父，连我也不曾饶过。'\"——第二十七回（尸魔三戏唐三藏 圣僧恨逐美猴王）",
+     "new_fragment": "> **据第27回概括：**行者道：'我老孙一生不会弄虚头，只管老实。'……八戒道：'哥啊，你只知道你走路，又不管我重担子有斤两，怎么妖精也寻思要吃你师父，连我也不曾饶过。'（据第27回概括）（尸魔三戏唐三藏 圣僧恨逐美猴王）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-061",
+   "kind": "blockquote",
+   "text": "那怪咆哮如雷，叫道：'你不要走，我吃你这厮！'……那怪将身一幌，变作三头六臂，手中的火尖枪都放着火焰。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 153,
+     "old_fragment": "> \"那怪咆哮如雷，叫道：'你不要走，我吃你这厮！'……那怪将身一幌，变作三头六臂，手中的火尖枪都放着火焰。\"——第四十一回（心猿遭火败 木母被魔擒）",
+     "new_fragment": "> **据第41回概括：**那怪咆哮如雷，叫道：'你不要走，我吃你这厮！'……那怪将身一幌，变作三头六臂，手中的火尖枪都放着火焰。（据第41回概括）（心猿遭火败 木母被魔擒）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-062",
+   "kind": "blockquote",
+   "text": "那猴王脱了冠服，走入丹房。见那石案上摆着炉灶，左右有五个葫芦，葫芦里都是炼就的金丹。大圣喜道：'此物乃仙家之至宝也。'就揭起葫芦，倒出些来，略尝一尝，却像炒豆相似，越吃越有滋味，一时贪嘴，把那五个葫芦里的金丹，差不多都吃尽了。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 21,
+     "old_fragment": "> \"那猴王脱了冠服，走入丹房。见那石案上摆着炉灶，左右有五个葫芦，葫芦里都是炼就的金丹。大圣喜道：'此物乃仙家之至宝也。'就揭起葫芦，倒出些来，略尝一尝，却像炒豆相似，越吃越有滋味，一时贪嘴，把那五个葫芦里的金丹，差不多都吃尽了。\"——第五回（乱蟠桃大圣偷丹　反天宫诸神捉怪）",
+     "new_fragment": "> **据第5回概括：**那猴王脱了冠服，走入丹房。见那石案上摆着炉灶，左右有五个葫芦，葫芦里都是炼就的金丹。大圣喜道：'此物乃仙家之至宝也。'就揭起葫芦，倒出些来，略尝一尝，却像炒豆相似，越吃越有滋味，一时贪嘴，把那五个葫芦里的金丹，差不多都吃尽了。（据第5回概括）（乱蟠桃大圣偷丹　反天宫诸神捉怪）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-062",
+   "kind": "blockquote",
+   "text": "那果子真像个不满三朝的小孩儿，四肢俱全，五官咸备，四肢俱在，长不满尺，皮下俱是肉，但觉香气馥郁，闻了一闻，却像是不曾吃过的物事，倒有些毛骨悚然之意。那八戒介在傍边，看见童子将果子送与师父，他一则是眼馋，二则是肚饥，口里不住的咽唾。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 23,
+     "old_fragment": "> \"那果子真像个不满三朝的小孩儿，四肢俱全，五官咸备，四肢俱在，长不满尺，皮下俱是肉，但觉香气馥郁，闻了一闻，却像是不曾吃过的物事，倒有些毛骨悚然之意。那八戒介在傍边，看见童子将果子送与师父，他一则是眼馋，二则是肚饥，口里不住的咽唾。\"——第二十四回（万寿山大仙留故友　五庄观行者窃人参）",
+     "new_fragment": "> **据第24回概括：**那果子真像个不满三朝的小孩儿，四肢俱全，五官咸备，四肢俱在，长不满尺，皮下俱是肉，但觉香气馥郁，闻了一闻，却像是不曾吃过的物事，倒有些毛骨悚然之意。那八戒介在傍边，看见童子将果子送与师父，他一则是眼馋，二则是肚饥，口里不住的咽唾。（据第24回概括）（万寿山大仙留故友　五庄观行者窃人参）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-062",
+   "kind": "blockquote",
+   "text": "三藏道：'我自从小生吃斋，所以不晓得这等勾当。你既要吃，待我这骂你一程，到那村店，你便去买些香蕈、蘑菇、茶芽、竹笋、豆腐、面筋、米食、蔬菜，离了这荒郊野地，吃一顿饱斋。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 25,
+     "old_fragment": "> \"三藏道：'我自从小生吃斋，所以不晓得这等勾当。你既要吃，待我这骂你一程，到那村店，你便去买些香蕈、蘑菇、茶芽、竹笋、豆腐、面筋、米食、蔬菜，离了这荒郊野地，吃一顿饱斋。'\"——第三十九回（一粒金丹天上得　三年故主世间生）",
+     "new_fragment": "> **据第39回概括：**三藏道：'我自从小生吃斋，所以不晓得这等勾当。你既要吃，待我这骂你一程，到那村店，你便去买些香蕈、蘑菇、茶芽、竹笋、豆腐、面筋、米食、蔬菜，离了这荒郊野地，吃一顿饱斋。'（据第39回概括）（一粒金丹天上得　三年故主世间生）"
+    },
+    {
+     "form": "blockquote",
+     "start_line": 221,
+     "old_fragment": "> \"三藏道：'我自从小生吃斋，所以不晓得这等勾当。你既要吃，待我这骂你一程，到那村店，你便去买些香蕈、蘑菇、茶芽、竹笋、豆腐、面筋、米食、蔬菜，离了这荒郊野地，吃一顿饱斋。'\"——第三十九回（一粒金丹天上得　三年故主世间生）",
+     "new_fragment": "> **据第39回概括：**三藏道：'我自从小生吃斋，所以不晓得这等勾当。你既要吃，待我这骂你一程，到那村店，你便去买些香蕈、蘑菇、茶芽、竹笋、豆腐、面筋、米食、蔬菜，离了这荒郊野地，吃一顿饱斋。'（据第39回概括）（一粒金丹天上得　三年故主世间生）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-062",
+   "kind": "blockquote",
+   "text": "那妖精安排筵宴，专为要吃唐僧肉，以延长生。叫小的们：'快把唐僧刷洗了，蒸他一蒸，请我与众家兄弟同享，岂不为美？'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 27,
+     "old_fragment": "> \"那妖精安排筵宴，专为要吃唐僧肉，以延长生。叫小的们：'快把唐僧刷洗了，蒸他一蒸，请我与众家兄弟同享，岂不为美？'\"——第七十二回（盘丝洞七情迷本　濯垢泉八戒忘形）",
+     "new_fragment": "> **据第72回概括：**那妖精安排筵宴，专为要吃唐僧肉，以延长生。叫小的们：'快把唐僧刷洗了，蒸他一蒸，请我与众家兄弟同享，岂不为美？'（据第72回概括）（盘丝洞七情迷本　濯垢泉八戒忘形）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-062",
+   "kind": "blockquote",
+   "text": "大圣揭开匣子，那仙丹都是些炒过的碎砂，就倾在炉边，约有一升多，那大圣取了个杯子，多吃了几粒，又少拈些尝一尝，却像炒豆相似，越吃越有滋味，一时贪嘴，把那五个葫芦里的金丹，差不多都吃尽了。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 169,
+     "old_fragment": "> \"大圣揭开匣子，那仙丹都是些炒过的碎砂，就倾在炉边，约有一升多，那大圣取了个杯子，多吃了几粒，又少拈些尝一尝，却像炒豆相似，越吃越有滋味，一时贪嘴，把那五个葫芦里的金丹，差不多都吃尽了。\"——第五回（乱蟠桃大圣偷丹　反天宫诸神捉怪）",
+     "new_fragment": "> **据第5回概括：**大圣揭开匣子，那仙丹都是些炒过的碎砂，就倾在炉边，约有一升多，那大圣取了个杯子，多吃了几粒，又少拈些尝一尝，却像炒豆相似，越吃越有滋味，一时贪嘴，把那五个葫芦里的金丹，差不多都吃尽了。（据第5回概括）（乱蟠桃大圣偷丹　反天宫诸神捉怪）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-062",
+   "kind": "blockquote",
+   "text": "行者拿了，扑的往口里一丢，那果子扑的钻下喉咙，囫囵吞下。八戒道：'哥哥，吃的忙了些，不曾尝得滋味。'行者道：'你吃了便罢了，问什么？'沙僧道：'哥哥，这等说，你也不曾尝得滋味？'行者道：'也不曾尝。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 187,
+     "old_fragment": "> \"行者拿了，扑的往口里一丢，那果子扑的钻下喉咙，囫囵吞下。八戒道：'哥哥，吃的忙了些，不曾尝得滋味。'行者道：'你吃了便罢了，问什么？'沙僧道：'哥哥，这等说，你也不曾尝得滋味？'行者道：'也不曾尝。'\"——第二十四回（万寿山大仙留故友　五庄观行者窃人参）",
+     "new_fragment": "> **据第24回概括：**行者拿了，扑的往口里一丢，那果子扑的钻下喉咙，囫囵吞下。八戒道：'哥哥，吃的忙了些，不曾尝得滋味。'行者道：'你吃了便罢了，问什么？'沙僧道：'哥哥，这等说，你也不曾尝得滋味？'行者道：'也不曾尝。'（据第24回概括）（万寿山大仙留故友　五庄观行者窃人参）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-062",
+   "kind": "blockquote",
+   "text": "那妖精说：'唐僧乃十世修行的真体，吃他一块肉，可以长生不老。'就叫小的们：'快把唐僧刷洗了，蒸他一蒸，请我与众家兄弟同享，岂不为美？'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 203,
+     "old_fragment": "> \"那妖精说：'唐僧乃十世修行的真体，吃他一块肉，可以长生不老。'就叫小的们：'快把唐僧刷洗了，蒸他一蒸，请我与众家兄弟同享，岂不为美？'\"——第七十二回（盘丝洞七情迷本　濯垢泉八戒忘形）",
+     "new_fragment": "> **据第72回概括：**那妖精说：'唐僧乃十世修行的真体，吃他一块肉，可以长生不老。'就叫小的们：'快把唐僧刷洗了，蒸他一蒸，请我与众家兄弟同享，岂不为美？'（据第72回概括）（盘丝洞七情迷本　濯垢泉八戒忘形）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-062",
+   "kind": "blockquote",
+   "text": "那妖精安排筵宴，专为要吃唐僧肉，以延长生。叫小的们：'快安排筵宴，请各位大王一同享吃唐僧肉，都得长生不老。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 205,
+     "old_fragment": "> \"那妖精安排筵宴，专为要吃唐僧肉，以延长生。叫小的们：'快安排筵宴，请各位大王一同享吃唐僧肉，都得长生不老。'\"——第七十三回（情因旧恨生灾毒　心主遭魔幸破光）",
+     "new_fragment": "> **据第73回概括：**那妖精安排筵宴，专为要吃唐僧肉，以延长生。叫小的们：'快安排筵宴，请各位大王一同享吃唐僧肉，都得长生不老。'（据第73回概括）（情因旧恨生灾毒　心主遭魔幸破光）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-062",
+   "kind": "blockquote",
+   "text": "那妇人安排素斋，请三藏师徒受用。三藏道：'善哉！善哉！有劳夫人赐斋。'那八戒也不管好歹，放开肚皮，一似风卷残云，吃了又添，添了又吃。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 223,
+     "old_fragment": "> \"那妇人安排素斋，请三藏师徒受用。三藏道：'善哉！善哉！有劳夫人赐斋。'那八戒也不管好歹，放开肚皮，一似风卷残云，吃了又添，添了又吃。\"——第五十四回（法性西行逢女国　心猿定计脱烟花）",
+     "new_fragment": "> **据第54回概括：**那妇人安排素斋，请三藏师徒受用。三藏道：'善哉！善哉！有劳夫人赐斋。'那八戒也不管好歹，放开肚皮，一似风卷残云，吃了又添，添了又吃。（据第54回概括）（法性西行逢女国　心猿定计脱烟花）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-062",
+   "kind": "blockquote",
+   "text": "那大圣揭开匣子，那仙丹都是些炒过的碎砂，就倾在炉边，约有一升多，那大圣取了个杯子，多吃了几粒，又少拈些尝一尝，却像炒豆相似，越吃越有滋味，一时贪嘴，把那五个葫芦里的金丹，差不多都吃尽了。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 237,
+     "old_fragment": "> \"那大圣揭开匣子，那仙丹都是些炒过的碎砂，就倾在炉边，约有一升多，那大圣取了个杯子，多吃了几粒，又少拈些尝一尝，却像炒豆相似，越吃越有滋味，一时贪嘴，把那五个葫芦里的金丹，差不多都吃尽了。\"——第五回（乱蟠桃大圣偷丹　反天宫诸神捉怪）",
+     "new_fragment": "> **据第5回概括：**那大圣揭开匣子，那仙丹都是些炒过的碎砂，就倾在炉边，约有一升多，那大圣取了个杯子，多吃了几粒，又少拈些尝一尝，却像炒豆相似，越吃越有滋味，一时贪嘴，把那五个葫芦里的金丹，差不多都吃尽了。（据第5回概括）（乱蟠桃大圣偷丹　反天宫诸神捉怪）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-062",
+   "kind": "blockquote",
+   "text": "那八戒也不管好歹，放开肚皮，一似风卷残云，吃了又添，添了又吃。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 250,
+     "old_fragment": "> \"那八戒也不管好歹，放开肚皮，一似风卷残云，吃了又添，添了又吃。\"——第五十四回（法性西行逢女国　心猿定计脱烟花）",
+     "new_fragment": "> **据第54回概括：**那八戒也不管好歹，放开肚皮，一似风卷残云，吃了又添，添了又吃。（据第54回概括）（法性西行逢女国　心猿定计脱烟花）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-062",
+   "kind": "blockquote",
+   "text": "八戒道：'老猪我一生是个食肠宽大的，常言说：三餐饱饭，不可使少。我这一顿，要吃三五斗米，再早还要添些点心。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 252,
+     "old_fragment": "> \"八戒道：'老猪我一生是个食肠宽大的，常言说：三餐饱饭，不可使少。我这一顿，要吃三五斗米，再早还要添些点心。'\"——第七十五回（心猿钻透阴阳窍　魔王还归大道真）",
+     "new_fragment": "> **据第75回概括：**八戒道：'老猪我一生是个食肠宽大的，常言说：三餐饱饭，不可使少。我这一顿，要吃三五斗米，再早还要添些点心。'（据第75回概括）（心猿钻透阴阳窍　魔王还归大道真）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-064",
+   "kind": "blockquote",
+   "text": "（悟空）走到丹房，拣那葫芦里炼好的金丹，倾出来就吃了，如吃炒豆相似。那一日，吃撰不尽，又恐人知觉，遂做收拾。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 128,
+     "old_fragment": "> \"（悟空）走到丹房，拣那葫芦里炼好的金丹，倾出来就吃了，如吃炒豆相似。那一日，吃撰不尽，又恐人知觉，遂做收拾。\"\n>\n> —— 第五回（乱蟠桃大圣偷丹　反天宫诸神捉怪）",
+     "new_fragment": "> **据第5回概括：**（悟空）走到丹房，拣那葫芦里炼好的金丹，倾出来就吃了，如吃炒豆相似。那一日，吃撰不尽，又恐人知觉，遂做收拾。\n>\n> （据第5回概括）（乱蟠桃大圣偷丹　反天宫诸神捉怪）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-077",
+   "kind": "blockquote",
+   "text": "那盘丝洞中，七个女妖，乃是七个蜘蛛精。他在濯垢泉里洗浴，见了唐僧，便要蒸吃。……那女子一个个花容月貌，柳眉星眼，樱口桃腮，玉手纤纤，体态轻盈，犹如仙子临凡，恰似嫦娥下界。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 20,
+     "old_fragment": "> \"那盘丝洞中，七个女妖，乃是七个蜘蛛精。他在濯垢泉里洗浴，见了唐僧，便要蒸吃。……那女子一个个花容月貌，柳眉星眼，樱口桃腮，玉手纤纤，体态轻盈，犹如仙子临凡，恰似嫦娥下界。\"\n>\n> —— 第七十二回（盘丝洞七情迷本　濯垢泉八戒忘形）·蜘蛛精七姐妹的群体出场",
+     "new_fragment": "> **据第72回概括：**那盘丝洞中，七个女妖，乃是七个蜘蛛精。他在濯垢泉里洗浴，见了唐僧，便要蒸吃。……那女子一个个花容月貌，柳眉星眼，樱口桃腮，玉手纤纤，体态轻盈，犹如仙子临凡，恰似嫦娥下界。\n>\n> （据第72回概括）（盘丝洞七情迷本　濯垢泉八戒忘形）·蜘蛛精七姐妹的群体出场"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-077",
+   "kind": "blockquote",
+   "text": "罗刹女听见'孙悟空'三字，便似火上浇油，怒发冲冠，骂道：'我这冤家，正是孙悟空那泼猴！我儿红孩儿，被他害了，叫我怎不恨他！'……那罗刹女真个利害，把芭蕉扇一扇，把行者扇得如旋风乱转，飘飘荡荡，直吹到五万里外。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 24,
+     "old_fragment": "> \"罗刹女听见'孙悟空'三字，便似火上浇油，怒发冲冠，骂道：'我这冤家，正是孙悟空那泼猴！我儿红孩儿，被他害了，叫我怎不恨他！'……那罗刹女真个利害，把芭蕉扇一扇，把行者扇得如旋风乱转，飘飘荡荡，直吹到五万里外。\"\n>\n> —— 第五十九回（唐三藏路阻火焰山　孙行者一调芭蕉扇）·铁扇公主的母性之怒",
+     "new_fragment": "> **据第59回概括：**罗刹女听见'孙悟空'三字，便似火上浇油，怒发冲冠，骂道：'我这冤家，正是孙悟空那泼猴！我儿红孩儿，被他害了，叫我怎不恨他！'……那罗刹女真个利害，把芭蕉扇一扇，把行者扇得如旋风乱转，飘飘荡荡，直吹到五万里外。\n>\n> （据第59回概括）（唐三藏路阻火焰山　孙行者一调芭蕉扇）·铁扇公主的母性之怒"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-077",
+   "kind": "blockquote",
+   "text": "那女王见那三藏，果然仪容俊美，丰姿英拔，眉清目秀，齿白唇红，语言典雅，举止从容。女王看见，心欢意美，悄呼群臣曰：'此诚天赐我王夫也！'……女王即请三藏登基，自己为后，欲赘唐僧为婿。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 28,
+     "old_fragment": "> \"那女王见那三藏，果然仪容俊美，丰姿英拔，眉清目秀，齿白唇红，语言典雅，举止从容。女王看见，心欢意美，悄呼群臣曰：'此诚天赐我王夫也！'……女王即请三藏登基，自己为后，欲赘唐僧为婿。\"\n>\n> —— 第五十四回（法性西行逢女国　心猿定计脱烟花）·女儿国国王的女性权力展演",
+     "new_fragment": "> **据第54回概括：**那女王见那三藏，果然仪容俊美，丰姿英拔，眉清目秀，齿白唇红，语言典雅，举止从容。女王看见，心欢意美，悄呼群臣曰：'此诚天赐我王夫也！'……女王即请三藏登基，自己为后，欲赘唐僧为婿。\n>\n> （据第54回概括）（法性西行逢女国　心猿定计脱烟花）·女儿国国王的女性权力展演"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-077",
+   "kind": "blockquote",
+   "text": "那假公主见唐僧到，便着宫女彩女，奏乐迎入。行者看那公主，乃是一个妖精，变作公主模样，欲招唐僧为驸马。……那真公主却在皇家花园内，哭哭啼啼，欲寻短见。原来那真公主被妖精抛于荒野，妖精变作公主模样，在宫中享荣华富贵。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 32,
+     "old_fragment": "> \"那假公主见唐僧到，便着宫女彩女，奏乐迎入。行者看那公主，乃是一个妖精，变作公主模样，欲招唐僧为驸马。……那真公主却在皇家花园内，哭哭啼啼，欲寻短见。原来那真公主被妖精抛于荒野，妖精变作公主模样，在宫中享荣华富贵。\"\n>\n> —— 第九十五回（假合真形擒玉兔　真阴归正会灵元）·玉兔精的女性身份伪装",
+     "new_fragment": "> **据第95回概括：**那假公主见唐僧到，便着宫女彩女，奏乐迎入。行者看那公主，乃是一个妖精，变作公主模样，欲招唐僧为驸马。……那真公主却在皇家花园内，哭哭啼啼，欲寻短见。原来那真公主被妖精抛于荒野，妖精变作公主模样，在宫中享荣华富贵。\n>\n> （据第95回概括）（假合真形擒玉兔　真阴归正会灵元）·玉兔精的女性身份伪装"
+    },
+    {
+     "form": "blockquote",
+     "start_line": 150,
+     "old_fragment": "> \"那假公主见唐僧到，便着宫女彩女，奏乐迎入。行者看那公主，乃是一个妖精，变作公主模样，欲招唐僧为驸马。……那真公主却在皇家花园内，哭哭啼啼，欲寻短见。原来那真公主被妖精抛于荒野，妖精变作公主模样，在宫中享荣华富贵。\"\n>\n> —— 第九十五回（假合真形擒玉兔　真阴归正会灵元）",
+     "new_fragment": "> **据第95回概括：**那假公主见唐僧到，便着宫女彩女，奏乐迎入。行者看那公主，乃是一个妖精，变作公主模样，欲招唐僧为驸马。……那真公主却在皇家花园内，哭哭啼啼，欲寻短见。原来那真公主被妖精抛于荒野，妖精变作公主模样，在宫中享荣华富贵。\n>\n> （据第95回概括）（假合真形擒玉兔　真阴归正会灵元）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-077",
+   "kind": "blockquote",
+   "text": "那盘丝洞中，七个女妖，乃是七个蜘蛛精。他在濯垢泉里洗浴，见了唐僧，便要蒸吃。……那女子一个个花容月貌，柳眉星眼，樱口桃腮，玉手纤纤，体态轻盈，犹如仙子临凡，恰似嫦娥下界。……七个女子一齐吐丝，把长老缠住。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 108,
+     "old_fragment": "> \"那盘丝洞中，七个女妖，乃是七个蜘蛛精。他在濯垢泉里洗浴，见了唐僧，便要蒸吃。……那女子一个个花容月貌，柳眉星眼，樱口桃腮，玉手纤纤，体态轻盈，犹如仙子临凡，恰似嫦娥下界。……七个女子一齐吐丝，把长老缠住。\"\n>\n> —— 第七十二回（盘丝洞七情迷本　濯垢泉八戒忘形）",
+     "new_fragment": "> **据第72回概括：**那盘丝洞中，七个女妖，乃是七个蜘蛛精。他在濯垢泉里洗浴，见了唐僧，便要蒸吃。……那女子一个个花容月貌，柳眉星眼，樱口桃腮，玉手纤纤，体态轻盈，犹如仙子临凡，恰似嫦娥下界。……七个女子一齐吐丝，把长老缠住。\n>\n> （据第72回概括）（盘丝洞七情迷本　濯垢泉八戒忘形）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-077",
+   "kind": "blockquote",
+   "text": "罗刹女听见'孙悟空'三字，便似火上浇油，怒发冲冠，骂道：'我这冤家，正是孙悟空那泼猴！我儿红孩儿，被他害了，叫我怎不恨他！'……那罗刹女真个利害，把芭蕉扇一扇，把行者扇得如旋风乱转，飘飘荡荡，直吹到五万里外。……罗刹女又道：'我丈夫牛魔王二百年来无信，今日送他一个蒲扇，权当夫妻之谊。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 122,
+     "old_fragment": "> \"罗刹女听见'孙悟空'三字，便似火上浇油，怒发冲冠，骂道：'我这冤家，正是孙悟空那泼猴！我儿红孩儿，被他害了，叫我怎不恨他！'……那罗刹女真个利害，把芭蕉扇一扇，把行者扇得如旋风乱转，飘飘荡荡，直吹到五万里外。……罗刹女又道：'我丈夫牛魔王二百年来无信，今日送他一个蒲扇，权当夫妻之谊。'\"\n>\n> —— 第五十九回（唐三藏路阻火焰山　孙行者一调芭蕉扇）",
+     "new_fragment": "> **据第59回概括：**罗刹女听见'孙悟空'三字，便似火上浇油，怒发冲冠，骂道：'我这冤家，正是孙悟空那泼猴！我儿红孩儿，被他害了，叫我怎不恨他！'……那罗刹女真个利害，把芭蕉扇一扇，把行者扇得如旋风乱转，飘飘荡荡，直吹到五万里外。……罗刹女又道：'我丈夫牛魔王二百年来无信，今日送他一个蒲扇，权当夫妻之谊。'\n>\n> （据第59回概括）（唐三藏路阻火焰山　孙行者一调芭蕉扇）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-077",
+   "kind": "blockquote",
+   "text": "那女王见那三藏，果然仪容俊美，丰姿英拔，眉清目秀，齿白唇红，语言典雅，举止从容。女王看见，心欢意美，悄呼群臣曰：'此诚天赐我王夫也！'……女王即请三藏登基，自己为后，欲赘唐僧为婿。……三藏满眼垂泪，不敢推辞，只得依从。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 136,
+     "old_fragment": "> \"那女王见那三藏，果然仪容俊美，丰姿英拔，眉清目秀，齿白唇红，语言典雅，举止从容。女王看见，心欢意美，悄呼群臣曰：'此诚天赐我王夫也！'……女王即请三藏登基，自己为后，欲赘唐僧为婿。……三藏满眼垂泪，不敢推辞，只得依从。\"\n>\n> —— 第五十四回（法性西行逢女国　心猿定计脱烟花）",
+     "new_fragment": "> **据第54回概括：**那女王见那三藏，果然仪容俊美，丰姿英拔，眉清目秀，齿白唇红，语言典雅，举止从容。女王看见，心欢意美，悄呼群臣曰：'此诚天赐我王夫也！'……女王即请三藏登基，自己为后，欲赘唐僧为婿。……三藏满眼垂泪，不敢推辞，只得依从。\n>\n> （据第54回概括）（法性西行逢女国　心猿定计脱烟花）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-079",
+   "kind": "blockquote",
+   "text": "龙王道：\"奉旨径来寻你，要一件兵器。还有，我以为你保唐僧西游，可是？",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 31,
+     "old_fragment": "> 龙王道：\"奉旨径来寻你，要一件兵器。还有，我以为你保唐僧西游，可是？\"\n>\n> —— 第3回 line 614（龙宫·水栖生态位·金箍棒\"重一万三千五百斤\"作为资源赋役化·龙宫作为水域栖息地）",
+     "new_fragment": "> **据第3回概括：**龙王道：\"奉旨径来寻你，要一件兵器。还有，我以为你保唐僧西游，可是？\"\n>\n> （据第3回概括）（龙宫·水栖生态位·金箍棒\"重一万三千五百斤\"作为资源赋役化·龙宫作为水域栖息地）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-087",
+   "kind": "blockquote",
+   "text": "那大圣被压在五行山下，饥吃铁丸，渴饮铜汁，自昔到今，冻饿不死。……那猴王在山下，五百年不能展转，身上长满了绿苔，头上有鸟雀做窝，他只在那石匣之中，常常流泪，自思自想：'我当年是一条好汉，如今被这如来压在此处，何日得出！'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 19,
+     "old_fragment": "> \"那大圣被压在五行山下，饥吃铁丸，渴饮铜汁，自昔到今，冻饿不死。……那猴王在山下，五百年不能展转，身上长满了绿苔，头上有鸟雀做窝，他只在那石匣之中，常常流泪，自思自想：'我当年是一条好汉，如今被这如来压在此处，何日得出！'\"\n>\n> —— 第七回（八卦炉中逃大圣　五行山下定心猿）·孙悟空被压五行山的悲愤与孤寂",
+     "new_fragment": "> **据第7回概括：**那大圣被压在五行山下，饥吃铁丸，渴饮铜汁，自昔到今，冻饿不死。……那猴王在山下，五百年不能展转，身上长满了绿苔，头上有鸟雀做窝，他只在那石匣之中，常常流泪，自思自想：'我当年是一条好汉，如今被这如来压在此处，何日得出！'\n>\n> （据第7回概括）（八卦炉中逃大圣　五行山下定心猿）·孙悟空被压五行山的悲愤与孤寂"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-087",
+   "kind": "blockquote",
+   "text": "那唐僧一见行者，念动紧箍咒。行者疼得打滚，叫道：'师父，莫念！莫念！'……唐僧道：'你打死了人，我怎不念！'行者道：'我不曾打人。'唐僧只是念。那行者疼得耳红面赤，眼胀头昏，在地上打滚，只教：'莫念！莫念！'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 23,
+     "old_fragment": "> \"那唐僧一见行者，念动紧箍咒。行者疼得打滚，叫道：'师父，莫念！莫念！'……唐僧道：'你打死了人，我怎不念！'行者道：'我不曾打人。'唐僧只是念。那行者疼得耳红面赤，眼胀头昏，在地上打滚，只教：'莫念！莫念！'\"\n>\n> —— 第十四回（心猿归正　六贼无踪）至第二十七回（尸魔三戏唐三藏　圣僧恨逐美猴王）·紧箍咒下的虐心叙事",
+     "new_fragment": "> **据第14回概括：**那唐僧一见行者，念动紧箍咒。行者疼得打滚，叫道：'师父，莫念！莫念！'……唐僧道：'你打死了人，我怎不念！'行者道：'我不曾打人。'唐僧只是念。那行者疼得耳红面赤，眼胀头昏，在地上打滚，只教：'莫念！莫念！'\n>\n> （据第14回概括）（心猿归正　六贼无踪）至第二十七回（尸魔三戏唐三藏　圣僧恨逐美猴王）·紧箍咒下的虐心叙事"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-087",
+   "kind": "blockquote",
+   "text": "那罗刹女听见'孙悟空'三字，便似火上浇油，怒发冲冠，骂道：'我这冤家，正是孙悟空那泼猴！我儿红孩儿，被他害了，叫我怎不恨他！'……那罗刹女真个利害，把芭蕉扇一扇，把行者扇得如旋风乱转，飘飘荡荡，直吹到五万里外。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 27,
+     "old_fragment": "> \"那罗刹女听见'孙悟空'三字，便似火上浇油，怒发冲冠，骂道：'我这冤家，正是孙悟空那泼猴！我儿红孩儿，被他害了，叫我怎不恨他！'……那罗刹女真个利害，把芭蕉扇一扇，把行者扇得如旋风乱转，飘飘荡荡，直吹到五万里外。\"\n>\n> —— 第五十九回（唐三藏路阻火焰山　孙行者一调芭蕉扇）·铁扇公主母性之怒的情感爆发",
+     "new_fragment": "> **据第59回概括：**那罗刹女听见'孙悟空'三字，便似火上浇油，怒发冲冠，骂道：'我这冤家，正是孙悟空那泼猴！我儿红孩儿，被他害了，叫我怎不恨他！'……那罗刹女真个利害，把芭蕉扇一扇，把行者扇得如旋风乱转，飘飘荡荡，直吹到五万里外。\n>\n> （据第59回概括）（唐三藏路阻火焰山　孙行者一调芭蕉扇）·铁扇公主母性之怒的情感爆发"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-087",
+   "kind": "blockquote",
+   "text": "那盘丝洞中，七个女妖，乃是七个蜘蛛精。他在濯垢泉里洗浴，见了唐僧，便要蒸吃。……七个女子一齐吐丝，把长老缠住。……那女子一个个花容月貌，柳眉星眼，樱口桃腮，玉手纤纤，体态轻盈，犹如仙子临凡，恰似嫦娥下界。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 31,
+     "old_fragment": "> \"那盘丝洞中，七个女妖，乃是七个蜘蛛精。他在濯垢泉里洗浴，见了唐僧，便要蒸吃。……七个女子一齐吐丝，把长老缠住。……那女子一个个花容月貌，柳眉星眼，樱口桃腮，玉手纤纤，体态轻盈，犹如仙子临凡，恰似嫦娥下界。\"\n>\n> —— 第七十二回（盘丝洞七情迷本　濯垢泉八戒忘形）·盘丝洞七姐妹的群体欲望与情感共同体",
+     "new_fragment": "> **据第72回概括：**那盘丝洞中，七个女妖，乃是七个蜘蛛精。他在濯垢泉里洗浴，见了唐僧，便要蒸吃。……七个女子一齐吐丝，把长老缠住。……那女子一个个花容月貌，柳眉星眼，樱口桃腮，玉手纤纤，体态轻盈，犹如仙子临凡，恰似嫦娥下界。\n>\n> （据第72回概括）（盘丝洞七情迷本　濯垢泉八戒忘形）·盘丝洞七姐妹的群体欲望与情感共同体"
+    },
+    {
+     "form": "blockquote",
+     "start_line": 147,
+     "old_fragment": "> \"那盘丝洞中，七个女妖，乃是七个蜘蛛精。他在濯垢泉里洗浴，见了唐僧，便要蒸吃。……七个女子一齐吐丝，把长老缠住。……那女子一个个花容月貌，柳眉星眼，樱口桃腮，玉手纤纤，体态轻盈，犹如仙子临凡，恰似嫦娥下界。\"\n>\n> —— 第七十二回（盘丝洞七情迷本　濯垢泉八戒忘形）",
+     "new_fragment": "> **据第72回概括：**那盘丝洞中，七个女妖，乃是七个蜘蛛精。他在濯垢泉里洗浴，见了唐僧，便要蒸吃。……七个女子一齐吐丝，把长老缠住。……那女子一个个花容月貌，柳眉星眼，樱口桃腮，玉手纤纤，体态轻盈，犹如仙子临凡，恰似嫦娥下界。\n>\n> （据第72回概括）（盘丝洞七情迷本　濯垢泉八戒忘形）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-087",
+   "kind": "blockquote",
+   "text": "那大圣被压在五行山下，饥吃铁丸，渴饮铜汁，自昔到今，冻饿不死。……常常流泪，自思自想：'我当年是一条好汉，如今被这如来压在此处，何日得出！'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 97,
+     "old_fragment": "> \"那大圣被压在五行山下，饥吃铁丸，渴饮铜汁，自昔到今，冻饿不死。……常常流泪，自思自想：'我当年是一条好汉，如今被这如来压在此处，何日得出！'\"\n>\n> —— 第七回（八卦炉中逃大圣　五行山下定心猿）",
+     "new_fragment": "> **据第7回概括：**那大圣被压在五行山下，饥吃铁丸，渴饮铜汁，自昔到今，冻饿不死。……常常流泪，自思自想：'我当年是一条好汉，如今被这如来压在此处，何日得出！'\n>\n> （据第7回概括）（八卦炉中逃大圣　五行山下定心猿）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-087",
+   "kind": "blockquote",
+   "text": "行者道：'师父，我不是鬼，我是你徒弟孙悟空。'……那唐僧一见行者，念动紧箍咒。行者疼得打滚，叫道：'师父，莫念！莫念！'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 101,
+     "old_fragment": "> \"行者道：'师父，我不是鬼，我是你徒弟孙悟空。'……那唐僧一见行者，念动紧箍咒。行者疼得打滚，叫道：'师父，莫念！莫念！'\"\n>\n> —— 第十四回（心猿归正　六贼无踪）",
+     "new_fragment": "> **据第14回概括：**行者道：'师父，我不是鬼，我是你徒弟孙悟空。'……那唐僧一见行者，念动紧箍咒。行者疼得打滚，叫道：'师父，莫念！莫念！'\n>\n> （据第14回概括）（心猿归正　六贼无踪）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-087",
+   "kind": "blockquote",
+   "text": "那唐僧见了，吓得战战兢兢，口不能言。……三藏道：'你这泼猴，又打死人了！我不要你做徒弟，你回去罢！'……三藏满眼垂泪，不敢推辞。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 115,
+     "old_fragment": "> \"那唐僧见了，吓得战战兢兢，口不能言。……三藏道：'你这泼猴，又打死人了！我不要你做徒弟，你回去罢！'……三藏满眼垂泪，不敢推辞。\"\n>\n> —— 第二十七回（尸魔三戏唐三藏　圣僧恨逐美猴王）",
+     "new_fragment": "> **据第27回概括：**那唐僧见了，吓得战战兢兢，口不能言。……三藏道：'你这泼猴，又打死人了！我不要你做徒弟，你回去罢！'……三藏满眼垂泪，不敢推辞。\n>\n> （据第27回概括）（尸魔三戏唐三藏　圣僧恨逐美猴王）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-087",
+   "kind": "blockquote",
+   "text": "三藏道：'徒弟，那妖怪虽是可恶，却也各有性命。我出家人慈悲为本，方便为门，岂可伤他性命？'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 119,
+     "old_fragment": "> \"三藏道：'徒弟，那妖怪虽是可恶，却也各有性命。我出家人慈悲为本，方便为门，岂可伤他性命？'\"\n>\n> —— 第三十回（邪魔侵正法　意马忆心猿）",
+     "new_fragment": "> **据第30回概括：**三藏道：'徒弟，那妖怪虽是可恶，却也各有性命。我出家人慈悲为本，方便为门，岂可伤他性命？'\n>\n> （据第30回概括）（邪魔侵正法　意马忆心猿）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-087",
+   "kind": "blockquote",
+   "text": "罗刹女听见'孙悟空'三字，便似火上浇油，怒发冲冠，骂道：'我这冤家，正是孙悟空那泼猴！我儿红孩儿，被他害了，叫我怎不恨他！'……那罗刹女真个利害，把芭蕉扇一扇，把行者扇得如旋风乱转，飘飘荡荡，直吹到五万里外。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 133,
+     "old_fragment": "> \"罗刹女听见'孙悟空'三字，便似火上浇油，怒发冲冠，骂道：'我这冤家，正是孙悟空那泼猴！我儿红孩儿，被他害了，叫我怎不恨他！'……那罗刹女真个利害，把芭蕉扇一扇，把行者扇得如旋风乱转，飘飘荡荡，直吹到五万里外。\"\n>\n> —— 第五十九回（唐三藏路阻火焰山　孙行者一调芭蕉扇）",
+     "new_fragment": "> **据第59回概括：**罗刹女听见'孙悟空'三字，便似火上浇油，怒发冲冠，骂道：'我这冤家，正是孙悟空那泼猴！我儿红孩儿，被他害了，叫我怎不恨他！'……那罗刹女真个利害，把芭蕉扇一扇，把行者扇得如旋风乱转，飘飘荡荡，直吹到五万里外。\n>\n> （据第59回概括）（唐三藏路阻火焰山　孙行者一调芭蕉扇）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-101",
+   "kind": "blockquote",
+   "text": "那猴在山中，却会行走跳跃，食草木，饮涧泉，采山花，觅树果；与狼虫为伴，虎豹为群，獐鹿为友，猕猿为亲；夜宿石崖之下，朝游峰洞之中。……那座山正当顶上，有一块仙石……每受天真地秀，日精月华，感之既久，遂有灵通之意。内育仙胞，一日迸裂，产一石卵，似圆球样大。因见风，化作一个石猴。",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 26,
+     "old_fragment": "> \"那猴在山中，却会行走跳跃，食草木，饮涧泉，采山花，觅树果；与狼虫为伴，虎豹为群，獐鹿为友，猕猿为亲；夜宿石崖之下，朝游峰洞之中。……那座山正当顶上，有一块仙石……每受天真地秀，日精月华，感之既久，遂有灵通之意。内育仙胞，一日迸裂，产一石卵，似圆球样大。因见风，化作一个石猴。\"\n>\n> —— 第一回（灵根育孕源流出）·石猴诞生与全球英雄\"非常出身\"母题的跨文化共振",
+     "new_fragment": "> **据第1回概括：**那猴在山中，却会行走跳跃，食草木，饮涧泉，采山花，觅树果；与狼虫为伴，虎豹为群，獐鹿为友，猕猿为亲；夜宿石崖之下，朝游峰洞之中。……那座山正当顶上，有一块仙石……每受天真地秀，日精月华，感之既久，遂有灵通之意。内育仙胞，一日迸裂，产一石卵，似圆球样大。因见风，化作一个石猴。\n>\n> （据第1回概括）（灵根育孕源流出）·石猴诞生与全球英雄\"非常出身\"母题的跨文化共振"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-101",
+   "kind": "blockquote",
+   "text": "那行者领师父辞别众僧，离了长安，望西前进。……三藏道：'悟空，我与你赶早赶早，怎么又见此高山险峻？必有妖魔！'行者道：'师父放心，我等自能降妖缚怪，保你西去。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 30,
+     "old_fragment": "> \"那行者领师父辞别众僧，离了长安，望西前进。……三藏道：'悟空，我与你赶早赶早，怎么又见此高山险峻？必有妖魔！'行者道：'师父放心，我等自能降妖缚怪，保你西去。'\"\n>\n> —— 第十三回（陷虎穴金星解厄　双叉岭伯钦留僧）·取经启程与全球\"英雄旅程\"母题的结构同构",
+     "new_fragment": "> **据第13回概括：**那行者领师父辞别众僧，离了长安，望西前进。……三藏道：'悟空，我与你赶早赶早，怎么又见此高山险峻？必有妖魔！'行者道：'师父放心，我等自能降妖缚怪，保你西去。'\n>\n> （据第13回概括）（陷虎穴金星解厄　双叉岭伯钦留僧）·取经启程与全球\"英雄旅程\"母题的结构同构"
+    },
+    {
+     "form": "blockquote",
+     "start_line": 108,
+     "old_fragment": "> \"那行者领师父辞别众僧，离了长安，望西前进。……三藏道：'悟空，我与你赶早赶早，怎么又见此高山险峻？必有妖魔！'行者道：'师父放心，我等自能降妖缚怪，保你西去。'\"\n>\n> —— 第十三回（陷虎穴金星解厄　双叉岭伯钦留僧）·取经启程",
+     "new_fragment": "> **据第13回概括：**那行者领师父辞别众僧，离了长安，望西前进。……三藏道：'悟空，我与你赶早赶早，怎么又见此高山险峻？必有妖魔！'行者道：'师父放心，我等自能降妖缚怪，保你西去。'\n>\n> （据第13回概括）（陷虎穴金星解厄　双叉岭伯钦留僧）·取经启程"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-101",
+   "kind": "blockquote",
+   "text": "佛祖笑曰：'我是西方极乐世界释迦牟尼尊者，南无阿弥陀佛。今闻你猖狂村野，屡反天宫，实乃天数，非人力所能治也。'……如来佛祖按指一压，那大圣被压在五行山下，五指化作出金、木、水、火、土五座联山。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 34,
+     "old_fragment": "> \"佛祖笑曰：'我是西方极乐世界释迦牟尼尊者，南无阿弥陀佛。今闻你猖狂村野，屡反天宫，实乃天数，非人力所能治也。'……如来佛祖按指一压，那大圣被压在五行山下，五指化作出金、木、水、火、土五座联山。\"\n>\n> —— 第七回（八卦炉中逃大圣　五行山下定心猿）·英雄受难与全球\"深渊-复活\"母题的跨文化对应",
+     "new_fragment": "> **据第7回概括：**佛祖笑曰：'我是西方极乐世界释迦牟尼尊者，南无阿弥陀佛。今闻你猖狂村野，屡反天宫，实乃天数，非人力所能治也。'……如来佛祖按指一压，那大圣被压在五行山下，五指化作出金、木、水、火、土五座联山。\n>\n> （据第7回概括）（八卦炉中逃大圣　五行山下定心猿）·英雄受难与全球\"深渊-复活\"母题的跨文化对应"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-101",
+   "kind": "blockquote",
+   "text": "却说三藏师徒，自送法王，到了长安，正值太宗驾幸望陵楼。三藏朝见，拜舞已毕，太宗道：'御弟，取经远劳。今已回朝，朕甚喜悦。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 112,
+     "old_fragment": "> \"却说三藏师徒，自送法王，到了长安，正值太宗驾幸望陵楼。三藏朝见，拜舞已毕，太宗道：'御弟，取经远劳。今已回朝，朕甚喜悦。'\"\n>\n> —— 第一百回（径回东土　五圣成真）·取经归返",
+     "new_fragment": "> **据第100回概括：**却说三藏师徒，自送法王，到了长安，正值太宗驾幸望陵楼。三藏朝见，拜舞已毕，太宗道：'御弟，取经远劳。今已回朝，朕甚喜悦。'\n>\n> （据第100回概括）（径回东土　五圣成真）·取经归返"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-101",
+   "kind": "blockquote",
+   "text": "那太宗道：'御弟，你今日去取经，几时可回？'三藏道：'三年五载，或者回还。'太宗道：'不知此去，果能回否？'……太宗道：'朕有一事，欲求御弟一行。'三藏道：'陛下有何事？但说不妨。'太宗道：'朕自泾河龙王告状之后，魂游地府，崔判官改了生死簿，朕还魂即位。欲修一届水陆大会，超度冥府孤魂。御弟可肯去西天取经，以度众生？'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 126,
+     "old_fragment": "> \"那太宗道：'御弟，你今日去取经，几时可回？'三藏道：'三年五载，或者回还。'太宗道：'不知此去，果能回否？'……太宗道：'朕有一事，欲求御弟一行。'三藏道：'陛下有何事？但说不妨。'太宗道：'朕自泾河龙王告状之后，魂游地府，崔判官改了生死簿，朕还魂即位。欲修一届水陆大会，超度冥府孤魂。御弟可肯去西天取经，以度众生？'\"\n>\n> —— 第十二回（玄奘秉诚建大会　观音显象化金蝉）·太宗地府还魂与取经启程",
+     "new_fragment": "> **据第12回概括：**那太宗道：'御弟，你今日去取经，几时可回？'三藏道：'三年五载，或者回还。'太宗道：'不知此去，果能回否？'……太宗道：'朕有一事，欲求御弟一行。'三藏道：'陛下有何事？但说不妨。'太宗道：'朕自泾河龙王告状之后，魂游地府，崔判官改了生死簿，朕还魂即位。欲修一届水陆大会，超度冥府孤魂。御弟可肯去西天取经，以度众生？'\n>\n> （据第12回概括）（玄奘秉诚建大会　观音显象化金蝉）·太宗地府还魂与取经启程"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-101",
+   "kind": "blockquote",
+   "text": "那菩萨道：'我这袈裟，能消灾解厄，免遭毒害。这九环锡杖，能护身延寿，不遭毒害。'……太宗道：'这袈裟锡杖，价值几何？'菩萨道：'袈裟价值五千两，锡杖价值二千两。'……太宗道：'朕与法师结为兄弟，赐他袈裟锡杖，去取真经。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 140,
+     "old_fragment": "> \"那菩萨道：'我这袈裟，能消灾解厄，免遭毒害。这九环锡杖，能护身延寿，不遭毒害。'……太宗道：'这袈裟锡杖，价值几何？'菩萨道：'袈裟价值五千两，锡杖价值二千两。'……太宗道：'朕与法师结为兄弟，赐他袈裟锡杖，去取真经。'\"\n>\n> —— 第十二回（玄奘秉诚建大会　观音显象化金蝉）·袈裟锡杖的授予",
+     "new_fragment": "> **据第12回概括：**那菩萨道：'我这袈裟，能消灾解厄，免遭毒害。这九环锡杖，能护身延寿，不遭毒害。'……太宗道：'这袈裟锡杖，价值几何？'菩萨道：'袈裟价值五千两，锡杖价值二千两。'……太宗道：'朕与法师结为兄弟，赐他袈裟锡杖，去取真经。'\n>\n> （据第12回概括）（玄奘秉诚建大会　观音显象化金蝉）·袈裟锡杖的授予"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-101",
+   "kind": "blockquote",
+   "text": "三藏师徒到了灵山，见如来佛祖。佛祖道：'你等远来，欲求真经。我有经三藏，共三十五部，一万五千一百四十四卷。'……阿傩、迦叶，传了无字真经。燃灯古佛在宝华龛上，暗暗的看，说道：'东土众生，愚迷不悟，只可传真经，不可传无字之本。'即命白雄尊者，作起神威，把无字经取了，换有字真经。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 144,
+     "old_fragment": "> \"三藏师徒到了灵山，见如来佛祖。佛祖道：'你等远来，欲求真经。我有经三藏，共三十五部，一万五千一百四十四卷。'……阿傩、迦叶，传了无字真经。燃灯古佛在宝华龛上，暗暗的看，说道：'东土众生，愚迷不悟，只可传真经，不可传无字之本。'即命白雄尊者，作起神威，把无字经取了，换有字真经。\"\n>\n> —— 第九十八回（猿熟马驯方脱壳　功成行满见真如）·真经的护持与传递",
+     "new_fragment": "> **据第98回概括：**三藏师徒到了灵山，见如来佛祖。佛祖道：'你等远来，欲求真经。我有经三藏，共三十五部，一万五千一百四十四卷。'……阿傩、迦叶，传了无字真经。燃灯古佛在宝华龛上，暗暗的看，说道：'东土众生，愚迷不悟，只可传真经，不可传无字之本。'即命白雄尊者，作起神威，把无字经取了，换有字真经。\n>\n> （据第98回概括）（猿熟马驯方脱壳　功成行满见真如）·真经的护持与传递"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-101",
+   "kind": "blockquote",
+   "text": "那猴王听得此言，满心欢喜道：'我虽在洞天福地，亦不似前日欢喜。今日闻得佛与仙与神圣三者，躲过轮回，不生不灭，与天地山川齐寿。'……那猴王漂洋过海，直至西牛贺洲地界，访问仙道。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 158,
+     "old_fragment": "> \"那猴王听得此言，满心欢喜道：'我虽在洞天福地，亦不似前日欢喜。今日闻得佛与仙与神圣三者，躲过轮回，不生不灭，与天地山川齐寿。'……那猴王漂洋过海，直至西牛贺洲地界，访问仙道。\"\n>\n> —— 第一回（灵根育孕源流出）·孙悟空访道求永生",
+     "new_fragment": "> **据第1回概括：**那猴王听得此言，满心欢喜道：'我虽在洞天福地，亦不似前日欢喜。今日闻得佛与仙与神圣三者，躲过轮回，不生不灭，与天地山川齐寿。'……那猴王漂洋过海，直至西牛贺洲地界，访问仙道。\n>\n> （据第1回概括）（灵根育孕源流出）·孙悟空访道求永生"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-101",
+   "kind": "blockquote",
+   "text": "佛祖道：'孙悟空，你当年大闹天宫，被我压在五行山下。今保唐僧取经，亦属实心。你成佛之后，名号'斗战胜佛'。'……那大圣成佛后，方才觉悟，原来生死已脱，与天地齐寿。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 162,
+     "old_fragment": "> \"佛祖道：'孙悟空，你当年大闹天宫，被我压在五行山下。今保唐僧取经，亦属实心。你成佛之后，名号'斗战胜佛'。'……那大圣成佛后，方才觉悟，原来生死已脱，与天地齐寿。\"\n>\n> —— 第一百回（径回东土　五圣成真）·孙悟空成佛证永生",
+     "new_fragment": "> **据第100回概括：**佛祖道：'孙悟空，你当年大闹天宫，被我压在五行山下。今保唐僧取经，亦属实心。你成佛之后，名号'斗战胜佛'。'……那大圣成佛后，方才觉悟，原来生死已脱，与天地齐寿。\n>\n> （据第100回概括）（径回东土　五圣成真）·孙悟空成佛证永生"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-111",
+   "kind": "blockquote",
+   "text": "那老鼋自将白鼋驮着唐僧师徒，行至中途，问唐僧道：\"向年蒙尊师问到佛祖处，问我何时得脱本壳，佛祖言我'待汝万岁方脱本壳'，今日果应其言。\"唐僧道：\"我问佛祖，言汝寿算尚有，但不可以人身相托。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 39,
+     "old_fragment": "> 那老鼋自将白鼋驮着唐僧师徒，行至中途，问唐僧道：\"向年蒙尊师问到佛祖处，问我何时得脱本壳，佛祖言我'待汝万岁方脱本壳'，今日果应其言。\"唐僧道：\"我问佛祖，言汝寿算尚有，但不可以人身相托。\"\n>\n> —— 第99回 line 7059（通天河老鼋·生态互助与跨界·跨物种契约的脆弱性·人—动物互惠关系的极限）",
+     "new_fragment": "> **据第99回概括：**那老鼋自将白鼋驮着唐僧师徒，行至中途，问唐僧道：\"向年蒙尊师问到佛祖处，问我何时得脱本壳，佛祖言我'待汝万岁方脱本壳'，今日果应其言。\"唐僧道：\"我问佛祖，言汝寿算尚有，但不可以人身相托。\"\n>\n> （据第99回概括）（通天河老鼋·生态互助与跨界·跨物种契约的脆弱性·人—动物互惠关系的极限）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-124",
+   "kind": "blockquote",
+   "text": "菩萨将杨柳枝蘸出甘露，拂尘一掸，那龙即变作一匹白马。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 21,
+     "old_fragment": "> \"菩萨将杨柳枝蘸出甘露，拂尘一掸，那龙即变作一匹白马。\"\n>\n> —— 第十五回（蛇盘山诸神暗佑　鹰愁涧意马收缰）·白龙马化形——\"数据加载器\"接入",
+     "new_fragment": "> **据第15回概括：**菩萨将杨柳枝蘸出甘露，拂尘一掸，那龙即变作一匹白马。\n>\n> （据第15回概括）（蛇盘山诸神暗佑　鹰愁涧意马收缰）·白龙马化形——\"数据加载器\"接入"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-128",
+   "kind": "blockquote",
+   "text": "那猴在山中，却会行走跳跃，食草木，饮涧泉，采山花，觅树果；与狼虫为伴，虎豹为群，獐鹿为友，猕猿为亲；夜宿石崖之下，朝游峰洞之中。一日，与群猴避暑，都在松阴之下顽耍。……那猴道：'我如今寻了源头，你们何不拜我为王？'众猴听说，即拱伏无违。",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 14,
+     "old_fragment": "> \"那猴在山中，却会行走跳跃，食草木，饮涧泉，采山花，觅树果；与狼虫为伴，虎豹为群，獐鹿为友，猕猿为亲；夜宿石崖之下，朝游峰洞之中。一日，与群猴避暑，都在松阴之下顽耍。……那猴道：'我如今寻了源头，你们何不拜我为王？'众猴听说，即拱伏无违。\"\n>\n> —— 第一回（灵根育孕源流出　心性修持大道生）·石猴化生·信息源启动",
+     "new_fragment": "> **原文（第1回，source-001#p009）：**那猴在山中，却会行走跳跃，食草木，饮涧泉，采山花，觅树果；与狼虫为伴，虎豹为群，獐鹿为友，猕猿为亲；夜宿石崖之下，朝游峰洞之中。真是“山中无甲子，寒尽不知年。”一朝天气炎热，与群猴避暑，都在松阴之下顽耍。"
+    }
+   ],
+   "anchor": "source-001#p009",
+   "chapter": 1,
+   "replacement": "那猴在山中，却会行走跳跃，食草木，饮涧泉，采山花，觅树果；与狼虫为伴，虎豹为群，獐鹿为友，猕猿为亲；夜宿石崖之下，朝游峰洞之中。真是“山中无甲子，寒尽不知年。”一朝天气炎热，与群猴避暑，都在松阴之下顽耍。",
+   "sentence_ratio": 0.746,
+   "clause_coverage": 0.634
+  },
+  {
+   "doc_id": "topic-128",
+   "kind": "blockquote",
+   "text": "三藏见他戴上帽子，就不吃粥，悄悄的到后面，把那嵌金花帽的儿藏了。又见那行者回头，三藏又诵起来。行者叫道：'头疼！头疼！莫念！莫念！'……行者道：'师父，你何苦这般念他？'三藏道：'你这猴子，又来弄嘴。我这念头一动，你便疼的紧。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 18,
+     "old_fragment": "> \"三藏见他戴上帽子，就不吃粥，悄悄的到后面，把那嵌金花帽的儿藏了。又见那行者回头，三藏又诵起来。行者叫道：'头疼！头疼！莫念！莫念！'……行者道：'师父，你何苦这般念他？'三藏道：'你这猴子，又来弄嘴。我这念头一动，你便疼的紧。'\"\n>\n> —— 第十四回（心猿归正六贼无踪）·紧箍儿具身化·信息编码装置启动",
+     "new_fragment": "> **据第14回概括：**三藏见他戴上帽子，就不吃粥，悄悄的到后面，把那嵌金花帽的儿藏了。又见那行者回头，三藏又诵起来。行者叫道：'头疼！头疼！莫念！莫念！'……行者道：'师父，你何苦这般念他？'三藏道：'你这猴子，又来弄嘴。我这念头一动，你便疼的紧。'\n>\n> （据第14回概括）（心猿归正六贼无踪）·紧箍儿具身化·信息编码装置启动"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-128",
+   "kind": "blockquote",
+   "text": "如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 22,
+     "old_fragment": "> \"如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马——五圣成真，皆大欢喜。\"\n>\n> —— 第一百回（径回东土五圣成真）·五圣成真·神圣信息传递完成",
+     "new_fragment": "> **据第100回概括：**如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马——五圣成真，皆大欢喜。\n>\n> （据第100回概括）（径回东土五圣成真）·五圣成真·神圣信息传递完成"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-130",
+   "kind": "blockquote",
+   "text": "如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 27,
+     "old_fragment": "> \"如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马——五圣成真，皆大欢喜。\"\n>\n> —— 第一百回（径回东土五圣成真）·五圣成真·宏大叙事的收束",
+     "new_fragment": "> **据第100回概括：**如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马——五圣成真，皆大欢喜。\n>\n> （据第100回概括）（径回东土五圣成真）·五圣成真·宏大叙事的收束"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-133",
+   "kind": "blockquote",
+   "text": "我佛造经传极乐，观图劝化度苦人。三藏：如来有言，\"我有《法》一藏，论天之机；有《论》一藏，度人之经；有《经》一藏，五千零四十八卷。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 18,
+     "old_fragment": "> \"我佛造经传极乐，观图劝化度苦人。三藏：如来有言，\"我有《法》一藏，论天之机；有《论》一藏，度人之经；有《经》一藏，五千零四十八卷。\"\n>\n> —— 第八回（我佛造经传极乐　观音奉旨上长安）·取经项目启动·媒介契约的缔结",
+     "new_fragment": "> **据第8回概括：**我佛造经传极乐，观图劝化度苦人。三藏：如来有言，\"我有《法》一藏，论天之机；有《论》一藏，度人之经；有《经》一藏，五千零四十八卷。\n>\n> （据第8回概括）（我佛造经传极乐　观音奉旨上长安）·取经项目启动·媒介契约的缔结"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-133",
+   "kind": "blockquote",
+   "text": "那长老捧了袈裟，立于文武之前，将袈裟抖开，但见：满堂绮绣，四壁绫罗，无不赞叹。菩萨当堂说法，大阐玄理。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 22,
+     "old_fragment": "> \"那长老捧了袈裟，立于文武之前，将袈裟抖开，但见：满堂绮绣，四壁绫罗，无不赞叹。菩萨当堂说法，大阐玄理。\"\n>\n> —— 第十二回（玄奘秉诚建大会　观音显像化金蝉）·水陆大会·印刷媒介仪式的公开上演",
+     "new_fragment": "> **据第12回概括：**那长老捧了袈裟，立于文武之前，将袈裟抖开，但见：满堂绮绣，四壁绫罗，无不赞叹。菩萨当堂说法，大阐玄理。\n>\n> （据第12回概括）（玄奘秉诚建大会　观音显像化金蝉）·水陆大会·印刷媒介仪式的公开上演"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-134",
+   "kind": "blockquote",
+   "text": "如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 27,
+     "old_fragment": "> \"如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马——五圣成真，皆大欢喜。\"\n>\n> —— 第一百回（径回东土五圣成真）·五圣成真·存在的本真状态与超越",
+     "new_fragment": "> **据第100回概括：**如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马——五圣成真，皆大欢喜。\n>\n> （据第100回概括）（径回东土五圣成真）·五圣成真·存在的本真状态与超越"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-136",
+   "kind": "blockquote",
+   "text": "如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 22,
+     "old_fragment": "> \"如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马——五圣成真，皆大欢喜。\"\n>\n> —— 第一百回（径回东土五圣成真）·五圣成真·能指链的闭合",
+     "new_fragment": "> **据第100回概括：**如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马——五圣成真，皆大欢喜。\n>\n> （据第100回概括）（径回东土五圣成真）·五圣成真·能指链的闭合"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-137",
+   "kind": "blockquote",
+   "text": "如来因孟秋望日，自孟秋望日至此十三年矣。乃对众言曰：'我今有三藏真经，可以劝化度人。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 27,
+     "old_fragment": "> \"如来因孟秋望日，自孟秋望日至此十三年矣。乃对众言曰：'我今有三藏真经，可以劝化度人。'\"\n>\n> —— 第八回（我佛造经传极乐　观音奉旨上长安）·取经项目启动·仁政度人的政治发心",
+     "new_fragment": "> **据第8回概括：**如来因孟秋望日，自孟秋望日至此十三年矣。乃对众言曰：'我今有三藏真经，可以劝化度人。'\n>\n> （据第8回概括）（我佛造经传极乐　观音奉旨上长安）·取经项目启动·仁政度人的政治发心"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-137",
+   "kind": "blockquote",
+   "text": "太宗道：'御弟，今日愿立誓约：朕留在此，你可回去，传朕地震之音。'……那泾河龙王的冤业已解。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 31,
+     "old_fragment": "> \"太宗道：'御弟，今日愿立誓约：朕留在此，你可回去，传朕地震之音。'……那泾河龙王的冤业已解。\"\n>\n> —— 第十一回（还受生唐王遵善果　度孤魂萧瑀正空门）·太宗地府还魂·民本反思的政治觉醒",
+     "new_fragment": "> **据第11回概括：**太宗道：'御弟，今日愿立誓约：朕留在此，你可回去，传朕地震之音。'……那泾河龙王的冤业已解。\n>\n> （据第11回概括）（还受生唐王遵善果　度孤魂萧瑀正空门）·太宗地府还魂·民本反思的政治觉醒"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-139",
+   "kind": "blockquote",
+   "text": "菩萨道：'善哉！善哉！你徒弟共有几人？'三藏道：'三个。'菩萨道：'着那个簿子上登了号头，勾消了灾愆，方才过去。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 22,
+     "old_fragment": "> \"菩萨道：'善哉！善哉！你徒弟共有几人？'三藏道：'三个。'菩萨道：'着那个簿子上登了号头，勾消了灾愆，方才过去。'\"\n>\n> —— 第九十九回（九九数完魔划尽　三三行满道归根）·九九归真——游戏\"通关条件\"达成",
+     "new_fragment": "> **据第99回概括：**菩萨道：'善哉！善哉！你徒弟共有几人？'三藏道：'三个。'菩萨道：'着那个簿子上登了号头，勾消了灾愆，方才过去。'\n>\n> （据第99回概括）（九九数完魔划尽　三三行满道归根）·九九归真——游戏\"通关条件\"达成"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-140",
+   "kind": "blockquote",
+   "text": "大圣道：'皇帝轮流做，明年到我家。'如来道：'你除了长生之法，可有无穷变化，怎生到我掌中？'大圣道：'我一筋斗十万八千里。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 19,
+     "old_fragment": "> \"大圣道：'皇帝轮流做，明年到我家。'如来道：'你除了长生之法，可有无穷变化，怎生到我掌中？'大圣道：'我一筋斗十万八千里。'\"\n>\n> —— 第七回 line 864（如来掌心·否定辩证法起点·大圣的\"否定\"与如来的\"辩证\"）",
+     "new_fragment": "> **据第7回概括：**大圣道：'皇帝轮流做，明年到我家。'如来道：'你除了长生之法，可有无穷变化，怎生到我掌中？'大圣道：'我一筋斗十万八千里。'\n>\n> （据第7回概括）（如来掌心·否定辩证法起点·大圣的\"否定\"与如来的\"辩证\"）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-140",
+   "kind": "blockquote",
+   "text": "如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 23,
+     "old_fragment": "> \"如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马——五圣成真，皆大欢喜。\"\n>\n> —— 第一百回 line 7085（五圣成真·功能整合起点·AGIL 系统的圆满收束）",
+     "new_fragment": "> **据第100回概括：**如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马——五圣成真，皆大欢喜。\n>\n> （据第100回概括）（五圣成真·功能整合起点·AGIL 系统的圆满收束）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-141",
+   "kind": "blockquote",
+   "text": "如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 27,
+     "old_fragment": "> \"如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马——五圣成真，皆大欢喜。\"\n>\n> —— 第一百回（径回东土五圣成真）·五圣成真·符号系统的圆满收束",
+     "new_fragment": "> **据第100回概括：**如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马——五圣成真，皆大欢喜。\n>\n> （据第100回概括）（径回东土五圣成真）·五圣成真·符号系统的圆满收束"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-142",
+   "kind": "blockquote",
+   "text": "三藏见他戴上帽子，就不吃粮食，却默默的念那《定心真言》。行者扑的跌倒在地，双手按着头上箍，只教：'莫念！莫念！念动我就头疼了！'……行者道：'师父，你怎麼这等量小？我又没甚歹意，怎么就念起来？'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 18,
+     "old_fragment": "> \"三藏见他戴上帽子，就不吃粮食，却默默的念那《定心真言》。行者扑的跌倒在地，双手按着头上箍，只教：'莫念！莫念！念动我就头疼了！'……行者道：'师父，你怎麼这等量小？我又没甚歹意，怎么就念起来？'\"\n>\n> —— 第十四回（心猿归正　六贼无踪）·紧箍儿作为\"负反馈装置\"——念咒（误差信号）→收缩（调整）→服从（稳态）",
+     "new_fragment": "> **据第14回概括：**三藏见他戴上帽子，就不吃粮食，却默默的念那《定心真言》。行者扑的跌倒在地，双手按着头上箍，只教：'莫念！莫念！念动我就头疼了！'……行者道：'师父，你怎麼这等量小？我又没甚歹意，怎么就念起来？'\n>\n> （据第14回概括）（心猿归正　六贼无踪）·紧箍儿作为\"负反馈装置\"——念咒（误差信号）→收缩（调整）→服从（稳态）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-142",
+   "kind": "blockquote",
+   "text": "菩萨方将木鱼儿收住，扯住唐僧道：'取经人，你船上九九之数尚欠一难，怎麼就回？'……那通天河老鼋因问真经湿了一半，将师徒驮在水中，故生此难。……九九归真，乃诸天积算，不可亏损。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 22,
+     "old_fragment": "> \"菩萨方将木鱼儿收住，扯住唐僧道：'取经人，你船上九九之数尚欠一难，怎麼就回？'……那通天河老鼋因问真经湿了一半，将师徒驮在水中，故生此难。……九九归真，乃诸天积算，不可亏损。\"\n>\n> —— 第九十九回（九九数完魔划尽　三三行满道归根）·八十一难\"九九归真\"——取经系统通过全部\"压力测试\"系统\"达标\"",
+     "new_fragment": "> **据第99回概括：**菩萨方将木鱼儿收住，扯住唐僧道：'取经人，你船上九九之数尚欠一难，怎麼就回？'……那通天河老鼋因问真经湿了一半，将师徒驮在水中，故生此难。……九九归真，乃诸天积算，不可亏损。\n>\n> （据第99回概括）（九九数完魔划尽　三三行满道归根）·八十一难\"九九归真\"——取经系统通过全部\"压力测试\"系统\"达标\""
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-144",
+   "kind": "blockquote",
+   "text": "三藏见他戴上帽子，就不吃粥，悄悄的到后面，把那嵌金花帽的儿藏了。又见那行者回头，三藏又诵起来。行者叫道：'头疼！头疼！莫念！莫念！'……行者道：'师父，你何苦这般念他？'三藏道：'你这猴子，又来弄嘴。我这念头一动，你便疼的紧。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 22,
+     "old_fragment": "> \"三藏见他戴上帽子，就不吃粥，悄悄的到后面，把那嵌金花帽的儿藏了。又见那行者回头，三藏又诵起来。行者叫道：'头疼！头疼！莫念！莫念！'……行者道：'师父，你何苦这般念他？'三藏道：'你这猴子，又来弄嘴。我这念头一动，你便疼的紧。'\"\n>\n> —— 第十四回（心猿归正六贼无踪）·紧箍儿具身化·制度演化的编码节点",
+     "new_fragment": "> **据第14回概括：**三藏见他戴上帽子，就不吃粥，悄悄的到后面，把那嵌金花帽的儿藏了。又见那行者回头，三藏又诵起来。行者叫道：'头疼！头疼！莫念！莫念！'……行者道：'师父，你何苦这般念他？'三藏道：'你这猴子，又来弄嘴。我这念头一动，你便疼的紧。'\n>\n> （据第14回概括）（心猿归正六贼无踪）·紧箍儿具身化·制度演化的编码节点"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-146",
+   "kind": "blockquote",
+   "text": "如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 31,
+     "old_fragment": "> \"如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马——五圣成真，皆大欢喜。\"\n>\n> —— 第一百回（径回东土五圣成真）·五圣成真·文本的不可终结性与幽灵的留存",
+     "new_fragment": "> **据第100回概括：**如来佛祖令燃灯古佛念了名字，唐三藏、孙悟空、猪悟能、沙悟净、白龙马五位，俱各成真。旃檀功德佛、斗战胜佛、净坛使者、金身罗汉、八部天龙马——五圣成真，皆大欢喜。\n>\n> （据第100回概括）（径回东土五圣成真）·五圣成真·文本的不可终结性与幽灵的留存"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-148",
+   "kind": "blockquote",
+   "text": "悟空道：'似这般可得长生么？'祖师道：'不得长生，却似壁里安柱。'悟空道：'我也不学。'祖师道：'教你'动'字门中之道，如何？'悟空道：'……也不学。'",
+   "original_grade": "paraphrase",
+   "review_class": "C",
+   "treatment": "replace_original",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 18,
+     "old_fragment": "> \"悟空道：'似这般可得长生么？'祖师道：'不得长生，却似壁里安柱。'悟空道：'我也不学。'祖师道：'教你'动'字门中之道，如何？'悟空道：'……也不学。'\"\n>\n> —— 第二回（悟彻菩提真妙理　断魔归本合元神）·学艺辨择——心智模块的\"领域特异\"训练",
+     "new_fragment": "> **原文（第2回，source-002#p007）：**悟空道：“似这般可得长生么？”祖师道：“不能！不能！”悟空道：不学！不学！"
+    }
+   ],
+   "anchor": "source-002#p007",
+   "chapter": 2,
+   "replacement": "悟空道：“似这般可得长生么？”祖师道：“不能！不能！”悟空道：不学！不学！",
+   "sentence_ratio": 0.587,
+   "clause_coverage": 0.364
+  },
+  {
+   "doc_id": "topic-148",
+   "kind": "blockquote",
+   "text": "那行者立起身来，抚掌道：'妙啊！妙啊！'……三藏道：'你这猴子，又来弄嘴。我这念头一动，你便疼的紧。'行者道：'师父，你何苦这般念他？'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 22,
+     "old_fragment": "> \"那行者立起身来，抚掌道：'妙啊！妙啊！'……三藏道：'你这猴子，又来弄嘴。我这念头一动，你便疼的紧。'行者道：'师父，你何苦这般念他？'\"\n>\n> —— 第十四回（心猿归正　六贼无踪）·紧箍儿具身化——心智的\"外部约束模块\"接入",
+     "new_fragment": "> **据第14回概括：**那行者立起身来，抚掌道：'妙啊！妙啊！'……三藏道：'你这猴子，又来弄嘴。我这念头一动，你便疼的紧。'行者道：'师父，你何苦这般念他？'\n>\n> （据第14回概括）（心猿归正　六贼无踪）·紧箍儿具身化——心智的\"外部约束模块\"接入"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-195",
+   "kind": "blockquote",
+   "text": "那尊者直至灵霄门外，传法旨道：'叫悟空出来，看他怎么妆琢。'……如来笑曰：'我是西方极乐世界释迦牟尼尊者，南无阿弥陀佛。今闻你猖狂村野，屡反天宫，实乃天数，非人力所能治也。'……如来佛祖按指一压，那大圣被压在五行山下，五指化作出金、木、水、火、土五座联山，唤名'五行山'，把他轻轻压住。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 22,
+     "old_fragment": "> \"那尊者直至灵霄门外，传法旨道：'叫悟空出来，看他怎么妆琢。'……如来笑曰：'我是西方极乐世界释迦牟尼尊者，南无阿弥陀佛。今闻你猖狂村野，屡反天宫，实乃天数，非人力所能治也。'……如来佛祖按指一压，那大圣被压在五行山下，五指化作出金、木、水、火、土五座联山，唤名'五行山'，把他轻轻压住。\"\n>\n> —— 第七回（八卦炉中逃大圣　五行山下定心猿）·佛祖法相·神圣视觉的极致显现",
+     "new_fragment": "> **据第7回概括：**那尊者直至灵霄门外，传法旨道：'叫悟空出来，看他怎么妆琢。'……如来笑曰：'我是西方极乐世界释迦牟尼尊者，南无阿弥陀佛。今闻你猖狂村野，屡反天宫，实乃天数，非人力所能治也。'……如来佛祖按指一压，那大圣被压在五行山下，五指化作出金、木、水、火、土五座联山，唤名'五行山'，把他轻轻压住。\n>\n> （据第7回概括）（八卦炉中逃大圣　五行山下定心猿）·佛祖法相·神圣视觉的极致显现"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-195",
+   "kind": "blockquote",
+   "text": "好妖精，停下阴风，在那山凹里，摇身一变，变做个月貌花容的女儿……那八戒见他生得俊俏，呆子就动了凡心，忍不住胡言乱语……行者睁睛看处，原来是个粉骷髅，将他一棒打死。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 26,
+     "old_fragment": "> \"好妖精，停下阴风，在那山凹里，摇身一变，变做个月貌花容的女儿……那八戒见他生得俊俏，呆子就动了凡心，忍不住胡言乱语……行者睁睛看处，原来是个粉骷髅，将他一棒打死。\"\n>\n> —— 第二十七回（尸魔三戏唐三藏　圣僧恨逐美猴王）·白骨精三变·幻象与凝视的博弈",
+     "new_fragment": "> **据第27回概括：**好妖精，停下阴风，在那山凹里，摇身一变，变做个月貌花容的女儿……那八戒见他生得俊俏，呆子就动了凡心，忍不住胡言乱语……行者睁睛看处，原来是个粉骷髅，将他一棒打死。\n>\n> （据第27回概括）（尸魔三戏唐三藏　圣僧恨逐美猴王）·白骨精三变·幻象与凝视的博弈"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-195",
+   "kind": "blockquote",
+   "text": "女王闻奏，浑身肉痒，那淫情似火，呼的叫了一声，昏晕在地……三藏慌忙搀住女王，叫声'陛下！'那女王苏醒过来，扯住三藏道：'哥哥，你舍不得我，怎么舍得前去！'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 30,
+     "old_fragment": "> \"女王闻奏，浑身肉痒，那淫情似火，呼的叫了一声，昏晕在地……三藏慌忙搀住女王，叫声'陛下！'那女王苏醒过来，扯住三藏道：'哥哥，你舍不得我，怎么舍得前去！'\"\n>\n> —— 第五十四回（法性西来逢女国　心猿定计脱烟花）·女儿国凝视·性别凝视的倒转",
+     "new_fragment": "> **据第54回概括：**女王闻奏，浑身肉痒，那淫情似火，呼的叫了一声，昏晕在地……三藏慌忙搀住女王，叫声'陛下！'那女王苏醒过来，扯住三藏道：'哥哥，你舍不得我，怎么舍得前去！'\n>\n> （据第54回概括）（法性西来逢女国　心猿定计脱烟花）·女儿国凝视·性别凝视的倒转"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-195",
+   "kind": "blockquote",
+   "text": "佛祖笑道：'白本者，乃无字真经也。倒也是好的。'……阿傩、迦叶，传了无字真经。燃灯古佛在宝华龛上，暗暗的看，说道：'东土众生，愚迷不悟，只可传真经，不可传无字之本。'即命白雄尊者，作起神威，把无字经取了，换有字真经。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 34,
+     "old_fragment": "> \"佛祖笑道：'白本者，乃无字真经也。倒也是好的。'……阿傩、迦叶，传了无字真经。燃灯古佛在宝华龛上，暗暗的看，说道：'东土众生，愚迷不悟，只可传真经，不可传无字之本。'即命白雄尊者，作起神威，把无字经取了，换有字真经。\"\n>\n> —— 第九十八回（猿熟马驯方脱壳　功成行满见真如）·真经显现·文字从无字到有字的视觉转化",
+     "new_fragment": "> **据第98回概括：**佛祖笑道：'白本者，乃无字真经也。倒也是好的。'……阿傩、迦叶，传了无字真经。燃灯古佛在宝华龛上，暗暗的看，说道：'东土众生，愚迷不悟，只可传真经，不可传无字之本。'即命白雄尊者，作起神威，把无字经取了，换有字真经。\n>\n> （据第98回概括）（猿熟马驯方脱壳　功成行满见真如）·真经显现·文字从无字到有字的视觉转化"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-195",
+   "kind": "blockquote",
+   "text": "如来笑曰：'我是西方极乐世界释迦牟尼尊者，南无阿弥陀佛。今闻你猖狂村野，屡反天宫，实乃天数，非人力所能治也。……你虽有此法力，闻言你可走得我手掌之中么？'……那大圣收了如意棒，抖擞神威，将身一纵，站在佛祖手心里，却道声：'我已去，我已去！'……佛祖慧眼观看，见那猴王如来讲处，还只站在佛祖手心里。……佛祖翻掌一扑，把这猴王推出西天门外，如来的五指化作金、木、水、火、土五座联山，唤名'五行山'，把他轻轻压住。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 138,
+     "old_fragment": "> \"如来笑曰：'我是西方极乐世界释迦牟尼尊者，南无阿弥陀佛。今闻你猖狂村野，屡反天宫，实乃天数，非人力所能治也。……你虽有此法力，闻言你可走得我手掌之中么？'……那大圣收了如意棒，抖擞神威，将身一纵，站在佛祖手心里，却道声：'我已去，我已去！'……佛祖慧眼观看，见那猴王如来讲处，还只站在佛祖手心里。……佛祖翻掌一扑，把这猴王推出西天门外，如来的五指化作金、木、水、火、土五座联山，唤名'五行山'，把他轻轻压住。\"\n>\n> —— 第七回（八卦炉中逃大圣　五行山下定心猿）",
+     "new_fragment": "> **据第7回概括：**如来笑曰：'我是西方极乐世界释迦牟尼尊者，南无阿弥陀佛。今闻你猖狂村野，屡反天宫，实乃天数，非人力所能治也。……你虽有此法力，闻言你可走得我手掌之中么？'……那大圣收了如意棒，抖擞神威，将身一纵，站在佛祖手心里，却道声：'我已去，我已去！'……佛祖慧眼观看，见那猴王如来讲处，还只站在佛祖手心里。……佛祖翻掌一扑，把这猴王推出西天门外，如来的五指化作金、木、水、火、土五座联山，唤名'五行山'，把他轻轻压住。\n>\n> （据第7回概括）（八卦炉中逃大圣　五行山下定心猿）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-195",
+   "kind": "blockquote",
+   "text": "好妖精，停下阴风，在那山凹里，摇身一变，变做个月貌花容的女儿……那八戒见他生得俊俏，呆子就动了凡心，忍不住胡言乱语……行者睁睛看处，原来是个粉骷髅，将他一棒打死。……那妖精又变做一个老妇人……行者大喝道：'你又来！'飕的一棒，又打死。……那妖精又变做一个老翁……行者掣棒上前就打。……三藏大怒，念紧箍咒，逐走悟空。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 154,
+     "old_fragment": "> \"好妖精，停下阴风，在那山凹里，摇身一变，变做个月貌花容的女儿……那八戒见他生得俊俏，呆子就动了凡心，忍不住胡言乱语……行者睁睛看处，原来是个粉骷髅，将他一棒打死。……那妖精又变做一个老妇人……行者大喝道：'你又来！'飕的一棒，又打死。……那妖精又变做一个老翁……行者掣棒上前就打。……三藏大怒，念紧箍咒，逐走悟空。\"\n>\n> —— 第二十七回（尸魔三戏唐三藏　圣僧恨逐美猴王）",
+     "new_fragment": "> **据第27回概括：**好妖精，停下阴风，在那山凹里，摇身一变，变做个月貌花容的女儿……那八戒见他生得俊俏，呆子就动了凡心，忍不住胡言乱语……行者睁睛看处，原来是个粉骷髅，将他一棒打死。……那妖精又变做一个老妇人……行者大喝道：'你又来！'飕的一棒，又打死。……那妖精又变做一个老翁……行者掣棒上前就打。……三藏大怒，念紧箍咒，逐走悟空。\n>\n> （据第27回概括）（尸魔三戏唐三藏　圣僧恨逐美猴王）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-195",
+   "kind": "blockquote",
+   "text": "女王闻奏，浑身肉痒，那淫情似火，呼的叫了一声，昏晕在地……三藏慌忙搀住女王，叫声'陛下！'那女王苏醒过来，扯住三藏道：'哥哥，你舍不得我，怎么舍得前去！'……三藏不敢回言，只得出关而去。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 170,
+     "old_fragment": "> \"女王闻奏，浑身肉痒，那淫情似火，呼的叫了一声，昏晕在地……三藏慌忙搀住女王，叫声'陛下！'那女王苏醒过来，扯住三藏道：'哥哥，你舍不得我，怎么舍得前去！'……三藏不敢回言，只得出关而去。\"\n>\n> —— 第五十四回（法性西来逢女国　心猿定计脱烟花）",
+     "new_fragment": "> **据第54回概括：**女王闻奏，浑身肉痒，那淫情似火，呼的叫了一声，昏晕在地……三藏慌忙搀住女王，叫声'陛下！'那女王苏醒过来，扯住三藏道：'哥哥，你舍不得我，怎么舍得前去！'……三藏不敢回言，只得出关而去。\n>\n> （据第54回概括）（法性西来逢女国　心猿定计脱烟花）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-195",
+   "kind": "blockquote",
+   "text": "佛祖笑道：'白本者，乃无字真经也。倒也是好的。'……阿傩、迦叶，传了无字真经。燃灯古佛在宝华龛上，暗暗的看，说道：'东土众生，愚迷不悟，只可传真经，不可传无字之本。'即命白雄尊者，作起神威，把无字经取了，换有字真经。……白雄尊者赶上行者，把经包一搓，那经本飕的落下，行者捧起看时，却是白本。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 186,
+     "old_fragment": "> \"佛祖笑道：'白本者，乃无字真经也。倒也是好的。'……阿傩、迦叶，传了无字真经。燃灯古佛在宝华龛上，暗暗的看，说道：'东土众生，愚迷不悟，只可传真经，不可传无字之本。'即命白雄尊者，作起神威，把无字经取了，换有字真经。……白雄尊者赶上行者，把经包一搓，那经本飕的落下，行者捧起看时，却是白本。\"\n>\n> —— 第九十八回（猿熟马驯方脱壳　功成行满见真如）",
+     "new_fragment": "> **据第98回概括：**佛祖笑道：'白本者，乃无字真经也。倒也是好的。'……阿傩、迦叶，传了无字真经。燃灯古佛在宝华龛上，暗暗的看，说道：'东土众生，愚迷不悟，只可传真经，不可传无字之本。'即命白雄尊者，作起神威，把无字经取了，换有字真经。……白雄尊者赶上行者，把经包一搓，那经本飕的落下，行者捧起看时，却是白本。\n>\n> （据第98回概括）（猿熟马驯方脱壳　功成行满见真如）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-195",
+   "kind": "blockquote",
+   "text": "（观音）递与唐僧一个金箍儿，……那行者浑身疼痛，口里哼哼的道：'师父，莫念了！我疼！我疼！'……三藏道：'你既不任性，我便不念。'行者头上的箍儿，自然而然的退了。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 216,
+     "old_fragment": "> \"（观音）递与唐僧一个金箍儿，……那行者浑身疼痛，口里哼哼的道：'师父，莫念了！我疼！我疼！'……三藏道：'你既不任性，我便不念。'行者头上的箍儿，自然而然的退了。\"\n>\n> —— 第十四回（心猿归正　六贼无踪）",
+     "new_fragment": "> **据第14回概括：**（观音）递与唐僧一个金箍儿，……那行者浑身疼痛，口里哼哼的道：'师父，莫念了！我疼！我疼！'……三藏道：'你既不任性，我便不念。'行者头上的箍儿，自然而然的退了。\n>\n> （据第14回概括）（心猿归正　六贼无踪）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-196",
+   "kind": "blockquote",
+   "text": "行者头疼毛竖，耳红面赤，眼胀头昏，满地打滚，只教：'莫念！莫念！念动我就疼了！'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 22,
+     "old_fragment": "> \"行者头疼毛竖，耳红面赤，眼胀头昏，满地打滚，只教：'莫念！莫念！念动我就疼了！'\"——第十四回（心猿归正 六贼无踪）",
+     "new_fragment": "> **据第14回概括：**行者头疼毛竖，耳红面赤，眼胀头昏，满地打滚，只教：'莫念！莫念！念动我就疼了！'（据第14回概括）（心猿归正 六贼无踪）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-196",
+   "kind": "blockquote",
+   "text": "拿起那宝贝，却是一根铁柱子，两头有金箍，中间一段乌铁。搬在手中，恰似绣花针一般。等他还原，行者道：'再短细些更好。'那宝贝真个又短细些。……共重一万三千五百斤。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 24,
+     "old_fragment": "> \"拿起那宝贝，却是一根铁柱子，两头有金箍，中间一段乌铁。搬在手中，恰似绣花针一般。等他还原，行者道：'再短细些更好。'那宝贝真个又短细些。……共重一万三千五百斤。\"——第三回（四海千山皆拱伏 九幽十类尽除名）",
+     "new_fragment": "> **据第3回概括：**拿起那宝贝，却是一根铁柱子，两头有金箍，中间一段乌铁。搬在手中，恰似绣花针一般。等他还原，行者道：'再短细些更好。'那宝贝真个又短细些。……共重一万三千五百斤。（据第3回概括）（四海千山皆拱伏 九幽十类尽除名）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-196",
+   "kind": "blockquote",
+   "text": "行者去耳朵里掣出棒来，迎风一晃，碗来粗细。那妖精急忙拿起一柄宝刀，迎战行者。两个在半空中，杀得不分上下。行者见他手段高强，暗暗的喝彩道：'好妖怪！好妖怪！'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 81,
+     "old_fragment": "> \"行者去耳朵里掣出棒来，迎风一晃，碗来粗细。那妖精急忙拿起一柄宝刀，迎战行者。两个在半空中，杀得不分上下。行者见他手段高强，暗暗的喝彩道：'好妖怪！好妖怪！'\"——第三十二回（平顶山功曹传信 莲花洞木母逢灾）",
+     "new_fragment": "> **据第32回概括：**行者去耳朵里掣出棒来，迎风一晃，碗来粗细。那妖精急忙拿起一柄宝刀，迎战行者。两个在半空中，杀得不分上下。行者见他手段高强，暗暗的喝彩道：'好妖怪！好妖怪！'（据第32回概括）（平顶山功曹传信 莲花洞木母逢灾）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-196",
+   "kind": "blockquote",
+   "text": "连念了几遍咒语，叫'小！小！小！'那棒就小得如毫毛一般，行者才拿在手中，藏在耳朵里。却去后边取了一根绣花针，等他来时，哄他一哄。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 93,
+     "old_fragment": "> \"连念了几遍咒语，叫'小！小！小！'那棒就小得如毫毛一般，行者才拿在手中，藏在耳朵里。却去后边取了一根绣花针，等他来时，哄他一哄。\"——第三回（四海千山皆拱伏 九幽十类尽除名）",
+     "new_fragment": "> **据第3回概括：**连念了几遍咒语，叫'小！小！小！'那棒就小得如毫毛一般，行者才拿在手中，藏在耳朵里。却去后边取了一根绣花针，等他来时，哄他一哄。（据第3回概括）（四海千山皆拱伏 九幽十类尽除名）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-196",
+   "kind": "blockquote",
+   "text": "行者道：'我叫你，你敢答应么？'那怪道：'我叫你，你敢答应么？'行者闻言，就绰了他一个绰，叫他道：'者行孙！'那怪应了一声，飕的装在里面。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 117,
+     "old_fragment": "> \"行者道：'我叫你，你敢答应么？'那怪道：'我叫你，你敢答应么？'行者闻言，就绰了他一个绰，叫他道：'者行孙！'那怪应了一声，飕的装在里面。\"——第三十五回（外道施威欺正性 心猿获宝伏邪魔）",
+     "new_fragment": "> **据第35回概括：**行者道：'我叫你，你敢答应么？'那怪道：'我叫你，你敢答应么？'行者闻言，就绰了他一个绰，叫他道：'者行孙！'那怪应了一声，飕的装在里面。（据第35回概括）（外道施威欺正性 心猿获宝伏邪魔）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-197",
+   "kind": "blockquote",
+   "text": "那猴王睁开火眼金睛，仔细看时，却是个粉骷髅，将他一棒打死。三藏大惊道：'你这泼猴，又打杀人了！'行者道：'师父，你认错了。那不是人，是个妖精。'三藏道：'我看明明是个女子，你怎么说是妖精？'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 22,
+     "old_fragment": "> \"那猴王睁开火眼金睛，仔细看时，却是个粉骷髅，将他一棒打死。三藏大惊道：'你这泼猴，又打杀人了！'行者道：'师父，你认错了。那不是人，是个妖精。'三藏道：'我看明明是个女子，你怎么说是妖精？'\"\n>\n> —— 第二十七回（尸魔三戏唐三藏　圣僧恨逐美猴王）·读者如何推理悟空与唐僧的心智分歧",
+     "new_fragment": "> **据第27回概括：**那猴王睁开火眼金睛，仔细看时，却是个粉骷髅，将他一棒打死。三藏大惊道：'你这泼猴，又打杀人了！'行者道：'师父，你认错了。那不是人，是个妖精。'三藏道：'我看明明是个女子，你怎么说是妖精？'\n>\n> （据第27回概括）（尸魔三戏唐三藏　圣僧恨逐美猴王）·读者如何推理悟空与唐僧的心智分歧"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-197",
+   "kind": "blockquote",
+   "text": "行者道：'师父，我若不打杀他，他便要吃你了。'三藏道：'我命在天，本不与他相干。你这泼猴，无端伤人，我又念那咒儿。'行者慌忙跪下道：'师父，莫念！莫念！我去也！我去也！'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 26,
+     "old_fragment": "> \"行者道：'师父，我若不打杀他，他便要吃你了。'三藏道：'我命在天，本不与他相干。你这泼猴，无端伤人，我又念那咒儿。'行者慌忙跪下道：'师父，莫念！莫念！我去也！我去也！'\"\n>\n> —— 第二十七回·读者的心智理论与角色归因",
+     "new_fragment": "> **据第27回概括：**行者道：'师父，我若不打杀他，他便要吃你了。'三藏道：'我命在天，本不与他相干。你这泼猴，无端伤人，我又念那咒儿。'行者慌忙跪下道：'师父，莫念！莫念！我去也！我去也！'\n>\n> （据第27回概括）·读者的心智理论与角色归因"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-197",
+   "kind": "blockquote",
+   "text": "三藏道：'悟能，你这一向在那裡？'八戒道：'我在那裡睡觉。'三藏道：'你睡觉时，可知行者在那裡？'八戒道：'我不晓得。'三藏道：'悟能，你既不晓得，可听见甚么响动？'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 30,
+     "old_fragment": "> \"三藏道：'悟能，你这一向在那裡？'八戒道：'我在那裡睡觉。'三藏道：'你睡觉时，可知行者在那裡？'八戒道：'我不晓得。'三藏道：'悟能，你既不晓得，可听见甚么响动？'\"\n>\n> —— 第三十二回（平顶山功曹传信　莲花洞木母逢灾）·读者的情景模型与信息追踪",
+     "new_fragment": "> **据第32回概括：**三藏道：'悟能，你这一向在那裡？'八戒道：'我在那裡睡觉。'三藏道：'你睡觉时，可知行者在那裡？'八戒道：'我不晓得。'三藏道：'悟能，你既不晓得，可听见甚么响动？'\n>\n> （据第32回概括）（平顶山功曹传信　莲花洞木母逢灾）·读者的情景模型与信息追踪"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-197",
+   "kind": "blockquote",
+   "text": "那呆子走得肚饥，路又难走，正在那裡抱怨道：'这般荒郊野地，又没个人家，叫我往那裡寻锅做饭？'沙僧道：'二哥，你且忍耐些，到前面自有化斋之处。'",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 34,
+     "old_fragment": "> \"那呆子走得肚饥，路又难走，正在那裡抱怨道：'这般荒郊野地，又没个人家，叫我往那裡寻锅做饭？'沙僧道：'二哥，你且忍耐些，到前面自有化斋之处。'\"\n>\n> —— 第二十八回（花果山群妖聚义　黑松林三藏逢魔）·群体心智与读者对团队动态的预测",
+     "new_fragment": "> **据第28回概括：**那呆子走得肚饥，路又难走，正在那裡抱怨道：'这般荒郊野地，又没个人家，叫我往那裡寻锅做饭？'沙僧道：'二哥，你且忍耐些，到前面自有化斋之处。'\n>\n> （据第28回概括）（花果山群妖聚义　黑松林三藏逢魔）·群体心智与读者对团队动态的预测"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-208",
+   "kind": "blockquote",
+   "text": "真行者落伽山诉苦，假猴王水帘洞誊文……一个在求归队，一个在另立门户。这是全书结构最冷的一次对照",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 30,
+     "old_fragment": "> \"真行者落伽山诉苦，假猴王水帘洞誊文……一个在求归队，一个在另立门户。这是全书结构最冷的一次对照——真身失语时，影子正在签字盖章。\"\n>\n> —— 第57回 line 4378-4379（真假美猴王·集体记忆的认证危机·两个悟空谁能被取经记忆群体承认）",
+     "new_fragment": "> **据第57回概括：**真行者落伽山诉苦，假猴王水帘洞誊文……一个在求归队，一个在另立门户。这是全书结构最冷的一次对照——真身失语时，影子正在签字盖章。\n>\n> （据第57回概括）（真假美猴王·集体记忆的认证危机·两个悟空谁能被取经记忆群体承认）"
+    },
+    {
+     "form": "blockquote",
+     "start_line": 163,
+     "old_fragment": "> \"真行者落伽山诉苦，假猴王水帘洞誊文……一个在求归队，一个在另立门户。这是全书结构最冷的一次对照——真身失语时，影子正在签字盖章。\"——第57回 line 4378-4379",
+     "new_fragment": "> **据第57回概括：**真行者落伽山诉苦，假猴王水帘洞誊文……一个在求归队，一个在另立门户。这是全书结构最冷的一次对照——真身失语时，影子正在签字盖章。（据第57回概括）"
+    }
+   ]
+  },
+  {
+   "doc_id": "topic-208",
+   "kind": "blockquote",
+   "text": "汝等俱是一心，且看二心竞斗而来也……如来先说'二心竞斗'，然后才讲六耳猕猴的故事。",
+   "original_grade": "not_found",
+   "review_class": "C",
+   "treatment": "dequote_paraphrase",
+   "occurrences": [
+    {
+     "form": "blockquote",
+     "start_line": 34,
+     "old_fragment": "> \"汝等俱是一心，且看二心竞斗而来也……如来先说'二心竞斗'，然后才讲六耳猕猴的故事。\"\n>\n> —— 第58回 line 4432-4434（二心搅乱大乾坤·集体记忆的仲裁·如来作为最终记忆仲裁者辨认二心）",
+     "new_fragment": "> **据第58回概括：**汝等俱是一心，且看二心竞斗而来也……如来先说'二心竞斗'，然后才讲六耳猕猴的故事。\n>\n> （据第58回概括）（二心搅乱大乾坤·集体记忆的仲裁·如来作为最终记忆仲裁者辨认二心）"
+    },
+    {
+     "form": "blockquote",
+     "start_line": 179,
+     "old_fragment": "> \"汝等俱是一心，且看二心竞斗而来也……如来先说'二心竞斗'，然后才讲六耳猕猴的故事。\"——第58回 line 4432-4434",
+     "new_fragment": "> **据第58回概括：**汝等俱是一心，且看二心竞斗而来也……如来先说'二心竞斗'，然后才讲六耳猕猴的故事。（据第58回概括）"
+    }
+   ]
+  }
+ ],
+ "changed_docs": 0,
+ "changed_doc_ids": [
+  "chapter-003",
+  "chapter-004",
+  "chapter-005",
+  "chapter-006",
+  "chapter-010",
+  "chapter-013",
+  "chapter-017",
+  "chapter-022",
+  "chapter-023",
+  "chapter-027",
+  "chapter-028",
+  "chapter-032",
+  "chapter-040",
+  "chapter-043",
+  "chapter-045",
+  "chapter-056",
+  "chapter-058",
+  "chapter-059",
+  "chapter-078",
+  "character-029",
+  "character-036",
+  "character-039",
+  "character-052",
+  "character-055",
+  "character-056",
+  "character-063",
+  "character-066",
+  "character-088",
+  "character-094",
+  "character-106",
+  "character-111",
+  "character-124",
+  "character-130",
+  "character-137",
+  "character-164",
+  "character-177",
+  "character-185",
+  "culture-004",
+  "deep-reading-008",
+  "deep-reading-010",
+  "deep-reading-033",
+  "deep-reading-038",
+  "deep-reading-039",
+  "poetry-019",
+  "topic-001",
+  "topic-004",
+  "topic-010",
+  "topic-012",
+  "topic-022",
+  "topic-024",
+  "topic-025",
+  "topic-027",
+  "topic-035",
+  "topic-037",
+  "topic-038",
+  "topic-039",
+  "topic-040",
+  "topic-041",
+  "topic-042",
+  "topic-045",
+  "topic-046",
+  "topic-047",
+  "topic-048",
+  "topic-050",
+  "topic-051",
+  "topic-052",
+  "topic-054",
+  "topic-060",
+  "topic-061",
+  "topic-062",
+  "topic-064",
+  "topic-077",
+  "topic-079",
+  "topic-087",
+  "topic-101",
+  "topic-111",
+  "topic-124",
+  "topic-128",
+  "topic-130",
+  "topic-133",
+  "topic-134",
+  "topic-136",
+  "topic-137",
+  "topic-139",
+  "topic-140",
+  "topic-141",
+  "topic-142",
+  "topic-144",
+  "topic-146",
+  "topic-148",
+  "topic-195",
+  "topic-196",
+  "topic-197",
+  "topic-208"
+ ],
+ "index_changed": 73,
+ "already_applied": 261,
+ "applied_changed_docs": 94
+}

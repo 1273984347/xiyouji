@@ -3,7 +3,7 @@
     "questions": 36,
     "answerable_questions": 32,
     "recall_at_5": 1.0,
-    "hit_at_1_rate": 0.531,
+    "hit_at_1_rate": 0.812,
     "refusal_questions": 4,
     "refusal_accuracy": 1.0,
     "failures": []
@@ -20,18 +20,18 @@
       ],
       "answerable": true,
       "ranked_top5": [
-        "character-061",
         "chapter-027",
-        "topic-113",
-        "topic-011",
-        "character-063"
+        "chapter-028",
+        "character-063",
+        "chapter-058",
+        "topic-011"
       ],
       "hit_at_5": true,
-      "hit_at_1": false,
+      "hit_at_1": true,
       "system_answerable": true,
-      "confidence": "medium",
-      "coverage": 0.5,
-      "top_score": 83.78,
+      "confidence": "high",
+      "coverage": 1.0,
+      "top_score": 126.41,
       "pass": true
     },
     {
@@ -48,16 +48,16 @@
       "ranked_top5": [
         "character-122",
         "chapter-027",
+        "chapter-024",
         "topic-011",
-        "culture-010",
-        "chapter-024"
+        "chapter-028"
       ],
       "hit_at_5": true,
       "hit_at_1": true,
       "system_answerable": true,
-      "confidence": "medium",
-      "coverage": 0.5,
-      "top_score": 305.56,
+      "confidence": "high",
+      "coverage": 0.639,
+      "top_score": 578.58,
       "pass": true
     },
     {
@@ -74,18 +74,18 @@
       ],
       "answerable": true,
       "ranked_top5": [
-        "character-192",
-        "chapter-060",
-        "source-060",
         "chapter-061",
-        "chapter-059"
+        "chapter-060",
+        "chapter-059",
+        "source-061",
+        "character-192"
       ],
       "hit_at_5": true,
       "hit_at_1": true,
       "system_answerable": true,
       "confidence": "high",
       "coverage": 1.0,
-      "top_score": 231.58,
+      "top_score": 554.94,
       "pass": true
     },
     {
@@ -101,18 +101,18 @@
       ],
       "answerable": true,
       "ranked_top5": [
-        "topic-006",
-        "character-061",
         "chapter-007",
+        "topic-006",
         "character-081",
-        "topic-087"
+        "topic-087",
+        "topic-001"
       ],
       "hit_at_5": true,
-      "hit_at_1": false,
+      "hit_at_1": true,
       "system_answerable": true,
       "confidence": "medium",
-      "coverage": 0.2,
-      "top_score": 192.77,
+      "coverage": 0.402,
+      "top_score": 341.69,
       "pass": true
     },
     {
@@ -128,18 +128,18 @@
       ],
       "answerable": true,
       "ranked_top5": [
-        "character-061",
         "topic-114",
-        "character-016",
+        "character-061",
         "topic-113",
-        "character-091"
+        "character-016",
+        "topic-032"
       ],
       "hit_at_5": true,
-      "hit_at_1": false,
+      "hit_at_1": true,
       "system_answerable": true,
-      "confidence": "medium",
-      "coverage": 0.5,
-      "top_score": 538.17,
+      "confidence": "high",
+      "coverage": 0.807,
+      "top_score": 440.47,
       "pass": true
     },
     {
@@ -154,18 +154,18 @@
       ],
       "answerable": true,
       "ranked_top5": [
-        "character-061",
         "character-016",
         "character-017",
+        "character-061",
         "topic-114",
-        "character-091"
+        "character-063"
       ],
       "hit_at_5": true,
-      "hit_at_1": false,
+      "hit_at_1": true,
       "system_answerable": true,
       "confidence": "medium",
-      "coverage": 0.0,
-      "top_score": 487.31,
+      "coverage": 0.474,
+      "top_score": 645.53,
       "pass": true
     },
     {
@@ -179,18 +179,18 @@
       ],
       "answerable": true,
       "ranked_top5": [
-        "source-061",
-        "chapter-061",
         "chapter-059",
-        "source-060",
-        "deep-reading-050"
+        "chapter-061",
+        "chapter-060",
+        "deep-reading-050",
+        "topic-108"
       ],
       "hit_at_5": true,
-      "hit_at_1": false,
+      "hit_at_1": true,
       "system_answerable": true,
       "confidence": "medium",
-      "coverage": 0.4,
-      "top_score": 83.67,
+      "coverage": 0.208,
+      "top_score": 237.6,
       "pass": true
     },
     {
@@ -207,8 +207,8 @@
       ],
       "answerable": true,
       "ranked_top5": [
-        "chapter-061",
         "chapter-059",
+        "chapter-061",
         "chapter-060",
         "deep-reading-050",
         "deep-reading-057"
@@ -217,8 +217,8 @@
       "hit_at_1": true,
       "system_answerable": true,
       "confidence": "medium",
-      "coverage": 0.5,
-      "top_score": 156.51,
+      "coverage": 0.309,
+      "top_score": 275.2,
       "pass": true
     },
     {
@@ -235,17 +235,17 @@
       "answerable": true,
       "ranked_top5": [
         "character-051",
-        "deep-reading-054",
         "character-052",
+        "deep-reading-054",
         "chapter-055",
-        "culture-026"
+        "chapter-053"
       ],
       "hit_at_5": true,
       "hit_at_1": true,
       "system_answerable": true,
-      "confidence": "medium",
-      "coverage": 0.0,
-      "top_score": 315.78,
+      "confidence": "high",
+      "coverage": 1.0,
+      "top_score": 921.21,
       "pass": true
     },
     {
@@ -267,14 +267,14 @@
         "character-140",
         "deep-reading-038",
         "topic-078",
-        "character-192"
+        "topic-060"
       ],
       "hit_at_5": true,
       "hit_at_1": true,
       "system_answerable": true,
       "confidence": "high",
       "coverage": 1.0,
-      "top_score": 717.69,
+      "top_score": 1012.41,
       "pass": true
     },
     {
@@ -293,16 +293,16 @@
       "ranked_top5": [
         "character-192",
         "character-100",
-        "character-101",
+        "chapter-060",
         "character-193",
-        "character-138"
+        "character-101"
       ],
       "hit_at_5": true,
       "hit_at_1": true,
       "system_answerable": true,
       "confidence": "medium",
-      "coverage": 0.5,
-      "top_score": 496.74,
+      "coverage": 0.474,
+      "top_score": 789.7,
       "pass": true
     },
     {
@@ -324,15 +324,15 @@
         "character-190",
         "character-187",
         "character-188",
-        "topic-020",
-        "character-195"
+        "character-195",
+        "chapter-034"
       ],
       "hit_at_5": true,
       "hit_at_1": false,
       "system_answerable": true,
       "confidence": "high",
       "coverage": 1.0,
-      "top_score": 261.95,
+      "top_score": 478.27,
       "pass": true
     },
     {
@@ -351,16 +351,16 @@
       "ranked_top5": [
         "character-209",
         "chapter-028",
-        "character-102",
+        "character-049",
         "chapter-031",
-        "topic-002"
+        "character-102"
       ],
       "hit_at_5": true,
       "hit_at_1": false,
       "system_answerable": true,
       "confidence": "high",
       "coverage": 1.0,
-      "top_score": 112.82,
+      "top_score": 184.11,
       "pass": true
     },
     {
@@ -381,15 +381,15 @@
         "character-209",
         "character-134",
         "deep-reading-010",
-        "chapter-029",
-        "character-208"
+        "character-208",
+        "chapter-030"
       ],
       "hit_at_5": true,
       "hit_at_1": true,
       "system_answerable": true,
       "confidence": "medium",
-      "coverage": 0.5,
-      "top_score": 757.32,
+      "coverage": 0.474,
+      "top_score": 1091.11,
       "pass": true
     },
     {
@@ -405,18 +405,18 @@
       ],
       "answerable": true,
       "ranked_top5": [
-        "chapter-026",
-        "source-026",
-        "poetry-004",
         "chapter-024",
-        "chapter-025"
+        "chapter-026",
+        "chapter-025",
+        "source-026",
+        "poetry-004"
       ],
       "hit_at_5": true,
       "hit_at_1": true,
       "system_answerable": true,
       "confidence": "high",
-      "coverage": 0.714,
-      "top_score": 175.79,
+      "coverage": 0.614,
+      "top_score": 254.18,
       "pass": true
     },
     {
@@ -433,18 +433,18 @@
       ],
       "answerable": true,
       "ranked_top5": [
-        "character-061",
+        "chapter-007",
+        "chapter-005",
         "character-063",
         "topic-075",
-        "chapter-007",
-        "chapter-018"
+        "character-081"
       ],
       "hit_at_5": true,
-      "hit_at_1": false,
+      "hit_at_1": true,
       "system_answerable": true,
       "confidence": "high",
-      "coverage": 0.6,
-      "top_score": 109.39,
+      "coverage": 0.69,
+      "top_score": 216.41,
       "pass": true
     },
     {
@@ -460,16 +460,16 @@
       "ranked_top5": [
         "chapter-048",
         "chapter-099",
-        "character-095",
-        "deep-reading-044",
-        "topic-015"
+        "chapter-049",
+        "chapter-047",
+        "character-095"
       ],
       "hit_at_5": true,
       "hit_at_1": true,
       "system_answerable": true,
-      "confidence": "high",
-      "coverage": 0.667,
-      "top_score": 186.17,
+      "confidence": "medium",
+      "coverage": 0.253,
+      "top_score": 312.05,
       "pass": true
     },
     {
@@ -484,18 +484,18 @@
       ],
       "answerable": true,
       "ranked_top5": [
-        "character-160",
         "character-158",
-        "topic-021",
-        "character-131",
-        "deep-reading-063"
+        "character-160",
+        "chapter-072",
+        "deep-reading-062",
+        "chapter-073"
       ],
       "hit_at_5": true,
-      "hit_at_1": false,
+      "hit_at_1": true,
       "system_answerable": true,
       "confidence": "high",
-      "coverage": 0.667,
-      "top_score": 378.57,
+      "coverage": 0.761,
+      "top_score": 536.78,
       "pass": true
     },
     {
@@ -512,18 +512,18 @@
       ],
       "answerable": true,
       "ranked_top5": [
-        "topic-078",
-        "character-083",
+        "character-103",
         "character-201",
-        "essay-011",
-        "character-103"
+        "topic-060",
+        "topic-078",
+        "character-083"
       ],
       "hit_at_5": true,
-      "hit_at_1": false,
+      "hit_at_1": true,
       "system_answerable": true,
       "confidence": "medium",
-      "coverage": 0.0,
-      "top_score": 226.37,
+      "coverage": 0.25,
+      "top_score": 586.42,
       "pass": true
     },
     {
@@ -542,14 +542,14 @@
         "chapter-065",
         "topic-188",
         "chapter-066",
-        "character-068"
+        "source-065"
       ],
       "hit_at_5": true,
       "hit_at_1": true,
       "system_answerable": true,
       "confidence": "high",
       "coverage": 1.0,
-      "top_score": 492.1,
+      "top_score": 794.4,
       "pass": true
     },
     {
@@ -563,17 +563,17 @@
       "answerable": true,
       "ranked_top5": [
         "character-170",
-        "character-206",
         "character-169",
         "source-049",
+        "chapter-049",
         "character-095"
       ],
       "hit_at_5": true,
       "hit_at_1": false,
       "system_answerable": true,
       "confidence": "medium",
-      "coverage": 0.2,
-      "top_score": 107.87,
+      "coverage": 0.293,
+      "top_score": 189.4,
       "pass": true
     },
     {
@@ -588,18 +588,18 @@
       ],
       "answerable": true,
       "ranked_top5": [
-        "character-028",
-        "character-119",
         "character-228",
         "topic-122",
-        "topic-031"
+        "character-119",
+        "character-124",
+        "deep-reading-056"
       ],
       "hit_at_5": true,
       "hit_at_1": false,
       "system_answerable": true,
-      "confidence": "medium",
+      "confidence": "high",
       "coverage": 1.0,
-      "top_score": 116.79,
+      "top_score": 148.83,
       "pass": true
     },
     {
@@ -616,15 +616,15 @@
         "character-086",
         "topic-104",
         "character-088",
-        "chapter-094",
-        "topic-033"
+        "essay-028",
+        "topic-096"
       ],
       "hit_at_5": true,
       "hit_at_1": true,
       "system_answerable": true,
       "confidence": "medium",
-      "coverage": 0.333,
-      "top_score": 159.4,
+      "coverage": 0.44,
+      "top_score": 218.37,
       "pass": true
     },
     {
@@ -638,18 +638,18 @@
       ],
       "answerable": true,
       "ranked_top5": [
-        "topic-109",
-        "character-105",
-        "chapter-019",
         "character-106",
-        "topic-096"
+        "topic-109",
+        "character-104",
+        "chapter-019",
+        "character-105"
       ],
       "hit_at_5": true,
       "hit_at_1": false,
       "system_answerable": true,
       "confidence": "high",
       "coverage": 1.0,
-      "top_score": 118.4,
+      "top_score": 278.11,
       "pass": true
     },
     {
@@ -664,18 +664,18 @@
       ],
       "answerable": true,
       "ranked_top5": [
-        "topic-021",
-        "topic-059",
-        "character-128",
+        "topic-112",
         "character-130",
-        "topic-112"
+        "character-128",
+        "topic-059",
+        "topic-021"
       ],
       "hit_at_5": true,
       "hit_at_1": false,
       "system_answerable": true,
       "confidence": "high",
       "coverage": 1.0,
-      "top_score": 145.53,
+      "top_score": 268.8,
       "pass": true
     },
     {
@@ -692,18 +692,18 @@
       ],
       "answerable": true,
       "ranked_top5": [
-        "chapter-045",
         "character-174",
-        "deep-reading-042",
+        "chapter-045",
+        "character-175",
         "chapter-046",
-        "character-175"
+        "chapter-044"
       ],
       "hit_at_5": true,
       "hit_at_1": true,
       "system_answerable": true,
       "confidence": "medium",
       "coverage": 0.0,
-      "top_score": 313.27,
+      "top_score": 544.49,
       "pass": true
     },
     {
@@ -719,18 +719,18 @@
       ],
       "answerable": true,
       "ranked_top5": [
-        "character-005",
+        "chapter-063",
+        "chapter-062",
         "deep-reading-051",
         "source-063",
-        "chapter-063",
-        "culture-017"
+        "deep-reading-052"
       ],
       "hit_at_5": true,
       "hit_at_1": true,
       "system_answerable": true,
       "confidence": "high",
-      "coverage": 0.9,
-      "top_score": 171.91,
+      "coverage": 0.751,
+      "top_score": 281.05,
       "pass": true
     },
     {
@@ -745,16 +745,16 @@
       "ranked_top5": [
         "chapter-078",
         "chapter-079",
-        "culture-013",
         "deep-reading-065",
-        "culture-010"
+        "culture-013",
+        "culture-015"
       ],
       "hit_at_5": true,
       "hit_at_1": true,
       "system_answerable": true,
       "confidence": "high",
-      "coverage": 0.9,
-      "top_score": 179.42,
+      "coverage": 0.778,
+      "top_score": 267.82,
       "pass": true
     },
     {
@@ -769,16 +769,17 @@
       "answerable": true,
       "ranked_top5": [
         "chapter-087",
-        "source-087",
         "chapter-086",
-        "deep-reading-067"
+        "source-087",
+        "deep-reading-067",
+        "chapter-085"
       ],
       "hit_at_5": true,
       "hit_at_1": true,
       "system_answerable": true,
       "confidence": "high",
       "coverage": 1.0,
-      "top_score": 188.6,
+      "top_score": 383.54,
       "pass": true
     },
     {
@@ -791,18 +792,18 @@
       "expected_chapters": [],
       "answerable": true,
       "ranked_top5": [
-        "topic-016",
         "topic-015",
-        "culture-028",
-        "chapter-099",
+        "topic-034",
+        "topic-176",
+        "topic-016",
         "essay-022"
       ],
       "hit_at_5": true,
-      "hit_at_1": false,
+      "hit_at_1": true,
       "system_answerable": true,
-      "confidence": "medium",
-      "coverage": 0.25,
-      "top_score": 84.2,
+      "confidence": "high",
+      "coverage": 0.649,
+      "top_score": 97.13,
       "pass": true
     },
     {
@@ -818,17 +819,17 @@
       "answerable": true,
       "ranked_top5": [
         "chapter-027",
+        "chapter-057",
         "source-027",
-        "topic-122",
-        "topic-197",
-        "topic-195"
+        "chapter-026",
+        "chapter-056"
       ],
       "hit_at_5": true,
       "hit_at_1": true,
       "system_answerable": true,
       "confidence": "medium",
-      "coverage": 0.5,
-      "top_score": 193.13,
+      "coverage": 0.466,
+      "top_score": 267.88,
       "pass": true
     },
     {
@@ -842,16 +843,16 @@
       "ranked_top5": [
         "character-028",
         "topic-059",
-        "character-131",
         "topic-063",
-        "culture-005"
+        "character-029",
+        "character-131"
       ],
       "hit_at_5": true,
       "hit_at_1": true,
       "system_answerable": true,
       "confidence": "high",
       "coverage": 1.0,
-      "top_score": 208.56,
+      "top_score": 176.28,
       "pass": true
     },
     {
@@ -862,17 +863,17 @@
       "answerable": false,
       "ranked_top5": [
         "character-061",
-        "topic-114",
         "character-063",
+        "topic-114",
         "topic-113",
-        "topic-110"
+        "topic-004"
       ],
       "hit_at_5": false,
       "hit_at_1": false,
       "system_answerable": false,
       "confidence": "insufficient",
       "coverage": 0.0,
-      "top_score": 94.43,
+      "top_score": 99.45,
       "pass": true
     },
     {
@@ -882,18 +883,18 @@
       "expected_chapters": [],
       "answerable": false,
       "ranked_top5": [
-        "topic-059",
         "topic-011",
-        "character-028",
+        "chapter-055",
         "character-029",
-        "chapter-055"
+        "topic-059",
+        "character-027"
       ],
       "hit_at_5": false,
       "hit_at_1": false,
       "system_answerable": false,
       "confidence": "insufficient",
       "coverage": 0.0,
-      "top_score": 51.13,
+      "top_score": 60.57,
       "pass": true
     },
     {
@@ -914,7 +915,7 @@
       "system_answerable": false,
       "confidence": "insufficient",
       "coverage": 0.0,
-      "top_score": 130.9,
+      "top_score": 133.66,
       "pass": true
     },
     {
@@ -924,18 +925,18 @@
       "expected_chapters": [],
       "answerable": false,
       "ranked_top5": [
-        "topic-080",
-        "topic-051",
-        "topic-120",
         "topic-128",
+        "topic-120",
+        "topic-051",
+        "topic-119",
         "topic-052"
       ],
       "hit_at_5": false,
       "hit_at_1": false,
       "system_answerable": false,
       "confidence": "insufficient",
-      "coverage": 0.4,
-      "top_score": 36.83,
+      "coverage": 0.403,
+      "top_score": 48.91,
       "pass": true
     }
   ]
