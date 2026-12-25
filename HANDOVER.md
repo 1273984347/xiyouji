@@ -30,7 +30,7 @@
 ## 一、当前进度（W1533 W1533 Rust 分层渐进改造 阶段0剖析Go51.7 阶段1零依赖试点4.42倍与双轨接入落地；更早批次详见 CHANGELOG.md）
 
 > **近四批已收官并推送（W1396–W1399·2026-12-03）**：W1396 Harness phase-1（doc-sync 适配器）/ W1397 pre-commit P0 根修 / W1398 Harness phase-2（a11y 单门禁）/ W1399 坑表 E-325 + Delivery Gate 近 19 批耗时实算——四批均已入 `origin/main`（区间 `553a7ad8b`..`6cb9feafd`），CI 全绿，细节见各批 CHANGELOG 段；此前「未 push / 在途」表述已由本批按 git 实况订正。
-> **当前在途 = 无**（2026-12-25 23:10：Rust 分层渐进改造·T142 计划件+报告件第 48 门禁全项符合；已完成=占号+preflight+阶段 0 Go 51.7%+P-01 解除（rustc/cargo 1.99.1）+ST-05 零依赖 Rust 试点（20 提交集 × site/docs 40 组逐行 0 差异、4.42×）+构建入口 `scripts/lint_links_rs/build.py` + 4.42×/五处根因修复专题文档 + **双轨接入落地**（`Makefile links` 与 `scripts/ci_sim.py`「全仓链接」切 Rust，`scripts/lint_links.py` 保留全功能正本，全仓 `--dir .` 32,628 行 0 差异）；当前断点=按用户令仍未提交未推送，`ci_sim.py` 因 HEAD 无 Rust 试点而「全仓链接」预期 fail-closed 红；下一步=用户批准提交后按 W1533 收官链提交并复跑 `python scripts/ci_sim.py` 归绿）
+> **当前在途 = 无**
 > **更早批次（W1396–W1443）已全部收官并推送**——逐批叙事见 [CHANGELOG.md](CHANGELOG.md)（按 W 号检索），此处不再留副本（W973 契约：HANDOVER 五区只进不出 ⇒ 已完成条目清除 + 指针化）。
 
 > **待办单一入口（2026-11-27 用户令）**：未完成项、进行中项与其可复算判据集中在 [TODOS.md](TODOS.md)（只列未完成·完成即删）；本区只记已完成批次的结论。
