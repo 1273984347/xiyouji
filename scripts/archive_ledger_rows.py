@@ -81,6 +81,10 @@ def _status_of(line):
 
 
 def move(keep, apply, src_p=None, arc_p=None):
+    if arc_p is None and not os.path.isdir(os.path.join(ROOT, "archive")):
+        # W1544（B 级瘦身批 2）：仓库 archive/ 已移出 ⇒ 行腾窗退役·优雅跳过（自测注入 arc_p 不受影响）
+        print("[SKIP] 台账归档容器已移出（W1544 B 级瘦身）·跳过行腾窗")
+        return 0
     src_p = src_p or os.path.join(ROOT, SRC)
     arc_p = arc_p or os.path.join(ROOT, ARC)
     lines = open(src_p, encoding="utf-8", newline="").read().split("\n")

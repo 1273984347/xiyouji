@@ -206,6 +206,18 @@ def test_clear_handover_idempotent():
     assert new == text
 
 
+def test_clear_handover_inflight_multi_keeps_other():
+    """W1544：多值锚点（并行在途批共存）只摘除本批号，其余保留；摘空才改「无」。"""
+    text = "> **当前在途 = W1544、W1543**（2026-12-26 开工：xxx）\n"
+    new, changed = bc.clear_handover_inflight_text(text, 1544)
+    assert changed is True
+    assert "**当前在途 = W1543**" in new
+    assert "2026-12-26 开工：xxx" in new, "断点说明被误删"
+    new2, changed2 = bc.clear_handover_inflight_text(new, 1543)
+    assert changed2 is True
+    assert "**当前在途 = 无**" in new2
+
+
 def test_closestatus_outside_steps_keeps_csp_contract():
     """closestatus 不入 STEPS ⇒ 既有「csp/cspcheck 末两步」契约（6 条单测硬断言）不被破坏；
     它由 main 在步骤循环之后单独调用（只改 markdown，不改内联脚本）。"""

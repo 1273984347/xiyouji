@@ -130,6 +130,22 @@ def fi_segments(text):
     return {int(m.group(1)[1:]) for m in RE_FI_SEG.finditer(text)}
 
 
+def _skip_broken_spec(path, established, fi_active, fi_established):
+    """不可解析历史 spec 是否可跳过（W1117/W1122/W1544）。
+
+    W1544（archive 退役）：低于顶段的历史坏 spec 视为已归档处理（段在已移出的归档卷）；
+    其余保持原语义——已立段且（file-index 面未启用或亦已立段）才跳过，一面未立仍 fail-closed。
+    """
+    m = re.search(r"_w(\d+)_spec\.json$", os.path.basename(path))
+    if not m:
+        return False
+    w = int(m.group(1))
+    top = max(established) if established else 0
+    if w < top:
+        return True
+    return w in established and (not fi_active or w in fi_established)
+
+
 def collect_pending_faces():
     """扫 spec，判定每个 spec 在 **CHANGELOG 面**与 **file-index 面**各自的立段状态。
 
@@ -173,16 +189,17 @@ def collect_pending_faces():
             # W1117 根修：历史 spec 可能含裸控制字符而不可解析 ⇒ 不阻断整个补段流程。
             # W1122：跳过条件由「CHANGELOG 已立段」收紧为「**两面皆已立段**」
             # ⇒ 一面已立一面未立的坏件仍阻断（该件确实需要补段 ⇒ fail-closed）。
-            m = re.search(r"_w(\d+)_spec\.json$", os.path.basename(p))
-            if m:
-                _w = int(m.group(1))
-                if _w in established and (not fi_active or _w in fi_established):
-                    continue
+            if _skip_broken_spec(p, established, fi_active, fi_established):
+                continue
             raise
         batch = spec.get("batch")
         if not batch:
             continue
         w = int(batch[1:])
+        _top = max(established) if established else 0
+        if w < _top:
+            # W1544（archive 退役）：低于顶段的历史批视为已归档处理（段在已移出的归档卷·不再补段）
+            continue
         need_cl = w not in established
         need_fi = fi_active and w not in fi_established
         if not need_cl and not need_fi:

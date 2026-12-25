@@ -417,9 +417,9 @@ def _self_test() -> int:
 
     # evaluate：窗口边界（SEG_WINDOW 过 / +1 红）+ 缺文件 fail-closed
     w = SEG_WINDOW
-    if evaluate({"CHANGELOG.md": w, os.path.join("scripts", "output", "file-index.md"): w, os.path.join("docs", "00-导读", "W批次编号对账表.md"): 60}) != []:
+    if evaluate({"CHANGELOG.md": w, os.path.join("scripts", "output", "file-index.md"): w, os.path.join("docs", "00-导读", "W批次编号对账表.md"): LEDGER_WINDOW}) != []:
         fails.append("负样本：恰在窗口上必须 0 FAIL")
-    out = evaluate({"CHANGELOG.md": w + 1, os.path.join("scripts", "output", "file-index.md"): 5, os.path.join("docs", "00-导读", "W批次编号对账表.md"): 60})
+    out = evaluate({"CHANGELOG.md": w + 1, os.path.join("scripts", "output", "file-index.md"): 5, os.path.join("docs", "00-导读", "W批次编号对账表.md"): LEDGER_WINDOW})
     if len(out) != 1 or str(w + 1) not in out[0]:
         fails.append("窗口 +1 段必须恰好产出 1 条 FAIL 且带计数")
     if evaluate({}) == []:
@@ -427,8 +427,8 @@ def _self_test() -> int:
 
     # 修法指引分治（W976）：台账超窗必须指向 archive_ledger_rows（段式工具不管台账）
     out_led = evaluate({"CHANGELOG.md": w, os.path.join("scripts", "output", "file-index.md"): w,
-                        os.path.join("docs", "00-导读", "W批次编号对账表.md"): 61})
-    if len(out_led) != 1 or "61" not in out_led[0] or "archive_ledger_rows" not in out_led[0]:
+                        os.path.join("docs", "00-导读", "W批次编号对账表.md"): LEDGER_WINDOW + 1})
+    if len(out_led) != 1 or str(LEDGER_WINDOW + 1) not in out_led[0] or "archive_ledger_rows" not in out_led[0]:
         fails.append("台账超窗必须恰好 1 条 FAIL 且指引 archive_ledger_rows")
 
     # ---- W1120 体积第二阈值（字节）·判据须可证伪 ----

@@ -90,7 +90,7 @@ W821/W824 补两个**判据精确**的机械触发点（只加提示行，**不�
 
 ## 四之三、四 subagent 并行模式（W257 历史模式·W1325 并入）
 
-> 来源：原 `dispatching-parallel-agents四subagent并行模式.md`（W257）；历史全文见 [archive/docs/复盘报告/dispatching-parallel-agents四subagent并行模式-ARCHIVE.md](../../archive/docs/复盘报告/dispatching-parallel-agents四subagent并行模式-ARCHIVE.md)。
+> 来源：原 `dispatching-parallel-agents四subagent并行模式.md`（W257）；历史全文见 archive/docs/复盘报告/dispatching-parallel-agents四subagent并行模式-ARCHIVE.md（W1544 archive 移出·git 历史可恢复）。
 
 - **适用**：4 个任务相互独立、无状态依赖、文件集两两不交；存在共享状态或顺序依赖时降级为串行或减少并行路数。
 - **执行**：主代理分发 → 四路并行 → 主代理五维 spot-check（文件存在性 / 结构完整性 / 核心内容 / footer 双索引 / 无占位符）→ 验证 → 收尾。

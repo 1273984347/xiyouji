@@ -32,6 +32,11 @@ BATCH1332 = ROOT / "archive" / "scripts" / "batches" / "w1332"
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(0, str(BATCH1332))
 
+if not BATCH1332.is_dir():
+    # W1544（B 级瘦身批 2）：archive/ 整体移出（git 历史可恢复）⇒ 探针/修复器样本不可用·整文件 skip
+    import pytest
+    pytest.skip("archive/ 已 W1544 移出，W1332 探针/修复器样本不可用", allow_module_level=True)
+
 import _w1332_dark_contrast_probe as probe  # noqa: E402
 import _w1332_dark_text_fix as fix  # noqa: E402
 

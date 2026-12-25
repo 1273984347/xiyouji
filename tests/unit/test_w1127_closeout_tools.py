@@ -21,10 +21,10 @@ import batch_cascade as bc  # noqa: E402
 import check_segment_gaps as csg  # noqa: E402
 
 HANDOVER_ROLL = (
-    "## 一、当前进度（W1123 新描述；更早批次详见 CHANGELOG.md）\n"
-    "- **W1123 新批次**：新内容\n"
-    "- **W1120 旧批次**：旧内容\n"
-    "> 历史概要（W1120 及更早）的详细记录见 CHANGELOG.md\n\n"
+    "## 一、当前进度（W1542 新描述；更早批次详见 CHANGELOG.md）\n"
+    "- **W1542 新批次**：新内容\n"
+    "- **W1541 旧批次**：旧内容\n"
+    "> 历史概要（W1541 及更早）的详细记录见 CHANGELOG.md\n\n"
     "## 二、下一步方向候选清单\n\n正文\n"
 )
 
@@ -32,7 +32,7 @@ HANDOVER_ROLL = (
 class _Ctx:
     def __init__(self, batch):
         self.batch = batch
-        self.cl_src = "### W1120（2026-11-01）：旧标题\n\n旧段\n"
+        self.cl_src = "### W1541（2026-12-26）：旧标题\n\n旧段\n"
         self.pend = []
 
 
@@ -47,7 +47,7 @@ def test_rotate_only_entry_exists():
 def test_rotate_only_is_idempotent_when_batch_block_present(monkeypatch, capsys):
     """正样本：本批块已在链上 ⇒ 独立入口零变化（幂等·不丢信息）。"""
     monkeypatch.setattr(bc, "load", lambda p: (HANDOVER_ROLL, "\n"))
-    rc = bc._rotate_only(_Ctx("W1123"), False)
+    rc = bc._rotate_only(_Ctx("W1542"), False)
     assert rc == 0
     out = capsys.readouterr().out
     assert "零变化" in out
@@ -56,7 +56,7 @@ def test_rotate_only_is_idempotent_when_batch_block_present(monkeypatch, capsys)
 def test_rotate_only_reports_dry_run_without_writing(monkeypatch, capsys):
     """对照组：本批块不在链上时，独立入口只报 dry-run（未 --apply 不落盘）。"""
     monkeypatch.setattr(bc, "load", lambda p: (HANDOVER_ROLL, "\n"))
-    rc = bc._rotate_only(_Ctx("W1124"), False)
+    rc = bc._rotate_only(_Ctx("W1543"), False)
     assert rc == 0
     out = capsys.readouterr().out
     assert "dry-run" in out

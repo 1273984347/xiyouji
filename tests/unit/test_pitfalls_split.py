@@ -15,6 +15,8 @@ import re
 import subprocess
 import sys
 
+import pytest
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SCRIPTS = os.path.join(ROOT, "scripts")
 if SCRIPTS not in sys.path:
@@ -104,6 +106,10 @@ def test_real_repo_mirror_has_no_hard_defect():
     """
     result = cps.evaluate(real_inputs())
     c5 = result["facts"]["C5"]
+    if c5.get("skipped"):
+        # W1544：archive/ 整体移出（B 级瘦身）⇒ C5 双层镜像判据跳过（硬判据零缺陷）
+        assert not c5.get("seg_missing")
+        return
     assert result["facts"]["C5"]["pointer"] > 0
     assert not c5.get("seg_missing"), "存在归档段缺失（真缺陷）：%s" % c5.get("seg_missing")
     assert not cps._normalize_exempt(), "豁免表须为空（新增白名单须用户批准·铁律 16⑦）"
@@ -194,6 +200,8 @@ def test_c4_reverse_group_declared_count_mismatch_is_red():
 
 def test_c5_missing_archive_segment_is_red(tmp_path):
     """负例：删掉某指针条目对应的归档段 ⇒ 段缺失（真缺陷）⇒ 判红。"""
+    if not os.path.isdir(os.path.join(ROOT, "archive", "docs")):
+        pytest.skip("W1544：archive/ 已移出（B 级瘦身）·C5 归档段样本不可用")
     inputs = real_inputs()
     repo = materialize(tmp_path, inputs)
     topic = os.path.join(repo, "docs", "agent", "pitfalls-topics", "css-visual.md")

@@ -82,6 +82,15 @@ def _run_cascade(spec_path, batch, dry=False):
         print('[cascade] 无 spec 路径或文件不存在 ⇒ 跳过（非阻断）')
         return True
     cmd = [sys.executable, os.path.join('scripts', 'batch_cascade.py'), '--spec', spec_path]
+    try:
+        import json as _json
+        _sp = _json.loads(open(os.path.join(ROOT, spec_path), encoding='utf-8').read())
+        _gaps = _sp.get('allow_gap') or []
+    except (OSError, ValueError):
+        _gaps = []
+    if _gaps:
+        # W1544：并行在途批占号未立段（如 W1543）⇒ spec.allow_gap 透传 cascade 缺口许可
+        cmd += ['--allow-gap', ','.join(str(g) for g in _gaps)]
     if not dry:
         cmd.append('--apply')
     rc, out = run(cmd)
@@ -378,6 +387,9 @@ def ledger_duplicate_rows(ledger_text):
 def precheck_ledger(ledger_path, window=60):
     """台账预检：返回 (ok, messages)。
 
+    注：window 默认值保持 60（公开 API 兼容·api_diff 禁改既有默认值）；生产入口
+    `_run_prechecks` 显式传入 gate_common.LEDGER_WINDOW（W1544 起 200），与门禁同源。
+
     **行数口径（W1114 根修 off-by-one）**：原实现用 startswith('| W') 逐行计数 ⇒ 台账**表头行**
     （形如「| W 号 | 批次标题 | …」）同样以「| W」开头 ⇒ 被计入 ⇒ 读数恒比真实数据行多 1
     ⇒ 窗口 60（= 数据行 ≤ 60·口径见 scripts/archive_ledger_rows.py 的 ROW_RE 与
@@ -491,7 +503,12 @@ def _run_prechecks(ledger_path):
     两者任一不过即中止（fail-closed）——W1114 起独立成函数（main 加 versions 步后
     复杂度超 ruff 结构档阈值 15）。
     """
-    ok, msgs = precheck_ledger(ledger_path)
+    try:
+        from utils import gate_common as _gc
+        _win = _gc.LEDGER_WINDOW
+    except Exception:  # noqa: BLE001 — 缺 gate_common 时回退旧窗（单测环境容错）
+        _win = 60
+    ok, msgs = precheck_ledger(ledger_path, window=_win)  # W1544：窗随 gate_common（归档退役 60→200）
     for m in msgs:
         print('[precheck] ' + m)
     if not ok:
@@ -1372,12 +1389,22 @@ def clear_todos_active_text(text, w):
 
 
 def clear_handover_inflight_text(text, w):
-    """把 HANDOVER「当前在途 = W<w>」改为「无」（括号内断点说明保留）。纯函数。"""
+    """把 HANDOVER「当前在途 = W<w>」改为「无」（括号内断点说明保留）。纯函数。
+
+    W1544：支持多值锚点（`W####、W####`·并行在途批共存）——只摘除本批号，其余
+    在途批保留；摘空才改「无」（单值形态与旧行为逐字一致）。
+    """
     import re as _re
-    pat = r"\*\*当前在途 = W%d\*\*" % w
-    if not _re.search(pat, text):
+    m = _re.search(r"\*\*当前在途 = (W\d{3,4}(?:\s*[、,，/]\s*W\d{3,4})*)\*\*", text)
+    if not m:
         return text, False
-    return _re.sub(pat, "**当前在途 = 无**", text, count=1), True
+    ws = _re.findall(r"W\d{3,4}", m.group(1))
+    tgt = "W%d" % w
+    if tgt not in ws:
+        return text, False
+    remain = [x for x in ws if x != tgt]
+    tok = "、".join(remain) if remain else "无"
+    return text[:m.start()] + "**当前在途 = %s**" % tok + text[m.end():], True
 
 
 def _step_closestatus(a, batch):

@@ -60,10 +60,12 @@ def test_safe_shapes_not_flagged():
 
 
 def test_scanner_covers_whole_scripts_tree():
-    """扫描域覆盖 scripts/ 与 archive/scripts/ 两域（W1042 扩域）；已复核候选在基线内 ⇒ 基线外新增 0 处。"""
+    """扫描域覆盖 scripts/ 全树（W1544 archive/ 移出后归档域不存在）；已复核候选在基线内 ⇒ 基线外新增 0 处。"""
     high, mid, low, _skipped = cclr.scan()
     files = {it["file"] for it in high + mid + low}
-    assert any(f.startswith("archive/") for f in files), "归档域未被扫到（扫描域盲区）"
+    assert any(f.startswith("scripts/") for f in files), "scripts 域未被扫到（扫描域盲区）"
+    if (REPO / "archive" / "scripts").is_dir():
+        assert any(f.startswith("archive/") for f in files), "归档域未被扫到（扫描域盲区）"
     base = cclr._load_baseline()
     new = [it for it in high if cclr._item_key(it) not in base]
     assert not new, "基线外新增跨行删改候选：%s" % new

@@ -52,10 +52,11 @@ def test_evaluate_missing_file_fails_closed():
 def test_evaluate_ledger_hint_points_to_ledger_tool():
     """台账超窗的修法指引必须指向台账行归档工具（W976）——段式 archive_segments.py
     不管台账，旧统一文案对 C3 是死路指引（超窗期恰逢台账修剪器 A5 崩溃=双重断链）。"""
+    over = dsb.LEDGER_WINDOW + 1
     counts = {"CHANGELOG.md": dsb.SEG_WINDOW, "scripts/output/file-index.md": dsb.SEG_WINDOW,
-              "docs/00-导读/W批次编号对账表.md": 61}
+              "docs/00-导读/W批次编号对账表.md": over}
     out = dsb.evaluate(counts)
-    assert len(out) == 1 and "61" in out[0] and "archive_ledger_rows" in out[0]
+    assert len(out) == 1 and str(over) in out[0] and "archive_ledger_rows" in out[0]
 
 
 def test_real_files_within_window():

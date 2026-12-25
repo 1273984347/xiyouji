@@ -10,7 +10,7 @@
 | 每季 | 审计归档回放 + 克隆重建演练 | 归档可读；克隆重建后 `python scripts/verify_delivery.py` 全绿 | —（未执行·W1222 建卡） | **2027-02-14**（W1228 补·建卡日+92 天） |
 | 每半年 | 等保自查：留存期执行率 + 分级覆盖率 + 审计缺口窗口复核 | 三项均 100% / 缺口窗口 = 0 | —（未执行·W1222 建卡） | **2027-05-14**（W1228 补·建卡日+181 天） |
 | 事件驱动 | 审计降级发生时：缺口窗口登记 HANDOVER（起止时间 / 影响范围 / 恢复动作 / 能否补记） | 缺口窗口必须可见·不得静默（收官清单 §9 已有同名事件行） | 制度落点见 W1222 | — |
-| 每批收官 | `python scripts/batch_closeout.py --spec scripts/output/_w####_spec.json` | 收官链全绿（本项日常化·详见 [batch-closeout-checklist.md](../../archive/docs/batch-closeout-checklist.md)，不在此重复展开） | 随批 | — |
+| 每批收官 | `python scripts/batch_closeout.py --spec scripts/output/_w####_spec.json` | 收官链全绿（本项日常化·详见 batch-closeout-checklist.md（W1544 archive 移出·git 历史可恢复），不在此重复展开） | 随批 | — |
 | 推送前 | `python scripts/pre_push_gate.py` | 六步全绿·无「判据降级」标注（W1531 订正：regen→guardrails→jscheck→verify→pytest→ci_sim） | 随批 | — |
 
 > **历史执行记录**：本表 2026-11-14（W1222）建立；建卡前的月度/季度动作无本表追溯（手册 §6.2 自 W1205 起即载口径，但无执行跟踪面）——如实登记，不补记。

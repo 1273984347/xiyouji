@@ -51,7 +51,7 @@ ROOT_FILES = {
 
 # 顶层目录角色（与 STRUCTURE.md「目录职责」表一一对应）
 TOP_DIRS = {
-    "archive": "退役件与历史批次",
+    # W1544（B 级瘦身批 2）：archive/ 整体移出（git 历史可恢复）⇒ 顶层声明同步移除
     "assets": "设计母版与素材",
     "dataset": "结构化数据（从站点提取）",
     "docs": "内容与方法论（编号板块 + 00-导读 + agent）",

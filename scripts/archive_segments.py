@@ -411,6 +411,10 @@ def move(target, keep, apply, batch_tag, max_bytes=None, chunk=50, boundary=None
     arc_path = os.path.join(ROOT, arc_rel)
 
     s, nl = bc.load(src_rel)
+    if not os.path.exists(arc_path):
+        # W1544（B 级瘦身批 2）：归档容器已移出 ⇒ 段滚动退役·优雅跳过
+        print("[SKIP] %s 归档容器已移出（W1544 B 级瘦身）·跳过段滚动" % src_rel)
+        return {"moved_ws": [], "writes": [], "record": None}
     a, anl = bc.load(arc_rel)
 
     cut, moved_ws = _plan_for_face(s, re_seg, keep, max_bytes, chunk, boundary, align_min)

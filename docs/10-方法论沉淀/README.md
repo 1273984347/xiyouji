@@ -13,7 +13,7 @@
 | 编号 | 主题 | 文件 | 一句话核心 |
 |:---:|:---|:---|:---|
 | 1 | DRL 真循环 | [DRL真循环.md](DRL真循环.md) | 审查→修复→**重新审查**的循环，直到连续 N 轮 0 问题才收敛 |
-| 2 | 三 skill 闭环（已归档·指针） | [三skill闭环.md](三skill闭环.md) | **W1325 物理归档**：历史全文见 [archive/docs/复盘报告/三skill闭环-ARCHIVE.md](../../archive/docs/复盘报告/三skill闭环-ARCHIVE.md)；W562 已退役，勿执行 |
+| 2 | 三 skill 闭环（已归档·指针） | [三skill闭环.md](三skill闭环.md) | **W1325 物理归档**：历史全文见 archive/docs/复盘报告/三skill闭环-ARCHIVE.md（W1544 archive 移出·git 历史可恢复）；W562 已退役，勿执行 |
 | 3 | E1 铁律 | [E1铁律.md](E1铁律.md) | prior session 报告 ≠ 实际状态，主代理必须 spot-check 验证 |
 | 4 | Preflight 与 Subagent 模板 | [Preflight与Subagent模板.md](Preflight与Subagent模板.md) | 派 subagent 前先验证事实，subagent 失败时主代理直接 fallback |
 | 5 | 双索引可追溯改造 | [双索引可追溯改造.md](双索引可追溯改造.md) | CHANGELOG 正向时间线 + file-index 反向文件索引 |
@@ -27,9 +27,9 @@
 | 13 | 前端显示问题诊断 SOP | [前端显示问题诊断SOP.md](前端显示问题诊断SOP.md) | 显示异常/白屏「先取证再假设」诊断流程（W457 复盘沉淀） |
 | 14 | 改动后影响面扫描 | [改动后影响面扫描.md](改动后影响面扫描.md) | 修改后必须扫描依赖该文件的所有下游·防副作用 |
 | 15 | 白屏三连根因复盘与防回归清单 | [白屏三连根因复盘与防回归清单.md](白屏三连根因复盘与防回归清单.md) | W454-W457 白屏根因复盘 + 可视化页防回归清单 |
-| 16 | 记忆研究理论框架应用方法论（已归档·指针） | [记忆研究理论框架应用方法论.md](记忆研究理论框架应用方法论.md) | **W1325 物理归档**：历史全文见 [archive/docs/复盘报告/记忆研究理论框架应用方法论-ARCHIVE.md](../../archive/docs/复盘报告/记忆研究理论框架应用方法论-ARCHIVE.md)；现役口径见文档规范 §4.5/§4.6/§4.8 |
-| 17 | 四 subagent 并行模式（已归档·已并入） | [dispatching-parallel-agents四subagent并行模式.md](dispatching-parallel-agents四subagent并行模式.md) | **W1325 物理归档并合并**：现役纪律见 [多Agent干扰治理与touches纪律.md](多Agent干扰治理与touches纪律.md) §四之三；历史全文见 [archive/docs/复盘报告/dispatching-parallel-agents四subagent并行模式-ARCHIVE.md](../../archive/docs/复盘报告/dispatching-parallel-agents四subagent并行模式-ARCHIVE.md) |
-| 18 | agent-web 技术栈迁移评估（已归档·指针） | [agent-web技术栈迁移评估.md](agent-web技术栈迁移评估.md) | **W1325 物理归档**：W536 评估已于 W543-W548 落地、W568 关闭；历史全文见 [archive/docs/复盘报告/agent-web技术栈迁移评估-ARCHIVE.md](../../archive/docs/复盘报告/agent-web技术栈迁移评估-ARCHIVE.md)，现役以 `xiyouji-agent-web/package.json` 为准 |
+| 16 | 记忆研究理论框架应用方法论（已归档·指针） | [记忆研究理论框架应用方法论.md](记忆研究理论框架应用方法论.md) | **W1325 物理归档**：历史全文见 archive/docs/复盘报告/记忆研究理论框架应用方法论-ARCHIVE.md（W1544 archive 移出·git 历史可恢复）；现役口径见文档规范 §4.5/§4.6/§4.8 |
+| 17 | 四 subagent 并行模式（已归档·已并入） | [dispatching-parallel-agents四subagent并行模式.md](dispatching-parallel-agents四subagent并行模式.md) | **W1325 物理归档并合并**：现役纪律见 [多Agent干扰治理与touches纪律.md](多Agent干扰治理与touches纪律.md) §四之三；历史全文见 archive/docs/复盘报告/dispatching-parallel-agents四subagent并行模式-ARCHIVE.md（W1544 archive 移出·git 历史可恢复） |
+| 18 | agent-web 技术栈迁移评估（已归档·指针） | [agent-web技术栈迁移评估.md](agent-web技术栈迁移评估.md) | **W1325 物理归档**：W536 评估已于 W543-W548 落地、W568 关闭；历史全文见 archive/docs/复盘报告/agent-web技术栈迁移评估-ARCHIVE.md（W1544 archive 移出·git 历史可恢复），现役以 `xiyouji-agent-web/package.json` 为准 |
 | 19 | 批次交付流水线 | [批次交付流水线.md](批次交付流水线.md) | W755：取号→前置核验→施工→spec 三检→级联落盘（面数以 `batch_cascade.py` 实跑清单为准）→分级门禁→提交与收官 七步链；编号锚点三形态（正常/跳号/递延补登记）+ 行尾与编码纪律 + 失败模式速查 |
 | 20 | 治理文档分层与按需查表 | [治理文档分层与按需查表.md](治理文档分层与按需查表.md) | W755：L0 指针层/L1 摘要层/L2 全量层/L3 归档层四层职责与体量纪律 + 阅读契约写法 + 第 41 门禁四查 + 数字与指针纪律 + W754 反面案例 |
 | 21 | 可视化数据正确性断言方法论 | [可视化数据正确性断言方法论.md](可视化数据正确性断言方法论.md) | W755：真实渲染优先 + 双签名稳定等待（防 count-up 中途值）+ 先普查后定阈（p00=0.82/p05=2.8 → S/L≥0.5）+ 基线冻结 + fail-closed；五判据 V1-V5 与建线流程 |
@@ -52,10 +52,10 @@
 
 > 以下 4 篇已迁 `archive/docs/复盘报告/`（原路径保留指针），1 篇已并入多 Agent 篇。历史全文只读，不再作为现役协议。
 
-- [三skill闭环.md](三skill闭环.md) → [archive/docs/复盘报告/三skill闭环-ARCHIVE.md](../../archive/docs/复盘报告/三skill闭环-ARCHIVE.md)（W562 退役）
-- [记忆研究理论框架应用方法论.md](记忆研究理论框架应用方法论.md) → [archive/docs/复盘报告/记忆研究理论框架应用方法论-ARCHIVE.md](../../archive/docs/复盘报告/记忆研究理论框架应用方法论-ARCHIVE.md)（W258 写作回顾）
-- [双索引可追溯改造.md](双索引可追溯改造.md) → [archive/docs/复盘报告/双索引可追溯改造-ARCHIVE.md](../../archive/docs/复盘报告/双索引可追溯改造-ARCHIVE.md)（2026-07-22 v0.8 改造报告）
-- [agent-web技术栈迁移评估.md](agent-web技术栈迁移评估.md) → [archive/docs/复盘报告/agent-web技术栈迁移评估-ARCHIVE.md](../../archive/docs/复盘报告/agent-web技术栈迁移评估-ARCHIVE.md)（W536 评估）
+- [三skill闭环.md](三skill闭环.md) → archive/docs/复盘报告/三skill闭环-ARCHIVE.md（W1544 archive 移出·git 历史可恢复）（W562 退役）
+- [记忆研究理论框架应用方法论.md](记忆研究理论框架应用方法论.md) → archive/docs/复盘报告/记忆研究理论框架应用方法论-ARCHIVE.md（W1544 archive 移出·git 历史可恢复）（W258 写作回顾）
+- [双索引可追溯改造.md](双索引可追溯改造.md) → archive/docs/复盘报告/双索引可追溯改造-ARCHIVE.md（W1544 archive 移出·git 历史可恢复）（2026-07-22 v0.8 改造报告）
+- [agent-web技术栈迁移评估.md](agent-web技术栈迁移评估.md) → archive/docs/复盘报告/agent-web技术栈迁移评估-ARCHIVE.md（W1544 archive 移出·git 历史可恢复）（W536 评估）
 - [dispatching-parallel-agents四subagent并行模式.md](dispatching-parallel-agents四subagent并行模式.md) → 已并入 [多Agent干扰治理与touches纪律.md](多Agent干扰治理与touches纪律.md) §四之三
 
 ---

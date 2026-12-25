@@ -34,31 +34,34 @@ def _data_rows(led):
 
 
 def test_s1_full_window_slides_then_claims(tmp_path):
-    led = _make_ledger(tmp_path, "l.md", 60)
+    win = lb.LEDGER_WINDOW  # W1544：窗随 gate_common（原硬编码 60）
+    led = _make_ledger(tmp_path, "l.md", win)
     assert lb.slide_window_before_claim(str(led)) == 0
     arc = tmp_path / "l-ARCHIVE.md"
-    assert len(_data_rows(led)) == 59, "腾窗后正本应留 59 行"
+    assert len(_data_rows(led)) == win - 1, "腾窗后正本应留 窗口-1 行"
     assert arc.exists() and "| W900 " in arc.read_text(encoding="utf-8"), "最老行 W900 应入归档"
     assert "| W900 " not in "\n".join(_data_rows(led))
-    ns = argparse.Namespace(w=960, desc="腾窗后认领", session="自测",
+    _new_w = 900 + win + 10  # 避开样本行号段（原 W960 会与样本撞号）
+    ns = argparse.Namespace(w=_new_w, desc="腾窗后认领", session="自测",
                             touches="x.py", dry_run=False)
     assert lb.cmd_append_claim(ns, str(led)) == 0
     rows = _data_rows(led)
-    assert len(rows) == 60, "认领后正本应恰回窗口 60 行"
-    assert any(r.startswith("| W960 ") for r in rows), "新认领行应在表尾"
+    assert len(rows) == win, "认领后正本应恰回窗口行数"
+    assert any(r.startswith("| W%d " % _new_w) for r in rows), "新认领行应在表尾"
 
 
 def test_s2_within_window_no_slide(tmp_path):
-    led = _make_ledger(tmp_path, "l.md", 59)
+    win = lb.LEDGER_WINDOW
+    led = _make_ledger(tmp_path, "l.md", win - 1)
     assert lb.slide_window_before_claim(str(led)) == 0
     assert not (tmp_path / "l-ARCHIVE.md").exists(), "窗口内不得建归档"
-    assert len(_data_rows(led)) == 59
+    assert len(_data_rows(led)) == win - 1
 
 
 def test_s3_dry_run_claim_never_slides(tmp_path):
-    led = _make_ledger(tmp_path, "l.md", 60)
+    led = _make_ledger(tmp_path, "l.md", lb.LEDGER_WINDOW)
     before = led.read_text(encoding="utf-8")
-    ns = argparse.Namespace(w=960, desc="干跑批", session="自测",
+    ns = argparse.Namespace(w=900 + lb.LEDGER_WINDOW + 10, desc="干跑批", session="自测",
                             touches="x.py", dry_run=True)
     assert lb.cmd_append_claim(ns, str(led)) == 0
     assert led.read_text(encoding="utf-8") == before, "dry-run 满窗认领零写盘（含腾窗）"

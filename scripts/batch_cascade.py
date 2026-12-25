@@ -262,13 +262,25 @@ def _changelog_archive_text():
 
 
 def _batch_only_in_archive(batch):
-    """本批段是否仅存于归档卷（现役 CHANGELOG 已滚动迁出）⇒ 旧批 spec 重跑幂等跳过。"""
+    """本批段是否仅存于归档卷（现役 CHANGELOG 已滚动迁出）⇒ 旧批 spec 重跑幂等跳过。
+
+    W1544（B 级瘦身批 2）：archive/ 整体移出后归档卷不可读 ⇒ 补「批号低于现役
+    CHANGELOG 最老段」判据（滚动窗口之外 = 历史批），旧批 spec 重跑仍幂等跳过。
+    """
     with open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8") as fh:
         current = fh.read()
     if _locate_cl_section(current, batch) is not None:
         return False
     pat = re.compile(r"^### %s（" % re.escape(batch), re.M)
-    return any(pat.search(text) for text in _changelog_archive_texts())
+    if any(pat.search(text) for text in _changelog_archive_texts()):
+        return True
+    try:
+        bnum = int(re.sub(r"\D", "", batch))
+    except ValueError:
+        return False
+    ws = [int(m.group(1) or m.group(2)) for m in
+          re.finditer(r"^### (?:v[\d.]+（[^）]*）：W(\d+)|W(\d+)（[^）]*）：)", current, re.M)]
+    return bool(ws) and bnum < min(ws)
 
 
 def _handover_progress_bounds(s):
@@ -965,15 +977,17 @@ def _face_agents(ctx):
         _lo, _hi = _nums[0], _nums[_overflow - 1]
         assert _agents_entry_wn(_keep[0]) > _hi, "滚动切分乱序（_keep 首条未严格大于 _hi——边界重复号或序错）"
         _arc = "archive/docs/AGENTS-ARCHIVE.md"
-        _as, _anl = load(_arc)
-        if not _as.endswith(_anl):
-            _as += _anl
-        _as += (
-            "以下为 AGENTS.md 版本脚注早期条目（W%d-W%d）段的原文"
-            "（单行沿革链·W%d 起级联自动滚动迁入·grep 查勿通读）：%s%s```text%s%s%s```%s"
-            % (_lo, _hi, ctx.new_w, _anl, _anl, _anl, "；".join(_move), _anl, _anl)
-        )
-        ctx.pend.append((_arc, _as, _anl))
+        if os.path.exists(os.path.join(ROOT, _arc)):
+            _as, _anl = load(_arc)
+            if not _as.endswith(_anl):
+                _as += _anl
+            _as += (
+                "以下为 AGENTS.md 版本脚注早期条目（W%d-W%d）段的原文"
+                "（单行沿革链·W%d 起级联自动滚动迁入·grep 查勿通读）：%s%s```text%s%s%s```%s"
+                % (_lo, _hi, ctx.new_w, _anl, _anl, _anl, "；".join(_move), _anl, _anl)
+            )
+            ctx.pend.append((_arc, _as, _anl))
+        # W1544（B 级瘦身批 2）：archive/ 已移出 ⇒ 溢出脚注条目不再迁档（git 历史可恢复），仅保留滚动
         _newline = "；".join([_segs[0].split("；")[0], _segs[0].split("；", 1)[1], *_keep]) + tail
         _note = "W%d-W%d 级联自动滚动·" % (_lo, _hi)
         if re.search(r"W\d{3,4}-W\d{3,4} 级联自动滚动·", _newline):
@@ -1274,7 +1288,7 @@ def main():
 import check_doc_size_budget as _dsb_mod  # noqa: E402
 
 WIN_SEGMENTS = _dsb_mod.SEG_WINDOW
-WIN_LEDGER = 60
+WIN_LEDGER = _dsb_mod.LEDGER_WINDOW  # W1544：与门禁/gate_common 同源（原硬编码 60）
 _WINDOW_RUNNER = lambda cmd: __import__("subprocess").run(  # noqa: E731 — 单测注入点
     cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
 

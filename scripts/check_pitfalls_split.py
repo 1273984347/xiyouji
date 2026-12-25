@@ -414,6 +414,12 @@ def _c5_check_pointer(eid, line, title, seg, exempt, bad, note_only, c5):
 
 def _check_c5(topics, theme_names, archive, exempt, bad, note_only, facts):
     """C5 双层镜像（判据层 → 叙事层）；硬判据 = 段存在 + 段内有正文行。"""
+    if not archive:
+        # W1544（B 级瘦身批 2）：archive/ 已移出 ⇒ 叙事层归档不存在·C5 镜像判据退役跳过
+        facts["C5"] = {"pointer": 0, "seg_missing": [], "prefix_miss": [], "verbatim_hits": 0,
+                       "title_hits": 0, "empty_body": [], "orphan_segments": [], "w_drift": [],
+                       "exempt_used": [], "exempt_stale": [], "skipped": True}
+        return
     segs = parse_archive_segments(archive)
     c5 = {"pointer": 0, "seg_missing": [], "prefix_miss": [], "verbatim_hits": 0,
           "title_hits": 0, "empty_body": [], "orphan_segments": [], "w_drift": [],

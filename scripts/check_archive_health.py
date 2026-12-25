@@ -245,6 +245,12 @@ def run(strict=False, prefix="", gate=False):
     # 问题决定退出码；T1b/T2/T3 属存量债务与报告面，不参与阻断（避免门禁变成长期常红）。
     gate_problems = []
     arch = os.path.join(ROOT, "archive")
+    if not os.path.isdir(os.path.join(arch, "docs")):
+        # W1544（B 级瘦身批 2）：archive/ 整体移出（git 历史可恢复）⇒ 归档健康门禁退役·优雅跳过
+        if gate:
+            print("---- 归档覆盖门禁（T5/T6）：0 FAIL（归档已 W1544 退役·跳过）----")
+        print("归档健康探针：archive/ 已移出（W1544 B 级瘦身）·0 项待办·跳过")
+        return 0
 
     # T1
     for name, size, over, warn in t1_sizes(arch and os.path.join(arch, "docs")):

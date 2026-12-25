@@ -178,13 +178,14 @@ def test_precheck_ledger_counts_data_rows_only(tmp_path):
     """
     head = '| W 号 | 主题 | 关联 commit | CHANGELOG 版段 | 状态 | 认领会话 | touches |'
     led = tmp_path / 'ledger.md'
-    body60 = ''.join('| W%04d | x |' % (i,) + chr(10) for i in range(1, 61))
-    led.write_text(head + chr(10) + body60, encoding='utf-8')
-    ok, msgs = bc.precheck_ledger(str(led))
-    assert ok is True, '数据行 60 应 PASS（表头行不计入）· msgs=%s' % msgs
+    win = bc.LEDGER_WINDOW  # W1544：窗随 gate_common（原硬编码 60）
+    body_ok = ''.join('| W%04d | x |' % (i,) + chr(10) for i in range(1, win + 1))
+    led.write_text(head + chr(10) + body_ok, encoding='utf-8')
+    ok, msgs = bc.precheck_ledger(str(led), window=win)
+    assert ok is True, '数据行 %d 应 PASS（表头行不计入）· msgs=%s' % (win, msgs)
 
-    body61 = ''.join('| W%04d | x |' % (i,) + chr(10) for i in range(1, 62))
-    led.write_text(head + chr(10) + body61, encoding='utf-8')
-    ok2, msgs2 = bc.precheck_ledger(str(led))
-    assert ok2 is False, '数据行 61 应 FAIL'
+    body_over = ''.join('| W%04d | x |' % (i,) + chr(10) for i in range(1, win + 2))
+    led.write_text(head + chr(10) + body_over, encoding='utf-8')
+    ok2, msgs2 = bc.precheck_ledger(str(led), window=win)
+    assert ok2 is False, '数据行 %d 应 FAIL' % (win + 1)
     assert any('数据行' in m for m in msgs2), msgs2

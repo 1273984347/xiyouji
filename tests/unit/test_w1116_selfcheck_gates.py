@@ -181,7 +181,7 @@ def test_registration_handover_too_many_items_red(tmp_path, monkeypatch):
 
 
 def test_registration_ledger_window_red(tmp_path, monkeypatch):
-    repo = _mk_repo(tmp_path, ledger_rows=61)
+    repo = _mk_repo(tmp_path, ledger_rows=reg.WINDOW + 1)
     _use_repo(repo, monkeypatch, reg)
     fails, _ = reg.check_all("1116")
     assert any("数据行 > 窗口" in f for f in fails), fails

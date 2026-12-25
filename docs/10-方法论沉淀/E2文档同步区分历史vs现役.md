@@ -95,10 +95,10 @@ Why 5: 主代理把历史变更日志中的旧版本号一并改成新版本号
 | README.md | 头部"当前版本 v2.0.59" | 无（README 不保留历史版本号） |
 | STRUCTURE.md | 表格当前结构 | 版本史段（v0.1/v0.5/...保留原值） |
 | CHANGELOG.md | 当前版本段（W086 v2.0.59） | 历史版本段（W085 v2.0.58 保留） |
-| file-index.md | 当前反向索引（现役窗口随腾窗滚动，以段首为准） | 历史变更记录已移出：W449-W699 段归档 [archive/docs/file-index-ARCHIVE.md](../../archive/docs/file-index-ARCHIVE.md)（W736 迁） |
+| file-index.md | 当前反向索引（现役窗口随腾窗滚动，以段首为准） | 历史变更记录已移出：W449-W699 段归档 archive/docs/file-index-ARCHIVE.md（W1544 archive 移出·git 历史可恢复）（W736 迁） |
 | 项目说明.md | 当前项目说明 | 无 |
 
-> **W754 补（形态与归档口径·示例值保留）**：表中 v2.0.59 / v2.0.58 属 W086 当时形态（历史示例值不改）——CHANGELOG 段标题自 W711 起去 v 号，形态为 `### W###（日期）：标题`，v 号降格为阶段标签；CHANGELOG.md 与 file-index.md 现役窗口均随腾窗滚动（以段首为准），更早段分别查 [archive/docs/CHANGELOG-ARCHIVE-tier2.md](../../archive/docs/CHANGELOG-ARCHIVE-tier2.md) 与上表归档件。
+> **W754 补（形态与归档口径·示例值保留）**：表中 v2.0.59 / v2.0.58 属 W086 当时形态（历史示例值不改）——CHANGELOG 段标题自 W711 起去 v 号，形态为 `### W###（日期）：标题`，v 号降格为阶段标签；CHANGELOG.md 与 file-index.md 现役窗口均随腾窗滚动（以段首为准），更早段分别查 archive/docs/CHANGELOG-ARCHIVE-tier2.md（W1544 archive 移出·git 历史可恢复） 与上表归档件。
 
 ### 错误示例与正确示例
 
@@ -152,8 +152,8 @@ mem-wrap-up Step 4a 协议升级要求文档同步后 Grep spot-check 验证新�
 
 ### 双索引
 
-- 正向时间线：[../../CHANGELOG.md](../../CHANGELOG.md)（现役窗口随腾窗滚动，以版段首为准）——W086 v2.0.59 文档同步 6 文件落地后 Grep spot-check 验证记录见 [archive/docs/CHANGELOG-ARCHIVE-tier2.md](../../archive/docs/CHANGELOG-ARCHIVE-tier2.md)
-- 反向文件索引：../../scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（现役窗口随腾窗滚动，以段首为准；更早段见 [archive/docs/file-index-ARCHIVE.md](../../archive/docs/file-index-ARCHIVE.md)）
+- 正向时间线：[../../CHANGELOG.md](../../CHANGELOG.md)（现役窗口随腾窗滚动，以版段首为准）——W086 v2.0.59 文档同步 6 文件落地后 Grep spot-check 验证记录见 archive/docs/CHANGELOG-ARCHIVE-tier2.md（W1544 archive 移出·git 历史可恢复）
+- 反向文件索引：../../scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（现役窗口随腾窗滚动，以段首为准；更早段见 archive/docs/file-index-ARCHIVE.md（W1544 archive 移出·git 历史可恢复））
 - W235 反向索引：W235-S1 方法论沉淀·时点篇序（历史值；现势以目录 README 为准）
 
 ---

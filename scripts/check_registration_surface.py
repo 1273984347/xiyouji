@@ -30,7 +30,7 @@ ROOT = os.environ.get("XIYOUJI_ROOT") or os.path.dirname(os.path.dirname(os.path
 LEDGER = "docs/00-导读/W批次编号对账表.md"
 CHANGELOG = "CHANGELOG.md"
 HANDOVER = "HANDOVER.md"
-WINDOW = 60
+WINDOW = 200  # W1544（B 级瘦身批 2）：archive 退役·台账行窗 60→200（与 gate_common.LEDGER_WINDOW 同步）
 
 
 def _read(rel):

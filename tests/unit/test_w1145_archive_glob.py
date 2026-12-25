@@ -5,8 +5,15 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
+
+pytestmark = pytest.mark.skipif(
+    not (ROOT / "archive").is_dir(),
+    reason="W1544：archive/ 已整体移出（B 级瘦身）·归档分册样本不可用",
+)
 
 import check_doc_sync as c  # noqa: E402
 

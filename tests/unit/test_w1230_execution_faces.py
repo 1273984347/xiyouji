@@ -141,8 +141,9 @@ def test_import_faces_are_real_modules():
 
 
 def test_archived_scripts_are_gone_from_scripts_root():
-    """W1230 归档的 5 件不在 scripts/ 根（防「摘行不摘件」复活）。"""
+    """W1230 归档的 5 件不在 scripts/ 根（防「摘行不摘件」复活）；W1544 archive/ 移出后归档面不再校验。"""
     for gone in ("site_audit.py", "refresh_icon_paths.py", "accent_audit.py",
                  "file_protocol_probe.py", "check_untracked.py"):
         assert not (SCRIPTS / gone).exists(), "应已归档：%s" % gone
-        assert (ROOT / "archive" / "scripts" / gone).is_file(), "归档面缺件：%s" % gone
+        if (ROOT / "archive" / "scripts").is_dir():
+            assert (ROOT / "archive" / "scripts" / gone).is_file(), "归档面缺件：%s" % gone

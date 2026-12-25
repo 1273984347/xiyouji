@@ -612,11 +612,14 @@ def _st_from_git_precedence(path, fails):
 def _st_slide_before_claim(fails):
     """自测组 4（W1525）：认领插行前自动腾窗——满窗认领先迁最老行、窗口内零动作、dry-run 零写盘。"""
     import archive_ledger_rows as _alr
+    from utils import gate_common as _gc
+    _lw = _gc.LEDGER_WINDOW  # W1544：窗随 gate_common（归档退役 60→200）·自测动态构造
+    _w_new = 900 + _lw + 10  # 认领号须大于样本最大号（避免同号重复被拒）
     td = tempfile.mkdtemp(prefix="w1525_slide_")
     _closed = "| W%d | 行%d | h | v | **已收官**（h） | s | t |"
     # 形态一：59 行（+1 认领 = 60 恰达标）⇒ 不迁移、不建归档
     sp1 = os.path.join(td, "l1.md")
-    rows1 = [_closed % (900 + i, 900 + i) for i in range(59)]
+    rows1 = [_closed % (900 + i, 900 + i) for i in range(_lw - 1)]
     with open(sp1, "w", encoding="utf-8", newline="") as f:
         f.write("# 台账样本\n\n" + "\n".join(rows1) + "\n")
     ap1 = os.path.splitext(sp1)[0] + "-ARCHIVE.md"
@@ -625,27 +628,27 @@ def _st_slide_before_claim(fails):
     # 形态二：60 行满窗 ⇒ 先迁最老行（W900）再认领 ⇒ 认领后正本恰回窗口 60 行
     sp2 = os.path.join(td, "l2.md")
     with open(sp2, "w", encoding="utf-8", newline="") as f:
-        f.write("# 台账样本\n\n" + "\n".join(rows1 + [_closed % (959, 959)]) + "\n")
+        f.write("# 台账样本\n\n" + "\n".join(rows1 + [_closed % (900 + _lw - 1, 900 + _lw - 1)]) + "\n")
     ap2 = os.path.splitext(sp2)[0] + "-ARCHIVE.md"
     if slide_window_before_claim(sp2) != 0:
         fails.append("正例6 满窗认领前腾窗应成功")
-    elif sum(1 for ln in read_ledger(sp2) if _alr.ROW_RE.match(ln)) != 59 \
+    elif sum(1 for ln in read_ledger(sp2) if _alr.ROW_RE.match(ln)) != _lw - 1 \
             or "| W900 " not in open(ap2, encoding="utf-8", newline="").read() \
             or "| W900 " in "\n".join(read_ledger(sp2)):
         fails.append("正例6 满窗认领前应迁最老行 W900 入归档")
-    if cmd_append_claim(argparse.Namespace(w=960, desc="腾窗后认领", session="自测",
+    if cmd_append_claim(argparse.Namespace(w=_w_new, desc="腾窗后认领", session="自测",
                                           touches="x.py", dry_run=False), sp2) != 0:
         fails.append("正例7 腾窗后认领应成功")
     else:
         rows_final = [ln for ln in read_ledger(sp2) if _alr.ROW_RE.match(ln)]
-        if len(rows_final) != 60 or not any(ln.startswith("| W960 ") for ln in rows_final):
+        if len(rows_final) != _lw or not any(ln.startswith("| W%d " % _w_new) for ln in rows_final):
             fails.append("正例7 认领后正本应恰 60 行且含 W960")
     # 形态三：满窗 dry-run 认领 ⇒ 零写盘（腾窗是写盘副作用 ⇒ 必须在 dry 闸之后）
     sp3 = os.path.join(td, "l3.md")
     with open(sp3, "w", encoding="utf-8", newline="") as f:
-        f.write("# 台账样本\n\n" + "\n".join(rows1 + [_closed % (959, 959)]) + "\n")
+        f.write("# 台账样本\n\n" + "\n".join(rows1 + [_closed % (900 + _lw - 1, 900 + _lw - 1)]) + "\n")
     _n_before = len(read_ledger(sp3))
-    if cmd_append_claim(argparse.Namespace(w=960, desc="干跑批", session="自测",
+    if cmd_append_claim(argparse.Namespace(w=_w_new, desc="干跑批", session="自测",
                                           touches="x.py", dry_run=True), sp3) != 0:
         fails.append("正例8 满窗 dry-run 认领应成功")
     elif len(read_ledger(sp3)) != _n_before:

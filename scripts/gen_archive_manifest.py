@@ -272,8 +272,12 @@ def refresh():
     with open(MANIFEST_JSON, "w", encoding="utf-8", newline="\n") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
-    with open(MANIFEST_MD, "w", encoding="utf-8", newline="\n") as f:
-        f.write(_render_md(payload))
+    if os.path.isdir(os.path.dirname(MANIFEST_MD)):
+        with open(MANIFEST_MD, "w", encoding="utf-8", newline="\n") as f:
+            f.write(_render_md(payload))
+    else:
+        # W1544（B 级瘦身批 2）：archive/ 已移出 ⇒ 人读清单无处落盘，仅重建机读清单
+        print("[NOTE] archive/docs 已移出（W1544）⇒ 跳过 ARCHIVE-MANIFEST.md 写入")
     print("[OK] 清单已重建：%s + %s" % (_rel(MANIFEST_JSON), _rel(MANIFEST_MD)))
     return 0
 

@@ -175,19 +175,22 @@ def test_introducing_batch_spec_satisfies_check():
 
 
 def test_review_trigger_dir_face_sees_archived_report():
-    """目录面锁：迁档后的最新报告必须被看见（否则每批误报「该复盘」→ 2× 阈值硬拦假阻塞）。"""
+    """目录面锁（W1544）：archive/ 移出后目录面无报告文件 ⇒ 返回 None；目录在位时须见最新报告。"""
     import check_review_trigger as crt
 
     rv = crt.find_last_review_by_dir(str(ROOT))
+    if not any((ROOT / d).is_dir() for d in crt.REVIEW_DIRS):
+        assert rv is None, "目录面目录不在位时应返回 None"
+        return
     assert rv is not None, "目录面两址都没扫到任何复盘报告"
     assert rv["date"] >= "2026-12-01", rv
     assert rv["w"] > 0, rv
 
 
 def test_review_dirs_covers_both_homes():
-    """形态锁：第一址保持原常量（向后兼容），第二址为迁档目录。"""
+    """形态锁（W1544）：archive/ 移出后目录面仅余迁档常量；缺目录时扫描优雅跳过（登记面兜底）。"""
     import check_review_trigger as crt
 
-    # W1542：docs/11 现役目录已移出（B 级瘦身）⇒ 仅剩迁档目录一址
     assert len(crt.REVIEW_DIRS) == 1
-    assert all((ROOT / d).is_dir() for d in crt.REVIEW_DIRS)
+    assert crt.REVIEW_DIRS == (crt.REVIEW_DIR_ARCHIVE,)
+    assert not (ROOT / crt.REVIEW_DIR_ARCHIVE).is_dir(), "W1544：archive/ 应已整体移出"

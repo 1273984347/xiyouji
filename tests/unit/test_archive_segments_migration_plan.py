@@ -125,8 +125,8 @@ def _fi_text(n, body="x" * 200):
 
 
 def test_dual_window_migrates_on_segment_window_only():
-    """65 段 / 字节远未超线 ⇒ 仍须迁 1 段（原体积档在此报「无段可迁」）。"""
-    text = _fi_text(65)
+    """段数超窗 1 段 / 字节远未超线 ⇒ 仍须迁 1 段（原体积档在此报「无段可迁」）。"""
+    text = _fi_text(A.gc.SEG_WINDOW + 1)
     assert len(text.encode("utf-8")) < MAX_DOC_BYTES
     cut, moved = A.plan_to_windows(text, A.RE_FI_SEG, A.gc.SEG_WINDOW, MAX_DOC_BYTES)
     assert cut is not None and len(moved) == 1
@@ -149,7 +149,7 @@ def test_dual_window_byte_window_still_binds():
 
 def test_plan_for_face_default_is_dual_window():
     """_plan_for_face(keep=None, max_bytes=MAX) = 工具默认档 ⇒ 段数超窗即迁。"""
-    text = _fi_text(65)
+    text = _fi_text(A.gc.SEG_WINDOW + 1)
     cut, moved = A._plan_for_face(text, A.RE_FI_SEG, None, MAX_DOC_BYTES, 50, None, None)
     assert cut is not None and len(moved) == 1
 
@@ -166,6 +166,6 @@ def test_dual_window_result_passes_gate_segment_count():
     """工具迁出后，用门禁自己的计数器复核 ⇒ 段数必 ≤ 窗（闭环判据，非自说自话）。"""
     import check_doc_size_budget as D
 
-    text = _fi_text(65)
+    text = _fi_text(A.gc.SEG_WINDOW + 1)
     cut, _moved = A.plan_to_windows(text, A.RE_FI_SEG, A.gc.SEG_WINDOW, MAX_DOC_BYTES)
     assert D.count_segments(text[:cut], "file-index") <= D.SEG_WINDOW

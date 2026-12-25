@@ -1,3 +1,14 @@
+### W1544（2026-12-26）：B 级瘦身批 2：archive/ 整体删除（57.47 MiB / 1742 文件）+ 归档机制退役
+
+> **来源**：用户 2026-12-26 令继续 B 级瘦身处理 archive/ 与 docs/11；拍板 archive/ 删除 + 退役归档机制。W1542 已删 docs/11，本批为 B 级批 2（archive/）。
+> - **archive/ 整体删除**：1742 文件 / 57.47 MiB git rm（历史归档账本·git 历史可恢复）；清理工作树残留空目录。
+> - **归档机制退役（优雅降级）**：`archive_segments.py`（段滚动）与 `archive_ledger_rows.py`（台账腾窗）在归档容器缺失时打印 SKIP 返回空；`check_archive_health.py` 在 archive/docs 缺失时输出 gate 汇总行并跳过（第 84 槽保持挂载零改动）；`gate_common.py` 段数窗 64→128（SEG_WINDOW_BYTES_FLOOR 4096→2048）、台账行窗 60→200（不再滚动归档/腾窗）。
+> - **链接与声明改写**：34 处 docs 内 archive 断链改文字（18 文件）；台账 W1522/W1526 清理 archive 路径 token；`check_repo_layout.py` TOP_DIRS 移除 archive 声明；文档规范 §11.2 归档禁改行与 AGENTS 铁律 8 注记更新（W1544 移出·git 历史可恢复）。
+> - **测试适配**：`test_w1332_public_layer_and_dark_contrast.py` 在 archive 探针样本不可用时整文件 skip。
+> - **验证（全绿）**：`verify_delivery.py --scope docs` 除提交范围外全绿；stats 刷新；全量 verify 与 pytest 见收官链。
+> - **状态**：已落地（认领登记 W1544·已提交·hash 待下批反填）。
+> - **文件**：CHANGELOG.md、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/文档规范.md、AGENTS.md、scripts/utils/gate_common.py、scripts/check_archive_health.py、scripts/archive_segments.py、scripts/archive_ledger_rows.py、scripts/check_repo_layout.py、scripts/output/_w1544_spec.json
+
 ### W1542（2026-12-26）：B 级瘦身批 1：docs/11-方案报告 整体删除（8.59 MiB）并改写链接与门禁适配
 
 > **来源**：用户 2026-12-26 令继续 B 级瘦身处理 archive/ 与 docs/11；拍板：archive/ 删除 + 退役归档机制，docs/11 整体删除 + 改写链接。本批为 B 级批 1（docs/11），archive/ 退役见 W1543。
@@ -700,7 +711,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1542），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1544），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

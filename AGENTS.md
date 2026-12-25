@@ -12,7 +12,7 @@
 5. **file:// 铁律**：新页面必须内嵌 EMBEDDED 回退、零外域依赖（D3/Three 本地引用 `site/static/js/`，禁 d3js.org/cdnjs 外域 CDN）。**具名例外**（W1167 G0-1 拍板·W1168 收敛为单轨·铁律 16⑦ 留痕）：唯一放行外域是 GoatCounter 回传域 `connect-src https://1273984347.goatcounter.com`；`script-src` 自 W1168 起再次为空集——GA4 轨退役（账号未建 + 大陆可达性差 + web vitals/自定义事件改由自托管链承载），统计改由自托管 `goatcounter.js` + `site/static/js/stats.js` 桥发起。例外全集唯一定义在 `scripts/generate_csp.py`（`EXTERNAL_SCRIPT_HOSTS`/`ANALYTICS_CONNECT_HOSTS`），与配置端点不一致由第 67 槽 C5 + 第 56 槽增量漂移拦下；例外之外任何外域仍为门禁违规。例外仅在线 http(s) 生效，`file://` 下统计桥短路、页面渲染零依赖统计。
 6. **新页落地**：可视化页进 site/data/、索引进 site/ 根 + tag-cloud + sitemap；禁往 site/chapters|characters|themes（空遗留目录）。
 7. **先取证再假设**：诊断前端显示问题，先拿截图 + Console + 复现条件，再下根因结论（见 docs/10-方法论沉淀/前端显示问题诊断SOP.md）。
-8. **禁止擅改**：CHANGELOG 历史段、归档 3 份、.env、SECURITY-AUDIT 档、verify_delivery.py、bump_version.py 等门禁脚本（详见文档规范 §11.2）。
+8. **禁止擅改**：CHANGELOG 历史段、.env、SECURITY-AUDIT 档、verify_delivery.py、bump_version.py 等门禁脚本（归档 3 份随 archive/ 于 W1544 移出·git 历史可恢复；详见文档规范 §11.2）。
 9. **禁重跑 w286_merge_yuanwen_shendu.py**（A1 深度解读 SD 编号会再次错位）。
 10. **批量重写脚本改完**：`git diff --name-only` 对比改动范围，非必要改动 `git restore` 回退。
 11. **双协议**：代码 MIT + 文本 CC BY-NC 4.0（非商用），拆分 LICENSE / LICENSE-CONTENT.md。
@@ -71,4 +71,4 @@ Windows 单机的解释器三语境 / 编码 / heredoc / curl / 路径等环境�
 2. 每批核心 2 同步（CHANGELOG + HANDOVER）·批次经台账认领·提交一律 safe_commit（防代提）。
 3. 有复用价值的教训落 pitfalls（16-⑥ 载体铁则）·同类两犯的纪律**上提本文件铁律区**（上提后在坑条目预防段标注）。
 
-*本文件由 AGENTS 通读项目后生成于 2026-08-16（v2.3.73 W458）；W458-W707 沿革已迁 [archive/docs/AGENTS-ARCHIVE.md](archive/docs/AGENTS-ARCHIVE.md)（W709 建·W1537-W1537 级联自动滚动·脚注保留最近 5 条·每条 ≤120 字·日期阿拉伯形态·grep 查勿通读）；2026-12-26（W1538）唯一内容源与同步策略：原 docs/dataset/source 为唯一编辑源，modernization/content 转派生只读包，引文修正回写源并新增同步校验器；2026-12-26（W1539）A 级瘦身批 1：scripts/output 无引用历史快照删除 1169 件 16.63 MiB（保留静态引用/基线/近批产物），reader 重建；2026-12-26（W1540）A 级瘦身批 2：源字体 3 ttf 与截图 PNG 159 个共 162 件 64.92 MiB 移出并改写链接与 README 声明；2026-12-26（W1541）A 级瘦身收尾：scripts/output 剩余无引用历史快照与 NotoSansSC woff2 移出 24.03 MiB，保留 promo 依赖字体；2026-12-26（W1542）B 级瘦身批 1：docs/11-方案报告 整体删除 8.59 MiB，改写断链并适配门禁与测试。如与上述权威文档冲突，以权威文档为准。*
+*本文件由 AGENTS 通读项目后生成于 2026-08-16（v2.3.73 W458）；W458-W707 沿革已迁 [archive/docs/AGENTS-ARCHIVE.md](archive/docs/AGENTS-ARCHIVE.md)（W709 建·W1538-W1538 级联自动滚动·脚注保留最近 5 条·每条 ≤120 字·日期阿拉伯形态·grep 查勿通读）；2026-12-26（W1539）A 级瘦身批 1：scripts/output 无引用历史快照删除 1169 件 16.63 MiB（保留静态引用/基线/近批产物），reader 重建；2026-12-26（W1540）A 级瘦身批 2：源字体 3 ttf 与截图 PNG 159 个共 162 件 64.92 MiB 移出并改写链接与 README 声明；2026-12-26（W1541）A 级瘦身收尾：scripts/output 剩余无引用历史快照与 NotoSansSC woff2 移出 24.03 MiB，保留 promo 依赖字体；2026-12-26（W1542）B 级瘦身批 1：docs/11-方案报告 整体删除 8.59 MiB，改写断链并适配门禁与测试；2026-12-26（W1544）B 级瘦身批 2：archive/ 整体删除 57.47 MiB，归档机制退役（段滚动/腾窗/健康门禁优雅跳过，窗放宽）。如与上述权威文档冲突，以权威文档为准。*
