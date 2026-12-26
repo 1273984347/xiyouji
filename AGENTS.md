@@ -35,3 +35,5 @@ python modernization/tools/check_invariants.py
 python scripts/safe_commit.py -m "..." --expect-spec scripts/output/_w####_spec.json
 git config core.hooksPath .githooks   # 克隆后一次性启用双闸门
 ```
+
+*本文件由极简根指令于 2026-12-26 合并后收尾落地，旧全文见 docs/agent/archive-criteria/AGENTS-2026-12-26-pre-minimal.md。*
