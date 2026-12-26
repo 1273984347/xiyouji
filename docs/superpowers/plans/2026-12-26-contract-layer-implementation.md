@@ -20,7 +20,7 @@
 | 产物 | 路径 | 职责 |
 |------|------|------|
 | 契约 schema | `modernization/tools/contract_schema.py` | 四型 + 共享语义的**单一事实源**（枚举值域 + 量纲 + 字段必填表） |
-| 契约化工具 | `modernization/tools/contract.py` | 读 `dataset/` → 写 `modernization/content/dataset/` 契约化产物（只读包·禁手改） |
+| 契约化工具 | `modernization/tools/contract.py` | 读 `dataset/` → 写 `modernization/content/contract/` 契约化产物（只读包·禁手改）·**W1548 根修落点**：原定 `content/dataset/` 已被 W1538 的 S4 判据占用（要求与源同名 JSON 内容全等），契约产物带 meta 三元组与按型归一记录写进去必破坏 S4 ⇒ 改落 `content/contract/`（与 dataset 镜像并列的新层·派生根仍唯一） |
 | 契约校验器 | `scripts/check_contract.py` | 门禁：产物符合契约 + 枚举零丢失 + 量纲合法 |
 | 漂移校验扩展 | `modernization/tools/check_content_sync.py` | 新增 S5 契约项（派生层契约产物 ↔ 源数据集对拍） |
 
@@ -78,7 +78,39 @@ WEIGHT_SCALES = ("0-1", "0-10", "0-100")
 
 ### 2.3 类型判定（源 → 契约型的映射规则）
 
-实施者按此规则给 45 份数据集定类型，**每份数据集的类型判定须可复现**（写进产物的 `meta.contract_type`）：
+> **⚠ W1548 根修·两处偏离（本批实施时按修订后执行·理由留痕）**：
+>
+> **偏离 1 —— 记录级定型（取代「一数据集一类型」）**：本节原按「顶层含某键 ⇒ 该数据集为单一型」判定，
+> 但**实测 45 份数据集中多数是复合型**——同一份 JSON 内并存 network/sankey/radar/timeline 多种记录数组
+> （如 `monster-ecology-network.json` 同时含 network+sankey+radar+timeline）。按单型判定会把 40+ 份判红
+> （与本节末行「判型失败判红·禁猜测」直接冲突）。故改为**记录级定型**：一个数据集可声明多个型，
+> 每型对应一个记录数组；数据集级 `contract_type` 取 **primary 型**（relation > event > entity > metric），
+> 仅用于满足覆盖口径，**不代表该数据集只含该型**。
+>
+> **偏离 2 —— 独立冻结期望集（新增·防同口径假绿）**：原计划只产出 `contract_map.json` 映射表，
+> 但映射表由 `detect_record_type` 生成、校验器也用同一判定 ⇒ **二者一致只能证明同口径**（假绿）。
+> 故新增 **`contract_expectations.json`**：人工审核冻结的「文件/记录路径 → 契约型 + 条数」静态快照。
+> **形成方式（如实记录·W1548 订正）**：先由探测器（`--detect`·字段形状判定）产出初稿，再**逐条人工审核修订**
+> （形成期人工修订：复合型数据集改记录级定型、补录单对象记录 `edge-wukong.edge` 等；
+> **修订条数不作确切计数**——逐条可复算性由 A9 源记录块覆盖 + A11 内容与源等值机械兜底），最后冻结为静态文件——
+> **不由 detect 运行时判定**；`contract_map.json` 由它派生，checker 据它逐条对拍**类型与数量**。
+> **W1548 落实的补充判据**（盲审驱动）：A6 **双向**对拍（产物侧多出的路径也判红）· A7 源漂移
+> （把 S5 能力并入契约门禁第 86 槽·使其真正进交付链）· A8 id 唯一（主键 = 记录路径 + id）
+> · A9 源记录块覆盖（源内每个叶子记录块须被期望集登记⇒缺口可见可测）· auxiliary **内容真实保留**
+> （不再只留计数）· 探测器单对象记录支持（`_is_single_record`·原先为不可达死代码⇒按 detect 重生成会丢记录）。
+>
+> **配套语义修正（防伪造数据凑覆盖）**：
+> - 权重三类语义：`band`（编码关系档位·对拍 W-1~W-4）/ `continuous`（连续边权·按声明量纲区间）/
+>   **未声明量纲 ⇒ `weight_scale_status="unknown"` ⇒ 判「未验证·不可放行」**（不静默跳过）
+> - 权重字段解析顺序：`weight` → `edge_weight` → `event_weight` → `score`（既有 `_schema` 约定）
+> - 关系 type 三形态：`coded`（由 `rule` 取 E-01~E-07）/ `label`（type 直接是编号）/ `freeform`（自由词·不入枚举值域）
+>   ——**合法无类型边**（既无 type 也无 relation）判合法，不要求枚举值
+> - `evidence`/`unit` 源缺 ⇒ **值置 null + `*_status="unknown"`**；**不默认成「文本事实」、不臆造单位**；
+>   有有效值时**不生成** `*_status` 字段（不发明 `present` 平行语义）
+> - `chapter` 三形态：整数 1–100 / 字符串「第 N 回」（归一为整数并保留 `chapter_raw`）/ 非回目标记
+>   （如「前传」⇒ `chapter=null` + `chapter_scope="prequel"`）；**禁 0 哨兵**
+>
+> 实施者按此规则给 45 份数据集定类型，**每份数据集的类型判定须可复现**（写进产物的 `meta.contract_type`）：
 
 | 源形态特征（实测判据） | 契约型 |
 |----------------------|--------|

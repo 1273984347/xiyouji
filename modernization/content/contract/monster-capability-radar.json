@@ -1,0 +1,756 @@
+{
+  "meta": {
+    "generator": "modernization/tools/contract.py",
+    "generated_at": "2026-12-26T15:54:16+00:00",
+    "source_sha": "dc93db190a258a02d9a8f98fd746b1bc436f364220a9f7c4745f3ae8d6886a1e",
+    "contract_type": "relation",
+    "weight_scale": null,
+    "original_path": "dataset/monster-capability-radar.json",
+    "schema_version": "1.0.0",
+    "record_counts": {
+      "entity": 16,
+      "relation": 7,
+      "event": 0,
+      "metric": 0
+    },
+    "auxiliary": [
+      {
+        "path": "bar",
+        "count": 5,
+        "basis": "",
+        "content": [
+          {
+            "dimension": "法力",
+            "max": 10,
+            "monster": "大鹏金翅雕",
+            "avg": 7.6
+          },
+          {
+            "dimension": "智谋",
+            "max": 9,
+            "monster": "白骨精/六耳猕猴/大鹏金翅雕",
+            "avg": 6.5
+          },
+          {
+            "dimension": "法宝",
+            "max": 9,
+            "monster": "银角大王/铁扇公主/黄眉大王",
+            "avg": 6.5
+          },
+          {
+            "dimension": "背景",
+            "max": 9,
+            "monster": "大鹏金翅雕",
+            "avg": 6.4
+          },
+          {
+            "dimension": "结局",
+            "max": 6,
+            "monster": "红孩儿/黑熊精/牛魔王等",
+            "avg": 4.7
+          }
+        ]
+      },
+      {
+        "path": "radar",
+        "count": 15,
+        "basis": "",
+        "content": [
+          {
+            "monster": "白骨精",
+            "magic": 4,
+            "strategy": 9,
+            "artifact": 2,
+            "background": 1,
+            "ending": 2
+          },
+          {
+            "monster": "黄袍怪",
+            "magic": 7,
+            "strategy": 5,
+            "artifact": 6,
+            "background": 8,
+            "ending": 5
+          },
+          {
+            "monster": "红孩儿",
+            "magic": 8,
+            "strategy": 7,
+            "artifact": 7,
+            "background": 8,
+            "ending": 6
+          },
+          {
+            "monster": "黑熊精",
+            "magic": 7,
+            "strategy": 5,
+            "artifact": 4,
+            "background": 5,
+            "ending": 6
+          },
+          {
+            "monster": "银角大王",
+            "magic": 8,
+            "strategy": 6,
+            "artifact": 9,
+            "background": 8,
+            "ending": 5
+          },
+          {
+            "monster": "蜘蛛精",
+            "magic": 5,
+            "strategy": 6,
+            "artifact": 5,
+            "background": 4,
+            "ending": 2
+          },
+          {
+            "monster": "蝎子精",
+            "magic": 9,
+            "strategy": 6,
+            "artifact": 7,
+            "background": 5,
+            "ending": 2
+          },
+          {
+            "monster": "六耳猕猴",
+            "magic": 9,
+            "strategy": 9,
+            "artifact": 6,
+            "background": 2,
+            "ending": 1
+          },
+          {
+            "monster": "牛魔王",
+            "magic": 9,
+            "strategy": 7,
+            "artifact": 7,
+            "background": 7,
+            "ending": 6
+          },
+          {
+            "monster": "铁扇公主",
+            "magic": 7,
+            "strategy": 6,
+            "artifact": 9,
+            "background": 7,
+            "ending": 6
+          },
+          {
+            "monster": "大鹏金翅雕",
+            "magic": 10,
+            "strategy": 9,
+            "artifact": 7,
+            "background": 9,
+            "ending": 6
+          },
+          {
+            "monster": "黄眉大王",
+            "magic": 9,
+            "strategy": 6,
+            "artifact": 9,
+            "background": 8,
+            "ending": 6
+          },
+          {
+            "monster": "青狮精",
+            "magic": 8,
+            "strategy": 5,
+            "artifact": 6,
+            "background": 8,
+            "ending": 6
+          },
+          {
+            "monster": "白象精",
+            "magic": 7,
+            "strategy": 5,
+            "artifact": 6,
+            "background": 8,
+            "ending": 6
+          },
+          {
+            "monster": "灵感大王",
+            "magic": 7,
+            "strategy": 6,
+            "artifact": 5,
+            "background": 7,
+            "ending": 2
+          }
+        ]
+      },
+      {
+        "path": "scatter",
+        "count": 15,
+        "basis": "",
+        "content": [
+          {
+            "monster": "白骨精",
+            "magic": 4,
+            "ending": 2
+          },
+          {
+            "monster": "黄袍怪",
+            "magic": 7,
+            "ending": 5
+          },
+          {
+            "monster": "红孩儿",
+            "magic": 8,
+            "ending": 6
+          },
+          {
+            "monster": "黑熊精",
+            "magic": 7,
+            "ending": 6
+          },
+          {
+            "monster": "银角大王",
+            "magic": 8,
+            "ending": 5
+          },
+          {
+            "monster": "蜘蛛精",
+            "magic": 5,
+            "ending": 2
+          },
+          {
+            "monster": "蝎子精",
+            "magic": 9,
+            "ending": 2
+          },
+          {
+            "monster": "六耳猕猴",
+            "magic": 9,
+            "ending": 1
+          },
+          {
+            "monster": "牛魔王",
+            "magic": 9,
+            "ending": 6
+          },
+          {
+            "monster": "铁扇公主",
+            "magic": 7,
+            "ending": 6
+          },
+          {
+            "monster": "大鹏金翅雕",
+            "magic": 10,
+            "ending": 6
+          },
+          {
+            "monster": "黄眉大王",
+            "magic": 9,
+            "ending": 6
+          },
+          {
+            "monster": "青狮精",
+            "magic": 8,
+            "ending": 6
+          },
+          {
+            "monster": "白象精",
+            "magic": 7,
+            "ending": 6
+          },
+          {
+            "monster": "灵感大王",
+            "magic": 7,
+            "ending": 2
+          }
+        ]
+      }
+    ],
+    "auxiliary_total": 35,
+    "path_types": {
+      "kpi": {
+        "type": "entity",
+        "count": 4
+      },
+      "kpi_extreme": {
+        "type": "entity",
+        "count": 4
+      },
+      "sankey.links": {
+        "type": "relation",
+        "count": 7
+      },
+      "sankey.nodes": {
+        "type": "entity",
+        "count": 8
+      }
+    }
+  },
+  "entity": [
+    {
+      "label": "代表妖怪",
+      "value": 15,
+      "unit": "个",
+      "id": "代表妖怪",
+      "id_source": "derived:label",
+      "name": "代表妖怪",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 0
+    },
+    {
+      "label": "能力维度",
+      "value": 5,
+      "unit": "维",
+      "id": "能力维度",
+      "id_source": "derived:label",
+      "name": "能力维度",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 1
+    },
+    {
+      "label": "来历分类",
+      "value": 4,
+      "unit": "类",
+      "id": "来历分类",
+      "id_source": "derived:label",
+      "name": "来历分类",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 2
+    },
+    {
+      "label": "结局分类",
+      "value": 4,
+      "unit": "类",
+      "id": "结局分类",
+      "id_source": "derived:label",
+      "name": "结局分类",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 3
+    },
+    {
+      "label": "最强法力",
+      "monster": "大鹏金翅雕",
+      "value": "10/10",
+      "desc": "如来亲舅父·佛祖亲率五百罗汉降伏",
+      "id": "最强法力",
+      "id_source": "derived:label",
+      "name": "最强法力",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi_extreme",
+      "source_index": 0
+    },
+    {
+      "label": "最智谋",
+      "monster": "六耳猕猴",
+      "value": "9/10",
+      "desc": "假悟空难辨·骗过天庭众神",
+      "id": "最智谋",
+      "id_source": "derived:label",
+      "name": "最智谋",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi_extreme",
+      "source_index": 1
+    },
+    {
+      "label": "最悲剧",
+      "monster": "六耳猕猴",
+      "value": "结局 1/10",
+      "desc": "被如来识破即被悟空一棒打死",
+      "id": "最悲剧",
+      "id_source": "derived:label",
+      "name": "最悲剧",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi_extreme",
+      "source_index": 2
+    },
+    {
+      "label": "最幸运",
+      "monster": "红孩儿",
+      "value": "收编善财童子",
+      "desc": "观音收为侍童·得正果",
+      "id": "最幸运",
+      "id_source": "derived:label",
+      "name": "最幸运",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi_extreme",
+      "source_index": 3
+    },
+    {
+      "name": "天庭",
+      "id": "天庭",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 0
+    },
+    {
+      "name": "佛界",
+      "id": "佛界",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 1
+    },
+    {
+      "name": "凡间",
+      "id": "凡间",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 2
+    },
+    {
+      "name": "野生",
+      "id": "野生",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 3
+    },
+    {
+      "name": "收编",
+      "id": "收编",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 4
+    },
+    {
+      "name": "打死",
+      "id": "打死",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 5
+    },
+    {
+      "name": "逃走",
+      "id": "逃走",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 6
+    },
+    {
+      "name": "借走",
+      "id": "借走",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 7
+    }
+  ],
+  "relation": [
+    {
+      "source": 0,
+      "target": 4,
+      "value": 5,
+      "id": "0->4",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "天庭",
+      "source_resolved_by": "index",
+      "target_id": "收编",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 0
+    },
+    {
+      "source": 0,
+      "target": 5,
+      "value": 2,
+      "id": "0->5",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "天庭",
+      "source_resolved_by": "index",
+      "target_id": "打死",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 1
+    },
+    {
+      "source": 1,
+      "target": 4,
+      "value": 4,
+      "id": "1->4",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "佛界",
+      "source_resolved_by": "index",
+      "target_id": "收编",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 2
+    },
+    {
+      "source": 1,
+      "target": 6,
+      "value": 1,
+      "id": "1->6",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "佛界",
+      "source_resolved_by": "index",
+      "target_id": "逃走",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 3
+    },
+    {
+      "source": 2,
+      "target": 5,
+      "value": 3,
+      "id": "2->5",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "凡间",
+      "source_resolved_by": "index",
+      "target_id": "打死",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 4
+    },
+    {
+      "source": 3,
+      "target": 5,
+      "value": 4,
+      "id": "3->5",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "野生",
+      "source_resolved_by": "index",
+      "target_id": "打死",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 5
+    },
+    {
+      "source": 3,
+      "target": 7,
+      "value": 1,
+      "id": "3->7",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/monster-capability-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "野生",
+      "source_resolved_by": "index",
+      "target_id": "借走",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 6
+    }
+  ],
+  "event": [],
+  "metric": []
+}

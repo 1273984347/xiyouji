@@ -1,0 +1,492 @@
+{
+  "meta": {
+    "generator": "modernization/tools/contract.py",
+    "generated_at": "2026-12-26T15:54:16+00:00",
+    "source_sha": "d6c47a0b6b41344d48d533e77fd04b35bffe7e7e5a0c9ac3804a333beb05474a",
+    "contract_type": "event",
+    "weight_scale": null,
+    "original_path": "dataset/timeline.json",
+    "schema_version": "1.0.0",
+    "record_counts": {
+      "entity": 0,
+      "relation": 0,
+      "event": 22,
+      "metric": 0
+    },
+    "auxiliary": [],
+    "auxiliary_total": 0,
+    "path_types": {
+      "timeline": {
+        "type": "event",
+        "count": 22
+      }
+    }
+  },
+  "entity": [],
+  "relation": [],
+  "event": [
+    {
+      "year": 629,
+      "axis": "composition",
+      "title": "玄奘西行",
+      "icon": "tl-pilgrim",
+      "desc": "贞观三年，玄奘法师自长安出发，历时十七年西行天竺求法，行程五万里，为后世取经故事奠定历史原型。",
+      "id": "title=玄奘西行",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 0
+    },
+    {
+      "year": 645,
+      "axis": "composition",
+      "title": "大唐西域记",
+      "icon": "tl-scroll",
+      "desc": "玄奘归唐后口述西行见闻，由辩机笔录成《大唐西域记》十二卷，记载百余国风土，成为取经叙事的纪实底本。",
+      "id": "title=大唐西域记",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 1
+    },
+    {
+      "year": 1208,
+      "axis": "composition",
+      "title": "取经诗话",
+      "icon": "tl-star-spark",
+      "desc": "南宋刊《大唐三藏取经诗话》为现存最早取经文学化文本，猴行者首次登场，奠定取经团队雏形。",
+      "id": "title=取经诗话",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 2
+    },
+    {
+      "year": 1340,
+      "axis": "composition",
+      "title": "杂剧西游记",
+      "icon": "tl-mask",
+      "desc": "元杨景贤《西游记》杂剧六本二十四折，孙悟空形象定型，沙僧、猪八戒角色齐备，叙事趋于完整。",
+      "id": "title=杂剧西游记",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 3
+    },
+    {
+      "year": 1592,
+      "axis": "composition",
+      "title": "世德堂本定稿",
+      "icon": "tl-codex",
+      "desc": "明万历二十年金陵世德堂百回本《西游记》刊行，作者题华阳洞天主人，标志百回小说体裁最终定型。",
+      "id": "title=世德堂本定稿",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 4
+    },
+    {
+      "year": 1663,
+      "axis": "composition",
+      "title": "西游证道书",
+      "icon": "tl-taiji",
+      "desc": "清初汪象旭评《西游证道书》以丹道解西游，开清代评点先河，将小说纳入内丹学阐释体系。",
+      "id": "title=西游证道书",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 5
+    },
+    {
+      "year": 1955,
+      "axis": "composition",
+      "title": "现代整理本",
+      "icon": "tl-critical-edition",
+      "desc": "人民文学出版社出版黄肃秋整理校注本，以世德堂本为底本参校明清诸本，成为现代通行底本。",
+      "id": "title=现代整理本",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 6
+    },
+    {
+      "year": 1592,
+      "axis": "version",
+      "title": "世德堂百回本",
+      "icon": "tl-codex",
+      "desc": "明万历金陵世德堂刻本二十卷一百回，现存最早百回本，后世版本之祖本，藏日本天理图书馆。",
+      "id": "title=世德堂百回本",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 7
+    },
+    {
+      "year": 1663,
+      "axis": "version",
+      "title": "证道书本",
+      "icon": "tl-taiji",
+      "desc": "清康熙二年汪象旭笺评本，删节世德堂本附丹道评点，开清代删评本一系。",
+      "id": "title=证道书本",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 8
+    },
+    {
+      "year": 1718,
+      "axis": "version",
+      "title": "西游真诠",
+      "icon": "tl-brush-comment",
+      "desc": "清康熙五十七年陈士斌评《西游真诠》一百回，引禅宗、丹道互证，清代最流行评本之一。",
+      "id": "title=西游真诠",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 9
+    },
+    {
+      "year": 1920,
+      "axis": "version",
+      "title": "亚东排印本",
+      "icon": "tl-punctuation",
+      "desc": "民国亚东图书馆汪原放标点排印《西游记》，新式标点首开风气，推动古典小说现代阅读。",
+      "id": "title=亚东排印本",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 10
+    },
+    {
+      "year": 1955,
+      "axis": "version",
+      "title": "人文社整理本",
+      "icon": "tl-critical-edition",
+      "desc": "人民文学出版社黄肃秋校注整理本，以世德堂本为底本参校，半个世纪通行底本。",
+      "id": "title=人文社整理本",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 11
+    },
+    {
+      "year": 1980,
+      "axis": "version",
+      "title": "新校注本",
+      "icon": "tl-pencil",
+      "desc": "人民文学出版社黄肃秋新校注本修订再版，增补注释与校记，学术性更强。",
+      "id": "title=新校注本",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 12
+    },
+    {
+      "year": 2020,
+      "axis": "version",
+      "title": "数字化版本",
+      "icon": "tl-database",
+      "desc": "古籍数字化全文检索与多版本对校系统上线，支持世德堂、证道书、真诠本并读比对。",
+      "id": "title=数字化版本",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 13
+    },
+    {
+      "year": 1600,
+      "axis": "influence",
+      "title": "明代戏曲改编",
+      "icon": "tl-mask",
+      "desc": "明代民间戏曲敷演西游故事，宫廷与民间班社皆有目连、取经剧目，西游 IP 戏曲化起步。",
+      "id": "title=明代戏曲改编",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 14
+    },
+    {
+      "year": 1800,
+      "axis": "influence",
+      "title": "清代年画",
+      "icon": "tl-newyear-print",
+      "desc": "杨柳青、武强等年画作坊大量印制西游题材年画，猴王、取经图进入民间节庆视觉。",
+      "id": "title=清代年画",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 15
+    },
+    {
+      "year": 1927,
+      "axis": "influence",
+      "title": "连环画普及",
+      "icon": "tl-comic",
+      "desc": "上海世界书局《连环图画西游记》出版，西游故事借连环画大规模进入儿童与市民阅读。",
+      "id": "title=连环画普及",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 16
+    },
+    {
+      "year": 1941,
+      "axis": "influence",
+      "title": "铁扇公主动画",
+      "icon": "tl-film",
+      "desc": "万氏兄弟《铁扇公主》中国首部动画长片上映，亚洲动画先驱，西游题材登上银幕。",
+      "id": "title=铁扇公主动画",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 17
+    },
+    {
+      "year": 1986,
+      "axis": "influence",
+      "title": "央视西游记",
+      "icon": "tl-tv",
+      "desc": "央视版电视剧《西游记》六小龄童主演，二十五集重播千余次，国民级西游影像记忆。",
+      "id": "title=央视西游记",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 18
+    },
+    {
+      "year": 1995,
+      "axis": "influence",
+      "title": "大话西游",
+      "icon": "tl-mask",
+      "desc": "周星驰《大话西游》上下集上映，后现代解构西游，互联网时代亚文化经典。",
+      "id": "title=大话西游",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 19
+    },
+    {
+      "year": 2013,
+      "axis": "influence",
+      "title": "西游降魔篇",
+      "icon": "tl-film",
+      "desc": "周星驰执导《西游·降魔篇》春节档票房冠军，重启西游商业大片系列。",
+      "id": "title=西游降魔篇",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 20
+    },
+    {
+      "year": 2020,
+      "axis": "influence",
+      "title": "游戏与网文",
+      "icon": "tl-gamepad",
+      "desc": "《黑神话：悟空》预告引爆全球，西游题材网文与跨媒介改编持续产出，IP 再生。",
+      "id": "title=游戏与网文",
+      "id_source": "derived:title",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/timeline.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 21
+    }
+  ],
+  "metric": []
+}

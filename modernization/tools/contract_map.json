@@ -1,0 +1,1802 @@
+{
+  "version": "1.0.0",
+  "coding_doc": "dataset/CODING.md",
+  "note": "45 份源数据集的记录级定型映射表。权威来源为 contract_expectations.json（人工审核冻结的静态快照）；本表由冻结集派生，不独立判定。生成器：modernization/tools/gen_contract_map.py（禁由 detector 生成）。",
+  "datasets": [
+    {
+      "file": "dataset/81-hardships.json",
+      "contract_type": "event",
+      "records": [
+        {
+          "path": "by_cause",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "by_difficulty",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "by_ending",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "cross_cause_ending",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "cross_cause_ending.人心自生的魔障",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "cross_cause_ending.天界/西天坐骑下凡",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "cross_cause_ending.如来/观音安排",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "cross_cause_ending.真正野怪",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "hardships",
+          "type": "event",
+          "count": 81,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/ai-dialogue.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "celebrities",
+          "type": "entity",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "journey_quotes",
+          "type": "auxiliary",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "quick_topics",
+          "type": "auxiliary",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/cave-estate.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "by_owner_rank",
+          "type": "entity",
+          "count": 2,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "by_region",
+          "type": "entity",
+          "count": 22,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "caves",
+          "type": "entity",
+          "count": 22,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "top_luxury",
+          "type": "entity",
+          "count": 22,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/century-dialogue.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "roundtable_topics",
+          "type": "auxiliary",
+          "count": 1,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "triangle_dialogue",
+          "type": "entity",
+          "count": 3,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/chapter-structure-graph.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "cluster.children",
+          "type": "entity",
+          "count": 8,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "heatmap",
+          "type": "auxiliary",
+          "count": 10,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "wordCount",
+          "type": "auxiliary",
+          "count": 100,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/chapters-metadata.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "chapters",
+          "type": "entity",
+          "count": 100,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/character-relationship-3d.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "links",
+          "type": "relation",
+          "count": 32,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "nodes",
+          "type": "entity",
+          "count": 22,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ],
+      "weight_scale": "0-1"
+    },
+    {
+      "file": "dataset/concept-device.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "cipher.cards",
+          "type": "auxiliary",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "commentators",
+          "type": "entity",
+          "count": 9,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "danmaku.bullets",
+          "type": "auxiliary",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "detective.candidates",
+          "type": "entity",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "detective.investigator",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "insights",
+          "type": "auxiliary",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "mobius.back",
+          "type": "entity",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "mobius.front",
+          "type": "entity",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "nav",
+          "type": "entity",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "prism.spectrum",
+          "type": "auxiliary",
+          "count": 3,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "radio.eras",
+          "type": "entity",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/criticism-history.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "alchemy",
+          "type": "auxiliary",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "candidates",
+          "type": "entity",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "critics",
+          "type": "entity",
+          "count": 9,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "lu_xun_words",
+          "type": "auxiliary",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "streams",
+          "type": "entity",
+          "count": 3,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "triangle.vertices",
+          "type": "entity",
+          "count": 3,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ],
+      "weight_scale": "0-1"
+    },
+    {
+      "file": "dataset/cross-time-danmaku.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "age_groups",
+          "type": "entity",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "celebrity_profiles",
+          "type": "entity",
+          "count": 10,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "global_adaptations",
+          "type": "auxiliary",
+          "count": 3,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "international_critics",
+          "type": "entity",
+          "count": 3,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "modern_commentary",
+          "type": "auxiliary",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "mouthpiece_quotes",
+          "type": "entity",
+          "count": 2,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/edge-wukong-tangseng.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "aggregate.sensitivity",
+          "type": "metric",
+          "count": 3,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "disputed_points",
+          "type": "auxiliary",
+          "count": 3,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "edge",
+          "type": "relation",
+          "count": 1,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "edge.chapters",
+          "type": "auxiliary",
+          "count": 18,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "events",
+          "type": "event",
+          "count": 9,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ],
+      "weight_scale": "0-1"
+    },
+    {
+      "file": "dataset/emotional-heatmap.json",
+      "contract_type": "event",
+      "records": [
+        {
+          "path": "hardships",
+          "type": "entity",
+          "count": 20,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "reactions",
+          "type": "event",
+          "count": 160,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "scholars",
+          "type": "entity",
+          "count": 8,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/famous-time-travel.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "scene_illustrations",
+          "type": "entity",
+          "count": 2,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "travel_identities",
+          "type": "entity",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/four-dimensional-research-network.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "dimensions",
+          "type": "entity",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "indicators",
+          "type": "auxiliary",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 32,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 24,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "polarExtra",
+          "type": "auxiliary",
+          "count": 12,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "radar",
+          "type": "entity",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "theorists",
+          "type": "entity",
+          "count": 12,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 11,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/four-heavenly-kings-artifacts.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "chord",
+          "type": "relation",
+          "count": 10,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "kings",
+          "type": "entity",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "radar",
+          "type": "auxiliary",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 8,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ],
+      "weight_scale": "0-10"
+    },
+    {
+      "file": "dataset/glossary.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "groups",
+          "type": "entity",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/guanyin-six-roles-network.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "intensity",
+          "type": "auxiliary",
+          "count": 10,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 34,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 27,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "radar",
+          "type": "auxiliary",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "roles",
+          "type": "entity",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 33,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 33,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 13,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ],
+      "weight_scale": "0-10"
+    },
+    {
+      "file": "dataset/heaven-power-network.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "hierarchy",
+          "type": "entity",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 27,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 20,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "radar",
+          "type": "entity",
+          "count": 16,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 14,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 11,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.byRealm",
+          "type": "metric",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.byStage",
+          "type": "metric",
+          "count": 3,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.byType",
+          "type": "metric",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.metrics",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.topPower",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 9,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/intertextuality-network.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "intertextuality.links",
+          "type": "relation",
+          "count": 16,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "intertextuality.matrix",
+          "type": "auxiliary",
+          "count": 7,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "intertextuality.nodes",
+          "type": "entity",
+          "count": 12,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "intertextuality.radar",
+          "type": "auxiliary",
+          "count": 7,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "intertextuality.sankey",
+          "type": "relation",
+          "count": 22,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "intertextuality.texts",
+          "type": "entity",
+          "count": 8,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "intertextuality.theorists",
+          "type": "entity",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "intertextuality.timeline",
+          "type": "event",
+          "count": 8,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/journey-geo-semiotics.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "links",
+          "type": "relation",
+          "count": 7,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "nodes",
+          "type": "entity",
+          "count": 7,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/journey-map-interactive.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "nodes",
+          "type": "entity",
+          "count": 17,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/language-style-radar.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "characters",
+          "type": "entity",
+          "count": 7,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "dimensions",
+          "type": "auxiliary",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "pca",
+          "type": "entity",
+          "count": 7,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/magic-system.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "magic_arrays",
+          "type": "entity",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "magic_energy_sankey.links",
+          "type": "relation",
+          "count": 21,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "magic_energy_sankey.nodes",
+          "type": "entity",
+          "count": 14,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "magic_energy_sankey.tianting_budget.expense",
+          "type": "auxiliary",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "magic_energy_sankey.tianting_budget.revenue",
+          "type": "auxiliary",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "magic_energy_sankey.top_consumers",
+          "type": "auxiliary",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "magic_fire",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "magic_system",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "magic_treasures",
+          "type": "entity",
+          "count": 8,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/material-archaeology.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "artifact_materials.artifact_material_reports",
+          "type": "entity",
+          "count": 8,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "artifact_materials.material_classification_stats",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "artifact_materials.material_insights",
+          "type": "auxiliary",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "cave_architecture.architectural_classification_stats",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "cave_architecture.architectural_classification_stats.type_distribution",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "cave_architecture.architectural_types",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "cave_architecture.architecture_insights",
+          "type": "auxiliary",
+          "count": 7,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "costume_archaeology.character_costumes",
+          "type": "entity",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "costume_archaeology.costume_insights",
+          "type": "auxiliary",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "costume_archaeology.ming_dynasty_parallel",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/ming-political-thought-comparison.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "heatmap",
+          "type": "metric",
+          "count": 9,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "polar",
+          "type": "metric",
+          "count": 9,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "radar",
+          "type": "auxiliary",
+          "count": 9,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 12,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 9,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 8,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ],
+      "weight_scale": "0-10"
+    },
+    {
+      "file": "dataset/monster-capability-radar.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "bar",
+          "type": "auxiliary",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "kpi_extreme",
+          "type": "entity",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "radar",
+          "type": "auxiliary",
+          "count": 15,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 7,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 8,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "scatter",
+          "type": "auxiliary",
+          "count": 15,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/monster-ecology-network.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 42,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 31,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "radar",
+          "type": "auxiliary",
+          "count": 12,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 18,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/monster-female-network.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "monsterFemale.links",
+          "type": "relation",
+          "count": 32,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "monsterFemale.nodes",
+          "type": "entity",
+          "count": 17,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "monsterFemale.radar",
+          "type": "auxiliary",
+          "count": 17,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "monsterFemale.sankey",
+          "type": "relation",
+          "count": 20,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "monsterFemale.timeline",
+          "type": "event",
+          "count": 14,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/monster-hierarchy-network.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 23,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 23,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "radar",
+          "type": "entity",
+          "count": 14,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 8,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 9,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.byFate",
+          "type": "metric",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.byOrigin",
+          "type": "metric",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.byType",
+          "type": "metric",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.metrics",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.topPower",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "tiers",
+          "type": "entity",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 20,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/monster-victims-network.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 15,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 13,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "radar",
+          "type": "auxiliary",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 16,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 16,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 11,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "victims",
+          "type": "entity",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ],
+      "weight_scale": "0-10"
+    },
+    {
+      "file": "dataset/music-structure.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "movement",
+          "type": "auxiliary",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "rhythm",
+          "type": "auxiliary",
+          "count": 100,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sounds",
+          "type": "entity",
+          "count": 16,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.phase_distribution",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "symmetry",
+          "type": "auxiliary",
+          "count": 8,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/narratology-12d-network.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "narratology.dimensions",
+          "type": "metric",
+          "count": 12,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "narratology.links",
+          "type": "relation",
+          "count": 22,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "narratology.sankey",
+          "type": "relation",
+          "count": 30,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "narratology.sankeyTheoristColors",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "narratology.theorists",
+          "type": "entity",
+          "count": 14,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "narratology.timeline",
+          "type": "event",
+          "count": 15,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/narratology-13d-network.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "narratology.dimensions",
+          "type": "entity",
+          "count": 16,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "narratology.externalNodes",
+          "type": "entity",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "narratology.links",
+          "type": "relation",
+          "count": 28,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "narratology.sankey",
+          "type": "relation",
+          "count": 32,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "narratology.sankeyTheoristColors",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "narratology.theorists",
+          "type": "entity",
+          "count": 16,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "narratology.timeline",
+          "type": "event",
+          "count": 20,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/pilgrim-team-dynamic-network.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "belbin",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 10,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "phases",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "phases.adjourning.key_events",
+          "type": "auxiliary",
+          "count": 1,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "phases.forming.key_events",
+          "type": "auxiliary",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "phases.norming.key_events",
+          "type": "auxiliary",
+          "count": 3,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "phases.performing.key_events",
+          "type": "auxiliary",
+          "count": 3,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "phases.storming.key_events",
+          "type": "auxiliary",
+          "count": 3,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/pilgrim-team-psychology-arc.json",
+      "contract_type": "event",
+      "records": [
+        {
+          "path": "boxplot",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "cohesion_heatmap",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "psychology_arc",
+          "type": "auxiliary",
+          "count": 16,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "radar",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "turning_points",
+          "type": "event",
+          "count": 9,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/poetry-rhythm-analysis.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "boxplot",
+          "type": "auxiliary",
+          "count": 7,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "heatmap",
+          "type": "auxiliary",
+          "count": 7,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "pie",
+          "type": "entity",
+          "count": 7,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "stacked",
+          "type": "auxiliary",
+          "count": 10,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "timeline",
+          "type": "metric",
+          "count": 10,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/six-senses-narratology-network.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "sixSenses.links",
+          "type": "relation",
+          "count": 34,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sixSenses.nodes",
+          "type": "entity",
+          "count": 35,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sixSenses.radar",
+          "type": "auxiliary",
+          "count": 7,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sixSenses.sankey",
+          "type": "relation",
+          "count": 56,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sixSenses.senses",
+          "type": "entity",
+          "count": 7,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sixSenses.timeline",
+          "type": "event",
+          "count": 7,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/text-evolution.json",
+      "contract_type": "event",
+      "records": [
+        {
+          "path": "authors",
+          "type": "auxiliary",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "commentators",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.commentary_by_type",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "variants",
+          "type": "event",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "versions",
+          "type": "event",
+          "count": 10,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/text-search.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "artifacts",
+          "type": "auxiliary",
+          "count": 36,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "chapters",
+          "type": "entity",
+          "count": 100,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "characters",
+          "type": "auxiliary",
+          "count": 89,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/theological-intervention-network.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 22,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 18,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "radar",
+          "type": "entity",
+          "count": 3,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 22,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 18,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 13,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/timeline.json",
+      "contract_type": "event",
+      "records": [
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 22,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/underworld-power-network.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "hierarchy",
+          "type": "entity",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 20,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 19,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "radar",
+          "type": "entity",
+          "count": 16,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 12,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 10,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.byRealm",
+          "type": "metric",
+          "count": 4,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.byStage",
+          "type": "metric",
+          "count": 3,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.byType",
+          "type": "metric",
+          "count": 6,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.metrics",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "summary.topPower",
+          "type": "entity",
+          "count": 5,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 7,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/yuanqi-graph.json",
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "edges",
+          "type": "relation",
+          "count": 20,
+          "basis": "冻结期望集（人工审核）"
+        },
+        {
+          "path": "nodes",
+          "type": "entity",
+          "count": 20,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/entities/characters.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "entities",
+          "type": "entity",
+          "count": 56,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    },
+    {
+      "file": "dataset/entities/locations.json",
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "entities",
+          "type": "entity",
+          "count": 61,
+          "basis": "冻结期望集（人工审核）"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1528 @@
+{
+  "version": "1.0.0",
+  "note": "人工审核冻结的期望集：文件/记录路径 → 契约型 + 条数。**形成方式（如实记录）**：以探测器（contract.py --detect·字段形状判定）产出初稿，再逐条人工审核修订（复合型数据集改记录级定型、补录单对象记录等）；**F2 修复后探测器已可复现本冻结集·当前 detect 与冻结集零差异**。本文件作为契约门禁 A6 的对拍基准·**不由 detect 运行时判定**——与映射表（contract_map.json·由 gen_contract_map.py 仅从本文件派生）构成「静态裁定 vs 运行时产物」的对拍关系。逐条修订的可复算性由 A9（源记录块覆盖）+ A11（内容与源等值）机械兜底。auxiliary = 非契约四型记录块（内容**真实保留**在产物 meta.auxiliary[].content·不只留计数）。",
+  "datasets": {
+    "dataset/81-hardships.json": {
+      "contract_type": "event",
+      "records": [
+        {
+          "path": "by_cause",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "by_difficulty",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "by_ending",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "cross_cause_ending",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "cross_cause_ending.人心自生的魔障",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "cross_cause_ending.天界/西天坐骑下凡",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "cross_cause_ending.如来/观音安排",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "cross_cause_ending.真正野怪",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "hardships",
+          "type": "event",
+          "count": 81
+        }
+      ]
+    },
+    "dataset/ai-dialogue.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "celebrities",
+          "type": "entity",
+          "count": 6
+        },
+        {
+          "path": "journey_quotes",
+          "type": "auxiliary",
+          "count": 6
+        },
+        {
+          "path": "quick_topics",
+          "type": "auxiliary",
+          "count": 6
+        }
+      ]
+    },
+    "dataset/cave-estate.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "by_owner_rank",
+          "type": "entity",
+          "count": 2
+        },
+        {
+          "path": "by_region",
+          "type": "entity",
+          "count": 22
+        },
+        {
+          "path": "caves",
+          "type": "entity",
+          "count": 22
+        },
+        {
+          "path": "top_luxury",
+          "type": "entity",
+          "count": 22
+        }
+      ]
+    },
+    "dataset/century-dialogue.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "roundtable_topics",
+          "type": "auxiliary",
+          "count": 1
+        },
+        {
+          "path": "triangle_dialogue",
+          "type": "entity",
+          "count": 3
+        }
+      ]
+    },
+    "dataset/chapter-structure-graph.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "cluster.children",
+          "type": "entity",
+          "count": 8
+        },
+        {
+          "path": "heatmap",
+          "type": "auxiliary",
+          "count": 10
+        },
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 6
+        },
+        {
+          "path": "wordCount",
+          "type": "auxiliary",
+          "count": 100
+        }
+      ]
+    },
+    "dataset/chapters-metadata.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "chapters",
+          "type": "entity",
+          "count": 100
+        }
+      ]
+    },
+    "dataset/character-relationship-3d.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "links",
+          "type": "relation",
+          "count": 32
+        },
+        {
+          "path": "nodes",
+          "type": "entity",
+          "count": 22
+        }
+      ],
+      "weight_scale": "0-1"
+    },
+    "dataset/concept-device.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "cipher.cards",
+          "type": "auxiliary",
+          "count": 5
+        },
+        {
+          "path": "commentators",
+          "type": "entity",
+          "count": 9
+        },
+        {
+          "path": "danmaku.bullets",
+          "type": "auxiliary",
+          "count": 6
+        },
+        {
+          "path": "detective.candidates",
+          "type": "entity",
+          "count": 4
+        },
+        {
+          "path": "detective.investigator",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "insights",
+          "type": "auxiliary",
+          "count": 5
+        },
+        {
+          "path": "mobius.back",
+          "type": "entity",
+          "count": 4
+        },
+        {
+          "path": "mobius.front",
+          "type": "entity",
+          "count": 4
+        },
+        {
+          "path": "nav",
+          "type": "entity",
+          "count": 6
+        },
+        {
+          "path": "prism.spectrum",
+          "type": "auxiliary",
+          "count": 3
+        },
+        {
+          "path": "radio.eras",
+          "type": "entity",
+          "count": 4
+        }
+      ]
+    },
+    "dataset/criticism-history.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "alchemy",
+          "type": "auxiliary",
+          "count": 6
+        },
+        {
+          "path": "candidates",
+          "type": "entity",
+          "count": 4
+        },
+        {
+          "path": "critics",
+          "type": "entity",
+          "count": 9
+        },
+        {
+          "path": "lu_xun_words",
+          "type": "auxiliary",
+          "count": 5
+        },
+        {
+          "path": "streams",
+          "type": "entity",
+          "count": 3
+        },
+        {
+          "path": "summary",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "triangle.vertices",
+          "type": "entity",
+          "count": 3
+        }
+      ],
+      "weight_scale": "0-1"
+    },
+    "dataset/cross-time-danmaku.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "age_groups",
+          "type": "entity",
+          "count": 4
+        },
+        {
+          "path": "celebrity_profiles",
+          "type": "entity",
+          "count": 10
+        },
+        {
+          "path": "global_adaptations",
+          "type": "auxiliary",
+          "count": 3
+        },
+        {
+          "path": "international_critics",
+          "type": "entity",
+          "count": 3
+        },
+        {
+          "path": "modern_commentary",
+          "type": "auxiliary",
+          "count": 4
+        },
+        {
+          "path": "mouthpiece_quotes",
+          "type": "entity",
+          "count": 2
+        }
+      ]
+    },
+    "dataset/edge-wukong-tangseng.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "aggregate.sensitivity",
+          "type": "metric",
+          "count": 3
+        },
+        {
+          "path": "disputed_points",
+          "type": "auxiliary",
+          "count": 3
+        },
+        {
+          "path": "edge",
+          "type": "relation",
+          "count": 1
+        },
+        {
+          "path": "edge.chapters",
+          "type": "auxiliary",
+          "count": 18
+        },
+        {
+          "path": "events",
+          "type": "event",
+          "count": 9
+        }
+      ],
+      "weight_scale": "0-1"
+    },
+    "dataset/emotional-heatmap.json": {
+      "contract_type": "event",
+      "records": [
+        {
+          "path": "hardships",
+          "type": "entity",
+          "count": 20
+        },
+        {
+          "path": "reactions",
+          "type": "event",
+          "count": 160
+        },
+        {
+          "path": "scholars",
+          "type": "entity",
+          "count": 8
+        }
+      ]
+    },
+    "dataset/famous-time-travel.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "scene_illustrations",
+          "type": "entity",
+          "count": 2
+        },
+        {
+          "path": "travel_identities",
+          "type": "entity",
+          "count": 6
+        }
+      ]
+    },
+    "dataset/four-dimensional-research-network.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "dimensions",
+          "type": "entity",
+          "count": 4
+        },
+        {
+          "path": "indicators",
+          "type": "auxiliary",
+          "count": 5
+        },
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 32
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 24
+        },
+        {
+          "path": "polarExtra",
+          "type": "auxiliary",
+          "count": 12
+        },
+        {
+          "path": "radar",
+          "type": "entity",
+          "count": 4
+        },
+        {
+          "path": "theorists",
+          "type": "entity",
+          "count": 12
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 11
+        }
+      ]
+    },
+    "dataset/four-heavenly-kings-artifacts.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "chord",
+          "type": "relation",
+          "count": 10
+        },
+        {
+          "path": "kings",
+          "type": "entity",
+          "count": 4
+        },
+        {
+          "path": "radar",
+          "type": "auxiliary",
+          "count": 4
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 8
+        }
+      ],
+      "weight_scale": "0-10"
+    },
+    "dataset/glossary.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "groups",
+          "type": "entity",
+          "count": 6
+        }
+      ]
+    },
+    "dataset/guanyin-six-roles-network.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "intensity",
+          "type": "auxiliary",
+          "count": 10
+        },
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 34
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 27
+        },
+        {
+          "path": "radar",
+          "type": "auxiliary",
+          "count": 6
+        },
+        {
+          "path": "roles",
+          "type": "entity",
+          "count": 6
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 33
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 33
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 13
+        }
+      ],
+      "weight_scale": "0-10"
+    },
+    "dataset/heaven-power-network.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "hierarchy",
+          "type": "entity",
+          "count": 6
+        },
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 27
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 20
+        },
+        {
+          "path": "radar",
+          "type": "entity",
+          "count": 16
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 14
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 11
+        },
+        {
+          "path": "summary.byRealm",
+          "type": "metric",
+          "count": 4
+        },
+        {
+          "path": "summary.byStage",
+          "type": "metric",
+          "count": 3
+        },
+        {
+          "path": "summary.byType",
+          "type": "metric",
+          "count": 6
+        },
+        {
+          "path": "summary.metrics",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "summary.topPower",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 9
+        }
+      ]
+    },
+    "dataset/intertextuality-network.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "intertextuality.links",
+          "type": "relation",
+          "count": 16
+        },
+        {
+          "path": "intertextuality.matrix",
+          "type": "auxiliary",
+          "count": 7
+        },
+        {
+          "path": "intertextuality.nodes",
+          "type": "entity",
+          "count": 12
+        },
+        {
+          "path": "intertextuality.radar",
+          "type": "auxiliary",
+          "count": 7
+        },
+        {
+          "path": "intertextuality.sankey",
+          "type": "relation",
+          "count": 22
+        },
+        {
+          "path": "intertextuality.texts",
+          "type": "entity",
+          "count": 8
+        },
+        {
+          "path": "intertextuality.theorists",
+          "type": "entity",
+          "count": 4
+        },
+        {
+          "path": "intertextuality.timeline",
+          "type": "event",
+          "count": 8
+        }
+      ]
+    },
+    "dataset/journey-geo-semiotics.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "links",
+          "type": "relation",
+          "count": 7
+        },
+        {
+          "path": "nodes",
+          "type": "entity",
+          "count": 7
+        }
+      ]
+    },
+    "dataset/journey-map-interactive.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "nodes",
+          "type": "entity",
+          "count": 17
+        }
+      ]
+    },
+    "dataset/language-style-radar.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "characters",
+          "type": "entity",
+          "count": 7
+        },
+        {
+          "path": "dimensions",
+          "type": "auxiliary",
+          "count": 5
+        },
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "pca",
+          "type": "entity",
+          "count": 7
+        }
+      ]
+    },
+    "dataset/magic-system.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "magic_arrays",
+          "type": "entity",
+          "count": 6
+        },
+        {
+          "path": "magic_energy_sankey.links",
+          "type": "relation",
+          "count": 21
+        },
+        {
+          "path": "magic_energy_sankey.nodes",
+          "type": "entity",
+          "count": 14
+        },
+        {
+          "path": "magic_energy_sankey.tianting_budget.expense",
+          "type": "auxiliary",
+          "count": 4
+        },
+        {
+          "path": "magic_energy_sankey.tianting_budget.revenue",
+          "type": "auxiliary",
+          "count": 4
+        },
+        {
+          "path": "magic_energy_sankey.top_consumers",
+          "type": "auxiliary",
+          "count": 6
+        },
+        {
+          "path": "magic_fire",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "magic_system",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "magic_treasures",
+          "type": "entity",
+          "count": 8
+        }
+      ]
+    },
+    "dataset/material-archaeology.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "artifact_materials.artifact_material_reports",
+          "type": "entity",
+          "count": 8
+        },
+        {
+          "path": "artifact_materials.material_classification_stats",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "artifact_materials.material_insights",
+          "type": "auxiliary",
+          "count": 6
+        },
+        {
+          "path": "cave_architecture.architectural_classification_stats",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "cave_architecture.architectural_classification_stats.type_distribution",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "cave_architecture.architectural_types",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "cave_architecture.architecture_insights",
+          "type": "auxiliary",
+          "count": 7
+        },
+        {
+          "path": "costume_archaeology.character_costumes",
+          "type": "entity",
+          "count": 4
+        },
+        {
+          "path": "costume_archaeology.costume_insights",
+          "type": "auxiliary",
+          "count": 6
+        },
+        {
+          "path": "costume_archaeology.ming_dynasty_parallel",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "summary",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        }
+      ]
+    },
+    "dataset/ming-political-thought-comparison.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "heatmap",
+          "type": "metric",
+          "count": 9
+        },
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 6
+        },
+        {
+          "path": "polar",
+          "type": "metric",
+          "count": 9
+        },
+        {
+          "path": "radar",
+          "type": "auxiliary",
+          "count": 9
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 12
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 9
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 8
+        }
+      ],
+      "weight_scale": "0-10"
+    },
+    "dataset/monster-capability-radar.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "bar",
+          "type": "auxiliary",
+          "count": 5
+        },
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 4
+        },
+        {
+          "path": "kpi_extreme",
+          "type": "entity",
+          "count": 4
+        },
+        {
+          "path": "radar",
+          "type": "auxiliary",
+          "count": 15
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 7
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 8
+        },
+        {
+          "path": "scatter",
+          "type": "auxiliary",
+          "count": 15
+        }
+      ]
+    },
+    "dataset/monster-ecology-network.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 42
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 31
+        },
+        {
+          "path": "radar",
+          "type": "auxiliary",
+          "count": 12
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 6
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 18
+        }
+      ]
+    },
+    "dataset/monster-female-network.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "monsterFemale.links",
+          "type": "relation",
+          "count": 32
+        },
+        {
+          "path": "monsterFemale.nodes",
+          "type": "entity",
+          "count": 17
+        },
+        {
+          "path": "monsterFemale.radar",
+          "type": "auxiliary",
+          "count": 17
+        },
+        {
+          "path": "monsterFemale.sankey",
+          "type": "relation",
+          "count": 20
+        },
+        {
+          "path": "monsterFemale.timeline",
+          "type": "event",
+          "count": 14
+        }
+      ]
+    },
+    "dataset/monster-hierarchy-network.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 23
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 23
+        },
+        {
+          "path": "radar",
+          "type": "entity",
+          "count": 14
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 8
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 9
+        },
+        {
+          "path": "summary.byFate",
+          "type": "metric",
+          "count": 4
+        },
+        {
+          "path": "summary.byOrigin",
+          "type": "metric",
+          "count": 5
+        },
+        {
+          "path": "summary.byType",
+          "type": "metric",
+          "count": 4
+        },
+        {
+          "path": "summary.metrics",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "summary.topPower",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "tiers",
+          "type": "entity",
+          "count": 4
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 20
+        }
+      ]
+    },
+    "dataset/monster-victims-network.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 15
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 13
+        },
+        {
+          "path": "radar",
+          "type": "auxiliary",
+          "count": 4
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 16
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 16
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 11
+        },
+        {
+          "path": "victims",
+          "type": "entity",
+          "count": 4
+        }
+      ],
+      "weight_scale": "0-10"
+    },
+    "dataset/music-structure.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "movement",
+          "type": "auxiliary",
+          "count": 4
+        },
+        {
+          "path": "rhythm",
+          "type": "auxiliary",
+          "count": 100
+        },
+        {
+          "path": "sounds",
+          "type": "entity",
+          "count": 16
+        },
+        {
+          "path": "summary",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "summary.phase_distribution",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "symmetry",
+          "type": "auxiliary",
+          "count": 8
+        }
+      ]
+    },
+    "dataset/narratology-12d-network.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "narratology.dimensions",
+          "type": "metric",
+          "count": 12
+        },
+        {
+          "path": "narratology.links",
+          "type": "relation",
+          "count": 22
+        },
+        {
+          "path": "narratology.sankey",
+          "type": "relation",
+          "count": 30
+        },
+        {
+          "path": "narratology.sankeyTheoristColors",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "narratology.theorists",
+          "type": "entity",
+          "count": 14
+        },
+        {
+          "path": "narratology.timeline",
+          "type": "event",
+          "count": 15
+        }
+      ]
+    },
+    "dataset/narratology-13d-network.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "narratology.dimensions",
+          "type": "entity",
+          "count": 16
+        },
+        {
+          "path": "narratology.externalNodes",
+          "type": "entity",
+          "count": 6
+        },
+        {
+          "path": "narratology.links",
+          "type": "relation",
+          "count": 28
+        },
+        {
+          "path": "narratology.sankey",
+          "type": "relation",
+          "count": 32
+        },
+        {
+          "path": "narratology.sankeyTheoristColors",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "narratology.theorists",
+          "type": "entity",
+          "count": 16
+        },
+        {
+          "path": "narratology.timeline",
+          "type": "event",
+          "count": 20
+        }
+      ]
+    },
+    "dataset/pilgrim-team-dynamic-network.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "belbin",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 10
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "phases",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "phases.adjourning.key_events",
+          "type": "auxiliary",
+          "count": 1
+        },
+        {
+          "path": "phases.forming.key_events",
+          "type": "auxiliary",
+          "count": 5
+        },
+        {
+          "path": "phases.norming.key_events",
+          "type": "auxiliary",
+          "count": 3
+        },
+        {
+          "path": "phases.performing.key_events",
+          "type": "auxiliary",
+          "count": 3
+        },
+        {
+          "path": "phases.storming.key_events",
+          "type": "auxiliary",
+          "count": 3
+        }
+      ]
+    },
+    "dataset/pilgrim-team-psychology-arc.json": {
+      "contract_type": "event",
+      "records": [
+        {
+          "path": "boxplot",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "cohesion_heatmap",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "psychology_arc",
+          "type": "auxiliary",
+          "count": 16
+        },
+        {
+          "path": "radar",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "turning_points",
+          "type": "event",
+          "count": 9
+        }
+      ]
+    },
+    "dataset/poetry-rhythm-analysis.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "boxplot",
+          "type": "auxiliary",
+          "count": 7
+        },
+        {
+          "path": "heatmap",
+          "type": "auxiliary",
+          "count": 7
+        },
+        {
+          "path": "kpi",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "pie",
+          "type": "entity",
+          "count": 7
+        },
+        {
+          "path": "stacked",
+          "type": "auxiliary",
+          "count": 10
+        },
+        {
+          "path": "timeline",
+          "type": "metric",
+          "count": 10
+        }
+      ]
+    },
+    "dataset/six-senses-narratology-network.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "sixSenses.links",
+          "type": "relation",
+          "count": 34
+        },
+        {
+          "path": "sixSenses.nodes",
+          "type": "entity",
+          "count": 35
+        },
+        {
+          "path": "sixSenses.radar",
+          "type": "auxiliary",
+          "count": 7
+        },
+        {
+          "path": "sixSenses.sankey",
+          "type": "relation",
+          "count": 56
+        },
+        {
+          "path": "sixSenses.senses",
+          "type": "entity",
+          "count": 7
+        },
+        {
+          "path": "sixSenses.timeline",
+          "type": "event",
+          "count": 7
+        }
+      ]
+    },
+    "dataset/text-evolution.json": {
+      "contract_type": "event",
+      "records": [
+        {
+          "path": "authors",
+          "type": "auxiliary",
+          "count": 4
+        },
+        {
+          "path": "commentators",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "summary",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "summary.commentary_by_type",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "variants",
+          "type": "event",
+          "count": 6
+        },
+        {
+          "path": "versions",
+          "type": "event",
+          "count": 10
+        }
+      ]
+    },
+    "dataset/text-search.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "artifacts",
+          "type": "auxiliary",
+          "count": 36
+        },
+        {
+          "path": "chapters",
+          "type": "entity",
+          "count": 100
+        },
+        {
+          "path": "characters",
+          "type": "auxiliary",
+          "count": 89
+        }
+      ]
+    },
+    "dataset/theological-intervention-network.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 22
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 18
+        },
+        {
+          "path": "radar",
+          "type": "entity",
+          "count": 3
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 22
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 18
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 13
+        }
+      ]
+    },
+    "dataset/timeline.json": {
+      "contract_type": "event",
+      "records": [
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 22
+        }
+      ]
+    },
+    "dataset/underworld-power-network.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "hierarchy",
+          "type": "entity",
+          "count": 6
+        },
+        {
+          "path": "network.links",
+          "type": "relation",
+          "count": 20
+        },
+        {
+          "path": "network.nodes",
+          "type": "entity",
+          "count": 19
+        },
+        {
+          "path": "radar",
+          "type": "entity",
+          "count": 16
+        },
+        {
+          "path": "sankey.links",
+          "type": "relation",
+          "count": 12
+        },
+        {
+          "path": "sankey.nodes",
+          "type": "entity",
+          "count": 10
+        },
+        {
+          "path": "summary.byRealm",
+          "type": "metric",
+          "count": 4
+        },
+        {
+          "path": "summary.byStage",
+          "type": "metric",
+          "count": 3
+        },
+        {
+          "path": "summary.byType",
+          "type": "metric",
+          "count": 6
+        },
+        {
+          "path": "summary.metrics",
+          "type": "auxiliary",
+          "count": 0,
+          "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary"
+        },
+        {
+          "path": "summary.topPower",
+          "type": "entity",
+          "count": 5
+        },
+        {
+          "path": "timeline",
+          "type": "event",
+          "count": 7
+        }
+      ]
+    },
+    "dataset/yuanqi-graph.json": {
+      "contract_type": "relation",
+      "records": [
+        {
+          "path": "edges",
+          "type": "relation",
+          "count": 20
+        },
+        {
+          "path": "nodes",
+          "type": "entity",
+          "count": 20
+        }
+      ]
+    },
+    "dataset/entities/characters.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "entities",
+          "type": "entity",
+          "count": 56
+        }
+      ]
+    },
+    "dataset/entities/locations.json": {
+      "contract_type": "entity",
+      "records": [
+        {
+          "path": "entities",
+          "type": "entity",
+          "count": 61
+        }
+      ]
+    }
+  }
+}

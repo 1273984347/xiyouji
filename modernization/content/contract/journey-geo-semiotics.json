@@ -1,0 +1,350 @@
+{
+  "meta": {
+    "generator": "modernization/tools/contract.py",
+    "generated_at": "2026-12-26T15:54:16+00:00",
+    "source_sha": "9511eb97f02964c330aa55d03ca0734cb87e7aab1052a0ea2ecd044eb4a7e744",
+    "contract_type": "relation",
+    "weight_scale": null,
+    "original_path": "dataset/journey-geo-semiotics.json",
+    "schema_version": "1.0.0",
+    "record_counts": {
+      "entity": 7,
+      "relation": 7,
+      "event": 0,
+      "metric": 0
+    },
+    "auxiliary": [],
+    "auxiliary_total": 0,
+    "path_types": {
+      "links": {
+        "type": "relation",
+        "count": 7
+      },
+      "nodes": {
+        "type": "entity",
+        "count": 7
+      }
+    }
+  },
+  "entity": [
+    {
+      "id": "huaguo Mountain",
+      "name": "花果山水帘洞",
+      "type": "local",
+      "chapter": 1,
+      "line": 522,
+      "desc": "石猴诞生·地方化起点",
+      "id_source": "source:id",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/journey-geo-semiotics.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter_raw": "第1回",
+      "source_path": "nodes",
+      "source_index": 0
+    },
+    {
+      "id": "lingshan",
+      "name": "灵山",
+      "type": "religious",
+      "chapter": 8,
+      "line": 981,
+      "desc": "佛界中心·取经终点",
+      "id_source": "source:id",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/journey-geo-semiotics.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter_raw": "第8回",
+      "source_path": "nodes",
+      "source_index": 1
+    },
+    {
+      "id": "changan",
+      "name": "长安",
+      "type": "capital",
+      "chapter": 13,
+      "line": 1343,
+      "desc": "出发地·去地方化起点",
+      "id_source": "source:id",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/journey-geo-semiotics.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter_raw": "第13回",
+      "source_path": "nodes",
+      "source_index": 2
+    },
+    {
+      "id": "chechi",
+      "name": "车迟国",
+      "type": "transit",
+      "chapter": 44,
+      "line": 3443,
+      "desc": "途经国·意识形态型",
+      "id_source": "source:id",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/journey-geo-semiotics.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter_raw": "第44回",
+      "source_path": "nodes",
+      "source_index": 3
+    },
+    {
+      "id": "zhuzi",
+      "name": "朱紫国",
+      "type": "transit",
+      "chapter": 68,
+      "line": 5041,
+      "desc": "途经国·身体政治型",
+      "id_source": "source:id",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/journey-geo-semiotics.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter_raw": "第68回",
+      "source_path": "nodes",
+      "source_index": 4
+    },
+    {
+      "id": "mifa",
+      "name": "灭法国",
+      "type": "transit",
+      "chapter": 84,
+      "line": 6137,
+      "desc": "途经国·主权暴力型",
+      "id_source": "source:id",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/journey-geo-semiotics.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter_raw": "第84回",
+      "source_path": "nodes",
+      "source_index": 5
+    },
+    {
+      "id": "lingshan-return",
+      "name": "灵山归途",
+      "type": "return",
+      "chapter": 98,
+      "line": 7001,
+      "desc": "重地方化·回归东土",
+      "id_source": "source:id",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/journey-geo-semiotics.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter_raw": "第98回",
+      "source_path": "nodes",
+      "source_index": 6
+    }
+  ],
+  "relation": [
+    {
+      "source": "huaguo Mountain",
+      "target": "changan",
+      "type": "de-localization",
+      "id": "huaguo Mountain->changan",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/journey-geo-semiotics.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "huaguo Mountain",
+      "source_resolved_by": "entity",
+      "target_id": "changan",
+      "target_resolved_by": "entity",
+      "relation_type_kind": "freeform",
+      "relation_type_source": "type",
+      "type_freeform": true,
+      "source_path": "links",
+      "source_index": 0
+    },
+    {
+      "source": "changan",
+      "target": "chechi",
+      "type": "transit",
+      "id": "changan->chechi",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/journey-geo-semiotics.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "changan",
+      "source_resolved_by": "entity",
+      "target_id": "chechi",
+      "target_resolved_by": "entity",
+      "relation_type_kind": "freeform",
+      "relation_type_source": "type",
+      "type_freeform": true,
+      "source_path": "links",
+      "source_index": 1
+    },
+    {
+      "source": "chechi",
+      "target": "zhuzi",
+      "type": "transit",
+      "id": "chechi->zhuzi",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/journey-geo-semiotics.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "chechi",
+      "source_resolved_by": "entity",
+      "target_id": "zhuzi",
+      "target_resolved_by": "entity",
+      "relation_type_kind": "freeform",
+      "relation_type_source": "type",
+      "type_freeform": true,
+      "source_path": "links",
+      "source_index": 2
+    },
+    {
+      "source": "zhuzi",
+      "target": "mifa",
+      "type": "transit",
+      "id": "zhuzi->mifa",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/journey-geo-semiotics.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "zhuzi",
+      "source_resolved_by": "entity",
+      "target_id": "mifa",
+      "target_resolved_by": "entity",
+      "relation_type_kind": "freeform",
+      "relation_type_source": "type",
+      "type_freeform": true,
+      "source_path": "links",
+      "source_index": 3
+    },
+    {
+      "source": "mifa",
+      "target": "lingshan",
+      "type": "arrival",
+      "id": "mifa->lingshan",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/journey-geo-semiotics.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "mifa",
+      "source_resolved_by": "entity",
+      "target_id": "lingshan",
+      "target_resolved_by": "entity",
+      "relation_type_kind": "freeform",
+      "relation_type_source": "type",
+      "type_freeform": true,
+      "source_path": "links",
+      "source_index": 4
+    },
+    {
+      "source": "lingshan",
+      "target": "lingshan-return",
+      "type": "re-localization",
+      "id": "lingshan->lingshan-return",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/journey-geo-semiotics.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "lingshan",
+      "source_resolved_by": "entity",
+      "target_id": "lingshan-return",
+      "target_resolved_by": "entity",
+      "relation_type_kind": "freeform",
+      "relation_type_source": "type",
+      "type_freeform": true,
+      "source_path": "links",
+      "source_index": 5
+    },
+    {
+      "source": "lingshan-return",
+      "target": "changan",
+      "type": "return",
+      "id": "lingshan-return->changan",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/journey-geo-semiotics.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "lingshan-return",
+      "source_resolved_by": "entity",
+      "target_id": "changan",
+      "target_resolved_by": "entity",
+      "relation_type_kind": "freeform",
+      "relation_type_source": "type",
+      "type_freeform": true,
+      "source_path": "links",
+      "source_index": 6
+    }
+  ],
+  "event": [],
+  "metric": []
+}

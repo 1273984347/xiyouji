@@ -1,0 +1,2137 @@
+{
+  "meta": {
+    "generator": "modernization/tools/contract.py",
+    "generated_at": "2026-12-26T15:54:16+00:00",
+    "source_sha": "8409918fed53a0f690729fed55efebb1940660d9880be7a76b8e53305e92a7fd",
+    "contract_type": "relation",
+    "weight_scale": null,
+    "original_path": "dataset/four-dimensional-research-network.json",
+    "schema_version": "1.0.0",
+    "record_counts": {
+      "entity": 44,
+      "relation": 32,
+      "event": 11,
+      "metric": 0
+    },
+    "auxiliary": [
+      {
+        "path": "indicators",
+        "count": 5,
+        "basis": "",
+        "content": [
+          "理论深度",
+          "文本证据",
+          "现代相关性",
+          "跨维度呼应",
+          "教学价值"
+        ]
+      },
+      {
+        "path": "polarExtra",
+        "count": 12,
+        "basis": "",
+        "content": [
+          {
+            "theorist": "王阳明",
+            "axis": "mind",
+            "r": 0.85,
+            "cross": 7
+          },
+          {
+            "theorist": "弗洛伊德",
+            "axis": "mind",
+            "r": 0.65,
+            "cross": 5
+          },
+          {
+            "theorist": "荣格",
+            "axis": "mind",
+            "r": 0.75,
+            "cross": 8
+          },
+          {
+            "theorist": "福柯",
+            "axis": "power",
+            "r": 0.9,
+            "cross": 9
+          },
+          {
+            "theorist": "韦伯",
+            "axis": "power",
+            "r": 0.75,
+            "cross": 6
+          },
+          {
+            "theorist": "马基雅维利",
+            "axis": "power",
+            "r": 0.95,
+            "cross": 5
+          },
+          {
+            "theorist": "阿斯曼",
+            "axis": "culture",
+            "r": 0.9,
+            "cross": 9
+          },
+          {
+            "theorist": "哈布瓦赫",
+            "axis": "culture",
+            "r": 0.8,
+            "cross": 7
+          },
+          {
+            "theorist": "姚斯",
+            "axis": "culture",
+            "r": 0.7,
+            "cross": 6
+          },
+          {
+            "theorist": "海德格尔",
+            "axis": "time",
+            "r": 0.95,
+            "cross": 9
+          },
+          {
+            "theorist": "热奈特",
+            "axis": "time",
+            "r": 0.85,
+            "cross": 6
+          },
+          {
+            "theorist": "里柯尔",
+            "axis": "time",
+            "r": 0.9,
+            "cross": 8
+          }
+        ]
+      }
+    ],
+    "auxiliary_total": 17,
+    "path_types": {
+      "dimensions": {
+        "type": "entity",
+        "count": 4
+      },
+      "network.links": {
+        "type": "relation",
+        "count": 32
+      },
+      "network.nodes": {
+        "type": "entity",
+        "count": 24
+      },
+      "radar": {
+        "type": "entity",
+        "count": 4
+      },
+      "theorists": {
+        "type": "entity",
+        "count": 12
+      },
+      "timeline": {
+        "type": "event",
+        "count": 11
+      }
+    }
+  },
+  "entity": [
+    {
+      "key": "mind",
+      "name": "修行心性",
+      "en": "Cultivation-Mind",
+      "color": "#c8392c",
+      "id": "mind",
+      "id_source": "source:key",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "dimensions",
+      "source_index": 0
+    },
+    {
+      "key": "power",
+      "name": "权力政治",
+      "en": "Power-Politics",
+      "color": "#2c5f7c",
+      "id": "power",
+      "id_source": "source:key",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "dimensions",
+      "source_index": 1
+    },
+    {
+      "key": "culture",
+      "name": "文化记忆",
+      "en": "Cultural-Memory",
+      "color": "#c89b3c",
+      "id": "culture",
+      "id_source": "source:key",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "dimensions",
+      "source_index": 2
+    },
+    {
+      "key": "time",
+      "name": "时间叙事",
+      "en": "Time-Narrative",
+      "color": "#3A473A",
+      "id": "time",
+      "id_source": "source:key",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "dimensions",
+      "source_index": 3
+    },
+    {
+      "id": "修行心性",
+      "type": "dim",
+      "dim": "mind",
+      "size": 32,
+      "color": "#c8392c",
+      "id_source": "source:id",
+      "name": "修行心性",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 0
+    },
+    {
+      "id": "权力政治",
+      "type": "dim",
+      "dim": "power",
+      "size": 32,
+      "color": "#2c5f7c",
+      "id_source": "source:id",
+      "name": "权力政治",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 1
+    },
+    {
+      "id": "文化记忆",
+      "type": "dim",
+      "dim": "culture",
+      "size": 32,
+      "color": "#c89b3c",
+      "id_source": "source:id",
+      "name": "文化记忆",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 2
+    },
+    {
+      "id": "时间叙事",
+      "type": "dim",
+      "dim": "time",
+      "size": 32,
+      "color": "#3A473A",
+      "id_source": "source:id",
+      "name": "时间叙事",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 3
+    },
+    {
+      "id": "王阳明",
+      "type": "theorist",
+      "dim": "mind",
+      "size": 18,
+      "color": "#c8392c",
+      "id_source": "source:id",
+      "name": "王阳明",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 4
+    },
+    {
+      "id": "弗洛伊德",
+      "type": "theorist",
+      "dim": "mind",
+      "size": 18,
+      "color": "#c8392c",
+      "id_source": "source:id",
+      "name": "弗洛伊德",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 5
+    },
+    {
+      "id": "荣格",
+      "type": "theorist",
+      "dim": "mind",
+      "size": 18,
+      "color": "#c8392c",
+      "id_source": "source:id",
+      "name": "荣格",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 6
+    },
+    {
+      "id": "福柯",
+      "type": "theorist",
+      "dim": "power",
+      "size": 18,
+      "color": "#2c5f7c",
+      "id_source": "source:id",
+      "name": "福柯",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 7
+    },
+    {
+      "id": "韦伯",
+      "type": "theorist",
+      "dim": "power",
+      "size": 18,
+      "color": "#2c5f7c",
+      "id_source": "source:id",
+      "name": "韦伯",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 8
+    },
+    {
+      "id": "马基雅维利",
+      "type": "theorist",
+      "dim": "power",
+      "size": 18,
+      "color": "#2c5f7c",
+      "id_source": "source:id",
+      "name": "马基雅维利",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 9
+    },
+    {
+      "id": "阿斯曼",
+      "type": "theorist",
+      "dim": "culture",
+      "size": 18,
+      "color": "#c89b3c",
+      "id_source": "source:id",
+      "name": "阿斯曼",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 10
+    },
+    {
+      "id": "哈布瓦赫",
+      "type": "theorist",
+      "dim": "culture",
+      "size": 18,
+      "color": "#c89b3c",
+      "id_source": "source:id",
+      "name": "哈布瓦赫",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 11
+    },
+    {
+      "id": "姚斯",
+      "type": "theorist",
+      "dim": "culture",
+      "size": 18,
+      "color": "#c89b3c",
+      "id_source": "source:id",
+      "name": "姚斯",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 12
+    },
+    {
+      "id": "海德格尔",
+      "type": "theorist",
+      "dim": "time",
+      "size": 18,
+      "color": "#3A473A",
+      "id_source": "source:id",
+      "name": "海德格尔",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 13
+    },
+    {
+      "id": "热奈特",
+      "type": "theorist",
+      "dim": "time",
+      "size": 18,
+      "color": "#3A473A",
+      "id_source": "source:id",
+      "name": "热奈特",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 14
+    },
+    {
+      "id": "里柯尔",
+      "type": "theorist",
+      "dim": "time",
+      "size": 18,
+      "color": "#3A473A",
+      "id_source": "source:id",
+      "name": "里柯尔",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 15
+    },
+    {
+      "id": "L1·石猴出世",
+      "type": "line",
+      "line": 1,
+      "chapter": 1,
+      "desc": "石猴出世",
+      "size": 14,
+      "color": "#6B6455",
+      "id_source": "source:id",
+      "name": "L1·石猴出世",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter_raw": "第1回",
+      "source_path": "network.nodes",
+      "source_index": 16
+    },
+    {
+      "id": "L722·大闹天宫",
+      "type": "line",
+      "line": 722,
+      "chapter": 7,
+      "desc": "大闹天宫",
+      "size": 14,
+      "color": "#6B6455",
+      "id_source": "source:id",
+      "name": "L722·大闹天宫",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter_raw": "第7回",
+      "source_path": "network.nodes",
+      "source_index": 17
+    },
+    {
+      "id": "L1441·心猿归正",
+      "type": "line",
+      "line": 1441,
+      "chapter": 14,
+      "desc": "心猿归正",
+      "size": 14,
+      "color": "#6B6455",
+      "id_source": "source:id",
+      "name": "L1441·心猿归正",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter_raw": "第14回",
+      "source_path": "network.nodes",
+      "source_index": 18
+    },
+    {
+      "id": "L1519·紧箍咒",
+      "type": "line",
+      "line": 1519,
+      "chapter": 14,
+      "desc": "紧箍咒",
+      "size": 14,
+      "color": "#6B6455",
+      "id_source": "source:id",
+      "name": "L1519·紧箍咒",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter_raw": "第14回",
+      "source_path": "network.nodes",
+      "source_index": 19
+    },
+    {
+      "id": "L3200·三打白骨精",
+      "type": "line",
+      "line": 3200,
+      "chapter": 27,
+      "desc": "三打白骨精",
+      "size": 14,
+      "color": "#6B6455",
+      "id_source": "source:id",
+      "name": "L3200·三打白骨精",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter_raw": "第27回",
+      "source_path": "network.nodes",
+      "source_index": 20
+    },
+    {
+      "id": "L6800·真假美猴王",
+      "type": "line",
+      "line": 6800,
+      "chapter": 58,
+      "desc": "真假美猴王",
+      "size": 14,
+      "color": "#6B6455",
+      "id_source": "source:id",
+      "name": "L6800·真假美猴王",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter_raw": "第58回",
+      "source_path": "network.nodes",
+      "source_index": 21
+    },
+    {
+      "id": "L9100·凌云渡",
+      "type": "line",
+      "line": 9100,
+      "chapter": 98,
+      "desc": "凌云渡",
+      "size": 14,
+      "color": "#6B6455",
+      "id_source": "source:id",
+      "name": "L9100·凌云渡",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter_raw": "第98回",
+      "source_path": "network.nodes",
+      "source_index": 22
+    },
+    {
+      "id": "L9140·斗战胜佛",
+      "type": "line",
+      "line": 9140,
+      "chapter": 100,
+      "desc": "斗战胜佛",
+      "size": 14,
+      "color": "#6B6455",
+      "id_source": "source:id",
+      "name": "L9140·斗战胜佛",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter_raw": "第100回",
+      "source_path": "network.nodes",
+      "source_index": 23
+    },
+    {
+      "name": "修行心性",
+      "color": "#c8392c",
+      "values": [
+        5,
+        5,
+        4,
+        4,
+        5
+      ],
+      "id": "修行心性",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "radar",
+      "source_index": 0
+    },
+    {
+      "name": "权力政治",
+      "color": "#2c5f7c",
+      "values": [
+        4,
+        5,
+        5,
+        4,
+        4
+      ],
+      "id": "权力政治",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "radar",
+      "source_index": 1
+    },
+    {
+      "name": "文化记忆",
+      "color": "#c89b3c",
+      "values": [
+        4,
+        4,
+        5,
+        5,
+        4
+      ],
+      "id": "文化记忆",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "radar",
+      "source_index": 2
+    },
+    {
+      "name": "时间叙事",
+      "color": "#3A473A",
+      "values": [
+        5,
+        4,
+        4,
+        5,
+        5
+      ],
+      "id": "时间叙事",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "radar",
+      "source_index": 3
+    },
+    {
+      "name": "王阳明",
+      "dim": "mind",
+      "values": {
+        "mind": 10,
+        "power": 4,
+        "culture": 5,
+        "time": 3
+      },
+      "id": "王阳明",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "theorists",
+      "source_index": 0
+    },
+    {
+      "name": "弗洛伊德",
+      "dim": "mind",
+      "values": {
+        "mind": 9,
+        "power": 2,
+        "culture": 4,
+        "time": 3
+      },
+      "id": "弗洛伊德",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "theorists",
+      "source_index": 1
+    },
+    {
+      "name": "荣格",
+      "dim": "mind",
+      "values": {
+        "mind": 9,
+        "power": 3,
+        "culture": 6,
+        "time": 4
+      },
+      "id": "荣格",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "theorists",
+      "source_index": 2
+    },
+    {
+      "name": "福柯",
+      "dim": "power",
+      "values": {
+        "mind": 4,
+        "power": 10,
+        "culture": 7,
+        "time": 5
+      },
+      "id": "福柯",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "theorists",
+      "source_index": 3
+    },
+    {
+      "name": "韦伯",
+      "dim": "power",
+      "values": {
+        "mind": 3,
+        "power": 9,
+        "culture": 5,
+        "time": 3
+      },
+      "id": "韦伯",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "theorists",
+      "source_index": 4
+    },
+    {
+      "name": "马基雅维利",
+      "dim": "power",
+      "values": {
+        "mind": 2,
+        "power": 10,
+        "culture": 4,
+        "time": 2
+      },
+      "id": "马基雅维利",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "theorists",
+      "source_index": 5
+    },
+    {
+      "name": "阿斯曼",
+      "dim": "culture",
+      "values": {
+        "mind": 3,
+        "power": 5,
+        "culture": 10,
+        "time": 6
+      },
+      "id": "阿斯曼",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "theorists",
+      "source_index": 6
+    },
+    {
+      "name": "哈布瓦赫",
+      "dim": "culture",
+      "values": {
+        "mind": 2,
+        "power": 4,
+        "culture": 9,
+        "time": 5
+      },
+      "id": "哈布瓦赫",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "theorists",
+      "source_index": 7
+    },
+    {
+      "name": "姚斯",
+      "dim": "culture",
+      "values": {
+        "mind": 3,
+        "power": 2,
+        "culture": 9,
+        "time": 4
+      },
+      "id": "姚斯",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "theorists",
+      "source_index": 8
+    },
+    {
+      "name": "海德格尔",
+      "dim": "time",
+      "values": {
+        "mind": 6,
+        "power": 3,
+        "culture": 5,
+        "time": 10
+      },
+      "id": "海德格尔",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "theorists",
+      "source_index": 9
+    },
+    {
+      "name": "热奈特",
+      "dim": "time",
+      "values": {
+        "mind": 2,
+        "power": 2,
+        "culture": 4,
+        "time": 10
+      },
+      "id": "热奈特",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "theorists",
+      "source_index": 10
+    },
+    {
+      "name": "里柯尔",
+      "dim": "time",
+      "values": {
+        "mind": 5,
+        "power": 3,
+        "culture": 6,
+        "time": 10
+      },
+      "id": "里柯尔",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "theorists",
+      "source_index": 11
+    }
+  ],
+  "relation": [
+    {
+      "source": "修行心性",
+      "target": "王阳明",
+      "value": 4,
+      "id": "修行心性->王阳明",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "修行心性",
+      "source_resolved_by": "entity",
+      "target_id": "王阳明",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 0
+    },
+    {
+      "source": "修行心性",
+      "target": "弗洛伊德",
+      "value": 4,
+      "id": "修行心性->弗洛伊德",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "修行心性",
+      "source_resolved_by": "entity",
+      "target_id": "弗洛伊德",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 1
+    },
+    {
+      "source": "修行心性",
+      "target": "荣格",
+      "value": 4,
+      "id": "修行心性->荣格",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "修行心性",
+      "source_resolved_by": "entity",
+      "target_id": "荣格",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 2
+    },
+    {
+      "source": "权力政治",
+      "target": "福柯",
+      "value": 4,
+      "id": "权力政治->福柯",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "权力政治",
+      "source_resolved_by": "entity",
+      "target_id": "福柯",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 3
+    },
+    {
+      "source": "权力政治",
+      "target": "韦伯",
+      "value": 4,
+      "id": "权力政治->韦伯",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "权力政治",
+      "source_resolved_by": "entity",
+      "target_id": "韦伯",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 4
+    },
+    {
+      "source": "权力政治",
+      "target": "马基雅维利",
+      "value": 4,
+      "id": "权力政治->马基雅维利",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "权力政治",
+      "source_resolved_by": "entity",
+      "target_id": "马基雅维利",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 5
+    },
+    {
+      "source": "文化记忆",
+      "target": "阿斯曼",
+      "value": 4,
+      "id": "文化记忆->阿斯曼",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "文化记忆",
+      "source_resolved_by": "entity",
+      "target_id": "阿斯曼",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 6
+    },
+    {
+      "source": "文化记忆",
+      "target": "哈布瓦赫",
+      "value": 4,
+      "id": "文化记忆->哈布瓦赫",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "文化记忆",
+      "source_resolved_by": "entity",
+      "target_id": "哈布瓦赫",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 7
+    },
+    {
+      "source": "文化记忆",
+      "target": "姚斯",
+      "value": 4,
+      "id": "文化记忆->姚斯",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "文化记忆",
+      "source_resolved_by": "entity",
+      "target_id": "姚斯",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 8
+    },
+    {
+      "source": "时间叙事",
+      "target": "海德格尔",
+      "value": 4,
+      "id": "时间叙事->海德格尔",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "时间叙事",
+      "source_resolved_by": "entity",
+      "target_id": "海德格尔",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 9
+    },
+    {
+      "source": "时间叙事",
+      "target": "热奈特",
+      "value": 4,
+      "id": "时间叙事->热奈特",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "时间叙事",
+      "source_resolved_by": "entity",
+      "target_id": "热奈特",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 10
+    },
+    {
+      "source": "时间叙事",
+      "target": "里柯尔",
+      "value": 4,
+      "id": "时间叙事->里柯尔",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "时间叙事",
+      "source_resolved_by": "entity",
+      "target_id": "里柯尔",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 11
+    },
+    {
+      "source": "王阳明",
+      "target": "L1441·心猿归正",
+      "value": 3,
+      "id": "王阳明->L1441·心猿归正",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "王阳明",
+      "source_resolved_by": "entity",
+      "target_id": "L1441·心猿归正",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 12
+    },
+    {
+      "source": "荣格",
+      "target": "L1·石猴出世",
+      "value": 3,
+      "id": "荣格->L1·石猴出世",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "荣格",
+      "source_resolved_by": "entity",
+      "target_id": "L1·石猴出世",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 13
+    },
+    {
+      "source": "弗洛伊德",
+      "target": "L1519·紧箍咒",
+      "value": 3,
+      "id": "弗洛伊德->L1519·紧箍咒",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "弗洛伊德",
+      "source_resolved_by": "entity",
+      "target_id": "L1519·紧箍咒",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 14
+    },
+    {
+      "source": "福柯",
+      "target": "L722·大闹天宫",
+      "value": 4,
+      "id": "福柯->L722·大闹天宫",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "福柯",
+      "source_resolved_by": "entity",
+      "target_id": "L722·大闹天宫",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 15
+    },
+    {
+      "source": "马基雅维利",
+      "target": "L722·大闹天宫",
+      "value": 3,
+      "id": "马基雅维利->L722·大闹天宫",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "马基雅维利",
+      "source_resolved_by": "entity",
+      "target_id": "L722·大闹天宫",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 16
+    },
+    {
+      "source": "韦伯",
+      "target": "L1519·紧箍咒",
+      "value": 2,
+      "id": "韦伯->L1519·紧箍咒",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "韦伯",
+      "source_resolved_by": "entity",
+      "target_id": "L1519·紧箍咒",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 17
+    },
+    {
+      "source": "阿斯曼",
+      "target": "L3200·三打白骨精",
+      "value": 3,
+      "id": "阿斯曼->L3200·三打白骨精",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "阿斯曼",
+      "source_resolved_by": "entity",
+      "target_id": "L3200·三打白骨精",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 18
+    },
+    {
+      "source": "哈布瓦赫",
+      "target": "L3200·三打白骨精",
+      "value": 3,
+      "id": "哈布瓦赫->L3200·三打白骨精",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "哈布瓦赫",
+      "source_resolved_by": "entity",
+      "target_id": "L3200·三打白骨精",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 19
+    },
+    {
+      "source": "姚斯",
+      "target": "L9140·斗战胜佛",
+      "value": 3,
+      "id": "姚斯->L9140·斗战胜佛",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "姚斯",
+      "source_resolved_by": "entity",
+      "target_id": "L9140·斗战胜佛",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 20
+    },
+    {
+      "source": "海德格尔",
+      "target": "L6800·真假美猴王",
+      "value": 4,
+      "id": "海德格尔->L6800·真假美猴王",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "海德格尔",
+      "source_resolved_by": "entity",
+      "target_id": "L6800·真假美猴王",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 21
+    },
+    {
+      "source": "热奈特",
+      "target": "L6800·真假美猴王",
+      "value": 3,
+      "id": "热奈特->L6800·真假美猴王",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "热奈特",
+      "source_resolved_by": "entity",
+      "target_id": "L6800·真假美猴王",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 22
+    },
+    {
+      "source": "里柯尔",
+      "target": "L9100·凌云渡",
+      "value": 3,
+      "id": "里柯尔->L9100·凌云渡",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "里柯尔",
+      "source_resolved_by": "entity",
+      "target_id": "L9100·凌云渡",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 23
+    },
+    {
+      "source": "里柯尔",
+      "target": "L9140·斗战胜佛",
+      "value": 3,
+      "id": "里柯尔->L9140·斗战胜佛",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "里柯尔",
+      "source_resolved_by": "entity",
+      "target_id": "L9140·斗战胜佛",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 24
+    },
+    {
+      "source": "修行心性",
+      "target": "L9100·凌云渡",
+      "value": 3,
+      "id": "修行心性->L9100·凌云渡",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "修行心性",
+      "source_resolved_by": "entity",
+      "target_id": "L9100·凌云渡",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 25
+    },
+    {
+      "source": "修行心性",
+      "target": "L9140·斗战胜佛",
+      "value": 3,
+      "id": "修行心性->L9140·斗战胜佛",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "修行心性",
+      "source_resolved_by": "entity",
+      "target_id": "L9140·斗战胜佛",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 26
+    },
+    {
+      "source": "权力政治",
+      "target": "L722·大闹天宫",
+      "value": 3,
+      "id": "权力政治->L722·大闹天宫",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "权力政治",
+      "source_resolved_by": "entity",
+      "target_id": "L722·大闹天宫",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 27
+    },
+    {
+      "source": "文化记忆",
+      "target": "L1·石猴出世",
+      "value": 2,
+      "id": "文化记忆->L1·石猴出世",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "文化记忆",
+      "source_resolved_by": "entity",
+      "target_id": "L1·石猴出世",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 28
+    },
+    {
+      "source": "文化记忆",
+      "target": "L9140·斗战胜佛",
+      "value": 2,
+      "id": "文化记忆->L9140·斗战胜佛",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "文化记忆",
+      "source_resolved_by": "entity",
+      "target_id": "L9140·斗战胜佛",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 29
+    },
+    {
+      "source": "时间叙事",
+      "target": "L1·石猴出世",
+      "value": 3,
+      "id": "时间叙事->L1·石猴出世",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "时间叙事",
+      "source_resolved_by": "entity",
+      "target_id": "L1·石猴出世",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 30
+    },
+    {
+      "source": "时间叙事",
+      "target": "L9100·凌云渡",
+      "value": 2,
+      "id": "时间叙事->L9100·凌云渡",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "时间叙事",
+      "source_resolved_by": "entity",
+      "target_id": "L9100·凌云渡",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 31
+    }
+  ],
+  "event": [
+    {
+      "chapter": 1,
+      "mind": 8,
+      "power": 3,
+      "culture": 7,
+      "time": 9,
+      "id": "ch1",
+      "id_source": "derived:chapter",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "timeline",
+      "source_index": 0
+    },
+    {
+      "chapter": 10,
+      "mind": 7,
+      "power": 8,
+      "culture": 5,
+      "time": 6,
+      "id": "ch10",
+      "id_source": "derived:chapter",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "timeline",
+      "source_index": 1
+    },
+    {
+      "chapter": 20,
+      "mind": 6,
+      "power": 6,
+      "culture": 5,
+      "time": 5,
+      "id": "ch20",
+      "id_source": "derived:chapter",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "timeline",
+      "source_index": 2
+    },
+    {
+      "chapter": 30,
+      "mind": 8,
+      "power": 5,
+      "culture": 6,
+      "time": 5,
+      "id": "ch30",
+      "id_source": "derived:chapter",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "timeline",
+      "source_index": 3
+    },
+    {
+      "chapter": 40,
+      "mind": 6,
+      "power": 7,
+      "culture": 6,
+      "time": 6,
+      "id": "ch40",
+      "id_source": "derived:chapter",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "timeline",
+      "source_index": 4
+    },
+    {
+      "chapter": 50,
+      "mind": 7,
+      "power": 6,
+      "culture": 7,
+      "time": 7,
+      "id": "ch50",
+      "id_source": "derived:chapter",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "timeline",
+      "source_index": 5
+    },
+    {
+      "chapter": 60,
+      "mind": 9,
+      "power": 7,
+      "culture": 7,
+      "time": 8,
+      "id": "ch60",
+      "id_source": "derived:chapter",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "timeline",
+      "source_index": 6
+    },
+    {
+      "chapter": 70,
+      "mind": 7,
+      "power": 6,
+      "culture": 8,
+      "time": 7,
+      "id": "ch70",
+      "id_source": "derived:chapter",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "timeline",
+      "source_index": 7
+    },
+    {
+      "chapter": 80,
+      "mind": 7,
+      "power": 5,
+      "culture": 8,
+      "time": 7,
+      "id": "ch80",
+      "id_source": "derived:chapter",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "timeline",
+      "source_index": 8
+    },
+    {
+      "chapter": 90,
+      "mind": 8,
+      "power": 6,
+      "culture": 9,
+      "time": 8,
+      "id": "ch90",
+      "id_source": "derived:chapter",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "timeline",
+      "source_index": 9
+    },
+    {
+      "chapter": 100,
+      "mind": 10,
+      "power": 7,
+      "culture": 10,
+      "time": 10,
+      "id": "ch100",
+      "id_source": "derived:chapter",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/four-dimensional-research-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "timeline",
+      "source_index": 10
+    }
+  ],
+  "metric": []
+}

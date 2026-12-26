@@ -11,6 +11,7 @@
 用法：python modernization/tools/check_content_sync.py [--json]
 """
 import argparse
+import hashlib
 import json
 import pathlib
 import re
@@ -132,6 +133,52 @@ def check_s4():
     return n, fails
 
 
+def check_s5():
+    """S5 contract-parity：派生层契约产物 ↔ 源数据集 对拍。
+
+    判据：
+      · 源数据集文件集 == 契约产物文件集
+      · 每个契约产物的 source_sha == 源文件当前内容哈希（源改未重跑 ⇒ drift）
+      · 契约产物的 contract_type == 冻结期望集的定型
+    """
+    fails = []
+    n = 0
+    src_dir = REPO / "dataset"
+    contract_dir = MOD / "content" / "contract"
+    exp_path = MOD / "tools" / "contract_expectations.json"
+    if not contract_dir.exists():
+        return 0, ["契约层缺失：modernization/content/contract/"]
+    if not exp_path.exists():
+        return 0, ["冻结期望集缺失：modernization/tools/contract_expectations.json"]
+    exp = json.loads(exp_path.read_text(encoding="utf-8"))["datasets"]
+    src_files = sorted(src_dir.glob("*.json")) + sorted((src_dir / "entities").glob("*.json"))
+    src_names = {p.name for p in src_files}
+    contract_names = {p.name for p in contract_dir.glob("*.json")}
+    n += 1
+    if src_names != contract_names:
+        only_src = sorted(src_names - contract_names)
+        only_cp = sorted(contract_names - src_names)
+        fails.append("契约产物文件集与源不一致（源缺 %s / 产物多 %s）" % (only_src, only_cp))
+    for p in src_files:
+        n += 1
+        cp = contract_dir / p.name
+        if not cp.exists():
+            fails.append("契约产物缺失：%s" % p.name)
+            continue
+        meta = json.loads(cp.read_text(encoding="utf-8")).get("meta") or {}
+        want_sha = hashlib.sha256(p.read_bytes()).hexdigest()
+        if meta.get("source_sha") != want_sha:
+            fails.append("契约产物 source_sha 与源不一致（源已改·须重跑 contract.py）：%s" % p.name)
+        rel = p.relative_to(REPO).as_posix()
+        e = exp.get(rel)
+        if e is None:
+            fails.append("冻结期望集缺该数据集：%s" % rel)
+        elif meta.get("contract_type") != e.get("contract_type"):
+            fails.append("契约型与冻结期望集不一致：%s（%s vs %s）"
+                        % (p.name, meta.get("contract_type"), e.get("contract_type")))
+    return n, fails
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--json", action="store_true")
@@ -142,11 +189,13 @@ def main(argv=None):
     s2 = check_s2(entries)
     s3 = check_s3(entries)
     s4 = check_s4()
+    s5 = check_s5()
     for name, n, fails, known in (
         ("S1-source-exists", s1[0], s1[1], 0),
         ("S2-backwrite", s2[0], s2[1], 0),
         ("S3-status-sync", s3[0], s3[1], s3[2]),
         ("S4-dataset-parity", s4[0], s4[1], 0),
+        ("S5-contract-parity", s5[0], s5[1], 0),
     ):
         res[name] = {"examined": n, "failures": fails, "known_gap": known,
                      "ok": not fails and n > 0}

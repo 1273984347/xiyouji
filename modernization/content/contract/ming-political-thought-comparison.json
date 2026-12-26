@@ -1,0 +1,1293 @@
+{
+  "meta": {
+    "generator": "modernization/tools/contract.py",
+    "generated_at": "2026-12-26T15:54:16+00:00",
+    "source_sha": "861bd4196a2a4d2c61469113790b8754bca999a7aceb47265256d9eb44c512f5",
+    "contract_type": "relation",
+    "weight_scale": "0-10",
+    "original_path": "dataset/ming-political-thought-comparison.json",
+    "schema_version": "1.0.0",
+    "record_counts": {
+      "entity": 15,
+      "relation": 12,
+      "event": 8,
+      "metric": 18
+    },
+    "auxiliary": [
+      {
+        "path": "radar",
+        "count": 9,
+        "basis": "",
+        "content": [
+          {
+            "group": "王阳明 vs 唐僧",
+            "axis": "心性论",
+            "value_ming": 9,
+            "value_xy": 8
+          },
+          {
+            "group": "王阳明 vs 唐僧",
+            "axis": "治理术",
+            "value_ming": 3,
+            "value_xy": 7
+          },
+          {
+            "group": "王阳明 vs 唐僧",
+            "axis": "谏诤传统",
+            "value_ming": 5,
+            "value_xy": 4
+          },
+          {
+            "group": "张居正 vs 玉帝",
+            "axis": "心性论",
+            "value_ming": 4,
+            "value_xy": 6
+          },
+          {
+            "group": "张居正 vs 玉帝",
+            "axis": "治理术",
+            "value_ming": 9,
+            "value_xy": 9
+          },
+          {
+            "group": "张居正 vs 玉帝",
+            "axis": "谏诤传统",
+            "value_ming": 3,
+            "value_xy": 2
+          },
+          {
+            "group": "海瑞 vs 悟空",
+            "axis": "心性论",
+            "value_ming": 6,
+            "value_xy": 7
+          },
+          {
+            "group": "海瑞 vs 悟空",
+            "axis": "治理术",
+            "value_ming": 4,
+            "value_xy": 3
+          },
+          {
+            "group": "海瑞 vs 悟空",
+            "axis": "谏诤传统",
+            "value_ming": 9,
+            "value_xy": 9
+          }
+        ]
+      }
+    ],
+    "auxiliary_total": 9,
+    "path_types": {
+      "heatmap": {
+        "type": "metric",
+        "count": 9
+      },
+      "kpi": {
+        "type": "entity",
+        "count": 6
+      },
+      "polar": {
+        "type": "metric",
+        "count": 9
+      },
+      "sankey.links": {
+        "type": "relation",
+        "count": 12
+      },
+      "sankey.nodes": {
+        "type": "entity",
+        "count": 9
+      },
+      "timeline": {
+        "type": "event",
+        "count": 8
+      }
+    }
+  },
+  "entity": [
+    {
+      "label": "对照组数",
+      "value": 3,
+      "unit": "组",
+      "id": "对照组数",
+      "id_source": "derived:label",
+      "name": "对照组数",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 0
+    },
+    {
+      "label": "对照维度",
+      "value": 9,
+      "unit": "维",
+      "id": "对照维度",
+      "id_source": "derived:label",
+      "name": "对照维度",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 1
+    },
+    {
+      "label": "明代人物",
+      "value": 3,
+      "unit": "位",
+      "id": "明代人物",
+      "id_source": "derived:label",
+      "name": "明代人物",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 2
+    },
+    {
+      "label": "西游人物",
+      "value": 3,
+      "unit": "位",
+      "id": "西游人物",
+      "id_source": "derived:label",
+      "name": "西游人物",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 3
+    },
+    {
+      "label": "时间节点",
+      "value": 5,
+      "unit": "个",
+      "id": "时间节点",
+      "id_source": "derived:label",
+      "name": "时间节点",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 4
+    },
+    {
+      "label": "理论文献",
+      "value": 9,
+      "unit": "篇",
+      "id": "理论文献",
+      "id_source": "derived:label",
+      "name": "理论文献",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 5
+    },
+    {
+      "name": "传习录",
+      "id": "传习录",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 0
+    },
+    {
+      "name": "张文忠公全集",
+      "id": "张文忠公全集",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 1
+    },
+    {
+      "name": "海瑞集",
+      "id": "海瑞集",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 2
+    },
+    {
+      "name": "王阳明 vs 唐僧",
+      "id": "王阳明 vs 唐僧",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 3
+    },
+    {
+      "name": "张居正 vs 玉帝",
+      "id": "张居正 vs 玉帝",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 4
+    },
+    {
+      "name": "海瑞 vs 悟空",
+      "id": "海瑞 vs 悟空",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 5
+    },
+    {
+      "name": "心性论",
+      "id": "心性论",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 6
+    },
+    {
+      "name": "治理术",
+      "id": "治理术",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 7
+    },
+    {
+      "name": "谏诤传统",
+      "id": "谏诤传统",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "sankey.nodes",
+      "source_index": 8
+    }
+  ],
+  "relation": [
+    {
+      "source": 0,
+      "target": 3,
+      "value": 3,
+      "id": "0->3",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "传习录",
+      "source_resolved_by": "index",
+      "target_id": "王阳明 vs 唐僧",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 0
+    },
+    {
+      "source": 1,
+      "target": 4,
+      "value": 3,
+      "id": "1->4",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "张文忠公全集",
+      "source_resolved_by": "index",
+      "target_id": "张居正 vs 玉帝",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 1
+    },
+    {
+      "source": 2,
+      "target": 5,
+      "value": 3,
+      "id": "2->5",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "海瑞集",
+      "source_resolved_by": "index",
+      "target_id": "海瑞 vs 悟空",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 2
+    },
+    {
+      "source": 3,
+      "target": 6,
+      "value": 1,
+      "id": "3->6",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "王阳明 vs 唐僧",
+      "source_resolved_by": "index",
+      "target_id": "心性论",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 3
+    },
+    {
+      "source": 3,
+      "target": 7,
+      "value": 1,
+      "id": "3->7",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "王阳明 vs 唐僧",
+      "source_resolved_by": "index",
+      "target_id": "治理术",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 4
+    },
+    {
+      "source": 3,
+      "target": 8,
+      "value": 1,
+      "id": "3->8",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "王阳明 vs 唐僧",
+      "source_resolved_by": "index",
+      "target_id": "谏诤传统",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 5
+    },
+    {
+      "source": 4,
+      "target": 6,
+      "value": 1,
+      "id": "4->6",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "张居正 vs 玉帝",
+      "source_resolved_by": "index",
+      "target_id": "心性论",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 6
+    },
+    {
+      "source": 4,
+      "target": 7,
+      "value": 1,
+      "id": "4->7",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "张居正 vs 玉帝",
+      "source_resolved_by": "index",
+      "target_id": "治理术",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 7
+    },
+    {
+      "source": 4,
+      "target": 8,
+      "value": 1,
+      "id": "4->8",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "张居正 vs 玉帝",
+      "source_resolved_by": "index",
+      "target_id": "谏诤传统",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 8
+    },
+    {
+      "source": 5,
+      "target": 6,
+      "value": 1,
+      "id": "5->6",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "海瑞 vs 悟空",
+      "source_resolved_by": "index",
+      "target_id": "心性论",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 9
+    },
+    {
+      "source": 5,
+      "target": 7,
+      "value": 1,
+      "id": "5->7",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "海瑞 vs 悟空",
+      "source_resolved_by": "index",
+      "target_id": "治理术",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 10
+    },
+    {
+      "source": 5,
+      "target": 8,
+      "value": 1,
+      "id": "5->8",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "海瑞 vs 悟空",
+      "source_resolved_by": "index",
+      "target_id": "谏诤传统",
+      "target_resolved_by": "index",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "sankey.links",
+      "source_index": 11
+    }
+  ],
+  "event": [
+    {
+      "year": 1472,
+      "event": "王阳明出生",
+      "figure": "王阳明",
+      "id": "year=1472|event=王阳明出生",
+      "id_source": "derived:year|event",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 0
+    },
+    {
+      "year": 1500,
+      "event": "吴承恩出生",
+      "figure": "吴承恩",
+      "id": "year=1500|event=吴承恩出生",
+      "id_source": "derived:year|event",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 1
+    },
+    {
+      "year": 1514,
+      "event": "海瑞出生",
+      "figure": "海瑞",
+      "id": "year=1514|event=海瑞出生",
+      "id_source": "derived:year|event",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 2
+    },
+    {
+      "year": 1525,
+      "event": "张居正出生",
+      "figure": "张居正",
+      "id": "year=1525|event=张居正出生",
+      "id_source": "derived:year|event",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 3
+    },
+    {
+      "year": 1529,
+      "event": "王阳明逝世",
+      "figure": "王阳明",
+      "id": "year=1529|event=王阳明逝世",
+      "id_source": "derived:year|event",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 4
+    },
+    {
+      "year": 1582,
+      "event": "张居正逝世 / 吴承恩逝世",
+      "figure": "张居正/吴承恩",
+      "id": "year=1582|event=张居正逝世 / 吴承恩逝世",
+      "id_source": "derived:year|event",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 5
+    },
+    {
+      "year": 1587,
+      "event": "海瑞逝世",
+      "figure": "海瑞",
+      "id": "year=1587|event=海瑞逝世",
+      "id_source": "derived:year|event",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 6
+    },
+    {
+      "year": 1592,
+      "event": "世德堂本《西游记》刊刻",
+      "figure": "世德堂",
+      "id": "year=1592|event=世德堂本《西游记》刊刻",
+      "id_source": "derived:year|event",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "chapter": null,
+      "chapter_scope": "chronology",
+      "source_path": "timeline",
+      "source_index": 7
+    }
+  ],
+  "metric": [
+    {
+      "group": "王阳明 vs 唐僧",
+      "dimension": "理论",
+      "score": 9,
+      "id": "dimension=理论|group=王阳明 vs 唐僧",
+      "id_source": "derived:dimension|group",
+      "name": "理论",
+      "name_source": "dimension",
+      "values": 9,
+      "values_source": "score",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "weight_kind": "continuous",
+      "weight": 9,
+      "weight_source": "score",
+      "weight_scale": "0-10",
+      "source_path": "heatmap",
+      "source_index": 0
+    },
+    {
+      "group": "王阳明 vs 唐僧",
+      "dimension": "实践",
+      "score": 8,
+      "id": "dimension=实践|group=王阳明 vs 唐僧",
+      "id_source": "derived:dimension|group",
+      "name": "实践",
+      "name_source": "dimension",
+      "values": 8,
+      "values_source": "score",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "weight_kind": "continuous",
+      "weight": 8,
+      "weight_source": "score",
+      "weight_scale": "0-10",
+      "source_path": "heatmap",
+      "source_index": 1
+    },
+    {
+      "group": "王阳明 vs 唐僧",
+      "dimension": "境界",
+      "score": 9,
+      "id": "dimension=境界|group=王阳明 vs 唐僧",
+      "id_source": "derived:dimension|group",
+      "name": "境界",
+      "name_source": "dimension",
+      "values": 9,
+      "values_source": "score",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "weight_kind": "continuous",
+      "weight": 9,
+      "weight_source": "score",
+      "weight_scale": "0-10",
+      "source_path": "heatmap",
+      "source_index": 2
+    },
+    {
+      "group": "张居正 vs 玉帝",
+      "dimension": "理论",
+      "score": 7,
+      "id": "dimension=理论|group=张居正 vs 玉帝",
+      "id_source": "derived:dimension|group",
+      "name": "理论",
+      "name_source": "dimension",
+      "values": 7,
+      "values_source": "score",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "weight_kind": "continuous",
+      "weight": 7,
+      "weight_source": "score",
+      "weight_scale": "0-10",
+      "source_path": "heatmap",
+      "source_index": 3
+    },
+    {
+      "group": "张居正 vs 玉帝",
+      "dimension": "实践",
+      "score": 9,
+      "id": "dimension=实践|group=张居正 vs 玉帝",
+      "id_source": "derived:dimension|group",
+      "name": "实践",
+      "name_source": "dimension",
+      "values": 9,
+      "values_source": "score",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "weight_kind": "continuous",
+      "weight": 9,
+      "weight_source": "score",
+      "weight_scale": "0-10",
+      "source_path": "heatmap",
+      "source_index": 4
+    },
+    {
+      "group": "张居正 vs 玉帝",
+      "dimension": "境界",
+      "score": 6,
+      "id": "dimension=境界|group=张居正 vs 玉帝",
+      "id_source": "derived:dimension|group",
+      "name": "境界",
+      "name_source": "dimension",
+      "values": 6,
+      "values_source": "score",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "weight_kind": "continuous",
+      "weight": 6,
+      "weight_source": "score",
+      "weight_scale": "0-10",
+      "source_path": "heatmap",
+      "source_index": 5
+    },
+    {
+      "group": "海瑞 vs 悟空",
+      "dimension": "理论",
+      "score": 6,
+      "id": "dimension=理论|group=海瑞 vs 悟空",
+      "id_source": "derived:dimension|group",
+      "name": "理论",
+      "name_source": "dimension",
+      "values": 6,
+      "values_source": "score",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "weight_kind": "continuous",
+      "weight": 6,
+      "weight_source": "score",
+      "weight_scale": "0-10",
+      "source_path": "heatmap",
+      "source_index": 6
+    },
+    {
+      "group": "海瑞 vs 悟空",
+      "dimension": "实践",
+      "score": 9,
+      "id": "dimension=实践|group=海瑞 vs 悟空",
+      "id_source": "derived:dimension|group",
+      "name": "实践",
+      "name_source": "dimension",
+      "values": 9,
+      "values_source": "score",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "weight_kind": "continuous",
+      "weight": 9,
+      "weight_source": "score",
+      "weight_scale": "0-10",
+      "source_path": "heatmap",
+      "source_index": 7
+    },
+    {
+      "group": "海瑞 vs 悟空",
+      "dimension": "境界",
+      "score": 8,
+      "id": "dimension=境界|group=海瑞 vs 悟空",
+      "id_source": "derived:dimension|group",
+      "name": "境界",
+      "name_source": "dimension",
+      "values": 8,
+      "values_source": "score",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "weight_kind": "continuous",
+      "weight": 8,
+      "weight_source": "score",
+      "weight_scale": "0-10",
+      "source_path": "heatmap",
+      "source_index": 8
+    },
+    {
+      "group": "王阳明 vs 唐僧",
+      "axis": "心性论",
+      "value": 9,
+      "id": "王阳明 vs 唐僧",
+      "id_source": "derived:group",
+      "name": "心性论",
+      "name_source": "axis",
+      "values": 9,
+      "values_source": "value",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "polar",
+      "source_index": 0
+    },
+    {
+      "group": "王阳明 vs 唐僧",
+      "axis": "实践论",
+      "value": 8,
+      "id": "王阳明 vs 唐僧#1",
+      "id_source": "derived:group",
+      "name": "实践论",
+      "name_source": "axis",
+      "values": 8,
+      "values_source": "value",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "polar",
+      "source_index": 1,
+      "id_disambiguated": true
+    },
+    {
+      "group": "王阳明 vs 唐僧",
+      "axis": "境界论",
+      "value": 9,
+      "id": "王阳明 vs 唐僧#2",
+      "id_source": "derived:group",
+      "name": "境界论",
+      "name_source": "axis",
+      "values": 9,
+      "values_source": "value",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "polar",
+      "source_index": 2,
+      "id_disambiguated": true
+    },
+    {
+      "group": "张居正 vs 玉帝",
+      "axis": "治理术",
+      "value": 9,
+      "id": "张居正 vs 玉帝",
+      "id_source": "derived:group",
+      "name": "治理术",
+      "name_source": "axis",
+      "values": 9,
+      "values_source": "value",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "polar",
+      "source_index": 3
+    },
+    {
+      "group": "张居正 vs 玉帝",
+      "axis": "权力结构",
+      "value": 9,
+      "id": "张居正 vs 玉帝#4",
+      "id_source": "derived:group",
+      "name": "权力结构",
+      "name_source": "axis",
+      "values": 9,
+      "values_source": "value",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "polar",
+      "source_index": 4,
+      "id_disambiguated": true
+    },
+    {
+      "group": "张居正 vs 玉帝",
+      "axis": "改革守成",
+      "value": 6,
+      "id": "张居正 vs 玉帝#5",
+      "id_source": "derived:group",
+      "name": "改革守成",
+      "name_source": "axis",
+      "values": 6,
+      "values_source": "value",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "polar",
+      "source_index": 5,
+      "id_disambiguated": true
+    },
+    {
+      "group": "海瑞 vs 悟空",
+      "axis": "谏诤传统",
+      "value": 9,
+      "id": "海瑞 vs 悟空",
+      "id_source": "derived:group",
+      "name": "谏诤传统",
+      "name_source": "axis",
+      "values": 9,
+      "values_source": "value",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "polar",
+      "source_index": 6
+    },
+    {
+      "group": "海瑞 vs 悟空",
+      "axis": "反抗精神",
+      "value": 9,
+      "id": "海瑞 vs 悟空#7",
+      "id_source": "derived:group",
+      "name": "反抗精神",
+      "name_source": "axis",
+      "values": 9,
+      "values_source": "value",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "polar",
+      "source_index": 7,
+      "id_disambiguated": true
+    },
+    {
+      "group": "海瑞 vs 悟空",
+      "axis": "个人体制",
+      "value": 8,
+      "id": "海瑞 vs 悟空#8",
+      "id_source": "derived:group",
+      "name": "个人体制",
+      "name_source": "axis",
+      "values": 8,
+      "values_source": "value",
+      "unit": null,
+      "unit_status": "unknown",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/ming-political-thought-comparison.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "polar",
+      "source_index": 8,
+      "id_disambiguated": true
+    }
+  ]
+}

@@ -17,7 +17,7 @@
 | a6_docs | 19 | docs/05-诗词歌赋/*.md（排除 README） | W904 | W1243 |
 | cognition_docs | 3 | docs/08-提升认知/*.md（排除 README） | W904 | W1096 |
 | csp_covered | 877 | html_total − _template.html（generate_csp TEMPLATE_EXCLUDE） | W459 | W1477 |
-| gate_count | 85 | scripts/verify_delivery.py「第 N 槽/门禁」max | W493 | 1518 |
+| gate_count | 86 | scripts/verify_delivery.py「第 N 槽/门禁」max | W493 | W1548 |
 | html_total | 878 | site/**/*.html（递归全站） | W459 | W1477 |
 | icon_allowlist_entries | 63 | scripts/output/_w0949_icon_field_allowlist.json 顶层数组长度 | W1053 | W1261 |
 | inline_css_pages | 641 | site 全树含 INLINED 标记页 | W459 | W1477 |
@@ -30,7 +30,7 @@
 | pitfalls_git | 44 | pitfalls.md 主题「git / 提交 / 并发」实测条目数 | W1215 | 1530 |
 | pitfalls_js | 14 | pitfalls.md 主题「JS / CSP / 运行时」实测条目数 | W1215 | W1333 |
 | pitfalls_total | 444 | pitfalls.md 六主题实测条目之和（E-NN 本体口径） | W1215 | W1546 |
-| pytest_collected | 2553 | pytest --collect-only -q 收集数（tests/e2e 浏览器套件按 pytest.ini addopts 排除·W401 决议） | W830 | W1544 |
+| pytest_collected | 2578 | pytest --collect-only -q 收集数（tests/e2e 浏览器套件按 pytest.ini addopts 排除·W401 决议） | W830 | 1548 |
 | report_docs | 0 | docs/11-方案报告/**/*.md（含索引 README·W757 目录改名与子目录化） | W737 | W1542 |
 | scan_files | 876 | html_total − _template.html − _shell.html（check_js_syntax/check_structure） | W459 | W1477 |
 | script_classes | 34 | scripts/[A-Z]_* 类目录数 | W528 | W528 |
@@ -44,6 +44,13 @@
 | w864_entries | 0 | scripts/output/_w0864_accent_exemptions.json batches[].exemptions 条目合计 | W1053 | 1291 |
 
 ## 反向：W → stats key 变更（新→旧）
+
+### 1548（2026-12-26 22:52:56）
+- pytest_collected: 2572 → 2578
+
+### W1548（2026-12-26 21:57:52）
+- gate_count: 85 → 86
+- pytest_collected: 2553 → 2572
 
 ### W1546（2026-12-26 20:24:19）
 - pitfalls_cascade: 31 → 33

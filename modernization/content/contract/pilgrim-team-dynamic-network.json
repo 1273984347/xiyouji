@@ -1,0 +1,761 @@
+{
+  "meta": {
+    "generator": "modernization/tools/contract.py",
+    "generated_at": "2026-12-26T15:54:16+00:00",
+    "source_sha": "835bd3d3132f5aa7116c44c95ec59be244706cb79eeeb8306f5c03cddf7b97d4",
+    "contract_type": "relation",
+    "weight_scale": null,
+    "original_path": "dataset/pilgrim-team-dynamic-network.json",
+    "schema_version": "1.0.0",
+    "record_counts": {
+      "entity": 15,
+      "relation": 10,
+      "event": 0,
+      "metric": 0
+    },
+    "auxiliary": [
+      {
+        "path": "phases",
+        "count": 5,
+        "basis": "非契约四型的聚合/字典块（分组视图或单值统计）·内容原样保留在产物 meta.auxiliary",
+        "content": {
+          "forming": {
+            "name": "形成期 Forming",
+            "range": "第 8-22 回 · 15 回",
+            "feature": "观音装配团队，五人到位。成员对团队目标认知模糊（悟空=赎罪、八戒=误入、沙僧=脱罪）。表面形成，深层未形成。",
+            "key_events": [
+              "第 8 回 观音奉旨寻取经人",
+              "第 14 回 五行山收悟空",
+              "第 15 回 鹰愁涧收小白龙",
+              "第 19 回 高老庄收八戒",
+              "第 22 回 流沙河收沙僧"
+            ]
+          },
+          "storming": {
+            "name": "震荡期 Storming",
+            "range": "第 22-59 回 · 38 回",
+            "feature": "三次大冲突密集。每次冲突都是深层动机浮出水面。冲突不是团队失败的标志，而是团队建立信任的必经过程——但取经团队的震荡期过长，因缺乏监督评估者角色，冲突无法被冷静调解。",
+            "key_events": [
+              "第 14 回 杀六贼冲突",
+              "第 27 回 三打白骨精冲突",
+              "第 57-58 回 真假美猴王冲突"
+            ]
+          },
+          "norming": {
+            "name": "规范期 Norming",
+            "range": "第 59-81 回 · 23 回",
+            "feature": "角色边界清晰化。悟空不再挑战唐僧权威，唐僧不再轻易逐徒。但深层动机分化仍未解决——这是规范期的脆弱性。",
+            "key_events": [
+              "第 59-61 回 火焰山借扇",
+              "第 65-66 回 小雷音寺",
+              "第 75-77 回 狮驼岭"
+            ]
+          },
+          "performing": {
+            "name": "执行期 Performing",
+            "range": "第 81-99 回 · 19 回",
+            "feature": "团队从被动应对转向主动执行。但执行期的代价是角色固化——白龙马彻底沉默、沙僧彻底边缘化。高效以牺牲成员潜能实现。",
+            "key_events": [
+              "第 88 回 玉华州授徒",
+              "第 93-95 回 天竺国玉兔",
+              "第 98 回 凌云渡脱壳"
+            ]
+          },
+          "adjourning": {
+            "name": "解散期 Adjourning",
+            "range": "第 100 回 · 1 回",
+            "feature": "团队目标达成后立即解体。这是因为团队是任务导向（取经），非关系导向——任务完成，关系即解。",
+            "key_events": [
+              "第 100 回 五圣成真"
+            ]
+          }
+        }
+      },
+      {
+        "path": "phases.adjourning.key_events",
+        "count": 1,
+        "basis": "",
+        "content": [
+          "第 100 回 五圣成真"
+        ]
+      },
+      {
+        "path": "phases.forming.key_events",
+        "count": 5,
+        "basis": "",
+        "content": [
+          "第 8 回 观音奉旨寻取经人",
+          "第 14 回 五行山收悟空",
+          "第 15 回 鹰愁涧收小白龙",
+          "第 19 回 高老庄收八戒",
+          "第 22 回 流沙河收沙僧"
+        ]
+      },
+      {
+        "path": "phases.norming.key_events",
+        "count": 3,
+        "basis": "",
+        "content": [
+          "第 59-61 回 火焰山借扇",
+          "第 65-66 回 小雷音寺",
+          "第 75-77 回 狮驼岭"
+        ]
+      },
+      {
+        "path": "phases.performing.key_events",
+        "count": 3,
+        "basis": "",
+        "content": [
+          "第 88 回 玉华州授徒",
+          "第 93-95 回 天竺国玉兔",
+          "第 98 回 凌云渡脱壳"
+        ]
+      },
+      {
+        "path": "phases.storming.key_events",
+        "count": 3,
+        "basis": "",
+        "content": [
+          "第 14 回 杀六贼冲突",
+          "第 27 回 三打白骨精冲突",
+          "第 57-58 回 真假美猴王冲突"
+        ]
+      }
+    ],
+    "auxiliary_total": 20,
+    "path_types": {
+      "belbin": {
+        "type": "entity",
+        "count": 5
+      },
+      "kpi": {
+        "type": "entity",
+        "count": 5
+      },
+      "network.links": {
+        "type": "relation",
+        "count": 10
+      },
+      "network.nodes": {
+        "type": "entity",
+        "count": 5
+      }
+    }
+  },
+  "entity": [
+    {
+      "character": "唐僧",
+      "coordinator": 9,
+      "completer": 7,
+      "shaper": 3,
+      "plant": 4,
+      "specialist": 2,
+      "ri": 3,
+      "tw": 5,
+      "me": 2,
+      "implementer": 4,
+      "id": "唐僧",
+      "id_source": "derived:character",
+      "name": "唐僧",
+      "name_source": "character",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "belbin",
+      "source_index": 0
+    },
+    {
+      "character": "悟空",
+      "coordinator": 4,
+      "completer": 3,
+      "shaper": 9,
+      "plant": 8,
+      "specialist": 9,
+      "ri": 6,
+      "tw": 4,
+      "me": 3,
+      "implementer": 5,
+      "id": "悟空",
+      "id_source": "derived:character",
+      "name": "悟空",
+      "name_source": "character",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "belbin",
+      "source_index": 1
+    },
+    {
+      "character": "八戒",
+      "coordinator": 3,
+      "completer": 2,
+      "shaper": 4,
+      "plant": 3,
+      "specialist": 4,
+      "ri": 8,
+      "tw": 8,
+      "me": 3,
+      "implementer": 4,
+      "id": "八戒",
+      "id_source": "derived:character",
+      "name": "八戒",
+      "name_source": "character",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "belbin",
+      "source_index": 2
+    },
+    {
+      "character": "沙僧",
+      "coordinator": 3,
+      "completer": 7,
+      "shaper": 2,
+      "plant": 2,
+      "specialist": 3,
+      "ri": 3,
+      "tw": 6,
+      "me": 2,
+      "implementer": 9,
+      "id": "沙僧",
+      "id_source": "derived:character",
+      "name": "沙僧",
+      "name_source": "character",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "belbin",
+      "source_index": 3
+    },
+    {
+      "character": "白龙马",
+      "coordinator": 2,
+      "completer": 3,
+      "shaper": 2,
+      "plant": 2,
+      "specialist": 8,
+      "ri": 2,
+      "tw": 4,
+      "me": 2,
+      "implementer": 5,
+      "id": "白龙马",
+      "id_source": "derived:character",
+      "name": "白龙马",
+      "name_source": "character",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "belbin",
+      "source_index": 4
+    },
+    {
+      "label": "团队成员",
+      "value": 5,
+      "unit": "位",
+      "id": "团队成员",
+      "id_source": "derived:label",
+      "name": "团队成员",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 0
+    },
+    {
+      "label": "Belbin 角色",
+      "value": 9,
+      "unit": "种",
+      "id": "Belbin 角色",
+      "id_source": "derived:label",
+      "name": "Belbin 角色",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 1
+    },
+    {
+      "label": "Tuckman 阶段",
+      "value": 4,
+      "unit": "阶段",
+      "id": "Tuckman 阶段",
+      "id_source": "derived:label",
+      "name": "Tuckman 阶段",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 2
+    },
+    {
+      "label": "大冲突",
+      "value": 3,
+      "unit": "次",
+      "id": "大冲突",
+      "id_source": "derived:label",
+      "name": "大冲突",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 3
+    },
+    {
+      "label": "西行年限",
+      "value": 14,
+      "unit": "年",
+      "id": "西行年限",
+      "id_source": "derived:label",
+      "name": "西行年限",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 4
+    },
+    {
+      "id": "唐僧",
+      "roles": 2,
+      "color": "#C0392B",
+      "belbin": "协调者+完成者",
+      "tuckman": "目标澄清",
+      "dynamic": "外部合法性",
+      "id_source": "source:id",
+      "name": "唐僧",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 0
+    },
+    {
+      "id": "悟空",
+      "roles": 3,
+      "color": "#8c2a2a",
+      "belbin": "塑造者+智多星+专家",
+      "tuckman": "推动行动",
+      "dynamic": "内部合法性",
+      "id_source": "source:id",
+      "name": "悟空",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 1
+    },
+    {
+      "id": "八戒",
+      "roles": 2,
+      "color": "#8E7D62",
+      "belbin": "资源调查员+团队工作者",
+      "tuckman": "调节气氛",
+      "dynamic": "动机分化",
+      "id_source": "source:id",
+      "name": "八戒",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 2
+    },
+    {
+      "id": "沙僧",
+      "roles": 2,
+      "color": "#3A473A",
+      "belbin": "执行者+完成者",
+      "tuckman": "稳重执行",
+      "dynamic": "沉默缓冲",
+      "id_source": "source:id",
+      "name": "沙僧",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 3
+    },
+    {
+      "id": "白龙马",
+      "roles": 1,
+      "color": "#40619E",
+      "belbin": "专家",
+      "tuckman": "危急出手",
+      "dynamic": "角色固化",
+      "id_source": "source:id",
+      "name": "白龙马",
+      "name_source": "derived:id",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "network.nodes",
+      "source_index": 4
+    }
+  ],
+  "relation": [
+    {
+      "source": "唐僧",
+      "target": "悟空",
+      "conflict": 9,
+      "coop": 6,
+      "label": "权威vs能力",
+      "id": "唐僧->悟空",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "唐僧",
+      "source_resolved_by": "entity",
+      "target_id": "悟空",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 0
+    },
+    {
+      "source": "唐僧",
+      "target": "八戒",
+      "conflict": 3,
+      "coop": 5,
+      "label": "持戒vs动摇",
+      "id": "唐僧->八戒",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "唐僧",
+      "source_resolved_by": "entity",
+      "target_id": "八戒",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 1
+    },
+    {
+      "source": "唐僧",
+      "target": "沙僧",
+      "conflict": 1,
+      "coop": 7,
+      "label": "领导vs执行",
+      "id": "唐僧->沙僧",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "唐僧",
+      "source_resolved_by": "entity",
+      "target_id": "沙僧",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 2
+    },
+    {
+      "source": "唐僧",
+      "target": "白龙马",
+      "conflict": 1,
+      "coop": 4,
+      "label": "骑乘",
+      "id": "唐僧->白龙马",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "唐僧",
+      "source_resolved_by": "entity",
+      "target_id": "白龙马",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 3
+    },
+    {
+      "source": "悟空",
+      "target": "八戒",
+      "conflict": 5,
+      "coop": 8,
+      "label": "主战vs助力",
+      "id": "悟空->八戒",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "悟空",
+      "source_resolved_by": "entity",
+      "target_id": "八戒",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 4
+    },
+    {
+      "source": "悟空",
+      "target": "沙僧",
+      "conflict": 2,
+      "coop": 7,
+      "label": "主战vs守师",
+      "id": "悟空->沙僧",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "悟空",
+      "source_resolved_by": "entity",
+      "target_id": "沙僧",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 5
+    },
+    {
+      "source": "悟空",
+      "target": "白龙马",
+      "conflict": 1,
+      "coop": 3,
+      "label": "罕见互动",
+      "id": "悟空->白龙马",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "悟空",
+      "source_resolved_by": "entity",
+      "target_id": "白龙马",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 6
+    },
+    {
+      "source": "八戒",
+      "target": "沙僧",
+      "conflict": 2,
+      "coop": 6,
+      "label": "边缘互动",
+      "id": "八戒->沙僧",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "八戒",
+      "source_resolved_by": "entity",
+      "target_id": "沙僧",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 7
+    },
+    {
+      "source": "八戒",
+      "target": "白龙马",
+      "conflict": 1,
+      "coop": 2,
+      "label": "罕见互动",
+      "id": "八戒->白龙马",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "八戒",
+      "source_resolved_by": "entity",
+      "target_id": "白龙马",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 8
+    },
+    {
+      "source": "沙僧",
+      "target": "白龙马",
+      "conflict": 1,
+      "coop": 3,
+      "label": "沉默并行",
+      "id": "沙僧->白龙马",
+      "id_source": "derived:source|target",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/pilgrim-team-dynamic-network.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_id": "沙僧",
+      "source_resolved_by": "entity",
+      "target_id": "白龙马",
+      "target_resolved_by": "entity",
+      "relation_type_kind": null,
+      "relation_type_source": null,
+      "type": null,
+      "type_freeform": false,
+      "type_missing": true,
+      "source_path": "network.links",
+      "source_index": 9
+    }
+  ],
+  "event": [],
+  "metric": []
+}

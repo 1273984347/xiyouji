@@ -1,0 +1,461 @@
+{
+  "meta": {
+    "generator": "modernization/tools/contract.py",
+    "generated_at": "2026-12-26T15:54:16+00:00",
+    "source_sha": "f0cdd10c9c9d7cb9637b2b94b4bdd672139f197bce3ba722e88fe46e1565fed6",
+    "contract_type": "entity",
+    "weight_scale": null,
+    "original_path": "dataset/language-style-radar.json",
+    "schema_version": "1.0.0",
+    "record_counts": {
+      "entity": 19,
+      "relation": 0,
+      "event": 0,
+      "metric": 0
+    },
+    "auxiliary": [
+      {
+        "path": "dimensions",
+        "count": 5,
+        "basis": "",
+        "content": [
+          "词汇丰富度",
+          "句长",
+          "修辞密度",
+          "口语化",
+          "文言化"
+        ]
+      }
+    ],
+    "auxiliary_total": 5,
+    "path_types": {
+      "characters": {
+        "type": "entity",
+        "count": 7
+      },
+      "kpi": {
+        "type": "entity",
+        "count": 5
+      },
+      "pca": {
+        "type": "entity",
+        "count": 7
+      }
+    }
+  },
+  "entity": [
+    {
+      "name": "唐僧",
+      "color": "#C0392B",
+      "values": [
+        7.2,
+        7.8,
+        6.5,
+        4.2,
+        7.8
+      ],
+      "cluster": 0,
+      "id": "唐僧",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "characters",
+      "source_index": 0
+    },
+    {
+      "name": "悟空",
+      "color": "#8E7D62",
+      "values": [
+        8.5,
+        5.5,
+        5.8,
+        8.8,
+        3.2
+      ],
+      "cluster": 0,
+      "id": "悟空",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "characters",
+      "source_index": 1
+    },
+    {
+      "name": "八戒",
+      "color": "#8c6e3a",
+      "values": [
+        6.8,
+        4.2,
+        3.5,
+        9.2,
+        2
+      ],
+      "cluster": 0,
+      "id": "八戒",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "characters",
+      "source_index": 2
+    },
+    {
+      "name": "悟净",
+      "color": "#3A473A",
+      "values": [
+        6.5,
+        6,
+        5,
+        6.5,
+        5.5
+      ],
+      "cluster": 2,
+      "id": "悟净",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "characters",
+      "source_index": 3
+    },
+    {
+      "name": "观音",
+      "color": "#40619E",
+      "values": [
+        8.8,
+        8.2,
+        7.5,
+        3.8,
+        8.5
+      ],
+      "cluster": 1,
+      "id": "观音",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "characters",
+      "source_index": 4
+    },
+    {
+      "name": "如来",
+      "color": "#2c3e50",
+      "values": [
+        9.5,
+        9.2,
+        9,
+        2,
+        9.5
+      ],
+      "cluster": 1,
+      "id": "如来",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "characters",
+      "source_index": 5
+    },
+    {
+      "name": "玉帝",
+      "color": "#8E7D62",
+      "values": [
+        8,
+        8.5,
+        7,
+        3,
+        8.8
+      ],
+      "cluster": 1,
+      "id": "玉帝",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "characters",
+      "source_index": 6
+    },
+    {
+      "label": "CHARACTERS · 角色",
+      "value": "7",
+      "desc": "对比角色数",
+      "id": "CHARACTERS · 角色",
+      "id_source": "derived:label",
+      "name": "CHARACTERS · 角色",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 0
+    },
+    {
+      "label": "DIMENSIONS · 维度",
+      "value": "5",
+      "desc": "语言特征维度",
+      "id": "DIMENSIONS · 维度",
+      "id_source": "derived:label",
+      "name": "DIMENSIONS · 维度",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 1
+    },
+    {
+      "label": "CLUSTERS · 聚类",
+      "value": "3",
+      "desc": "风格聚类簇",
+      "id": "CLUSTERS · 聚类",
+      "id_source": "derived:label",
+      "name": "CLUSTERS · 聚类",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 2
+    },
+    {
+      "label": "MOST COLLOQUIAL · 最口语",
+      "value": "八戒",
+      "desc": "口语化指数 9.2",
+      "id": "MOST COLLOQUIAL · 最口语",
+      "id_source": "derived:label",
+      "name": "MOST COLLOQUIAL · 最口语",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 3
+    },
+    {
+      "label": "MOST LITERARY · 最文言",
+      "value": "如来",
+      "desc": "文言化指数 9.5",
+      "id": "MOST LITERARY · 最文言",
+      "id_source": "derived:label",
+      "name": "MOST LITERARY · 最文言",
+      "name_source": "label",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "kpi",
+      "source_index": 4
+    },
+    {
+      "name": "唐僧",
+      "x": -1.8,
+      "y": 1.2,
+      "cluster": 0,
+      "color": "#C0392B",
+      "id": "唐僧",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "pca",
+      "source_index": 0
+    },
+    {
+      "name": "悟空",
+      "x": -2.5,
+      "y": -2.8,
+      "cluster": 0,
+      "color": "#8E7D62",
+      "id": "悟空",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "pca",
+      "source_index": 1
+    },
+    {
+      "name": "八戒",
+      "x": -3.2,
+      "y": -3.5,
+      "cluster": 0,
+      "color": "#8c6e3a",
+      "id": "八戒",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "pca",
+      "source_index": 2
+    },
+    {
+      "name": "悟净",
+      "x": -0.2,
+      "y": -0.5,
+      "cluster": 2,
+      "color": "#3A473A",
+      "id": "悟净",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "pca",
+      "source_index": 3
+    },
+    {
+      "name": "观音",
+      "x": 2.5,
+      "y": 1.8,
+      "cluster": 1,
+      "color": "#40619E",
+      "id": "观音",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "pca",
+      "source_index": 4
+    },
+    {
+      "name": "如来",
+      "x": 3.5,
+      "y": 3.2,
+      "cluster": 1,
+      "color": "#2c3e50",
+      "id": "如来",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "pca",
+      "source_index": 5
+    },
+    {
+      "name": "玉帝",
+      "x": 2.8,
+      "y": 2.5,
+      "cluster": 1,
+      "color": "#8E7D62",
+      "id": "玉帝",
+      "id_source": "derived:name",
+      "name_source": "name",
+      "evidence": null,
+      "evidence_status": "unknown",
+      "provenance": {
+        "source": "dataset/language-style-radar.json",
+        "batch": "W1548",
+        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
+        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
+      },
+      "source_path": "pca",
+      "source_index": 6
+    }
+  ],
+  "relation": [],
+  "event": [],
+  "metric": []
+}

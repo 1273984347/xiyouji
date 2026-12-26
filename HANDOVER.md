@@ -2,12 +2,12 @@
 
 
 > **📖 阅读契约（W707）**：首段型+查表型——接手时只读「零、当前阻塞」+「一、当前进度」+ 文件末尾「最后更新」链；「三、方法论沉淀」「四、待办」按需查；历史批次细节在 CHANGELOG（grep 查）勿在本文件找。
-> **🚪 新 Agent 必读三件套（W1025）**：① 本文件（当前状态与阻塞）② [pitfalls.md](pitfalls.md)（444<!--stats:pitfalls_total--> 条坑·六主题·**索引壳 + 六主题正本在 docs/agent/pitfalls-topics/**——**只读前 10 条高频也强于不读**：W1019–W1024 六批踩的坑有 11 条属这里已写过的形态）③ [docs/agent/gates.md](docs/agent/gates.md)（85<!--stats:gate_count--> 槽判据）。三件之外按需再查；交接/审查/收官各有一份模板见 `docs/agent/`。
+> **🚪 新 Agent 必读三件套（W1025）**：① 本文件（当前状态与阻塞）② [pitfalls.md](pitfalls.md)（444<!--stats:pitfalls_total--> 条坑·六主题·**索引壳 + 六主题正本在 docs/agent/pitfalls-topics/**——**只读前 10 条高频也强于不读**：W1019–W1024 六批踩的坑有 11 条属这里已写过的形态）③ [docs/agent/gates.md](docs/agent/gates.md)（86<!--stats:gate_count--> 槽判据）。三件之外按需再查；交接/审查/收官各有一份模板见 `docs/agent/`。
 > 轨标：教学讲解
 > 本文件用于跨 session 交接，记录当前进度、下一步可推进方向、方法论沉淀与待办事项。
 > **交接三层（W1426·文档规范 §3.1）**：本文件＝**状态与断点**（接手第一入口，在途唯一落本锚点〔W1521 收敛〕）；后续队列见 [TODOS.md](TODOS.md)；跨批欠账见 [docs/00-导读/遗留总账.md](docs/00-导读/遗留总账.md)。
 > 创建于 2026-07-25（v2.0.41 W068 后）
-> 最后更新：2026-12-26（W1547 部署形态修订批：HTTP 优先 + 离线快照·规格据裁定改写 + §6/§7 补齐 + 治理口径同步）·2026-12-26（W1546 契约层实施计划落盘 + E-334~E-337 教训入坑表）·（W1542 及更早批次详见 CHANGELOG.md）
+> 最后更新：2026-12-26（W1548 契约层施工：统一契约四型 + 契约化工具 + 契约门禁第 86 槽 + S5 漂移项）·2026-12-26（W1547 部署形态修订批：HTTP 优先 + 离线快照·规格据裁定改写 + §6/§7 补齐 + 治理口径同步）·（W1542 及更早批次详见 CHANGELOG.md）
 > 与 [CHANGELOG.md](CHANGELOG.md)（变更日志）/ [STRUCTURE.md](STRUCTURE.md)（目录结构）/ [README.md](README.md)（项目说明）/ [docs/00-导读/项目说明.md](docs/00-导读/项目说明.md)（项目状态）配套使用。
 > **维护契约（防乱写）**：本文件是项目进度中枢，只允许结构性编辑——① 保持「零 / 一 / 二 / 三」四段骨架不变；②「最后更新」行只写最新 1–3 批摘要（每批 ≤ 1 行），**禁止把历史批次堆进该行**（历史已归档 / 在 CHANGELOG）；③ 每批详细记录只写 CHANGELOG + 归档（历史段禁改）；④ 任何「当前 HEAD / 当前版本」表述必须与 `git rev-parse --short HEAD` 核对后更新；⑤ 本文件是状态快照，与 CHANGELOG（时间线）冲突时以 CHANGELOG 为准；⑥ **在途续接（W1411·用户 2026-12-04 令）**：§一开头「当前在途 = 无|W####」是机器锚点（第 22 槽 C8 与 preflight 第 8 检同源读取）——开工即写批次号 + 断点（当前步骤 / 下一步），每完成一个步骤即同步，收官当批改回「无」（W1521 起在途唯一落 HANDOVER，TODOS 只承载后续队列）。
 > **历史归档**：v2.0.39-v2.2.49（W066-W280）段的详细进度记录已迁移至 [archive/docs/HANDOVER-ARCHIVE.md](archive/docs/HANDOVER-ARCHIVE.md)。本文件仅保留 v2.2.50+（W277）现役记录与全局概要。
@@ -22,19 +22,20 @@
 
 
 
-**长期阻塞面（W1525 §零指针化·原巨墙 W402-W459 已处置史不再留副本）**：唯一长期阻塞「档 B 真实生成需 LLM_API_KEY」已于 W402 解除（provider 化 Base URL·渡口问津生成式问答·密钥配于本地 .env 已 gitignore）；W403-W459 各批处置史（访问数据基线/S2 分发/GoatCounter 自托管/安全审计 P0-P3/W424 对抗审查与 SRI·CSP/文档健康/内容质量与死链/A1 SD 错位/截图提速/W422 全量治理/W459 V2 收尾）逐批见 [CHANGELOG.md](CHANGELOG.md)（按 W 号 grep），更早交接全文见 [archive/docs/HANDOVER-ARCHIVE.md](archive/docs/HANDOVER-ARCHIVE.md)。**仍活三件**：① 平行入口 xiyouji-agent-web（OpenAI-compatible 自研引擎·W680 起·引擎三键配于服务端 .env·默认 acceptEdits+可选 TOKEN 认证·仅回环监听）——**代码面可用，引擎凭证当前缺配**（`xiyouji-agent-web/.env` 不存在·W980 订正史；`cp .env.example .env` 配 LLM_API_BASE/LLM_API_KEY/LLM_MODEL 后重启生效·W1531 订正）；② 真实跨访客读者量待回传验证（部署生效后观察后台数据·无流量则停止内容生产）；③ P1-3 密钥吊销轮换需用户在 DeepSeek 控制台操作（机器不可代·仅告知）。当前 HEAD = W1547（部署形态改走 HTTP 优先 + 离线快照。规格据裁定改写并补齐验收与风险两节。治理口径同步；详见 CHANGELOG）。
+**长期阻塞面（W1525 §零指针化·原巨墙 W402-W459 已处置史不再留副本）**：唯一长期阻塞「档 B 真实生成需 LLM_API_KEY」已于 W402 解除（provider 化 Base URL·渡口问津生成式问答·密钥配于本地 .env 已 gitignore）；W403-W459 各批处置史（访问数据基线/S2 分发/GoatCounter 自托管/安全审计 P0-P3/W424 对抗审查与 SRI·CSP/文档健康/内容质量与死链/A1 SD 错位/截图提速/W422 全量治理/W459 V2 收尾）逐批见 [CHANGELOG.md](CHANGELOG.md)（按 W 号 grep），更早交接全文见 [archive/docs/HANDOVER-ARCHIVE.md](archive/docs/HANDOVER-ARCHIVE.md)。**仍活三件**：① 平行入口 xiyouji-agent-web（OpenAI-compatible 自研引擎·W680 起·引擎三键配于服务端 .env·默认 acceptEdits+可选 TOKEN 认证·仅回环监听）——**代码面可用，引擎凭证当前缺配**（`xiyouji-agent-web/.env` 不存在·W980 订正史；`cp .env.example .env` 配 LLM_API_BASE/LLM_API_KEY/LLM_MODEL 后重启生效·W1531 订正）；② 真实跨访客读者量待回传验证（部署生效后观察后台数据·无流量则停止内容生产）；③ P1-3 密钥吊销轮换需用户在 DeepSeek 控制台操作（机器不可代·仅告知）。当前 HEAD = W1548（统一数据契约层落地：四型 schema、45 份数据集契约化、契约门禁挂槽、S5 漂移校验；详见 CHANGELOG）。
 
 **冻结适用范围（W793 立·单一权威表述）**：内容扩容维持 W626 归档裁决冻结（2026-09-30 起判归档；**2026-10-27 重判=中间态**——账号 10-01 重启、数据链恢复、30 日 UV=78，归档线已脱离但分发线 200 未达·W793 二选一维持；详见 docs/11-方案报告/调研与数据复盘/读者数据复盘.md W981 订正注）；已点名解冻项（WP-D2/E、B-5/B-6 第二步、B-7）均已全部收官，不再另议；工程/治理/门禁批不受限（W626 原文即「仅推进 P0/P1 工程批」）；新增内容扩容批须二选一：**用户点名**，或 **judge_gate 重判为「继续分发」**（**W1395 口径订正·与脚本同源**：分发 = 7 日 UV≥100 或 30 日 UV≥200；中间态 = 其余；归档 = 30 日 UV<30——原文「30 日 UV≥30」误把**脱离归档线**当成**分发线**，同一条款可推出相反结论（2026-12-02 复算实证：78 分 = 中间态，按原文却像已解冻）；数据源现状见 §零 数据链声明）。
 
 **周期运维阻塞登记（W1517→W1529 已清偿）**：PG 恢复演练于 2026-12-23 执行通过（sessions/messages/feedback/schema_migrations 四表源=恢复行数全等）——「本机无 PostgreSQL 运行时」系误记（%LOCALAPPDATA%/pg16 免安装实例一直在·真实缺口=实例未运行 + backup.sh 依赖 archive_mode 的归档 WAL 而归档 0 段，已根修 -X stream 自包含备份）；清单已回填（最近执行 W1529·下次到期 2027-01-23）；机器哨 check_periodic_ops 实跑逾期 0 项。
-## 一、当前进度（W1547 用户 2026-12-26 裁定路线 A: HTTP 优先 + 离线快照 ⇒ 规格据裁定改写交付形态/部署映射/验收口径/风险表并补齐 §6 §7 + 治理口径同步 AGENTS 铁律 5 与 README；更早批次详见 CHANGELOG.md）
+## 一、当前进度（W1548 按 W1546 实施计划 Task 1-5 施工契约层：统一契约四型 schema + 45 份数据集记录级定型 + 契约化工具 + 契约门禁挂槽 + S5 漂移项；更早批次详见 CHANGELOG.md）
 
 > **近四批已收官并推送（W1396–W1399·2026-12-03）**：W1396 Harness phase-1（doc-sync 适配器）/ W1397 pre-commit P0 根修 / W1398 Harness phase-2（a11y 单门禁）/ W1399 坑表 E-325 + Delivery Gate 近 19 批耗时实算——四批均已入 `origin/main`（区间 `553a7ad8b`..`6cb9feafd`），CI 全绿，细节见各批 CHANGELOG 段；此前「未 push / 在途」表述已由本批按 git 实况订正。
-> **当前在途 = 无**（W1547 部署形态修订批已收官：用户裁定「A：HTTP 优先 + 离线快照」⇒ 规格据裁定改写并补齐 §6 验收与 §7 风险两节 + 治理口径同步（AGENTS 铁律 5 改题、README 表述订正）；下一批：契约层实施（W1546 计划 Task 1-5））
+> **当前在途 = W1548**（2026-12-26 开工：契约层施工（按 W1546 实施计划 Task 1-5）——统一契约四型 schema + 45 份数据集记录级定型 + 契约化工具 + 契约门禁第 86 槽 + S5 契约漂移项；当前步骤：施工完成·门禁全绿·pytest 2309 passed·契约门禁 8 项 OK·S1–S5 PASS；下一步：提交本批（hash 待下批反填）→ 下一批设计层（双品牌令牌 + charts.css））
 > **更早批次（W1396–W1443）已全部收官并推送**——逐批叙事见 [CHANGELOG.md](CHANGELOG.md)（按 W 号检索），此处不再留副本（W973 契约：HANDOVER 五区只进不出 ⇒ 已完成条目清除 + 指针化）。
 
 > **待办单一入口（2026-11-27 用户令）**：未完成项、进行中项与其可复算判据集中在 [TODOS.md](TODOS.md)（只列未完成·完成即删）；本区只记已完成批次的结论。
 
+- **W1548 契约层施工**：统一契约四型 schema + 45 份数据集记录级定型 + 契约化工具 + 契约门禁第 86 槽 + S5 漂移项
 - **W1547 部署形态修订批：HTTP 优先 + 离线快照**：
   - 规格 §3.3 交付形态改写 + 部署落点映射（发布镜像 + 相对 endpoint）+ §6/§7 补齐 + §5.1/§5.3/§8/§9 同步
   - AGENTS 铁律 5 改题（零外域依赖）· README file:// 表述订正
@@ -52,10 +53,7 @@
 - **W1542 B 级瘦身批 1：docs/11-方案报告 整体删除 + 链接与门禁适配**：
   - docs/11-方案报告 389 文件 8.59 MiB 整体 git rm；7 处断链与 docs/10 README 链接改文字；docs/INDEX.md 重生成
   - check_index_health / check_plan_template 的 docs/11 面退役适配；test_plan_template_read_disk 样本移出后 skip；台账 W1500/W1515 清理 docs/11 路径；stats 与搜索索引刷新
-- **W1541 A 级瘦身收尾：scripts/output 剩余无引用历史快照 + NotoSansSC woff2 移出**：
-  - 代码面引用重算保留集，scripts/output 剩余 44 件无引用历史快照（21.83 MiB）与 NotoSansSC woff2 2 件（2.20 MiB）及观测基线快照移出，共 47 件 24.03 MiB
-  - 保留 NotoSerifSC-VF.woff2（promo 传单 @font-face 依赖）；文档规范与 font-subset-guide 注记同步；A 级三批累计 1378 件 105.58 MiB
-> 历史概要（W1541 及更早）的详细记录见 [CHANGELOG.md](CHANGELOG.md)（W534 裁剪：里程碑概要按维护契约只留最近 5 版，删前逐批断言 CHANGELOG 有段·信息零丢失·W713 归位=指针须指窗口最老可见块。W1137 恢复：指针行于 W1130-W1136 间被滚动链吞失·本批按 W1130 原形态恢复。W1341 滚动：W1335 块淘汰；W1342 滚动：W1336 块淘汰；W1343 滚动：W1337 块淘汰；W1344 滚动：W1338 块淘汰；W1345 滚动：W1339 块淘汰；W1346 滚动：W1340 块淘汰；W1533 滚动：W1527 块淘汰——第 74 槽 C7 概要块保持 6；指针按 W713 始终归位至窗口最老块）
+> 历史概要（W1542 及更早）的详细记录见 [CHANGELOG.md](CHANGELOG.md)（W534 裁剪：里程碑概要按维护契约只留最近 5 版，删前逐批断言 CHANGELOG 有段·信息零丢失·W713 归位=指针须指窗口最老可见块。W1137 恢复：指针行于 W1130-W1136 间被滚动链吞失·本批按 W1130 原形态恢复。W1341 滚动：W1335 块淘汰；W1342 滚动：W1336 块淘汰；W1343 滚动：W1337 块淘汰；W1344 滚动：W1338 块淘汰；W1345 滚动：W1339 块淘汰；W1346 滚动：W1340 块淘汰；W1533 滚动：W1527 块淘汰——第 74 槽 C7 概要块保持 6；指针按 W713 始终归位至窗口最老块）
 
 > 更早批次条目已清（W973 契约：只进不出复发 ⇒ 逐批叙事见 CHANGELOG.md 按 W 号检索）。
 
@@ -96,7 +94,7 @@
 - **反馈回路的位置与延迟决定 CI 轮数——验证搬回本地、纪律物理化；收官第 7 步与推送同批；仓内 hook 需每克隆一次性启用**（W1288·E-310/E-311/E-312·跨项目通用）：① **CI 轮数被放大通常不是纪律松**，而是唯一反馈通道是「推 ⇒ 等 20-30 分钟 ⇒ 看结果」，回路延迟**反向塑造**「一改一推」（「推前必跑本地验收」在延迟面前必然失效）⇒ 问题在流程形状不在自制力 ⇒ 修法主体是**把验证搬回本地且与 CI 等价**+ 用仓内 pre-push hook 让闸门**物理化**；② **收官链第 7 步（台账状态/hash 回填）必须与推送同批完成**——「回填类永不单独开 PR」不是「不回填」（实测累积 4 批登记滞后 ⇒ 开工告警成噪音 ⇒ 真滞后也看不见）；③ **仓内版本化的 hook ≠ 已生效**——`core.hooksPath` 不随 clone 走 ⇒ 每个克隆须一次性 `git config core.hooksPath .githooks`，否则是**静默失效的假机制**（比没有机制更危险：制造「已有防护」的错觉）
 
 > **经验总入口（W755 指针化·W973 真指针化收口）**：现役坑位与门禁读
-> [pitfalls.md](pitfalls.md)（444<!--stats:pitfalls_total--> 条·六主题·正本在 docs/agent/pitfalls-topics/）与 [docs/agent/gates.md](docs/agent/gates.md)（85<!--stats:gate_count--> 槽）；
+> [pitfalls.md](pitfalls.md)（444<!--stats:pitfalls_total--> 条·六主题·正本在 docs/agent/pitfalls-topics/）与 [docs/agent/gates.md](docs/agent/gates.md)（86<!--stats:gate_count--> 槽）；
 > 诊断 SOP 读 [docs/10-方法论沉淀/](docs/10-方法论沉淀/README.md)；
 > 本区历史叙事全文已迁 archive/docs/HANDOVER-ARCHIVE.md（W973·grep 查）。
 ## 四、待办事项（短期）
