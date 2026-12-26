@@ -1,6 +1,6 @@
 # AGENTS.md — 《详解西游记》极简根指令（2026-12-26 合并后收尾）
 
-项目：一份结构化内容源（modernization/content）+ 旧站 site/（GitHub Pages 直部署）+ 带原文引用的 AI 导读 + 薄 MCP。规模双口径：docs/01–06 顶层排除 README 为 632<!--stats:a1_a6_docs--> 篇（stats 口径）；递归含子目录与 README 为 638 篇。现役状态以 `python scripts/agent_start.py` 实读为准，不信字面量。 <!--doc-sync:exempt-->
+项目：一份结构化内容源（modernization/content）+ 旧站 site/（GitHub Pages 直部署）+ 带原文引用的 AI 导读 + 薄 MCP。规模双口径：docs/01–06 顶层排除 README 为 632<!--stats:a1_a6_docs--> 篇（stats 口径）；递归含子目录与 README 为 638<!--doc-sync:exempt--> 篇。现役状态以 `python scripts/agent_start.py` 实读为准，不信字面量。
 旧版全文与判据正本归档于 docs/agent/archive-criteria/（消融 27 次证据：极简与完整文本无可测差异；防线靠机器检查，不靠散文必载）。
 
 1. **验收实证**：声明≠落地。声称完成前跑检查给真实输出；任何写操作或提交前先跑 `python scripts/verify_delivery.py`（退出码非 0 即阻断），红时查 docs/agent/archive-criteria/gates.md 对应槽；modernization 改动另跑不变量检查（modernization/stats/invariants.json），红了修根因不加豁免，豁免/白名单/基线新增须作者批准。
