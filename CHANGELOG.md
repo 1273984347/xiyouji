@@ -1,3 +1,13 @@
+### W1549（2026-12-27）：Taste-Skill 重设计后续待办登记（T12/T13/T14）
+
+> **来源**：用户 2026-12-27 令「先不做·写进 TODOS 文件里面的待办」——契约层（W1548）与部署形态裁定（W1547）已由并行会话落地后，把重设计剩余工作登记入 TODOS 后续队列。
+> - **待办登记三项**：T12 设计层双品牌令牌（`tokens.css` 双分支 + `charts.css` 图表语法层 + 弃用清单清理·迁移期豁免须显式登记）｜T13 页面层图表级 page spec + 10 archetype + `build_pages.py` 生成器 + S1-S4 四样板（含「每样板页我本人看过双尺寸渲染图」验收）｜T14 发布镜像与快照门禁（`site/content/dataset/` 镜像哈希一致 + 相对 endpoint + `check_content_publish.py` + `check_snapshot_parity.py`）。
+> - **待办判据**：三项各带可执行可复算的判据行（对照规格 §4.1 / §4.2-4.5 / §3.1+§3.3 逐条展开）·符合 TODOS 维护契约「新增项必须带判据·无判据不进表」。
+> - **上游状态同步**：契约层施工由并行会话以 W1548 落地（记录级定型·偏离 W1546 计划 §2.3 的单型判定·改记录级·45/45 覆盖 227 条记录路径）·契约门禁第 86 槽 13 项判据 OK；部署形态由 W1547 按用户裁定改走「HTTP 优先 + 离线快照」（取代原 `file://` 直开为准绳）。本批不重复施工，仅登记后续队列。
+> - **L-30 缺口登记（不碰他人判据·按用户裁定「登记为遗留缺口·本批先提交」）**：收官链 mutation 步 fail-closed——**MUT-009 变异规格失效**，根因是 **W1548（`487f0278d`）插入 gates.md 第 86 槽时把第 85 条行尾整段截断并拼接进第 86 条**（第 85 条只剩标题·正文与 `#slot-85` 指针丢失）⇒ MUT-009 变异目标不再使第 41 槽编号对拍失配 ⇒ `turned_red: false`（期望 FAIL 实得 exit 0）。**归因 W1548·非 W1549 漂移**（git 历史实证）；其余 33 项变异规格全通过。已登记 `docs/00-导读/遗留总账.md` **L-30**（未清偿 0→1）+ `TODOS.md` **T15 清偿 L-30**（修法=恢复第 85/86 条边界·不改判据逻辑）。**MUT-009 不记为已通过**。
+> - **状态**：已落地（认领登记 W1549·待提交）。
+> - **文件**：AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、TODOS.md、docs/00-导读/W批次编号对账表.md、docs/00-导读/遗留总账.md、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1549_cascade_files.txt、scripts/output/_w1549_spec.json、scripts/output/chart-legend-render-audit.json、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml
+
 ### W1548（2026-12-26）：契约层施工：统一数据契约四型 + 契约化工具 + 契约门禁（第 86 槽）+ S5 漂移项
 
 > **来源**：用户 2026-12-26 令「按已定稿规格和实施计划开始施工·第一步完成统一数据契约层并运行全量门禁验证」。上游：W1545 规格（契约先行/双品牌/模板化迁移）+ W1546 实施计划（薄计划·Task 1-5）。
@@ -766,7 +776,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1548），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1549），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
