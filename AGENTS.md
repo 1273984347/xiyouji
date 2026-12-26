@@ -20,7 +20,7 @@
 |---|---|
 | docs/agent/archive-criteria/gates.md | 门禁红时查对应槽（索引壳 docs/agent/gates.md） |
 | pitfalls.md | 门禁红/同类二犯/批量改动前：440<!--stats:pitfalls_total--> 条坑位判据，六主题正本在 docs/agent/archive-criteria/pitfalls-topics/：CSS / 视觉渲染（91<!--stats:pitfalls_css-->）·JS / CSP / 运行时（14<!--stats:pitfalls_js-->）·git / 提交 / 并发（44<!--stats:pitfalls_git-->）·级联 / CHANGELOG（31<!--stats:pitfalls_cascade-->）·数据 / 内容可信度（28<!--stats:pitfalls_data-->）·流程 / 协作 / 取证（232<!--stats:pitfalls_flow-->） |
-| docs/agent/MAINTAINING.md | 改 AGENTS/pitfalls/gates 等治理文件前 |
+| docs/agent/MAINTAINING.md | 改 AGENTS/pitfalls/gates 等治理文件前必读维护契约全文 |
 | HANDOVER.md / TODOS.md | 接手查阻塞与在途 / 后续任务登记 |
 | STRUCTURE.md / README.md | 目录架构 / 项目全貌 |
 | docs/00-导读/文档规范.md | 元信息块 v2、引文 §4.8、禁改清单 |

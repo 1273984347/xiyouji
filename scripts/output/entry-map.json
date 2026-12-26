@@ -7,9 +7,9 @@
   "hook": 2,
   "make": 11,
   "script": 61,
-  "test": 46,
+  "test": 47,
   "doc": 5,
-  "none": 27
+  "none": 26
  },
  "rows": [
   {
@@ -4930,13 +4930,15 @@
   },
   {
    "script": "scripts/w286_merge_yuanwen_shendu.py",
-   "cat": "none",
+   "cat": "test",
    "gate_slots": 0,
    "ci": [],
    "hook": [],
    "by_script": [],
    "make": [],
-   "tests": [],
+   "tests": [
+    "tests/unit/test_w286_tombstone.py"
+   ],
    "weak_refs": [],
    "docs": []
   },

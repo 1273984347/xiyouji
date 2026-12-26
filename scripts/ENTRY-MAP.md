@@ -16,9 +16,9 @@
 | 钩子 | 2 | 由 git 钩子调用、且未挂门禁 |
 | Makefile 目标 | 11 | 无门禁/CI/钩子入口，由 Makefile 目标触发（人工 `make <目标>`） |
 | 脚本互调 | 61 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
-| 单测覆盖 | 46 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
+| 单测覆盖 | 47 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
 | 文档指令 | 5 | 只在文档里出现，靠文档中的命令人工触发 |
-| 无入口 | 27 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
+| 无入口 | 26 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
 
 ### 口径与局限（读表前必看）
 
@@ -230,7 +230,7 @@
 | `scripts/w1167_nav_inject.py` | `agent_start.py`、`check_nav_parity.py`（另 2 处） |
 | `scripts/w1327_related_links.py` | `check_batch_naming.py` |
 
-## 单测覆盖（46）
+## 单测覆盖（47）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -280,6 +280,7 @@
 | `scripts/w1331_chart_portrait_fix.py` | `tests/unit/test_w1331_chart_portrait.py` |
 | `scripts/w1331_chart_portrait_probe.py` | `tests/unit/test_w1331_chart_portrait.py` |
 | `scripts/w1333_a1_crossref.py` | `tests/unit/test_w1333_a1_crossref.py` |
+| `scripts/w286_merge_yuanwen_shendu.py` | `tests/unit/test_w286_tombstone.py` |
 
 ## 文档指令（5）
 
@@ -291,13 +292,13 @@
 | `scripts/inject_visit_log.py` | `docs/00-导读/W批次编号对账表.md` |
 | `scripts/spot_check_nlp.py` | `docs/agent-guardrails/merge-patch.md`、`docs/superpowers/plans/2026-09-30-maintenance-backlog-registry.md` |
 
-## 无入口（27）
+## 无入口（26）
 
 > 五类入口均未命中。多数是一次性/取证脚本，也可能是漏登记的入口——**不要按本表直接删**，先用 `git log -1 -- <路径>` 看它最近被谁改。
 
-**完全无引用（4）**——各入口面与 `scripts/`、`tests/` 内均无痕迹：
+**完全无引用（3）**——各入口面与 `scripts/`、`tests/` 内均无痕迹：
 
-`scripts/_check_pipeline_consistency.py`、`scripts/patch_ratio.py`、`scripts/render_classify_probe.js`、`scripts/w286_merge_yuanwen_shendu.py`
+`scripts/_check_pipeline_consistency.py`、`scripts/patch_ratio.py`、`scripts/render_classify_probe.js`
 
 **仅被提及、无调用语义（23）**——只在其他脚本的注释/说明里出现，按 STRONG_CTX 判据不算调用：
 
