@@ -151,7 +151,7 @@ def test_baseline_rerun_discipline_documented():
 
     教训只存 AI 记忆不算落地（16-⑥ 载体铁则）：必须在坑表或方法论文档里能 grep 到。
     """
-    for rel in ("docs/10-方法论沉淀/批次交付流水线.md", "docs/agent/pitfalls-topics/flow-collab.md"):
+    for rel in ("docs/10-方法论沉淀/批次交付流水线.md", "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"):
         p = ROOT / rel
         if not p.is_file():
             continue

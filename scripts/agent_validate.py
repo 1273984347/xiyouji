@@ -67,7 +67,7 @@ CHECKS = {
         "script": "check_csp_drift.py",
         "args": ("--gate",),
         "timeout": 300,
-        "anchor": "docs/agent/gates.md（第 56 槽）",
+        "anchor": "docs/agent/archive-criteria/gates.md（第 56 槽）",
         "title": "CSP 增量漂移（本批改动页 ∩ 漂移页）",
         "output": "text",
         "marker": "---- 第 56 门禁 CSP 增量漂移：",
@@ -77,7 +77,7 @@ CHECKS = {
         "script": "check_doc_sync.py",
         "args": ("--check", "--json"),
         "timeout": 180,
-        "anchor": "docs/agent/gates.md（第 31 槽）",
+        "anchor": "docs/agent/archive-criteria/gates.md（第 31 槽）",
         "title": "文档口径体检",
         "json_keys": ("issues", "notes"),
     },
@@ -86,7 +86,7 @@ CHECKS = {
         "script": "a11y_audit.py",
         "args": ("--dir", "site", "--format", "json", "--quiet"),
         "timeout": 300,
-        "anchor": "docs/agent/gates.md（第 14 槽）",
+        "anchor": "docs/agent/archive-criteria/gates.md（第 14 槽）",
         "title": "a11y 对比度与全规则 P1 锁",
         # 与 verify_delivery._gate_a11y 同实参；脚本自身 rc 只覆盖 P0，
         # 门禁语义（P0+P1 与全规则 P1 锁）由 a11y_adapter 复算，不改判据本体。
@@ -111,7 +111,7 @@ FIX_HINTS = {
     "CSP": "跑 python scripts/generate_csp.py 重算内联脚本哈希（铁律 3：改内联脚本后必跑）",
 }
 FALLBACK_HINT = (
-    "该判据无专用处置提示——读 docs/agent/gates.md（第 31 槽）对应支；"
+    "该判据无专用处置提示——读 docs/agent/archive-criteria/gates.md（第 31 槽）对应支；"
     "不要用豁免/白名单把红灯压绿（铁律 15）"
 )
 
@@ -120,7 +120,7 @@ A11Y_FIX_HINTS = {
     "E2-2": "对比度不足：WCAG 2.2 AA 正文 ≥4.5:1 / 大文本 ≥3:1；修前景色或底色，不降阈值",
 }
 A11Y_FALLBACK_HINT = (
-    "该 a11y 规则无专用处置提示——读 docs/agent/gates.md（第 14 槽）与 DESIGN.md；"
+    "该 a11y 规则无专用处置提示——读 docs/agent/archive-criteria/gates.md（第 14 槽）与 DESIGN.md；"
     "P0/P1 必须修，不许用基线或豁免压绿（铁律 15）"
 )
 
@@ -145,9 +145,9 @@ RE_COLON_LINE = re.compile(r"\.(?:md|html|json|css|js|ya?ml|cff|txt|ini|toml)[:�
 # W1480 审查轮（P2-2）：终止锚改显式双形态（防「有/未」入路径名的截断隐患·当前全树零实例）。
 RE_FILELIST = re.compile(r"文件清单 (\S+?)(?: 有工作树| 未入提交树|（|$)")
 # W1480 D2：判据消息给「裸文件名」但根下并无此件——具名映射到真身路径
-# （C3 消息只写「gates.md」，实际是 docs/agent/gates.md，观察期实测定向到不存在的根文件）。
+# （C3 消息只写「gates.md」，实际是 docs/agent/archive-criteria/gates.md，观察期实测定向到不存在的根文件）。
 KNOWN_BARE_NAMES = {
-    "gates.md": os.path.join("docs", "agent", "gates.md"),
+    "gates.md": os.path.join("docs", "agent", "archive-criteria", "gates.md"),
 }
 # W1480 D3：code → canonical file（判据消息不带任何路径时按 code 给诚实定位——
 # 只给文件不给行号 ⇒ precision 仍是 partial，不猜行号）。观察期 10 条 none 记录里
@@ -191,7 +191,7 @@ def locate(code: str, message: str) -> tuple:
 
     Windows 反斜杠路径先归一为 /，否则 (?<![/\\w]) 前置断言会把嵌套路径误判为根文件。
     W1480 D1：RE_LINE 不中时补试冒号行号（「README.md:301」形态）；D2：裸文件名经
-    KNOWN_BARE_NAMES 映射到真身路径（C3 的「gates.md」→ docs/agent/gates.md）。
+    KNOWN_BARE_NAMES 映射到真身路径（C3 的「gates.md」→ docs/agent/archive-criteria/gates.md）。
     """
     msg = (message or "").replace("\\", "/")
     mf = RE_FILE.search(msg)
@@ -540,8 +540,8 @@ def _self_test() -> int:
     case("T10 处置命令路径不误归因", lambda: locate(
         "C5d", "C5d: stats.json 漂移——重跑 python scripts/stats.py --w W1396")[0] is None)
     case("T11 反斜杠嵌套路径归一", lambda: locate(
-        "C8", r"C8: docs\agent\gates.md 同段重复（L42 与 L48）")[:2]
-        == ("docs/agent/gates.md", 48))
+        "C8", r"C8: docs\agent\archive-criteria\gates.md 同段重复（L42 与 L48）")[:2]
+        == ("docs/agent/archive-criteria/gates.md", 48))
     case("T12 仅行号也算 partial", lambda: locate("C3", "C3: 第 L12 行漂移")[2] == "partial")
     case("T13 无 issues/notes 的 JSON 不采信", lambda: _raises(
         lambda: last_json_line('{"comment": "not a gate result"}')))
@@ -557,14 +557,14 @@ def _self_test() -> int:
         "C5", "C5: 对比度 2.85:1 低于阈值（无文件路径形态）")[1] is None)
     case("T17 C3 裸名具名映射（D2）", lambda: locate(
         "C3", "C3: gates.md 门禁清单止于 83，verify 实况最高槽位 84（声明落后于代码实况）")
-        == ("docs/agent/gates.md", None, "partial"))
+        == ("docs/agent/archive-criteria/gates.md", None, "partial"))
     case("T18 C1 canonical 定位（D3）", lambda: to_record(
         "doc-sync", CHECKS["doc-sync"],
         "C1: README 抬头（2026-11-27）W1337 ≠ CHANGELOG 顶段（2026-12-15）W1479")["file"]
         == "README.md")
     case("T19 C5e 主题映射走判据单一事实源（D3）", lambda: canonical_file(
         "C5e", "C5e: 坑表主题「CSS / 视觉渲染」声明 90 条 ≠ 实测 91 条（改完坑表须实算分项）")
-        == "docs/agent/pitfalls-topics/css-visual.md")
+        == "docs/agent/archive-criteria/pitfalls-topics/css-visual.md")
     case("T20 C5c 提示对症且 C5d 仍走族提示（D4）", lambda: "实体化" in fix_hint("C5c")
         and fix_hint("C5d") == FIX_HINTS["C5"])
     case("T21 全等记录去重（D5·观察期 CHANGELOG.md×2 实锤）", lambda: len(dedupe_records([

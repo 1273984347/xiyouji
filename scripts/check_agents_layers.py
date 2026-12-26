@@ -15,7 +15,7 @@ import sys
 
 from utils.gate_common import ROOT, SCRIPTS_DIR, SelfTestTally, cli_main, read_text_strict
 
-L2_FILES = ["docs/agent/gates.md", "pitfalls.md", "docs/agent/agent-web.md"]  # pitfalls W1157 正本迁根
+L2_FILES = ["docs/agent/archive-criteria/gates.md", "pitfalls.md", "docs/agent/agent-web.md"]  # pitfalls W1157 正本迁根
 RE_AGENT_ITEM = re.compile(r"^(\d+)\. \*\*", re.M)
 RE_GATE_ITEM = re.compile(r"^(\d+)\. \*\*", re.M)
 RE_VERIFY_SLOT = re.compile(r"第\s*(\d+)\s*(?:槽|门禁)")
@@ -42,14 +42,14 @@ def evaluate(inp):
             issues.append("C1: %s 缺「何时读/何时触发」引导" % p)
     # C2 两方编号对账（W1279：AGENTS 地图化后不再复制槽位摘要——对账锚移 gates.md）
     #   ＋ AGENTS 路由表必须含 gates.md 触发行（地图缺主路由即红）
-    gates_items = RE_GATE_ITEM.findall(inp["files"].get("docs/agent/gates.md", ""))
+    gates_items = RE_GATE_ITEM.findall(inp["files"].get("docs/agent/archive-criteria/gates.md", ""))
     gates_max = max([int(x) for x in gates_items] or [0]) or None
     verify_max = max([int(x) for x in RE_VERIFY_SLOT.findall(inp["verify_src"])] or [0]) or None
     if not (gates_max and verify_max):
         issues.append("C2: 解析失败（gates=%s / verify=%s · fail-closed）" % (gates_max, verify_max))
     elif gates_max != verify_max:
         issues.append("C2: gates.md=%s ≠ verify=%s（全量定义与实况必须一致）" % (gates_max, verify_max))
-    if "docs/agent/gates.md" not in inp["agents"] or "任何写操作" not in inp["agents"]:
+    if "docs/agent/archive-criteria/gates.md" not in inp["agents"] or "任何写操作" not in inp["agents"]:
         issues.append("C2: AGENTS 路由表缺 gates.md 触发行（地图主路由缺失）")
     # C3 行数
     n = inp["agents_lines"]
@@ -98,11 +98,11 @@ def run_self_test():
         cases.append((name, mutate, expect))
 
     case("T1 干净态零误报", lambda d: None, None)
-    case("T2 gates.md 缺失必红", lambda d: d["files"].pop("docs/agent/gates.md"), "C1")
+    case("T2 gates.md 缺失必红", lambda d: d["files"].pop("docs/agent/archive-criteria/gates.md"), "C1")
     # W1279：对账锚移 gates.md——verify 侧槽位数变异即失配（旧 AGENTS §4.2 侧变异随摘要退役删除）
     case("T3 gates/verify 编号失配必红", lambda d: d.update(verify_src=d["verify_src"].replace("第 83 槽", "第 82 槽", 1)), "C2")
     case("T4 AGENTS 超行必红", lambda d: d.update(agents_lines=201), "C3")
-    case("T5 路由缺 gates 行必红", lambda d: d.update(agents=d["agents"].replace("docs/agent/gates.md | **任何写操作前**", "docs/agent/gates-x.md | **任何写操作前**", 1)), "C2")
+    case("T5 路由缺 gates 行必红", lambda d: d.update(agents=d["agents"].replace("docs/agent/archive-criteria/gates.md | **任何写操作前**", "docs/agent/gates-x.md | **任何写操作前**", 1)), "C2")
     case("T6 指针悬空必红", lambda d: d.update(agents=d["agents"].replace("(docs/agent/agent-web.md)", "(docs/agent/nope.md)", 1)), "C4")
 
     tally = SelfTestTally("agents-layers")

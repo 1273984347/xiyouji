@@ -41,11 +41,11 @@ def test_short_name_is_rejected():
     """负样本 A：同目录短名（W1462 形态）必须判红。"""
     spec = _load()
     body = spec["changelog_body"]
-    anchor = "docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md"
+    anchor = "docs/agent/archive-criteria/pitfalls-topics/css-visual.md、docs/agent/archive-criteria/pitfalls-topics/data-trust.md"
     if anchor not in body:
         return  # 夹具已变，跳过（不制造假绿）
     spec["changelog_body"] = body.replace(
-        anchor, "docs/agent/pitfalls-topics/css-visual.md、data-trust.md", 1)
+        anchor, "docs/agent/archive-criteria/pitfalls-topics/css-visual.md、data-trust.md", 1)
     assert _token_issues(spec), "短名未被拒绝（W1462 病根复发）"
 
 
@@ -53,11 +53,11 @@ def test_brace_expansion_is_rejected():
     """负样本 B：花括号简写（W1464 形态）必须判红。"""
     spec = _load()
     body = spec["changelog_body"]
-    anchor = "docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md"
+    anchor = "docs/agent/archive-criteria/pitfalls-topics/css-visual.md、docs/agent/archive-criteria/pitfalls-topics/data-trust.md"
     if anchor not in body:
         return
     spec["changelog_body"] = body.replace(
-        anchor, "docs/agent/pitfalls-topics/{css-visual,data-trust}.md", 1)
+        anchor, "docs/agent/archive-criteria/pitfalls-topics/{css-visual,data-trust}.md", 1)
     assert _token_issues(spec), "花括号简写未被拒绝（W1464 病根复发）"
 
 

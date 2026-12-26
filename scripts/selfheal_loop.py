@@ -67,11 +67,11 @@ FORBIDDEN_PREFIXES = (
 )
 # W1494 最小权限：docs/agent 内治理本体（协议/门禁/坑表/模板/索引/运行产物）永不自动改。
 AGENT_FORBIDDEN_FILES = (
-    "docs/agent/AGENTS.md", "docs/agent/gates.md",
+    "docs/agent/AGENTS.md", "docs/agent/archive-criteria/gates.md",
     "docs/agent/MAINTAINING.md", "docs/agent/agent-relay-protocol.md",
     "docs/agent/INDEX.md", "docs/agent/README.md",
 )
-AGENT_FORBIDDEN_PREFIXES = ("docs/agent/relay-runs/", "docs/agent/pitfalls-topics/")
+AGENT_FORBIDDEN_PREFIXES = ("docs/agent/relay-runs/", "docs/agent/archive-criteria/pitfalls-topics/")
 FENCE_RE = re.compile(r"```.*?```", re.S)
 INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
@@ -774,8 +774,8 @@ def self_test() -> int:
              and scope_allowed(td, "docs/agent") and not scope_allowed(td, "docs/03-主题")),
             ("T3 禁止面判定", path_forbidden("docs/03-主题/x.md") and path_forbidden("site/index.html")
              and not path_forbidden("docs/11-方案报告/a/r.md")),
-            ("T4 治理本体黑名单", path_forbidden("docs/agent/gates.md")
-             and path_forbidden("docs/agent/pitfalls-topics/css.md")
+            ("T4 治理本体黑名单", path_forbidden("docs/agent/archive-criteria/gates.md")
+             and path_forbidden("docs/agent/archive-criteria/pitfalls-topics/css.md")
              and path_forbidden("docs/agent/relay-runs/x/y.json")
              and not path_forbidden("docs/agent/notes.md")),
         ]

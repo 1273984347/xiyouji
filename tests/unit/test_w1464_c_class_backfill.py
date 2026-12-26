@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-TOPICS = ROOT / "docs" / "agent" / "pitfalls-topics"
+TOPICS = ROOT / "docs" / "agent" / "archive-criteria" / "pitfalls-topics"
 
 # 27 条：(文件, 关键词, 必须出现在形态字段里的锚点特征)
 BACKFILLED = [
