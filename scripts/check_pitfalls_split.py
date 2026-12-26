@@ -3,7 +3,7 @@
 
 病根：W1290 把坑表正本「单文件 419 条」拆成三层——
       ① 根索引壳 `pitfalls.md`（阅读契约 + 六主题正本表 + E-NN→主题反查表，**壳内零条目**）
-      ② 六主题判据层正本 `docs/agent/pitfalls-topics/*.md`（每主题一份，含契约段 + 段头条数）
+      ② 六主题判据层正本 `docs/agent/archive-criteria/pitfalls-topics/*.md`（每主题一份，含契约段 + 段头条数）
       ③ 叙事层归档 `archive/docs/pitfalls-detail-ARCHIVE.md`（`#### E-NN` 段 · 逐字全文）
     拆完后「一致性」从「一份大表内部自洽」变成「跨 8 个文件自洽」⇒ **任一面失配都不会
     自然报错**（每个文件单独看都合法、每处数字单看都对）⇒ 「零信息丢失 / 零重号 /
@@ -56,7 +56,7 @@ from utils.gate_common import MAX_DOC_BYTES  # noqa: E402  全局字节窗（W13
 # ---- 模块级常量表 --------------------------------------------------------
 SHELL_REL = "pitfalls.md"
 ARCHIVE_REL = os.path.join("archive", "docs", "pitfalls-detail-ARCHIVE.md")
-TOPICS_DIR_REL = os.path.join("docs", "agent", "pitfalls-topics")
+TOPICS_DIR_REL = os.path.join("docs", "agent", "archive-criteria", "pitfalls-topics")
 
 # 主题名 → 正本文件名（文件名同时由索引壳「六主题正本」表的路径列反查对拍·见 C3）
 THEME_FILES = {

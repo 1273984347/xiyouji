@@ -73,7 +73,7 @@ def _verify_sections():
 
 
 def _gates_slot_count():
-    t = _read(os.path.join("docs", "agent", "gates.md"))
+    t = _read(os.path.join("docs", "agent", "archive-criteria", "gates.md"))
     return len(re.findall(r"(?m)^\d+\. \*\*", t))
 
 
@@ -93,7 +93,7 @@ def _pitfalls_count():
     """坑表条目实数（N4 对拍取数面）。
 
     W1160（P1-1）：W1157 正本迁根时本函数仍读 docs/agent/pitfalls.md 跳转壳（0 条目）⇒ 对拍失效。
-    W1290：正本按六主题拆分为 docs/agent/pitfalls-topics/*.md，根 pitfalls.md 降级为**索引壳**
+    W1290：正本按六主题拆分为 docs/agent/archive-criteria/pitfalls-topics/*.md，根 pitfalls.md 降级为**索引壳**
     （不含 `- **` 条目行）⇒ 读它会得 0 ⇒ 改为**聚合六主题正本**的 `- **` 行数，
     与 check_doc_sync / check_pitfall_id_unique 同口径（单一事实源：六主题正本）。
     """
@@ -102,7 +102,7 @@ def _pitfalls_count():
         "css-visual.md", "js-csp-runtime.md", "git-concurrency.md",
         "cascade-changelog.md", "data-trust.md", "flow-collab.md",
     ):
-        t = _read(os.path.join("docs", "agent", "pitfalls-topics", rel))
+        t = _read(os.path.join("docs", "agent", "archive-criteria", "pitfalls-topics", rel))
         n += len([ln for ln in t.split("\n") if ln.startswith("- **")])
     return n
 
@@ -144,7 +144,7 @@ def check():
     #   新口径：**gates.md 标题自声明槽数 == gates.md 编号条目实数** ⇒ 加槽忘改标题即红；
     #   AGENTS 侧「路由表含 gates.md 触发行」由第 41 槽 C2 守护，本器不重复。
     slots = _gates_slot_count()
-    declared_slots = _gates_declared_slots(_read(os.path.join("docs", "agent", "gates.md")))
+    declared_slots = _gates_declared_slots(_read(os.path.join("docs", "agent", "archive-criteria", "gates.md")))
     if declared_slots is None:
         fails.append("N3: gates.md 标题「（N 槽」槽数声明形态缺失（期望现役 %d 槽措辞）" % slots)
     elif declared_slots != slots:

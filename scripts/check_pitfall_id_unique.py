@@ -28,24 +28,24 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # W1290：正本按六主题拆分为多文件（用户批准的结构性方案）⇒ 唯一性扫描与 diff 取数面一并六文件化。
 # 根 pitfalls.md 现为**索引壳**（不含 `- **` 条目行）⇒ 扫它会得 0 条（静默失效）。
 PITFALL_FILES = [
-    os.path.join(ROOT, "docs", "agent", "pitfalls-topics", "css-visual.md"),
-    os.path.join(ROOT, "docs", "agent", "pitfalls-topics", "js-csp-runtime.md"),
-    os.path.join(ROOT, "docs", "agent", "pitfalls-topics", "git-concurrency.md"),
-    os.path.join(ROOT, "docs", "agent", "pitfalls-topics", "cascade-changelog.md"),
-    os.path.join(ROOT, "docs", "agent", "pitfalls-topics", "data-trust.md"),
-    os.path.join(ROOT, "docs", "agent", "pitfalls-topics", "flow-collab.md"),
+    os.path.join(ROOT, "docs", "agent", "archive-criteria", "pitfalls-topics", "css-visual.md"),
+    os.path.join(ROOT, "docs", "agent", "archive-criteria", "pitfalls-topics", "js-csp-runtime.md"),
+    os.path.join(ROOT, "docs", "agent", "archive-criteria", "pitfalls-topics", "git-concurrency.md"),
+    os.path.join(ROOT, "docs", "agent", "archive-criteria", "pitfalls-topics", "cascade-changelog.md"),
+    os.path.join(ROOT, "docs", "agent", "archive-criteria", "pitfalls-topics", "data-trust.md"),
+    os.path.join(ROOT, "docs", "agent", "archive-criteria", "pitfalls-topics", "flow-collab.md"),
 ]
 PITFALLS = os.path.join(ROOT, "pitfalls.md")  # 兼容保留：索引壳（旧路径回退用）
 # W1157 迁根过渡：diff pathspec 必须同时含新旧两路径——只含新路径时 rename 无法配对，
 # 整表会以「+ 行」形态冒充新增条目 ⇒ 111 例自撞假红（本批实测）。加 -M 显式开 rename 检测。
 # W1290：diff 取数面六文件化（拆分后新条目在主题文件里 ⇒ 只扫旧路径会漏检新条目重号）
 PITFALLS_PATHS = [
-    "docs/agent/pitfalls-topics/css-visual.md",
-    "docs/agent/pitfalls-topics/js-csp-runtime.md",
-    "docs/agent/pitfalls-topics/git-concurrency.md",
-    "docs/agent/pitfalls-topics/cascade-changelog.md",
-    "docs/agent/pitfalls-topics/data-trust.md",
-    "docs/agent/pitfalls-topics/flow-collab.md",
+    "docs/agent/archive-criteria/pitfalls-topics/css-visual.md",
+    "docs/agent/archive-criteria/pitfalls-topics/js-csp-runtime.md",
+    "docs/agent/archive-criteria/pitfalls-topics/git-concurrency.md",
+    "docs/agent/archive-criteria/pitfalls-topics/cascade-changelog.md",
+    "docs/agent/archive-criteria/pitfalls-topics/data-trust.md",
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md",
     "pitfalls.md",  # 索引壳（只含索引与反查表·无条目行·纳入 pathspec 以便 rename 配对可见）
 ]
 
@@ -165,7 +165,7 @@ def _base_entry_counts(base):
     # W1290：基线取数面**多路径回退**——优先读基线 commit 里的六主题正本；拆分前的老基线
     # （pitfalls.md 是全量正本）由后两条兜底 ⇒ 首次拆分批与后续批的基线计数都准确。
     texts = []
-    for _rel in [os.path.join("docs", "agent", "pitfalls-topics", f) for f in (
+    for _rel in [os.path.join("docs", "agent", "archive-criteria", "pitfalls-topics", f) for f in (
         "css-visual.md", "js-csp-runtime.md", "git-concurrency.md",
         "cascade-changelog.md", "data-trust.md", "flow-collab.md")]:
         _t = _show(_rel)

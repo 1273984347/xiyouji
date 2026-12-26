@@ -19,7 +19,7 @@
   1. 元信息正则只取到第一个右括号，个别条目括号内还有嵌套说明会被截断，字段 `meta_raw` 保留原文供人工复核；
   2. 根因与修法以 "⇒" 为界切分，无 "⇒" 的条目 `discipline` 为空，计入 missing_fix；
   3. 不做语义归并，只做结构化——归并属人工或 P1 处方库的工作；
-  4. 源发现只认 root `pitfalls.md` + `docs/agent/pitfalls-topics/*.md`；新增主题目录须改 `discover_sources()`。
+  4. 源发现只认 root `pitfalls.md` + `docs/agent/archive-criteria/pitfalls-topics/*.md`；新增主题目录须改 `discover_sources()`。
 """
 import argparse
 import collections
@@ -96,18 +96,18 @@ def parse(path: str):
 def discover_sources(root: str = "."):
     """按当前仓库形态发现坑表正本。
 
-    W1157 起坑表正本迁 root pitfalls.md；W1307 前后又拆为 docs/agent/pitfalls-topics/ 六主题。
+    W1157 起坑表正本迁 root pitfalls.md；W1307 前后又拆为 docs/agent/archive-criteria/pitfalls-topics/ 六主题。
     因此不能写死单一来源：逐个候选解析，只保留真正含条目（>= 1 行 "- **"）的来源。
     """
     cands = [os.path.join(root, "pitfalls.md")]
-    cands += sorted(glob.glob(os.path.join(root, "docs", "agent", "pitfalls-topics", "*.md")))
+    cands += sorted(glob.glob(os.path.join(root, "docs", "agent", "archive-criteria", "pitfalls-topics", "*.md")))
     return [p for p in cands if os.path.isfile(p)]
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", nargs="+", default=None,
-                    help="一个或多个坑表源；缺省自动发现（root pitfalls.md + docs/agent/pitfalls-topics/*.md）")
+                    help="一个或多个坑表源；缺省自动发现（root pitfalls.md + docs/agent/archive-criteria/pitfalls-topics/*.md）")
     ap.add_argument("--out", required=True)
     ap.add_argument("--min-entries", type=int, default=300,
                     help="产量下限；低于此值判为源发现失效并退出码 2（0 = 关闭守卫）")

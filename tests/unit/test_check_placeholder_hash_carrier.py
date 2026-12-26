@@ -131,10 +131,10 @@ def test_declaration_surfaces_in_sync():
     """槽号声明面同步：gates.md 第 71 条 + H1 槽数散文 / 文档规范 76 段（W1279 地图化重锚：声明面移 gates.md）。"""
     import re
     agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
-    gates = (ROOT / "docs" / "agent" / "gates.md").read_text(encoding="utf-8")
+    gates = (ROOT / "docs" / "agent" / "archive-criteria" / "gates.md").read_text(encoding="utf-8")
     doc_spec = (ROOT / "docs" / "00-导读" / "文档规范.md").read_text(encoding="utf-8")
     # W1279：AGENTS 侧 = 路由行存在（地图形态不再复制槽位摘要）
-    assert "docs/agent/gates.md" in agents, "AGENTS 路由表缺 gates.md"
+    assert "docs/agent/archive-criteria/gates.md" in agents, "AGENTS 路由表缺 gates.md"
     assert "任何写操作" in agents, "AGENTS 路由表缺 gates.md 触发条件"
     assert re.search(r"(?m)^71\. \*\*", gates), "gates.md 缺第 71 条"
     # 槽总数由 gates.md 编号条目派生，且 H1 槽数散文须一致（marker 化后 sweep 自动跟随）

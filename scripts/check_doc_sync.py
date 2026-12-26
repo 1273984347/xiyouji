@@ -167,7 +167,7 @@ def c5b_extra_surfaces():
         os.path.join(ROOT, "site", "index.html"),
     ]  # W913：站点聚合数字失真面（B-W855-01·772 篇漂移实证）纳入标记对账
     paths.append(
-        os.path.join(ROOT, "docs", "agent", "gates.md")
+        os.path.join(ROOT, "docs", "agent", "archive-criteria", "gates.md")
     )  # W1050：gates.md 判据文本含 stats 标记（第 3 槽「当前 N=…」）——W1048 实证 615 旧值滞留（sweep 覆盖缺口·不修复则旧值漂移必重演）
     paths += sorted(
         p
@@ -481,7 +481,7 @@ C8_WINDOW = 3
 C8_FILES = (
     "AGENTS.md",
     "HANDOVER.md",
-    os.path.join("docs", "agent", "gates.md"),
+    os.path.join("docs", "agent", "archive-criteria", "gates.md"),
     "pitfalls.md",  # W1157 正本迁根（docs/agent/ 留跳转壳）
 )
 
@@ -767,16 +767,16 @@ PITFALL_THEME_KEYS = {
     "流程 / 协作 / 取证": "pitfalls_flow",
 }
 # W1290：坑表正本按六主题**拆分为多文件**（用户批准的结构性方案·写窗按主题独立）。
-# 正本文件在 docs/agent/pitfalls-topics/；仓库根 pitfalls.md 降级为**索引壳**（不含 `- **` 条目行）。
+# 正本文件在 docs/agent/archive-criteria/pitfalls-topics/；仓库根 pitfalls.md 降级为**索引壳**（不含 `- **` 条目行）。
 # 取数面收敛为**合并读取**：六文件各自带一段 `### <主题>（N 条）` 段头 ⇒ 合并后按 `^### ` 切分
 # 仍切得出六段 ⇒ **既有解析逻辑零改动**（只换文本来源·语义等价）。
 PITFALL_TOPIC_FILES = {
-    "CSS / 视觉渲染": os.path.join("docs", "agent", "pitfalls-topics", "css-visual.md"),
-    "JS / CSP / 运行时": os.path.join("docs", "agent", "pitfalls-topics", "js-csp-runtime.md"),
-    "git / 提交 / 并发": os.path.join("docs", "agent", "pitfalls-topics", "git-concurrency.md"),
-    "级联 / CHANGELOG": os.path.join("docs", "agent", "pitfalls-topics", "cascade-changelog.md"),
-    "数据 / 内容可信度": os.path.join("docs", "agent", "pitfalls-topics", "data-trust.md"),
-    "流程 / 协作 / 取证": os.path.join("docs", "agent", "pitfalls-topics", "flow-collab.md"),
+    "CSS / 视觉渲染": os.path.join("docs", "agent", "archive-criteria", "pitfalls-topics", "css-visual.md"),
+    "JS / CSP / 运行时": os.path.join("docs", "agent", "archive-criteria", "pitfalls-topics", "js-csp-runtime.md"),
+    "git / 提交 / 并发": os.path.join("docs", "agent", "archive-criteria", "pitfalls-topics", "git-concurrency.md"),
+    "级联 / CHANGELOG": os.path.join("docs", "agent", "archive-criteria", "pitfalls-topics", "cascade-changelog.md"),
+    "数据 / 内容可信度": os.path.join("docs", "agent", "archive-criteria", "pitfalls-topics", "data-trust.md"),
+    "流程 / 协作 / 取证": os.path.join("docs", "agent", "archive-criteria", "pitfalls-topics", "flow-collab.md"),
 }
 
 
@@ -1106,7 +1106,7 @@ def gather():
         "readme": rd(os.path.join(ROOT, "README.md")),
         "jiaojie": rd(os.path.join(ROOT, "HANDOVER.md")),
         "agents": rd(os.path.join(ROOT, "AGENTS.md")),
-        "gates_md": rd(os.path.join(ROOT, "docs", "agent", "gates.md")),  # W1279 C3 声明面重锚
+        "gates_md": rd(os.path.join(ROOT, "docs", "agent", "archive-criteria", "gates.md")),  # W1279 C3 声明面重锚
         # W1136：C5e 读数面改注入（判据与读取源解耦·自测可 hermetic）
         # W1290：坑表正本拆六主题 ⇒ 注入面改「六主题合并文本」（与旧单文件六段形态同构）
         "pitfalls": pitfall_topic_merged_text(),
