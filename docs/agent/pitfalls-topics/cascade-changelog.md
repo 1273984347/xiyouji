@@ -3,9 +3,9 @@
 > **📖 阅读契约**：查表型——级联 / CHANGELOG类踩坑排查时按本表查；每条含根因、判据与可执行纪律（纪律块留本层，叙事全文在归档层）。
 > **何时读**：跑级联（batch_cascade）或写 CHANGELOG 版段时（锚点失配、段倒序、版段格式）
 > **叙事全文**：`archive/docs/pitfalls-detail-ARCHIVE.md` 的 `#### E-NN` 段（只追加不修改）。
-> **同族**：总 440<!--stats:pitfalls_total--> 条 · CSS 91<!--stats:pitfalls_css--> / JS 14<!--stats:pitfalls_js--> / git 44<!--stats:pitfalls_git--> / 级联 31<!--stats:pitfalls_cascade--> / 数据 28<!--stats:pitfalls_data--> / 流程 232<!--stats:pitfalls_flow-->
+> **同族**：总 444<!--stats:pitfalls_total--> 条 · CSS 91<!--stats:pitfalls_css--> / JS 14<!--stats:pitfalls_js--> / git 44<!--stats:pitfalls_git--> / 级联 33<!--stats:pitfalls_cascade--> / 数据 29<!--stats:pitfalls_data--> / 流程 233<!--stats:pitfalls_flow-->
 
-### 级联 / CHANGELOG（31<!--stats:pitfalls_cascade--> 条）
+### 级联 / CHANGELOG（33<!--stats:pitfalls_cascade--> 条）
 
 - **spec 的 desc / head_sentence 字符集受限：含「；」「）」会让版本面推进器 fail-closed（一个字符停掉整条收官链）**（W1118 实证·E-150·跨项目通用）：版本面/级联工具用正则把批次描述写进文档标题行（如「## 一、当前进度（W1115 <desc>；详见 CHANGELOG.md）」）。⇒ 要点与纪律详见归档 E-150
 - **「声称幂等的工具」必须对全部目标面做二次推进自证——有一个面的正则要求匹配旧值就会在第二次跑时 fail-closed**（W1118 实证·E-151·跨项目通用）：工具 `version_surface`（跨文件版本面字面量推进器）自述「幂等·已是目标态则零变化」，其自证方式是「跑两次」。⇒ 要点与纪律详见归档 E-151
@@ -50,3 +50,7 @@
 
 - **窗口类补滚的触发面必须覆盖「内容变更（replaced）」路径·且须循环到达标——一次只滚一块等于没滚**（W1308 实证·E-319·跨项目通用）：里程碑滚动工具内部早有「窗口超限 ⇒ 继续补滚」守卫，但**调用点只在「本批块 inserted」路径触发** ⇒ 「replaced」（spec 内容变更·同批号替换）路径永不动 ⇒ 块数只增不减（实测累积到 11 块 ⇒ C7 体积窗判红）；且每次只淘汰 1 块 ⇒ 即使触发也解不了超限。⇒ 纪律：① 触发条件用**状态集合**（inserted / replaced / moved）而非单一状态；② 滚动量须**循环到达标**（内部守卫「已达标 ⇒ 零变化」使循环自然收敛）；③ 循环前须检查「无盈可滚」（窗口不足 2 块时停·否则会滚到断言失败）。
 - **CHANGELOG「文件」行的每个 token 必须是可查路径——同目录省略前缀会让 C4-f 的提交树对账失明**（W1462 实证）：spec 的 `changelog_body` 里把同目录三个文件写成 `css-visual.md、flow-collab.md、git-concurrency.md`（为排版简洁省略前缀）⇒ 第 31 门禁 C4-f 按 token 逐个查提交树 ⇒ 短名查不到 ⇒ FAIL「手工件漏 add 族」。**指错方向**：真因是 token 不是合法路径，不是文件没 add（`git diff --cached` 明明有）；照字面去 `git add` 会白跑一轮。修法：spec 写全路径 + `py -3 scripts/rebuild_section.py --batch <W> --spec <spec> --apply` 重建段。⇒ **形态**：C4-f 的输入是**路径 token 集合**而非「人读的段落」——任何缩写（同目录省略、`./` 前缀、反斜杠）都会让判据失明或误判；W1462 实测。
+
+- **对大文件做「局部读取 + 整文件写回」会把文件截断成读取长度——写前必须断言读到的内容长度接近文件真实体积**（W1545 实证·E-335·跨项目通用）：给 CHANGELOG 顶段加一段时，用 `read(path, limit:12)` 取「头部」再 `write(seg + head)` ⇒ **171772 字节 / 604 行被覆写成 4959 字节 / 19 行**（历史 604 段只留 19 行）⇒ 若当场未察觉，提交即毁掉全量变更日志。根因是「局部读」被当「全文读」用于整文件写回。⇒ **纪律**：① 整文件写回前断言 `len(read_result) >= 文件字节数 * 0.9`（read 工具会带行号前缀·按行数粗校即可），不足即**禁止写回**；② 大文件用 `read(limit:2000)` 覆盖全文或改用 `edit()` 的**精确字符串替换**（前者对超长文件仍须核对 totalLines）；③ 写回后立即复读 `字节数 + 行数` 与写前对比，**偏差 > 1% 即回滚**（git checkout 即可）；④ 「只改头部」的意图在部分读取场景下应优先用 `edit` 而非 `write`。
+
+- **版本面推进必须走现役维护器·手工三处替换会静默丢掉历史批次号**（W1545 实证·E-336·跨项目通用）：版本位涉及 CHANGELOG 编号规则段 / HANDOVER「最后更新」行 / 页脚 / CITATION 多面；本批手工替换页脚 `W1544 · W1542 ·` → `W1545 · W1544 ·` ⇒ **静默丢掉真实的 W1542**（页脚变成 `W1545 · W1544 · W1541`，批次链断一环，门禁不报）。且 `bump_version.py` 早已停用（W711 后），现役维护器是 `batch_cascade.py --spec`（须先建 spec JSON·`desc` 不含「；」等分隔符·`title` 须以批号领衔）。⇒ **纪律**：① 版本面**禁手工替换**，一律 `python scripts/batch_cascade.py --spec <spec> --apply`（其覆盖面含 AGENTS/CITATION/页脚/索引·手工只碰其中一两面必漏）；② 手工改过版本面后**必须核对批次链连续性**（页脚相邻号差 1 或 2 是常态，跨号即丢件）；③ `bump_version.py` 报停用即改用 `batch_cascade`，禁沿用旧工具；④ spec 落盘后先 `rebuild_section.py` 重建段再跑 cascade，避免「段已存在·内容不一致」拒绝。

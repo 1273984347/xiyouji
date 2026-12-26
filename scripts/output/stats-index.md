@@ -23,13 +23,13 @@
 | inline_css_pages | 641 | site 全树含 INLINED 标记页 | W459 | W1477 |
 | learn_docs | 4 | docs/07-学以致用/*.md（排除 README） | W904 | W1096 |
 | methodology_docs | 30 | docs/10-方法论沉淀/*.md（含索引 README） | W070 | 1445 |
-| pitfalls_cascade | 31 | pitfalls.md 主题「级联 / CHANGELOG」实测条目数 | W1215 | 1463 |
+| pitfalls_cascade | 33 | pitfalls.md 主题「级联 / CHANGELOG」实测条目数 | W1215 | W1546 |
 | pitfalls_css | 91 | pitfalls.md 主题「CSS / 视觉渲染」实测条目数 | W1215 | W1299 |
-| pitfalls_data | 28 | pitfalls.md 主题「数据 / 内容可信度」实测条目数 | W1215 | 1287 |
-| pitfalls_flow | 232 | pitfalls.md 主题「流程 / 协作 / 取证」实测条目数 | W1215 | 1530 |
+| pitfalls_data | 29 | pitfalls.md 主题「数据 / 内容可信度」实测条目数 | W1215 | W1546 |
+| pitfalls_flow | 233 | pitfalls.md 主题「流程 / 协作 / 取证」实测条目数 | W1215 | W1546 |
 | pitfalls_git | 44 | pitfalls.md 主题「git / 提交 / 并发」实测条目数 | W1215 | 1530 |
 | pitfalls_js | 14 | pitfalls.md 主题「JS / CSP / 运行时」实测条目数 | W1215 | W1333 |
-| pitfalls_total | 440 | pitfalls.md 六主题实测条目之和（E-NN 本体口径） | W1215 | 1530 |
+| pitfalls_total | 444 | pitfalls.md 六主题实测条目之和（E-NN 本体口径） | W1215 | W1546 |
 | pytest_collected | 2553 | pytest --collect-only -q 收集数（tests/e2e 浏览器套件按 pytest.ini addopts 排除·W401 决议） | W830 | W1544 |
 | report_docs | 0 | docs/11-方案报告/**/*.md（含索引 README·W757 目录改名与子目录化） | W737 | W1542 |
 | scan_files | 876 | html_total − _template.html − _shell.html（check_js_syntax/check_structure） | W459 | W1477 |
@@ -44,6 +44,12 @@
 | w864_entries | 0 | scripts/output/_w0864_accent_exemptions.json batches[].exemptions 条目合计 | W1053 | 1291 |
 
 ## 反向：W → stats key 变更（新→旧）
+
+### W1546（2026-12-26 20:24:19）
+- pitfalls_cascade: 31 → 33
+- pitfalls_data: 28 → 29
+- pitfalls_flow: 232 → 233
+- pitfalls_total: 440 → 444
 
 ### W1544（2026-12-26 07:06:26）
 - pytest_collected: 2552 → 2553

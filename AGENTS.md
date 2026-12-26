@@ -31,7 +31,7 @@
 | 文件 | 何时读 | 回答什么 |
 |---|---|---|
 | docs/agent/gates.md | **任何写操作或提交前 → 先跑 verify_delivery.py（退出码非 0 即阻断），红时查对应槽条目** | 门禁触发条件 + 失败处置（薄说明层·判定逻辑在门禁脚本本体） |
-| pitfalls.md | 门禁红 / 同类二犯 / 批量改动前 | 440<!--stats:pitfalls_total--> 条坑位判据（**索引壳=仓库根 pitfalls.md**·E-NN 反查表；**六主题正本在 docs/agent/pitfalls-topics/**；docs/agent/pitfalls.md 为二级跳转壳勿读）·六主题：CSS / 视觉渲染（91<!--stats:pitfalls_css-->）·JS / CSP / 运行时（14<!--stats:pitfalls_js-->）·git / 提交 / 并发（44<!--stats:pitfalls_git-->）·级联 / CHANGELOG（31<!--stats:pitfalls_cascade-->）·数据 / 内容可信度（28<!--stats:pitfalls_data-->）·流程 / 协作 / 取证（232<!--stats:pitfalls_flow-->）·叙事细节在归档 |
+| pitfalls.md | 门禁红 / 同类二犯 / 批量改动前 | 444<!--stats:pitfalls_total--> 条坑位判据（**索引壳=仓库根 pitfalls.md**·E-NN 反查表；**六主题正本在 docs/agent/pitfalls-topics/**；docs/agent/pitfalls.md 为二级跳转壳勿读）·六主题：CSS / 视觉渲染（91<!--stats:pitfalls_css-->）·JS / CSP / 运行时（14<!--stats:pitfalls_js-->）·git / 提交 / 并发（44<!--stats:pitfalls_git-->）·级联 / CHANGELOG（33<!--stats:pitfalls_cascade-->）·数据 / 内容可信度（29<!--stats:pitfalls_data-->）·流程 / 协作 / 取证（233<!--stats:pitfalls_flow-->）·叙事细节在归档 |
 | archive/docs/pitfalls-detail-ARCHIVE.md | 需要坑位条目全文时 | 叙事/实证细节（#### E-NN 锚·只增不改） |
 | docs/10-方法论沉淀/批次交付流水线.md | 批次收官 / 推送前 | 全链 7 步 + 失败模式速查 + 收官链时间纪律 |
 | docs/agent/MAINTAINING.md | **改 AGENTS/pitfalls/gates 等治理文件前** | 维护契约全文：退役三标准 / 添加前四问 / 体积预算 / 局部化预留形态 |
@@ -71,4 +71,4 @@ Windows 单机的解释器三语境 / 编码 / heredoc / curl / 路径等环境�
 2. 每批核心 2 同步（CHANGELOG + HANDOVER）·批次经台账认领·提交一律 safe_commit（防代提）。
 3. 有复用价值的教训落 pitfalls（16-⑥ 载体铁则）·同类两犯的纪律**上提本文件铁律区**（上提后在坑条目预防段标注）。
 
-*本文件由 AGENTS 通读项目后生成于 2026-08-16（v2.3.73 W458）；W458-W707 沿革已迁 [archive/docs/AGENTS-ARCHIVE.md](archive/docs/AGENTS-ARCHIVE.md)（W709 建·W1539-W1539 级联自动滚动·脚注保留最近 5 条·每条 ≤120 字·日期阿拉伯形态·grep 查勿通读）；2026-12-26（W1540）A 级瘦身批 2：源字体 3 ttf 与截图 PNG 159 个共 162 件 64.92 MiB 移出并改写链接与 README 声明；2026-12-26（W1541）A 级瘦身收尾：scripts/output 剩余无引用历史快照与 NotoSansSC woff2 移出 24.03 MiB，保留 promo 依赖字体；2026-12-26（W1542）B 级瘦身批 1：docs/11-方案报告 整体删除 8.59 MiB，改写断链并适配门禁与测试；2026-12-26（W1544）B 级瘦身批 2：archive/ 整体删除 57.47 MiB，归档机制退役（段滚动/腾窗/健康门禁优雅跳过，窗放宽）；2026-12-26（W1545）Taste-Skill 产品化重设计规格落盘：契约先行/双品牌/模板化迁移,原取号 W1543 因 W1544 先落地而让号。如与上述权威文档冲突，以权威文档为准。*
+*本文件由 AGENTS 通读项目后生成于 2026-08-16（v2.3.73 W458）；W458-W707 沿革已迁 [archive/docs/AGENTS-ARCHIVE.md](archive/docs/AGENTS-ARCHIVE.md)（W709 建·W1540-W1540 级联自动滚动·脚注保留最近 5 条·每条 ≤120 字·日期阿拉伯形态·grep 查勿通读）；2026-12-26（W1541）A 级瘦身收尾：scripts/output 剩余无引用历史快照与 NotoSansSC woff2 移出 24.03 MiB，保留 promo 依赖字体；2026-12-26（W1542）B 级瘦身批 1：docs/11-方案报告 整体删除 8.59 MiB，改写断链并适配门禁与测试；2026-12-26（W1544）B 级瘦身批 2：archive/ 整体删除 57.47 MiB，归档机制退役（段滚动/腾窗/健康门禁优雅跳过，窗放宽）；2026-12-26（W1545）Taste-Skill 产品化重设计规格落盘：契约先行/双品牌/模板化迁移,原取号 W1543 因 W1544 先落地而让号；2026-12-26（W1546）契约层实施计划落盘 + E-334~E-337 教训入坑表正本。如与上述权威文档冲突，以权威文档为准。*

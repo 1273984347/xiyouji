@@ -1,3 +1,13 @@
+### W1546（2026-12-26）：契约层实施计划落盘 + 本批复发型教训入坑表（E-334~E-337）
+
+> **来源**：W1545 Taste-Skill 重设计规格获批后进入实施计划阶段（brainstorming → writing-plans）；同时按用户约束「经验沉淀必须入仓」把本批四个复发型教训写进坑表正本。
+> - **契约层实施计划落盘**：docs/superpowers/plans/2026-12-26-contract-layer-implementation.md——按用户 2026-11-10 口径「计划要薄·不逐字写代码」编写，只给契约签名 + 验收判据 + 对照基准 + 易错点 + 5 个任务。
+> - **计划范围**：只覆盖上游规格 §3（数据层）与 §6.1（数据层验收）；设计层（§4.1 双品牌令牌）与页面层（§4.2–4.5 page spec + 生成器 + 样板迁移）另立计划（writing-plans scope check：多子系统须拆）。
+> - **计划关键裁定**：① 派生根唯一＝复用 modernization/content/，禁建 dataset/derived/；② 契约枚举原样升格 dataset/CODING.md 的 E-01~E-07 与 W-1~W-4，不重造；③ 交付形态＝构建期内联（file:// 直开为准绳，fetch 仅渐进增强）；④ 判型失败判红禁兜底桶；⑤ 新增门禁槽位须四处同批落（代码 + VERIFY_SECTIONS + gates.md + 文档规范段数）否则段自洽锁判红；⑥ 收官时台账状态保持「进行中」、hash 留下一批反填（防自指提交 hash + HANDOVER 双向对拍判红）。
+> - **四条教训入坑表正本**：E-334（grep 达上限返回的是下界不是全量·分页到底+末轮<limit 断言+取证方式入表）→ data-trust；E-335（局部读+整文件写回会截断大文件·写前断言长度+写后复读对比）→ cascade-changelog；E-336（版本面推进必须走现役维护器 batch_cascade·手工替换静默丢批次号）→ cascade-changelog；E-337（台账在途状态须用 DONE_PREFIXES 标准词·让号用「已让号」）→ flow-collab。计数链同步：总 440→444·数据 28→29·级联 31→33·流程 232→233（stats.py --w W1546 标记面跟随 41 处）。
+> - **状态**：已落地（认领登记 W1546·待提交）。
+> - **文件**：.agent/skills/puti-shouye/SKILL.md、AGENTS.md、CHANGELOG.md、CITATION.cff、HANDOVER.md、STRUCTURE.md、docs/00-导读/W批次编号对账表.md、docs/agent/pitfalls-topics/cascade-changelog.md、docs/agent/pitfalls-topics/css-visual.md、docs/agent/pitfalls-topics/data-trust.md、docs/agent/pitfalls-topics/flow-collab.md、docs/agent/pitfalls-topics/git-concurrency.md、docs/agent/pitfalls-topics/js-csp-runtime.md、docs/agent/pitfalls.md、pitfalls.md、docs/superpowers/plans/2026-12-26-contract-layer-implementation.md、scripts/output/_vermilion_solid_cache.json、scripts/output/_w1266_allrender.json、scripts/output/_w1546_cascade_files.txt、scripts/output/_w1546_spec.json、scripts/output/_w1546_step_artifacts.json、scripts/output/chart-legend-render-audit.json、scripts/output/entry-map.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、scripts/output/stats.json、scripts/output/svg_text_contrast_graphic_report.json、scripts/output/svg_text_contrast_report.json、site/data/cross-time-danmaku.html、site/data/search-index-docs.js、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、site/rss.xml
+
 ### W1545（2026-12-26）：Taste-Skill 产品化重设计规格落盘——契约先行 · 双品牌 · 模板化迁移
 
 > **来源**：用户 2026-12-26 令以 `D:\open-source\taste-skill` 方法论重做本项目数据设计与页面并产品化，明令「不沿用任何项目内设计」,四项方向性决策经问卷裁定（双层产品 / 中英双品牌 / 样板先行批量迁移 / 统一契约+派生层+图表映射）。原取号 W1543，因 W1544（B 级瘦身批 2）已先落地，按「先落地者保留」让号改用 W1545,W1543 未产生任何提交。
@@ -724,7 +734,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1545），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1546），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
