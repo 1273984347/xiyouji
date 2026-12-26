@@ -1,6 +1,6 @@
 # AGENTS.md — 《详解西游记》Agent 行为地图
 
-> **定位**：《详解西游记》＝「一源多形·数字人文可视化解读《西游记》100 回」——docs/ 解读文档 632<!--stats:a1_a6_docs--> 篇 + 纯静态站（file:// 直开）+ 90<!--stats:visualization_pages--> 个 D3/Three 可视化页 + 渡口问津 Web Agent。
+> **定位**：《详解西游记》＝「一源多形·数字人文可视化解读《西游记》100 回」——docs/ 解读文档 632<!--stats:a1_a6_docs--> 篇 + 纯静态站（HTTP 优先 + 离线快照）+ 90<!--stats:visualization_pages--> 个 D3/Three 可视化页 + 渡口问津 Web Agent。
 > **本文件是 AI 行为地图，不是手册**：铁律＋路由＋命令。规模/目录/架构看 README 与 STRUCTURE（§ 路由表）；治理文件自身的改法看 docs/agent/MAINTAINING.md；现役规模与状态以 `python scripts/agent_start.py` 实读为准（防记忆代读）。
 
 ## 一、硬约束（铁律 18 条·每会话为真·违反即返工）
@@ -9,7 +9,7 @@
 2. **E1 铁律（声明 ≠ 落地）**：每个文件修改后 Grep spot-check 验证落地，禁止假收敛。
 3. **改内联脚本 → 重跑 generate_csp.py**（CSP 哈希失配会整脚本被拒）。
 4. **批量改 CSS/JS → 验证括号/引号平衡**（check_structure.py）。
-5. **file:// 铁律**：新页面必须内嵌 EMBEDDED 回退、零外域依赖（D3/Three 本地引用 `site/static/js/`，禁 d3js.org/cdnjs 外域 CDN）。**具名例外**（W1167 G0-1 拍板·W1168 收敛为单轨·铁律 16⑦ 留痕）：唯一放行外域是 GoatCounter 回传域 `connect-src https://1273984347.goatcounter.com`；`script-src` 自 W1168 起再次为空集——GA4 轨退役（账号未建 + 大陆可达性差 + web vitals/自定义事件改由自托管链承载），统计改由自托管 `goatcounter.js` + `site/static/js/stats.js` 桥发起。例外全集唯一定义在 `scripts/generate_csp.py`（`EXTERNAL_SCRIPT_HOSTS`/`ANALYTICS_CONNECT_HOSTS`），与配置端点不一致由第 67 槽 C5 + 第 56 槽增量漂移拦下；例外之外任何外域仍为门禁违规。例外仅在线 http(s) 生效，`file://` 下统计桥短路、页面渲染零依赖统计。
+5. **零外域依赖铁律**（W1547 改题·原 `file://` 铁律内核保留、题面改写）：新页面零外域依赖（D3/Three 本地引用 `site/static/js/`，禁 d3js.org/cdnjs 外域 CDN）。**主路径改 HTTP 相对取数**（数据取 `site/content/dataset/`·**相对路径由生成器按输出深度计算**·禁根路径）；**EMBEDDED 回退降级为「离线快照」义务**（新页须由构建器产出可独立打开的快照·不要求仓库内双击即完整可用）。现役页面不强制改造，各自加载形态保持有效。细则见 `docs/superpowers/specs/2026-12-26-taste-skill-product-redesign-design.md` §3.3。**具名例外**（W1167 G0-1 拍板·W1168 收敛为单轨·铁律 16⑦ 留痕）：唯一放行外域是 GoatCounter 回传域 `connect-src https://1273984347.goatcounter.com`；`script-src` 自 W1168 起再次为空集——GA4 轨退役（账号未建 + 大陆可达性差 + web vitals/自定义事件改由自托管链承载），统计改由自托管 `goatcounter.js` + `site/static/js/stats.js` 桥发起。例外全集唯一定义在 `scripts/generate_csp.py`（`EXTERNAL_SCRIPT_HOSTS`/`ANALYTICS_CONNECT_HOSTS`），与配置端点不一致由第 67 槽 C5 + 第 56 槽增量漂移拦下；例外之外任何外域仍为门禁违规。例外仅在线 http(s) 生效；离线快照下统计桥短路、页面渲染零依赖统计。
 6. **新页落地**：可视化页进 site/data/、索引进 site/ 根 + tag-cloud + sitemap；禁往 site/chapters|characters|themes（空遗留目录）。
 7. **先取证再假设**：诊断前端显示问题，先拿截图 + Console + 复现条件，再下根因结论（见 docs/10-方法论沉淀/前端显示问题诊断SOP.md）。
 8. **禁止擅改**：CHANGELOG 历史段、.env、SECURITY-AUDIT 档、verify_delivery.py、bump_version.py 等门禁脚本（归档 3 份随 archive/ 于 W1544 移出·git 历史可恢复；详见文档规范 §11.2）。
@@ -71,4 +71,4 @@ Windows 单机的解释器三语境 / 编码 / heredoc / curl / 路径等环境�
 2. 每批核心 2 同步（CHANGELOG + HANDOVER）·批次经台账认领·提交一律 safe_commit（防代提）。
 3. 有复用价值的教训落 pitfalls（16-⑥ 载体铁则）·同类两犯的纪律**上提本文件铁律区**（上提后在坑条目预防段标注）。
 
-*本文件由 AGENTS 通读项目后生成于 2026-08-16（v2.3.73 W458）；W458-W707 沿革已迁 [archive/docs/AGENTS-ARCHIVE.md](archive/docs/AGENTS-ARCHIVE.md)（W709 建·W1540-W1540 级联自动滚动·脚注保留最近 5 条·每条 ≤120 字·日期阿拉伯形态·grep 查勿通读）；2026-12-26（W1541）A 级瘦身收尾：scripts/output 剩余无引用历史快照与 NotoSansSC woff2 移出 24.03 MiB，保留 promo 依赖字体；2026-12-26（W1542）B 级瘦身批 1：docs/11-方案报告 整体删除 8.59 MiB，改写断链并适配门禁与测试；2026-12-26（W1544）B 级瘦身批 2：archive/ 整体删除 57.47 MiB，归档机制退役（段滚动/腾窗/健康门禁优雅跳过，窗放宽）；2026-12-26（W1545）Taste-Skill 产品化重设计规格落盘：契约先行/双品牌/模板化迁移,原取号 W1543 因 W1544 先落地而让号；2026-12-26（W1546）契约层实施计划落盘 + E-334~E-337 教训入坑表正本。如与上述权威文档冲突，以权威文档为准。*
+*本文件由 AGENTS 通读项目后生成于 2026-08-16（v2.3.73 W458）；W458-W707 沿革已迁 [archive/docs/AGENTS-ARCHIVE.md](archive/docs/AGENTS-ARCHIVE.md)（W709 建·W1541-W1541 级联自动滚动·脚注保留最近 5 条·每条 ≤120 字·日期阿拉伯形态·grep 查勿通读）；2026-12-26（W1542）B 级瘦身批 1：docs/11-方案报告 整体删除 8.59 MiB，改写断链并适配门禁与测试；2026-12-26（W1544）B 级瘦身批 2：archive/ 整体删除 57.47 MiB，归档机制退役（段滚动/腾窗/健康门禁优雅跳过，窗放宽）；2026-12-26（W1545）Taste-Skill 产品化重设计规格落盘：契约先行/双品牌/模板化迁移,原取号 W1543 因 W1544 先落地而让号；2026-12-26（W1546）契约层实施计划落盘 + E-334~E-337 教训入坑表正本；2026-12-26（W1547）部署形态修订批：用户裁定「A：HTTP 优先 + 离线快照」⇒ 规格据裁定改写 + 补齐 W1545 遗漏的 §6 验收与 §7 风险两节 + AGENTS 铁律 5 改题与 README 表述同步。如与上述权威文档冲突，以权威文档为准。*

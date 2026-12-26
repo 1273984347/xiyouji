@@ -1,3 +1,17 @@
+### W1547（2026-12-26）：部署形态修订批：HTTP 优先 + 离线快照（用户裁定路线 A）+ 规格补齐 §6/§7 + 治理口径同步
+
+> **来源**：用户 2026-12-26 裁定「A：HTTP 优先 + 离线快照」（对 W1545 规格的部署形态修订·路线 A）。修订依据：项目两条主交付路径本来就已是 http(s)（Pages=HTTPS；Electron 走本地 127.0.0.1 静态服务），`file://` 仅为次要兜底路径 ⇒ 放弃它可解锁服务端能力（订阅/鉴权的前提）与数据更新解耦，代价由离线快照补齐。
+> - **§3.3 交付形态改写**：「构建期内联（`file://` 为准绳）」→「HTTP 优先 + 离线快照」。主路径 HTTP 相对取数；离线快照由构建器从同一 spec 产出（禁手工维护）；全局索引沿用现形态。兼容策略：现役 32 页「fetch + EMBEDDED」形态天然适配，迁移期不强制改造。
+> - **部署落点映射（防线上 404）**：Pages workflow 只发布 `site/`（upload 路径），而契约产物在 `modernization/content/dataset/` ⇒ 构建期须复制出 `site/content/dataset/` 发布镜像（§4.4 收尾链新增 1b 步），并新增 `check_content_publish.py` 门禁对拍哈希。**endpoint 一律相对路径**（`site/data/` 页用 `../content/dataset/<name>.json`）——禁根路径，因 Pages 部署在子路径 `/xiyouji/` 下根路径会 404。
+> - **Electron 打包（已证）**：`prepare-content.mjs` 明写「不复制 site/：electron-builder extraResources 直接取 ../site」⇒ `site/content/` 自动随包，无需改打包脚本；实施要求改为在 Electron 测试中断言产物含 `content/dataset/`。
+> - **派生根口径修正**：§3.1 层次表新增「发布镜像」层（生成物·禁手改·须与权威根同哈希）；D3 验收改为「唯一**权威**派生根 = `modernization/content/`；允许发布镜像但必须哈希一致」⇒ 消除「单一派生根」与发布副本的自相矛盾。
+> - **§6 验收 / §7 风险 补齐**：W1545 落盘的规格实为 223 行，**§6 验收口径与 §7 风险表从未存在**（落盘时遗漏·非截断）⇒ 本批补齐并扩为三节（6.1 数据层 8 项 / 6.2 设计层 7 项 / 6.3 页面层 5 项）；§7 风险表补入服务端缺失、发布映射漏做、快照漂移、卖点损失四项。
+> - **治理口径同步（防其他 Agent 按旧铁律施工）**：AGENTS 铁律 5 由「`file://` 铁律」改题为「零外域依赖铁律」——内核（零外域）保留，题面改写（主路径 HTTP 相对取数 + 离线快照义务），细则指向规格 §3.3（按 MAINTAINING 压缩为指针式）；README 的「双击 `site/index.html`」与「file:// 可直接打开」表述改为如实说明（HTTP 直取为准绳 + 离线快照独立打开）。
+> - **诚实口径**：现役 32 页「fetch 优先 + EMBEDDED 回退」为**抽样证实**（`site/data/81-hardships.html` 第 520 行注释 + 第 931 行 `return EMBEDDED_DATA`），未逐页验证全部 32 页。
+> - **新增门禁（后续批落地）**：`check_content_publish.py`（发布镜像存在且与源同哈希）/ `check_snapshot_parity.py`（快照数据 == HTTP 主路径数据）。
+> - **状态**：已落地（认领登记 W1547·待提交）。
+> - **文件**：docs/superpowers/specs/2026-12-26-taste-skill-product-redesign-design.md、AGENTS.md、README.md、CHANGELOG.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、scripts/output/_w1547_spec.json
+
 ### W1546（2026-12-26）：契约层实施计划落盘 + 本批复发型教训入坑表（E-334~E-337）
 
 > **来源**：W1545 Taste-Skill 重设计规格获批后进入实施计划阶段（brainstorming → writing-plans）；同时按用户约束「经验沉淀必须入仓」把本批四个复发型教训写进坑表正本。
@@ -734,7 +748,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1546），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1547），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

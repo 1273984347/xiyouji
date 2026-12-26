@@ -79,7 +79,7 @@
 
 *如果图片加载慢，请直接点击上方链接打开站点。*
 
-**本地浏览**：克隆仓库后双击 `site/index.html`（纯静态站点，支持 `file://` 协议直接打开，无需安装任何软件）。
+**本地浏览**：克隆仓库后双击 `site/index.html`（纯静态站点，`file://` 下可打开）。**注意**：新页面以 HTTP 直取数据为准绳（`file://` 下 `fetch` 本地 JSON 会被浏览器阻断），完整数据请用在线站点或桌面版；离线快照由构建器产出，可独立打开。
 
 ### 📥 桌面版下载（可安装 · 自动更新）
 
@@ -160,7 +160,7 @@
 
 - **可视化**：D3.js（数据图表）、Three.js（3D 页面）
 - **文本分析**：Python（词频/共现/情感/术语 NLP）
-- **前端**：原生 HTML/CSS/JS（纯静态·file:// 可直接打开）
+- **前端**：原生 HTML/CSS/JS（纯静态·HTTP 优先 + 离线快照）
 - **Web Agent**：自研 OpenAI-compatible 引擎·全主流大模型端点适配（`xiyouji-agent-web/`）
 - **CI/CD**：GitHub Actions（pytest/Playwright/Lighthouse/pip-audit/npm-audit）
 
