@@ -237,5 +237,6 @@
 | W1540 | A 级瘦身批 2：源字体 + 截图 PNG 移出（git rm）并改写文档链接 | 07c4de80e64e1e1ea708519a53a8567f98c4f51b | W1540 | **已收官**（git 反填） | 本会话（W1540） | — | 本会话（W1540） | assets/fonts/ 源字体 · docs/11-方案报告 PNG · assets/design PNG · 链接改写 |
 | W1541 | A 级瘦身收尾：scripts/output 剩余无引用历史快照 + NotoSansSC woff2 移出（24.03 MiB） | 2b840cfeb6061f7b917d921c193e8d55f5bb74a1 | W1541 | **已收官**（git 反填） | 本会话（W1541） | — | 本会话（W1541） | scripts/output/ 剩余无引用快照 · assets/fonts/source/NotoSansSC-*.woff2 · docs/00-导读/文档规范.md · assets/fonts/font-subset-guide.md |
 | W1542 | B 级瘦身批 1：docs/11-方案报告 本体整体删除（8.59 MiB / 389 文件）并改写引用链接 | bd574a080fc545be72445abb4f3506c6f614c5be | W1542 | **已收官**（git 反填） | 本会话（W1542） | — | 本会话（W1542） | docs/11-方案报告/ 整体删除 · 外部引用改写 |
-| W1543 | 并行在途批占号（他方会话·W1544 落段时缺口许可） | — | — | 进行中 | 他方会话 | — | — | — |
+| W1543 | **已让号·号序倒挂**——本批（taste-skill 重设计规格落盘）原取号 W1543，但 W1544 已先落地 ⇒ 按「先落地者保留」让号，改用 **W1545** 继续；W1543 号未产生任何提交，不留空批 | — | — | **已让号**（号序倒挂·未产生提交·续作 W1545） | 本会话（W1543→W1545） | — | 本会话（W1545） | — |
 | W1544 | B 级瘦身批 2：archive/ 整体删除（57.47 MiB / 1742 文件）+ 归档机制退役（滚动归档/腾窗/健康/manifest 对账） | — | W1544 | **已收官**（hash 待下批反填） | 本会话（W1544） | — | 本会话（W1544） | archive_segments/archive_ledger_rows/backfill/check_archive_health/gen_archive_manifest · 文档规范/AGENTS |
+| W1545 | Taste-Skill 产品化重设计规格落盘：契约先行（统一契约四型 + 派生层单一落点 + 图表映射）+ 双品牌（zh catalogue / en switchboard）+ 模板化迁移（图表级 page spec + 10 archetype + build_pages 生成器） | — | W1545 | **进行中**（设计规格已落盘待提交） | 本会话（W1545） | — | 本会话（W1545） | docs/superpowers/specs/2026-12-26-taste-skill-product-redesign-design.md |

@@ -3877,7 +3877,9 @@
     "agent_start.py",
     "check_script_coverage.py"
    ],
-   "docs": []
+   "docs": [
+    "docs/superpowers/specs/2026-12-26-taste-skill-product-redesign-design.md"
+   ]
   },
   {
    "script": "scripts/obs_sample.py",

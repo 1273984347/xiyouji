@@ -1,3 +1,16 @@
+### W1545（2026-12-26）：Taste-Skill 产品化重设计规格落盘——契约先行 · 双品牌 · 模板化迁移
+
+> **来源**：用户 2026-12-26 令以 `D:\open-source\taste-skill` 方法论重做本项目数据设计与页面并产品化，明令「不沿用任何项目内设计」,四项方向性决策经问卷裁定（双层产品 / 中英双品牌 / 样板先行批量迁移 / 统一契约+派生层+图表映射）。原取号 W1543，因 W1544（B 级瘦身批 2）已先落地，按「先落地者保留」让号改用 W1545,W1543 未产生任何提交。
+> - **方法论实证**：taste-skill 2.6 实跑通（Node 24.14 + Chrome/Edge 在位）——`style.mjs` 发牌中 zh→`catalogue`、en→`switchboard`,`architecture.mjs deal --page software` 中 `sticky-spine`,`start/` 产出 opening.html/css + font.css + OFL.txt 可直接取用。已知工具限制：architecture 不接受 dashboard kind,style 无 editorial kind。
+> - **现状基线（全部分页到底实测）**：待迁移 **90 页**（`site/data/` 排除 `_shell.html`），**无页面工厂**（各自手写 HTML+D3）,D3 **2569 次调用 / 55 个去重方法 / 覆盖 76 页**（14 页无图表）,数据加载 **62 页含 fetch / 52 页含 EMBEDDED_DATA / 32 页两者兼有**（`file://` 阻断 fetch → 现役已有双保险）,派生层 `modernization/content/` 实测 89 JSON + 879 MD（README 的 44+878 为 W1538 快照·已漂移）。
+> - **设计裁定**：① **契约四型** `entity`/`relation`/`event`/`metric` + 共享语义（`chapter` 禁 0 哨兵 / `evidence` 事实-假设二分 / `provenance` / E-01~E-07 关系枚举 / W-1~W-4 权重档——原样升格 `dataset/CODING.md` 不重造）,② **派生层单一落点**＝复用 `modernization/content/`，**不建** `dataset/derived/`（避免两套派生根），同步管线追加 `contract.py` 一步,③ **交付形态**＝构建期内联数据包（`file://` 直开为验收准绳，fetch 仅 HTTP/Electron 渐进增强，非正确性前提）,④ **双品牌** `[data-brand=zh|en]` 分支令牌 + `charts.css` 图表语法分离,⑤ **弃用清单**（宣纸暖白/朱砂体系/装饰规则线/01-02 眉题/等宽大写标签/卡片三连/发光）,⑥ **图表级 page spec** + **10 archetype**（含 `custom` 长尾逃逸口）+ `scripts/build_pages.py` 生成器（内置 9 步收尾链）。
+> - **样板与迁移节奏**：S1 首页 / S2 章节阅读页 / S3 数据工作台 / S4 人物关系网络 → 契约回修 → 90 页按 archetype 分批迁移 → en 站 → Electron → 旧令牌退役。
+> - **新增门禁（后续批落地）**：`check_contract.py`（契约 schema + 量纲）/ `check_page_spec.py`（spec↔数据↔产物三向一致）/ `check_derived_sync.py`（派生层哈希，扩展 S5）。
+> - **落位决策**：`docs/superpowers/specs/` 原被本机 `.git/info/exclude` 列为本地草稿忽略区（并行会话所设·注释写明「想公开：删此两行后正常 git add」）⇒ 本批按用户裁定解禁并正式入库。
+> - **验证**：spec 自查（占位符 0 / 歧义 0）,全量计数均按分页到底实测，早期一次 D3 grep 因达上限截断（has_more=true·返回数恰等于上限 900）已按分页到底更正。
+> - **状态**：已落地（认领登记 W1545·待提交）。
+> - **文件**：AGENTS.md、CITATION.cff、CHANGELOG.md、HANDOVER.md、docs/00-导读/W批次编号对账表.md、docs/superpowers/specs/2026-12-26-taste-skill-product-redesign-design.md、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、scripts/output/entry-map.json、scripts/output/stats.json、scripts/output/_w1545_cascade_files.txt、scripts/output/_w1545_spec.json
+
 ### W1544（2026-12-26）：B 级瘦身批 2：archive/ 整体删除（57.47 MiB / 1742 文件）+ 归档机制退役
 
 > **来源**：用户 2026-12-26 令继续 B 级瘦身处理 archive/ 与 docs/11；拍板 archive/ 删除 + 退役归档机制。W1542 已删 docs/11，本批为 B 级批 2（archive/）。
@@ -711,7 +724,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1544），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1545），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
