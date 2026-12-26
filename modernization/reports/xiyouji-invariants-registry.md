@@ -8,7 +8,7 @@
 
 | 文件 | 说明 |
 |---|---|
-| `~/workspace/xiyouji-normalized/invariants.json` | 机器可读注册表，22 条不变量（id/statement/severity/origin/enforcement/status/params） |
+| `~/workspace/xiyouji-normalized/invariants.json` | 机器可读注册表，23 条不变量（id/statement/severity/origin/enforcement/status/params） |
 | `~/workspace/xiyouji-normalized/tools/check_invariants.py` | 仅标准库、只读检查器；`--root` 路径可配置，`--json` 输出，`--strict` 让 known-gap 也失败；退出码 0/1 |
 | `~/workspace/goals/xiyouji/files/modernization-invariants.yml` | GitHub Actions workflow 草案（见下方接入说明） |
 | 本报告 | 清单、实跑数字、变异测试、已知缺口、下一步 |
@@ -17,7 +17,7 @@
 
 ## 注册表清单与实跑结果（2026-12-25 本地实跑，exit=0）
 
-汇总（INV-12/13/15 修复后）：**pass 18 / fail 0 / known-gap 1 / skipped 0 / manual 3**。`--strict` 退出码为 1（因 1 条 known-gap：旧站链接，符合预期）。
+汇总（INV-23 哈希钉加入后，2026-12-26）：**pass 19 / fail 0 / known-gap 1 / skipped 0 / manual 3**。`--strict` 退出码为 1（因 1 条 known-gap：旧站链接，符合预期）。
 
 | ID | 不变量（摘要） | 状态 | examined | 实跑结果 |
 |---|---|---|---|---|
@@ -39,6 +39,7 @@
 | INV-14 | 导读留出 test20（旧索引历史结果）Recall@5≥0.95、Hit@1≥0.90 | enforced | 20 | 1.0 / 0.944（现索引不重跑 test，见漂移报告） |
 | INV-21 | 现索引 dev20+old36 排序回归基线 | enforced | 50 | dev Hit@1 0.722 / old Hit@1 0.812，Recall@5 均 1.0 |
 | INV-22 | graph 节点与 entities 实体镜像（名称/类型/别名/主条目/条目数） | enforced | 129 | 129 对完全镜像（消融任务②漏同步 graph 的回归检查，2026-12-25 下午补） |
+| INV-23 | 原文段落 SHA-256 哈希钉与清单逐段一致（防段落文本漂移） | enforced | 3,220 | 3,220 段漂移 0（2026-12-26 补，清单 stats/anchor-hashes.json） |
 | INV-15 | 导读拒答：test 无答案拒答率 ≥0.95 且对照 ≥0.9 | enforced | 24 | 拒答 23/24=0.958、对照 12/12=1.0（专项评测，见拒答报告） |
 | INV-16 | 异本标注/讹字无证据不改底本 | manual | — | 学术判断，人工维护 |
 | INV-17 | 变体聚合不合并、观点不由 AI 重写 | manual | — | 人工维护 |
@@ -58,6 +59,7 @@
 | 一条 explicit 图谱边 evidence 清空 | INV-09 | exit=1，INV-09=fail，恢复后 exit=0 |
 | 路线删一站并重排 order（制造覆盖缺口） | INV-10 | exit=1，INV-10=fail，恢复后 exit=0 |
 | graph 节点删一个已有别名（模拟登记别名漏同步 graph） | INV-22 | exit=1，报 aoguang aliases 镜像不一致 |
+| 原文段改一字 / 删一段 / 加一段 / 空清单 | INV-23 | 均 exit=1 并报具体锚点（source-001#p002 漂移等），恢复后 exit=0 |
 | 空目录作 --root（vacuous 防护） | 全部机器检查 | exit=1（examined=0 判失败；测试中发现 INV-13 曾漏网，已修复） |
 | 模拟仓库布局（modernization/content+stats，符号链接） | 布局探测 | layout=repo，12 pass / 3 known-gap / 3 manual，与本地一致 |
 

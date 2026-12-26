@@ -26,6 +26,7 @@ python modernization/tools/review_citations.py --apply-hybrid
 python modernization/tools/review_citations.py --apply-df
 python modernization/tools/validate.py modernization/content
 python modernization/tools/check_content_sync.py
+python modernization/tools/check_invariants.py --root . --write-anchor-hashes  # 仅原文段落确有修订时，PR 说明逐段理由
 python modernization/tools/check_invariants.py --root .
 ```
 
@@ -60,3 +61,7 @@ content 侧 12-25 会话做过的引文修正与核验状态此前只落在 `mod
 - 19 处 miss 为 review 时的旧片段快照，源中已是新文本；如需逐条复核见报告 `misses`。
 - 双源并存期：源改动后必须重跑管线；若只改 content 不改源，`check_content_sync.py` 的 S2/S3/S4 会报 drift。
 - 建议后续批把 `check_content_sync.py` 接入 CI（modernization-invariants.yml 或独立 workflow），本批未改 workflow。
+
+## 原文段落哈希钉（INV-23，2026-12-26）
+
+`modernization/stats/anchor-hashes.json` 逐段钉 3,220 段原文（source-0NN#pNNN）规范化文本的 SHA-256，由不变量 CI 逐段比对。原文修订必须走：改源 `source/` → 重跑同步管线 → `--write-anchor-hashes` 更新清单 → PR 说明逐段修订理由。只改 content 不改源、或改原文不更新清单，CI 都会红并报具体锚点。

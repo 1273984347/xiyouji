@@ -288,6 +288,18 @@
       "severity": "error",
       "statement": "character-graph.json 节点与 content/entities.json 实体一一对应（无多无缺无重复），且每对的名称、类型、别名集合、primary_entry 集合、条目数一致；登记/修改实体别名后必须同步 graph 或重建 graph",
       "status": "enforced"
+    },
+    {
+      "enforcement": {
+        "ci": "modernization-invariants.yml",
+        "function": "check_anchor_hashes",
+        "type": "check"
+      },
+      "id": "INV-23-anchor-hash-pins",
+      "origin": "2026-12-26 补锚点防漂移：INV-03 只验锚点存在/连续，原文段落文本被改而锚点仍在时抓不住；参照 claimcite 的 MANIFEST+SHA 思路用仓内自有实现给底本上锁。建立时 100 回共 3,220 段逐段钉 SHA-256",
+      "severity": "error",
+      "statement": "100 回原文每段（source-0NN#pNNN）规范化文本的 SHA-256 与 stats/anchor-hashes.json 清单逐段一致，无漂移、无清单外新增段、无清单内缺失段；原文修订必须同步重生成清单（check_invariants.py --write-anchor-hashes）并在 PR 说明修订理由",
+      "status": "enforced"
     }
   ],
   "name": "xiyouji-invariants",
