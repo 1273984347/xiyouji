@@ -90,7 +90,7 @@
    "counts": {}
   },
   "data/cross-time-danmaku.html": {
-   "sha1": "6ac4c9d7b64a4b814d126e6e144bcab7fa5afe29",
+   "sha1": "0ee79e92d3fcf43ea432a05fc02f73ee57d67954",
    "counts": {}
   },
   "data/cultural-misreading.html": {
@@ -330,7 +330,7 @@
    "counts": {}
   },
   "data/tag-cloud.html": {
-   "sha1": "b2e2db75eb7961d43ce04ccb52286a676b4d9980",
+   "sha1": "44e513157f405a9d44b4291a1d3a9829ce992a91",
    "counts": {}
   },
   "data/text-evolution.html": {
@@ -382,7 +382,7 @@
    "counts": {}
   },
   "dukou-engine.html": {
-   "sha1": "d5a01284c588603ce0d5292c020fdee38756c00c",
+   "sha1": "179086ee432f9324942f287df119b34692e2d733",
    "counts": {}
   },
   "guide.html": {
@@ -390,7 +390,7 @@
    "counts": {}
   },
   "index.html": {
-   "sha1": "5eb0baac119b0571b410a9e934e4da805af0d54f",
+   "sha1": "397403dd91c6e174c24547f7c8e7d987566ad5ad",
    "counts": {}
   },
   "rum-viewer.html": {
@@ -954,5 +954,5 @@
    "counts": {}
   }
  },
- "generated_at": "2026-12-26T16:40:16.201Z"
+ "generated_at": "2026-12-26T17:07:19.687Z"
 }

@@ -1,0 +1,32 @@
+{
+  "batch": "W1550",
+  "date": "2026-12-27",
+  "title": "W1550 待办登记批：T12 事项改为明确行动指令（设计层施工：双品牌令牌 + charts.css + 弃用清单 + 全量门禁验证）",
+  "desc": "按用户指示改写 T12 待办为明确施工行动指令并补全量门禁判据，本批只登记待办不施工",
+  "head_entry": "2026-12-27（W1550 待办登记批：T12 事项改为明确行动指令——按规格开始设计层施工·落地双品牌令牌 + charts.css + 弃用清单 + 运行全量门禁验证）",
+  "head_sentence": "T12 待办改为明确施工行动指令并补全量门禁判据·本批只登记待办不施工",
+  "changelog_body": "\n\n> **来源**：用户 2026-12-27 指示「先不做施工，请把待办内容写成：按规格开始设计层施工——落地双品牌令牌、charts.css 和弃用清单，并运行全量门禁验证」。\n> - **本批只登记待办·不施工**：仅改写 TODOS.md 的 T12 行（事项表述 + 判据），不触碰任何设计层产物（tokens.css / charts.css / 页面一律不动）。\n> - **T12 事项改为明确行动指令**：由规格细节罗列改为「**请按规格开始设计层施工：落地双品牌令牌、charts.css 和弃用清单，并运行全量门禁验证。**」并保留括号内的规格定位（§4.1/§4.2·zh→taste-skill catalogue·en→switchboard·迁移期两套令牌并存须显式登记豁免·旧令牌待 90 页迁移完再退役）。\n> - **T12 判据补第 ⑦ 项**：**全量门禁验证**——py -3 scripts/verify_delivery.py --scope full --no-replay 核心全部通过（实跑·非回放）。\n> - **状态**：已落地（认领登记 W1550）。\n> - **文件**：TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md\n",
+  "milestone_block": "- **W1550 待办登记批**：T12 事项改为明确行动指令（设计层施工：双品牌令牌 + charts.css + 弃用清单 + 全量门禁验证）+ 判据补第 ⑦ 项全量门禁实跑\n",
+  "agents_note": "2026-12-27（W1550）待办登记批：T12 事项改为明确行动指令（设计层施工·双品牌令牌 + charts.css + 弃用清单 + 全量门禁验证）+ 判据补全量门禁项·本批只登记不施工",
+  "file_index_rows": [
+    "| TODOS.md | W1550 | T12 事项改写 + 判据补第 ⑦ 项 |",
+    "| HANDOVER.md | W1550 | 在途登记与收官清零 |",
+    "| CHANGELOG.md | W1550 | 本批段 |",
+    "| docs/00-导读/W批次编号对账表.md | W1550 | 认领 W1550 行 |",
+    "| pytest.ini | W1550 | 必刷面 |",
+    "| scripts/output/_vermilion_solid_cache.json | W1550 | 必刷面 |",
+    "| scripts/output/_w1550_spec.json | W1550 | 本批 spec |",
+    "| scripts/output/_w1550_cascade_files.txt | W1550 | 级联落盘清单 |",
+    "| AGENTS.md | W1550 | 级联版本面 |",
+    "| CITATION.cff | W1550 | 级联版本面 |",
+    "| site/index.html | W1550 | 级联版本面 |",
+    "| site/data/cross-time-danmaku.html | W1550 | 级联版本面 |",
+    "| site/data/tag-cloud.html | W1550 | 级联版本面 |",
+    "| site/dukou-engine.html | W1550 | 级联版本面 |",
+    "| scripts/output/stats.json | W1550 | 级联统计刷新 |",
+    "| scripts/output/svg_text_contrast_report.json | W1550 | body 口径 SVG 对比度探针报告（级联改页后重采） |",
+    "| scripts/output/svg_text_contrast_graphic_report.json | W1550 | graphic 口径探针报告（重采） |",
+    "| scripts/output/chart-legend-render-audit.json | W1550 | 图例渲染复核档案（重跑） |",
+    "| scripts/output/chart-legend-render-audit.md | W1550 | 图例渲染复核档案（md） |"
+  ]
+}
