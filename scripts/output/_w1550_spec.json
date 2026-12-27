@@ -27,6 +27,7 @@
     "| scripts/output/svg_text_contrast_report.json | W1550 | body 口径 SVG 对比度探针报告（级联改页后重采） |",
     "| scripts/output/svg_text_contrast_graphic_report.json | W1550 | graphic 口径探针报告（重采） |",
     "| scripts/output/chart-legend-render-audit.json | W1550 | 图例渲染复核档案（重跑） |",
-    "| scripts/output/chart-legend-render-audit.md | W1550 | 图例渲染复核档案（md） |"
+    "| scripts/output/chart-legend-render-audit.md | W1550 | 图例渲染复核档案（md） |",
+    "| site/rss.xml | W1550 | 链内产物自动登记（W1448） |"
   ]
 }
