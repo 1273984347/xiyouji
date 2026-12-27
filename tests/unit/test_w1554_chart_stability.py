@@ -56,7 +56,15 @@ def test_wait_stable_slow_ipc_static_vs_mutating_browser():
     try:
         import playwright  # noqa: F401
     except ImportError:
-        pytest.skip("playwright 未安装")
+        pytest.skip("Python playwright 未安装")
+
+    # CI pytest-unit 只装 Python playwright 不装 Node npm 包——缺 Node playwright 时显式 skip（项目约定：不静默通过）
+    probe_mod = subprocess.run(
+        ["node", "-e", "require('module').createRequire(require('path').resolve('scripts/check_chart_values.js'))('playwright')"],
+        cwd=str(ROOT), capture_output=True, text=True, timeout=30,
+    )
+    if probe_mod.returncode != 0 and "Cannot find module" in (probe_mod.stderr + probe_mod.stdout):
+        pytest.skip("Node playwright npm 模块未安装（CI pytest-unit 环境）——本地已实跑浏览器验证，纯函数矩阵测试仍全量执行")
 
     js = r"""
 const Module = require('module');
