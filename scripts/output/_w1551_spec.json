@@ -14,7 +14,8 @@
     "| pytest.ini | W1551 | 链内产物自动登记（W1448） |",
     "| docs/11-方案报告/设计与架构方案/系统架构方案v2-目标态与落地路线-2026-10-25.md | W1551 | 链内产物自动登记（W1448） |",
     "| scripts/output/_vermilion_solid_cache.json | W1551 | 链内产物自动登记（W1448） |",
-    "| scripts/output/_w1551_spec.json | W1551 | 链内产物自动登记（W1448） |"
+    "| scripts/output/_w1551_spec.json | W1551 | 链内产物自动登记（W1448） |",
+    "| scripts/output/_prepush_gate_fingerprint.json | W1551 | 链内产物自动登记（W1448） |"
   ],
   "chain_artifacts": [
     "CHANGELOG.md",
