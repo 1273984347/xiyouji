@@ -5,7 +5,7 @@
 > - **总账/TODOS 对账**：遗留总账登记未清偿 **L-31**（A10 关系端点悬挂 368/1476·清偿入口 T11）与 **L-32**（发布镜像与快照门禁未落地·清偿入口 T14），标题「当前 2 项」；TODOS T11/T14 行补「清偿 L-31/L-32」、头部补「交接三层」互指行；重号 L-21（§二暗色基线）订正为 **L-33**；章节重排为一~六+附录修复断序；`preflight._step_legacy_links` 增补 L 号重号与 §一 标题计数一致性判据。
 > - **HANDOVER 指针行清理**：第 46 行历史概要指针行去除 7 条滚动履历（348 字→纯指针一句，履历归 CHANGELOG）。
 > - **验证**：`pytest tests/unit` 2370 passed / 12 skipped；`verify_delivery.py --scope full --no-replay` 89 段全绿；`check_registration_surface --batch 1555` 待收官链复核。
-> - **状态**：已落地（认领登记 W1555·待提交·hash 待下批回填）。
+> - **状态**：已落地（认领登记 W1555·已提交·hash 待下批反填）。
 > - **文件**：CHANGELOG.md、CITATION.cff、HANDOVER.md、TODOS.md、docs/00-导读/文档规范.md、docs/00-导读/遗留总账.md、pytest.ini、scripts/batch_cascade.py、scripts/batch_closeout.py、scripts/check_doc_size_budget.py、scripts/check_registration_surface.py、scripts/preflight_check.py、scripts/utils/update_chain.py、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/test_agents_tail_anchor.py、tests/unit/test_doc_size_budget.py、tests/unit/test_update_chain.py、tests/unit/test_w1116_selfcheck_gates.py
 
 ### W1554（2026-12-28）：T13 图表级 page spec + 10 archetype + build_pages 生成器与四样板（含第 43 槽 waitStable 采样饥饿根修）

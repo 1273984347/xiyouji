@@ -42,7 +42,8 @@
     "| tests/unit/test_agents_tail_anchor.py | W1555 | 交接链判据单源化与总账对账批次文件 |",
     "| tests/unit/test_doc_size_budget.py | W1555 | 交接链判据单源化与总账对账批次文件 |",
     "| tests/unit/test_update_chain.py | W1555 | 交接链判据单源化与总账对账批次文件 |",
-    "| tests/unit/test_w1116_selfcheck_gates.py | W1555 | 交接链判据单源化与总账对账批次文件 |"
+    "| tests/unit/test_w1116_selfcheck_gates.py | W1555 | 交接链判据单源化与总账对账批次文件 |",
+    "| site/rss.xml | W1555 | 交接链判据单源化与总账对账批次文件 |"
   ],
   "chain_artifacts": [
     "CHANGELOG.md",
