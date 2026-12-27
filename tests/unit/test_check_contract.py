@@ -86,6 +86,24 @@ def test_a7_source_drift_detected():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def test_a7_crlf_lf_invariant_and_content_change_still_red(monkeypatch, tmp_path):
+    """CRLF 工作树与 LF 工作树同哈希（不误判）；真实内容改动仍判红（不放宽）。"""
+    (tmp_path / "entities").mkdir()
+    lf_bytes = (C.DATASET_DIR / "concept-device.json").read_bytes().replace(b"\r\n", b"\n")
+    crlf_bytes = lf_bytes.replace(b"\n", b"\r\n")
+    (tmp_path / "concept-device.json").write_bytes(crlf_bytes)
+    monkeypatch.setattr(C, "DATASET_DIR", tmp_path)
+    _, fails_crlf = C.check_a7_source_drift()
+    assert not fails_crlf, fails_crlf
+
+    obj = json.loads(lf_bytes.decode("utf-8"))
+    obj["__probe__"] = "content-change"
+    changed = json.dumps(obj, ensure_ascii=False, indent=2).encode("utf-8").replace(b"\n", b"\r\n")
+    (tmp_path / "concept-device.json").write_bytes(changed)
+    _, fails_changed = C.check_a7_source_drift()
+    assert any("source_sha" in f for f in fails_changed), fails_changed
+
+
 def test_a8_id_uniqueness_detected():
     """A8 id 唯一性：同路径 id 重复 ⇒ 判红。"""
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="t_a8_"))

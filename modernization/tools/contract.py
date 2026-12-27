@@ -47,6 +47,17 @@ EXPECT_PATH = HERE / "contract_expectations.json"
 META_KEYS = ("meta", "_schema", "deprecated", "deprecation_note", "replacement_page")
 
 
+def source_content_sha256(raw: bytes) -> str:
+    """源内容规范哈希：CRLF 归一为 LF 后取 SHA-256（与 git text=auto 文本规范化同口径）。
+
+    根修：直接对 read_bytes() 原始磁盘字节取哈希时，Windows 工作树历史检出残留的 CRLF
+    与 Linux CI 的 LF 会得到不同哈希（git 因规范化判工作树 clean），造成同一 commit
+    在本地 A7 假红、在 CI 全绿。写入与校验三处（build_contract / check_content_sync /
+    check_contract A7）必须共用本函数，保证哈希语义唯一来源。
+    """
+    return hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+
+
 def _load_json(path: pathlib.Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -619,7 +630,7 @@ def build_contract(src_path: pathlib.Path, entry, batch):
         "meta": {
             "generator": "modernization/tools/contract.py",
             "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
-            "source_sha": hashlib.sha256(raw_bytes).hexdigest(),
+            "source_sha": source_content_sha256(raw_bytes),
             "contract_type": entry.get("contract_type", S.AUXILIARY),
             "weight_scale": entry.get("weight_scale"),
             "original_path": ctx["source"],

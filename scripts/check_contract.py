@@ -16,7 +16,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import pathlib
 import re
@@ -27,6 +26,7 @@ TOOLS = ROOT / "modernization" / "tools"
 sys.path.insert(0, str(TOOLS))
 
 import contract_schema as S  # noqa: E402
+from contract import source_content_sha256  # noqa: E402
 
 DATASET_DIR = ROOT / "dataset"
 CONTRACT_DIR = ROOT / "modernization" / "content" / "contract"
@@ -453,7 +453,7 @@ def check_a7_source_drift():
         if not cp.exists():
             continue
         meta = (_load(cp).get("meta") or {})
-        want = hashlib.sha256(p.read_bytes()).hexdigest()
+        want = source_content_sha256(p.read_bytes())
         if meta.get("source_sha") != want:
             fails.append("%s: 契约产物 source_sha 与源不一致（源已改·须重跑 contract.py）" % p.name)
     return n, fails

@@ -11,7 +11,6 @@
 用法：python modernization/tools/check_content_sync.py [--json]
 """
 import argparse
-import hashlib
 import json
 import pathlib
 import re
@@ -22,6 +21,10 @@ MOD = HERE.parent
 REPO = MOD.parent
 CONTENT = MOD / "content"
 STATS = MOD / "stats"
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+from contract import source_content_sha256  # noqa: E402
 
 STATUS_MAP = {
     "verified": "引文已核验",
@@ -166,7 +169,7 @@ def check_s5():
             fails.append("契约产物缺失：%s" % p.name)
             continue
         meta = json.loads(cp.read_text(encoding="utf-8")).get("meta") or {}
-        want_sha = hashlib.sha256(p.read_bytes()).hexdigest()
+        want_sha = source_content_sha256(p.read_bytes())
         if meta.get("source_sha") != want_sha:
             fails.append("契约产物 source_sha 与源不一致（源已改·须重跑 contract.py）：%s" % p.name)
         rel = p.relative_to(REPO).as_posix()

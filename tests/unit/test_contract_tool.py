@@ -18,6 +18,16 @@ import contract  # noqa: E402
 PY = sys.executable
 
 
+def test_source_content_sha256_line_endings_canonical():
+    """source_sha 建立在 LF 规范化字节上：CRLF/LF 同值，内容变更必不同值。"""
+    import hashlib
+    lf = '{\n  "k": "第一行"\n}\n'.encode()
+    crlf = lf.replace(b"\n", b"\r\n")
+    assert contract.source_content_sha256(lf) == hashlib.sha256(lf).hexdigest()
+    assert contract.source_content_sha256(crlf) == contract.source_content_sha256(lf)
+    assert contract.source_content_sha256(b'{"k": 1}') != contract.source_content_sha256(b'{"k": 2}')
+
+
 def _run(*args):
     return subprocess.run([PY, str(TOOLS / "contract.py")] + list(args),
                           capture_output=True, text=True, cwd=str(ROOT), timeout=300)
