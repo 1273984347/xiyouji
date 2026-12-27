@@ -105,7 +105,7 @@ provenance: 人工撰写
 
 ## 一、定位：六张地图都没画出的那一层
 
-本项目已有多张地理可视化页：[取经地理符号](../../site/data/journey-geo-semiotics.html)、[地理三维视图](../../site/data/journey-geo-3d.html)、[交互地图](../../site/data/journey-map-interactive.html)、[取经路线](../../site/data/journey-route.html)、[时空图](../../site/data/journey-spacetime.html)、[关津路线](../../site/data/customs-pass-route.html)。它们处理的都是**水平路线**：从哪里出发、经过哪些站、走了多远。
+本项目已有多张地理可视化页：[取经地理符号](../../../site/data/journey-geo-semiotics.html)、[地理三维视图](../../../site/data/journey-geo-3d.html)、[交互地图](../../../site/data/journey-map-interactive.html)、[取经路线](../../../site/data/journey-route.html)、[时空图](../../../site/data/journey-spacetime.html)、[关津路线](../../../site/data/customs-pass-route.html)。它们处理的都是**水平路线**：从哪里出发、经过哪些站、走了多远。
 
 但 [术语表](guide-001.md)「五、地理名词」组列的 10 条，真正给全书定框架的不是路线，而是**空间结构**——东土大唐（南赡部洲）、西天灵山（西牛贺洲）、花果山（东胜神洲）属于四大部洲；天庭、地府、龙宫属于三界的上下层。A5 板块里具体地名并不少见（女儿国 34 次、通天河 18 次、火焰山 10 次、取经路线 9 次），但「东土大唐」与「地理考据」零命中，也没有一篇处理这套**垂直宇宙框架**。
 
@@ -177,8 +177,8 @@ provenance: 人工撰写
 
 | 关联对象 | 关联点 |
 |---|---|
-| [术语表](guide-001.md) · [术语速查页](../../site/data/glossary.html) | 第五组 10 条为本文入口；速查页「深度解读」区已收录系列前 3 篇 |
-| [取经地理符号](../../site/data/journey-geo-semiotics.html) · [地理三维视图](../../site/data/journey-geo-3d.html) · [取经路线](../../site/data/journey-route.html) | 水平路线层，与本文的垂直框架层互补 |
+| [术语表](guide-001.md) · [术语速查页](../../../site/data/glossary.html) | 第五组 10 条为本文入口；速查页「深度解读」区已收录系列前 3 篇 |
+| [取经地理符号](../../../site/data/journey-geo-semiotics.html) · [地理三维视图](../../../site/data/journey-geo-3d.html) · [取经路线](../../../site/data/journey-route.html) | 水平路线层，与本文的垂直框架层互补 |
 | [天罡地煞与变化之术专题](culture-007.md) | 数目趣味与「可清点结构」 |
 | [法器与兵器器物体系专题](culture-033.md) | 器物克制链 vs 空间权限 |
 | [西游东传与译介专题](culture-042.md) | 第 8 回「永传东土」与文本移送的书外延长 |
@@ -198,5 +198,5 @@ provenance: 人工撰写
 - [孙悟空](../characters/character-061.md) · [如来](../characters/character-054.md)
 
 > 双索引：正向 CHANGELOG.md W1184 段（四件套：来源 / 文件 / 验证 / 状态）· 反向 file-index.md（file-index 已于 W1521 退役·反向检索用 git log） 本文件条目
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [板块索引](../README.md)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [板块索引](../README.md)
 > **W1184 · A5 近期专题系列第 4 篇**：按用户「继续在本项目、不换线」指令定题写作；引文由 `_cite_probe.py` 实提并逐字校验，索引未载处留白，文本内证与可视化层分开标注。

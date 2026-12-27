@@ -143,14 +143,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第六十二回对应"修行实践期"，扫塔即洗心的心性功夫
-- [贝尔宾团队角色](../../site/data/relationships.html)：唐僧发愿扫塔，Specialist 角色凸显；悟空代扫捉妖，Shaper 接力
-- [人物出场数据](../../site/data/character-appearance.html)：奔波儿灞、灞波儿奔、九头驸马、万圣龙王首次出场
-- [八十一难分布](../../site/data/81-hardships.html)：祭赛国碧波潭为"宝物追索"型灾难样本
+- [心猿心性曲线](../../../site/data/philosophy.html)：第六十二回对应"修行实践期"，扫塔即洗心的心性功夫
+- [贝尔宾团队角色](../../../site/data/relationships.html)：唐僧发愿扫塔，Specialist 角色凸显；悟空代扫捉妖，Shaper 接力
+- [人物出场数据](../../../site/data/character-appearance.html)：奔波儿灞、灞波儿奔、九头驸马、万圣龙王首次出场
+- [八十一难分布](../../../site/data/81-hardships.html)：祭赛国碧波潭为"宝物追索"型灾难样本
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-061.md) · [下一回](chapter-063.md) · [站点首页](../../site/index.html) · [团队关系可视化](../../site/data/relationships.html) · [人物出场可视化](../../site/data/character-appearance.html) · [商业模型可视化](../../site/data/business-model.html) · [风险与项目可视化](../../site/data/risk-project.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-061.md) · [下一回](chapter-063.md) · [站点首页](../../../site/index.html) · [团队关系可视化](../../../site/data/relationships.html) · [人物出场可视化](../../../site/data/character-appearance.html) · [商业模型可视化](../../../site/data/business-model.html) · [风险与项目可视化](../../../site/data/risk-project.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [二郎神](../characters/character-010.md)
 
 ## 深度解读

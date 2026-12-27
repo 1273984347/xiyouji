@@ -219,9 +219,9 @@ track: 跨界趣谈
 
 ## 十一、关联可视化
 
-- [法术阵法体系](../../site/data/magic-system.html)——妖术法宝的"媒介系统"图谱
-- [观念装置](../../site/data/concept-device.html)——紧箍咒等规训观念装置的语义网络
-- [物质考古](../../site/data/material-archaeology.html)——法宝材质与媒介物质性
+- [法术阵法体系](../../../site/data/magic-system.html)——妖术法宝的"媒介系统"图谱
+- [观念装置](../../../site/data/concept-device.html)——紧箍咒等规训观念装置的语义网络
+- [物质考古](../../../site/data/material-archaeology.html)——法宝材质与媒介物质性
 
 ## 十二、双索引链接
 

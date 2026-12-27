@@ -149,4 +149,4 @@ track: 学术研究
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [佛教禅宗专题](culture-036.md) · [版本演变](culture-034.md)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [佛教禅宗专题](culture-036.md) · [版本演变](culture-034.md)

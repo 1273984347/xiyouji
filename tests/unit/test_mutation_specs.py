@@ -178,3 +178,22 @@ def test_runner_picks_node_for_js_gates():
     src = (ROOT / "scripts" / "mutation_lab.py").read_text(encoding="utf-8")
     assert 'node" if gate.endswith(".js")' in src, "mutation_lab 未按扩展名选解释器"
     assert "expect_marker" in src, "mutation_lab 未接入 expect_marker"
+
+
+def test_mut009_targets_current_gates_top_slot():
+    """W1551/L-30 根修锁：MUT-009 必须变异 gates.md 当前顶槽。
+
+    第 41 槽 C2 只对账 gates.md 条目 max 与 verify_delivery 最高槽位；
+    W1548 新增第 86 槽后顶槽从 85→86，而 MUT-009 仍改 85 ⇒ 变异不再转红
+    （L-30 / T15）。本断言使「新增槽位漏同步变异目标」在单测面立刻可见，
+    不依赖收官链 68 秒变异运行（修机制而非补单次数据）。
+    """
+    import re
+    gates = (ROOT / "docs" / "agent" / "gates.md").read_text(encoding="utf-8")
+    top = max(int(x) for x in re.findall(r"^(\d+)\. \*\*", gates, re.M))
+    specs = json.loads((ROOT / CANON_SPEC).read_text(encoding="utf-8"))["specs"]
+    mut = next(x for x in specs if x["id"] == "MUT-009")
+    find = mut["mutations"][0]["find"]
+    m = re.match(r"^(\d+)\. \*\*", find)
+    assert m and int(m.group(1)) == top, (
+        f"MUT-009 目标槽 {find[:20]!r} ≠ gates.md 当前顶槽 {top}（新增槽位须同步变异目标）")

@@ -295,6 +295,6 @@ in_search_index: true
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [站点首页](../../site/index.html) · [取经团队动力学](../topics/topic-031.md)
+> 导航：[返回导读](../topics/guide-003.md) · [站点首页](../../../site/index.html) · [取经团队动力学](../topics/topic-031.md)
 >
 > 一张表不能穷尽西行的众生，但能让你看见众生之间的来路。

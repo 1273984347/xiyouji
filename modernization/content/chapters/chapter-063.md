@@ -149,14 +149,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [妖怪社会学](../../site/data/monster-sociology.html)：碧波潭"盗宝家族"覆灭——家族式作恶的集体惩罚样本
-- [法术阵法可视化](../../site/data/magic-system.html)：二郎神金弓银弹、细犬咬头、悟空变蟹隐身——外援战法谱
-- [团队关系可视化](../../site/data/relationships.html)：二僧协作与"群圣"外援——取经团队"双子作战"模式
-- [法理经济可视化](../../site/data/jurisprudence.html)："家无全犯"的法理思辨与龙婆"以役代刑"的惩罚装置
+- [妖怪社会学](../../../site/data/monster-sociology.html)：碧波潭"盗宝家族"覆灭——家族式作恶的集体惩罚样本
+- [法术阵法可视化](../../../site/data/magic-system.html)：二郎神金弓银弹、细犬咬头、悟空变蟹隐身——外援战法谱
+- [团队关系可视化](../../../site/data/relationships.html)：二僧协作与"群圣"外援——取经团队"双子作战"模式
+- [法理经济可视化](../../../site/data/jurisprudence.html)："家无全犯"的法理思辨与龙婆"以役代刑"的惩罚装置
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-062.md) · [下一回](chapter-064.md) · [站点首页](../../site/index.html) · [妖怪社会学](../../site/data/monster-sociology.html) · [法术阵法可视化](../../site/data/magic-system.html) · [团队关系可视化](../../site/data/relationships.html) · [法理经济可视化](../../site/data/jurisprudence.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-062.md) · [下一回](chapter-064.md) · [站点首页](../../../site/index.html) · [妖怪社会学](../../../site/data/monster-sociology.html) · [法术阵法可视化](../../../site/data/magic-system.html) · [团队关系可视化](../../../site/data/relationships.html) · [法理经济可视化](../../../site/data/jurisprudence.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [猪八戒](../characters/character-105.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [二郎神](../characters/character-010.md)
 
 

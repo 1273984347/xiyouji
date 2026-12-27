@@ -153,14 +153,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [哲学](../../site/data/philosophy.html)：心猿遭魔、阳沟遭风的修行隐喻，强者的相性克制与"克"之哲思
-- [命运与轮回](../../site/data/karma-reincarnation.html)：旧恨因果传递，盘丝洞余波成黄花观之灾，业债不销自生
-- [妖怪社会学](../../site/data/monster-sociology.html)：蜈蚣精与蜘蛛精的同窗兄妹关系网，妖怪社会的"代位复仇"机制
-- [人物关系](../../site/data/relationships.html)：毗蓝婆-昴日星官母子谱系，黎山老姆-毗蓝婆母权神祇的隐显网络
+- [哲学](../../../site/data/philosophy.html)：心猿遭魔、阳沟遭风的修行隐喻，强者的相性克制与"克"之哲思
+- [命运与轮回](../../../site/data/karma-reincarnation.html)：旧恨因果传递，盘丝洞余波成黄花观之灾，业债不销自生
+- [妖怪社会学](../../../site/data/monster-sociology.html)：蜈蚣精与蜘蛛精的同窗兄妹关系网，妖怪社会的"代位复仇"机制
+- [人物关系](../../../site/data/relationships.html)：毗蓝婆-昴日星官母子谱系，黎山老姆-毗蓝婆母权神祇的隐显网络
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-072.md) · [下一回](chapter-074.md) · [站点首页](../../site/index.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-072.md) · [下一回](chapter-074.md) · [站点首页](../../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [红孩儿](../characters/character-138.md)
 
 

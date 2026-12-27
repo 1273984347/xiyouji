@@ -145,17 +145,17 @@ couplet:
 
 ## 关联可视化
 
-- [人物关系](../../site/data/relationships.html)
-- [哲学](../../site/data/philosophy.html)
-- [风险与项目](../../site/data/risk-project.html)
-- [认知心理](../../site/data/cognitive-psychology.html)
+- [人物关系](../../../site/data/relationships.html)
+- [哲学](../../../site/data/philosophy.html)
+- [风险与项目](../../../site/data/risk-project.html)
+- [认知心理](../../../site/data/cognitive-psychology.html)
 
 ## 前后回导航
 
 - ← [第030回 邪魔侵正法意马忆心猿](chapter-030.md)
 - → [第032回 平顶山功曹传信 莲花洞木母逢灾](chapter-032.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-030.md) · [下一回](chapter-032.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-030.md) · [下一回](chapter-032.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

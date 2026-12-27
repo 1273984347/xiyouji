@@ -121,14 +121,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 27 回对应"取经前期·服从期"，anger_level 7·restraint_level 4
-- [可得性启发分析](../../site/data/cognitive-psychology.html)：白骨精事件是唐僧可得性偏见的起源点
-- [贝尔宾团队角色](../../site/data/relationships.html)：八戒在此回扮演扭曲的"监督员"角色
-- [风险评估表](../../site/data/risk-project.html)：三打白骨精赶走悟空被列为风险评分最高（80 分）
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 27 回对应"取经前期·服从期"，anger_level 7·restraint_level 4
+- [可得性启发分析](../../../site/data/cognitive-psychology.html)：白骨精事件是唐僧可得性偏见的起源点
+- [贝尔宾团队角色](../../../site/data/relationships.html)：八戒在此回扮演扭曲的"监督员"角色
+- [风险评估表](../../../site/data/risk-project.html)：三打白骨精赶走悟空被列为风险评分最高（80 分）
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-026.md) · [下一回](chapter-028.md) · [站点首页](../../site/index.html) · [八十一难数据](../../site/data/81-hardships.html) · [认知心理](../../site/data/cognitive-psychology.html) · [八十一难专题](../topics/topic-015.md)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-026.md) · [下一回](chapter-028.md) · [站点首页](../../../site/index.html) · [八十一难数据](../../../site/data/81-hardships.html) · [认知心理](../../../site/data/cognitive-psychology.html) · [八十一难专题](../topics/topic-015.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [观音](../characters/character-167.md) · [红孩儿](../characters/character-138.md)
 
 

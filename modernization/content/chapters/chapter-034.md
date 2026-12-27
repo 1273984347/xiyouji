@@ -157,14 +157,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 34 回对应"被困智斗期"，restraint 显著波动
-- [八十一难分布](../../site/data/81-hardships.html)：平顶山事件——法宝压制型危机
-- [法术阵法可视化](../../site/data/magic-system.html)：紫金红葫芦、羊脂玉净瓶——太上老君法宝谱
-- [妖怪社会学](../../site/data/monster-sociology.html)：金角银角——天庭童子下凡型妖怪
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 34 回对应"被困智斗期"，restraint 显著波动
+- [八十一难分布](../../../site/data/81-hardships.html)：平顶山事件——法宝压制型危机
+- [法术阵法可视化](../../../site/data/magic-system.html)：紫金红葫芦、羊脂玉净瓶——太上老君法宝谱
+- [妖怪社会学](../../../site/data/monster-sociology.html)：金角银角——天庭童子下凡型妖怪
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-033.md) · [下一回](chapter-035.md) · [站点首页](../../site/index.html) · [心猿心性曲线](../../site/data/philosophy.html) · [八十一难分布](../../site/data/81-hardships.html) · [法术阵法可视化](../../site/data/magic-system.html) · [妖怪社会学](../../site/data/monster-sociology.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-033.md) · [下一回](chapter-035.md) · [站点首页](../../../site/index.html) · [心猿心性曲线](../../../site/data/philosophy.html) · [八十一难分布](../../../site/data/81-hardships.html) · [法术阵法可视化](../../../site/data/magic-system.html) · [妖怪社会学](../../../site/data/monster-sociology.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [观音](../characters/character-167.md) · [太上老君](../characters/character-041.md)
 
 

@@ -189,14 +189,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [法术体系可视化](../../site/data/magic-system.html)：三昧真火为"修炼成真"之火，凡水不克，对应五行相克悖论
-- [妖怪社会学](../../site/data/monster-sociology.html)：红孩儿为牛魔王之子，妖二代·有后台，与白骨精等草根妖形成对照
-- [权力资源图谱](../../site/data/power-resources.html)：悟空请观音前奏，体制收编路径开启
-- [心猿心性曲线](../../site/data/philosophy.html)：第 41 回对应"取经中期·受挫期"，几近猝死是心性曲线的低谷节点
+- [法术体系可视化](../../../site/data/magic-system.html)：三昧真火为"修炼成真"之火，凡水不克，对应五行相克悖论
+- [妖怪社会学](../../../site/data/monster-sociology.html)：红孩儿为牛魔王之子，妖二代·有后台，与白骨精等草根妖形成对照
+- [权力资源图谱](../../../site/data/power-resources.html)：悟空请观音前奏，体制收编路径开启
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 41 回对应"取经中期·受挫期"，几近猝死是心性曲线的低谷节点
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-040.md) · [下一回](chapter-042.md) · [站点首页](../../site/index.html) · [法术体系](../../site/data/magic-system.html) · [妖怪社会学](../../site/data/monster-sociology.html) · [八十一难数据](../../site/data/81-hardships.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-040.md) · [下一回](chapter-042.md) · [站点首页](../../../site/index.html) · [法术体系](../../../site/data/magic-system.html) · [妖怪社会学](../../../site/data/monster-sociology.html) · [八十一难数据](../../../site/data/81-hardships.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [观音](../characters/character-167.md) · [牛魔王](../characters/character-100.md) · [红孩儿](../characters/character-138.md)
 
 ## 深度解读

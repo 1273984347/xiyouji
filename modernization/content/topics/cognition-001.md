@@ -77,7 +77,7 @@ track: 教学讲解
 
 到斗战胜佛，元认知已内化为本能。不需要再"反观"，反观已成为存在方式。佛不是终点，是**看见的完成**。
 
-[philosophy.html](../../site/data/philosophy.html) 把这条曲线可视化为心猿的伏起轨迹。从放心到收心，从收心到无心可收——这才是真正的"斗战胜"。
+[philosophy.html](../../../site/data/philosophy.html) 把这条曲线可视化为心猿的伏起轨迹。从放心到收心，从收心到无心可收——这才是真正的"斗战胜"。
 
 ## 三、唐僧的信念校准
 
@@ -157,10 +157,10 @@ track: 教学讲解
 - 当你面临"为什么做"的追问时，你的答案是预设的，还是反复校准过的？
 - 西游读完，你是否能更稳地退后半步，看着自己的念头升起，而不被它带走？
 
-[cognitive-psychology.html](../../site/data/cognitive-psychology.html) 提供了相关的认知机制图示。心猿的可视化，见 [philosophy.html](../../site/data/philosophy.html)。
+[cognitive-psychology.html](../../../site/data/cognitive-psychology.html) 提供了相关的认知机制图示。心猿的可视化，见 [philosophy.html](../../../site/data/philosophy.html)。
 
 元认知的真正训练，不在书里，在合上书之后。
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [认知心理](../../site/data/cognitive-psychology.html) · [哲学可视化](../../site/data/philosophy.html) · [自我整合](spirit-003.md)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [认知心理](../../../site/data/cognitive-psychology.html) · [哲学可视化](../../../site/data/philosophy.html) · [自我整合](spirit-003.md)

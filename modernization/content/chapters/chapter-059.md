@@ -136,14 +136,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 59 回对应"取经后期·觉悟期"，wisdom 从 7 升至 8
-- [法术阵法](../../site/data/magic-system.html)：芭蕉扇为法宝克制链核心节点，一扇之力可达八万四千里
-- [法宝克制关系](../../site/data/relationships.html)：芭蕉扇克制金刚琢，定风丹克制芭蕉扇，构成法宝克制三角
-- [因果报应](../../site/data/karma-reincarnation.html)：红孩儿事件的后续涟漪，第 40 回因在此回结成果
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 59 回对应"取经后期·觉悟期"，wisdom 从 7 升至 8
+- [法术阵法](../../../site/data/magic-system.html)：芭蕉扇为法宝克制链核心节点，一扇之力可达八万四千里
+- [法宝克制关系](../../../site/data/relationships.html)：芭蕉扇克制金刚琢，定风丹克制芭蕉扇，构成法宝克制三角
+- [因果报应](../../../site/data/karma-reincarnation.html)：红孩儿事件的后续涟漪，第 40 回因在此回结成果
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-058.md) · [下一回](chapter-060.md) · [站点首页](../../site/index.html) · [八十一难数据](../../site/data/81-hardships.html) · [取经路线](../../site/data/journey-route.html) · [八十一难专题](../topics/topic-015.md)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-058.md) · [下一回](chapter-060.md) · [站点首页](../../../site/index.html) · [八十一难数据](../../../site/data/81-hardships.html) · [取经路线](../../../site/data/journey-route.html) · [八十一难专题](../topics/topic-015.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [观音](../characters/character-167.md) · [太上老君](../characters/character-041.md) · [哪吒](../characters/character-024.md) · [铁扇公主](../characters/character-192.md) · [牛魔王](../characters/character-100.md) · [红孩儿](../characters/character-138.md)
 
 ## 深度解读

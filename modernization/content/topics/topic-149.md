@@ -226,9 +226,9 @@ track: 跨界趣谈
 
 ## 十一、关联可视化
 
-- [文本搜索](../../site/data/text-search.html)——西游全文检索，数字记忆的检索界面
-- [人物动态网络](../../site/data/character-dynamic-network.html)——记忆主体的网络化轨迹
-- [人物关系 3D 网络](../../site/data/character-relationship-3d.html)——三界记忆网络的拓扑
+- [文本搜索](../../../site/data/text-search.html)——西游全文检索，数字记忆的检索界面
+- [人物动态网络](../../../site/data/character-dynamic-network.html)——记忆主体的网络化轨迹
+- [人物关系 3D 网络](../../../site/data/character-relationship-3d.html)——三界记忆网络的拓扑
 
 ## 十二、双索引链接
 

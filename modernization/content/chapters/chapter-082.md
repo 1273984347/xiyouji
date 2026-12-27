@@ -143,17 +143,17 @@ couplet:
 ---
 
 ## 关联可视化
-- [心猿心性曲线·修心寓言](../../site/data/philosophy.html)
-- [势力分布·搬救兵 ROI](../../site/data/relationships.html)
-- [妖怪社会学·坐骑下凡档案](../../site/data/monster-sociology.html)
-- [可得性启发·认知灵活性](../../site/data/cognitive-psychology.html)
+- [心猿心性曲线·修心寓言](../../../site/data/philosophy.html)
+- [势力分布·搬救兵 ROI](../../../site/data/relationships.html)
+- [妖怪社会学·坐骑下凡档案](../../../site/data/monster-sociology.html)
+- [可得性启发·认知灵活性](../../../site/data/cognitive-psychology.html)
 
 ---
 ## 前后回
 - 上一回：[第 081 回 镇海寺心猿知怪 黑松林三众寻师](chapter-081.md)
 - 下一回：[第 083 回 心猿识得丹头 姹女还归本性](chapter-083.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-081.md) · [下一回](chapter-083.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-081.md) · [下一回](chapter-083.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

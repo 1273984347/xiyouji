@@ -160,17 +160,17 @@ couplet:
 
 ## 关联可视化
 
-- [人物关系](../../site/data/relationships.html)
-- [人物出场](../../site/data/character-appearance.html)
-- [哲学](../../site/data/philosophy.html)
-- [认知心理](../../site/data/cognitive-psychology.html)
+- [人物关系](../../../site/data/relationships.html)
+- [人物出场](../../../site/data/character-appearance.html)
+- [哲学](../../../site/data/philosophy.html)
+- [认知心理](../../../site/data/cognitive-psychology.html)
 
 ## 前后回导航
 
 - ← [第074回 长庚传报魔头狠](chapter-074.md)
 - → [第076回 心神居舍魔归性木母同降怪体真](chapter-076.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-074.md) · [下一回](chapter-076.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-074.md) · [下一回](chapter-076.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

@@ -164,7 +164,7 @@ couplet:
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-010.md) · [下一回](chapter-012.md) · [站点首页](../../site/index.html) · [哲学可视化](../../site/data/philosophy.html) · [权力与资源可视化](../../site/data/power-resources.html) · [商业模型可视化](../../site/data/business-model.html) · [团队关系可视化](../../site/data/relationships.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-010.md) · [下一回](chapter-012.md) · [站点首页](../../../site/index.html) · [哲学可视化](../../../site/data/philosophy.html) · [权力与资源可视化](../../../site/data/power-resources.html) · [商业模型可视化](../../../site/data/business-model.html) · [团队关系可视化](../../../site/data/relationships.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md)
 
 

@@ -147,14 +147,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [哲学](../../site/data/philosophy.html)："三折肱"医道与佛道双重奏——以久病知医喻修行，与心猿修心形成镜像；行者"以正入玄"的医道策略即其修心路径
-- [认知心理](../../site/data/cognitive-psychology.html)：悬丝诊脉的"符号化诊断"——以金线代手指，是早期"远程医疗"的认知隐喻；行者借正统语言通过资格审核后再施玄术，是典型的"锚定后切换"策略
-- [妖怪社会学](../../site/data/monster-sociology.html)：朱紫国榜文"愿将社稷平分"——君权求医权而不得，预示赛太岁（观音坐骑金毛犼）夺正宫的"妖权凌驾王权"格局
-- [法理经济](../../site/data/jurisprudence.html)：榜文"社稷平分"作为君王公开承诺的法律效力——口头承诺与书面榜文的法理差异，与明代"诏令"制度的张力
+- [哲学](../../../site/data/philosophy.html)："三折肱"医道与佛道双重奏——以久病知医喻修行，与心猿修心形成镜像；行者"以正入玄"的医道策略即其修心路径
+- [认知心理](../../../site/data/cognitive-psychology.html)：悬丝诊脉的"符号化诊断"——以金线代手指，是早期"远程医疗"的认知隐喻；行者借正统语言通过资格审核后再施玄术，是典型的"锚定后切换"策略
+- [妖怪社会学](../../../site/data/monster-sociology.html)：朱紫国榜文"愿将社稷平分"——君权求医权而不得，预示赛太岁（观音坐骑金毛犼）夺正宫的"妖权凌驾王权"格局
+- [法理经济](../../../site/data/jurisprudence.html)：榜文"社稷平分"作为君王公开承诺的法律效力——口头承诺与书面榜文的法理差异，与明代"诏令"制度的张力
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-067.md) · [下一回](chapter-069.md) · [站点首页](../../site/index.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-067.md) · [下一回](chapter-069.md) · [站点首页](../../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [观音](../characters/character-167.md)
 
 

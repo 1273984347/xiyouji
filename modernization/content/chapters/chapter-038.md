@@ -170,14 +170,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [法理经济可视化](../../site/data/jurisprudence.html)：第 38 回"拿贼拿赃"对应程序正义与证据链条的建立
-- [妖怪社会学](../../site/data/monster-sociology.html)：假国王为文殊菩萨坐骑青毛狮子，"有编制"妖怪的特权样本（伏笔指向第三十九回）
-- [因果轮回可视化](../../site/data/karma-reincarnation.html)：乌鸡国王浸文殊三天，菩萨坐骑浸国王三年，因果对称的报应逻辑
-- [贝尔宾团队角色](../../site/data/relationships.html)：八戒此回由"完成者"转向"扭曲的监督员"，以撺唆反制悟空
+- [法理经济可视化](../../../site/data/jurisprudence.html)：第 38 回"拿贼拿赃"对应程序正义与证据链条的建立
+- [妖怪社会学](../../../site/data/monster-sociology.html)：假国王为文殊菩萨坐骑青毛狮子，"有编制"妖怪的特权样本（伏笔指向第三十九回）
+- [因果轮回可视化](../../../site/data/karma-reincarnation.html)：乌鸡国王浸文殊三天，菩萨坐骑浸国王三年，因果对称的报应逻辑
+- [贝尔宾团队角色](../../../site/data/relationships.html)：八戒此回由"完成者"转向"扭曲的监督员"，以撺唆反制悟空
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-037.md) · [下一回](chapter-039.md) · [站点首页](../../site/index.html) · [法理经济可视化](../../site/data/jurisprudence.html) · [妖怪社会学](../../site/data/monster-sociology.html) · [因果轮回](../../site/data/karma-reincarnation.html) · [团队角色](../../site/data/relationships.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-037.md) · [下一回](chapter-039.md) · [站点首页](../../../site/index.html) · [法理经济可视化](../../../site/data/jurisprudence.html) · [妖怪社会学](../../../site/data/monster-sociology.html) · [因果轮回](../../../site/data/karma-reincarnation.html) · [团队角色](../../../site/data/relationships.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [观音](../characters/character-167.md) · [太上老君](../characters/character-041.md)
 
 ## 深度解读

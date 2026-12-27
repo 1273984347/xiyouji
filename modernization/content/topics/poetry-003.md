@@ -165,4 +165,4 @@ track: 教学讲解
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [景物诗赏析](poetry-004.md) · [诗词意象谱系](poetry-012.md)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [景物诗赏析](poetry-004.md) · [诗词意象谱系](poetry-012.md)

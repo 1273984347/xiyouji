@@ -17,7 +17,7 @@
 
 ## 注册表清单与实跑结果（2026-12-25 本地实跑，exit=0）
 
-汇总（INV-12/13/15 修复后）：**pass 18 / fail 0 / known-gap 1 / skipped 0 / manual 3**。`--strict` 退出码为 1（因 1 条 known-gap：旧站链接，符合预期）。
+汇总（INV-20 根因清偿后）：**pass 19 / fail 0 / known-gap 0 / skipped 0 / manual 3**。`--strict` 退出码为 0（known-gap 已清零）。
 
 | ID | 不变量（摘要） | 状态 | examined | 实跑结果 |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@
 | INV-10 | 路线覆盖 12–100 回无缺口、虚构站不标真实坐标 | enforced | 42 | 42 站覆盖 89 回 |
 | INV-11 | 44 数据集+schema 存在可解析、顶层键与 catalog 一致 | enforced | 44 | 全通过（schema 全校验仍由 validate.py 负责） |
 | INV-12 | 内部 .md 链接断链 = 0 | enforced | 3,841 | 断链 0（原 147 已清零，见下） |
-| INV-20 | 旧站 site/*.html 链接可达（棘轮 ≤1,142） | **known-gap** | 1,142 | 清 .md 断链时新发现，待新站方向定后处理 |
+| INV-20 | 内容包站内相对链接可达（棘轮 ≤0） | enforced | 1,142 | 1,142 条经 `link_relocation.py` 派生重定位清零 + 15 条移出归档链接去链接保文字，全仓 36,709 链接 0 broken |
 | INV-13 | frontmatter 与 index 的 verification_status 一致 | enforced | 878 | 全一致（原 4 篇不一致已修复，见下） |
 | INV-19 | summary 非空且无 frontmatter 残片泄漏 | enforced | 878 | 全通过（INV-13 事故回归检查） |
 | INV-14 | 导读留出 test20（旧索引历史结果）Recall@5≥0.95、Hit@1≥0.90 | enforced | 20 | 1.0 / 0.944（现索引不重跑 test，见漂移报告） |
@@ -75,4 +75,4 @@
 1. 把 `check_invariants.py` 追加到 PR #190 的 `modernization/tools/`、`invariants.json` 放到 `modernization/stats/`（或 `modernization/`）——这一步是普通文件追加，等作者决定合并节奏时一起做，本次未推送。
 2. 把 `modernization-invariants.yml` 放到仓库 `.github/workflows/`——**Muse 的 GitHub App 无 Workflows 写权限，需作者手动添加**（和 PR #191 体积门禁同一方式）；workflow 已含 `set -o pipefail`，检查失败会真正让 job 变红，并上传 JSON 结果为 artifact。
 3. 首次 CI 跑通后，可考虑把该 check 设为分支保护必需检查（与 #190 blocked 的必需检查清单一并确认）。
-4. known-gap 只剩旧站链接随新站方向处理（INV-20）。（INV-12/13/15 已清零。）清零一条就把注册表 status 改为 enforced 并把基线归零。
+4. INV-20 已于 2026-12-27 根治并归零（status=enforced，基线 0）：根因是 `normalize.py` 仅重定位 `.md` 链接、非 `.md` 与内容包外 `.md` 原样照搬，派生目录层级变化后指向不存在的 `modernization/site/*`；修法为 `link_relocation.py` 统一重定位契约 + `relocate_content_links.py` 原位迁移（保留后续引文核验/聚合加工结果），15 条指向 W1542/W1544 已移出归档的链接按 INV-12 去链接保文字。

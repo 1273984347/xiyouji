@@ -154,17 +154,17 @@ couplet:
 ---
 
 ## 关联可视化
-- [心猿心性曲线·修心寓言](../../site/data/philosophy.html)
-- [10 量刑案例·法宝产权](../../site/data/jurisprudence.html)
-- [势力分布·搬救兵 ROI](../../site/data/relationships.html)
-- [八十一难·难度系数](../../site/data/81-hardships.html)
+- [心猿心性曲线·修心寓言](../../../site/data/philosophy.html)
+- [10 量刑案例·法宝产权](../../../site/data/jurisprudence.html)
+- [势力分布·搬救兵 ROI](../../../site/data/relationships.html)
+- [八十一难·难度系数](../../../site/data/81-hardships.html)
 
 ---
 ## 前后回
 - 上一回：[第 086 回 木母助威征怪物 金公施法灭妖邪](chapter-086.md)
 - 下一回：[第 088 回 禅到玉华施法会 心猿木母授门人](chapter-088.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-086.md) · [下一回](chapter-088.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-086.md) · [下一回](chapter-088.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

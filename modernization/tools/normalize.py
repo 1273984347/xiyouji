@@ -12,6 +12,7 @@ import re
 import sys
 
 import yaml
+from link_relocation import relocate_target
 
 REPO = pathlib.Path(sys.argv[1]).resolve()
 OUT = pathlib.Path(sys.argv[2]).resolve()          # .../content
@@ -195,10 +196,17 @@ def rewrite_links(text, doc):
         if not path_part.endswith(".md"):
             kind = "site_html" if "/site/" in path_part or path_part.startswith("../../site/") else "non_md"
             stats["links"][kind] += 1
-            return m.group(0)
+            new_target, ok = relocate_target(target, doc["src"], doc["out_rel"], REPO, OUT)
+            return f"{bang}[{label}]({new_target})" if ok else m.group(0)
         resolved = (doc["src"].parent / path_part).resolve()
         hit = path_map.get(str(resolved))
         if hit is None:
+            # 目标存在于源仓库但不属于内容包（如 CHANGELOG.md / scripts/*.py）：
+            # 与上方非 .md 链接同一根因，按输出目录重定位，禁止原样保留。
+            new_target, ok = relocate_target(target, doc["src"], doc["out_rel"], REPO, OUT)
+            if ok:
+                stats["links"]["resolved"] += 1
+                return f"{bang}[{label}]({new_target})"
             stats["links"]["broken_excluded" if resolved.exists() else "broken_missing"] += 1
             if len(stats["broken_link_examples"]) < 40:
                 stats["broken_link_examples"].append(
@@ -441,7 +449,9 @@ for p in sorted((REPO / "dataset").rglob("*.json")):
                     encoding="utf-8")
     schema = {"$schema": "https://json-schema.org/draft/2020-12/schema",
               "title": slug, **infer_schema(data)}
-    (ds_out / "_schemas" / f"{slug}.schema.json").write_text(
+    schema_path = ds_out / "_schemas" / f"{slug}.schema.json"
+    schema_path.parent.mkdir(parents=True, exist_ok=True)
+    schema_path.write_text(
         json.dumps(schema, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
     title = None

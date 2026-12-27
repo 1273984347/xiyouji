@@ -163,14 +163,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [哲学可视化](../../site/data/philosophy.html)：第 36 回对应"心猿正处"节点，月相内丹学的言说时刻
-- [文化错位可视化](../../site/data/cultural-misreading.html)：僧官以貌取人，宝林寺"伪佛"现象的文化错位分析
-- [认知心理可视化](../../site/data/cognitive-psychology.html)：僧官"可得性偏见"——以过去游方僧劣迹预判今日三藏
-- [解构作品可视化](../../site/data/deconstruction.html)：解构宝林寺"庄严形"与"世俗实"的二元对立
+- [哲学可视化](../../../site/data/philosophy.html)：第 36 回对应"心猿正处"节点，月相内丹学的言说时刻
+- [文化错位可视化](../../../site/data/cultural-misreading.html)：僧官以貌取人，宝林寺"伪佛"现象的文化错位分析
+- [认知心理可视化](../../../site/data/cognitive-psychology.html)：僧官"可得性偏见"——以过去游方僧劣迹预判今日三藏
+- [解构作品可视化](../../../site/data/deconstruction.html)：解构宝林寺"庄严形"与"世俗实"的二元对立
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-035.md) · [下一回](chapter-037.md) · [站点首页](../../site/index.html) · [哲学可视化](../../site/data/philosophy.html) · [文化错位可视化](../../site/data/cultural-misreading.html) · [认知心理可视化](../../site/data/cognitive-psychology.html) · [解构作品可视化](../../site/data/deconstruction.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-035.md) · [下一回](chapter-037.md) · [站点首页](../../../site/index.html) · [哲学可视化](../../../site/data/philosophy.html) · [文化错位可视化](../../../site/data/cultural-misreading.html) · [认知心理可视化](../../../site/data/cognitive-psychology.html) · [解构作品可视化](../../../site/data/deconstruction.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [如来](../characters/character-054.md) · [太上老君](../characters/character-041.md)
 
 

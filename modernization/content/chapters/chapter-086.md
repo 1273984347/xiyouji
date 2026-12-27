@@ -161,10 +161,10 @@ couplet:
 
 ---
 ## 关联可视化
-- [心猿心性曲线·修心寓言](../../site/data/philosophy.html)
-- [势力分布·搬救兵 ROI](../../site/data/relationships.html)
-- [妖怪社会学·坐骑下凡档案](../../site/data/monster-sociology.html)
-- [八十一难·难度系数](../../site/data/81-hardships.html)
+- [心猿心性曲线·修心寓言](../../../site/data/philosophy.html)
+- [势力分布·搬救兵 ROI](../../../site/data/relationships.html)
+- [妖怪社会学·坐骑下凡档案](../../../site/data/monster-sociology.html)
+- [八十一难·难度系数](../../../site/data/81-hardships.html)
 
 ---
 ## 前后回
@@ -173,7 +173,7 @@ couplet:
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-085.md) · [下一回](chapter-087.md) · [站点首页](../../site/index.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-085.md) · [下一回](chapter-087.md) · [站点首页](../../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [如来](../characters/character-054.md) · [太上老君](../characters/character-041.md)
 
 

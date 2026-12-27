@@ -165,13 +165,13 @@
         {
           "target": "docs/agent/gates.md",
           "type": "replace_text",
-          "find": "85. **人物出场双源同步**",
-          "replace": "85x **人物出场双源同步**"
+          "find": "86. **契约门禁槽**",
+          "replace": "86x **契约门禁槽**"
         }
       ],
       "expect": "FAIL",
       "expect_marker": "1 FAIL",
-      "note": "破坏 gates.md 顶槽编号形态（第 85 条不再被识别）⇒ 两方编号对账失配。风险：门禁清单与实现悄悄脱钩。"
+      "note": "破坏 gates.md 顶槽编号形态（第 86 条不再被识别）⇒ 两方编号对账失配。风险：门禁清单与实现悄悄脱钩。新增槽位时须同步本目标。"
     },
     {
       "id": "MUT-010",

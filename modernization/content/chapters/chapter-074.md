@@ -132,14 +132,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [风险评估·狮驼岭三魔风险评分极高](../../site/data/risk-project.html)
-- [妖怪社会学·坐骑下凡档案·青狮白象皆坐骑](../../site/data/monster-sociology.html)
-- [权力资源·大鹏金翅雕是佛母孔雀菩萨眷属](../../site/data/power-resources.html)
-- [洞府房产·狮驼洞规模居全书之首](../../site/data/cave-estate.html)
+- [风险评估·狮驼岭三魔风险评分极高](../../../site/data/risk-project.html)
+- [妖怪社会学·坐骑下凡档案·青狮白象皆坐骑](../../../site/data/monster-sociology.html)
+- [权力资源·大鹏金翅雕是佛母孔雀菩萨眷属](../../../site/data/power-resources.html)
+- [洞府房产·狮驼洞规模居全书之首](../../../site/data/cave-estate.html)
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-073.md) · [下一回](chapter-075.md) · [站点首页](../../site/index.html) · [八十一难数据](../../site/data/81-hardships.html) · [妖怪社会学](../../site/data/monster-sociology.html) · [八十一难专题](../topics/topic-015.md)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-073.md) · [下一回](chapter-075.md) · [站点首页](../../../site/index.html) · [八十一难数据](../../../site/data/81-hardships.html) · [妖怪社会学](../../../site/data/monster-sociology.html) · [八十一难专题](../topics/topic-015.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [太上老君](../characters/character-041.md)
 
 

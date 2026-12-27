@@ -145,14 +145,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 39 回对应"因果认知期"，悟空对佛门因果的首次正面质询
-- [因果轮回图谱](../../site/data/karma-reincarnation.html)：乌鸡国王三年井浸与文殊三日水灾的等价报应
-- [篡位与合法性法理](../../site/data/jurisprudence.html)：阉狮篡位三年国泰民安——治理绩效 vs 血统正统
-- [人物出场频次](../../site/data/character-appearance.html)：文殊菩萨、青毛狮子首次密集登场
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 39 回对应"因果认知期"，悟空对佛门因果的首次正面质询
+- [因果轮回图谱](../../../site/data/karma-reincarnation.html)：乌鸡国王三年井浸与文殊三日水灾的等价报应
+- [篡位与合法性法理](../../../site/data/jurisprudence.html)：阉狮篡位三年国泰民安——治理绩效 vs 血统正统
+- [人物出场频次](../../../site/data/character-appearance.html)：文殊菩萨、青毛狮子首次密集登场
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-038.md) · [下一回](chapter-040.md) · [站点首页](../../site/index.html) · [人物出场数据](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-038.md) · [下一回](chapter-040.md) · [站点首页](../../../site/index.html) · [人物出场数据](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [太上老君](../characters/character-041.md)
 
 ## 深度解读

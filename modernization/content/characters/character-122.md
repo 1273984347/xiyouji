@@ -145,4 +145,4 @@ in_search_index: true
 
 ---
 
-> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../site/index.html) · [妖怪谱系深度分析](character-058.md) · [六耳猕猴](character-016.md) · [红孩儿](character-138.md) · [牛魔王](character-100.md) · [铁扇公主](character-192.md) · [八十一难](../../site/data/81-hardships.html)
+> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../../site/index.html) · [妖怪谱系深度分析](character-058.md) · [六耳猕猴](character-016.md) · [红孩儿](character-138.md) · [牛魔王](character-100.md) · [铁扇公主](character-192.md) · [八十一难](../../../site/data/81-hardships.html)

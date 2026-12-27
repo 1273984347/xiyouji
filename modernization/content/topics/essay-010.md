@@ -240,10 +240,10 @@ track: 个人创作
 - [第078回-比丘怜子遣阴神](../chapters/chapter-078.md)
 - [第069回-心主夜间修药物君王筵上论妖邪](../chapters/chapter-069.md)
 - [明代隐喻](culture-031.md)
-- [法术与医药体系可视化](../../site/data/magic-system.html)
-- [伦理消费可视化](../../site/data/ethics-consumption.html)
+- [法术与医药体系可视化](../../../site/data/magic-system.html)
+- [伦理消费可视化](../../../site/data/ethics-consumption.html)
 
 ---
 
-> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-017.md)
+> 导航：[返回本辑](../README.md) · [站点首页](../../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-017.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [白龙马](../characters/character-128.md) · [第78回](../chapters/chapter-078.md) · [第68回](../chapters/chapter-068.md) · [第70回](../chapters/chapter-070.md)

@@ -132,14 +132,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第二十五回对应"心性失控期"，restraint 跌至低谷后回升
-- [贝尔宾团队角色](../../site/data/relationships.html)：悟空替师受刑，Team Worker 角色首次显现
-- [人物出场数据](../../site/data/character-appearance.html)：镇元大仙、清风、明月核心戏份集中
-- [风险与项目可视化](../../site/data/risk-project.html)：五庄观事件为取经途中"内部冲突"型风险样本
+- [心猿心性曲线](../../../site/data/philosophy.html)：第二十五回对应"心性失控期"，restraint 跌至低谷后回升
+- [贝尔宾团队角色](../../../site/data/relationships.html)：悟空替师受刑，Team Worker 角色首次显现
+- [人物出场数据](../../../site/data/character-appearance.html)：镇元大仙、清风、明月核心戏份集中
+- [风险与项目可视化](../../../site/data/risk-project.html)：五庄观事件为取经途中"内部冲突"型风险样本
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-024.md) · [下一回](chapter-026.md) · [站点首页](../../site/index.html) · [团队关系可视化](../../site/data/relationships.html) · [人物出场可视化](../../site/data/character-appearance.html) · [商业模型可视化](../../site/data/business-model.html) · [风险与项目可视化](../../site/data/risk-project.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-024.md) · [下一回](chapter-026.md) · [站点首页](../../../site/index.html) · [团队关系可视化](../../../site/data/relationships.html) · [人物出场可视化](../../../site/data/character-appearance.html) · [商业模型可视化](../../../site/data/business-model.html) · [风险与项目可视化](../../../site/data/risk-project.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [观音](../characters/character-167.md) · [镇元大仙](../characters/character-197.md)
 
 

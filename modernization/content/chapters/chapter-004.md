@@ -178,7 +178,7 @@ couplet:
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-003.md) · [下一回](chapter-005.md) · [站点首页](../../site/index.html) · [团队关系可视化](../../site/data/relationships.html) · [人物出场可视化](../../site/data/character-appearance.html) · [商业模型可视化](../../site/data/business-model.html) · [风险与项目可视化](../../site/data/risk-project.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-003.md) · [下一回](chapter-005.md) · [站点首页](../../../site/index.html) · [团队关系可视化](../../../site/data/relationships.html) · [人物出场可视化](../../../site/data/character-appearance.html) · [商业模型可视化](../../../site/data/business-model.html) · [风险与项目可视化](../../../site/data/risk-project.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [玉帝](../characters/character-112.md) · [如来](../characters/character-054.md) · [二郎神](../characters/character-010.md) · [哪吒](../characters/character-024.md)
 
 

@@ -143,14 +143,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [八十一难节点](../../site/data/81-hardships.html)：镇海寺心猿知怪，无底洞夺师之难起点
-- [妖魔社会学谱系](../../site/data/monster-sociology.html)：金鼻白毛老鼠精——"有背景妖精"的典型样本
-- [心猿心性曲线](../../site/data/philosophy.html)：第 81 回悟空首次"知而不能护"，心猿能力的边界
-- [认知与心理图谱](../../site/data/cognitive-psychology.html)：花鞋分身术与"注意力分配"的认知困境
+- [八十一难节点](../../../site/data/81-hardships.html)：镇海寺心猿知怪，无底洞夺师之难起点
+- [妖魔社会学谱系](../../../site/data/monster-sociology.html)：金鼻白毛老鼠精——"有背景妖精"的典型样本
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 81 回悟空首次"知而不能护"，心猿能力的边界
+- [认知与心理图谱](../../../site/data/cognitive-psychology.html)：花鞋分身术与"注意力分配"的认知困境
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-080.md) · [下一回](chapter-082.md) · [站点首页](../../site/index.html) · [人物出场数据](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-080.md) · [下一回](chapter-082.md) · [站点首页](../../../site/index.html) · [人物出场数据](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [哪吒](../characters/character-024.md)
 
 

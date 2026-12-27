@@ -142,14 +142,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 65 回对应"信仰危机期"，restraint 急剧下降
-- [八十一难分布](../../site/data/81-hardships.html)：小雷音寺——假佛型危机，取经团队集体被擒
-- [法术阵法可视化](../../site/data/magic-system.html)：金铙、人种袋——佛家法器变妖器
-- [妖怪社会学](../../site/data/monster-sociology.html)：黄眉童子——弥勒佛童子下凡型妖怪
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 65 回对应"信仰危机期"，restraint 急剧下降
+- [八十一难分布](../../../site/data/81-hardships.html)：小雷音寺——假佛型危机，取经团队集体被擒
+- [法术阵法可视化](../../../site/data/magic-system.html)：金铙、人种袋——佛家法器变妖器
+- [妖怪社会学](../../../site/data/monster-sociology.html)：黄眉童子——弥勒佛童子下凡型妖怪
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-064.md) · [下一回](chapter-066.md) · [站点首页](../../site/index.html) · [心猿心性曲线](../../site/data/philosophy.html) · [八十一难分布](../../site/data/81-hardships.html) · [法术阵法可视化](../../site/data/magic-system.html) · [妖怪社会学](../../site/data/monster-sociology.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-064.md) · [下一回](chapter-066.md) · [站点首页](../../../site/index.html) · [心猿心性曲线](../../../site/data/philosophy.html) · [八十一难分布](../../../site/data/81-hardships.html) · [法术阵法可视化](../../../site/data/magic-system.html) · [妖怪社会学](../../../site/data/monster-sociology.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [白龙马](../characters/character-128.md) · [玉帝](../characters/character-112.md) · [如来](../characters/character-054.md)
 
 

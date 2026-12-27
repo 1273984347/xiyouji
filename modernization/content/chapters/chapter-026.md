@@ -138,14 +138,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 26 回对应"诚意求援期"，restraint 回升
-- [八十一难分布](../../site/data/81-hardships.html)：五庄观事件收尾——医树为"自赎"之难
-- [法术阵法可视化](../../site/data/magic-system.html)：观音甘泉活树——佛家法术救道家灵根
-- [团队关系可视化](../../site/data/relationships.html)：悟空访三岛——单人求援模式
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 26 回对应"诚意求援期"，restraint 回升
+- [八十一难分布](../../../site/data/81-hardships.html)：五庄观事件收尾——医树为"自赎"之难
+- [法术阵法可视化](../../../site/data/magic-system.html)：观音甘泉活树——佛家法术救道家灵根
+- [团队关系可视化](../../../site/data/relationships.html)：悟空访三岛——单人求援模式
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-025.md) · [下一回](chapter-027.md) · [站点首页](../../site/index.html) · [心猿心性曲线](../../site/data/philosophy.html) · [八十一难分布](../../site/data/81-hardships.html) · [法术阵法可视化](../../site/data/magic-system.html) · [团队关系可视化](../../site/data/relationships.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-025.md) · [下一回](chapter-027.md) · [站点首页](../../../site/index.html) · [心猿心性曲线](../../../site/data/philosophy.html) · [八十一难分布](../../../site/data/81-hardships.html) · [法术阵法可视化](../../../site/data/magic-system.html) · [团队关系可视化](../../../site/data/relationships.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [观音](../characters/character-167.md) · [太上老君](../characters/character-041.md) · [镇元大仙](../characters/character-197.md)
 
 

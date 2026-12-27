@@ -141,17 +141,17 @@ couplet:
 
 ## 关联数据可视化
 
-- → [法律与政教](../../site/data/jurisprudence.html)
-- → [八十一难](../../site/data/81-hardships.html)
-- → [妖魔社会学](../../site/data/monster-sociology.html)
-- → [心性哲学](../../site/data/philosophy.html)
+- → [法律与政教](../../../site/data/jurisprudence.html)
+- → [八十一难](../../../site/data/81-hardships.html)
+- → [妖魔社会学](../../../site/data/monster-sociology.html)
+- → [心性哲学](../../../site/data/philosophy.html)
 
 ## 章节导航
 
 - ← [第043回 黑河妖孽擒僧去西洋龙子捉鼍回](chapter-043.md)
 - → [第045回 三清观大圣留名](chapter-045.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-043.md) · [下一回](chapter-045.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-043.md) · [下一回](chapter-045.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

@@ -191,5 +191,5 @@ in_search_index: true
 
 ---
 
-> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../site/index.html) · [法术阵法可视化](../../site/data/magic-system.html) · [权力与资源可视化](../../site/data/power-resources.html) · [玉帝](character-112.md) · [王母娘娘](character-117.md) · [二郎神](character-010.md) · [哪吒](character-024.md) · [菩提祖师](character-151.md)
+> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../../site/index.html) · [法术阵法可视化](../../../site/data/magic-system.html) · [权力与资源可视化](../../../site/data/power-resources.html) · [玉帝](character-112.md) · [王母娘娘](character-117.md) · [二郎神](character-010.md) · [哪吒](character-024.md) · [菩提祖师](character-151.md)
 > 关联文化背景：[法器与兵器器物体系](../topics/culture-033.md)

@@ -3,7 +3,7 @@
 > 本目录承载《西游记》文本分析脚本与可视化站点工程化工具。
 > 数据分析脚本按 A-AH 34 类分目录组织，详见 [STRUCTURE.md](../STRUCTURE.md)。
 > 根级工具脚本（截图审查 / 静态检查 / 批量修复）登记在本文件。
-> **历史一次性脚本已归档至 [`archive/scripts/`](../archive/scripts/)（历次治理：W446 · W735 · W977 批量退役；逐组台账见 [archive/README.md](../archive/README.md)），保留 git 历史备查，不再参与日常工作流。**
+> **历史一次性脚本已归档至 `archive/scripts/`（历次治理：W446 · W735 · W977 批量退役；逐组台账见 `archive/README.md`），保留 git 历史备查，不再参与日常工作流。**
 > **调用形态**：下表 `python <脚本>` 是**可移植形态**（CI 跑 `ubuntu-latest`·Linux/macOS 通用）；**本机 PowerShell 侧** `python`/`python3` 是应用执行存根（命令存在但调用即静默失败）→ 该侧请写 `py -3 <脚本>`（三语境口径见 [AGENTS.md](../AGENTS.md) §4.3）。
 > **工具清单**：原逐件工具清单 `output/tools-inventory.md` 与目录文档刷新链 `gen_folder_docs.py` 已随 W1521 目录文档层退役；本文件只留场景路由与高频工具精选。
 

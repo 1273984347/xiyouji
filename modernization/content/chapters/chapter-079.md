@@ -138,14 +138,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [关系链接](../../site/data/relationships.html)：寿星、白鹿、白面狐狸、比丘国王、唐僧师徒的关系图谱
-- [妖怪社会学](../../site/data/monster-sociology.html)：坐骑下凡为妖的典型样本
-- [哲学可视化](../../site/data/philosophy.html)：剖心剧场的心学寓言
-- [认知心理](../../site/data/cognitive-psychology.html)：国王认知失调与妖邪操纵
+- [关系链接](../../../site/data/relationships.html)：寿星、白鹿、白面狐狸、比丘国王、唐僧师徒的关系图谱
+- [妖怪社会学](../../../site/data/monster-sociology.html)：坐骑下凡为妖的典型样本
+- [哲学可视化](../../../site/data/philosophy.html)：剖心剧场的心学寓言
+- [认知心理](../../../site/data/cognitive-psychology.html)：国王认知失调与妖邪操纵
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-078.md) · [下一回](chapter-080.md) · [站点首页](../../site/index.html) · [人物出场数据](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-078.md) · [下一回](chapter-080.md) · [站点首页](../../../site/index.html) · [人物出场数据](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [观音](../characters/character-167.md)
 
 

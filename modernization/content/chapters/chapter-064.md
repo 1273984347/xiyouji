@@ -143,14 +143,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [哲学](../../site/data/philosophy.html)：拂云叟"道本中国反求西方"的禅道辩难，对应取经合法性追问的关键节点
-- [美学时尚](../../site/data/aesthetics.html)：木仙庵联诗、禅心似月之句，文人雅集的美学包装与妖局之辨
-- [认知心理](../../site/data/cognitive-psychology.html)：从"谈玄论道"到"美人局"的递进诱捕，三藏"得意情乐怀开"的认知松懈临界点
-- [文化错位](../../site/data/cultural-misreading.html)：道家本土立场对西行求法的诘难，三教之争与"道本中国"的文化主体性张力
+- [哲学](../../../site/data/philosophy.html)：拂云叟"道本中国反求西方"的禅道辩难，对应取经合法性追问的关键节点
+- [美学时尚](../../../site/data/aesthetics.html)：木仙庵联诗、禅心似月之句，文人雅集的美学包装与妖局之辨
+- [认知心理](../../../site/data/cognitive-psychology.html)：从"谈玄论道"到"美人局"的递进诱捕，三藏"得意情乐怀开"的认知松懈临界点
+- [文化错位](../../../site/data/cultural-misreading.html)：道家本土立场对西行求法的诘难，三教之争与"道本中国"的文化主体性张力
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-063.md) · [下一回](chapter-065.md) · [站点首页](../../site/index.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-063.md) · [下一回](chapter-065.md) · [站点首页](../../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md)
 
 

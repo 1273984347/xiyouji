@@ -191,9 +191,9 @@ track: 学术研究
 
 ## 十一、关联可视化
 
-- [批评史长卷](../../site/data/criticism-history.html)——历代评点的效果历史谱系
-- [源流演变](../../site/data/text-evolution.html)——文本演变的物质历史与理解前提
-- [互文性关系图谱](../../site/data/intertextuality-network.html)——互文网络与视域融合
+- [批评史长卷](../../../site/data/criticism-history.html)——历代评点的效果历史谱系
+- [源流演变](../../../site/data/text-evolution.html)——文本演变的物质历史与理解前提
+- [互文性关系图谱](../../../site/data/intertextuality-network.html)——互文网络与视域融合
 
 ## 十二、双索引链接
 

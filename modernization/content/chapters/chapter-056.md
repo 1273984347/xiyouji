@@ -192,14 +192,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 56 回对应"取经中期·离心期"，anger_level 8·restraint_level 3——紧箍咒失灵的临界点
-- [师徒关系演化](../../site/data/relationships.html)：唐僧第二次驱逐悟空，"完成者"沙僧再度沉默，团队角色失衡加剧
-- [风险评估表](../../site/data/risk-project.html)：师徒二次决裂被列为风险评分次高（85 分），仅次于白骨精事件
-- [法理与私刑边界](../../site/data/jurisprudence.html)：悟空"割首示众"列入私刑审判典型案例，对照现代法治的"程序正义"缺失
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 56 回对应"取经中期·离心期"，anger_level 8·restraint_level 3——紧箍咒失灵的临界点
+- [师徒关系演化](../../../site/data/relationships.html)：唐僧第二次驱逐悟空，"完成者"沙僧再度沉默，团队角色失衡加剧
+- [风险评估表](../../../site/data/risk-project.html)：师徒二次决裂被列为风险评分次高（85 分），仅次于白骨精事件
+- [法理与私刑边界](../../../site/data/jurisprudence.html)：悟空"割首示众"列入私刑审判典型案例，对照现代法治的"程序正义"缺失
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-055.md) · [下一回](chapter-057.md) · [站点首页](../../site/index.html) · [哲学可视化](../../site/data/philosophy.html) · [法理经济可视化](../../site/data/jurisprudence.html) · [关系演化可视化](../../site/data/relationships.html) · [风险评估可视化](../../site/data/risk-project.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-055.md) · [下一回](chapter-057.md) · [站点首页](../../../site/index.html) · [哲学可视化](../../../site/data/philosophy.html) · [法理经济可视化](../../../site/data/jurisprudence.html) · [关系演化可视化](../../../site/data/relationships.html) · [风险评估可视化](../../../site/data/risk-project.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [玉帝](../characters/character-112.md)
 
 ## 深度解读

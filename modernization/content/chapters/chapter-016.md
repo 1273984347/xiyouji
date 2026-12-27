@@ -133,14 +133,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 16 回对应"贪念诱发期"，restraint 首次显著波动
-- [八十一难分布](../../site/data/81-hardships.html)：失袈裟为取经路上首次"内部失物"危机
-- [妖怪社会学](../../site/data/monster-sociology.html)：黑风山妖精集团——文化型妖怪的群像
-- [团队关系可视化](../../site/data/relationships.html)：悟空卖弄引发师父 admonish
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 16 回对应"贪念诱发期"，restraint 首次显著波动
+- [八十一难分布](../../../site/data/81-hardships.html)：失袈裟为取经路上首次"内部失物"危机
+- [妖怪社会学](../../../site/data/monster-sociology.html)：黑风山妖精集团——文化型妖怪的群像
+- [团队关系可视化](../../../site/data/relationships.html)：悟空卖弄引发师父 admonish
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-015.md) · [下一回](chapter-017.md) · [站点首页](../../site/index.html) · [心猿心性曲线](../../site/data/philosophy.html) · [八十一难分布](../../site/data/81-hardships.html) · [妖怪社会学](../../site/data/monster-sociology.html) · [团队关系可视化](../../site/data/relationships.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-015.md) · [下一回](chapter-017.md) · [站点首页](../../../site/index.html) · [心猿心性曲线](../../../site/data/philosophy.html) · [八十一难分布](../../../site/data/81-hardships.html) · [妖怪社会学](../../../site/data/monster-sociology.html) · [团队关系可视化](../../../site/data/relationships.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md)
 
 

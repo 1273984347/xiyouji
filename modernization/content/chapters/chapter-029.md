@@ -134,14 +134,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第二十九回悟空缺席，心猿离队期取经队伍战斗力曲线下探
-- [贝尔宾团队角色](../../site/data/relationships.html)：八戒"出恭"逃走，Completer-Finisher 角色缺位
-- [人物出场数据](../../site/data/character-appearance.html)：百花羞、黄袍怪、宝象国王首次出场
-- [八十一难分布](../../site/data/81-hardships.html)：宝象国黄袍怪事件为"人妖混居"型灾难样本
+- [心猿心性曲线](../../../site/data/philosophy.html)：第二十九回悟空缺席，心猿离队期取经队伍战斗力曲线下探
+- [贝尔宾团队角色](../../../site/data/relationships.html)：八戒"出恭"逃走，Completer-Finisher 角色缺位
+- [人物出场数据](../../../site/data/character-appearance.html)：百花羞、黄袍怪、宝象国王首次出场
+- [八十一难分布](../../../site/data/81-hardships.html)：宝象国黄袍怪事件为"人妖混居"型灾难样本
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-028.md) · [下一回](chapter-030.md) · [站点首页](../../site/index.html) · [团队关系可视化](../../site/data/relationships.html) · [人物出场可视化](../../site/data/character-appearance.html) · [商业模型可视化](../../site/data/business-model.html) · [风险与项目可视化](../../site/data/risk-project.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-028.md) · [下一回](chapter-030.md) · [站点首页](../../../site/index.html) · [团队关系可视化](../../../site/data/relationships.html) · [人物出场可视化](../../../site/data/character-appearance.html) · [商业模型可视化](../../../site/data/business-model.html) · [风险与项目可视化](../../../site/data/risk-project.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [观音](../characters/character-167.md)
 
 

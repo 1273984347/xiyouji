@@ -1,3 +1,16 @@
+### W1551（2026-12-27）：INV-20 根因清偿——派生链接重定位契约 + 归档断链清理（全仓 36,709 链接 0 broken）
+
+> **来源**：用户 2026-12-27 裁决「根治 1157 条内容断链」并批准推送 W1545–W1550 六笔后合并 #193；推送闸暴露全仓链接 1,157 broken（INV-20 已登记 known-gap 1,142 + 15 条归档残留），按用户裁决从根因根治，不采用排除/豁免。
+> - **根因**：`modernization/tools/normalize.py` 仅对内容包内 `.md` 链接做源→输出目录重定位，非 `.md`（`../../site/*.html`、`../../scripts/*.py`）与内容包外 `.md`（`../../CHANGELOG.md`）原样照搬；派生包目录层级与源不同，派生后指向不存在的 `modernization/site/*`。另 `schema_path.parent` 未 mkdir，重跑管线在 `entities/characters.schema.json` 处崩溃。
+> - **机制修（防复发）**：新增 `modernization/tools/link_relocation.py` 统一重定位契约（按源路径解析真实目标，fail-closed 仅放行仓库根内现存文件，再算输出目录相对路径）；`normalize.py` 两处分支统一调用该契约并补齐 schema 子目录 mkdir。
+> - **原位迁移（保加工结果）**：新增 `modernization/tools/relocate_content_links.py`，按 `index.json` 的 `path ↔ original_path` 映射原位重定位现存派生包失效链接（246 文件 / 673 行，只改失效 target，不重跑初版 normalize，避免覆盖后续引文核验/实体聚合加工结果）；`--check` 提供可复算回归判据。
+> - **归档断链清理（15 条）**：按 W1544「归档机制退役·git 历史可恢复」与 INV-12「去链接保文字」清理 `.github/workflows/README.md`、`AGENTS.md`、`CHANGELOG.md`、`HANDOVER.md`、`scripts/README.md`、`STRUCTURE.md`、`xiyouji-agent-web/deploy/pg/README.md` 中指向已移出 `archive/*` 与 `docs/11-方案报告/*` 的 15 条链接。
+> - **契约归零**：`modernization/stats/invariants.json` INV-20 `known-gap→enforced`、棘轮 `1,142→0`；同步 `modernization/README.md` 与 `modernization/reports/xiyouji-invariants-registry.md`。
+> - **L-30 / T15 连带清偿（MUT-009 顶槽跟槽）**：收官链 mutation 步暴露 W1548 遗留缺口——第 41 槽 C2 只比对 `gates.md` 条目 max，顶槽 85→86 后 MUT-009 仍变异第 85 条 ⇒ 不转红；根因修法＝恢复第 85/86 条边界 + MUT-009 目标跟到顶槽 86 + 同步 `gates.md` 变异表 + 新增 `test_mut009_targets_current_gates_top_slot`（新增槽位漏同步即红，转机器判据）⇒ `MUT-009 turned_red: true`、34/34 变异全绿；`docs/00-导读/遗留总账.md` L-30 闭合（未清偿 1→0）、`TODOS.md` T15 完成即删。
+> - **验证**：`lint_links_rs.exe --dir .` 36,709 链接 0 broken（Python 正本同口径）；`check_invariants.py --strict` 19 pass / 0 fail / 0 known-gap / 3 manual；`check_content_sync.py` PASS；`verify_delivery.py --scope full --no-replay` 89 段全绿。
+> - **状态**：已落地（认领 W1551·待收官提交）。
+> - **文件**：modernization/tools/link_relocation.py、modernization/tools/relocate_content_links.py、modernization/tools/normalize.py、modernization/content/、modernization/stats/invariants.json、modernization/README.md、modernization/reports/xiyouji-invariants-registry.md、.github/workflows/README.md、AGENTS.md、CHANGELOG.md、HANDOVER.md、STRUCTURE.md、scripts/README.md、xiyouji-agent-web/deploy/pg/README.md、docs/agent/gates.md、scripts/output/mutation-specs.json、scripts/output/stats.json、tests/unit/test_mutation_specs.py、TODOS.md、docs/00-导读/遗留总账.md
+
 ### W1550（2026-12-27）：待办登记批：T12 事项改为明确行动指令（设计层施工：双品牌令牌 + charts.css + 弃用清单 + 全量门禁验证）
 
 > **来源**：用户 2026-12-27 指示「先不做施工，请把待办内容写成：按规格开始设计层施工——落地双品牌令牌、charts.css 和弃用清单，并运行全量门禁验证」。
@@ -785,13 +798,13 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1550），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1551），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
 > **方案 D 形态切换（W711 生效）**：自 W711 段起，CHANGELOG 段标题去 v 号（新形态 `### W###（日期）：标题`）；W001-W1000 段保留 `### vX.Y.Z（日期）：W###` 历史形态不改写；v 号降格为阶段标签（v2.3·无 patch）；CITATION.cff version 改批次号形态（"W###"·CFF free string）；file-index 历史条目保留 v 引用、新增条目 W only。
 >
-> **历史版本归档**：v0.1 - v2.3.17（W001-W1000）已迁移至 [archive/docs/CHANGELOG-ARCHIVE-tier2.md](archive/docs/CHANGELOG-ARCHIVE-tier2.md)（W513 二级归档）；W422 再归档 v2.3.18-v2.3.31（W400-W416）段；W511 归档 v2.3.32-v2.3.82（W417-W464）段 + v2.3.83（W484）段至 [CHANGELOG-ARCHIVE.md](archive/docs/CHANGELOG-ARCHIVE.md)。W681 归档 v2.3.84-v2.3.249（W485-W649）段至 [CHANGELOG-ARCHIVE.md](archive/docs/CHANGELOG-ARCHIVE.md)。W736 再归档 v2.3.250-v2.3.293（W650-W699）段至 [CHANGELOG-ARCHIVE.md](archive/docs/CHANGELOG-ARCHIVE.md)（源文件超 50KB/500 行阈值）。本文件正本按 110 段窗滚动（W960 窗口制·正本最老段随批推进·早期形态：W650-W710 段用历史 vX.Y.Z 形态·W711+ 段用批次键 W### 形态）。
+> **历史版本归档**：v0.1 - v2.3.17（W001-W1000）已迁移至 `archive/docs/CHANGELOG-ARCHIVE-tier2.md`（W513 二级归档）；W422 再归档 v2.3.18-v2.3.31（W400-W416）段；W511 归档 v2.3.32-v2.3.82（W417-W464）段 + v2.3.83（W484）段至 `archive/docs/CHANGELOG-ARCHIVE.md`。W681 归档 v2.3.84-v2.3.249（W485-W649）段至 `archive/docs/CHANGELOG-ARCHIVE.md`。W736 再归档 v2.3.250-v2.3.293（W650-W699）段至 `archive/docs/CHANGELOG-ARCHIVE.md`（源文件超 50KB/500 行阈值）。本文件正本按 110 段窗滚动（W960 窗口制·正本最老段随批推进·早期形态：W650-W710 段用历史 vX.Y.Z 形态·W711+ 段用批次键 W### 形态）。
 >
 > **全站页数口径**（W459 建·W702 实跑刷新，各门禁分母不同）：HTML 共 878<!--stats:html_total--> 页（site/data 91<!--stats:site_data_html--> + site/en 138<!--stats:site_en_html--> + site 根 10<!--stats:site_root_html--> + site/reader 639<!--stats:site_reader_html-->）；CSP 覆盖 877<!--stats:csp_covered--> 页（排除 `_template.html`）；check_js_syntax/check_structure 扫 876<!--stats:scan_files--> 文件（再排除 `_shell.html`）；check_seo_head 扫 876<!--stats:seo_scanned--> 页（site 全树减两个模板壳）；inline_css 同步 641<!--stats:inline_css_pages--> 页（site 全树含 INLINED 标记页）；「可视化页 90<!--stats:visualization_pages-->」= site/data 88 减 `_shell.html`。
 >

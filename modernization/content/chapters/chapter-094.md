@@ -150,14 +150,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [哲学可视化](../../site/data/philosophy.html)：外喜内忧、以静制动的心性辩证
-- [关系链接](../../site/data/relationships.html)：天竺国王、假公主、唐僧师徒的关系图谱
-- [妖怪社会学](../../site/data/monster-sociology.html)：假公主色欲型妖邪的伪装策略
-- [认知心理](../../site/data/cognitive-psychology.html)：唐僧情绪劳动与行者分身侦察的认知博弈
+- [哲学可视化](../../../site/data/philosophy.html)：外喜内忧、以静制动的心性辩证
+- [关系链接](../../../site/data/relationships.html)：天竺国王、假公主、唐僧师徒的关系图谱
+- [妖怪社会学](../../../site/data/monster-sociology.html)：假公主色欲型妖邪的伪装策略
+- [认知心理](../../../site/data/cognitive-psychology.html)：唐僧情绪劳动与行者分身侦察的认知博弈
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-093.md) · [下一回](chapter-095.md) · [站点首页](../../site/index.html) · [人物出场数据](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-093.md) · [下一回](chapter-095.md) · [站点首页](../../../site/index.html) · [人物出场数据](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md)
 
 

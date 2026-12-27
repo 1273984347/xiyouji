@@ -156,14 +156,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [哲学](../../site/data/philosophy.html)：姹女育阳与心猿护主的阴阳对峙，慈悲与智慧的根本错位之哲思
-- [妖怪社会学](../../site/data/monster-sociology.html)：妖精以弱女相色诱采阳的"育阳"产业，明代房中术与采补之术的社会映射
-- [人物关系](../../site/data/relationships.html)：唐僧-悟空的师徒信任裂痕，妖精-唐僧的捕猎者与猎物关系
-- [心性认知](../../site/data/cognitive-psychology.html)：肉眼凡胎与火眼金睛的认知差异，慈悲作为结构性弱点的心理机制
+- [哲学](../../../site/data/philosophy.html)：姹女育阳与心猿护主的阴阳对峙，慈悲与智慧的根本错位之哲思
+- [妖怪社会学](../../../site/data/monster-sociology.html)：妖精以弱女相色诱采阳的"育阳"产业，明代房中术与采补之术的社会映射
+- [人物关系](../../../site/data/relationships.html)：唐僧-悟空的师徒信任裂痕，妖精-唐僧的捕猎者与猎物关系
+- [心性认知](../../../site/data/cognitive-psychology.html)：肉眼凡胎与火眼金睛的认知差异，慈悲作为结构性弱点的心理机制
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-079.md) · [下一回](chapter-081.md) · [站点首页](../../site/index.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-079.md) · [下一回](chapter-081.md) · [站点首页](../../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md)
 
 

@@ -141,14 +141,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 14 回对应"服从期"起点，restraint 从 0 跃至 5
-- [紧箍咒案例·外部执行控制/CBT 对应](../../site/data/cognitive-psychology.html)：紧箍咒作为外部执行装置的典型样本
-- [贝尔宾团队角色](../../site/data/relationships.html)：取经团队 Forming 阶段起点
-- [KPI 里程碑](../../site/data/risk-project.html)：取经团队正式组建的关键节点
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 14 回对应"服从期"起点，restraint 从 0 跃至 5
+- [紧箍咒案例·外部执行控制/CBT 对应](../../../site/data/cognitive-psychology.html)：紧箍咒作为外部执行装置的典型样本
+- [贝尔宾团队角色](../../../site/data/relationships.html)：取经团队 Forming 阶段起点
+- [KPI 里程碑](../../../site/data/risk-project.html)：取经团队正式组建的关键节点
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-013.md) · [下一回](chapter-015.md) · [站点首页](../../site/index.html) · [人物出场数据](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-013.md) · [下一回](chapter-015.md) · [站点首页](../../../site/index.html) · [人物出场数据](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md)
 
 

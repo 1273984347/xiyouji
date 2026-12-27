@@ -166,4 +166,4 @@ facet: 金角大王
 
 ---
 
-> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../site/index.html) · [妖怪谱系深度分析](character-058.md) · [银角大王](character-195.md) · [黄袍怪](character-209.md) · [九头虫](character-005.md) · [八十一难](../../site/data/81-hardships.html)
+> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../../site/index.html) · [妖怪谱系深度分析](character-058.md) · [银角大王](character-195.md) · [黄袍怪](character-209.md) · [九头虫](character-005.md) · [八十一难](../../../site/data/81-hardships.html)

@@ -151,7 +151,7 @@ couplet:
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-002.md) · [下一回](chapter-004.md) · [站点首页](../../site/index.html) · [法术阵法可视化](../../site/data/magic-system.html) · [权力与资源可视化](../../site/data/power-resources.html) · [命运与轮回可视化](../../site/data/karma-reincarnation.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-002.md) · [下一回](chapter-004.md) · [站点首页](../../../site/index.html) · [法术阵法可视化](../../../site/data/magic-system.html) · [权力与资源可视化](../../../site/data/power-resources.html) · [命运与轮回可视化](../../../site/data/karma-reincarnation.html) · [哲学可视化](../../../site/data/philosophy.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [玉帝](../characters/character-112.md)
 
 

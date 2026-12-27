@@ -208,10 +208,10 @@ track: 教学讲解
 
 ## 七、关联可视化
 
-1. [美学可视化](../../site/data/aesthetics.html)——石猴-蟠桃-白骨-真经四大意象的造化-欲望-虚妄-觉悟美学谱系可视化
-2. [心猿哲学可视化](../../site/data/philosophy.html)——意象谱系对应的心猿伏起轨迹，从造化到觉悟的意象-哲学双轴
-3. [人物出场](../../site/data/character-appearance.html)——石猴、蟠桃、白骨、真经四大意象节点的人物出场密度对照
-4. [批评史可视化](../../site/data/criticism-history.html)——刘勰意象论与庞德/艾略特/巴什拉意象论的中西批评史对话长卷
+1. [美学可视化](../../../site/data/aesthetics.html)——石猴-蟠桃-白骨-真经四大意象的造化-欲望-虚妄-觉悟美学谱系可视化
+2. [心猿哲学可视化](../../../site/data/philosophy.html)——意象谱系对应的心猿伏起轨迹，从造化到觉悟的意象-哲学双轴
+3. [人物出场](../../../site/data/character-appearance.html)——石猴、蟠桃、白骨、真经四大意象节点的人物出场密度对照
+4. [批评史可视化](../../../site/data/criticism-history.html)——刘勰意象论与庞德/艾略特/巴什拉意象论的中西批评史对话长卷
 
 ---
 
@@ -234,5 +234,5 @@ track: 教学讲解
 
 > **W288 | A6 诗词·意象谱系维度 | v2.2.37 | 意象谱系篇** · 四理论家（庞德+艾略特+巴什拉+刘勰）+ 四核心概念（直接处理+客观对应物+意象现象学+意象生成论）+ 4 line 号（522/726/2306/7085）· 与 W226/W227/W228/W288"词牌-意象"维度对话 + 与 W194"景物-意象"对话 + 与 W192"思想-意象"对话 + 与 W225"民间-意象"对话
 
-> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [太上老君](../characters/character-041.md) · [白骨精](../characters/character-122.md) · [第4回](../chapters/chapter-004.md) · [第27回](../chapters/chapter-027.md) · [第5回](../chapters/chapter-005.md)

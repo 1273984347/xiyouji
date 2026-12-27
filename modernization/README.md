@@ -24,7 +24,7 @@
 - `tools/validate.py content` 校验全绿：878 个 Markdown、ID 全唯一、errors/warnings 为空，44/44 数据集通过 schema。
 - 逐回解读 1–100 回齐全，原文 1–100 回齐全并带段落锚点（`source-001#p012` 形式）。
 - 人物聚合：129 个实体覆盖 241 条条目，无遗漏、无重复归属；主条目 130 个（金角银角双主条目）；`in_search_index` 为 true 229 / false 12（存档变体与合集退出检索）。
-- 内部 `.md` 链接 resolved 3,841 / broken **0**（原 147 条断链已清理：77 条导航链接改指内容包 README、70 条包外链接去链接保文字，清单见 `stats/link-fix-manifest.json`）；另有 1,142 条指向旧站 `site/*.html` 的链接在内容包布局下断开，记为 known-gap（INV-20），待新站方向定后改指或清理。
+- 内部 `.md` 链接 resolved 3,841 / broken **0**（原 147 条断链已清理：77 条导航链接改指内容包 README、70 条包外链接去链接保文字，清单见 `stats/link-fix-manifest.json`）；另有 1,142 条指向旧站 `site/*.html` 的链接曾因派生目录层级变化断开（原 INV-20 known-gap），已由 `tools/link_relocation.py` 重定位契约与 `tools/relocate_content_links.py` 原位迁移根治，现全仓 0 broken、INV-20 归零为 enforced。
 - 段落级引用对齐：5,699 条 `source_refs` 中 644 条（高置信 600、中置信 44）已回写段落锚点，覆盖 275 篇文档；逐回解读 100/100 回全部高置信对齐；497 条显式原文引文误引 0 条。详见 `reports/xiyouji-citation-alignment.md`。
 - 引文核验：15,891 条候选引文逐条分级（exact 10,405 / near 266 / paraphrase 309 / not_found 362 / other_source 4,549）；文档核验状态已回写。详见 `reports/xiyouji-citation-verification.md`。
 - 人物关系图谱：129 节点 / 738 边（显式关系边 107 条带证据、共现边 631 条标注为推断信号）；观音连接度最高（60）。详见 `reports/xiyouji-character-graph.md`，数据 `stats/character-graph.json`。

@@ -144,17 +144,17 @@ couplet:
 
 ## 关联数据可视化
 
-- → [关系网络](../../site/data/relationships.html)
-- → [八十一难](../../site/data/81-hardships.html)
-- → [法宝体系](../../site/data/magic-system.html)
-- → [心性哲学](../../site/data/philosophy.html)
+- → [关系网络](../../../site/data/relationships.html)
+- → [八十一难](../../../site/data/81-hardships.html)
+- → [法宝体系](../../../site/data/magic-system.html)
+- → [心性哲学](../../../site/data/philosophy.html)
 
 ## 章节导航
 
 - ← [第020回 黄风岭唐僧有难半山中八戒争先](chapter-020.md)
 - → [第022回 八戒大战流沙河](chapter-022.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-020.md) · [下一回](chapter-022.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-020.md) · [下一回](chapter-022.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

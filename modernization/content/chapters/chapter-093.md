@@ -149,14 +149,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [哲学可视化](../../site/data/philosophy.html)：给孤独园佛迹与色欲劫难的心性辩证
-- [关系链接](../../site/data/relationships.html)：布金寺老僧、真假公主、唐僧师徒的关系图谱
-- [妖怪社会学](../../site/data/monster-sociology.html)：假公主采阳成仙的色诱型妖邪
-- [认知心理](../../site/data/cognitive-psychology.html)：唐僧"外喜内忧"与行者"倚婚降怪"的认知博弈
+- [哲学可视化](../../../site/data/philosophy.html)：给孤独园佛迹与色欲劫难的心性辩证
+- [关系链接](../../../site/data/relationships.html)：布金寺老僧、真假公主、唐僧师徒的关系图谱
+- [妖怪社会学](../../../site/data/monster-sociology.html)：假公主采阳成仙的色诱型妖邪
+- [认知心理](../../../site/data/cognitive-psychology.html)：唐僧"外喜内忧"与行者"倚婚降怪"的认知博弈
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-092.md) · [下一回](chapter-094.md) · [站点首页](../../site/index.html) · [人物出场数据](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-092.md) · [下一回](chapter-094.md) · [站点首页](../../../site/index.html) · [人物出场数据](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 > 关联分析：[唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md)
 
 

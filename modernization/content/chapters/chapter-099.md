@@ -141,14 +141,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 99 回对应"觉悟期"终点，restraint 趋于稳定，智慧跃升
-- [八十一难分布](../../site/data/81-hardships.html)：第八十一难"老鼋翻身"于本回完成，九九归真
-- [命运与轮回](../../site/data/karma-reincarnation.html)：通天河旧地重游，老鼋旧债清算，因果闭环
-- [取经路线全程](../../site/data/journey-route.html)：通天河为去程第八难与归程第八十一难的双节点
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 99 回对应"觉悟期"终点，restraint 趋于稳定，智慧跃升
+- [八十一难分布](../../../site/data/81-hardships.html)：第八十一难"老鼋翻身"于本回完成，九九归真
+- [命运与轮回](../../../site/data/karma-reincarnation.html)：通天河旧地重游，老鼋旧债清算，因果闭环
+- [取经路线全程](../../../site/data/journey-route.html)：通天河为去程第八难与归程第八十一难的双节点
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-098.md) · [下一回](chapter-100.md) · [站点首页](../../site/index.html) · [心猿心性曲线](../../site/data/philosophy.html) · [八十一难分布](../../site/data/81-hardships.html) · [命运与轮回](../../site/data/karma-reincarnation.html) · [取经路线全程](../../site/data/journey-route.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-098.md) · [下一回](chapter-100.md) · [站点首页](../../../site/index.html) · [心猿心性曲线](../../../site/data/philosophy.html) · [八十一难分布](../../../site/data/81-hardships.html) · [命运与轮回](../../../site/data/karma-reincarnation.html) · [取经路线全程](../../../site/data/journey-route.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [观音](../characters/character-167.md)
 
 

@@ -145,4 +145,4 @@ in_search_index: true
 
 ---
 
-> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../site/index.html) · [势力分布](../../site/data/power-resources.html) · [取经团队关系网络](../../site/data/relationships.html) · [观音](character-167.md) · [如来](character-054.md) · [灵吉菩萨](character-093.md) · [玉帝](character-112.md) · [太上老君](character-041.md) · [孙悟空](character-061.md)
+> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../../site/index.html) · [势力分布](../../../site/data/power-resources.html) · [取经团队关系网络](../../../site/data/relationships.html) · [观音](character-167.md) · [如来](character-054.md) · [灵吉菩萨](character-093.md) · [玉帝](character-112.md) · [太上老君](character-041.md) · [孙悟空](character-061.md)

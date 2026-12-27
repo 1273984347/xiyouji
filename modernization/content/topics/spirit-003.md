@@ -144,7 +144,7 @@ track: 教学讲解
 
 读西游读到这里，不妨问一句——**你的六耳，现在在哪里？** 是被你打死了，还是被你认下了？
 
-[philosophy.html](../../site/data/philosophy.html) 画了心猿的伏起轨迹，[character-appearance.html](../../site/data/character-appearance.html) 可以看 5 个人的出场密度——两者合看，便是自我整合的地图。
+[philosophy.html](../../../site/data/philosophy.html) 画了心猿的伏起轨迹，[character-appearance.html](../../../site/data/character-appearance.html) 可以看 5 个人的出场密度——两者合看，便是自我整合的地图。
 
 整合没有完成态。你以为走到了终点，下一难会翻开新的一层——**人这一生，就是在反复整合中度过。**
 
@@ -152,4 +152,4 @@ track: 教学讲解
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [哲学可视化](../../site/data/philosophy.html) · [人物出场](../../site/data/character-appearance.html) · [元认知地图](cognition-001.md)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [哲学可视化](../../../site/data/philosophy.html) · [人物出场](../../../site/data/character-appearance.html) · [元认知地图](cognition-001.md)

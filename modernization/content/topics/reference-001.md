@@ -67,19 +67,19 @@ track: 学术研究
 
 | 编号 | 引用（GB/T 7714） | 关键观点 / 特点 | 本项目引用位置 |
 |---|---|---|---|
-| V01 | 世德堂本《新刻出像官板大字西游记》[M]. 明万历二十年（1592）金陵世德堂刻本. 藏中国台北故宫博物院、日本日光轮王寺、天理图书馆. | 现存最早完整百回刻本，题"华阳洞天主人校"，作者信息在刻本层面即已失落. 卷三、卷九、卷十三、卷十五、卷十八有缺页. 本项目以之为底本. | [成书背景](culture-008.md) · [版本演变](culture-034.md) · 版本概览 · [text-evolution.html](../../site/data/text-evolution.html) · [timeline.html](../../site/data/timeline.html) · [红孩儿](../characters/character-138.md) |
-| V02 | 《大唐三藏取经诗话》[M]. 南宋瓦舍说经话本. | 现存最早西游故事文本，猴行者已出现，三藏法师为主. 西游故事从历史走向神话的关键节点. | [成书背景](culture-008.md) · [版本演变](culture-034.md) · [text-evolution.html](../../site/data/text-evolution.html) |
+| V01 | 世德堂本《新刻出像官板大字西游记》[M]. 明万历二十年（1592）金陵世德堂刻本. 藏中国台北故宫博物院、日本日光轮王寺、天理图书馆. | 现存最早完整百回刻本，题"华阳洞天主人校"，作者信息在刻本层面即已失落. 卷三、卷九、卷十三、卷十五、卷十八有缺页. 本项目以之为底本. | [成书背景](culture-008.md) · [版本演变](culture-034.md) · 版本概览 · [text-evolution.html](../../../site/data/text-evolution.html) · [timeline.html](../../../site/data/timeline.html) · [红孩儿](../characters/character-138.md) |
+| V02 | 《大唐三藏取经诗话》[M]. 南宋瓦舍说经话本. | 现存最早西游故事文本，猴行者已出现，三藏法师为主. 西游故事从历史走向神话的关键节点. | [成书背景](culture-008.md) · [版本演变](culture-034.md) · [text-evolution.html](../../../site/data/text-evolution.html) |
 | V03 | 杨景贤. 《西游记》杂剧[M]. 元末明初. | 已有"齐天大圣"封号，戏曲化定型的关键节点. | [成书背景](culture-008.md) · [版本演变](culture-034.md) |
-| V04 | 汪象旭, 黄周星. 《西游证道书》[M]. 清康熙二年（1663）序刊. 全名《新镌全像古本西游证道书》. | 清代评本开山之作. 以全真道内丹学说为框架，将百回故事拆解为修炼次第——悟空为"心猿"，八戒为"木母"，沙僧为"黄婆". 首次补入"唐僧出身"故事为第九回. 编者为汪象旭（汪淇）与黄太鸿（黄周星）合作. | [成书背景](culture-008.md) · [版本演变](culture-034.md) · 版本概览 · [佛道思想](culture-003.md) · [元认知地图](cognition-001.md) · [text-evolution.html](../../site/data/text-evolution.html) · [timeline.html](../../site/data/timeline.html) · [牛魔王](../characters/character-100.md) · [六耳猕猴](../characters/character-016.md) |
-| V05 | 陈士斌. 《西游真诠》[M]. 清康熙三十五年（1696）原刊本. 卷首尤侗序. | 内丹派解读的集大成，逐回加评，影响远超证道本，成为有清一代最通行的版本. 此后《新说西游记》（张书绅，清乾隆戊辰1748）等评本迭出. | [成书背景](culture-008.md) · [版本演变](culture-034.md) · 版本概览 · [佛道思想](culture-003.md) · [text-evolution.html](../../site/data/text-evolution.html) |
+| V04 | 汪象旭, 黄周星. 《西游证道书》[M]. 清康熙二年（1663）序刊. 全名《新镌全像古本西游证道书》. | 清代评本开山之作. 以全真道内丹学说为框架，将百回故事拆解为修炼次第——悟空为"心猿"，八戒为"木母"，沙僧为"黄婆". 首次补入"唐僧出身"故事为第九回. 编者为汪象旭（汪淇）与黄太鸿（黄周星）合作. | [成书背景](culture-008.md) · [版本演变](culture-034.md) · 版本概览 · [佛道思想](culture-003.md) · [元认知地图](cognition-001.md) · [text-evolution.html](../../../site/data/text-evolution.html) · [timeline.html](../../../site/data/timeline.html) · [牛魔王](../characters/character-100.md) · [六耳猕猴](../characters/character-016.md) |
+| V05 | 陈士斌. 《西游真诠》[M]. 清康熙三十五年（1696）原刊本. 卷首尤侗序. | 内丹派解读的集大成，逐回加评，影响远超证道本，成为有清一代最通行的版本. 此后《新说西游记》（张书绅，清乾隆戊辰1748）等评本迭出. | [成书背景](culture-008.md) · [版本演变](culture-034.md) · 版本概览 · [佛道思想](culture-003.md) · [text-evolution.html](../../../site/data/text-evolution.html) |
 | V06 | 黄肃秋, 整理. 《西游记》[M]. 北京: 人民文学出版社, 1955 初版; 1980 校注修订版. | 第一部现代学术意义上的整理本. 以世德堂本为底本，参校清代六种刻本. 1980 版增补注释、订正讹误，流传最广，普通读者首选. | [成书背景](culture-008.md) · [版本演变](culture-034.md) · 版本概览 |
 
 ## 二、古代评点
 
 | 编号 | 引用（GB/T 7714） | 关键观点 / 特点 | 本项目引用位置 |
 |---|---|---|---|
-| C01 | 李卓吾先生批评《西游记》[M]. 明刊本.（实为叶昼伪托李贽之名批点） | 首位将《西游记》提升到哲学高度的批评家，提出"释厄"即心性修行解脱密码. "读《西游记》者，不知作者宗旨，定作戏论." 批语活泼犀利，时有洞见. | [cross-time-danmaku.html](../../site/data/cross-time-danmaku.html) · [century-dialogue.html](../../site/data/century-dialogue.html) · [criticism-history.html](../../site/data/criticism-history.html) · [佛道思想](culture-003.md) |
-| C02 | 金圣叹. 金圣叹批评本[M]. 清初.（1608-1661） | 以评点水浒、西厢闻名，对西游评价不高但绕不开，侧面证明西游影响力. | [cross-time-danmaku.html](../../site/data/cross-time-danmaku.html) · v08-embedded-data.js |
+| C01 | 李卓吾先生批评《西游记》[M]. 明刊本.（实为叶昼伪托李贽之名批点） | 首位将《西游记》提升到哲学高度的批评家，提出"释厄"即心性修行解脱密码. "读《西游记》者，不知作者宗旨，定作戏论." 批语活泼犀利，时有洞见. | [cross-time-danmaku.html](../../../site/data/cross-time-danmaku.html) · [century-dialogue.html](../../../site/data/century-dialogue.html) · [criticism-history.html](../../../site/data/criticism-history.html) · [佛道思想](culture-003.md) |
+| C02 | 金圣叹. 金圣叹批评本[M]. 清初.（1608-1661） | 以评点水浒、西厢闻名，对西游评价不高但绕不开，侧面证明西游影响力. | [cross-time-danmaku.html](../../../site/data/cross-time-danmaku.html) · v08-embedded-data.js |
 | C03 | 刘一明. 西游原旨[M]. 清嘉庆十五年（1810）刻本. 二十四卷一百回. | 全真道内丹派评本集大成. 继陈士斌《西游真诠》后进一步阐发"三教合一"金丹大道，有回评与夹批. 将百回故事完全纳入内丹修炼次第解读. | [佛道思想](culture-003.md)（三、全真教与清代证道本） |
 | C04 | 张书绅. 新说西游记[M]. 清乾隆戊辰（1748）刻本. | 清代最通行的评本之一. 折中证道、真诠两派，以儒家"理"释西游，回评详尽. 在北方流传尤广，与南方真诠本形成对峙. | [佛道思想](culture-003.md)（四、儒家思想·六、三教互渗） |
 | C05 | 含晶子. 西游记评注[M]. 清同治年间刻本. | 清代评注本收官之作之一. 以"心学"统摄三教，批语简练. 郭健考为其在清代评注史中地位被长期低估. | [佛道思想](culture-003.md)（五、阳明心学）·[N01 近年新研究](#八近-5-年新研究) |
@@ -89,10 +89,10 @@ track: 学术研究
 
 | 编号 | 引用（GB/T 7714） | 关键观点 / 特点 | 本项目引用位置 |
 |---|---|---|---|
-| A01 | 鲁迅. 中国小说史略[M]. 北京: 人民文学出版社, 1973.（初版 1923-1924） | 第十七篇《明之神魔小说》将《西游记》定位为"神魔小说"，剥离金丹大道宗教附会，完成祛魅手术. 提出"神魔皆有人情，精魅亦通世故"经典论断. 采纳吴承恩作者说，遂成定论. | [成书背景](culture-008.md) · [cross-time-danmaku.html](../../site/data/cross-time-danmaku.html) · [century-dialogue.html](../../site/data/century-dialogue.html) · [criticism-history.html](../../site/data/criticism-history.html) · [学习路径](applied-003.md) |
-| A02 | 胡适. 西游记考证[A]. 见: 胡适文存: 第2集[C]. 上海: 亚东图书馆, 1928.（1923 年初作，系在 1921 年亚东版《西游记》序基础上扩展而成） | 考证作者与版本源流，怀疑作者非吴承恩，开启作者悬疑推理. 认为西游"至多不过是一部很有趣味的滑稽小说，并没有什么微妙的意思"，反对过度解读. | [成书背景](culture-008.md) · [cross-time-danmaku.html](../../site/data/cross-time-danmaku.html) · [century-dialogue.html](../../site/data/century-dialogue.html) · [criticism-history.html](../../site/data/criticism-history.html) · [学习路径](applied-003.md) |
-| A03 | 陈寅恪. 《西游记》玄奘弟子故事之演变[J]. 中央研究院历史语言研究所集刊, 1930, 2(2). | 考据悟空、八戒、沙僧故事源流. 赞同胡适哈奴曼说，对大闹天宫、高老庄招亲等故事进行佛经溯源，认为孙悟空大闹天宫结合了印度史诗《罗摩衍那》哈奴曼传说与汉译佛典《贤愚经》. | [cross-time-danmaku.html](../../site/data/cross-time-danmaku.html) · v08-embedded-data.js |
-| A04 | 郑振铎. 西游记的演化[J]. 时事新报·鉴赏周刊, 1933(2-18). | 梳理西游故事从民间传说到成书的层叠演化过程，建立版本进化树框架. 赞同哈奴曼说，认为孙悟空形象与印度史诗《罗摩衍那》哈奴曼高度相似. | [cross-time-danmaku.html](../../site/data/cross-time-danmaku.html) · v08-embedded-data.js |
+| A01 | 鲁迅. 中国小说史略[M]. 北京: 人民文学出版社, 1973.（初版 1923-1924） | 第十七篇《明之神魔小说》将《西游记》定位为"神魔小说"，剥离金丹大道宗教附会，完成祛魅手术. 提出"神魔皆有人情，精魅亦通世故"经典论断. 采纳吴承恩作者说，遂成定论. | [成书背景](culture-008.md) · [cross-time-danmaku.html](../../../site/data/cross-time-danmaku.html) · [century-dialogue.html](../../../site/data/century-dialogue.html) · [criticism-history.html](../../../site/data/criticism-history.html) · [学习路径](applied-003.md) |
+| A02 | 胡适. 西游记考证[A]. 见: 胡适文存: 第2集[C]. 上海: 亚东图书馆, 1928.（1923 年初作，系在 1921 年亚东版《西游记》序基础上扩展而成） | 考证作者与版本源流，怀疑作者非吴承恩，开启作者悬疑推理. 认为西游"至多不过是一部很有趣味的滑稽小说，并没有什么微妙的意思"，反对过度解读. | [成书背景](culture-008.md) · [cross-time-danmaku.html](../../../site/data/cross-time-danmaku.html) · [century-dialogue.html](../../../site/data/century-dialogue.html) · [criticism-history.html](../../../site/data/criticism-history.html) · [学习路径](applied-003.md) |
+| A03 | 陈寅恪. 《西游记》玄奘弟子故事之演变[J]. 中央研究院历史语言研究所集刊, 1930, 2(2). | 考据悟空、八戒、沙僧故事源流. 赞同胡适哈奴曼说，对大闹天宫、高老庄招亲等故事进行佛经溯源，认为孙悟空大闹天宫结合了印度史诗《罗摩衍那》哈奴曼传说与汉译佛典《贤愚经》. | [cross-time-danmaku.html](../../../site/data/cross-time-danmaku.html) · v08-embedded-data.js |
+| A04 | 郑振铎. 西游记的演化[J]. 时事新报·鉴赏周刊, 1933(2-18). | 梳理西游故事从民间传说到成书的层叠演化过程，建立版本进化树框架. 赞同哈奴曼说，认为孙悟空形象与印度史诗《罗摩衍那》哈奴曼高度相似. | [cross-time-danmaku.html](../../../site/data/cross-time-danmaku.html) · v08-embedded-data.js |
 | A05 | 章培恒. 百回本《西游记》是否吴承恩所作[J]. 社会科学战线, 1983(4). | 20 世纪 80 年代起质疑吴承恩作者说. 论证天启《淮安府志》所记"西游记"未必是百回小说，可能是游记散文；世德堂本涉及大量北方方言与道教内丹术语，与吴承恩南方文士身份不完全吻合. | [成书背景](culture-008.md) |
 | A06 | 刘荫柏. 西游记研究资料[M]. 上海: 上海古籍出版社, 1990. | 西游记研究资料汇编权威之作. 辑录历代关于作者、版本、本事、评论的原始文献，附编者按语. 为现代西游学奠定文献学基础. | [成书背景](culture-008.md)（一、作者之谜） |
 | A07 | 张锦池. 西游记考论[M]. 哈尔滨: 黑龙江教育出版社, 1997. | 考论并重. 提出西游成书"世代累积型"说的重要论证，对世德堂本与前期文本关系有精考. 作者身份问题提出"鲁府尹"新说. | [成书背景](culture-008.md)（一、作者之谜） |
@@ -144,10 +144,10 @@ track: 学术研究
 
 | 编号 | 人物 | 关键观点 / 史料 | 本项目引用位置 |
 |---|---|---|---|
-| M01 | 毛泽东（1893-1976） | 熟读《西游记》. 1945 年重庆谈判时与民主党派人士聊一小时西游，大赞悟空"反权威"——表面说猴哥，实际针砭蒋介石独裁，"用文化暗号谈政治"顶级案例. 提出"唐僧百折不回、悟空反权威、八戒艰苦奋斗、白龙马任劳任怨"四角色论. | [cross-time-danmaku.html](../../site/data/cross-time-danmaku.html) · [century-dialogue.html](../../site/data/century-dialogue.html) · [ai-dialogue.html](../../site/data/ai-dialogue.html) · v08-embedded-data.js |
-| M02 | 林语堂（1895-1976） | 用荣格心理学原型理论对读西游角色，将悟空视为叛逆少年原型，八戒视为真实打工人原型（荣格阴影原型）. | [cross-time-danmaku.html](../../site/data/cross-time-danmaku.html) · [century-dialogue.html](../../site/data/century-dialogue.html) · [ai-dialogue.html](../../site/data/ai-dialogue.html) · v08-embedded-data.js |
-| M03 | 钱钟书（1910-1998） | 1980 年代致信央视杨洁导演，指出"一口钟"应为无袖长外衣（明清俗语，类似斗篷）非庙堂之钟，导演收信后专门重拍. 读书仔细的细节狂魔典范. | [cross-time-danmaku.html](../../site/data/cross-time-danmaku.html) · [ai-dialogue.html](../../site/data/ai-dialogue.html) · v08-embedded-data.js |
-| M04 | 郭沫若（1892-1978） | 将《西游记》归类为"神魔小说"，题联"迎风逐浪吹长叹，斩尽魔头万事休". | [cross-time-danmaku.html](../../site/data/cross-time-danmaku.html) · v08-embedded-data.js |
+| M01 | 毛泽东（1893-1976） | 熟读《西游记》. 1945 年重庆谈判时与民主党派人士聊一小时西游，大赞悟空"反权威"——表面说猴哥，实际针砭蒋介石独裁，"用文化暗号谈政治"顶级案例. 提出"唐僧百折不回、悟空反权威、八戒艰苦奋斗、白龙马任劳任怨"四角色论. | [cross-time-danmaku.html](../../../site/data/cross-time-danmaku.html) · [century-dialogue.html](../../../site/data/century-dialogue.html) · [ai-dialogue.html](../../../site/data/ai-dialogue.html) · v08-embedded-data.js |
+| M02 | 林语堂（1895-1976） | 用荣格心理学原型理论对读西游角色，将悟空视为叛逆少年原型，八戒视为真实打工人原型（荣格阴影原型）. | [cross-time-danmaku.html](../../../site/data/cross-time-danmaku.html) · [century-dialogue.html](../../../site/data/century-dialogue.html) · [ai-dialogue.html](../../../site/data/ai-dialogue.html) · v08-embedded-data.js |
+| M03 | 钱钟书（1910-1998） | 1980 年代致信央视杨洁导演，指出"一口钟"应为无袖长外衣（明清俗语，类似斗篷）非庙堂之钟，导演收信后专门重拍. 读书仔细的细节狂魔典范. | [cross-time-danmaku.html](../../../site/data/cross-time-danmaku.html) · [ai-dialogue.html](../../../site/data/ai-dialogue.html) · v08-embedded-data.js |
+| M04 | 郭沫若（1892-1978） | 将《西游记》归类为"神魔小说"，题联"迎风逐浪吹长叹，斩尽魔头万事休". | [cross-time-danmaku.html](../../../site/data/cross-time-danmaku.html) · v08-embedded-data.js |
 
 ## 八、近 5 年新研究
 
@@ -156,7 +156,7 @@ track: 学术研究
 | 编号 | 引用（GB/T 7714） | 关键观点 / 特点 | 本项目引用位置 |
 |---|---|---|---|
 | N01 | 郭健. 〈西游记评注〉：被忽视的清代评注本收官之作[J]. 文学遗产, 2021(1). | 重新发现含晶子《西游记评注》的学术史地位. 论证其为清代评注本的收官之作，纠正"清代评注止于真诠/新说"的成见（2026-10-08 CNKI 检索核验：出版日期 2021-01-15，原记 2019(4) 系著录笔误）. | [含晶子评注 C05](#二古代评点) |
-| N02 | Ping Y, Wang B. Retranslated Chinese classical canon Journey to the West: a stylometric comparison between Julia Lovell's retranslation and Arthur Waley's translation[J]. Digital Scholarship in the Humanities, 2024, 39(1): 308-320. | 以文体计量比较 Waley/Lovell 两种英译本——西游文本量化的国际期刊实证（W605 替换原幻觉条目「竺洪波, 张培恒. 西游记数字人文研究：以百回本回目字频为中心[J]. 文学遗产, 2021(3)」——公开检索不可得且合作者署名存疑·同批清除 A/B 轨 4 处下游引用）. 与本项目 W100 NLP 分析、站内 text-search 检索加权形成方法论呼应. | [text-search.html](../../site/data/text-search.html) |
+| N02 | Ping Y, Wang B. Retranslated Chinese classical canon Journey to the West: a stylometric comparison between Julia Lovell's retranslation and Arthur Waley's translation[J]. Digital Scholarship in the Humanities, 2024, 39(1): 308-320. | 以文体计量比较 Waley/Lovell 两种英译本——西游文本量化的国际期刊实证（W605 替换原幻觉条目「竺洪波, 张培恒. 西游记数字人文研究：以百回本回目字频为中心[J]. 文学遗产, 2021(3)」——公开检索不可得且合作者署名存疑·同批清除 A/B 轨 4 处下游引用）. 与本项目 W100 NLP 分析、站内 text-search 检索加权形成方法论呼应. | [text-search.html](../../../site/data/text-search.html) |
 | N03 | 杨翌琳. 《西游记》与泰州王门心学[J]. 大众文艺, 2022(24): 15-17. | 从泰州王门的流派特色与传人背景考察吴承恩所受心学影响，指出小说的反叛书写与"狂者"胸次同泰州派气质贯通（2026-10-08 CNKI 检索核验·替补原 N03 幻觉条目「刘畅·性别政治」）. | 心学方向-投稿版（本地 S4 存档·未随仓库发布） |
 | N04 | 姚大勇. 《西游记》与"心学"[J]. 文史知识, 2025(11): 17-27. | 晚近对《西游记》与心学之关联的通论性梳理（2026-10-08 CNKI 检索核验·替补原 N04 幻觉条目「王尧·生态批评」——"西游记 生态批评"全库仅 7 条且无此文）. | 心学方向-投稿版（本地 S4 存档·未随仓库发布） |
 | N05 | 王睿文. 论叶昼的心学观——以《李卓吾先生批评西游记》评语为中心[J]. 今古文创, 2024(31): 45-48. | 论证李评本实为叶昼假托李贽之名，其评语贯穿修心主线，可从中析出批点者的心学观内涵（2026-10-08 CNKI 检索核验·替补原 N05 幻觉条目「陈晓楠·器物叙事」——同题名主题检索零命中）. | 心学方向-投稿版（本地 S4 存档·未随仓库发布） |
@@ -188,4 +188,4 @@ track: 学术研究
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [网络解读精选](reference-002.md)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [网络解读精选](reference-002.md)

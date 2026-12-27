@@ -176,17 +176,17 @@ couplet:
 ---
 
 ## 关联可视化
-- [心猿心性曲线·修心寓言](../../site/data/philosophy.html)
-- [势力分布·搬救兵 ROI](../../site/data/relationships.html)
-- [三界权力·晋升通道](../../site/data/power-resources.html)
-- [妖怪社会学·坐骑下凡档案](../../site/data/monster-sociology.html)
+- [心猿心性曲线·修心寓言](../../../site/data/philosophy.html)
+- [势力分布·搬救兵 ROI](../../../site/data/relationships.html)
+- [三界权力·晋升通道](../../../site/data/power-resources.html)
+- [妖怪社会学·坐骑下凡档案](../../../site/data/monster-sociology.html)
 
 ---
 ## 前后回
 - 上一回：[第 051 回 心猿空用千般计 水火无功难炼魔](chapter-051.md)
 - 下一回：[第 053 回 禅主吞餐怀鬼孕 黄婆运水解邪胎](chapter-053.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-051.md) · [下一回](chapter-053.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-051.md) · [下一回](chapter-053.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

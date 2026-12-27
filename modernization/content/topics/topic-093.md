@@ -145,4 +145,4 @@ provenance: v2.2.42 初始导入（无 W 编号·W424 溯源回填）
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [哲学可视化](../../site/data/philosophy.html) · [认知心理](../../site/data/cognitive-psychology.html) · [批评史](../../site/data/criticism-history.html) · [八十一难专题](topic-015.md) · [紧箍咒专题](topic-122.md)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [哲学可视化](../../../site/data/philosophy.html) · [认知心理](../../../site/data/cognitive-psychology.html) · [批评史](../../../site/data/criticism-history.html) · [八十一难专题](topic-015.md) · [紧箍咒专题](topic-122.md)

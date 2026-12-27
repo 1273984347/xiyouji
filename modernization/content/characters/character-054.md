@@ -196,4 +196,4 @@ in_search_index: true
 
 ---
 
-> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../site/index.html) · [势力分布](../../site/data/power-resources.html) · [命运与轮回](../../site/data/karma-reincarnation.html) · [大闹天宫专题](../topics/topic-076.md) · [观音](character-167.md) · [玉帝](character-112.md) · [太上老君](character-041.md) · [王母娘娘](character-117.md) · [镇元大仙](character-197.md) · [灵吉菩萨](character-093.md) · [孙悟空](character-061.md)
+> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../../site/index.html) · [势力分布](../../../site/data/power-resources.html) · [命运与轮回](../../../site/data/karma-reincarnation.html) · [大闹天宫专题](../topics/topic-076.md) · [观音](character-167.md) · [玉帝](character-112.md) · [太上老君](character-041.md) · [王母娘娘](character-117.md) · [镇元大仙](character-197.md) · [灵吉菩萨](character-093.md) · [孙悟空](character-061.md)

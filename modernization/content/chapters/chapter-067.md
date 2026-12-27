@@ -135,14 +135,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [哲学可视化](../../site/data/philosophy.html)：禅性稳、道心清的内修外行辩证
-- [妖怪社会学](../../site/data/monster-sociology.html)：蟒蛇"未归人道"的妖怪修行阶序
-- [八十一难](../../site/data/81-hardships.html)：稀柿衕秽污之难的非妖魔属性
-- [法术阵法](../../site/data/magic-system.html)：八戒三十六变与行者毫毛变化对照
+- [哲学可视化](../../../site/data/philosophy.html)：禅性稳、道心清的内修外行辩证
+- [妖怪社会学](../../../site/data/monster-sociology.html)：蟒蛇"未归人道"的妖怪修行阶序
+- [八十一难](../../../site/data/81-hardships.html)：稀柿衕秽污之难的非妖魔属性
+- [法术阵法](../../../site/data/magic-system.html)：八戒三十六变与行者毫毛变化对照
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-066.md) · [下一回](chapter-068.md) · [站点首页](../../site/index.html) · [人物出场数据](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-066.md) · [下一回](chapter-068.md) · [站点首页](../../../site/index.html) · [人物出场数据](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md)
 
 

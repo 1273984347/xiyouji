@@ -171,7 +171,7 @@ couplet:
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-009.md) · [下一回](chapter-011.md) · [站点首页](../../site/index.html) · [哲学可视化](../../site/data/philosophy.html) · [因果与轮回可视化](../../site/data/karma-reincarnation.html) · [法理经济可视化](../../site/data/jurisprudence.html) · [认知心理可视化](../../site/data/cognitive-psychology.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-009.md) · [下一回](chapter-011.md) · [站点首页](../../../site/index.html) · [哲学可视化](../../../site/data/philosophy.html) · [因果与轮回可视化](../../../site/data/karma-reincarnation.html) · [法理经济可视化](../../../site/data/jurisprudence.html) · [认知心理可视化](../../../site/data/cognitive-psychology.html)
 > 关联分析：[唐僧](../characters/character-028.md) · [如来](../characters/character-054.md)
 
 

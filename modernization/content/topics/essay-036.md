@@ -143,9 +143,9 @@ track: 个人创作
 
 ## 关联可视化
 
-1. [取经路线地理可视化](../../site/data/journey-route.html)
-2. [妖怪社会学](../../site/data/monster-sociology.html)
-3. [权力与资源](../../site/data/power-resources.html)
+1. [取经路线地理可视化](../../../site/data/journey-route.html)
+2. [妖怪社会学](../../../site/data/monster-sociology.html)
+3. [权力与资源](../../../site/data/power-resources.html)
 4. [西游与平台经济](essay-016.md)
 5. [西游与饮食学](essay-044.md)
 
@@ -175,5 +175,5 @@ track: 个人创作
 
 风格遵循克制留白 melancholic：使用破折号/停顿/暗示，无稚气开头。加粗金句 3 处。
 
-> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-044.md)
+> 导航：[返回本辑](../README.md) · [站点首页](../../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-044.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [玉帝](../characters/character-112.md) · [第4回](../chapters/chapter-004.md) · [第24回](../chapters/chapter-024.md) · [第29回](../chapters/chapter-029.md)

@@ -176,14 +176,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 57 回对应"取经后期·二心分裂前夜"，anger_level 5·restraint_level 6，委屈压制的临界点
-- [可得性启发分析](../../site/data/cognitive-psychology.html)：唐僧"草寇也是人身"的认知框架，与白骨精事件的可得性偏见形成镜像
-- [贝尔宾团队角色](../../site/data/relationships.html)：沙僧首次以"外交使者"身份出场，打破一贯的"完成者"沉默
-- [风险评估表](../../site/data/risk-project.html)：假悟空誊文组队被列为"身份冒充类"风险，取经团队合法性面临系统性崩塌
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 57 回对应"取经后期·二心分裂前夜"，anger_level 5·restraint_level 6，委屈压制的临界点
+- [可得性启发分析](../../../site/data/cognitive-psychology.html)：唐僧"草寇也是人身"的认知框架，与白骨精事件的可得性偏见形成镜像
+- [贝尔宾团队角色](../../../site/data/relationships.html)：沙僧首次以"外交使者"身份出场，打破一贯的"完成者"沉默
+- [风险评估表](../../../site/data/risk-project.html)：假悟空誊文组队被列为"身份冒充类"风险，取经团队合法性面临系统性崩塌
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-056.md) · [下一回](chapter-058.md) · [站点首页](../../site/index.html) · [哲学可视化](../../site/data/philosophy.html) · [认知心理](../../site/data/cognitive-psychology.html) · [团队角色](../../site/data/relationships.html) · [风险评估](../../site/data/risk-project.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-056.md) · [下一回](chapter-058.md) · [站点首页](../../../site/index.html) · [哲学可视化](../../../site/data/philosophy.html) · [认知心理](../../../site/data/cognitive-psychology.html) · [团队角色](../../../site/data/relationships.html) · [风险评估](../../../site/data/risk-project.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md)
 
 ## 深度解读

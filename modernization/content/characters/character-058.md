@@ -174,4 +174,4 @@ in_search_index: true
 
 ---
 
-> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../site/index.html) · [妖怪社会学](../../site/data/monster-sociology.html) · [洞府房产](../../site/data/cave-estate.html) · [八十一难](../../site/data/81-hardships.html) · [真假美猴王专题](../topics/topic-114.md)
+> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../../site/index.html) · [妖怪社会学](../../../site/data/monster-sociology.html) · [洞府房产](../../../site/data/cave-estate.html) · [八十一难](../../../site/data/81-hardships.html) · [真假美猴王专题](../topics/topic-114.md)

@@ -187,14 +187,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 61 回对应"取经后期·觉悟期"，降伏牛王即降伏"心猿之对偶"，wisdom 维持高位
-- [人物关系网络](../../site/data/relationships.html)：七大圣结义关系至此彻底瓦解，五百年兄弟情以"归佛/归顺"双双终结
-- [妖魔社会学](../../site/data/monster-sociology.html)：牛魔王归顺佛家，与红孩儿归善财、罗刹女得正果，构成"妖王家族归降体制"的完整样本
-- [权力资源图谱](../../site/data/power-resources.html)：四大金刚布四方、天王父子幔空中，佛道两界跨部门围猎的资源调度模型
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 61 回对应"取经后期·觉悟期"，降伏牛王即降伏"心猿之对偶"，wisdom 维持高位
+- [人物关系网络](../../../site/data/relationships.html)：七大圣结义关系至此彻底瓦解，五百年兄弟情以"归佛/归顺"双双终结
+- [妖魔社会学](../../../site/data/monster-sociology.html)：牛魔王归顺佛家，与红孩儿归善财、罗刹女得正果，构成"妖王家族归降体制"的完整样本
+- [权力资源图谱](../../../site/data/power-resources.html)：四大金刚布四方、天王父子幔空中，佛道两界跨部门围猎的资源调度模型
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-060.md) · [下一回](chapter-062.md) · [站点首页](../../site/index.html) · [哲学可视化](../../site/data/philosophy.html) · [法理经济可视化](../../site/data/jurisprudence.html) · [妖魔社会学](../../site/data/monster-sociology.html) · [权力资源图谱](../../site/data/power-resources.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-060.md) · [下一回](chapter-062.md) · [站点首页](../../../site/index.html) · [哲学可视化](../../../site/data/philosophy.html) · [法理经济可视化](../../../site/data/jurisprudence.html) · [妖魔社会学](../../../site/data/monster-sociology.html) · [权力资源图谱](../../../site/data/power-resources.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [玉帝](../characters/character-112.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [哪吒](../characters/character-024.md) · [铁扇公主](../characters/character-192.md) · [牛魔王](../characters/character-100.md) · [红孩儿](../characters/character-138.md)
 
 ## 深度解读

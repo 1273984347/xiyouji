@@ -463,8 +463,8 @@ track: 教学讲解
 ### 如果你是数据可视化爱好者
 
 1. 从 `site/dashboard.html` 入口浏览 38 个 D3.js 可视化页面（支持 `file://` 协议直接打开）
-2. 重点看 v0.7 Q+ 批评史双联（[criticism-history.html](../../site/data/criticism-history.html) 学术长卷 + [concept-device.html](../../site/data/concept-device.html) 观念装置 6 大交互装置）
-3. v0.8 Q++ 名人弹幕博物馆（[cross-time-danmaku.html](../../site/data/cross-time-danmaku.html) 全年龄弹幕墙 + [century-dialogue.html](../../site/data/century-dialogue.html) 世纪对话 + [famous-time-travel.html](../../site/data/famous-time-travel.html) 名人穿越）
+2. 重点看 v0.7 Q+ 批评史双联（[criticism-history.html](../../../site/data/criticism-history.html) 学术长卷 + [concept-device.html](../../../site/data/concept-device.html) 观念装置 6 大交互装置）
+3. v0.8 Q++ 名人弹幕博物馆（[cross-time-danmaku.html](../../../site/data/cross-time-danmaku.html) 全年龄弹幕墙 + [century-dialogue.html](../../../site/data/century-dialogue.html) 世纪对话 + [famous-time-travel.html](../../../site/data/famous-time-travel.html) 名人穿越）
 4. 所有页面采用古典宣纸风配色（CSS 变量 `--bg:#faf7f2 / --accent:#c8463a / --accent-2:#3a6b8c`），含折线图、柱状图、桑基图、雷达图、散点图、饼图、热力图、矩阵图等多种图表类型
 
 ## 阅读时的术语约定

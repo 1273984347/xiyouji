@@ -463,4 +463,4 @@ provenance: v2.2.42 初始导入（无 W 编号·W424 溯源回填）
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [法术阵法](../../site/data/magic-system.html) · [认知心理](../../site/data/cognitive-psychology.html) · [哲学](../../site/data/philosophy.html) · [权力与资源](../../site/data/power-resources.html) · [法宝系统专题](topic-106.md)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [法术阵法](../../../site/data/magic-system.html) · [认知心理](../../../site/data/cognitive-psychology.html) · [哲学](../../../site/data/philosophy.html) · [权力与资源](../../../site/data/power-resources.html) · [法宝系统专题](topic-106.md)

@@ -143,14 +143,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [团队关系可视化](../../site/data/relationships.html)：第18回对应 Forming 阶段 3/5 推进节点，二弟子预备入队
-- [人物出场数据](../../site/data/character-appearance.html)：猪刚鬣首次以"妖婿"身份登场，第19回转为"八戒"
-- [心猿心性曲线](../../site/data/philosophy.html)：行者"变身试探"对应 restraint 中段，智斗高于武斗
-- [商业模型可视化](../../site/data/business-model.html)：高老庄招婿=劳动力换户籍，世俗成本计算的典型样本
+- [团队关系可视化](../../../site/data/relationships.html)：第18回对应 Forming 阶段 3/5 推进节点，二弟子预备入队
+- [人物出场数据](../../../site/data/character-appearance.html)：猪刚鬣首次以"妖婿"身份登场，第19回转为"八戒"
+- [心猿心性曲线](../../../site/data/philosophy.html)：行者"变身试探"对应 restraint 中段，智斗高于武斗
+- [商业模型可视化](../../../site/data/business-model.html)：高老庄招婿=劳动力换户籍，世俗成本计算的典型样本
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-017.md) · [下一回](chapter-019.md) · [站点首页](../../site/index.html) · [人物出场数据](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html) · [团队关系可视化](../../site/data/relationships.html) · [商业模型可视化](../../site/data/business-model.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-017.md) · [下一回](chapter-019.md) · [站点首页](../../../site/index.html) · [人物出场数据](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html) · [团队关系可视化](../../../site/data/relationships.html) · [商业模型可视化](../../../site/data/business-model.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [观音](../characters/character-167.md) · [红孩儿](../characters/character-138.md)
 
 

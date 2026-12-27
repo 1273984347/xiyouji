@@ -160,14 +160,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [哲学](../../site/data/philosophy.html)：假合真形与真阴归正的身份哲思，去假易、归真难的修行隐喻
-- [命运与轮回](../../site/data/karma-reincarnation.html)：一掌之仇十八年跨世因果，素娥玉兔的业债循环
-- [妖怪社会学](../../site/data/monster-sociology.html)：玉兔顶替公主身份的"假合真形"机制，月宫仙眷的恩怨下凡
-- [人物关系](../../site/data/relationships.html)：太阴星君-玉兔-素娥的月宫谱系，八戒与霓裳仙子的旧因缘
+- [哲学](../../../site/data/philosophy.html)：假合真形与真阴归正的身份哲思，去假易、归真难的修行隐喻
+- [命运与轮回](../../../site/data/karma-reincarnation.html)：一掌之仇十八年跨世因果，素娥玉兔的业债循环
+- [妖怪社会学](../../../site/data/monster-sociology.html)：玉兔顶替公主身份的"假合真形"机制，月宫仙眷的恩怨下凡
+- [人物关系](../../../site/data/relationships.html)：太阴星君-玉兔-素娥的月宫谱系，八戒与霓裳仙子的旧因缘
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-094.md) · [下一回](chapter-096.md) · [站点首页](../../site/index.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-094.md) · [下一回](chapter-096.md) · [站点首页](../../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md)
 
 

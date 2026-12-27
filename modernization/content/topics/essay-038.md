@@ -191,13 +191,13 @@ line 7044 的佛祖，早已替两种伦理下了判语。"无字真经，倒也
 
 ## 关联可视化
 
-1. [语言学可视化](../../site/data/linguistics.html)
-2. [全球模式可视化](../../site/data/global-pattern.html)
-3. [文化误读可视化](../../site/data/cultural-misreading.html)
+1. [语言学可视化](../../../site/data/linguistics.html)
+2. [全球模式可视化](../../../site/data/global-pattern.html)
+3. [文化误读可视化](../../../site/data/cultural-misreading.html)
 4. [无字真经专题](topic-093.md)
 5. [全球重写专题](topic-014.md)
 
 ---
 
-> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-025.md)
+> 导航：[返回本辑](../README.md) · [站点首页](../../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-025.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [如来](../characters/character-054.md) · [第7回](../chapters/chapter-007.md) · [第22回](../chapters/chapter-022.md)

@@ -150,6 +150,6 @@ provenance: 人工撰写
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [版本演变](culture-034.md) · [源流演变可视化](../../site/data/text-evolution.html)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [版本演变](culture-034.md) · [源流演变可视化](../../../site/data/text-evolution.html)
 >
 > **W1499 T1 外证补强**：新增 §五 外证链五条证据 × 三级可信度（A 直接文本/同时代引文 · B 近时段文学文本 · C 后世简本与研究推论）+ 学术论文索引引用（V02/V03/A01/A02/A04/A10/T10）+ 限度声明（残文/转引/未定谳/一家之说）；原四节与四条引文未改。

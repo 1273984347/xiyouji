@@ -184,4 +184,4 @@ provenance: v2.2.42 初始导入（无 W 编号·W424 溯源回填）
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [打工人职场](../../site/data/workplace.html) · [商业模型](../../site/data/business-model.html)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [打工人职场](../../../site/data/workplace.html) · [商业模型](../../../site/data/business-model.html)

@@ -161,5 +161,5 @@ in_search_index: true
 
 ---
 
-> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../site/index.html) · [取经团队关系网络](../../site/data/relationships.html) · [佛道思想](../topics/culture-003.md) · [孙悟空](character-061.md) · [玉帝](character-112.md) · [太上老君](character-041.md) · [王母娘娘](character-117.md) · [二郎神](character-010.md) · [哪吒](character-024.md)
+> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../../site/index.html) · [取经团队关系网络](../../../site/data/relationships.html) · [佛道思想](../topics/culture-003.md) · [孙悟空](character-061.md) · [玉帝](character-112.md) · [太上老君](character-041.md) · [王母娘娘](character-117.md) · [二郎神](character-010.md) · [哪吒](character-024.md)
 > 关联文化背景：[天罡地煞与变化之术](../topics/culture-007.md)

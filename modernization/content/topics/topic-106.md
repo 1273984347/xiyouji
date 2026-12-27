@@ -648,4 +648,4 @@ provenance: v2.2.42 初始导入（无 W 编号·W424 溯源回填）
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [法术阵法数据](../../site/data/magic-system.html) · [权力与资源](../../site/data/power-resources.html) · [妖怪社会学](../../site/data/monster-sociology.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [法术阵法数据](../../../site/data/magic-system.html) · [权力与资源](../../../site/data/power-resources.html) · [妖怪社会学](../../../site/data/monster-sociology.html) · [哲学可视化](../../../site/data/philosophy.html)

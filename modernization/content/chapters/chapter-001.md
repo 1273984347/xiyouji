@@ -125,7 +125,7 @@ couplet:
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [下一回](chapter-002.md) · [站点首页](../../site/index.html) · [人物出场数据](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [下一回](chapter-002.md) · [站点首页](../../../site/index.html) · [人物出场数据](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 > 关联分析：[孙悟空](../characters/character-061.md) · [菩提祖师](../characters/character-151.md) · [玉帝](../characters/character-112.md)
 

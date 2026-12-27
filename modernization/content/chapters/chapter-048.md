@@ -154,17 +154,17 @@ couplet:
 
 ## 关联可视化
 
-- [人物关系](../../site/data/relationships.html)
-- [人物出场](../../site/data/character-appearance.html)
-- [哲学](../../site/data/philosophy.html)
-- [认知心理](../../site/data/cognitive-psychology.html)
+- [人物关系](../../../site/data/relationships.html)
+- [人物出场](../../../site/data/character-appearance.html)
+- [哲学](../../../site/data/philosophy.html)
+- [认知心理](../../../site/data/cognitive-psychology.html)
 
 ## 前后回导航
 
 - ← [第047回 圣僧夜阻通天水](chapter-047.md)
 - → [第049回 三藏有灾沉水宅观音救难现鱼篮](chapter-049.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-047.md) · [下一回](chapter-049.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-047.md) · [下一回](chapter-049.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

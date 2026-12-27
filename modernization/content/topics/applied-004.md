@@ -470,7 +470,7 @@ track: 教学讲解
 
 ——一个领导者最危险的时刻，不是失控，是**以为自己在控制**。
 
-[cognitive-psychology.html](../../site/data/cognitive-psychology.html) 提示，认知偏差会让控制者高估自己的判断力。唐僧肉眼凡胎，却自信能分辨人妖——这是认知偏差最古老也最致命的样本。
+[cognitive-psychology.html](../../../site/data/cognitive-psychology.html) 提示，认知偏差会让控制者高估自己的判断力。唐僧肉眼凡胎，却自信能分辨人妖——这是认知偏差最古老也最致命的样本。
 
 ## 五、领导力演变
 
@@ -488,7 +488,7 @@ track: 教学讲解
 
 五个阶段，对应五种领导力形态：头衔型、依附型、冲突型、稳态型、超越型。这条曲线不是线性的——第 27 回的撕裂让唐僧从"依附"倒退回"头衔"，第 57 回的真假美猴王让他重新校准。**领导力的成熟，从来不是一条上升曲线，是一条震荡上行的折线。**
 
-这条曲线对应 [workplace.html](../../site/data/workplace.html) 中的职业周期模型：**领导力的成熟，不是能力的增长，是自我认知的清晰**。唐僧十四年学会的不是如何领导别人，是如何与自己的有限共处。
+这条曲线对应 [workplace.html](../../../site/data/workplace.html) 中的职业周期模型：**领导力的成熟，不是能力的增长，是自我认知的清晰**。唐僧十四年学会的不是如何领导别人，是如何与自己的有限共处。
 
 ——领导力的终点，或许是承认自己不需要领导任何人。
 
@@ -504,4 +504,4 @@ track: 教学讲解
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [关联可视化：职场生态](../../site/data/workplace.html) · [认知心理学](../../site/data/cognitive-psychology.html) · [孙悟空深度分析](../characters/character-061.md)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [关联可视化：职场生态](../../../site/data/workplace.html) · [认知心理学](../../../site/data/cognitive-psychology.html) · [孙悟空深度分析](../characters/character-061.md)

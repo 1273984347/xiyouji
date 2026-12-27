@@ -136,17 +136,17 @@ couplet:
 
 ---
 ## 关联可视化
-- [心猿心性曲线·修心寓言](../../site/data/philosophy.html)
-- [势力分布·搬救兵 ROI](../../site/data/relationships.html)
-- [妖怪社会学·坐骑下凡档案](../../site/data/monster-sociology.html)
-- [八十一难·难度系数](../../site/data/81-hardships.html)
+- [心猿心性曲线·修心寓言](../../../site/data/philosophy.html)
+- [势力分布·搬救兵 ROI](../../../site/data/relationships.html)
+- [妖怪社会学·坐骑下凡档案](../../../site/data/monster-sociology.html)
+- [八十一难·难度系数](../../../site/data/81-hardships.html)
 
 ---
 ## 前后回
 - 上一回：[第 082 回 姹女求阳 元神护道](chapter-082.md)
 - 下一回：[第 084 回 难灭伽持圆大觉 法王成正体天然](chapter-084.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-082.md) · [下一回](chapter-084.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-082.md) · [下一回](chapter-084.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

@@ -565,4 +565,4 @@ provenance: v2.2.42 初始导入（无 W 编号·W424 溯源回填）
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [八十一难数据](../../site/data/81-hardships.html) · [风险与项目](../../site/data/risk-project.html) · [哲学可视化](../../site/data/philosophy.html) · [佛道思想](culture-003.md)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [八十一难数据](../../../site/data/81-hardships.html) · [风险与项目](../../../site/data/risk-project.html) · [哲学可视化](../../../site/data/philosophy.html) · [佛道思想](culture-003.md)

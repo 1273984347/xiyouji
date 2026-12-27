@@ -127,4 +127,4 @@ provenance: v2.2.42 初始导入（无 W 编号·W424 溯源回填）
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [哲学可视化](../../site/data/philosophy.html) · [认知心理](../../site/data/cognitive-psychology.html) · [批评史](../../site/data/criticism-history.html) · [文本演变](../../site/data/text-evolution.html) · [大闹天宫专题](topic-076.md)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [哲学可视化](../../../site/data/philosophy.html) · [认知心理](../../../site/data/cognitive-psychology.html) · [批评史](../../../site/data/criticism-history.html) · [文本演变](../../../site/data/text-evolution.html) · [大闹天宫专题](topic-076.md)

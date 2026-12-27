@@ -242,9 +242,9 @@ track: 跨界趣谈
 
 ## 十一、关联可视化
 
-- [命运与轮回](../../site/data/karma-reincarnation.html)——轮回与死亡循环的结构图谱
-- [地府权力关系图](../../site/data/underworld-power-network.html)——地府与"被管理的死亡"的权力网络
-- [三教神学干预网络图谱](../../site/data/theological-intervention-network.html)——生死干预与超度机制
+- [命运与轮回](../../../site/data/karma-reincarnation.html)——轮回与死亡循环的结构图谱
+- [地府权力关系图](../../../site/data/underworld-power-network.html)——地府与"被管理的死亡"的权力网络
+- [三教神学干预网络图谱](../../../site/data/theological-intervention-network.html)——生死干预与超度机制
 
 ## 十二、双索引链接
 

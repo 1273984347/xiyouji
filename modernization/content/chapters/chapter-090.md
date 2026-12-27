@@ -152,14 +152,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [哲学](../../site/data/philosophy.html)：师狮授受的因果闭环，"同归一"的善恶同根哲思，强者收徒反招劫的修行悖论
-- [法宝系统](../../site/data/magic-system.html)：九灵元圣九口噙人之能与天尊轮回琼液、九色莲花座的神器谱系
-- [妖怪社会学](../../site/data/monster-sociology.html)：九头狮子为六狮祖翁的家族结构，与天尊-狮奴-九灵的三级主仆体制
-- [权力资源](../../site/data/power-resources.html)：太乙救苦天尊收妖的官僚化流程，狮奴误事与凡间浩劫的权责错位
+- [哲学](../../../site/data/philosophy.html)：师狮授受的因果闭环，"同归一"的善恶同根哲思，强者收徒反招劫的修行悖论
+- [法宝系统](../../../site/data/magic-system.html)：九灵元圣九口噙人之能与天尊轮回琼液、九色莲花座的神器谱系
+- [妖怪社会学](../../../site/data/monster-sociology.html)：九头狮子为六狮祖翁的家族结构，与天尊-狮奴-九灵的三级主仆体制
+- [权力资源](../../../site/data/power-resources.html)：太乙救苦天尊收妖的官僚化流程，狮奴误事与凡间浩劫的权责错位
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-089.md) · [下一回](chapter-091.md) · [站点首页](../../site/index.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-089.md) · [下一回](chapter-091.md) · [站点首页](../../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [太上老君](../characters/character-041.md) · [红孩儿](../characters/character-138.md)
 
 

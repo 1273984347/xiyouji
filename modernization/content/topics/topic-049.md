@@ -227,9 +227,9 @@ track: 学术研究
 
 ## 十一、关联可视化
 
-- [取经路线时空双轴可视化](../../site/data/journey-spacetime.html)——取经路线的空间-时间生产结构
-- [洞府房产档案](../../site/data/cave-estate.html)——妖魔洞府的空间占据与争夺
-- [地府权力关系图](../../site/data/underworld-power-network.html)——地府空间秩序的表征网络
+- [取经路线时空双轴可视化](../../../site/data/journey-spacetime.html)——取经路线的空间-时间生产结构
+- [洞府房产档案](../../../site/data/cave-estate.html)——妖魔洞府的空间占据与争夺
+- [地府权力关系图](../../../site/data/underworld-power-network.html)——地府空间秩序的表征网络
 
 ## 十二、双索引链接
 

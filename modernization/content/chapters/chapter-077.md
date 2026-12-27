@@ -137,14 +137,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 77 回对应"绝境逢生期"，restraint 跌至谷底后跃升
-- [八十一难分布](../../site/data/81-hardships.html)：狮驼岭——全书最难一战，三妖皆菩萨坐骑或佛亲
-- [妖怪社会学](../../site/data/monster-sociology.html)：狮驼三妖——天庭/佛界高层亲属下凡
-- [权力与资源可视化](../../site/data/power-resources.html)：大鹏为如来亲舅舅——佛界血脉资源网
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 77 回对应"绝境逢生期"，restraint 跌至谷底后跃升
+- [八十一难分布](../../../site/data/81-hardships.html)：狮驼岭——全书最难一战，三妖皆菩萨坐骑或佛亲
+- [妖怪社会学](../../../site/data/monster-sociology.html)：狮驼三妖——天庭/佛界高层亲属下凡
+- [权力与资源可视化](../../../site/data/power-resources.html)：大鹏为如来亲舅舅——佛界血脉资源网
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-076.md) · [下一回](chapter-078.md) · [站点首页](../../site/index.html) · [心猿心性曲线](../../site/data/philosophy.html) · [八十一难分布](../../site/data/81-hardships.html) · [妖怪社会学](../../site/data/monster-sociology.html) · [权力与资源可视化](../../site/data/power-resources.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-076.md) · [下一回](chapter-078.md) · [站点首页](../../../site/index.html) · [心猿心性曲线](../../../site/data/philosophy.html) · [八十一难分布](../../../site/data/81-hardships.html) · [妖怪社会学](../../../site/data/monster-sociology.html) · [权力与资源可视化](../../../site/data/power-resources.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [如来](../characters/character-054.md)
 
 

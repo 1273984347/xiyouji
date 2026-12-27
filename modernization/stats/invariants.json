@@ -247,16 +247,16 @@
       "enforcement": {
         "ci": "modernization-invariants.yml",
         "function": "check_site_links",
-        "type": "known-gap"
+        "type": "check"
       },
       "id": "INV-20-site-links-known-gap",
-      "origin": "2026-12-25 清 .md 断链时实查发现：validate.py 的 non_md=1,143 中 1,142 条指向旧站可视化页（站点首页 234、哲学可视化等），原 docs 布局下可达、内容包布局下断链。旧站现由 Pages 直接部署、去留未定，故记 known-gap 棘轮而非擅自去链接",
+      "origin": "2026-12-25 清 .md 断链时实查发现：validate.py 的 non_md=1,143 中 1,142 条指向旧站可视化页（站点首页 234、哲学可视化等），原 docs 布局下可达、内容包布局下断链。旧站现由 Pages 直接部署、去留未定，故记 known-gap 棘轮而非擅自去链接；2026-12-27 根因清偿：normalize.py 与 link_relocation.py 统一重定位 1,142 条，15 条已移出归档链接去链接保文字，全仓 36,709 链接 0 broken",
       "params": {
-        "max_broken_site_links": 1142
+        "max_broken_site_links": 0
       },
       "severity": "warning",
-      "statement": "内容包指向旧站 site/*.html 的相对链接在包内可达；当前 1,142 条在规范化布局下断链，待新站方向定后改指新站路由或去链接，在此之前不得新增",
-      "status": "known-gap"
+      "statement": "内容包站内相对链接（旧站 site/*.html 与仓库根脚本/治理文档）按派生重定位契约（link_relocation.py）保证可达；断链 0，不得新增",
+      "status": "enforced"
     },
     {
       "enforcement": {

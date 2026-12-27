@@ -144,4 +144,4 @@ track: 学术研究
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [学术论文索引](reference-001.md)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [学术论文索引](reference-001.md)

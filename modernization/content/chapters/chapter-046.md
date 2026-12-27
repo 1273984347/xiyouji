@@ -133,14 +133,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 46 回对应"显圣期"高点，restraint 与 power 同步上扬
-- [法术阵法可视化](../../site/data/magic-system.html)：三大赌命局的法术体系对照
-- [法理经济可视化](../../site/data/jurisprudence.html)：车迟国尊道抑佛的"宗教迫害经济学"
-- [文化错位可视化](../../site/data/cultural-misreading.html)：明代嘉靖朝政治隐喻的投射
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 46 回对应"显圣期"高点，restraint 与 power 同步上扬
+- [法术阵法可视化](../../../site/data/magic-system.html)：三大赌命局的法术体系对照
+- [法理经济可视化](../../../site/data/jurisprudence.html)：车迟国尊道抑佛的"宗教迫害经济学"
+- [文化错位可视化](../../../site/data/cultural-misreading.html)：明代嘉靖朝政治隐喻的投射
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-045.md) · [下一回](chapter-047.md) · [站点首页](../../site/index.html) · [哲学可视化](../../site/data/philosophy.html) · [法术阵法可视化](../../site/data/magic-system.html) · [法理经济可视化](../../site/data/jurisprudence.html) · [文化错位可视化](../../site/data/cultural-misreading.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-045.md) · [下一回](chapter-047.md) · [站点首页](../../../site/index.html) · [哲学可视化](../../../site/data/philosophy.html) · [法术阵法可视化](../../../site/data/magic-system.html) · [法理经济可视化](../../../site/data/jurisprudence.html) · [文化错位可视化](../../../site/data/cultural-misreading.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md)
 
 ## 深度解读

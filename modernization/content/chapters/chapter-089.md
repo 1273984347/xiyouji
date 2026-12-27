@@ -127,17 +127,17 @@ couplet:
 
 ## 关联可视化
 
-- [妖怪社会学](../../site/data/monster-sociology.html)
-- [权力与资源](../../site/data/power-resources.html)
-- [哲学](../../site/data/philosophy.html)
-- [人物关系](../../site/data/relationships.html)
+- [妖怪社会学](../../../site/data/monster-sociology.html)
+- [权力与资源](../../../site/data/power-resources.html)
+- [哲学](../../../site/data/philosophy.html)
+- [人物关系](../../../site/data/relationships.html)
 
 ## 前后回导航
 
 - ← [第088回 禅到玉华施法会心猿木母授门人](chapter-088.md)
 - → [第090回 师狮授受同归一盗道缠禅静九灵](chapter-090.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-088.md) · [下一回](chapter-090.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-088.md) · [下一回](chapter-090.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

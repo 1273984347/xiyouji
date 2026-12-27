@@ -133,16 +133,16 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 58 回对应"取经中期·平衡期"，是心性曲线最大转折点
-- [可得性启发分析](../../site/data/cognitive-psychology.html)：六耳猕猴事件后唐僧 trust_wukong 从 5 升到 8
-- [执行控制分析](../../site/data/cognitive-psychology.html)：紧箍咒从此回后强度从"中度"降到"低度"
-- [贝尔宾团队角色](../../site/data/relationships.html)：此回后悟空从"推进者"升级为"推进者+审议员"复合角色
-- [风险评估表](../../site/data/risk-project.html)：六耳猕猴事件被列为风险评分第二（40 分·低概率高影响）
-- [反派评估矩阵](../../site/data/methodology-matrix.html)：六耳猕猴位于"弱背景+形而上"象限·动机是"成为孙悟空"
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 58 回对应"取经中期·平衡期"，是心性曲线最大转折点
+- [可得性启发分析](../../../site/data/cognitive-psychology.html)：六耳猕猴事件后唐僧 trust_wukong 从 5 升到 8
+- [执行控制分析](../../../site/data/cognitive-psychology.html)：紧箍咒从此回后强度从"中度"降到"低度"
+- [贝尔宾团队角色](../../../site/data/relationships.html)：此回后悟空从"推进者"升级为"推进者+审议员"复合角色
+- [风险评估表](../../../site/data/risk-project.html)：六耳猕猴事件被列为风险评分第二（40 分·低概率高影响）
+- [反派评估矩阵](../../../site/data/methodology-matrix.html)：六耳猕猴位于"弱背景+形而上"象限·动机是"成为孙悟空"
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-057.md) · [下一回](chapter-059.md) · [站点首页](../../site/index.html) · [八十一难数据](../../site/data/81-hardships.html) · [哲学可视化](../../site/data/philosophy.html) · [真假美猴王专题](../topics/topic-114.md)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-057.md) · [下一回](chapter-059.md) · [站点首页](../../../site/index.html) · [八十一难数据](../../../site/data/81-hardships.html) · [哲学可视化](../../../site/data/philosophy.html) · [真假美猴王专题](../topics/topic-114.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [沙僧](../characters/character-086.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md)
 
 ## 深度解读

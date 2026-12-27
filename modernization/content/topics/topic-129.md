@@ -456,8 +456,8 @@ provenance: v2.2.42 初始导入（无 W 编号·W424 溯源回填）
 
 ### 项目内导航
 
-- [项目说明](guide-004.md) · [阅读指南](guide-003.md) · [站点首页](../../site/index.html)
+- [项目说明](guide-004.md) · [阅读指南](guide-003.md) · [站点首页](../../../site/index.html)
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [上一页](topic-082.md) · [站点首页](../../site/index.html)
+> 导航：[返回导读](guide-003.md) · [上一页](topic-082.md) · [站点首页](../../../site/index.html)

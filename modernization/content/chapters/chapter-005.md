@@ -124,14 +124,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 5 回对应"大闹天宫期·失控期"，anger_level 9·restraint_level 1
-- [八十一难清单](../../site/data/81-hardships.html)：大闹天宫被擒为"前传之难"
-- [法术体系](../../site/data/magic-system.html)：金刚琢首次出场，跨第5回与第50回
-- [风险评估表](../../site/data/risk-project.html)：偷桃偷丹搅乱盛会合并风险评分极高
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 5 回对应"大闹天宫期·失控期"，anger_level 9·restraint_level 1
+- [八十一难清单](../../../site/data/81-hardships.html)：大闹天宫被擒为"前传之难"
+- [法术体系](../../../site/data/magic-system.html)：金刚琢首次出场，跨第5回与第50回
+- [风险评估表](../../../site/data/risk-project.html)：偷桃偷丹搅乱盛会合并风险评分极高
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-004.md) · [下一回](chapter-006.md) · [站点首页](../../site/index.html) · [八十一难数据](../../site/data/81-hardships.html) · [大闹天宫专题](../topics/topic-076.md)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-004.md) · [下一回](chapter-006.md) · [站点首页](../../../site/index.html) · [八十一难数据](../../../site/data/81-hardships.html) · [大闹天宫专题](../topics/topic-076.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [玉帝](../characters/character-112.md) · [观音](../characters/character-167.md) · [太上老君](../characters/character-041.md) · [二郎神](../characters/character-010.md)
 
 

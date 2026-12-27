@@ -243,9 +243,9 @@ track: 跨界趣谈
 
 ## 十一、关联可视化
 
-- [人物动态网络](../../site/data/character-dynamic-network.html)——取经团队决策互动的网络化呈现
-- [人物关系 3D 网络](../../site/data/character-relationship-3d.html)——师徒与妖怪联盟的博弈拓扑
-- [叙事学十六维网络](../../site/data/narratology-16d-network.html)——决策叙事在叙事学框架中的定位
+- [人物动态网络](../../../site/data/character-dynamic-network.html)——取经团队决策互动的网络化呈现
+- [人物关系 3D 网络](../../../site/data/character-relationship-3d.html)——师徒与妖怪联盟的博弈拓扑
+- [叙事学十六维网络](../../../site/data/narratology-16d-network.html)——决策叙事在叙事学框架中的定位
 
 ## 十二、双索引链接
 

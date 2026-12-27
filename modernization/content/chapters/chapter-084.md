@@ -135,17 +135,17 @@ couplet:
 ---
 
 ## 关联可视化
-- [心猿心性曲线·修心寓言](../../site/data/philosophy.html)
-- [12 术语翻译认知偏差](../../site/data/cultural-misreading.html)
-- [10 量刑案例·法宝产权](../../site/data/jurisprudence.html)
-- [势力分布·搬救兵 ROI](../../site/data/relationships.html)
+- [心猿心性曲线·修心寓言](../../../site/data/philosophy.html)
+- [12 术语翻译认知偏差](../../../site/data/cultural-misreading.html)
+- [10 量刑案例·法宝产权](../../../site/data/jurisprudence.html)
+- [势力分布·搬救兵 ROI](../../../site/data/relationships.html)
 
 ---
 ## 前后回
 - 上一回：[第 083 回 心猿识得丹头 姹女还归本性](chapter-083.md)
 - 下一回：[第 085 回 心猿妒木母 魔主计吞禅](chapter-085.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-083.md) · [下一回](chapter-085.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-083.md) · [下一回](chapter-085.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

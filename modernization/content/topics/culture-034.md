@@ -201,4 +201,4 @@ GitHub、Wiki 等平台出现协作校勘项目，多方学者与爱好者共同
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [源流演变可视化](../../site/data/text-evolution.html)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [源流演变可视化](../../../site/data/text-evolution.html)

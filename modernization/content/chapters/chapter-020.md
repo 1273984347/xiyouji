@@ -146,17 +146,17 @@ couplet:
 
 ## 关联可视化
 
-- [人物关系](../../site/data/relationships.html)
-- [人物出场](../../site/data/character-appearance.html)
-- [哲学](../../site/data/philosophy.html)
-- [认知心理](../../site/data/cognitive-psychology.html)
+- [人物关系](../../../site/data/relationships.html)
+- [人物出场](../../../site/data/character-appearance.html)
+- [哲学](../../../site/data/philosophy.html)
+- [认知心理](../../../site/data/cognitive-psychology.html)
 
 ## 前后回导航
 
 - ← [第019回 云栈洞悟空收八戒浮屠山玄奘受心经](chapter-019.md)
 - → [第021回 护法设庄留大圣须弥灵吉定风魔](chapter-021.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-019.md) · [下一回](chapter-021.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-019.md) · [下一回](chapter-021.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

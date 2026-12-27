@@ -211,10 +211,10 @@ track: 教学讲解
 
 ## 七、关联可视化
 
-1. [诗词韵律分析](../../site/data/poetry-rhythm-analysis.html)——平仄-对仗-节奏-韵律圆成四维度的西游四大节点韵律结构可视化
-2. [音乐结构](../../site/data/music-structure.html)——开篇诗仄韵-终回诗平韵的"仄起平收"韵律圆成声律结构
-3. [语言风格雷达](../../site/data/language-style-radar.html)——四大节点诗词的声律风格雷达对照（平仄密度+对仗工稳度+节奏紧张度+韵律圆成度）
-4. [回目统计](../../site/data/chapter-stats.html)——第 1/7/14/100 回四大节点的字数与诗词密度统计，对照韵律四维度
+1. [诗词韵律分析](../../../site/data/poetry-rhythm-analysis.html)——平仄-对仗-节奏-韵律圆成四维度的西游四大节点韵律结构可视化
+2. [音乐结构](../../../site/data/music-structure.html)——开篇诗仄韵-终回诗平韵的"仄起平收"韵律圆成声律结构
+3. [语言风格雷达](../../../site/data/language-style-radar.html)——四大节点诗词的声律风格雷达对照（平仄密度+对仗工稳度+节奏紧张度+韵律圆成度）
+4. [回目统计](../../../site/data/chapter-stats.html)——第 1/7/14/100 回四大节点的字数与诗词密度统计，对照韵律四维度
 
 ---
 
@@ -240,5 +240,5 @@ track: 教学讲解
 
 > **W288 | A6 诗词·韵律分析维度 | v2.2.37 | 韵律分析篇** · 四理论家（王力+启功+周振甫+朱光潜）+ 四核心概念（平仄分析+声律+对仗+节奏）+ 4 line 号（522/864/1393/7085）· 与 W226/W227/W228/W288"词牌-韵律"维度对话 + 与 W097"开篇-韵律"对话 + 与 W098"对联-韵律"对话 + 与 W194"景物-韵律"对话
 
-> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html)
+> 导航：[返回本辑](../README.md) · [站点首页](../../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [观音](../characters/character-167.md) · [太上老君](../characters/character-041.md) · [第5回](../chapters/chapter-005.md)

@@ -205,4 +205,4 @@ in_search_index: true
 
 ---
 
-> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../site/index.html) · [妖怪谱系深度分析](character-058.md) · [独角兕大王](character-102.md) · [青狮精](character-201.md) · [白象精](character-120.md) · [大鹏金翅雕](character-037.md) · [九头虫](character-005.md) · [八十一难](../../site/data/81-hardships.html)
+> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../../site/index.html) · [妖怪谱系深度分析](character-058.md) · [独角兕大王](character-102.md) · [青狮精](character-201.md) · [白象精](character-120.md) · [大鹏金翅雕](character-037.md) · [九头虫](character-005.md) · [八十一难](../../../site/data/81-hardships.html)

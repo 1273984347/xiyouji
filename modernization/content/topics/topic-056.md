@@ -621,4 +621,4 @@ provenance: v2.2.42 初始导入（无 W 编号·W424 溯源回填）
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [取经路线数据](../../site/data/journey-route.html) · [洞府房产](../../site/data/cave-estate.html) · [哲学可视化](../../site/data/philosophy.html) · [八十一难数据](../../site/data/81-hardships.html)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [取经路线数据](../../../site/data/journey-route.html) · [洞府房产](../../../site/data/cave-estate.html) · [哲学可视化](../../../site/data/philosophy.html) · [八十一难数据](../../../site/data/81-hardships.html)

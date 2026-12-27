@@ -141,17 +141,17 @@ couplet:
 
 ## 关联可视化
 
-- [人物关系](../../site/data/relationships.html)
-- [妖怪社会学](../../site/data/monster-sociology.html)
-- [哲学](../../site/data/philosophy.html)
-- [认知心理](../../site/data/cognitive-psychology.html)
+- [人物关系](../../../site/data/relationships.html)
+- [妖怪社会学](../../../site/data/monster-sociology.html)
+- [哲学](../../../site/data/philosophy.html)
+- [认知心理](../../../site/data/cognitive-psychology.html)
 
 ## 前后回导航
 
 - ← [第054回 法性西来逢女国心猿定计脱烟花](chapter-054.md)
 - → [第056回 神狂诛草寇道昧放心猿](chapter-056.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-054.md) · [下一回](chapter-056.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-054.md) · [下一回](chapter-056.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

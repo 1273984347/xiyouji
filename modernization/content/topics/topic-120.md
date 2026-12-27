@@ -508,4 +508,4 @@ provenance: v2.2.42 初始导入（无 W 编号·W424 溯源回填）
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [认知心理](../../site/data/cognitive-psychology.html) · [哲学可视化](../../site/data/philosophy.html) · [法术阵法](../../site/data/magic-system.html) · [取经路线地理](topic-056.md) · [紧箍咒专题](topic-122.md)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [认知心理](../../../site/data/cognitive-psychology.html) · [哲学可视化](../../../site/data/philosophy.html) · [法术阵法](../../../site/data/magic-system.html) · [取经路线地理](topic-056.md) · [紧箍咒专题](topic-122.md)

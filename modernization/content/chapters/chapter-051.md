@@ -172,10 +172,10 @@ couplet:
 ---
 
 ## 关联可视化
-- [心猿心性曲线·修心寓言](../../site/data/philosophy.html)
-- [法宝能源核心·五行相克](../../site/data/magic-system.html)
-- [三界权力·长生资源链](../../site/data/power-resources.html)
-- [妖怪社会学·坐骑下凡档案](../../site/data/monster-sociology.html)
+- [心猿心性曲线·修心寓言](../../../site/data/philosophy.html)
+- [法宝能源核心·五行相克](../../../site/data/magic-system.html)
+- [三界权力·长生资源链](../../../site/data/power-resources.html)
+- [妖怪社会学·坐骑下凡档案](../../../site/data/monster-sociology.html)
 
 ---
 
@@ -183,7 +183,7 @@ couplet:
 - 上一回：[第 050 回 情乱性从因爱欲](chapter-050.md)
 - 下一回：[第 052 回 悟空大闹金山兜洞 如来暗示主人公](chapter-052.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-050.md) · [下一回](chapter-052.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-050.md) · [下一回](chapter-052.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

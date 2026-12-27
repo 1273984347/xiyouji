@@ -150,14 +150,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [哲学](../../site/data/philosophy.html)：心猿木母授徒之"道统外传"，"道不须臾离"的修行戒律与显宝招灾的辩证哲思
-- [权力资源](../../site/data/power-resources.html)：玉华王宗室贤王的政治样板，三王子武力纳入师承秩序的安顿之道
-- [妖怪社会学](../../site/data/monster-sociology.html)：黄狮精因霞光起盗心，七十里外山洞与城内宝物的"光-盗"机制
-- [人物关系](../../site/data/relationships.html)：唐僧-悟空-玉华三王子的三代师承谱系，黄狮精-九灵元圣的祖孙妖脉
+- [哲学](../../../site/data/philosophy.html)：心猿木母授徒之"道统外传"，"道不须臾离"的修行戒律与显宝招灾的辩证哲思
+- [权力资源](../../../site/data/power-resources.html)：玉华王宗室贤王的政治样板，三王子武力纳入师承秩序的安顿之道
+- [妖怪社会学](../../../site/data/monster-sociology.html)：黄狮精因霞光起盗心，七十里外山洞与城内宝物的"光-盗"机制
+- [人物关系](../../../site/data/relationships.html)：唐僧-悟空-玉华三王子的三代师承谱系，黄狮精-九灵元圣的祖孙妖脉
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-087.md) · [下一回](chapter-089.md) · [站点首页](../../site/index.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-087.md) · [下一回](chapter-089.md) · [站点首页](../../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [观音](../characters/character-167.md)
 
 

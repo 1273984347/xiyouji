@@ -167,14 +167,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 54 回对应"取经中期·考验期"，色欲考验核心节点
-- [假亲真诈的情感博弈](../../site/data/cognitive-psychology.html)：女王真情与圣僧假意的认知错位
-- [性别权力镜像](../../site/data/cultural-misreading.html)：女国"人种"议题与现代性别权力的对照
-- [关文印信的契约悖论](../../site/data/jurisprudence.html)：女王添注法名、印押关文的法律性
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 54 回对应"取经中期·考验期"，色欲考验核心节点
+- [假亲真诈的情感博弈](../../../site/data/cognitive-psychology.html)：女王真情与圣僧假意的认知错位
+- [性别权力镜像](../../../site/data/cultural-misreading.html)：女国"人种"议题与现代性别权力的对照
+- [关文印信的契约悖论](../../../site/data/jurisprudence.html)：女王添注法名、印押关文的法律性
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-053.md) · [下一回](chapter-055.md) · [站点首页](../../site/index.html) · [哲学可视化](../../site/data/philosophy.html) · [认知心理](../../site/data/cognitive-psychology.html) · [文化错位可视化](../../site/data/cultural-misreading.html) · [法理经济可视化](../../site/data/jurisprudence.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-053.md) · [下一回](chapter-055.md) · [站点首页](../../../site/index.html) · [哲学可视化](../../../site/data/philosophy.html) · [认知心理](../../../site/data/cognitive-psychology.html) · [文化错位可视化](../../../site/data/cultural-misreading.html) · [法理经济可视化](../../../site/data/jurisprudence.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md)
 
 ## 深度解读

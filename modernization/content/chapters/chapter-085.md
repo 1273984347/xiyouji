@@ -159,14 +159,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [哲学](../../site/data/philosophy.html)："佛在灵山莫远求"的心性之学，心净孤明独照的修心理路与钢钩近祸的反讽
-- [命运与轮回](../../site/data/karma-reincarnation.html)：狮驼岭小妖逃逸成隐雾山新祸，业债不灭只换地址，灭法国杀僧之愿的反向兑现
-- [法理学](../../site/data/jurisprudence.html)：灭法国改钦法国的国号更易，一字之改的政治神学与暴政的"许天愿"机制
-- [心性认知](../../site/data/cognitive-psychology.html)：心猿妒木母的同门算计，分瓣梅花计的分化认知与"调虎离山"的注意力操纵
+- [哲学](../../../site/data/philosophy.html)："佛在灵山莫远求"的心性之学，心净孤明独照的修心理路与钢钩近祸的反讽
+- [命运与轮回](../../../site/data/karma-reincarnation.html)：狮驼岭小妖逃逸成隐雾山新祸，业债不灭只换地址，灭法国杀僧之愿的反向兑现
+- [法理学](../../../site/data/jurisprudence.html)：灭法国改钦法国的国号更易，一字之改的政治神学与暴政的"许天愿"机制
+- [心性认知](../../../site/data/cognitive-psychology.html)：心猿妒木母的同门算计，分瓣梅花计的分化认知与"调虎离山"的注意力操纵
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-084.md) · [下一回](chapter-086.md) · [站点首页](../../site/index.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-084.md) · [下一回](chapter-086.md) · [站点首页](../../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [如来](../characters/character-054.md)
 
 

@@ -138,14 +138,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [关系链接](../../site/data/relationships.html)：乌鸡国王、太子、全真、唐僧师徒的关系图谱
-- [人物出场数据](../../site/data/character-appearance.html)：乌鸡国故事弧人物首次密集出场
-- [哲学可视化](../../site/data/philosophy.html)：阴阳相济、真假君主的心性辩证
-- [认知心理](../../site/data/cognitive-psychology.html)：太子"心问口"的认知失调典型样本
+- [关系链接](../../../site/data/relationships.html)：乌鸡国王、太子、全真、唐僧师徒的关系图谱
+- [人物出场数据](../../../site/data/character-appearance.html)：乌鸡国故事弧人物首次密集出场
+- [哲学可视化](../../../site/data/philosophy.html)：阴阳相济、真假君主的心性辩证
+- [认知心理](../../../site/data/cognitive-psychology.html)：太子"心问口"的认知失调典型样本
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-036.md) · [下一回](chapter-038.md) · [站点首页](../../site/index.html) · [人物出场数据](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-036.md) · [下一回](chapter-038.md) · [站点首页](../../../site/index.html) · [人物出场数据](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md)
 
 

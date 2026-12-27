@@ -142,14 +142,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [法术与医药体系](../../site/data/magic-system.html)：紫金铃的"烟沙火"三毒法器化与五行对应
-- [心猿心性曲线](../../site/data/philosophy.html)：第 70 回悟空盗铃失败，"智"的限度首次暴露
-- [团队关系图谱](../../site/data/relationships.html)：悟空单兵作战与八戒沙僧留守的分工模式
-- [八十一难节点](../../site/data/81-hardships.html)：朱紫国救后之难的中段转折
+- [法术与医药体系](../../../site/data/magic-system.html)：紫金铃的"烟沙火"三毒法器化与五行对应
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 70 回悟空盗铃失败，"智"的限度首次暴露
+- [团队关系图谱](../../../site/data/relationships.html)：悟空单兵作战与八戒沙僧留守的分工模式
+- [八十一难节点](../../../site/data/81-hardships.html)：朱紫国救后之难的中段转折
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-069.md) · [下一回](chapter-071.md) · [站点首页](../../site/index.html) · [人物出场数据](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-069.md) · [下一回](chapter-071.md) · [站点首页](../../../site/index.html) · [人物出场数据](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [观音](../characters/character-167.md)
 
 

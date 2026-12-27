@@ -157,17 +157,17 @@ couplet:
 
 ## 关联可视化
 
-- [人物关系](../../site/data/relationships.html)
-- [人物出场](../../site/data/character-appearance.html)
-- [哲学](../../site/data/philosophy.html)
-- [认知心理](../../site/data/cognitive-psychology.html)
+- [人物关系](../../../site/data/relationships.html)
+- [人物出场](../../../site/data/character-appearance.html)
+- [哲学](../../../site/data/philosophy.html)
+- [认知心理](../../../site/data/cognitive-psychology.html)
 
 ## 前后回导航
 
 - ← [第042回 大圣殷勤拜南海观音慈善缚红孩](chapter-042.md)
 - → [第044回 法身元运逢车力心正妖邪度脊关](chapter-044.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-042.md) · [下一回](chapter-044.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-042.md) · [下一回](chapter-044.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

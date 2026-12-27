@@ -147,17 +147,17 @@ couplet:
 
 ---
 ## 关联可视化
-- [心猿心性曲线·修心寓言](../../site/data/philosophy.html)
-- [8 生死簿篡改案·六道轮回](../../site/data/karma-reincarnation.html)
-- [10 量刑案例·法宝产权](../../site/data/jurisprudence.html)
-- [八十一难·难度系数](../../site/data/81-hardships.html)
+- [心猿心性曲线·修心寓言](../../../site/data/philosophy.html)
+- [8 生死簿篡改案·六道轮回](../../../site/data/karma-reincarnation.html)
+- [10 量刑案例·法宝产权](../../../site/data/jurisprudence.html)
+- [八十一难·难度系数](../../../site/data/81-hardships.html)
 
 ---
 ## 前后回
 - 上一回：[第 096 回 寇员外喜待高僧 唐长老不贪富贵](chapter-096.md)
 - 下一回：[第 098 回 猿熟马驯方脱壳 功成行满见真如](chapter-098.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-096.md) · [下一回](chapter-098.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-096.md) · [下一回](chapter-098.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

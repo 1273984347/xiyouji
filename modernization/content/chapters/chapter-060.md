@@ -197,14 +197,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 60 回对应"取经后期·觉悟期"，悟空以智取替强攻，但智取之胜暗藏下一回的智取之败
-- [法术阵法](../../site/data/magic-system.html)：芭蕉扇真扇变长口诀"哃嘘呵吸嘻吹呼"、捻第七缕红丝；辟水金睛兽为牛魔王专属坐骑
-- [贝尔宾团队角色与妖魔关系](../../site/data/relationships.html)：牛魔王-铁扇公主-玉面公主三角弃妻纳妾结构；悟空-牛魔王五百年前七大圣结义关系破裂
-- [妖魔社会结构](../../site/data/monster-sociology.html)：乱石山碧波潭万圣龙王龙宫宴席，妖魔社交网络首次全景登场，为第 62 回碧波潭事件埋线
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 60 回对应"取经后期·觉悟期"，悟空以智取替强攻，但智取之胜暗藏下一回的智取之败
+- [法术阵法](../../../site/data/magic-system.html)：芭蕉扇真扇变长口诀"哃嘘呵吸嘻吹呼"、捻第七缕红丝；辟水金睛兽为牛魔王专属坐骑
+- [贝尔宾团队角色与妖魔关系](../../../site/data/relationships.html)：牛魔王-铁扇公主-玉面公主三角弃妻纳妾结构；悟空-牛魔王五百年前七大圣结义关系破裂
+- [妖魔社会结构](../../../site/data/monster-sociology.html)：乱石山碧波潭万圣龙王龙宫宴席，妖魔社交网络首次全景登场，为第 62 回碧波潭事件埋线
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-059.md) · [下一回](chapter-061.md) · [站点首页](../../site/index.html) · [八十一难数据](../../site/data/81-hardships.html) · [哲学可视化](../../site/data/philosophy.html) · [八十一难专题](../topics/topic-015.md)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-059.md) · [下一回](chapter-061.md) · [站点首页](../../../site/index.html) · [八十一难数据](../../../site/data/81-hardships.html) · [哲学可视化](../../../site/data/philosophy.html) · [八十一难专题](../topics/topic-015.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [太上老君](../characters/character-041.md) · [哪吒](../characters/character-024.md) · [铁扇公主](../characters/character-192.md) · [牛魔王](../characters/character-100.md) · [红孩儿](../characters/character-138.md)
 
 ## 深度解读

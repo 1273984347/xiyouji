@@ -207,10 +207,10 @@ track: 个人创作
 - [第074回-长庚传报魔头狠](../chapters/chapter-074.md)
 - [第082回-姹女求阳元神护道](../chapters/chapter-082.md)
 - [第059回-唐三藏路阻火焰山](../chapters/chapter-059.md)
-- [洞府房产可视化](../../site/data/cave-estate.html)
-- [妖怪社会学可视化](../../site/data/monster-sociology.html)
+- [洞府房产可视化](../../../site/data/cave-estate.html)
+- [妖怪社会学可视化](../../../site/data/monster-sociology.html)
 
 ---
 
-> 导航：[返回本辑](../README.md) · [站点首页](../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-032.md)
+> 导航：[返回本辑](../README.md) · [站点首页](../../../site/index.html) · [返回导读](guide-003.md) · [上一页](essay-032.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [第59回](../chapters/chapter-059.md) · [第74回](../chapters/chapter-074.md) · [第40回](../chapters/chapter-040.md)

@@ -148,14 +148,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [哲学](../../site/data/philosophy.html)：弥勒"魔障未完，应该受难"对应"劫数话语"对苦难的正当化机制，悟空"家法不谨"之直言是心猿对佛界秩序的罕见质询
-- [权力资源](../../site/data/power-resources.html)：真武"上界无旨不敢擅动"、国师王"守水猿不亲行"呈现神界调动权限层级，弥勒亲临收童揭示"佛界家事"非天神可涉
-- [妖怪社会学](../../site/data/monster-sociology.html)：黄眉为典型"体制内妖魔"，有主之妖归主领回、无主小妖尽被打死，呼应全书"背景决定结局"之定律
-- [法术阵法](../../site/data/magic-system.html)：人种袋（后天袋子）与敲磬槌儿皆为弥勒随身法宝，"禁"字手书为心神暗示类术法，西瓜计乃"伪装对伪装"之降伏范式
+- [哲学](../../../site/data/philosophy.html)：弥勒"魔障未完，应该受难"对应"劫数话语"对苦难的正当化机制，悟空"家法不谨"之直言是心猿对佛界秩序的罕见质询
+- [权力资源](../../../site/data/power-resources.html)：真武"上界无旨不敢擅动"、国师王"守水猿不亲行"呈现神界调动权限层级，弥勒亲临收童揭示"佛界家事"非天神可涉
+- [妖怪社会学](../../../site/data/monster-sociology.html)：黄眉为典型"体制内妖魔"，有主之妖归主领回、无主小妖尽被打死，呼应全书"背景决定结局"之定律
+- [法术阵法](../../../site/data/magic-system.html)：人种袋（后天袋子）与敲磬槌儿皆为弥勒随身法宝，"禁"字手书为心神暗示类术法，西瓜计乃"伪装对伪装"之降伏范式
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-065.md) · [下一回](chapter-067.md) · [站点首页](../../site/index.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-065.md) · [下一回](chapter-067.md) · [站点首页](../../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [玉帝](../characters/character-112.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [太上老君](../characters/character-041.md)
 
 

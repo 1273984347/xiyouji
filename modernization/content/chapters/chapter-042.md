@@ -131,17 +131,17 @@ couplet:
 
 ## 关联可视化
 
-- [法术阵法](../../site/data/magic-system.html)
-- [妖怪社会学](../../site/data/monster-sociology.html)
-- [权力与资源](../../site/data/power-resources.html)
-- [哲学](../../site/data/philosophy.html)
+- [法术阵法](../../../site/data/magic-system.html)
+- [妖怪社会学](../../../site/data/monster-sociology.html)
+- [权力与资源](../../../site/data/power-resources.html)
+- [哲学](../../../site/data/philosophy.html)
 
 ## 前后回导航
 
 - ← [第041回 心猿遭火败木母被魔擒](chapter-041.md)
 - → [第043回 黑河妖孽擒僧去西洋龙子捉鼍回](chapter-043.md)
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-041.md) · [下一回](chapter-043.md) · [站点首页](../../site/index.html) · [人物关系](../../site/data/relationships.html) · [人物出场](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-041.md) · [下一回](chapter-043.md) · [站点首页](../../../site/index.html) · [人物关系](../../../site/data/relationships.html) · [人物出场](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 
 ## 深度解读
 

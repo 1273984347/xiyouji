@@ -139,14 +139,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 30 回对应心猿离队期，意马首次主动"忆"
-- [人物出场数据](../../site/data/character-appearance.html)：白龙马全书少有的主动戏份集中于此回
-- [团队关系可视化](../../site/data/relationships.html)：取经团队"决裂—重聚"弧线的最低谷
-- [风险与项目可视化](../../site/data/risk-project.html)：单点故障暴露，悟空归位为结构性必需
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 30 回对应心猿离队期，意马首次主动"忆"
+- [人物出场数据](../../../site/data/character-appearance.html)：白龙马全书少有的主动戏份集中于此回
+- [团队关系可视化](../../../site/data/relationships.html)：取经团队"决裂—重聚"弧线的最低谷
+- [风险与项目可视化](../../../site/data/risk-project.html)：单点故障暴露，悟空归位为结构性必需
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-029.md) · [下一回](chapter-031.md) · [站点首页](../../site/index.html) · [人物出场数据](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html) · [团队关系可视化](../../site/data/relationships.html) · [风险与项目可视化](../../site/data/risk-project.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-029.md) · [下一回](chapter-031.md) · [站点首页](../../../site/index.html) · [人物出场数据](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html) · [团队关系可视化](../../../site/data/relationships.html) · [风险与项目可视化](../../../site/data/risk-project.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [白龙马](../characters/character-128.md)
 
 

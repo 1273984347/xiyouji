@@ -142,14 +142,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [商业模型与斋僧经济](../../site/data/business-model.html)：寇员外"万僧不阻"的功德量化与寺院经济
-- [心猿心性曲线](../../site/data/philosophy.html)：第 96 回唐僧"不贪富贵"，取经团队心性的终极考验
-- [伦理消费图谱](../../site/data/ethics-consumption.html)：斋僧功德的"消费—回报"逻辑与明代信仰市场
-- [团队关系图谱](../../site/data/relationships.html)：唐僧与八戒"不贪—贪食"的镜像对照
+- [商业模型与斋僧经济](../../../site/data/business-model.html)：寇员外"万僧不阻"的功德量化与寺院经济
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 96 回唐僧"不贪富贵"，取经团队心性的终极考验
+- [伦理消费图谱](../../../site/data/ethics-consumption.html)：斋僧功德的"消费—回报"逻辑与明代信仰市场
+- [团队关系图谱](../../../site/data/relationships.html)：唐僧与八戒"不贪—贪食"的镜像对照
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-095.md) · [下一回](chapter-097.md) · [站点首页](../../site/index.html) · [人物出场数据](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-095.md) · [下一回](chapter-097.md) · [站点首页](../../../site/index.html) · [人物出场数据](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md)
 
 

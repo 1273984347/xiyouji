@@ -142,14 +142,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [法术与医药体系](../../site/data/magic-system.html)：悬丝诊脉、乌金丹、无根水——医术与法术的边界
-- [认知与心理图谱](../../site/data/cognitive-psychology.html)："双鸟失群"症的身体—心理—政治同构
-- [心猿心性曲线](../../site/data/philosophy.html)：第 69 回悟空以"心主"身份医国，心性外化为医术
-- [八十一难节点](../../site/data/81-hardships.html)：朱紫国治病救后，对应第几难的关键转折
+- [法术与医药体系](../../../site/data/magic-system.html)：悬丝诊脉、乌金丹、无根水——医术与法术的边界
+- [认知与心理图谱](../../../site/data/cognitive-psychology.html)："双鸟失群"症的身体—心理—政治同构
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 69 回悟空以"心主"身份医国，心性外化为医术
+- [八十一难节点](../../../site/data/81-hardships.html)：朱紫国治病救后，对应第几难的关键转折
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-068.md) · [下一回](chapter-070.md) · [站点首页](../../site/index.html) · [人物出场数据](../../site/data/character-appearance.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-068.md) · [下一回](chapter-070.md) · [站点首页](../../../site/index.html) · [人物出场数据](../../../site/data/character-appearance.html) · [哲学可视化](../../../site/data/philosophy.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [白龙马](../characters/character-128.md) · [玉帝](../characters/character-112.md) · [太上老君](../characters/character-041.md)
 
 

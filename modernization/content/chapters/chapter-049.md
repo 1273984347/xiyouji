@@ -175,14 +175,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [妖怪社会学](../../site/data/monster-sociology.html)：金鱼精是"有编制妖怪"的典型——观音莲池出身，听经修成，下凡为妖，与红孩儿·黑熊精并列观音资源链
-- [权力资源](../../site/data/power-resources.html)：观音的资源链——莲池·经·菡萏兵器·竹篮·丝绦，全套资源内部循环，自家事自家收
-- [八十一难](../../site/data/81-hardships.html)：通天河之难，唐僧沉水宅·冰解命归泉·八百里水劫，伏笔第九十九回最后一难
-- [因果轮回](../../site/data/karma-reincarnation.html)：老鼋驮渡之恩与托问之诺——一诺千金，第九十九回以"遗忘"完成反讽
+- [妖怪社会学](../../../site/data/monster-sociology.html)：金鱼精是"有编制妖怪"的典型——观音莲池出身，听经修成，下凡为妖，与红孩儿·黑熊精并列观音资源链
+- [权力资源](../../../site/data/power-resources.html)：观音的资源链——莲池·经·菡萏兵器·竹篮·丝绦，全套资源内部循环，自家事自家收
+- [八十一难](../../../site/data/81-hardships.html)：通天河之难，唐僧沉水宅·冰解命归泉·八百里水劫，伏笔第九十九回最后一难
+- [因果轮回](../../../site/data/karma-reincarnation.html)：老鼋驮渡之恩与托问之诺——一诺千金，第九十九回以"遗忘"完成反讽
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-048.md) · [下一回](chapter-050.md) · [站点首页](../../site/index.html) · [妖怪社会学](../../site/data/monster-sociology.html) · [权力资源](../../site/data/power-resources.html) · [八十一难](../../site/data/81-hardships.html) · [因果轮回](../../site/data/karma-reincarnation.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-048.md) · [下一回](chapter-050.md) · [站点首页](../../../site/index.html) · [妖怪社会学](../../../site/data/monster-sociology.html) · [权力资源](../../../site/data/power-resources.html) · [八十一难](../../../site/data/81-hardships.html) · [因果轮回](../../../site/data/karma-reincarnation.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [观音](../characters/character-167.md) · [红孩儿](../characters/character-138.md)
 
 ## 深度解读

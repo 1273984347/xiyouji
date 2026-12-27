@@ -139,14 +139,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [哲学](../../site/data/philosophy.html)：本回对应"七情迷本"主题，七蜘蛛精喻七情，唐僧自专失本心，anger_level 3·restraint_level 4
-- [认知心理](../../site/data/cognitive-psychology.html)：唐僧"近利失戒"的认知偏误——把"逼近"读成"方便"，把"无男子"读成"清净"，确认偏误的典型样本
-- [人物关系](../../site/data/relationships.html)：盘丝洞七女妖与黄花观道士为同堂学艺师兄妹，下一回师兄为七妹复仇，结构呼应
-- [妖怪社会学](../../site/data/monster-sociology.html)：七女妖非独居亦非一夫多妻结构，乃姐妹结拜共居模式，干儿子七虫为"掳后认母"的依附关系
+- [哲学](../../../site/data/philosophy.html)：本回对应"七情迷本"主题，七蜘蛛精喻七情，唐僧自专失本心，anger_level 3·restraint_level 4
+- [认知心理](../../../site/data/cognitive-psychology.html)：唐僧"近利失戒"的认知偏误——把"逼近"读成"方便"，把"无男子"读成"清净"，确认偏误的典型样本
+- [人物关系](../../../site/data/relationships.html)：盘丝洞七女妖与黄花观道士为同堂学艺师兄妹，下一回师兄为七妹复仇，结构呼应
+- [妖怪社会学](../../../site/data/monster-sociology.html)：七女妖非独居亦非一夫多妻结构，乃姐妹结拜共居模式，干儿子七虫为"掳后认母"的依附关系
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-071.md) · [下一回](chapter-073.md) · [站点首页](../../site/index.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-071.md) · [下一回](chapter-073.md) · [站点首页](../../../site/index.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md)
 
 

@@ -542,5 +542,5 @@ in_search_index: true
 
 ---
 
-> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../site/index.html) · [猪八戒出场数据](../../site/data/character-appearance.html) · [认知心理·八戒之欲](../../site/data/cognitive-psychology.html) · [取经团队动力学](../topics/topic-031.md) · [唐僧](character-028.md) · [孙悟空](character-061.md) · [沙僧](character-086.md) · [白龙马](character-128.md)
+> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../../site/index.html) · [猪八戒出场数据](../../../site/data/character-appearance.html) · [认知心理·八戒之欲](../../../site/data/cognitive-psychology.html) · [取经团队动力学](../topics/topic-031.md) · [唐僧](character-028.md) · [孙悟空](character-061.md) · [沙僧](character-086.md) · [白龙马](character-128.md)
 > 关联文化背景：[金公木母与心猿意马称谓](../topics/culture-044.md) · [八十一难与正果](../topics/culture-004.md) · [天罡地煞与变化之术](../topics/culture-007.md) · [法器与兵器器物体系](../topics/culture-033.md)

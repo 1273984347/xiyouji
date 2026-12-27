@@ -216,10 +216,10 @@ track: 学术研究
 
 ## 八、关联可视化
 
-- [取经路线交互地图](../../site/data/journey-map-interactive.html)——可视化取经地理节点的空间分布与边界
-- [取经路径地理符号学](../../site/data/journey-geo-semiotics.html)——地理符号与叙事意义的空间映射
-- [取经时空图](../../site/data/journey-spacetime.html)——时空双维度的取经历程可视化
-- [取经路线图](../../site/data/journey-route.html)——线性路线与地理节点的拓扑呈现
+- [取经路线交互地图](../../../site/data/journey-map-interactive.html)——可视化取经地理节点的空间分布与边界
+- [取经路径地理符号学](../../../site/data/journey-geo-semiotics.html)——地理符号与叙事意义的空间映射
+- [取经时空图](../../../site/data/journey-spacetime.html)——时空双维度的取经历程可视化
+- [取经路线图](../../../site/data/journey-route.html)——线性路线与地理节点的拓扑呈现
 
 ---
 

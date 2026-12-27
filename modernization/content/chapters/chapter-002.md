@@ -119,13 +119,13 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 2 回对应"花果山期·求道期"，anger_level 2·restraint_level 3
-- [法术体系](../../site/data/magic-system.html)：七十二变与筋斗云的习得节点
-- [取经团队关系网络](../../site/data/relationships.html)：菩提祖师为"师承"边的唯一节点
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 2 回对应"花果山期·求道期"，anger_level 2·restraint_level 3
+- [法术体系](../../../site/data/magic-system.html)：七十二变与筋斗云的习得节点
+- [取经团队关系网络](../../../site/data/relationships.html)：菩提祖师为"师承"边的唯一节点
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-001.md) · [下一回](chapter-003.md) · [站点首页](../../site/index.html) · [法术阵法](../../site/data/magic-system.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-001.md) · [下一回](chapter-003.md) · [站点首页](../../../site/index.html) · [法术阵法](../../../site/data/magic-system.html) · [哲学可视化](../../../site/data/philosophy.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [菩提祖师](../characters/character-151.md) · [太上老君](../characters/character-041.md)
 
 

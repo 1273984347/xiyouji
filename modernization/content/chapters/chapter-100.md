@@ -226,14 +226,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 100 回对应"成佛"阶段·anger 0·wisdom 10·全书心性曲线终点闭合
-- [命运轮回](../../site/data/karma-reincarnation.html)：取经团队 5 人全部超越轮回·跳出三界外
-- [KPI 里程碑](../../site/data/risk-project.html)：取经项目完成·on_time ✓ / on_budget ✓ / on_scope ✓
-- [商业模型](../../site/data/business-model.html)：悟空职业转型 L9 斗战胜佛·职业满意度 9·从"齐天大圣"到"斗战胜佛"的身份重构完成
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 100 回对应"成佛"阶段·anger 0·wisdom 10·全书心性曲线终点闭合
+- [命运轮回](../../../site/data/karma-reincarnation.html)：取经团队 5 人全部超越轮回·跳出三界外
+- [KPI 里程碑](../../../site/data/risk-project.html)：取经项目完成·on_time ✓ / on_budget ✓ / on_scope ✓
+- [商业模型](../../../site/data/business-model.html)：悟空职业转型 L9 斗战胜佛·职业满意度 9·从"齐天大圣"到"斗战胜佛"的身份重构完成
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-099.md) · [全书完] · [站点首页](../../site/index.html) · [八十一难数据](../../site/data/81-hardships.html) · [哲学可视化](../../site/data/philosophy.html) · [八十一难专题](../topics/topic-015.md)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-099.md) · [全书完] · [站点首页](../../../site/index.html) · [八十一难数据](../../../site/data/81-hardships.html) · [哲学可视化](../../../site/data/philosophy.html) · [八十一难专题](../topics/topic-015.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [白龙马](../characters/character-128.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md)
 
 

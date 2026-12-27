@@ -158,4 +158,4 @@ provenance: v2.2.42 初始导入（无 W 编号·W424 溯源回填）
 
 ---
 
-> 导航：[返回导读](guide-003.md) · [站点首页](../../site/index.html) · [全球图景](../../site/data/global-pattern.html) · [文化误读](../../site/data/cultural-misreading.html) · [文本演变](../../site/data/text-evolution.html) · [世纪对话](../../site/data/century-dialogue.html) · [取经团队动力学](topic-031.md)
+> 导航：[返回导读](guide-003.md) · [站点首页](../../../site/index.html) · [全球图景](../../../site/data/global-pattern.html) · [文化误读](../../../site/data/cultural-misreading.html) · [文本演变](../../../site/data/text-evolution.html) · [世纪对话](../../../site/data/century-dialogue.html) · [取经团队动力学](topic-031.md)

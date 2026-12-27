@@ -175,7 +175,7 @@ PM 的核心能力不是自己动手，是让"正确的人在正确的位置等"
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-007.md) · [下一回](chapter-009.md) · [站点首页](../../site/index.html) · [权力与资源可视化](../../site/data/power-resources.html) · [商业模型可视化](../../site/data/business-model.html) · [取经路线可视化](../../site/data/journey-route.html) · [风险与项目可视化](../../site/data/risk-project.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-007.md) · [下一回](chapter-009.md) · [站点首页](../../../site/index.html) · [权力与资源可视化](../../../site/data/power-resources.html) · [商业模型可视化](../../../site/data/business-model.html) · [取经路线可视化](../../../site/data/journey-route.html) · [风险与项目可视化](../../../site/data/risk-project.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [白龙马](../characters/character-128.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [红孩儿](../characters/character-138.md)
 
 

@@ -254,8 +254,8 @@
 82. **图表内容完备度**——（check_chart_content_completeness.py·W1266·批二新增）——内容层判据：C1 数据来源标注（来源语义词表 ∩ 真值源锚点词表**双命中**且归一化长度 ≥8 字符）· C2 结论/洞察段 · C3 tooltip 可查细节 · C4 多系列无图例（单系列须在豁……（脚本 check_chart_content_completeness.py·全文：archive/docs/gates-detail-ARCHIVE.md#slot-82）
 83. **SVG 标签裁切与重叠**——（check_chart_label_clipping.py + chart_label_clipping_probe.js·W1266·批二新增）——量测：每个 svg text 的屏幕包围盒 vs **所属 svg 的视窗（元素内容盒）**（UA 默认 `svg:root{overflow:hi……（脚本 check_chart_label_clipping.py·全文：archive/docs/gates-detail-ARCHIVE.md#slot-83）
 84. **归档覆盖（T5/T6）**——（check_archive_health.py --gate·W1336·用户 2026-11-27 批准升为阻断）——判据两条：**T5 覆盖完备性**——台账（正本 + 台账归档）里**声明已收官/已闭环/已落地/已推送**的 W 号，必须在 CHANGELOG 正本或 CHANGELOG 家……（脚本 check_archive_health.py·全文：archive/docs/gates-detail-ARCHIVE.md#slot-84）
-85. **人物出场双源同步**——（check_character_appearance_sync.py·W1518·S-24 家族化补对）
-86. **契约门禁槽**——（check_contract.py --gate，W1548 挂载）：统一数据契约层的**结构符合性**防线——判据 **13 项**（A1 覆盖 45/45 · A2 分型必填（两级必填表·不以 null 占位冒充必填）· A3 枚举零丢失（含编码关系边记录级对拍）· A4 量纲合法（校验 weight↔档位**事实**而非自述字段）· A5 派生根唯一（全仓无 dataset/derived/）· A6 冻结期望集**双向**对拍（类型+数量+产物多出路径也判红）· A7 源漂移（source_sha 对拍·把 S5 能力并入本槽使其真正进交付链）· A8 id 唯一（主键 = 记录路径 + id）· A9 源记录块覆盖（源内每个叶子记录块须被期望集登记⇒缺口可见可测）· A10 端点引用覆盖率**WARN 级**· A11 映射表与 auxiliary 内容一致性（映射表仅由冻结集派生 + auxiliary 内容与源等值）· 共享语义回目 · 共享语义 evidence·unit）。配套：modernization/tools/contract.py（契约化工具·对 dataset/ 只读）+ contract_schema.py（枚举与量纲单一事实源）+ contract_expectations.json（人工审核冻结的静态快照）+ gen_contract_map.py（映射表生成器·仅从冻结集派生）。**负样本自证**：--self-test 在真实产物副本注入 **9 类**坏数据逐类必红（含删 weight_kind 绕过量纲校验 / 篡改 metric values / 篡改 entity name）。**A10 端点悬挂 368/1476 为已登记下批缺口（TODOS T11）·不表述为端点完整性已通过**——`scripts/B_人物/character_appearance.py` 为确定性词频统计：重跑生成器得当前真值 JSON，与 `site/data/character-appearan……（脚本 check_character_appearance_sync.py·全文：archive/docs/gates-detail-ARCHIVE.md#slot-85）
+85. **人物出场双源同步**——（check_character_appearance_sync.py·W1518·S-24 家族化补对）——`scripts/B_人物/character_appearance.py` 为确定性词频统计：重跑生成器得当前真值 JSON，与 `site/data/character-appearan……（脚本 check_character_appearance_sync.py·全文：archive/docs/gates-detail-ARCHIVE.md#slot-85）
+86. **契约门禁槽**——（check_contract.py --gate，W1548 挂载）：统一数据契约层的**结构符合性**防线——判据 **13 项**（A1 覆盖 45/45 · A2 分型必填（两级必填表·不以 null 占位冒充必填）· A3 枚举零丢失（含编码关系边记录级对拍）· A4 量纲合法（校验 weight↔档位**事实**而非自述字段）· A5 派生根唯一（全仓无 dataset/derived/）· A6 冻结期望集**双向**对拍（类型+数量+产物多出路径也判红）· A7 源漂移（source_sha 对拍·把 S5 能力并入本槽使其真正进交付链）· A8 id 唯一（主键 = 记录路径 + id）· A9 源记录块覆盖（源内每个叶子记录块须被期望集登记⇒缺口可见可测）· A10 端点引用覆盖率**WARN 级**· A11 映射表与 auxiliary 内容一致性（映射表仅由冻结集派生 + auxiliary 内容与源等值）· 共享语义回目 · 共享语义 evidence·unit）。配套：modernization/tools/contract.py（契约化工具·对 dataset/ 只读）+ contract_schema.py（枚举与量纲单一事实源）+ contract_expectations.json（人工审核冻结的静态快照）+ gen_contract_map.py（映射表生成器·仅从冻结集派生）。**负样本自证**：--self-test 在真实产物副本注入 **9 类**坏数据逐类必红（含删 weight_kind 绕过量纲校验 / 篡改 metric values / 篡改 entity name）。**A10 端点悬挂 368/1476 为已登记下批缺口（TODOS T11）·不表述为端点完整性已通过**
 ## 判据变异测试台（X-3 · W1376 建 · W1377-W1382 扩至 38 条·历史高频门禁全覆盖）
 
 > **为什么单列**：门禁的 `--self-test` 只证明「脚本能跑、对已知样例判对」；它不证明「能抓到被注入的缺陷」。只有「往受检对象里注入一个真缺陷 → 门禁必须转红」才算验证过判据。没有规格的门禁，等于**未验证的 oracle**。
@@ -296,7 +296,7 @@ B 规格的门禁判红（负对照 `expect=PASS` 尤其被串扰误判成判据
 | MUT-006 | 腐蚀插件 | 还原 `""X""` 双引号翻倍 | 红·`硬错误` |
 | MUT-007 | 40 chapter双源 | 内嵌 `total_chapters` 100→99 | 红·`漂移 1 项` |
 | MUT-008 | 46 搜索索引 | 篡改索引条目标题 | 红·`条目数 期望` |
-| MUT-009 | 41 AGENTS分层 | 破坏 gates.md 第 85 条编号形态 | 红·`1 FAIL` |
+| MUT-009 | 41 AGENTS分层 | 破坏 gates.md 顶槽（第 86 条）编号形态 | 红·`1 FAIL` |
 | MUT-010 | 36 孤立选择器 | 注入残缀行 + 下行 `{` | 红·`违例 1 处` |
 | MUT-011 | 34（负对照） | 插入无关 CSS 注释 | **绿** |
 | MUT-012 | 54（负对照） | 新增合法条目（全新 E-401） | **绿** |

@@ -189,10 +189,10 @@ updated: null
 
 ## 八、关联可视化
 
-- [情感热力图](../../site/data/emotional-heatmap.html)——可视化取经历程中的情感强度分布与情感结构变化
-- [人物情感弧线](../../site/data/character-sentiment-arc.html)——师徒情感随取经历程的弧线演化
-- [对话情感分析](../../site/data/dialogue-sentiment.html)——对话中的情感编码与解码博弈
-- [人物语义网络](../../site/data/character-semantic-network.html)——情感结构与人物语义关系的网络呈现
+- [情感热力图](../../../site/data/emotional-heatmap.html)——可视化取经历程中的情感强度分布与情感结构变化
+- [人物情感弧线](../../../site/data/character-sentiment-arc.html)——师徒情感随取经历程的弧线演化
+- [对话情感分析](../../../site/data/dialogue-sentiment.html)——对话中的情感编码与解码博弈
+- [人物语义网络](../../../site/data/character-semantic-network.html)——情感结构与人物语义关系的网络呈现
 
 ---
 

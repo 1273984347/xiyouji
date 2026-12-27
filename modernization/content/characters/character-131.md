@@ -167,4 +167,4 @@ in_search_index: true
 
 ---
 
-> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../site/index.html) · [妖怪谱系深度分析](character-058.md) · [白骨精](character-122.md) · [红孩儿](character-138.md) · [九头虫](character-005.md) · [赛太岁](character-173.md) · [八十一难](../../site/data/81-hardships.html)
+> 导航：[返回人物谱系表](character-014.md) · [站点首页](../../../site/index.html) · [妖怪谱系深度分析](character-058.md) · [白骨精](character-122.md) · [红孩儿](character-138.md) · [九头虫](character-005.md) · [赛太岁](character-173.md) · [八十一难](../../../site/data/81-hardships.html)

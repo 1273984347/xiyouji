@@ -160,14 +160,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第九十八回对应"成佛期"，restraint 与 awareness 同达峰值
-- [取经路线全程](../../site/data/journey-route.html)：灵山为取经路线终点，凌云渡为"凡圣分界点"
-- [人物出场数据](../../site/data/character-appearance.html)：接引佛祖、金顶大仙、燃灯古佛、阿傩、伽叶集中出场
-- [八十一难分布](../../site/data/81-hardships.html)：凌云渡脱壳为取经"最后一难"前的修行闭环
+- [心猿心性曲线](../../../site/data/philosophy.html)：第九十八回对应"成佛期"，restraint 与 awareness 同达峰值
+- [取经路线全程](../../../site/data/journey-route.html)：灵山为取经路线终点，凌云渡为"凡圣分界点"
+- [人物出场数据](../../../site/data/character-appearance.html)：接引佛祖、金顶大仙、燃灯古佛、阿傩、伽叶集中出场
+- [八十一难分布](../../../site/data/81-hardships.html)：凌云渡脱壳为取经"最后一难"前的修行闭环
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-097.md) · [下一回](chapter-099.md) · [站点首页](../../site/index.html) · [团队关系可视化](../../site/data/relationships.html) · [人物出场可视化](../../site/data/character-appearance.html) · [商业模型可视化](../../site/data/business-model.html) · [风险与项目可视化](../../site/data/risk-project.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-097.md) · [下一回](chapter-099.md) · [站点首页](../../../site/index.html) · [团队关系可视化](../../../site/data/relationships.html) · [人物出场可视化](../../../site/data/character-appearance.html) · [商业模型可视化](../../../site/data/business-model.html) · [风险与项目可视化](../../../site/data/risk-project.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md)
 
 

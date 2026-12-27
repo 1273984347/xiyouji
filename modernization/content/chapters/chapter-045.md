@@ -169,7 +169,7 @@ couplet:
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-044.md) · [下一回](chapter-046.md) · [站点首页](../../site/index.html) · [哲学可视化](../../site/data/philosophy.html) · [法理经济可视化](../../site/data/jurisprudence.html) · [文化错位可视化](../../site/data/cultural-misreading.html) · [解构作品可视化](../../site/data/deconstruction.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-044.md) · [下一回](chapter-046.md) · [站点首页](../../../site/index.html) · [哲学可视化](../../../site/data/philosophy.html) · [法理经济可视化](../../../site/data/jurisprudence.html) · [文化错位可视化](../../../site/data/cultural-misreading.html) · [解构作品可视化](../../../site/data/deconstruction.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [观音](../characters/character-167.md)
 
 ## 深度解读

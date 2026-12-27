@@ -192,7 +192,7 @@
 
 ### 02-人物深度分析/
 
-按人物立文件，例如 `孙悟空.md`、`唐僧.md` 等。已建 215<!--stats:a3_docs--> 篇（A3 人物·谱系表+五众+妖魔+神佛+妖怪次级全覆盖·六段式模板·建置沿革见 [STRUCTURE-ARCHIVE](archive/docs/STRUCTURE-ARCHIVE.md) 与 CHANGELOG）。
+按人物立文件，例如 `孙悟空.md`、`唐僧.md` 等。已建 215<!--stats:a3_docs--> 篇（A3 人物·谱系表+五众+妖魔+神佛+妖怪次级全覆盖·六段式模板·建置沿革见 `STRUCTURE-ARCHIVE`（W1544 移出·git 历史可恢复） 与 CHANGELOG）。
 
 
 
@@ -204,7 +204,7 @@
 
 ### 04-文化与历史背景/
 
-成书背景、佛道思想、明代社会隐喻、版本演变、历史玄奘与小说玄奘等。已建 44<!--stats:a5_docs--> 篇（成书背景/版本演变/佛道思想/明代隐喻等·七段式模板·沿革见 [STRUCTURE-ARCHIVE](archive/docs/STRUCTURE-ARCHIVE.md) 与 CHANGELOG）。
+成书背景、佛道思想、明代社会隐喻、版本演变、历史玄奘与小说玄奘等。已建 44<!--stats:a5_docs--> 篇（成书背景/版本演变/佛道思想/明代隐喻等·七段式模板·沿革见 `STRUCTURE-ARCHIVE`（W1544 移出·git 历史可恢复） 与 CHANGELOG）。
 
 
 
@@ -587,7 +587,7 @@
 
 
 
-完整版本变更历史见 [CHANGELOG.md](CHANGELOG.md)（唯一事实源·文档规范 §3：本文件禁止写 W### 细节）。历史段按三段式归档（口径以 CHANGELOG 头部为准）：W001-W399 → archive/docs/CHANGELOG-ARCHIVE-tier2.md；W400-W416、W417-W464+W484 段 → archive/docs/CHANGELOG-ARCHIVE.md（W422/W511）；现役 v2.3.84+（W485+）。另 v0.1-v2.2.48（W001-W272）的旧版逐版本里程碑描述已迁至 [STRUCTURE-ARCHIVE.md](archive/docs/STRUCTURE-ARCHIVE.md)（2026-08-16 W448）。
+完整版本变更历史见 [CHANGELOG.md](CHANGELOG.md)（唯一事实源·文档规范 §3：本文件禁止写 W### 细节）。历史段按三段式归档（口径以 CHANGELOG 头部为准）：W001-W399 → archive/docs/CHANGELOG-ARCHIVE-tier2.md；W400-W416、W417-W464+W484 段 → archive/docs/CHANGELOG-ARCHIVE.md（W422/W511）；现役 v2.3.84+（W485+）。另 v0.1-v2.2.48（W001-W272）的旧版逐版本里程碑描述已迁至 `archive/docs/STRUCTURE-ARCHIVE.md`（2026-08-16 W448）。
 
 
 

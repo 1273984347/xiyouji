@@ -150,14 +150,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [法宝系统可视化](../../site/data/magic-system.html)：紫金红葫芦与羊脂玉净瓶首次登场，"叫名应声即装"机制解析
-- [权力资源可视化](../../site/data/power-resources.html)：山神土地被奴役轮值、法宝作为权力资本的分配结构
-- [妖怪社会学可视化](../../site/data/monster-sociology.html)：金角银角为"有后台妖怪"开端，对照白骨精"无编制"命运
-- [哲学可视化](../../site/data/philosophy.html)：心猿智斗曲线，本回对应"以智取胜"关键节点，anger_level 下降而 craft_level 飙升
+- [法宝系统可视化](../../../site/data/magic-system.html)：紫金红葫芦与羊脂玉净瓶首次登场，"叫名应声即装"机制解析
+- [权力资源可视化](../../../site/data/power-resources.html)：山神土地被奴役轮值、法宝作为权力资本的分配结构
+- [妖怪社会学可视化](../../../site/data/monster-sociology.html)：金角银角为"有后台妖怪"开端，对照白骨精"无编制"命运
+- [哲学可视化](../../../site/data/philosophy.html)：心猿智斗曲线，本回对应"以智取胜"关键节点，anger_level 下降而 craft_level 飙升
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-032.md) · [下一回](chapter-034.md) · [站点首页](../../site/index.html) · [法宝系统](../../site/data/magic-system.html) · [权力资源](../../site/data/power-resources.html) · [妖怪社会学](../../site/data/monster-sociology.html) · [哲学可视化](../../site/data/philosophy.html)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-032.md) · [下一回](chapter-034.md) · [站点首页](../../../site/index.html) · [法宝系统](../../../site/data/magic-system.html) · [权力资源](../../../site/data/power-resources.html) · [妖怪社会学](../../../site/data/monster-sociology.html) · [哲学可视化](../../../site/data/philosophy.html)
 > 关联分析：[孙悟空](../characters/character-061.md) · [唐僧](../characters/character-028.md) · [猪八戒](../characters/character-105.md) · [沙僧](../characters/character-086.md) · [玉帝](../characters/character-112.md) · [太上老君](../characters/character-041.md) · [哪吒](../characters/character-024.md)
 
 

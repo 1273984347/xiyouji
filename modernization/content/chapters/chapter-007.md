@@ -140,14 +140,14 @@ couplet:
 ---
 
 **关联数据可视化**：
-- [心猿心性曲线](../../site/data/philosophy.html)：第 7 回对应"大闹天宫阶段"，anger 9·wisdom 4，是全书心性曲线的最高波峰
-- [法术阵法图](../../site/data/magic-system.html)：八卦炉作为天庭法宝能源核心之一，与金刚琢、紫金红葫芦同列老君三大法宝
-- [权力资源博弈](../../site/data/power-resources.html)：天庭对悟空的处置策略演变——斩首（失败）→ 雷火（失败）→ 八卦炉（失败）→ 五行山（成功）
-- [洞府房产谱系](../../site/data/cave-estate.html)：五行山作为悟空五百年的"洞府"，是全书唯一一座"非自愿洞府"
+- [心猿心性曲线](../../../site/data/philosophy.html)：第 7 回对应"大闹天宫阶段"，anger 9·wisdom 4，是全书心性曲线的最高波峰
+- [法术阵法图](../../../site/data/magic-system.html)：八卦炉作为天庭法宝能源核心之一，与金刚琢、紫金红葫芦同列老君三大法宝
+- [权力资源博弈](../../../site/data/power-resources.html)：天庭对悟空的处置策略演变——斩首（失败）→ 雷火（失败）→ 八卦炉（失败）→ 五行山（成功）
+- [洞府房产谱系](../../../site/data/cave-estate.html)：五行山作为悟空五百年的"洞府"，是全书唯一一座"非自愿洞府"
 
 ---
 
-> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-006.md) · [下一回](chapter-008.md) · [站点首页](../../site/index.html) · [八十一难数据](../../site/data/81-hardships.html) · [大闹天宫专题](../topics/topic-076.md)
+> 导航：[返回导读](../topics/guide-003.md) · [上一回](chapter-006.md) · [下一回](chapter-008.md) · [站点首页](../../../site/index.html) · [八十一难数据](../../../site/data/81-hardships.html) · [大闹天宫专题](../topics/topic-076.md)
 > 关联分析：[孙悟空](../characters/character-061.md) · [玉帝](../characters/character-112.md) · [如来](../characters/character-054.md) · [观音](../characters/character-167.md) · [太上老君](../characters/character-041.md) · [二郎神](../characters/character-010.md) · [红孩儿](../characters/character-138.md)
 
 
