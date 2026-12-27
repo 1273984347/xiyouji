@@ -204,10 +204,10 @@ def test_self_test_green(capsys):
 
 def test_governance_blacklist_forbidden_and_scan_skips(repo_and_out):
     repo = repo_and_out
-    for rel in ("docs/agent/AGENTS.md", "docs/agent/gates.md",
+    for rel in ("docs/agent/AGENTS.md", "docs/agent/archive-criteria/gates.md",
                 "docs/agent/MAINTAINING.md", "docs/agent/agent-relay-protocol.md",
                 "docs/agent/INDEX.md", "docs/agent/README.md", "docs/agent/pitfalls.md",
-                "docs/agent/pitfalls-topics/css.md", "docs/agent/relay-runs/x/report.json"):
+                "docs/agent/archive-criteria/pitfalls-topics/css.md", "docs/agent/relay-runs/x/report.json"):
         assert sh.path_forbidden(rel), rel
         assert sh.is_governance_path(rel), rel
     assert not sh.path_forbidden("docs/agent/notes.md")

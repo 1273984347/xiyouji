@@ -39,12 +39,12 @@ def real_inputs():
 def materialize(tmp_path, inputs):
     """把 inputs 落成临时仓库并回读（⇒ 坏数据只存在于临时目录）。"""
     repo = tmp_path / "repo"
-    (repo / "docs" / "agent" / "pitfalls-topics").mkdir(parents=True, exist_ok=True)
+    (repo / "docs" / "agent" / "archive-criteria" / "pitfalls-topics").mkdir(parents=True, exist_ok=True)
     (repo / "archive" / "docs").mkdir(parents=True, exist_ok=True)
     (repo / "pitfalls.md").write_text(inputs["shell"]["text"] or "",
                                       encoding="utf-8", newline="\n")
     for _name, item in inputs["topics"].items():
-        rel = os.path.join("docs", "agent", "pitfalls-topics",
+        rel = os.path.join("docs", "agent", "archive-criteria", "pitfalls-topics",
                            os.path.basename(item["path"]))
         (repo / rel).write_text(item["text"] or "", encoding="utf-8", newline="\n")
     (repo / "archive" / "docs" / "pitfalls-detail-ARCHIVE.md").write_text(
@@ -204,7 +204,7 @@ def test_c5_missing_archive_segment_is_red(tmp_path):
         pytest.skip("W1544：archive/ 已移出（B 级瘦身）·C5 归档段样本不可用")
     inputs = real_inputs()
     repo = materialize(tmp_path, inputs)
-    topic = os.path.join(repo, "docs", "agent", "pitfalls-topics", "css-visual.md")
+    topic = os.path.join(repo, "docs", "agent", "archive-criteria", "pitfalls-topics", "css-visual.md")
     with open(topic, encoding="utf-8") as f:
         text = f.read()
     archive = inputs["archive"]["text"] or ""
@@ -251,7 +251,7 @@ def test_c7_topic_over_size_window_is_red(tmp_path):
     """负例：某主题文件超过字节窗 ⇒ 判红。"""
     inputs = real_inputs()
     repo = materialize(tmp_path, inputs)
-    topic = os.path.join(repo, "docs", "agent", "pitfalls-topics", "css-visual.md")
+    topic = os.path.join(repo, "docs", "agent", "archive-criteria", "pitfalls-topics", "css-visual.md")
     with open(topic, "w", encoding="utf-8", newline="\n") as f:
         f.write("x" * (cps.MAX_DOC_BYTES + 1))
     result = cps.evaluate(cps.load_inputs(repo))
@@ -281,7 +281,7 @@ def test_cli_exit_code_one_on_broken_repo(tmp_path):
     """端到端：临时仓里注入坏数据 ⇒ 退出码 1（门禁效果来自 pytest job·须真的会红）。"""
     inputs = real_inputs()
     repo = materialize(tmp_path, inputs)
-    topic = os.path.join(repo, "docs", "agent", "pitfalls-topics", "css-visual.md")
+    topic = os.path.join(repo, "docs", "agent", "archive-criteria", "pitfalls-topics", "css-visual.md")
     with open(topic, encoding="utf-8") as f:
         text = f.read()
     with open(topic, "w", encoding="utf-8", newline="\n") as f:

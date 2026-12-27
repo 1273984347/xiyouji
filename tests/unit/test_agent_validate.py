@@ -57,8 +57,8 @@ def test_unknown_code_falls_back():
 
 
 def test_backslash_nested_path_normalized():
-    file, line, precision = av.locate("C8", r"C8: docs\agent\gates.md 同段重复（L42 与 L48）")
-    assert (file, line, precision) == ("docs/agent/gates.md", 48, "exact")
+    file, line, precision = av.locate("C8", r"C8: docs\agent\archive-criteria\gates.md 同段重复（L42 与 L48）")
+    assert (file, line, precision) == ("docs/agent/archive-criteria/gates.md", 48, "exact")
 
 
 def test_line_only_is_partial_and_attributed():
@@ -270,7 +270,7 @@ def test_w1480_d1_ratio_not_line():
 
 def test_w1480_d2_gates_md_known_name():
     r = _rec(M_C3)
-    assert (r["file"], r["line"], r["precision"]) == ("docs/agent/gates.md", None, "partial")
+    assert (r["file"], r["line"], r["precision"]) == ("docs/agent/archive-criteria/gates.md", None, "partial")
 
 
 def test_w1480_d3_canonical_files():
@@ -280,7 +280,7 @@ def test_w1480_d3_canonical_files():
     assert _rec(M_C4_CLAIM)["file"] == "docs/00-导读/W批次编号对账表.md"
     assert _rec(M_C10)["file"] == "scripts/output/stats.json"
     assert _rec(M_C5D)["file"] == "scripts/output/stats.json"
-    assert _rec(M_C5E_TOPIC)["file"] == "docs/agent/pitfalls-topics/css-visual.md"
+    assert _rec(M_C5E_TOPIC)["file"] == "docs/agent/archive-criteria/pitfalls-topics/css-visual.md"
     assert _rec(M_C5E_AGENTS)["file"] == "AGENTS.md"
 
 

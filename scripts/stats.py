@@ -340,7 +340,7 @@ def sweep_markers(values, files=None, narrow_pred=None):
     W1215 增补：pitfalls.md **正本**以**窄域**入面——只扫 `### ` 主题段头行（正文含历史示例
     标记，E-195 引用「615<!--stats:a1_a6_docs-->」实证叙述，整文件 sub 必误改历史叙述）；
     段头声明数字与实值的对齐另由 C5e 声明↔实测对拍兜底（双网各司其职）。窄域按 **ROOT 相对
-    路径恰为 pitfalls.md 或落在 docs/agent/pitfalls-topics/ 下** 判定（W1215 实证：basename
+    路径恰为 pitfalls.md 或落在 docs/agent/archive-criteria/pitfalls-topics/ 下** 判定（W1215 实证：basename
     判定会把 docs/agent/pitfalls.md 跳转壳误伤成窄域 ⇒ 壳的计数标记漏 sweep ⇒ C5b 假红；
     W1291：六主题正本迁入后窄域判定一并迁，否则段头声明永久滞后 ⇒ C2/C3 判红）；
     narrow_pred 可注入供单测。
@@ -358,14 +358,14 @@ def sweep_markers(values, files=None, narrow_pred=None):
             # （W1290 拆分遗留：当时声明==实算，缺口隐形；本批加 E-315 即暴露）。
             if rel == "pitfalls.md":
                 return True
-            return rel.startswith("docs/agent/pitfalls-topics/") and rel.endswith(".md")
+            return rel.startswith("docs/agent/archive-criteria/pitfalls-topics/") and rel.endswith(".md")
 
     if files is None:
         files = [os.path.join(ROOT, rel) for rel in C5_MAIN_FILES]
         files.append(os.path.join(ROOT, "CHANGELOG.md"))
         files += _cds.c5b_extra_surfaces()
         files.append(os.path.join(ROOT, "pitfalls.md"))  # W1215：段头主题计数窄域 sweep
-        # W1291：六主题正本入面（正本迁到 docs/agent/pitfalls-topics/ 后，段头声明与契约段
+        # W1291：六主题正本入面（正本迁到 docs/agent/archive-criteria/pitfalls-topics/ 后，段头声明与契约段
         # 「同族」行的 stats 标记若不入 sweep 面 ⇒ 永久滞后 ⇒ C2/C3 判红）——文件清单引用
         # check_doc_sync.PITFALL_TOPIC_FILES 单一事实源（禁复制清单）。
         files += [os.path.join(ROOT, _rel) for _rel in _cds.PITFALL_TOPIC_FILES.values()]

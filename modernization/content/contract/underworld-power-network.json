@@ -1,8 +1,8 @@
 {
   "meta": {
     "generator": "modernization/tools/contract.py",
-    "generated_at": "2026-12-26T15:54:16+00:00",
-    "source_sha": "32ef8a9d442b392234dd729b3c4a094e34b8cd42ffb452bb4f4cfb9cf4a96421",
+    "generated_at": "2026-12-27T16:13:02+00:00",
+    "source_sha": "c692d5bbe6f2c8c245e6641bbeaac4f1c52999bebcd7c2ae28a047de293c6d49",
     "contract_type": "relation",
     "weight_scale": null,
     "original_path": "dataset/underworld-power-network.json",
@@ -91,7 +91,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -112,7 +112,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -133,7 +133,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -154,7 +154,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -175,7 +175,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -196,7 +196,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -215,7 +215,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -234,7 +234,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -253,7 +253,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -272,7 +272,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -291,7 +291,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -310,7 +310,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -329,7 +329,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -348,7 +348,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -367,7 +367,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -386,7 +386,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -405,7 +405,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -424,7 +424,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -443,7 +443,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -462,7 +462,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -481,7 +481,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -500,7 +500,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -520,7 +520,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -540,7 +540,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -559,7 +559,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -581,7 +581,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -603,7 +603,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -625,7 +625,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -647,7 +647,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -669,7 +669,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -691,7 +691,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -713,7 +713,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -735,7 +735,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -757,7 +757,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -779,7 +779,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -801,7 +801,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -823,7 +823,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -845,7 +845,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -867,7 +867,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -889,7 +889,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -911,7 +911,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -928,7 +928,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -945,7 +945,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -962,7 +962,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -979,7 +979,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -996,7 +996,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1013,7 +1013,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1030,7 +1030,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1047,7 +1047,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1064,7 +1064,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1081,7 +1081,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1099,7 +1099,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1117,7 +1117,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1135,7 +1135,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1153,7 +1153,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1171,7 +1171,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1190,7 +1190,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1214,7 +1214,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1238,7 +1238,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1262,7 +1262,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1286,7 +1286,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1310,7 +1310,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1334,7 +1334,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1358,7 +1358,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1382,7 +1382,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1406,7 +1406,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1430,7 +1430,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1454,7 +1454,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1478,7 +1478,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1502,7 +1502,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1526,7 +1526,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1550,7 +1550,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1574,7 +1574,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1598,7 +1598,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1622,7 +1622,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1646,7 +1646,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1670,7 +1670,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1696,7 +1696,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1722,7 +1722,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1748,7 +1748,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1774,7 +1774,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1800,7 +1800,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1826,7 +1826,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1852,7 +1852,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1878,7 +1878,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1904,7 +1904,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1930,7 +1930,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1956,7 +1956,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1987,7 +1987,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2007,7 +2007,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2027,7 +2027,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2047,7 +2047,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2067,7 +2067,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2087,7 +2087,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2107,7 +2107,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2131,7 +2131,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2153,7 +2153,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2175,7 +2175,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2197,7 +2197,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2219,7 +2219,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2241,7 +2241,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2263,7 +2263,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2286,7 +2286,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2309,7 +2309,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2332,7 +2332,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2355,7 +2355,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2378,7 +2378,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2401,7 +2401,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/underworld-power-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },

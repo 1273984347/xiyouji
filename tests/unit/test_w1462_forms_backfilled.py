@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-TOPICS = ROOT / "docs" / "agent" / "pitfalls-topics"
+TOPICS = ROOT / "docs" / "agent" / "archive-criteria" / "pitfalls-topics"
 
 
 def _entry(topic, keyword):

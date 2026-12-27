@@ -285,4 +285,4 @@ WEIGHT_SCALES = ("0-1", "0-10", "0-100")
 - 上游规格：`docs/superpowers/specs/2026-12-26-taste-skill-product-redesign-design.md`（W1545）
 - 编码手册正本：`dataset/CODING.md`（E-01~E-07 / W-1~W-4）
 - 派生层决策：`modernization/CONTENT-SOURCE.md`（W1538）
-- 门禁：`docs/agent/gates.md` · 坑表：`docs/agent/pitfalls-topics/`（六主题）
+- 门禁：`docs/agent/gates.md` · 坑表：`docs/agent/archive-criteria/pitfalls-topics/`（六主题）

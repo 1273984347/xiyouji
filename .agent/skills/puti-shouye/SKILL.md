@@ -3,7 +3,7 @@ name: puti-shouye
 description: |
   详解西游记项目的避坑判据速查（16 条硬判据）。当在本仓库动手改文件、写批次 spec、
   跑门禁遇红、做归档或迁移、处理「已完成/过期」判断时使用。每条一句话 + 指向
-  坑表完整条目（444<!--stats:pitfalls_total--> 条·六主题）：**根 pitfalls.md 是索引壳**，六主题正本在 `docs/agent/pitfalls-topics/`（css-visual / js-csp-runtime / git-concurrency / cascade-changelog / data-trust / flow-collab）。只给判据，不复述项目结构。
+  坑表完整条目（444<!--stats:pitfalls_total--> 条·六主题）：**根 pitfalls.md 是索引壳**，六主题正本在 `docs/agent/archive-criteria/pitfalls-topics/`（css-visual / js-csp-runtime / git-concurrency / cascade-changelog / data-trust / flow-collab）。只给判据，不复述项目结构。
   触发场景：开工前自检 / 门禁报红定位 / 批次收官 / 归档与迁移 / 文档时效判断。
 license: MIT
 compatibility: any-agent
@@ -56,7 +56,7 @@ compatibility: any-agent
 ## 怎么查完整条目
 
 ```bash
-grep -rn "关键词" docs/agent/pitfalls-topics/   # W1290 拆分后正本在六主题文件（根 pitfalls.md 仅为索引壳）
+grep -rn "关键词" docs/agent/archive-criteria/pitfalls-topics/   # W1290 拆分后正本在六主题文件（根 pitfalls.md 仅为索引壳）
 grep -n "E-123" pitfalls.md      # 索引壳内含 E-NN → 主题 反查表（按编号找主题文件用）
 ```
 
@@ -67,7 +67,7 @@ grep -n "E-123" pitfalls.md      # 索引壳内含 E-NN → 主题 反查表（�
 | 载体 | 管什么 |
 |---|---|
 | 本 skill | **动手前扫一眼**的 16 条最高频硬判据 |
-| `pitfalls.md` + `docs/agent/pitfalls-topics/` | 444<!--stats:pitfalls_total--> 条完整教训（**唯一权威源**——本位约束：避免双源漂移；前者为索引壳·后者为六主题正本） |
+| `pitfalls.md` + `docs/agent/archive-criteria/pitfalls-topics/` | 444<!--stats:pitfalls_total--> 条完整教训（**唯一权威源**——本位约束：避免双源漂移；前者为索引壳·后者为六主题正本） |
 | `docs/agent/gates.md` | 每一道门禁判什么（判据定义） |
 | `docs/agent/closeout-agent-prompt.md` | 沙悟净·收官官（可派发职责书） |
 | `docs/agent/reconcile-agent-prompt.md` | 谛听·对账官（可派发职责书） |

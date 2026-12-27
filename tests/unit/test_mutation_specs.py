@@ -189,7 +189,7 @@ def test_mut009_targets_current_gates_top_slot():
     不依赖收官链 68 秒变异运行（修机制而非补单次数据）。
     """
     import re
-    gates = (ROOT / "docs" / "agent" / "gates.md").read_text(encoding="utf-8")
+    gates = (ROOT / "docs" / "agent" / "archive-criteria" / "gates.md").read_text(encoding="utf-8")
     top = max(int(x) for x in re.findall(r"^(\d+)\. \*\*", gates, re.M))
     specs = json.loads((ROOT / CANON_SPEC).read_text(encoding="utf-8"))["specs"]
     mut = next(x for x in specs if x["id"] == "MUT-009")
