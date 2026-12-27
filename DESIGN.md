@@ -936,7 +936,7 @@ if (!data || data.length === 0) {
 
 ## 12. 品牌识别系统（新中式 · 2026-12-26）
 
-> 品牌层规范；细则与资产见 [modernization/brand/README.md](modernization/brand/README.md)。
+> 品牌层规范；细则与资产见 `modernization/brand/README.md`（本地工作稿·按 2026-12-26 裁决仅本地保留、未入库，git 历史与本地目录可查）。
 > 执行层（token / 组件 / 动效 / 无障碍）仍以 §1–§11 为准；本章不推翻既有「宣纸刻本」符号，
 > 只把它从「风格描述」升级为「品牌系统」。
 
