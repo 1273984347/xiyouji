@@ -33,7 +33,7 @@ def test_gate_docs_agree_on_slot_61():
     W1279 地图化二次重锚：声明面 = gates.md H1「N 槽」== 编号条目实数；AGENTS 侧 = 路由行存在。"""
     import re as _re
     agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
-    gates = (ROOT / "docs" / "agent" / "gates.md").read_text(encoding="utf-8")
+    gates = (ROOT / "docs" / "agent" / "archive-criteria" / "gates.md").read_text(encoding="utf-8")
     h1 = gates.split("\n")[0]
     m = _re.search(r"(\d+) 槽", h1)
     assert m, "gates.md H1 须声明槽数（N 槽）"
@@ -41,4 +41,4 @@ def test_gate_docs_agree_on_slot_61():
     n_gates = len(_re.findall(r"^\d+\. \*\*", gates, _re.M))
     assert n_declaration == n_gates, f"gates.md H1 声明 {n_declaration} 槽 ≠ 编号条目 {n_gates}"
     assert "61. **数据集溯源**" in gates
-    assert "docs/agent/gates.md" in agents, "AGENTS 路由表缺 gates.md"
+    assert "docs/agent/archive-criteria/gates.md" in agents, "AGENTS 路由表缺 gates.md"

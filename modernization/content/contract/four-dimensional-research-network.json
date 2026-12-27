@@ -1,8 +1,8 @@
 {
   "meta": {
     "generator": "modernization/tools/contract.py",
-    "generated_at": "2026-12-26T15:54:16+00:00",
-    "source_sha": "8409918fed53a0f690729fed55efebb1940660d9880be7a76b8e53305e92a7fd",
+    "generated_at": "2026-12-27T16:13:02+00:00",
+    "source_sha": "b0a7957ba3b04ff165a3019ae9678989f3747d56631711a979cd0c9397399002",
     "contract_type": "relation",
     "weight_scale": null,
     "original_path": "dataset/four-dimensional-research-network.json",
@@ -147,7 +147,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -166,7 +166,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -185,7 +185,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -204,7 +204,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -224,7 +224,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -244,7 +244,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -264,7 +264,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -284,7 +284,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -304,7 +304,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -324,7 +324,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -344,7 +344,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -364,7 +364,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -384,7 +384,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -404,7 +404,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -424,7 +424,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -444,7 +444,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -464,7 +464,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -484,7 +484,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -504,7 +504,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -524,7 +524,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -546,7 +546,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -569,7 +569,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -592,7 +592,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -615,7 +615,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -638,7 +638,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -661,7 +661,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -684,7 +684,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -707,7 +707,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -732,7 +732,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -756,7 +756,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -780,7 +780,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -804,7 +804,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -827,7 +827,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -850,7 +850,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -873,7 +873,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -896,7 +896,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -919,7 +919,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -942,7 +942,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -965,7 +965,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -988,7 +988,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1011,7 +1011,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1034,7 +1034,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1057,7 +1057,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1080,7 +1080,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1099,7 +1099,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1125,7 +1125,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1151,7 +1151,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1177,7 +1177,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1203,7 +1203,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1229,7 +1229,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1255,7 +1255,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1281,7 +1281,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1307,7 +1307,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1333,7 +1333,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1359,7 +1359,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1385,7 +1385,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1411,7 +1411,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1437,7 +1437,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1463,7 +1463,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1489,7 +1489,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1515,7 +1515,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1541,7 +1541,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1567,7 +1567,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1593,7 +1593,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1619,7 +1619,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1645,7 +1645,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1671,7 +1671,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1697,7 +1697,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1723,7 +1723,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1749,7 +1749,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1775,7 +1775,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1801,7 +1801,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1827,7 +1827,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1853,7 +1853,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1879,7 +1879,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1905,7 +1905,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1935,7 +1935,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1954,7 +1954,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1973,7 +1973,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1992,7 +1992,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2011,7 +2011,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2030,7 +2030,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2049,7 +2049,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2068,7 +2068,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2087,7 +2087,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2106,7 +2106,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2125,7 +2125,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-dimensional-research-network.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },

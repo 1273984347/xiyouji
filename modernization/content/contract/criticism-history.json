@@ -1,8 +1,8 @@
 {
   "meta": {
     "generator": "modernization/tools/contract.py",
-    "generated_at": "2026-12-26T15:54:16+00:00",
-    "source_sha": "beca8715c0706f3adb8ae8a6625ff29c816c4137db946685ae45edd995aadca0",
+    "generated_at": "2026-12-27T16:13:02+00:00",
+    "source_sha": "86b50334b9971e59b288e3bb8db55de6272db472a8ce925ab1e4f00b6e105786",
     "contract_type": "entity",
     "weight_scale": "0-1",
     "original_path": "dataset/criticism-history.json",
@@ -144,7 +144,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -175,7 +175,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -206,7 +206,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -236,7 +236,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -267,7 +267,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -297,7 +297,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -327,7 +327,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -356,7 +356,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -386,7 +386,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -416,7 +416,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -446,7 +446,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -476,7 +476,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -506,7 +506,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -531,7 +531,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -557,7 +557,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -581,7 +581,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -606,7 +606,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -631,7 +631,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -656,7 +656,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/criticism-history.json",
-        "batch": "W1548",
+        "batch": "unknown",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },

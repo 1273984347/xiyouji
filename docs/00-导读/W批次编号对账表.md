@@ -16,6 +16,8 @@
 
 ## 递延批豁免登记（D2 裁决：对账表登记即可过 doc-sync 提交-版段对账）
 
+- **W286**：非批次主张登记——PR #194 解冲突提交主题首个 W 形态 token 为退役脚本名 `w286_merge_yuanwen_shendu.py` 的自锁墓碑引用（历史批次号作脚本名前缀），非新批次认领；按 D2 登记豁免 doc-sync C4 提交-版段对账，不占号、不落版段。
+
 - **W1130 / W1131 / W1132 / W1133**：统筹会话分配的并发在途批（治理收尾 / 口径补登 / 范围兜底 / 动效守卫）——本批 W1134 落段时按号序由各批自行回写，本号登记为**版段递延豁免**（登记即豁免·不占号）。
 
 - **W875**：设计迁移 B11——版段递延登记豁免（顶段 W874·spec 入库，待补段批按号序回写 W875）。 ~~已由 W876 收尾批回写（_w876_backfill_w875.py 单段补数）~~
@@ -198,7 +200,7 @@
 | W1501 | T1 海禁单文档提质：明代海禁政策对照专题补精确引文/四家史料互补盲区/史料出处与限度/索引落链/术语与元信息 + 互链；卫所按同标准排下一批 | a7062584d | W1501 | **已收官**（a7062584d·git 反填·共 1 笔·P-43-01） | 本会话（W1501） | — | 本会话（W1501） | docs/04-文化与历史背景/明代海禁政策对照专题.md |
 | W1502 | T1 卫所单文档提质：明代卫所制度对照专题补精确引文/四家视角盲区/军情信息层/卫所边缘人群/史料限度/术语表/互链/元信息 + 海禁引文复核记录 | 77a8cabb0 | W1502 | **已收官**（77a8cabb0·git 反填·共 1 笔·P-43-01） | 本会话（W1502） | — | 本会话（W1502） | docs/04-文化与历史背景/明代卫所制度对照专题.md |
 | W1503 | T1 科举轻整理（元信息v2/术语规范词孙悟空/史料限度）+ T1 销号 | 53d9dd2fe | W1503 | **已收官**（53d9dd2fe·git 反填·共 1 笔·P-43-01） | 本会话（W1503） | — | 本会话（W1503） | docs/04-文化与历史背景/明代科举制度对照专题.md · TODOS.md · HANDOVER.md |
-| W1504 | pitfalls 补 2 条坑（reader 全量重建抹 CSP / 生成物 RSS 未暂存 C4-f·W1503 实证） | 4cb48d849 | W1504 | **已收官**（4cb48d849·git 反填·共 1 笔·P-43-01） | 本会话（W1504） | — | 本会话（W1504） | pitfalls.md · docs/agent/pitfalls-topics/git-concurrency.md · docs/agent/pitfalls-topics/flow-collab.md · TODOS.md · HANDOVER.md |
+| W1504 | pitfalls 补 2 条坑（reader 全量重建抹 CSP / 生成物 RSS 未暂存 C4-f·W1503 实证） | 4cb48d849 | W1504 | **已收官**（4cb48d849·git 反填·共 1 笔·P-43-01） | 本会话（W1504） | — | 本会话（W1504） | pitfalls.md · docs/agent/archive-criteria/pitfalls-topics/git-concurrency.md · docs/agent/archive-criteria/pitfalls-topics/flow-collab.md · TODOS.md · HANDOVER.md |
 | W1505 | T3 引用缺口清单：双轴扫描工具与取证报告（链接口径与结构化实体口径甄别） | 477ddcdcd | W1505 | **已收官**（477ddcdcd·git 反填·共 1 笔·P-43-01） | 本会话（W1505） | — | 本会话（W1505） | TODOS.md · HANDOVER.md · docs/11-方案报告/计划方案 |
 | W1506 | T3 销号：TODOS 删除 T3 行（引用缺口清单归零判据满足），结论落 HANDOVER/CHANGELOG | b36d48d69 | W1506 | **已收官**（b36d48d69·git 反填·共 1 笔·P-43-01） | 本会话（W1506） | — | 本会话（W1506） | TODOS.md · HANDOVER.md |
 | W1507 | T2 销号：删除 TODOS §二 T2 行（已完成·W1473 查证），结论落 HANDOVER/CHANGELOG | b0a385d62 | W1507 | **已收官**（b0a385d62·git 反填·共 1 笔·P-43-01） | 本会话（W1507） | — | 本会话（W1507） | TODOS.md · HANDOVER.md |
@@ -240,7 +242,7 @@
 | W1543 | **已让号·号序倒挂**——本批（taste-skill 重设计规格落盘）原取号 W1543，但 W1544 已先落地 ⇒ 按「先落地者保留」让号，改用 **W1545** 继续；W1543 号未产生任何提交，不留空批 | — | — | **已让号**（号序倒挂·未产生提交·续作 W1545） | 本会话（W1543→W1545） | — | 本会话（W1545） | — |
 | W1544 | B 级瘦身批 2：archive/ 整体删除（57.47 MiB / 1742 文件）+ 归档机制退役（滚动归档/腾窗/健康/manifest 对账） | bad7a6b981075579d1bff419b7e6644589eadb4f | W1544 | **已收官**（git 反填） | 本会话（W1544） | — | 本会话（W1544） | archive_segments/archive_ledger_rows/backfill/check_archive_health/gen_archive_manifest · 文档规范/AGENTS |
 | W1545 | Taste-Skill 产品化重设计规格落盘：契约先行（统一契约四型 + 派生层单一落点 + 图表映射）+ 双品牌（zh catalogue / en switchboard）+ 模板化迁移（图表级 page spec + 10 archetype + build_pages 生成器） | — | W1545 | **进行中**（设计规格已落盘待提交） | 本会话（W1545） | — | 本会话（W1545） | docs/superpowers/specs/2026-12-26-taste-skill-product-redesign-design.md |
-| W1546 | 契约层实施计划落盘（薄计划·契约/验收/对照/易错点 + 5 任务）+ 本批四条复发型教训入坑表正本（E-334~E-337·计数链 440→444） | — | W1546 | **进行中**（待提交） | 本会话（W1546） | — | 本会话（W1546） | docs/superpowers/plans/2026-12-26-contract-layer-implementation.md · docs/agent/pitfalls-topics/{data-trust,cascade-changelog,flow-collab}.md |
+| W1546 | 契约层实施计划落盘（薄计划·契约/验收/对照/易错点 + 5 任务）+ 本批四条复发型教训入坑表正本（E-334~E-337·计数链 440→444） | — | W1546 | **进行中**（待提交） | 本会话（W1546） | — | 本会话（W1546） | docs/superpowers/plans/2026-12-26-contract-layer-implementation.md · docs/agent/archive-criteria/pitfalls-topics/{data-trust,cascade-changelog,flow-collab}.md |
 | W1547 | 部署形态修订批：用户裁定「A：HTTP 优先 + 离线快照」⇒ 规格据裁定改写（§2.3 硬约束/§3.1 层次表+发布镜像层/§3.3 交付形态+部署映射/§4.2 spec asset 标识/§4.4 收尾链 1b·1c/§5.1 节奏/§5.3 门禁/§6 验收/§7 风险/§8 待裁定/§9 留痕）+ 补齐原缺 §6 验收与 §7 风险两节 + 治理口径同步（AGENTS 铁律 5 改题·README file:// 表述订正）+ 探针档案重采（SVG body/graphic 双口径 + 图例渲染复核） | c3d3dde32fb5ef2f26fb42dfa8721ab2ca8cf611 | W1547 | **已收官**（git 反填） | 本会话（W1547） | — | 本会话（W1547） | docs/superpowers/specs/2026-12-26-taste-skill-product-redesign-design.md · AGENTS.md · README.md · scripts/output/{svg_text_contrast,svg_text_contrast_graphic,chart-legend-render-audit}.json |
 | W1548 | 契约层施工（按 W1546 实施计划 Task 1-5）：统一契约四型 schema + 45 份数据集记录级定型（偏离计划单型判定·W1548 根修）+ 契约化工具 + 契约门禁第 86 槽（13 项判据 + 9 类负样本自证）+ S5 契约漂移项 | — | W1548 | **进行中**（hash 待下批反填） | 本会话（W1548） | — | 本会话（W1548） | modernization/tools/contract_schema.py · modernization/tools/contract.py · modernization/tools/contract_map.json · modernization/tools/contract_expectations.json · modernization/tools/check_content_sync.py · modernization/content/contract/（45 件）· scripts/check_contract.py · scripts/verify_delivery.py · tests/unit/test_contract_schema.py · tests/unit/test_contract_tool.py · tests/unit/test_check_contract.py · docs/agent/gates.md · docs/00-导读/文档规范.md · docs/00-导读/统计口径说明.md · docs/superpowers/plans/2026-12-26-contract-layer-implementation.md |
 | W1549 | Taste-Skill 重设计后续待办登记（T12 双品牌令牌 / T13 page spec + 生成器 + 四样板 / T14 发布镜像与快照门禁） | — | W1549 | **进行中**（待提交） | 本会话（W1549） | — | 本会话（W1549） | TODOS.md |
