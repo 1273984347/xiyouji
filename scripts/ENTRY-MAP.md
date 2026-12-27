@@ -5,7 +5,7 @@
 >
 > 数据源：`verify_delivery.py` 的 `Gate(script=…)` 注册 · `.github/workflows/*.yml` · `.githooks/*` · `Makefile` 目标 · `scripts/` 内其他脚本正文中的文件名引用 · `tests/` 单测引用 · `docs/` 与根级治理文档中的 `scripts/<name>`（排除 `archive/`、`CHANGELOG.md`、`scripts/output/`）。
 >
-> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **257** 个。
+> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **259** 个。
 
 ## 摘要
 
@@ -15,7 +15,7 @@
 | CI 独立 | 27 | 由 .github/workflows 调用、未挂门禁，push 时在 CI 执行 |
 | 钩子 | 2 | 由 git 钩子调用、且未挂门禁 |
 | Makefile 目标 | 11 | 无门禁/CI/钩子入口，由 Makefile 目标触发（人工 `make <目标>`） |
-| 脚本互调 | 61 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
+| 脚本互调 | 63 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
 | 单测覆盖 | 48 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
 | 文档指令 | 5 | 只在文档里出现，靠文档中的命令人工触发 |
 | 无入口 | 26 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
@@ -165,13 +165,13 @@
 | `scripts/lint_links.py` | make `links` |
 | `scripts/release.py` | make `release` |
 
-## 脚本互调（61）
+## 脚本互调（63）
 
 | 脚本 | 入口来源 |
 |---|---|
 | `scripts/_check_json_copies.py` | `check_json_copies.py` |
 | `scripts/_cite_probe.py` | `agent_start.py`、`check_claude_md.py` |
-| `scripts/_gen_search_index.py` | `agent_start.py`、`check_search_index_fresh.py`（另 2 处） |
+| `scripts/_gen_search_index.py` | `agent_start.py`、`build_pages.py`（另 3 处） |
 | `scripts/_render_scope.js` | `check_dark_state_gate.js` |
 | `scripts/agent_protocol.py` | `agent_relay.py` |
 | `scripts/agent_validate.py` | `agent_protocol.py`、`agent_relay.py` |
@@ -183,6 +183,7 @@
 | `scripts/batch_closeout.py` | `build_entry_map.py`、`pre_push_gate.py` |
 | `scripts/batch_spec.py` | `backfill_changelog.py`、`batch_closeout.py`（另 2 处） |
 | `scripts/build_entry_map.py` | `gen_entry_map.py` |
+| `scripts/build_pages.py` | `check_page_spec.py` |
 | `scripts/build_reader.py` | `check_reader_rss_fresh.py` |
 | `scripts/cascade_idempotence.py` | `batch_cascade.py` |
 | `scripts/cascade_lock.py` | `batch_cascade.py`、`preflight_check.py` |
@@ -196,6 +197,7 @@
 | `scripts/check_gov_doc_claims.py` | `preflight_check.py` |
 | `scripts/check_interaction_binding.py` | `ci_sim.py` |
 | `scripts/check_page_admission.py` | `ci_sim.py` |
+| `scripts/check_page_spec.py` | `build_pages.py` |
 | `scripts/check_periodic_ops.py` | `preflight_check.py` |
 | `scripts/check_registration_surface.py` | `batch_closeout.py` |
 | `scripts/check_review_trigger.py` | `preflight_check.py` |
@@ -204,8 +206,8 @@
 | `scripts/fetch_gate_stats.py` | `stat_event_probe.py` |
 | `scripts/gen_dataset_index.py` | `check_dataset_manifest.py` |
 | `scripts/gen_rss.py` | `check_reader_rss_fresh.py` |
-| `scripts/gen_sitemap.py` | `agent_start.py`、`new_page.py` |
-| `scripts/inject_seo_head.py` | `agent_start.py`、`new_page.py` |
+| `scripts/gen_sitemap.py` | `agent_start.py`、`build_pages.py`（另 1 处） |
+| `scripts/inject_seo_head.py` | `agent_start.py`、`build_pages.py`（另 1 处） |
 | `scripts/inject_service_endpoint.py` | `check_no_hardcoded_endpoint.py`、`generate_csp.py` |
 | `scripts/inline_css.py` | `agent_start.py`、`build_reader.py`（另 3 处） |
 | `scripts/interaction_components.py` | `interaction_state_probe.py` |
@@ -220,15 +222,15 @@
 | `scripts/relink_public_css.py` | `check_token_coverage.py` |
 | `scripts/reserve_w.py` | `preflight_check.py` |
 | `scripts/scan_targets.py` | `check_emoji_icons.py` |
-| `scripts/stats.py` | `agent_start.py`、`agent_validate.py`（另 6 处） |
+| `scripts/stats.py` | `agent_start.py`、`agent_validate.py`（另 7 处） |
 | `scripts/subject_band.py` | `check_crop.py` |
 | `scripts/sync_search_corpus.py` | `ci_sim.py` |
 | `scripts/tmpe_tidy.py` | `batch_cascade.py` |
 | `scripts/tracked_files.py` | `check_archive_health.py`、`check_corruption.py`（另 2 处） |
 | `scripts/version_surface.py` | `batch_cascade.py`、`batch_closeout.py` |
-| `scripts/w1167_analytics_inject.py` | `check_no_goatcounter.py` |
-| `scripts/w1167_badge_inject.py` | `agent_start.py`、`check_data_badge_coverage.py`（另 1 处） |
-| `scripts/w1167_nav_inject.py` | `agent_start.py`、`check_nav_parity.py`（另 2 处） |
+| `scripts/w1167_analytics_inject.py` | `build_pages.py`、`check_no_goatcounter.py` |
+| `scripts/w1167_badge_inject.py` | `agent_start.py`、`build_pages.py`（另 2 处） |
+| `scripts/w1167_nav_inject.py` | `agent_start.py`、`build_pages.py`（另 3 处） |
 | `scripts/w1327_related_links.py` | `check_batch_naming.py` |
 
 ## 单测覆盖（48）

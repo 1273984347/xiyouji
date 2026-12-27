@@ -1,0 +1,77 @@
+{
+  "id": "S2-reader",
+  "title": "章节阅读 · 回目与结构",
+  "brand": "zh",
+  "archetype": "ledger",
+  "data": {
+    "contract": "event",
+    "source": "dataset/chapters-metadata.json",
+    "derived": "modernization/content/dataset/chapters-metadata.json",
+    "asset": "chapters-metadata.json",
+    "list_path": "chapters"
+  },
+  "encoding": {
+    "label": "full_title",
+    "value": "word_count",
+    "x": "num",
+    "group": null
+  },
+  "hero": {
+    "title": "百回章节阅读",
+    "lead": "回目全称与上下联原文照录，配字数与序号核对；下方台账支持按回目检索。",
+    "scope_name": "章节阅读列"
+  },
+  "layout": {
+    "architecture": "catalogue",
+    "motion": [
+      "text-split-reveal"
+    ],
+    "rail_items": [
+      "回目选读",
+      "百回台账",
+      "篇幅对比"
+    ]
+  },
+  "kpi": [
+    {
+      "label": "回数",
+      "from": "count"
+    }
+  ],
+  "sections": [
+    {
+      "kind": "reading",
+      "title": "前十回回目与对联照录",
+      "limit": 10,
+      "meta_fields": [
+        "num",
+        "word_count"
+      ],
+      "meta_labels": {
+        "word_count": "字数",
+        "num": "回序"
+      }
+    },
+    {
+      "kind": "ledger",
+      "title": "100 回全文索引台账",
+      "labels": [
+        "回目全称",
+        "字数",
+        "回序"
+      ]
+    },
+    {
+      "kind": "chart",
+      "archetype": "compare",
+      "title": "各回字数对比"
+    },
+    {
+      "kind": "chart",
+      "archetype": "distribution",
+      "title": "字数升序概览"
+    }
+  ],
+  "output": "samples/spec-chapter-reader.html",
+  "snapshot": "assets/snapshots/S2-reader.html"
+}

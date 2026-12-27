@@ -369,48 +369,97 @@ function probeInPage(cfg) {
  * W753 教训：只数元素会漏掉 count-up 数字动画（元素数不变而文本在变）——V4 会采到中途值
  * （实测 chapter-stats 采到 96/100），故签名必须含 KPI 文本。
  */
+/**
+ * 稳定性判定的纯函数内核（W1554 采样饥饿假红根修·可脱离浏览器单测）。
+ *
+ * 两条判稳通道：
+ *  ① 常规通道（与原语义逐字一致）：连续 stableRounds 个非空相同签名 ⇒ stable:true；
+ *  ② 观测跨度通道（仅 final=true 预算耗尽时启用）——解决「IPC 慢导致样本数 < stableRounds」假红：
+ *     当采样预算内只完成 samples 次 evaluate（如 CI 并发高峰每次 evaluate 阻塞数秒，
+ *     samples=2 < stableRounds=3），只要 **同时满足** 以下硬条件即证明 DOM 在整整一个
+ *     maxStableMs 观测跨度内未变化，而非「不稳定」：
+ *       - 有效样本 ≥2 次；
+ *       - nullCount === 0（全程 0 次 evaluate 抛错/失败，不拿异常换放行）；
+ *       - 相邻有效样本签名零差异 mismatches === 0（DOM 从未被观测到变化）；
+ *       - 首尾有效样本真实间隔 span >= maxStableMs（确已观测满预算时长）。
+ *     反之：有任何 DOM 变化、任何 evaluate 报错、有效样本不足 2 或观测跨度不足预算 ⇒ 一律 stable:false。
+ * @param {Array<{t:number, sig:string|null, elements?:number}>} trace 采样轨迹（t 为相对首跑毫秒）
+ * @param {object} th 阈值（含 stableRounds / maxStableMs）
+ * @param {boolean} final 是否已到达预算终点（预算未到时不启用跨度兜底）
+ */
+function decideStability(trace, th, final) {
+  const opts = Object.assign({}, TH, th || {});
+  const samples = trace.length;
+  let nullCount = 0;
+  let lastSig = null;
+  let run = 0;
+  let firstT = null;
+  let lastT = null;
+  let validCount = 0;
+
+  for (const row of trace) {
+    if (row.sig === null || row.sig === undefined) {
+      nullCount++;
+      run = 0;
+      lastSig = null;
+      continue;
+    }
+    validCount++;
+    if (firstT === null) firstT = row.t;
+    lastT = row.t;
+    if (lastSig !== null && row.sig === lastSig) {
+      run++;
+    } else {
+      run = 1;
+    }
+    if (run >= opts.stableRounds) {
+      return { stable: true, reason: 'consecutive', samples, ms: row.t, span: row.t - firstT, elements: row.elements };
+    }
+    lastSig = row.sig;
+  }
+
+  const span = firstT === null ? 0 : lastT - firstT;
+  if (!final) return { stable: false, pending: true, reason: 'collecting', samples, ms: span, span };
+
+  if (validCount >= 2 && nullCount === 0 && run === validCount && span >= opts.maxStableMs) {
+    return { stable: true, reason: 'steady-span-starved', samples, ms: lastT, span, elements: trace[trace.length - 1].elements };
+  }
+  const reason = nullCount > 0 ? 'evaluate-error' : (validCount < 2 ? 'few-valid-samples' : (run !== validCount ? 'dom-changed' : 'span-below-budget'));
+  return { stable: false, reason, samples, ms: span, span, elements: -1 };
+}
+
 async function waitStable(page) {
   const t0 = nowMs();
-  // W1393 根修（「主线程忙 ≠ DOM 不稳定」）：采样预算从**首个成功样本**起算。
-  // 病根（W1393 实证·character-appearance.html 间歇红）：该页首帧有重同步渲染，
-  // 单次 page.evaluate 阻塞 ≈6s ⇒ 一次采样就把 3000ms 预算耗尽 ⇒ samples=1 直接判
-  // 「dom-unstable」假红（同一页连跑三次：OK / OK / FAIL，判据不可复现）。
-  // 修法：t0 仍是总起跑（防 evaluate 恒抛时无界），但预算起点改为首个成功样本时刻；
-  // 稳定性要求本身不变（仍需连续 stableRounds 次同签名）⇒ 不放宽判据，只不再把
-  // 「主线程被占用」误算成「DOM 在变」。
-  let budgetStart = null;
-  let prev = null;
-  let same = 0;
-  let samples = 0;
-  while (nowMs() - (budgetStart === null ? t0 : budgetStart) < TH.maxStableMs) {
+  const trace = [];
+  // 预算起点保持 W1393 口径（首个成功样本完成时刻），evaluate 恒抛时用总起跑防无界
+  let budgetStartRel = 0;
+  let sawValid = false;
+  for (;;) {
     let sig = null;
     let elements = -1;
     try {
       const r = await page.evaluate(() => {
         const n = document.querySelectorAll('svg,canvas,rect,circle,path,line,polygon,polyline,ellipse,text').length;
-        // W1261：签名只用**结构**（元素数）。原先还拼了 KPI 文本内容，
-        // 而本站 KPI 数字带 count-up 动效（W462·900ms·IO 触发），
-        // 动画期间文本持续变化 ⇒ 签名永不稳定 ⇒ 判「dom-unstable」假红。
-        // 文本值本身由 V1–V5 断言覆盖（数据一致性面），不属稳定性判据。
         return { n, sig: String(n) };
       });
       sig = r.sig;
       elements = r.n;
-      if (budgetStart === null) budgetStart = nowMs();
+      if (!sawValid) {
+        budgetStartRel = nowMs() - t0;
+        sawValid = true;
+      }
     } catch {
       sig = null;
     }
-    samples++;
-    if (sig !== null && sig === prev) {
-      same++;
-      if (same >= TH.stableRounds - 1) return { stable: true, samples, ms: nowMs() - t0, elements };
-    } else {
-      same = 0;
-    }
-    prev = sig;
+    trace.push({ t: nowMs() - t0, sig, elements });
+    const cur = decideStability(trace, TH, false);
+    if (cur.stable) return Object.assign(cur, { ms: nowMs() - t0 });
+    if (nowMs() - t0 - budgetStartRel >= TH.maxStableMs) break;
     await page.waitForTimeout(TH.stableStepMs);
   }
-  return { stable: false, samples, ms: nowMs() - t0, elements: -1 };
+  const out = decideStability(trace, TH, true);
+  out.ms = nowMs() - t0;
+  return out;
 }
 
 // ---------------- 静态 JSON 目标发现 ----------------
@@ -1441,9 +1490,25 @@ function runSelfTest() {
   const t14ok = !!(proj.rel3dPerf && proj.rel3dPerf.nodes === 22 && proj.rel3dPerf.firstFrameMs === 131);
   if (t14ok) pass++;
   console.log(`${t14ok ? 'PASS' : 'FAIL'}  T14 报告投影保留 rel3dPerf`);
-  const total = cases.length + 1;
-  console.log(`---- chart-values self-test：${pass}/${total} 通过 ----`);
-  return pass === total ? 0 : 1;
+  // W1554：decideStability 采样饥饿根修的纯函数自检（正样本真过、反样本真判不稳）
+  const stabilityCases = [
+    { name: 'S1 常规连续 3 次同签名放行', trace: [{ t: 0, sig: '10' }, { t: 200, sig: '10' }, { t: 400, sig: '10' }], want: true, reason: 'consecutive' },
+    { name: 'S2 慢 IPC 2 样本但首尾观测满 3s 且零差异放行', trace: [{ t: 0, sig: '42' }, { t: 3350, sig: '42' }], want: true, reason: 'steady-span-starved' },
+    { name: 'S3 观测跨度不足预算（2s < 3s）仍判不稳', trace: [{ t: 0, sig: '42' }, { t: 2000, sig: '42' }], want: false, reason: 'span-below-budget' },
+    { name: 'S4 相邻样本 DOM 签名变化仍判不稳', trace: [{ t: 0, sig: '10' }, { t: 3100, sig: '15' }], want: false, reason: 'dom-changed' },
+    { name: 'S5 采样过程含 evaluate 失败(null)仍判不稳', trace: [{ t: 0, sig: '10' }, { t: 1500, sig: null }, { t: 3100, sig: '10' }], want: false, reason: 'evaluate-error' },
+    { name: 'S6 全程仅 1 个有效样本仍判不稳', trace: [{ t: 0, sig: '10' }, { t: 3200, sig: null }], want: false, reason: 'evaluate-error' },
+  ];
+  let stPass = 0;
+  for (const sc of stabilityCases) {
+    const got = decideStability(sc.trace, TH, true);
+    const ok = got.stable === sc.want && got.reason === sc.reason;
+    if (ok) stPass++;
+    console.log(`${ok ? 'PASS' : 'FAIL'}  ${sc.name}${ok ? '' : ` :: got ${JSON.stringify(got)}`}`);
+  }
+  const total = cases.length + 1 + stabilityCases.length;
+  console.log(`---- chart-values self-test：${pass + stPass}/${total} 通过 ----`);
+  return pass + stPass === total ? 0 : 1;
 }
 
 // ---------------- CLI ----------------
@@ -1838,4 +1903,6 @@ module.exports = {
   summarizeData,
   classifyFamily,
   discoverDataNames,
+  decideStability,
+  waitStable,
 };

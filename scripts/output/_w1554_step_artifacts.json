@@ -1,0 +1,36 @@
+{
+  "batch": "W1554",
+  "steps": {
+    "stats": [],
+    "versions": [],
+    "refreshartifacts": [],
+    "index": [],
+    "entrymap": [],
+    "docnums": [],
+    "regsurface": [],
+    "mutation": [],
+    "csp": [],
+    "cspcheck": [],
+    "sync": [],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json"
+    ],
+    "sync2": []
+  },
+  "step_seconds": {
+    "stats": 5.5,
+    "versions": 0.1,
+    "refreshartifacts": 20.6,
+    "index": 2.8,
+    "entrymap": 1.9,
+    "docnums": 0.0,
+    "regsurface": 0.2,
+    "mutation": 46.9,
+    "csp": 1.2,
+    "cspcheck": 0.8,
+    "sync": 0.3,
+    "gate": 157.8,
+    "sync2": 0.4,
+    "closestatus": 21.3
+  }
+}

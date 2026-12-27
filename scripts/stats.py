@@ -375,23 +375,7 @@ def sweep_markers(values, files=None, narrow_pred=None):
             continue
         with open(fp, encoding="utf-8", newline="") as fh:
             text = fh.read()
-        if os.path.basename(fp) == "CHANGELOG.md":
-            # W1232 域修正：级联滚动把现役段推到文件最顶后，头部口径块被挤进
-            # ## [Unreleased] 段（实证：口径块现居 805 行）⇒ 旧截断「首个 ### W 段之前」
-            # 恒空 ⇒ C5b 六键恒红。新域 = 首个 ### W 段之前 ∪ [Unreleased] 段体。
-            cut = text.find("\n### ")
-            head = text[:cut] if cut != -1 else text
-            rest = text[cut:] if cut != -1 else ""
-            u_start = rest.find("## [Unreleased]")
-            if u_start != -1:
-                u_end = rest.find("\n### ", u_start + 1)
-                seg_end = u_end if u_end != -1 else len(rest)
-                head = head + "\n" + rest[u_start:seg_end]
-                rest = rest[:u_start] + rest[seg_end:]
-            text, tail = head, rest
-        else:
-            tail = ""
-        narrow = narrow_pred(fp)  # W1215：正本只扫 ### 段头行（壳全扫）
+        narrow = narrow_pred(fp)
         hits = []
 
         def _sub(m, _hits=hits):
@@ -402,27 +386,44 @@ def sweep_markers(values, files=None, narrow_pred=None):
             _hits.append("%s %s→%s" % (key, m.group("num"), want))
             return "%s%s" % (want, m.group("mark"))
 
-        if narrow:
-            # 窄域行集合（W1291 定稿）：**行内含 `<!--stats:pitfalls_*` 标记的行**——
-            # 即全部**声明面**（根壳「计数」行 + 六主题正本表表格行 + 各主题正本段头条数行
-            # + 契约段「同族」分项行）；正文含历史示例标记（a1_a6_docs 等**其他键**），
-            # 整文件扫必误改历史叙述 ⇒ 禁宽域。行内判定 ⇒ 新增声明面自动入域，无需再改本处。
+        if os.path.basename(fp) == "CHANGELOG.md":
+            new_text = _sweep_changelog_text(text, lambda ln: RE_STAT_MARK.sub(_sub, ln))
+        elif narrow:
             new_text = "\n".join(
                 RE_STAT_MARK.sub(_sub, ln) if "<!--stats:pitfalls_" in ln else ln
                 for ln in text.split("\n")
-            ) + tail
+            )
         else:
-            new_text = RE_STAT_MARK.sub(_sub, text) + tail
+            new_text = RE_STAT_MARK.sub(_sub, text)
+
         if hits:
             with open(fp, "w", encoding="utf-8", newline="") as fh:
                 fh.write(new_text)
             updated += len(hits)
             try:
                 disp = os.path.relpath(fp, ROOT)
-            except ValueError:  # 跨盘（pytest tmp 在别盘）——显示用绝对路径
+            except ValueError:
                 disp = fp
             details.append("%s：%s" % (disp, "；".join(hits[:6])))
     return updated, details
+
+
+def _sweep_changelog_text(text: str, sub) -> str:
+    """CHANGELOG 逐行域替换（W1554 根修）：历史 ### W 段体整段跳过，文件头与真 [Unreleased] 段扫描。
+
+    旧实现裸子串 find("## [Unreleased]") 会命中历史段正文中的反引号引用（W1537 段正文含
+    `` `## [Unreleased]` ``），把扫面截进历史段导致口径块漏扫；且 head+tail 重组会把 Unreleased
+    挪到 W 段之前。本纯函数按行首真实标题锚定 `in_hist`，原文行序逐行保留、零重排。
+    """
+    out_lines = []
+    in_hist = False
+    for ln in text.split("\n"):
+        if re.match(r"^### W\d+\b", ln):
+            in_hist = True
+        elif ln.startswith("## "):
+            in_hist = False
+        out_lines.append(ln if in_hist else sub(ln))
+    return "\n".join(out_lines)
 
 
 def main():

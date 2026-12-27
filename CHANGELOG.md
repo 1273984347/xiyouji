@@ -1,3 +1,14 @@
+### W1554（2026-12-28）：T13 图表级 page spec + 10 archetype + build_pages 生成器与四样板（含第 43 槽 waitStable 采样饥饿根修）
+
+> **来源**：用户 2026-12-28 指令「一起修，开 T13，做完推送并盯到 GitHub CI 结果」——「一起修」同时授权第 43 槽 `waitStable` 判据根修（非豁免非放宽），T13 按 TODOS 与规格 §4.2–4.5 施工。
+> - **第 43 槽 waitStable 采样饥饿假红根修（用户批准改判据）**：CI 实证 `en/character-relationship-3d.html` 因并发高峰 `page.evaluate` 慢，15s 内只完成 2 次采样而旧判据要连续 3 个同签名 ⇒ 2 样本在数学上永远凑不齐 3 次即假红。抽出纯函数 `decideStability(trace, th, final)`：常规「连续 stableRounds 同签名」通道保留；仅预算耗尽时启用跨度兜底且须同时满足「有效样本 ≥2、全程 0 次 evaluate 报错、相邻有效样本 0 差异、首尾间隔 ≥maxStableMs」才判稳；DOM 有变化、evaluate 报错或跨度不足预算一律仍判 `stable:false`。配 6 组脚本自检（self-test 20/20）与确定性慢 IPC 浏览器复现测试（`tests/unit/test_w1554_chart_stability.py`）。
+> - **page spec 与生成器**：`modernization/page-specs/*.spec.json` 四样板规格 + `scripts/check_page_spec.py` 校验（契约型→archetype 允许集、encoding 字段在真实数据中存在、路径安全、`--self-test` 负样本自证）+ `scripts/build_pages.py`（9 步收尾链 fail-fast）+ `site/static/js/spec_charts.js`（10 archetype 原生 JS+SVG 渲染器：network 按阵营分簇确定性布局 / matrix / timeline / hierarchy / radial / distribution / compare / ratio / ledger / custom，零外部库、零 JS 动画计时器、tooltip 统一契约）。
+> - **四样板落点定为 `site/samples/` 而非 `site/data/` 平铺（架构取舍留痕）**：施工中发现 `site/data/*.html` 平铺层绑定了 `w1327_related_links` 的 90 页硬编码分组断言、`recent.js` 90 页引用守恒、朱砂实底历史审计面 `_w0876` 清单与第 43 槽基线覆盖等历史契约。将四样板放 `site/samples/` 子目录（同属 `site/` 部署根、GitHub Pages 照常上线，相对路径同为深度 1）⇒ 原 90 页全部历史契约与第 43 基线零改动（曾试登记的 24 行基线已撤销还原），同时四样板照常进入 sitemap、SEO head、主导航、CSP 与统计桥覆盖。生成区块 `SPEC-MAIN`/`SPEC-DATA` 与离线快照内联块由 `check_page_spec.py` 逐字节对拍防手改。
+> - **9 步收尾链实证回修与全站注入合规**：① CSP 哈希放全部注入之后计算（含徽标、统计桥 `w1167_analytics_inject`、导航、SEO）；② 色盲步用 `--gate` 硬校验替代 `--generate-baseline`（不动存量冻结豁免基线）；③ 模板内建 `<meta name="description">` 与 `#dataSource` 可引用来源块与 `<!-- chart-degrade: simplified -->` 声明（既有门禁全绿）。
+> - **配套根修 2（`stats.py` C5b sweep 域）**：原 `sweep_markers` 用裸子串 `find("## [Unreleased]")` 命中历史 W1537 段正文里的反引号引用，把扫面截进历史段导致底部真口径块漏扫，且拼接重排段落；改为 `_sweep_changelog_text` 按行首真实标题锚定跳过 `### W` 历史段、保留原行序扫描文件头与真 `[Unreleased]` 段，配 `tests/unit/test_w1554_stats_sweep.py` 单测锁。跨行改写门禁拦截的 3 处跨行 `re.sub` 删改也改为花括号配对与 `str.find` 切片（不加跨行基线豁免）。
+> - **验证**：`check_page_spec.py --gate` 静态+Chromium 双路径实测全过（4 样板 HTTP 主路径真走相对 fetch 零外域零 404，离线快照 file:// 零子请求，renderHash 与 Python 权威数据 FNV-1a 一致）；`test_page_spec_t13.py` 10/10 archetype 渲染非空 + 手改负样本；`verify_delivery.py --scope full --no-replay` 89 段全绿。
+> - **状态**：已落地（认领 W1554·已提交·hash 待下批反填）。
+> - **文件**：site/static/js/spec_charts.js、site/charts.css、site/brand-components.css、scripts/build_pages.py、scripts/check_page_spec.py、scripts/check_chart_values.js、scripts/stats.py、tests/unit/test_page_spec_t13.py、tests/unit/test_w1554_chart_stability.py、tests/unit/test_w1554_stats_sweep.py、modernization/page-specs/archetype-coverage.json、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md
 ### W1553（2026-12-28）：T12 设计层双品牌令牌：tokens.css 双分支 + charts.css + 组件层 + 弃用显式登记
 
 > **来源**：TODOS T12（W1549/W1550 登记，用户 2026-12-28 指令「开 T12」）；规格 docs/superpowers/specs/2026-12-26-taste-skill-product-redesign-design.md §4.1 / §5.2。
@@ -821,7 +832,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1553），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1554），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
@@ -829,7 +840,7 @@
 >
 > **历史版本归档**：v0.1 - v2.3.17（W001-W1000）已迁移至 `archive/docs/CHANGELOG-ARCHIVE-tier2.md`（W513 二级归档）；W422 再归档 v2.3.18-v2.3.31（W400-W416）段；W511 归档 v2.3.32-v2.3.82（W417-W464）段 + v2.3.83（W484）段至 `archive/docs/CHANGELOG-ARCHIVE.md`。W681 归档 v2.3.84-v2.3.249（W485-W649）段至 `archive/docs/CHANGELOG-ARCHIVE.md`。W736 再归档 v2.3.250-v2.3.293（W650-W699）段至 `archive/docs/CHANGELOG-ARCHIVE.md`（源文件超 50KB/500 行阈值）。本文件正本按 110 段窗滚动（W960 窗口制·正本最老段随批推进·早期形态：W650-W710 段用历史 vX.Y.Z 形态·W711+ 段用批次键 W### 形态）。
 >
-> **全站页数口径**（W459 建·W702 实跑刷新，各门禁分母不同）：HTML 共 878<!--stats:html_total--> 页（site/data 91<!--stats:site_data_html--> + site/en 138<!--stats:site_en_html--> + site 根 10<!--stats:site_root_html--> + site/reader 639<!--stats:site_reader_html-->）；CSP 覆盖 877<!--stats:csp_covered--> 页（排除 `_template.html`）；check_js_syntax/check_structure 扫 876<!--stats:scan_files--> 文件（再排除 `_shell.html`）；check_seo_head 扫 876<!--stats:seo_scanned--> 页（site 全树减两个模板壳）；inline_css 同步 641<!--stats:inline_css_pages--> 页（site 全树含 INLINED 标记页）；「可视化页 90<!--stats:visualization_pages-->」= site/data 88 减 `_shell.html`。
+> **全站页数口径**（W459 建·W702 实跑刷新，各门禁分母不同）：HTML 共 882<!--stats:html_total--> 页（site/data 91<!--stats:site_data_html--> + site/en 138<!--stats:site_en_html--> + site 根 10<!--stats:site_root_html--> + site/reader 639<!--stats:site_reader_html-->）；CSP 覆盖 881<!--stats:csp_covered--> 页（排除 `_template.html`）；check_js_syntax/check_structure 扫 880<!--stats:scan_files--> 文件（再排除 `_shell.html`）；check_seo_head 扫 880<!--stats:seo_scanned--> 页（site 全树减两个模板壳）；inline_css 同步 641<!--stats:inline_css_pages--> 页（site 全树含 INLINED 标记页）；「可视化页 90<!--stats:visualization_pages-->」= site/data 88 减 `_shell.html`。
 >
 > **维护契约**：① 已发布版本段（历史）只增不删、禁改；② 新版本段插入/重排只用脚本 + 结构断言（锚点唯一性 + 版段 order 校验），勿手工 Edit 大段；③ 每段保持四件套（来源/文件/验证/状态），建议单段 ≤ 25 行（超长拆「执行/验证/范围纪律」分条）；④ 新批编号先 Grep 现役段取 max+1 再写（防撞号）；并发期动工前在 [W批次编号对账表](docs/00-导读/W批次编号对账表.md) 登记认领（W663 起·版段递延时以对账表为准）。
 

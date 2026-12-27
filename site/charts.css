@@ -192,3 +192,176 @@
         transform: none !important;
     }
 }
+
+/* —— T13 / W1554 page spec 渲染器配套语法类（同样 0 hex·全走令牌·[data-brand] 作用域） —— */
+[data-brand] .ds-axis-line {
+    stroke: var(--axis-line);
+    stroke-width: 1.5px;
+}
+
+[data-brand] .ds-network-edge {
+    stroke: var(--edge-visible);
+    stroke-width: 1.2px;
+    stroke-opacity: 0.65;
+}
+
+[data-brand] .ds-svg-label {
+    fill: var(--text-tertiary);
+    font-family: var(--font-text);
+    font-size: 11px;
+}
+
+[data-brand] .ds-svg-node-label {
+    fill: var(--text-primary);
+    stroke: var(--paper);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+[data-brand] .ds-svg-kpi-text {
+    fill: var(--text-primary);
+    font-size: 30px;
+    font-weight: 600;
+}
+
+[data-brand] .ds-series-stroke-1 { fill: none; stroke: var(--chart-1); }
+[data-brand] .ds-series-stroke-2 { fill: none; stroke: var(--chart-2); }
+[data-brand] .ds-series-stroke-3 { fill: none; stroke: var(--chart-3); }
+[data-brand] .ds-series-stroke-4 { fill: none; stroke: var(--chart-4); }
+[data-brand] .ds-series-stroke-5 { fill: none; stroke: var(--chart-5); }
+[data-brand] .ds-series-stroke-6 { fill: none; stroke: var(--chart-6); }
+[data-brand] .ds-series-stroke-7 { fill: none; stroke: var(--chart-7); }
+[data-brand] .ds-series-stroke-8 { fill: none; stroke: var(--chart-8); }
+
+[data-brand] .ds-ledger-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-block-end: var(--space-4);
+}
+
+[data-brand] .ds-search {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--text-primary);
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+}
+
+[data-brand] .ds-ledger-count {
+    color: var(--text-secondary);
+    font-size: var(--size-label);
+}
+
+[data-brand] .ds-ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+    color: var(--text-primary);
+}
+
+[data-brand] .ds-ledger-table th,
+[data-brand] .ds-ledger-table td {
+    text-align: left;
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+[data-brand] .ds-th-btn {
+    background: transparent;
+    border: 0;
+    color: var(--text-secondary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+
+[data-brand] .ds-reading-item {
+    margin-block-end: var(--space-7);
+}
+
+[data-brand] .ds-reading-title {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-display);
+    font-size: var(--size-section);
+    color: var(--text-primary);
+}
+
+[data-brand] .ds-reading-couplet {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+}
+
+[data-brand] .ds-reading-meta {
+    color: var(--text-tertiary);
+    font-size: var(--size-label);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-brand] .ds-ledger-table,
+    [data-brand] .ds-search {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+[data-brand] .ds-bar-fill {
+    fill: var(--accent-primary);
+    stroke: none;
+}
+
+[data-brand] .ds-grid-line {
+    stroke: var(--grid-line);
+    stroke-width: 1px;
+    shape-rendering: crispEdges;
+}
+
+[data-brand] .ds-table-wrap {
+    max-height: 28rem;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+}
+
+[data-brand] .ds-ledger-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+}
+
+[data-brand] .ds-source-region {
+    margin-block-start: var(--space-9);
+    padding: var(--space-5);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--text-secondary);
+    font-family: var(--font-text);
+    font-size: var(--size-label);
+    line-height: 1.7;
+}
+
+[data-brand] .ds-source-region p {
+    margin: 0 0 var(--space-2);
+}
+
+[data-brand] .ds-source-region p:last-child {
+    margin-block-end: 0;
+}
+
+[data-brand] .ds-dl-link {
+    color: var(--accent-text);
+    margin-inline-start: var(--space-4);
+}

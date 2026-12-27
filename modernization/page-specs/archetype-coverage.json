@@ -1,0 +1,371 @@
+{
+  "version": "T13-W1554",
+  "note": "90 个存量 site/data 页（排除 _shell 与生成样板）→ 10 archetype 映射；custom 仅保留异形交互逃逸口",
+  "counts": {
+    "total": 90,
+    "non_custom": 80,
+    "custom": 10
+  },
+  "pages": {
+    "81-hardships.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "81-hardships-view.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "aesthetics.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "ai-dialogue.html": {
+      "archetype": "custom",
+      "reason": "3D 地理空间、连续弹幕或对话实验等异形交互，走 custom 逃逸口"
+    },
+    "business-model.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "cave-estate.html": {
+      "archetype": "distribution",
+      "reason": "单变量数值分布/篇幅统计，适合排序分布或直方表达"
+    },
+    "century-dialogue.html": {
+      "archetype": "custom",
+      "reason": "3D 地理空间、连续弹幕或对话实验等异形交互，走 custom 逃逸口"
+    },
+    "chapter-stats.html": {
+      "archetype": "distribution",
+      "reason": "单变量数值分布/篇幅统计，适合排序分布或直方表达"
+    },
+    "chapter-structure-graph.html": {
+      "archetype": "matrix",
+      "reason": "二维交叉/网格指标，适合矩阵格热力表达"
+    },
+    "character-appearance.html": {
+      "archetype": "distribution",
+      "reason": "单变量数值分布/篇幅统计，适合排序分布或直方表达"
+    },
+    "character-dynamic-network.html": {
+      "archetype": "network",
+      "reason": "多节点多关系拓扑，适合节点-连边网络表达"
+    },
+    "character-presence-timeline.html": {
+      "archetype": "timeline",
+      "reason": "沿章节或时间演进序列，适合时序轴表达"
+    },
+    "character-relationship-3d.html": {
+      "archetype": "network",
+      "reason": "多节点多关系拓扑，适合节点-连边网络表达"
+    },
+    "character-relationship-3d-view.html": {
+      "archetype": "network",
+      "reason": "多节点多关系拓扑，适合节点-连边网络表达"
+    },
+    "character-semantic-network.html": {
+      "archetype": "network",
+      "reason": "多节点多关系拓扑，适合节点-连边网络表达"
+    },
+    "character-sentiment-arc.html": {
+      "archetype": "timeline",
+      "reason": "沿章节或时间演进序列，适合时序轴表达"
+    },
+    "chart-design.html": {
+      "archetype": "ledger",
+      "reason": "名录/检索/标签索引类信息，适合可排序筛选台账表表达"
+    },
+    "cognitive-psychology.html": {
+      "archetype": "radial",
+      "reason": "多维指标画像，适合雷达/径向编码表达"
+    },
+    "concept-device.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "counterfactual.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "criticism-history.html": {
+      "archetype": "timeline",
+      "reason": "沿章节或时间演进序列，适合时序轴表达"
+    },
+    "cross-time-danmaku.html": {
+      "archetype": "custom",
+      "reason": "3D 地理空间、连续弹幕或对话实验等异形交互，走 custom 逃逸口"
+    },
+    "cultural-misreading.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "customs-pass-route.html": {
+      "archetype": "timeline",
+      "reason": "沿章节或时间演进序列，适合时序轴表达"
+    },
+    "data-explorer.html": {
+      "archetype": "ledger",
+      "reason": "名录/检索/标签索引类信息，适合可排序筛选台账表表达"
+    },
+    "deconstruction.html": {
+      "archetype": "custom",
+      "reason": "3D 地理空间、连续弹幕或对话实验等异形交互，走 custom 逃逸口"
+    },
+    "dialogue-sentiment.html": {
+      "archetype": "timeline",
+      "reason": "沿章节或时间演进序列，适合时序轴表达"
+    },
+    "ecology.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "emotional-heatmap.html": {
+      "archetype": "matrix",
+      "reason": "二维交叉/网格指标，适合矩阵格热力表达"
+    },
+    "ethics-consumption.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "famous-time-travel.html": {
+      "archetype": "custom",
+      "reason": "3D 地理空间、连续弹幕或对话实验等异形交互，走 custom 逃逸口"
+    },
+    "four-dimensional-research-network.html": {
+      "archetype": "network",
+      "reason": "多节点多关系拓扑，适合节点-连边网络表达"
+    },
+    "four-heavenly-kings-artifacts.html": {
+      "archetype": "hierarchy",
+      "reason": "层级隶属/分带结构，适合分层树状或层级块表达"
+    },
+    "game-webnovel.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "global-pattern.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "glossary.html": {
+      "archetype": "ledger",
+      "reason": "名录/检索/标签索引类信息，适合可排序筛选台账表表达"
+    },
+    "graph-explorer.html": {
+      "archetype": "custom",
+      "reason": "3D 地理空间、连续弹幕或对话实验等异形交互，走 custom 逃逸口"
+    },
+    "guanyin-six-roles-network.html": {
+      "archetype": "network",
+      "reason": "多节点多关系拓扑，适合节点-连边网络表达"
+    },
+    "hardship-difficulty-heatmap.html": {
+      "archetype": "matrix",
+      "reason": "二维交叉/网格指标，适合矩阵格热力表达"
+    },
+    "hardship-heatmap.html": {
+      "archetype": "matrix",
+      "reason": "二维交叉/网格指标，适合矩阵格热力表达"
+    },
+    "heaven-power-network.html": {
+      "archetype": "hierarchy",
+      "reason": "层级隶属/分带结构，适合分层树状或层级块表达"
+    },
+    "intertextuality-network.html": {
+      "archetype": "network",
+      "reason": "多节点多关系拓扑，适合节点-连边网络表达"
+    },
+    "journey-geo-3d.html": {
+      "archetype": "custom",
+      "reason": "3D 地理空间、连续弹幕或对话实验等异形交互，走 custom 逃逸口"
+    },
+    "journey-geo-semiotics.html": {
+      "archetype": "custom",
+      "reason": "3D 地理空间、连续弹幕或对话实验等异形交互，走 custom 逃逸口"
+    },
+    "journey-map-interactive.html": {
+      "archetype": "custom",
+      "reason": "3D 地理空间、连续弹幕或对话实验等异形交互，走 custom 逃逸口"
+    },
+    "journey-route.html": {
+      "archetype": "timeline",
+      "reason": "沿章节或时间演进序列，适合时序轴表达"
+    },
+    "journey-spacetime.html": {
+      "archetype": "timeline",
+      "reason": "沿章节或时间演进序列，适合时序轴表达"
+    },
+    "jurisprudence.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "karma-reincarnation.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "language-style-radar.html": {
+      "archetype": "radial",
+      "reason": "多维指标画像，适合雷达/径向编码表达"
+    },
+    "linguistics.html": {
+      "archetype": "distribution",
+      "reason": "单变量数值分布/篇幅统计，适合排序分布或直方表达"
+    },
+    "magic-system.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "material-archaeology.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "mbti-evolution.html": {
+      "archetype": "radial",
+      "reason": "多维指标画像，适合雷达/径向编码表达"
+    },
+    "methodology-matrix.html": {
+      "archetype": "matrix",
+      "reason": "二维交叉/网格指标，适合矩阵格热力表达"
+    },
+    "ming-political-thought-comparison.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "monster-background.html": {
+      "archetype": "hierarchy",
+      "reason": "层级隶属/分带结构，适合分层树状或层级块表达"
+    },
+    "monster-capability-radar.html": {
+      "archetype": "radial",
+      "reason": "多维指标画像，适合雷达/径向编码表达"
+    },
+    "monster-ecology-network.html": {
+      "archetype": "network",
+      "reason": "多节点多关系拓扑，适合节点-连边网络表达"
+    },
+    "monster-female-network.html": {
+      "archetype": "network",
+      "reason": "多节点多关系拓扑，适合节点-连边网络表达"
+    },
+    "monster-hierarchy-network.html": {
+      "archetype": "hierarchy",
+      "reason": "层级隶属/分带结构，适合分层树状或层级块表达"
+    },
+    "monster-sociology.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "monster-victims-network.html": {
+      "archetype": "network",
+      "reason": "多节点多关系拓扑，适合节点-连边网络表达"
+    },
+    "music-structure.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "narrative-experiment.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "narrative-rhythm-curve.html": {
+      "archetype": "timeline",
+      "reason": "沿章节或时间演进序列，适合时序轴表达"
+    },
+    "narratology-12d-network.html": {
+      "archetype": "network",
+      "reason": "多节点多关系拓扑，适合节点-连边网络表达"
+    },
+    "narratology-16d-network.html": {
+      "archetype": "network",
+      "reason": "多节点多关系拓扑，适合节点-连边网络表达"
+    },
+    "perf-canvas-rendering.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "philosophy.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "pilgrim-team-dynamic-network.html": {
+      "archetype": "network",
+      "reason": "多节点多关系拓扑，适合节点-连边网络表达"
+    },
+    "pilgrim-team-psychology-arc.html": {
+      "archetype": "timeline",
+      "reason": "沿章节或时间演进序列，适合时序轴表达"
+    },
+    "poetry-density.html": {
+      "archetype": "distribution",
+      "reason": "单变量数值分布/篇幅统计，适合排序分布或直方表达"
+    },
+    "poetry-rhythm-analysis.html": {
+      "archetype": "custom",
+      "reason": "3D 地理空间、连续弹幕或对话实验等异形交互，走 custom 逃逸口"
+    },
+    "power-resources.html": {
+      "archetype": "distribution",
+      "reason": "单变量数值分布/篇幅统计，适合排序分布或直方表达"
+    },
+    "relationships.html": {
+      "archetype": "network",
+      "reason": "多节点多关系拓扑，适合节点-连边网络表达"
+    },
+    "risk-project.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "search.html": {
+      "archetype": "ledger",
+      "reason": "名录/检索/标签索引类信息，适合可排序筛选台账表表达"
+    },
+    "six-senses-narratology-network.html": {
+      "archetype": "network",
+      "reason": "多节点多关系拓扑，适合节点-连边网络表达"
+    },
+    "social-media.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "story-timeline.html": {
+      "archetype": "timeline",
+      "reason": "沿章节或时间演进序列，适合时序轴表达"
+    },
+    "tag-cloud.html": {
+      "archetype": "ledger",
+      "reason": "名录/检索/标签索引类信息，适合可排序筛选台账表表达"
+    },
+    "text-evolution.html": {
+      "archetype": "timeline",
+      "reason": "沿章节或时间演进序列，适合时序轴表达"
+    },
+    "text-search.html": {
+      "archetype": "ledger",
+      "reason": "名录/检索/标签索引类信息，适合可排序筛选台账表表达"
+    },
+    "theological-intervention-network.html": {
+      "archetype": "network",
+      "reason": "多节点多关系拓扑，适合节点-连边网络表达"
+    },
+    "timeline.html": {
+      "archetype": "timeline",
+      "reason": "沿章节或时间演进序列，适合时序轴表达"
+    },
+    "underworld-power-network.html": {
+      "archetype": "hierarchy",
+      "reason": "层级隶属/分带结构，适合分层树状或层级块表达"
+    },
+    "visual-art.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "workplace.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    },
+    "wukong-tangseng-benchmark.html": {
+      "archetype": "compare",
+      "reason": "多类别指标对比/理论对照，适合对比条形或分组柱表达"
+    }
+  }
+}

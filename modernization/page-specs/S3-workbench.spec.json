@@ -1,0 +1,94 @@
+{
+  "id": "S3-workbench",
+  "title": "Sentiment Workbench · 观点情感工作台",
+  "brand": "en",
+  "archetype": "matrix",
+  "data": {
+    "contract": "metric",
+    "source": "dataset/emotional-heatmap.json",
+    "derived": "modernization/content/dataset/emotional-heatmap.json",
+    "asset": "emotional-heatmap.json",
+    "list_path": "reactions"
+  },
+  "encoding": {
+    "label": "hardship",
+    "value": "intensity",
+    "group": "sentiment",
+    "x": "chapter"
+  },
+  "hero": {
+    "title": "Sentiment Workbench",
+    "lead": "160 coded scholar reactions with sentiment labels and intensity scores. Generated from page spec.",
+    "scope_name": "Dataset scope: emotional-heatmap.json · 160 reactions"
+  },
+  "layout": {
+    "architecture": "switchboard",
+    "motion": [
+      "counter"
+    ],
+    "rail_items": [
+      "Overview"
+    ]
+  },
+  "kpi": [
+    {
+      "label": "Coded reactions",
+      "from": "count"
+    },
+    {
+      "label": "Distinct scholars",
+      "from": "distinct",
+      "field": "scholar"
+    }
+  ],
+  "sections": [
+    {
+      "kind": "kpi",
+      "title": "Scope summary",
+      "items": [
+        {
+          "label": "Coded reactions",
+          "from": "count"
+        },
+        {
+          "label": "Distinct scholars",
+          "from": "distinct",
+          "field": "scholar"
+        }
+      ]
+    },
+    {
+      "kind": "chart",
+      "archetype": "compare",
+      "title": "Intensity per record",
+      "note": "Each bar is one coded reaction record"
+    },
+    {
+      "kind": "chart",
+      "archetype": "ratio",
+      "title": "Sentiment label share",
+      "note": "Top 7 groups + other ring with per-record grid"
+    },
+    {
+      "kind": "chart",
+      "archetype": "matrix",
+      "title": "Intensity heatmap matrix",
+      "note": "Intensity binned into 8 palette steps"
+    },
+    {
+      "kind": "ledger",
+      "title": "Reaction ledger",
+      "labels": [
+        "Scholar",
+        "Intensity",
+        "Sentiment",
+        "Chapter"
+      ],
+      "encoding": {
+        "label": "scholar"
+      }
+    }
+  ],
+  "output": "samples/spec-workbench.html",
+  "snapshot": "assets/snapshots/S3-workbench.html"
+}

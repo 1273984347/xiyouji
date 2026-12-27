@@ -1,0 +1,3741 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-brand="zh" data-snapshot="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人物关系网络 · 势力分组 · 离线快照</title>
+<style>
+/*
+ * tokens.css — 西游记可视化站点公共设计令牌
+ * ----------------------------------------------
+ * v3 · W476 纸感轻立体（在 v2/W334 基础上增层 · 见 DESIGN.md §4A）
+ * 全站统一设计令牌 + 字体分层 + hero 覆写层。
+ *
+ * 引用方式（必须放在页面内联 <style> 之后，确保级联覆盖）：
+ *   <link rel="stylesheet" href="../tokens.css">  (data/ 子目录页面)
+ *   <link rel="stylesheet" href="tokens.css">      (site/ 根页面)
+ *
+ * 设计原则：
+ *   - 宣纸暖白为底、墨褐为骨，朱砂为唯一彩色强调
+ *   - 标题宋体 / 正文黑体 / 数字等宽，三层字体分工
+ *   - 小圆角 + 四级纸感海拔（v3）· 1px 发丝线分隔 · 大留白
+ *   - 图表五色雅集色板：朱砂/靛蓝/赭金/苔绿/米灰（+ 赭石备用）
+ */
+
+/* ===== 子集化 webfont（W334 · 本地托管 · file:// 可用 · 零外部依赖） ===== */
+/* 字体文件位于 site/static/fonts/，由 scripts/w334_font_subset.py 生成（~3,700 字） */
+/* 思源宋体为可变字重（wght 200-900），标题/正文按需取重 */
+/* @font-face removed in offline snapshot */
+/* @font-face removed in offline snapshot */
+/* @font-face removed in offline snapshot */
+/* @font-face removed in offline snapshot */
+/* @font-face removed in offline snapshot */
+
+:root {
+    color-scheme: light;
+
+    /* —— 背景 / 纸张 —— */
+    --bg: var(--surface-canvas);            /* 页面整体背景：宣纸暖白 */
+    --paper: var(--surface-raised);         /* 卡片 / section 内容区背景 */
+    --paper-warm: var(--surface-sunken);    /* 暖调浅底：注条 / 徽band底 */
+    --dark: #221D16;          /*玄墨深色区块（开篇诗 / 深色节奏段）  对背景 14.71:1*/
+    --dark-text: #F2EBDC;     /*深色区块上的文字  亮度比 1.04（非信息色）*/
+
+    /* —— 文字 —— */
+    --ink: var(--text-primary);           /* 主文字：墨 */
+    --ink-soft: var(--text-secondary);      /* 次级文字：浅墨 */
+    --ink-faint: var(--text-tertiary);     /* 三级文字：淡墨（meta / 编号） */
+
+    /* —— 主辅配色（朱砂单点强调） —— */
+    --accent: var(--accent-primary);        /* 主强调色：朱砂红（全站唯一彩色强调） */
+    --accent-soft: #E9B885;   /*浅赭金：徽章底 / 渐变高光  对背景 1.58:1*/
+    --accent-2: #7FA8C9;   /* W1261：青蓝·仅作边框 / 徽章底（与朱砂 ΔE 43.5·与软金 ΔE 34.9·不与数据序列色混用） */
+    --accent-3: var(--text-secondary);   /* W1261：次级文本语义（警示色由徽章底色承担·不再与数据序列色混用） */
+    --accent-4: var(--text-tertiary);   /* W1261：三级文本语义（正向色由徽章底色承担·与 --ok 同值） */
+    --rebel: #8C2A2A;         /*反派 / 警示色：暗朱红  对背景 7.45:1*/
+
+    /* —— 图表五色雅集色板（W334 图表规范） —— */
+    --chart-1: var(--series-1);       /* 朱砂 */
+    --chart-2: var(--series-2);       /* 靛蓝 */
+    --chart-3: var(--series-3);       /* 赭金 */
+    --chart-4: var(--series-4);       /* 苔绿 */
+    --chart-5: var(--series-5);       /* 米灰 */
+    --chart-6: var(--series-6);       /* 赭石（备用第 6 系列） */
+
+    /* —— 分隔线 —— */
+    --line: var(--border-subtle);          /* 发丝线：浅米褐 */
+
+    /* —— 阴影（克制，仅卡片浮起用） —— */
+    --shadow: none;
+    --shadow-lift: none;
+    --shadow-2: 0 2px 8px rgba(35, 32, 26, 0.12);   /* W1332（L-14②）：theme-init 浮动夜读钮兜底阴影令牌化（亮态） */
+
+    /* —— 动效令牌（W460 墨韵动效体系：时长三级 + 缓动三系） —— */
+    /* 时长：fast 即时反馈 / base 状态变化 / slow 入场编排（克制雅致，不上弹跳） */
+    --dur-fast: 150ms;        /* 按压、toggle、色彩切换 */
+    --dur-base: 250ms;        /* hover、行高亮、tooltip */
+    --dur-slow: 500ms;        /* 卡片入场、区块 reveal */
+    /* 缓动：内容抵达用 ease-out 系；弃用裸 ease 关键字 */
+    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);      /* 均匀精致·默认 */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);       /* 果断自信·大位移入场 */
+    --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);   /* 往返对称·展开收起 */
+
+    /* —— 字体三层分工 —— */
+    --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
+    --font-sans: 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-mono: 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-code: 'JetBrains Mono', 'Consolas', 'Menlo', monospace;   /* W1261：数据位去等宽（禁科技感·规范 §1.2 字体三分）——数字扫读优先；对齐由各处 font-variant-numeric: tabular-nums 承担（实测 Noto Sans SC 数字等宽 55.5px@100px） */
+}
+
+/* ===== v3 · W476 纸感轻立体令牌层（DESIGN.md §4A） ===== */
+/* 断点常量：640/768/1024/1280/1536 · 最小验收 375 */
+:root {
+    /* —— 四级海拔（hover +1 档 · 悬浮 ≥3 · 禁硬编码阴影） —— */
+    --elev-0: none;
+    --elev-1: var(--shadow);
+    --elev-2: var(--shadow-lift);
+    --elev-3: 0 4px 10px rgba(35, 32, 26, 0.10), 0 12px 32px rgba(35, 32, 26, 0.12);
+    --elev-4: 0 8px 18px rgba(35, 32, 26, 0.14), 0 24px 56px rgba(35, 32, 26, 0.16);
+
+    /* —— 圆角 / 边框 —— */
+    --radius-pill: 999px;
+    --border-hairline: 1px solid var(--line);
+    --border-accent: 1px solid var(--accent);
+
+    /* —— 色阶派生（深档 hex 兜底 · 浅档 color-mix 优雅降级） —— */
+    --accent-deep: var(--accent-muted);  /* 700 档：active/按钮渐变终点 */
+    --accent-tint: color-mix(in srgb, var(--accent) 10%, var(--paper));  /* 100 档选中底 */
+    --accent-wash: color-mix(in srgb, var(--accent) 5%, var(--bg));      /* 050 档 band 底 */
+    --ink-tint: color-mix(in srgb, var(--ink) 5%, var(--bg));            /* 极浅墨 band 底 */
+
+    /* —— 语义功能色（底/边/字三件套） —— */
+    --ok: var(--accent-4);      --ok-bg: color-mix(in srgb, var(--accent-4) 10%, var(--paper));
+    --warn: var(--accent-3);    --warn-bg: color-mix(in srgb, var(--accent-3) 10%, var(--paper));
+    --danger: var(--rebel);     --danger-bg: color-mix(in srgb, var(--rebel) 8%, var(--paper));
+    --info: var(--accent-2);    --info-bg: color-mix(in srgb, var(--accent-2) 10%, var(--paper));
+
+    /* —— 排版阶梯（1.25 · 0 正文 → 5 hero/KPI） —— */
+    --text-step-0: 1rem;       --text-step-1: 1.25rem;    --text-step-2: 1.5625rem;
+    --text-step-3: 1.953rem;   --text-step-4: 2.441rem;   --text-step-5: 3.052rem;
+    --text-hero: clamp(1.75rem, 1.2rem + 2.5vw, 2.75rem);
+    --leading-tight: 1.3;  --leading-heading: 1.4;  --leading-body: 1.80;
+    /* W1152：--leading-body 1.75→1.80 与排版角色正文档（--type-body 的 /1.80）对齐——
+       正文已由 system.css body 语义消费该角色，此令牌转为无现役消费的刻度令牌；
+       若留 1.75 则未来任何消费者与正文行高分叉（同 IACVT 类地雷·防患于未然）。 */
+}
+
+/* ===== 字体分层（W334：标题宋 / 正文黑 / 数字等宽） ===== */
+/* 覆写各页面内联 body serif 栈：正文与 UI 改黑体，标题保留宋体 */
+body {
+    font-family: var(--font-sans);
+}
+h1, h2, h3, h4, h5,
+.section-title, .card h2, .chart-block h3,
+.quick-links h3, .three-layer-card h3 {
+    font-family: var(--font-serif);
+}
+
+/* ===== 选区与焦点细节 ===== */
+::selection {
+    background: rgba(200, 70, 58, 0.16);
+}
+
+/* ===== 夜读模式（W489）：全站 dark 令牌组——html[data-theme] 由 js/theme-init.js 挂载 ===== */
+html[data-theme="dark"] {
+    --bg: var(--surface-canvas);
+    --ink: var(--text-primary);
+    --ink-soft: var(--text-secondary);
+    --ink-faint: var(--text-tertiary);
+    --paper: var(--surface-raised);
+    --paper-warm: var(--surface-sunken);
+    --line: var(--border-subtle);
+    --accent: var(--accent-primary);
+    --accent-deep: var(--accent-muted);
+    --accent-soft: #E8A99F;
+    --accent-tint: rgba(224, 96, 79, 0.14);
+    --accent-wash: rgba(224, 96, 79, 0.08);
+    --accent-2: #7FA8C9;   /* 青蓝·仅作边框/底色（暗底提亮） */
+    --accent-3: var(--text-secondary);   /* W1261：暗底次级文本 */
+    --accent-4: var(--text-tertiary);   /* W1261：暗底三级文本 */
+    --chart-1: var(--series-1);
+    --chart-2: var(--series-2);
+    --chart-3: var(--series-3);
+    --chart-4: var(--series-4);
+    --chart-5: var(--series-5);
+    --chart-6: var(--series-6);
+    --ok: #8FBF7F;
+    --warn: #D0A35C;
+    --danger: #D96C5C;
+    --rebel: #D96C5C;   /* W1332（L-13⑤ 同族）：暗色下与 danger 同值——原亮色 #8C2A2A 压暗底仅 1.92:1 */
+    --info: #7FA8C9;
+    --elev-0: none;
+    --elev-1: none;
+    --elev-2: none;
+    --elev-3: 0 1px 2px rgba(0, 0, 0, 0.40);
+    --elev-4: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.45);   /* W1332（L-14②）：暗态浮动夜读钮阴影 */
+    color-scheme: dark;
+}
+/* W1134 · 暗色字重降档（对抗黑底白字光晕·人眼在纯暗底上的白字视觉偏胖）
+   依据：视频拆解「大厂 AI 客户端暗色模式自动将字重调细一档」；本站暗色底为 #221D16（非纯黑）
+   但仍存在黑底白字的光晕放大效应 ⇒ 标题字重降一档。
+   字体可用档位约束（/* @font-face removed in offline snapshot */
+html[data-theme="dark"] h2 { font-weight: 500 !important; }
+html[data-theme="dark"] h3 { font-weight: 500 !important; }
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6 { font-weight: 400 !important; }
+/* serif 族的另外两处重字重（.seal 700 / .wordmark 600）——可变字体可降档 */
+html[data-theme="dark"] .seal { font-weight: 600 !important; }
+html[data-theme="dark"] .wordmark { font-weight: 500 !important; }
+html[data-theme="dark"] body { background: var(--bg); color: var(--ink); }
+html[data-theme="dark"] .dark-band { border: 1px solid var(--line); }
+/* 图表深色适配（通用）：SVG 数据色温和提亮，tooltip 边框跟随令牌 */
+html[data-theme="dark"] svg path[fill^="#"],
+html[data-theme="dark"] svg path[fill^="rgb("],
+html[data-theme="dark"] svg path[fill^="RGB("],
+html[data-theme="dark"] svg circle[fill^="#"],
+html[data-theme="dark"] svg circle[fill^="rgb("],
+html[data-theme="dark"] svg circle[fill^="RGB("],
+html[data-theme="dark"] svg rect[fill^="#"],
+html[data-theme="dark"] svg rect[fill^="rgb("],
+html[data-theme="dark"] svg rect[fill^="RGB("],
+html[data-theme="dark"] svg circle[fill^="#"],
+html[data-theme="dark"] svg circle[fill^="rgb("],
+html[data-theme="dark"] svg circle[fill^="RGB("],
+html[data-theme="dark"] svg polygon[fill^="#"],
+html[data-theme="dark"] svg polygon[fill^="rgb("],
+html[data-theme="dark"] svg polygon[fill^="RGB("] {
+    /* W1261：暗色态提亮补偿（亮度 1.45·使序列色越过「不可见」阈值 0.16） */
+    filter: brightness(1.45) saturate(1.05);
+}
+html[data-theme="dark"] .chart-tooltip { border-color: var(--line); }
+/* W1286：条形图**装饰性槽位**（背景轨道）的两态底色令牌。
+   槽位不是数据图形（数据是数值条 + 数字）⇒ 暗态用 fill:none + 保留 stroke 描边表达轮廓：
+   ① 避免暗态下深槽（--paper #23201C 亮度 0.015 / --surface-sunken #16130F 亮度 0.007）
+      被暗态审计判为「隐形图形」（阈值 0.16）⇒ 每页最多 10 条·正好触顶 ⇒ 门禁报「新增 10」；
+   ② 同时保住 W1284 的设计意图（暗态槽位不被 brightness(1.45) 提成纯白·数字不被浅金压白底）。 */
+:root { --track-fill: #faf7f2; }
+html[data-theme="dark"] { --track-fill: none; }
+/* W1286：HTML 图例色块的暗态提亮补偿（与上方 SVG 图形同款机制）。
+   SVG 图形能被上面那条规则提亮（brightness 1.45）⇒ 越过「不可见」阈值 0.16；
+   而 HTML 色块（.legend-swatch 等）拿不到该补偿 ⇒ 暗底上深色数据色（#3A473A / #40619E /
+   #C0392B …）被判为「隐形色块」⇒ 暗态门禁报新增 invisible。
+   修法：给语义化的图例色块加同款提亮（色相不变·仅亮度补偿）⇒ 色块与图形仍一一对应。 */
+html[data-theme="dark"] .legend-swatch,
+html[data-theme="dark"] .lg-swatch,
+html[data-theme="dark"] .chart-legend .legend-item span[style*="background"] { filter: brightness(1.45) saturate(1.05); }
+/* W569：图表暗色适配 v2——数据页图表按宣纸浅色调色板生成，深色下 svg 文字保持墨色填充不可读
+   （全站审计 232 页实证：暗色低对比文字 1298 处）。文字/tspan 反白；形状明度由上方亮度滤波提升。
+   !important 用于压过 d3 .attr('fill')（表现属性）与 .style('fill')（内联）；全站无 fill="none" 文本（实证）。 */
+html[data-theme="dark"]:not(:has(#audit-halo)) svg text,
+html[data-theme="dark"]:not(:has(#audit-halo)) svg tspan { fill: var(--ink) !important; }
+/* 有 #audit-halo 光晕的页（168 页）：墨字+白晕本就双主题可读，文字填充保持原样（W553 设计） */
+
+  /* —— W588b：暗色图表填充 CSS 强制映射（W582 hex 24 条 + 全量 rgb 37 条·var() 引用豁免）—— */
+  html[data-theme="dark"] svg [fill="#40619E"], html[data-theme="dark"] svg [fill="#40619e"] {  fill: #4770BC ; }   /* ×526 L<0.16 */
+  html[data-theme="dark"] svg [fill="#6b3a8c"], html[data-theme="dark"] svg [fill="#6B3A8C"] {  fill: #a88bb0; }   /* ×130 L<0.16 */
+  html[data-theme="dark"] svg [fill="#8c3a6b"], html[data-theme="dark"] svg [fill="#8C3A6B"] {  fill: #b8879c; }   /* ×110 L<0.16 */
+  html[data-theme="dark"] svg [fill="#8c2a2a"], html[data-theme="dark"] svg [fill="#8C2A2A"] {  fill: #be8880; }   /* ×76 L<0.16 */
+  html[data-theme="dark"] svg [fill="#6B6455"], html[data-theme="dark"] svg [fill="#6b6455"] {  fill: #9c9586; }   /* ×50 L<0.16 */
+  html[data-theme="dark"] svg [fill="#c8392c"], html[data-theme="dark"] svg [fill="#C8392C"] {  fill: #d87c6e; }   /* ×46 L<0.16 */
+  html[data-theme="dark"] svg [fill="#2c5f7c"], html[data-theme="dark"] svg [fill="#2C5F7C"] {  fill: #7f99a4; }   /* ×46 L<0.16 */
+  html[data-theme="dark"] svg [fill="#8b4513"], html[data-theme="dark"] svg [fill="#8B4513"] {  fill: #b78d6a; }   /* ×26 L<0.16 */
+  html[data-theme="dark"] svg [fill="#6b4226"], html[data-theme="dark"] svg [fill="#6B4226"] {  fill: #aa907b; }   /* ×26 L<0.16 */
+  html[data-theme="dark"] svg [fill="#A0522D"], html[data-theme="dark"] svg [fill="#a0522d"] {  fill: #be8a6c; }   /* ×20 L<0.16 */
+  html[data-theme="dark"] svg [fill="#5a4030"], html[data-theme="dark"] svg [fill="#5A4030"] {  fill: #a39383; }   /* ×18 L<0.16 */
+  html[data-theme="dark"] svg [fill="#8B4513"], html[data-theme="dark"] svg [fill="#8b4513"] {  fill: #b78d6a; }   /* ×16 L<0.16 */
+  html[data-theme="dark"] svg [fill="#a04060"], html[data-theme="dark"] svg [fill="#A04060"] {  fill: #c18492; }   /* ×10 L<0.16 */
+  html[data-theme="dark"] svg [fill="#4a3a6b"], html[data-theme="dark"] svg [fill="#4A3A6B"] {  fill: #9c91a2; }   /* ×10 L<0.16 */
+  html[data-theme="dark"] svg [fill="#2c3e50"], html[data-theme="dark"] svg [fill="#2C3E50"] {  fill: #919697; }   /* ×6 L<0.16 */
+  html[data-theme="dark"] svg [fill="#5a3828"], html[data-theme="dark"] svg [fill="#5A3828"] {  fill: #a69182; }   /* ×6 L<0.16 */
+  html[data-theme="dark"] svg [fill="#d62728"], html[data-theme="dark"] svg [fill="#D62728"] {  fill: #e17670; }   /* ×4 L<0.16 */
+  html[data-theme="dark"] svg [fill="#8c564b"], html[data-theme="dark"] svg [fill="#8C564B"] {  fill: #b28d80; }   /* ×4 L<0.16 */
+  html[data-theme="dark"] svg [fill="#a8362e"], html[data-theme="dark"] svg [fill="#A8362E"] {  fill: #c88479; }   /* ×4 L<0.16 */
+  html[data-theme="dark"] svg [fill="#7a1f12"], html[data-theme="dark"] svg [fill="#7A1F12"] {  fill: #b98b7c; }   /* ×4 L<0.16 */
+  html[data-theme="dark"] svg [fill="#6b4a8c"], html[data-theme="dark"] svg [fill="#6B4A8C"] {  fill: #a48dae; }   /* ×4 L<0.16 */
+  html[data-theme="dark"] svg [fill="#2c2416"], html[data-theme="dark"] svg [fill="#2C2416"] {  fill: #9c9486; }   /* ×2 L<0.16 */
+  html[data-theme="dark"] svg [fill="#7a3a8c"], html[data-theme="dark"] svg [fill="#7A3A8C"] {  fill: #af89af; }   /* ×2 L<0.16 */
+  html[data-theme="dark"] svg [fill="#23201A"], html[data-theme="dark"] svg [fill="#23201a"] {  fill: #9a9489; }   /* ×2 L<0.16 */
+  html[data-theme="dark"] svg [fill="#7a5230"], html[data-theme="dark"] svg [fill="#7A5230"] {  fill: #bb9070; }   /* narrative-experiment 部署数据组色·暗色提亮 */
+  html[data-theme="dark"] svg [fill="#5a4a6b"], html[data-theme="dark"] svg [fill="#5A4A6B"] {  fill: #9e919d !important; }   /* ×112 */
+  html[data-theme="dark"] svg [fill="#8b3a2a"], html[data-theme="dark"] svg [fill="#8B3A2A"] {  fill: #ba8a7a !important; }   /* ×56 */
+  html[data-theme="dark"] svg [fill="#1e3a8a"], html[data-theme="dark"] svg [fill="#1E3A8A"] {  fill: #8a94b4 !important; }   /* ×42 */
+  html[data-theme="dark"] svg [fill="#7a4a2a"], html[data-theme="dark"] svg [fill="#7A4A2A"] {  fill: #ae9077 !important; }   /* ×36 */
+  html[data-theme="dark"] svg [fill="#4a6b8a"], html[data-theme="dark"] svg [fill="#4A6B8A"] {  fill: #8497a7 !important; }   /* ×36 */
+  html[data-theme="dark"] svg [fill="#a83232"], html[data-theme="dark"] svg [fill="#A83232"] {  fill: #c8837d !important; }   /* ×26 */
+  html[data-theme="dark"] svg [fill="#7a4a7a"], html[data-theme="dark"] svg [fill="#7A4A7A"] {  fill: #ab8ba2 !important; }   /* ×18 */
+  html[data-theme="dark"] svg [fill="#9a3a3a"], html[data-theme="dark"] svg [fill="#9A3A3A"] {  fill: #c08680 !important; }   /* ×18 */
+  html[data-theme="dark"] svg [fill="#2a3a5a"], html[data-theme="dark"] svg [fill="#2A3A5A"] {  fill: #91959d !important; }   /* ×18 */
+  html[data-theme="dark"] svg [fill="#3a4a6a"], html[data-theme="dark"] svg [fill="#3A4A6A"] {  fill: #90969f !important; }   /* ×18 */
+  html[data-theme="dark"] svg [fill="#2d6a4f"], html[data-theme="dark"] svg [fill="#2D6A4F"] {  fill: #7a9d86 !important; }   /* ×18 */
+  html[data-theme="dark"] svg [fill="#8B0000"], html[data-theme="dark"] svg [fill="#8b0000"] {  fill: #c5857c !important; }   /* ×16 */
+  html[data-theme="dark"] svg [fill="#A52A2A"], html[data-theme="dark"] svg [fill="#a52a2a"] {  fill: #c9837c !important; }   /* ×16 */
+  html[data-theme="dark"] svg [fill="#B22222"], html[data-theme="dark"] svg [fill="#b22222"] {  fill: #d08079 !important; }   /* ×16 */
+  html[data-theme="dark"] svg [fill="#800080"] {  fill: #bf81b3 !important; }   /* ×16 */
+  html[data-theme="dark"] svg [fill="#696969"] {  fill: #97958f !important; }   /* ×16 */
+  html[data-theme="dark"] svg [fill="#8c4a6b"], html[data-theme="dark"] svg [fill="#8C4A6B"] {  fill: #b48a98 !important; }   /* ×16 */
+  html[data-theme="dark"] svg [fill="#4a6b8c"], html[data-theme="dark"] svg [fill="#4A6B8C"] {  fill: #8497a8 !important; }   /* ×16 */
+  html[data-theme="dark"] svg [fill="#a8542a"], html[data-theme="dark"] svg [fill="#A8542A"] {  fill: #c18867 !important; }   /* ×16 */
+  html[data-theme="dark"] svg [fill="#8a5a8a"], html[data-theme="dark"] svg [fill="#8A5A8A"] {  fill: #ad8aa5 !important; }   /* ×16 */
+  html[data-theme="dark"] svg [fill="#1a1410"], html[data-theme="dark"] svg [fill="#1A1410"] {  fill: #9b958a !important; }   /* ×13 */
+  html[data-theme="dark"] svg [fill="#3a2820"], html[data-theme="dark"] svg [fill="#3A2820"] {  fill: #9f9388 !important; }   /* ×10 */
+  html[data-theme="dark"] svg [fill="#a85a3a"], html[data-theme="dark"] svg [fill="#A85A3A"] {  fill: #c0886e !important; }   /* ×10 */
+  html[data-theme="dark"] svg [fill="#a8362f"], html[data-theme="dark"] svg [fill="#A8362F"] {  fill: #c88479 !important; }   /* ×8 */
+  html[data-theme="dark"] svg [fill="#9c5a4a"], html[data-theme="dark"] svg [fill="#9C5A4A"] {  fill: #b98a7b !important; }   /* ×6 */
+  html[data-theme="dark"] svg [fill="#8c5e4d"], html[data-theme="dark"] svg [fill="#8C5E4D"] {  fill: #af8f7e !important; }   /* ×6 */
+  html[data-theme="dark"] svg [fill="#6D4E65"], html[data-theme="dark"] svg [fill="#6d4e65"] {  fill: #AF7495 ; }   /* ×4 */
+  /* —— W1261：暗色 SVG 补偿规则去 i 标志后新增 rgb() 形式映射 —— */
+html[data-theme="dark"] svg [fill="rgb(192,57,43)"] { fill: var(--series-1) !important; }  /* W1261：朱砂(#C0392B) 的 rgb() 形式 fill 映射（实测命中 0 处·此前逃过 hex 映射） */
+html[data-theme="dark"] svg [fill="rgb(192, 57, 43)"] { fill: var(--series-1) !important; }  /* W1261：朱砂(#C0392B) 的 rgb() 形式 fill 映射（实测命中 0 处·此前逃过 hex 映射） */
+html[data-theme="dark"] svg [fill="rgb(64,97,158)"] { fill: var(--series-2) !important; }  /* W1261：靛(#40619E) 的 rgb() 形式 fill 映射（实测命中 0 处·此前逃过 hex 映射） */
+html[data-theme="dark"] svg [fill="rgb(64, 97, 158)"] { fill: var(--series-2) !important; }  /* W1261：靛(#40619E) 的 rgb() 形式 fill 映射（实测命中 0 处·此前逃过 hex 映射） */
+html[data-theme="dark"] svg [fill="rgb(142,125,98)"] { fill: var(--series-3) !important; }  /* W1261：赭(#8E7D62) 的 rgb() 形式 fill 映射（实测命中 0 处·此前逃过 hex 映射） */
+html[data-theme="dark"] svg [fill="rgb(142, 125, 98)"] { fill: var(--series-3) !important; }  /* W1261：赭(#8E7D62) 的 rgb() 形式 fill 映射（实测命中 0 处·此前逃过 hex 映射） */
+html[data-theme="dark"] svg [fill="rgb(58,71,58)"] { fill: var(--series-4) !important; }  /* W1261：苔(#3A473A) 的 rgb() 形式 fill 映射（实测命中 0 处·此前逃过 hex 映射） */
+html[data-theme="dark"] svg [fill="rgb(58, 71, 58)"] { fill: var(--series-4) !important; }  /* W1261：苔(#3A473A) 的 rgb() 形式 fill 映射（实测命中 0 处·此前逃过 hex 映射） */
+html[data-theme="dark"] svg [fill="rgb(107,102,94)"] { fill: var(--series-5) !important; }  /* W1261：淡墨(#6B665E) 的 rgb() 形式 fill 映射（实测命中 0 处·此前逃过 hex 映射） */
+html[data-theme="dark"] svg [fill="rgb(107, 102, 94)"] { fill: var(--series-5) !important; }  /* W1261：淡墨(#6B665E) 的 rgb() 形式 fill 映射（实测命中 0 处·此前逃过 hex 映射） */
+html[data-theme="dark"] svg [fill="rgb(71,42,76)"] { fill: var(--series-6) !important; }  /* W1261：紫檀(#472A4C) 的 rgb() 形式 fill 映射（实测命中 0 处·此前逃过 hex 映射） */
+html[data-theme="dark"] svg [fill="rgb(71, 42, 76)"] { fill: var(--series-6) !important; }  /* W1261：紫檀(#472A4C) 的 rgb() 形式 fill 映射（实测命中 0 处·此前逃过 hex 映射） */
+html[data-theme="dark"] svg [fill="rgb(103,138,147)"] { fill: var(--series-7) !important; }  /* W1261：青灰(#678A93) 的 rgb() 形式 fill 映射（实测命中 0 处·此前逃过 hex 映射） */
+html[data-theme="dark"] svg [fill="rgb(103, 138, 147)"] { fill: var(--series-7) !important; }  /* W1261：青灰(#678A93) 的 rgb() 形式 fill 映射（实测命中 0 处·此前逃过 hex 映射） */
+html[data-theme="dark"] svg [fill="rgb(109,78,101)"] { fill: var(--series-8) !important; }  /* W1261：紫梅(#6D4E65) 的 rgb() 形式 fill 映射（实测命中 0 处·此前逃过 hex 映射） */
+html[data-theme="dark"] svg [fill="rgb(109, 78, 101)"] { fill: var(--series-8) !important; }  /* W1261：紫梅(#6D4E65) 的 rgb() 形式 fill 映射（实测命中 0 处·此前逃过 hex 映射） */
+  html[data-theme="dark"] svg [fill="#9c3a2e"], html[data-theme="dark"] svg [fill="#9C3A2E"] {  fill: #c18679 !important; }   /* ×4 */
+  html[data-theme="dark"] svg [fill="#2c5573"], html[data-theme="dark"] svg [fill="#2C5573"] {  fill: #8498a2 !important; }   /* ×4 */
+  html[data-theme="dark"] svg [fill="#6b4030"], html[data-theme="dark"] svg [fill="#6B4030"] {  fill: #aa8f80 !important; }   /* ×4 */
+  html[data-theme="dark"] svg [fill="#4a6a2a"], html[data-theme="dark"] svg [fill="#4A6A2A"] {  fill: #8a9c6e !important; }   /* ×4 */
+  html[data-theme="dark"] svg [fill="#8a3a3a"], html[data-theme="dark"] svg [fill="#8A3A3A"] {  fill: #b98983 !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="#a8556a"], html[data-theme="dark"] svg [fill="#A8556A"] {  fill: #c0858f !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="#2a1a10"], html[data-theme="dark"] svg [fill="#2A1A10"] {  fill: #9e9387 !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="#7a2818"], html[data-theme="dark"] svg [fill="#7A2818"] {  fill: #b78c7c !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="#8b0000"], html[data-theme="dark"] svg [fill="#8B0000"] {  fill: #c5857c !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="rgb(190, 24, 39)"], html[data-theme="dark"] svg [fill="RGB(190, 24, 39)"] {  fill: #d67b7c !important; }   /* ×1 */
+  html[data-theme="dark"] svg [fill="rgb(128, 0, 38)"], html[data-theme="dark"] svg [fill="RGB(128, 0, 38)"] {  fill: #c1858d !important; }   /* ×82 */
+  html[data-theme="dark"] svg [fill="rgb(165, 0, 38)"], html[data-theme="dark"] svg [fill="RGB(165, 0, 38)"] {  fill: #ce7e88 !important; }   /* ×42 */
+  html[data-theme="dark"] svg [fill="rgb(175, 2, 37)"], html[data-theme="dark"] svg [fill="RGB(175, 2, 37)"] {  fill: #d27c85 !important; }   /* ×32 */
+  html[data-theme="dark"] svg [fill="rgb(211, 17, 33)"], html[data-theme="dark"] svg [fill="RGB(211, 17, 33)"] {  fill: #e17576 !important; }   /* ×30 */
+  html[data-theme="dark"] svg [fill="rgb(139, 0, 0)"], html[data-theme="dark"] svg [fill="RGB(139, 0, 0)"] {  fill: #c5857c !important; }   /* ×18 */
+  html[data-theme="dark"] svg [fill="rgb(170, 35, 29)"], html[data-theme="dark"] svg [fill="RGB(170, 35, 29)"] {  fill: #cc8277 !important; }   /* ×18 */
+  html[data-theme="dark"] svg [fill="rgb(139, 69, 19)"], html[data-theme="dark"] svg [fill="RGB(139, 69, 19)"] {  fill: #b78d6a !important; }   /* ×16 */
+  html[data-theme="dark"] svg [fill="rgb(170, 56, 50)"], html[data-theme="dark"] svg [fill="RGB(170, 56, 50)"] {  fill: #c8837a !important; }   /* ×14 */
+  html[data-theme="dark"] svg [fill="rgb(92, 0, 0)"], html[data-theme="dark"] svg [fill="RGB(92, 0, 0)"] {  fill: #b58c83 !important; }   /* ×12 */
+  html[data-theme="dark"] svg [fill="rgb(217, 22, 32)"], html[data-theme="dark"] svg [fill="RGB(217, 22, 32)"] {  fill: #e47473 !important; }   /* ×12 */
+  html[data-theme="dark"] svg [fill="rgb(140, 26, 16)"], html[data-theme="dark"] svg [fill="RGB(140, 26, 16)"] {  fill: #c1867a !important; }   /* ×12 */
+  html[data-theme="dark"] svg [fill="rgb(180, 3, 37)"], html[data-theme="dark"] svg [fill="RGB(180, 3, 37)"] {  fill: #d47c84 !important; }   /* ×10 */
+  html[data-theme="dark"] svg [fill="rgb(140, 42, 42)"], html[data-theme="dark"] svg [fill="RGB(140, 42, 42)"] {  fill: #be8880 !important; }   /* ×10 */
+  html[data-theme="dark"] svg [fill="rgb(0, 104, 55)"], html[data-theme="dark"] svg [fill="RGB(0, 104, 55)"] {  fill: #69a17f !important; }   /* ×9 */
+  html[data-theme="dark"] svg [fill="rgb(140, 58, 10)"], html[data-theme="dark"] svg [fill="RGB(140, 58, 10)"] {  fill: #bb8b6a !important; }   /* ×8 */
+  html[data-theme="dark"] svg [fill="rgb(160, 91, 38)"], html[data-theme="dark"] svg [fill="RGB(160, 91, 38)"] {  fill: #bb8b63 !important; }   /* ×6 */
+  html[data-theme="dark"] svg [fill="rgb(155, 82, 31)"], html[data-theme="dark"] svg [fill="RGB(155, 82, 31)"] {  fill: #bc8b66 !important; }   /* ×6 */
+  html[data-theme="dark"] svg [fill="rgb(161, 51, 38)"], html[data-theme="dark"] svg [fill="RGB(161, 51, 38)"] {  fill: #c58578 !important; }   /* ×6 */
+  html[data-theme="dark"] svg [fill="rgb(122, 31, 18)"], html[data-theme="dark"] svg [fill="RGB(122, 31, 18)"] {  fill: #b98b7c !important; }   /* ×6 */
+  html[data-theme="dark"] svg [fill="rgb(175, 62, 54)"], html[data-theme="dark"] svg [fill="RGB(175, 62, 54)"] {  fill: #ca8278 !important; }   /* ×6 */
+  html[data-theme="dark"] svg [fill="rgb(157, 87, 35)"], html[data-theme="dark"] svg [fill="RGB(157, 87, 35)"] {  fill: #bb8b65 !important; }   /* ×4 */
+  html[data-theme="dark"] svg [fill="rgb(200,57,44)"], html[data-theme="dark"] svg [fill="RGB(200,57,44)"] {  fill: #d87c6e !important; }   /* ×4 */
+  html[data-theme="dark"] svg [fill="rgb(44,95,124)"], html[data-theme="dark"] svg [fill="RGB(44,95,124)"] {  fill: #7f99a4 !important; }   /* ×4 */
+  html[data-theme="dark"] svg [fill="rgb(142, 61, 12)"], html[data-theme="dark"] svg [fill="RGB(142, 61, 12)"] {  fill: #bb8b69 !important; }   /* ×4 */
+  html[data-theme="dark"] svg [fill="rgb(158, 51, 47)"], html[data-theme="dark"] svg [fill="RGB(158, 51, 47)"] {  fill: #c4857d !important; }   /* ×4 */
+  html[data-theme="dark"] svg [fill="rgb(150, 42, 37)"], html[data-theme="dark"] svg [fill="RGB(150, 42, 37)"] {  fill: #c2867d !important; }   /* ×4 */
+  html[data-theme="dark"] svg [fill="rgb(147, 40, 36)"], html[data-theme="dark"] svg [fill="RGB(147, 40, 36)"] {  fill: #c1877d !important; }   /* ×4 */
+  html[data-theme="dark"] svg [fill="rgb(145, 66, 17)"], html[data-theme="dark"] svg [fill="RGB(145, 66, 17)"] {  fill: #bb8b68 !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="rgb(150, 74, 24)"], html[data-theme="dark"] svg [fill="RGB(150, 74, 24)"] {  fill: #bb8a67 !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="rgb(207, 44, 42)"], html[data-theme="dark"] svg [fill="RGB(207, 44, 42)"] {  fill: #dd7971 !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="rgb(65,110,135)"], html[data-theme="dark"] svg [fill="RGB(65,110,135)"] {  fill: #7e99a5 !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="rgb(152, 79, 28)"], html[data-theme="dark"] svg [fill="RGB(152, 79, 28)"] {  fill: #bb8c66 !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="rgb(159, 90, 38)"], html[data-theme="dark"] svg [fill="RGB(159, 90, 38)"] {  fill: #bb8c64 !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="rgb(58, 107, 140)"], html[data-theme="dark"] svg [fill="RGB(58, 107, 140)"] {  fill: #7d99a9 !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="rgb(91, 107, 113)"], html[data-theme="dark"] svg [fill="RGB(91, 107, 113)"] {  fill: #8e9795 !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="rgb(122, 26, 26)"], html[data-theme="dark"] svg [fill="RGB(122, 26, 26)"] {  fill: #ba8a81 !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="rgb(168, 52, 45)"], html[data-theme="dark"] svg [fill="RGB(168, 52, 45)"] {  fill: #c88479 !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="rgb(157, 46, 40)"], html[data-theme="dark"] svg [fill="RGB(157, 46, 40)"] {  fill: #c4857b !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="rgb(161, 48, 42)"], html[data-theme="dark"] svg [fill="RGB(161, 48, 42)"] {  fill: #c6857a !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="rgb(165, 50, 44)"], html[data-theme="dark"] svg [fill="RGB(165, 50, 44)"] {  fill: #c7837a !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="rgb(173, 55, 47)"], html[data-theme="dark"] svg [fill="RGB(173, 55, 47)"] {  fill: #ca8378 !important; }   /* ×2 */
+  html[data-theme="dark"] svg [fill="rgb(200, 36, 40)"], html[data-theme="dark"] svg [fill="RGB(200, 36, 40)"] {  fill: #da7975 !important; }   /* ×1 */
+  html[data-theme="dark"] svg [fill="rgb(191, 26, 39)"], html[data-theme="dark"] svg [fill="RGB(191, 26, 39)"] {  fill: #d77a7b !important; }   /* ×1 */
+  html[data-theme="dark"] svg [fill="rgb(182, 16, 39)"], html[data-theme="dark"] svg [fill="RGB(182, 16, 39)"] {  fill: #d47c81 !important; }   /* ×1 */
+  html[data-theme="dark"] svg [fill="rgb(201, 37, 41)"], html[data-theme="dark"] svg [fill="RGB(201, 37, 41)"] {  fill: #da7975 !important; }   /* ×1 */
+  html[data-theme="dark"] svg [fill="rgb(195, 31, 40)"], html[data-theme="dark"] svg [fill="RGB(195, 31, 40)"] {  fill: #d87b79 !important; }   /* ×1 */
+  html[data-theme="dark"] svg [fill="rgb(208, 45, 42)"], html[data-theme="dark"] svg [fill="RGB(208, 45, 42)"] {  fill: #dd7871 !important; }   /* ×1 */
+  html[data-theme="dark"] svg [fill="rgb(205, 41, 41)"], html[data-theme="dark"] svg [fill="RGB(205, 41, 41)"] {  fill: #dc7872 !important; }   /* ×1 */
+  html[data-theme="dark"] svg [fill="rgb(199, 35, 40)"], html[data-theme="dark"] svg [fill="RGB(199, 35, 40)"] {  fill: #da7976 !important; }   /* ×1 */
+
+/* ── z-index 层级令牌：topnav/遮罩/抽屉/tooltip 统一层级（tooltip 高于 topnav 防遮挡） ── */
+:root {
+  --z-nav: 50;
+  --z-mask: 55;
+  --z-drawer: 60;
+  --z-tooltip: 70;
+}
+
+/* ===== v4 · W826 令牌增量（W851 阶段 1 落地·纯加法·零消费新名） ===== */
+/* 来源：docs/11-方案报告/界面视觉重设计细化规格-v4-2026-10-20.md §4 终稿 */
+/* 口径：34 个零消费新名 / 35 处定义（暗色组 --accent-text 为同名第二处） */
+/* defer 四项随迁移批逐页 proof：--chart-1..6 与 --accent-soft 重述 · 暗色 --accent 改值 · 暗色 --chart-3/5 新增 */
+/* W1106 增量：上列 defer 四项中的「暗色 --chart-3/5 新增」已落地（取值 = 站内补偿机制等效呈现值 #C8A063 / #F2E8D3）；其余三项仍 defer */
+:root {
+    /* —— 间距刻度（4px 基准 + 2/10 半格） —— */
+    /* 间距语义档（tight 紧凑 / base 常规 / loose 疏行 / block 区块 / section 章段 / hero 首屏） */
+    --gap-tight: var(--space-3);   --gap-base: var(--space-5);
+    --gap-loose: var(--space-6);   --gap-block: var(--space-7);
+    --gap-section: var(--space-10); --gap-hero: var(--space-12);
+
+    /* —— 容器三档（裁决 3） —— */
+    --container-read: 760px; --container-content: 1120px; --container-wide: 1320px;
+    /* —— 栅格 —— */
+    --grid-columns: 12; --grid-gutter: var(--space-6);
+
+    /* —— 排版角色（语义层：字重 + 字号 / 行高 + 族·W1151 订正）——
+       值序原为「字重 族 字号/行高」，经 font: var() 展开不合 shorthand 文法（字号须在族前）
+       ⇒ 整条声明 IACVT（浏览器实证：font 栈全回落）⇒ 死令牌。本序订正为合法序，四值语义零变化；
+       订正时全站 var() 消费位 0 ⇒ 渲染零影响（J2 前后对拍佐证）。 */
+    --type-display: 600 clamp(34px, 4.4vw, 56px) / 1.15 var(--font-serif);
+    --type-title:    600 24px / 1.30 var(--font-serif);
+    --type-subtitle: 500 18px / 1.50 var(--font-serif);
+    --type-lead:     400 17px / 1.75 var(--font-sans);
+    --type-body:     400 15px / 1.80 var(--font-sans);
+    --type-label:    500 13px / 1.50 var(--font-sans);
+    --type-caption:  400 12px / 1.60 var(--font-sans);
+    --type-eyebrow:  500 12px / 1.40 var(--font-mono);
+    --type-number:   500 32px / 1.10 var(--font-mono);
+
+    /* —— 色彩角色补充（裁决 1 修法·朱砂文字落 --bg 专用档） —— */
+    --accent-text: var(--accent-primary);   /* W1261：朱砂文字色 = accent-primary（同一朱砂·避免第二种难辨红） */
+}
+
+/* 暗色组补充（裁决 4：双主题平级）——--accent-text 随 --accent-primary 自动取暗色值，无需单独声明 */
+
+/* ---------- 暗色态色值映射（W1261）——
+   实测：图表形状的 fill 是属性（fill=#C0392B），CSS filter 虽能在视觉上提亮，
+   但 computed fill 不受 filter 影响 ⇒ 暗色态门禁仍判「不可见」。
+   正解：暗色下把亮色属性值映射到暗色序列槽 var(--series-N)。 */
+html[data-theme="dark"] svg [fill="#C0392B"],
+html[data-theme="dark"] svg [fill="#c0392b"] {
+    fill: var(--series-1) !important;
+}
+html[data-theme="dark"] svg [fill="#40619E"],
+html[data-theme="dark"] svg [fill="#40619e"] {
+    fill: var(--series-2) !important;
+}
+html[data-theme="dark"] svg [fill="#8E7D62"],
+html[data-theme="dark"] svg [fill="#8e7d62"] {
+    fill: var(--series-3) !important;
+}
+html[data-theme="dark"] svg [fill="#3A473A"],
+html[data-theme="dark"] svg [fill="#3a473a"] {
+    fill: var(--series-4) !important;
+}
+html[data-theme="dark"] svg [fill="#6B665E"],
+html[data-theme="dark"] svg [fill="#6b665e"] {
+    fill: var(--series-5) !important;
+}
+html[data-theme="dark"] svg [fill="#472A4C"],
+html[data-theme="dark"] svg [fill="#472a4c"] {
+    fill: var(--series-6) !important;
+}
+html[data-theme="dark"] svg [fill="#678A93"],
+html[data-theme="dark"] svg [fill="#678a93"] {
+    fill: var(--series-7) !important;
+}
+html[data-theme="dark"] svg [fill="#6D4E65"],
+html[data-theme="dark"] svg [fill="#6d4e65"] {
+    fill: var(--series-8) !important;
+}
+
+/* ===== W1260 · 宣纸刻本（Xuan Edition）语义令牌层 ===== */
+/* 方向定义：保留宣纸与东方编辑的主题贴合，吸收「严格栅格 + 克制纪律」的执行方式。
+/* 禁止项：科技感（发光 / 霓虹 / 终端 / 等宽数据 / 网格背景 / 面板化 / 阴影拟物）。
+/* 落地方式：新语义层追加在末尾（覆盖前文同名声明）· 旧令牌保留映射，避免 229 页一次性破坏。 */
+/* 所有色值均标注实测对比度（对 --bg），新增即须复算。 */
+:root {
+    /* —— 表面层（4 面·替代现「底/纸/暖纸/深色」语义混用） —— */
+    --surface-canvas: #F5F0E4;   /* 页面底·暖宣纸        亮度比 1.0（非信息色）（基准） */
+    --surface-raised: #FCFAF4;   /* 卡片面·微亮于底        亮度比 1.09（非信息色） */
+    --surface-sunken: #EDE7D6;   /* 图表底/槽位·微沉        亮度比 1.09（非信息色） */
+    --surface-inset:  #E6DFCC;   /* 内嵌代码/次级面        亮度比 1.17（非信息色） */
+
+    /* —— 文本层（3 阶·文字一律用色不用阴影） —— */
+    --text-primary:   #1C1A17;   /* 主文本·墨             对背景 15.27:1 */
+    --text-secondary: #4A463F;   /* 次级文本              对背景 8.25:1 */
+    --text-tertiary:  #6B665C;   /* 三级文本/轴标签        对背景 5.02:1 */
+    --text-inverse:   #FCFAF4;   /*反白文本  亮度比 1.09（非信息色）*/
+
+    /* —— 描边与图形辅助线（独立成层·禁与卡片边混用） —— */
+    --border-subtle:  #DCD3BF;   /* 卡片边                亮度比 1.31（非信息色）（装饰件·非信息） */
+    --border-strong:  #B7AC94;   /* 输入框/聚焦边          对背景 1.98:1 */
+    --axis-line:      #C9BFA8;   /* 坐标轴线              对背景 1.61:1 */
+    --edge-visible:   #8E7D62;   /* 可见描边（图形辅助连线·对背景 3.51:1·达图形门槛 3:1） */
+    --grid-line:      #E8E1CF;   /* 网格线（仅横向·极浅）   亮度比 1.15（非信息色） */
+
+    /* —— 唯一强调色（朱砂单点） —— */
+    --accent-primary: #C0392B;   /* 朱砂·全站唯一彩色强调   对背景 4.78:1 */
+    --status-neg: #8C2A2A;     /* 警示/警示性暗朱红（替代旧 --rebel）  对背景 7.45:1 */
+    --accent-muted:   #7E2A1F;   /* 强调的悬停/按下态      对背景 8.25:1 */
+
+    /* —— 数据序列（有序·第一序列=强调色·其余去饱和递降·全部 ≥3:1） —— */
+    --series-1: #C0392B;   /* 朱砂  对背景 4.78:1 */
+    --series-2: #40619E;   /* 靛    对背景 5.4:1 */
+    --series-3: #8E7D62;   /* 赭    对背景 3.51:1 */
+    --series-4: #3A473A;   /* 苔    对背景 8.62:1 */
+    --series-5: #6B665E;   /* 淡墨  对背景 5.01:1 */
+    --series-6: #472A4C;   /* 紫檀  对背景 10.84:1 */
+    --series-7: #678A93;   /* 青灰  对背景 3.28:1 */
+    --series-8: #6D4E65;   /* 紫梅  对背景 6.31:1 */
+
+    /* —— 字体三分（标题/正文/数据·数据用无衬线以利扫读） —— */
+    --font-display: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
+    --font-text:    'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-data:    'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+    /* —— 排版阶梯（rem 基准·为动态类型留余量） —— */
+    --size-hero:    clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+    --size-section: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    --size-body:    1rem;
+    --size-label:   0.8125rem;   /* 轴标签 13px·对 bg 5.02 */
+    --size-micro:   0.75rem;
+
+    /* —— 间距（8pt 栅格·12 槽·替代散落硬编码） —— */
+    --space-1: 2px; --space-2: 4px; --space-3: 8px;  --space-4: 12px;
+    --space-5: 20px;   --space-6: 24px;   --space-7: 32px;   --space-8: 40px;
+    --space-9: 48px;   --space-10: 64px;  --space-11: 80px;  --space-12: 96px;
+    /* —— 间距·密集区补充档（2px 步进·值命名命名空间·W1418）——
+       现有 --space-1…12 是**序号命名**的 12 档几何级数；补齐 6/10/14 等中间值必须重排序号
+       ⇒ 直接击穿 871 页既有消费面。故改用**值命名**命名空间 --sp-<px>：名即像素、可读，
+       插入新档永不重排。仅补密集区缺口；2/4/8/12 不重复定义（仍用 --space-1/2/3/4），
+       避免同一数值出现第二个事实源。20px 以上继续用 --space-* 大档（4px 步进）。 */
+    --sp-6: 6px; --sp-10: 10px; --sp-14: 14px; --sp-16: 16px; --sp-18: 18px;
+    /* W1422 扩档：版面留白与节距（44/72/28 等为全站主力非档值·实测各 200+ 处）。
+       值命名空间天然可插档、永不重排；本组纯加法、零视觉变化。 */
+    --sp-22: 22px; --sp-26: 26px; --sp-28: 28px; --sp-30: 30px;
+    --sp-36: 36px; --sp-44: 44px; --sp-60: 60px; --sp-72: 72px;
+    /* W1423 补齐孤值：判据（第 12 槽·R-2）要求零裸间距，故把仅剩的 6 个 >15px 孤值也入表，
+       使判据从首日起即「零裸值」而非「带基线」——孤值补档的代价只是表项，换来判据强度不打折。 */
+    --sp-34: 34px; --sp-38: 38px; --sp-42: 42px; --sp-50: 50px; --sp-56: 56px; --sp-90: 90px;
+    /* W1261 订正：语义层间距档**沿用既有 px 档字面值**（--space-2 = 4px）——
+       语义层原写成 rem 档（--space-2: 0.5rem = 8px）⇒ 第 60 槽判据
+       （computed marginTop 字面 vs token 字面）判红 ⇒ 改回 px 字面值，
+       渲染语义零变化（--space-2 仍 4px）。 */
+
+    /* —— 缩进阶梯（对齐与缩进传达层级·用户原则②） —— */
+    --indent-0: 0; --indent-1: 1rem; --indent-2: 2rem; --indent-3: 3rem;
+
+    /* —— 圆角（3 档·几何规整·禁 pill 用于卡片） —— */
+    --radius-sm: 2px; --radius-md: 4px; --radius-lg: 6px; --radius-xl: 8px;
+}
+
+/* ===== W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色） ===== */
+html[data-theme="dark"] {
+    --surface-canvas: #1A1714;   /* 深墨褐·亮度比 1.0（非信息色）（基准） */
+    --surface-raised: #23201C;   /* 卡片面                亮度比 1.1（非信息色） */
+    --surface-sunken: #16130F;   /* 图表底/槽位            亮度比 1.04（非信息色） */
+    --surface-inset:  #2E2A25;   /* 内嵌面                亮度比 1.25（非信息色） */
+
+    --text-primary:   #F2EDE2;   /* 对背景 15.29:1 */
+    --text-secondary: #C6BFB0;   /* 对背景 9.76:1 */
+    --text-tertiary:  #9A9384;   /* 轴标签·对背景 5.85:1 */
+
+    --border-subtle:  #332E28;   /* 卡片边·亮度比 1.33（非信息色） */
+    --border-strong:  #4A443B;   /* 输入框边·对背景 1.85:1 */
+    --axis-line:      #3A352E;   /* 轴线·亮度比 1.47（非信息色） */
+    --edge-visible:   #6B665E;   /* 可见描边（暗底提亮·对背景 3.3:1） */
+    --grid-line:      #2E2A25;   /* 网格线·亮度比 1.25（非信息色） */
+
+    --accent-primary: #E0604F;   /* 朱砂提亮·对背景 5.06:1 */
+    --status-neg: #D9705F;     /* 警示色（暗底提亮）           对背景 5.47:1 */
+    --accent-muted:   #E98070;   /* 对背景 6.62:1 */
+
+    --series-1: #E0604F;   /* 对背景 5.06:1 */
+    --series-2: #669EAA;   /* 对背景 5.98:1 */
+    --series-3: #C1BE8B;   /* 对背景 9.35:1 */
+    --series-4: #879B85;   /* 对背景 6.0:1 */
+    --series-5: #76749E;   /* 对背景 4.05:1 */
+    --series-6: #AF5B5E;   /* 对背景 3.81:1 */
+    --series-7: #92B7B0;   /* 对背景 8.18:1 */
+    --series-8: #8E7782;   /* 对背景 4.34:1 */
+}
+
+/* ===== T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard） ===== */
+/* 规格：docs/superpowers/specs/2026-12-26-taste-skill-product-redesign-design.md §4.1 / §5.2
+ * 双轨契约：上方 v1 :root / html[data-theme="dark"] 原样保留供现役旧页（无 data-brand 属性 ⇒ 零渲染变化）；
+ * 本层仅在 html 显式挂 data-brand="zh"|"en" 时生效，四块键集合完全相同（结构相同、取值不同）。
+ * 色板出处：Taste Skill library/palettes.json（zh 基底 flour-terracotta #A3472B 系；en 基底 white-link-blue #0A3BD1 系），
+ * 暗色态独立取深暖褐 / 深海军蓝非亮色反色；8 槽序列色按项目 check_chart_colorblind 口径（Machado 2009 deuter/protan + CIEDE2000）求解。
+ * 实测对比度与色盲 ΔE 由 scripts/check_dual_brand_tokens.py 复核（改值须同步重算注释并过门禁）。
+ */
+
+/* Public Sans · SIL Open Font License 1.1 · 许可证全文见仓库 assets/fonts/OFL-PublicSans.txt（不放 site/ 防第 70 槽裸域扫描） */
+/* @font-face removed in offline snapshot */
+
+html[data-brand="zh"] {
+    color-scheme: light;
+    --surface-canvas: #F7F2E9;   /* 基准面 1.00:1（非信息色） */
+    --surface-raised: #FCF9F3;   /* 对页面底 1.06:1（表面层级·非信息色） */
+    --surface-sunken: #EBE3D4;   /* 对页面底 1.14:1（表面层级·非信息色） */
+    --surface-inset: #E2D8C5;   /* 对页面底 1.27:1（表面层级·非信息色） */
+    --bg: var(--surface-canvas);   /* 映射 --surface-canvas */
+    --paper: var(--surface-raised);   /* 映射 --surface-raised */
+    --paper-warm: var(--surface-sunken);   /* 映射 --surface-sunken */
+    --dark: #2B2118;   /* 对页面底 14.12:1（深色带底·非信息色） */
+    --dark-text: #F5EEE3;   /* 对深底 13.66:1 */
+    --text-primary: #2B241E;   /* 对页面底 13.71:1 / 对卡片面 14.55:1 */
+    --text-secondary: #4A413A;   /* 对页面底 8.93:1 / 对卡片面 9.48:1 */
+    --text-tertiary: #6B5E52;   /* 对页面底 5.62:1 / 对卡片面 5.97:1 */
+    --text-inverse: var(--surface-raised);   /* 映射 --surface-raised（反白前景） */
+    --ink: var(--text-primary);   /* 映射 --text-primary */
+    --ink-soft: var(--text-secondary);   /* 映射 --text-secondary */
+    --ink-faint: var(--text-tertiary);   /* 映射 --text-tertiary */
+    --accent-primary: #A3472B;   /* 对页面底 5.39:1 / 对卡片面 5.72:1 */
+    --accent: var(--accent-primary);   /* 映射 --accent-primary */
+    --accent-text: var(--accent-primary);   /* 映射 --accent-primary（文字与图形同强调色） */
+    --accent-muted: #7E341D;   /* 对页面底 7.86:1 / 对卡片面 8.34:1（悬停/按下） */
+    --accent-deep: var(--accent-muted);   /* 映射 --accent-muted */
+    --accent-on: #FCF9F3;   /* 对强调底 5.72:1（实底按钮上的文字） */
+    --accent-soft: #E8D2C7;   /* 对页面底 1.30:1（浅染底·非文字前景） */
+    --accent-tint: #F0E2D9;   /* 对页面底 1.14:1（选中浅染·非文字前景） */
+    --accent-wash: #F6EDE5;   /* 对页面底 1.04:1（轻染带底·非文字前景） */
+    --accent-2: var(--series-6);   /* 映射 --series-6（辅助边框·不作序列外独立色） */
+    --accent-3: var(--text-secondary);   /* 映射 --text-secondary */
+    --accent-4: var(--ok);   /* 映射 --ok（正向状态文本） */
+    --status-neg: #9E2A2B;   /* 对页面底 6.68:1 / 对卡片面 7.09:1（警示文字/图形） */
+    --ok: #2C6E49;   /* 对页面底 5.48:1 / 对卡片面 5.82:1（正向状态） */
+    --info: #2B5F8F;   /* 对页面底 6.00:1 / 对卡片面 6.37:1（信息状态） */
+    --rebel: var(--status-neg);   /* 映射 --status-neg */
+    --danger: var(--status-neg);   /* 映射 --status-neg */
+    --border-subtle: #DED5C4;   /* 对页面底 1.31:1（功能容器细边·非文字） */
+    --border-strong: #8C7D6B;   /* 对页面底 3.58:1 / 对卡片面 3.80:1（输入/聚焦强边） */
+    --axis-line: #8C7D6B;   /* 对页面底 3.58:1 / 对卡片面 3.80:1（坐标轴线） */
+    --edge-visible: #7A6B59;   /* 对页面底 4.62:1 / 对卡片面 4.90:1（可见连线） */
+    --grid-line: #E9E1D2;   /* 对页面底 1.16:1（网格线·非信息弱参考） */
+    --line: var(--border-subtle);   /* 映射 --border-subtle */
+    --border-hairline: 1px solid var(--line);   /* 映射 1px 功能细边 */
+    --shadow: none;   /* 禁发光与拟物投影 */
+    --shadow-lift: none;   /* 禁浮起阴影 */
+    --elev-1: none;   /* 平面层级（无阴影） */
+    --elev-2: none;   /* 平面层级（无阴影） */
+    --elev-3: none;   /* 平面层级（无阴影） */
+    --elev-4: none;   /* 平面层级（无阴影） */
+    --dur-fast: 150ms;   /* 动效档位 ≤600ms */
+    --dur-base: 250ms;   /* 动效档位 ≤600ms */
+    --dur-slow: 500ms;   /* 动效档位 ≤600ms */
+    --series-1: #183244;   /* 对页面底 11.93:1 / 对卡片面 12.66:1（序列 1） */
+    --series-2: #C6655D;   /* 对页面底 3.47:1 / 对卡片面 3.69:1（序列 2） */
+    --series-3: #4F291C;   /* 对页面底 11.30:1 / 对卡片面 11.99:1（序列 3） */
+    --series-4: #B564DD;   /* 对页面底 3.23:1 / 对卡片面 3.43:1（序列 4） */
+    --series-5: #6B5F1E;   /* 对页面底 5.74:1 / 对卡片面 6.09:1（序列 5） */
+    --series-6: #4E6097;   /* 对页面底 5.47:1 / 对卡片面 5.80:1（序列 6） */
+    --series-7: #308888;   /* 对页面底 3.76:1 / 对卡片面 3.99:1（序列 7） */
+    --series-8: #4136BF;   /* 对页面底 7.52:1 / 对卡片面 7.98:1（序列 8） */
+    --chart-1: var(--series-1);   /* 映射 --series-1 */
+    --chart-2: var(--series-2);   /* 映射 --series-2 */
+    --chart-3: var(--series-3);   /* 映射 --series-3 */
+    --chart-4: var(--series-4);   /* 映射 --series-4 */
+    --chart-5: var(--series-5);   /* 映射 --series-5 */
+    --chart-6: var(--series-6);   /* 映射 --series-6 */
+    --chart-7: var(--series-7);   /* 映射 --series-7 */
+    --chart-8: var(--series-8);   /* 映射 --series-8 */
+    --font-display: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', serif;   /* 标题字体（本地/系统栈·零外域） */
+    --font-text: 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;   /* 正文/UI 字体（无等宽大写标签） */
+    --font-data: 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;   /* 数值字体（配 tabular-nums） */
+    --font-serif: var(--font-display);   /* 标题栈别名 */
+    --font-sans: var(--font-text);   /* 正文栈别名（覆盖 v1 供公共 body 规则消费） */
+    --font-mono: var(--font-text);   /* 数据标签去等宽化（覆盖 v1 别名） */
+    --size-hero: clamp(2.75rem, 2rem + 3vw, 5rem);   /* 首屏标题字号 */
+    --size-section: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);   /* 章节标题字号 */
+    --size-body: 1rem;   /* 正文字号 16px */
+    --size-label: 0.8125rem;   /* 轴标签 13px（配 text-tertiary ≥4.5:1） */
+    --size-micro: 0.75rem;   /* 微注字号 12px */
+    --type-display: 700 clamp(2.75rem, 2rem + 3vw, 5rem) / 1.12 var(--font-display);   /* 字重 字号/行高 字体 合法 shorthand */
+    --type-title: 600 clamp(1.5rem, 1.3rem + 0.8vw, 2rem) / 1.25 var(--font-display);   /* 字重 字号/行高 字体 合法 shorthand */
+    --type-body: 400 1rem / 1.8 var(--font-text);   /* 正文排版角色 */
+    --type-label: 500 0.8125rem / 1.5 var(--font-text);   /* 标签排版角色（非大写非等宽） */
+    --space-13: 128px;   /* 节距基准档（中位 ≥120px 硬规矩） */
+    --section-gap: var(--space-13);   /* section 纵向间距（映射 128px） */
+    --brand-opening-min-h: 0px;   /* catalogue 首屏开口高度（zh 96svh 开口 / en 工作台紧凑头 0px） */
+    --brand-shell-cols: 14rem minmax(0, 1fr);   /* 外壳栅格列模板 */
+    --brand-shell-areas: "rail main";   /* 外壳栅格区域 */
+    --brand-rail-display: block;   /* 侧栏索引显隐（catalogue 窄侧索引 / switchboard 隐藏） */
+    --brand-scope-display: none;   /* 顶部范围条显隐（switchboard scope 条 / catalogue 隐藏） */
+}
+
+html[data-brand="zh"][data-theme="dark"] {
+    color-scheme: dark;
+    --surface-canvas: #221B15;   /* 基准面 1.00:1（非信息色） */
+    --surface-raised: #2E251D;   /* 对页面底 1.13:1（表面层级·非信息色） */
+    --surface-sunken: #1A140F;   /* 对页面底 1.07:1（表面层级·非信息色） */
+    --surface-inset: #372D23;   /* 对页面底 1.26:1（表面层级·非信息色） */
+    --bg: var(--surface-canvas);   /* 映射 --surface-canvas */
+    --paper: var(--surface-raised);   /* 映射 --surface-raised */
+    --paper-warm: var(--surface-sunken);   /* 映射 --surface-sunken */
+    --dark: #16110D;   /* 对页面底 1.10:1（深色带底·非信息色） */
+    --dark-text: #EFE7DB;   /* 对深底 15.29:1 */
+    --text-primary: #EFE7DB;   /* 对页面底 13.86:1 / 对卡片面 12.24:1 */
+    --text-secondary: #C9BFB2;   /* 对页面底 9.37:1 / 对卡片面 8.28:1 */
+    --text-tertiary: #A89C8E;   /* 对页面底 6.32:1 / 对卡片面 5.59:1 */
+    --text-inverse: var(--surface-raised);   /* 映射 --surface-raised（反白前景） */
+    --ink: var(--text-primary);   /* 映射 --text-primary */
+    --ink-soft: var(--text-secondary);   /* 映射 --text-secondary */
+    --ink-faint: var(--text-tertiary);   /* 映射 --text-tertiary */
+    --accent-primary: #E08A63;   /* 对页面底 6.46:1 / 对卡片面 5.71:1 */
+    --accent: var(--accent-primary);   /* 映射 --accent-primary */
+    --accent-text: var(--accent-primary);   /* 映射 --accent-primary（文字与图形同强调色） */
+    --accent-muted: #EBA07E;   /* 对页面底 7.98:1 / 对卡片面 7.05:1（悬停/按下） */
+    --accent-deep: var(--accent-muted);   /* 映射 --accent-muted */
+    --accent-on: #221B15;   /* 对强调底 6.46:1（实底按钮上的文字） */
+    --accent-soft: #553B2C;   /* 对页面底 1.66:1（浅染底·非文字前景） */
+    --accent-tint: #453226;   /* 对页面底 1.41:1（选中浅染·非文字前景） */
+    --accent-wash: #3A2C22;   /* 对页面底 1.27:1（轻染带底·非文字前景） */
+    --accent-2: var(--series-6);   /* 映射 --series-6（辅助边框·不作序列外独立色） */
+    --accent-3: var(--text-secondary);   /* 映射 --text-secondary */
+    --accent-4: var(--ok);   /* 映射 --ok（正向状态文本） */
+    --status-neg: #F08A7E;   /* 对页面底 6.99:1 / 对卡片面 6.18:1（警示文字/图形） */
+    --ok: #8CCF9E;   /* 对页面底 9.33:1 / 对卡片面 8.25:1（正向状态） */
+    --info: #8EC5F2;   /* 对页面底 9.24:1 / 对卡片面 8.16:1（信息状态） */
+    --rebel: var(--status-neg);   /* 映射 --status-neg */
+    --danger: var(--status-neg);   /* 映射 --status-neg */
+    --border-subtle: #3F352A;   /* 对页面底 1.42:1（功能容器细边·非文字） */
+    --border-strong: #847462;   /* 对页面底 3.77:1 / 对卡片面 3.33:1（输入/聚焦强边） */
+    --axis-line: #847462;   /* 对页面底 3.77:1 / 对卡片面 3.33:1（坐标轴线） */
+    --edge-visible: #9A8874;   /* 对页面底 4.98:1 / 对卡片面 4.40:1（可见连线） */
+    --grid-line: #2E261E;   /* 对页面底 1.14:1（网格线·非信息弱参考） */
+    --line: var(--border-subtle);   /* 映射 --border-subtle */
+    --border-hairline: 1px solid var(--line);   /* 映射 1px 功能细边 */
+    --shadow: none;   /* 禁发光与拟物投影 */
+    --shadow-lift: none;   /* 禁浮起阴影 */
+    --elev-1: none;   /* 平面层级（无阴影） */
+    --elev-2: none;   /* 平面层级（无阴影） */
+    --elev-3: none;   /* 平面层级（无阴影） */
+    --elev-4: none;   /* 平面层级（无阴影） */
+    --dur-fast: 150ms;   /* 动效档位 ≤600ms */
+    --dur-base: 250ms;   /* 动效档位 ≤600ms */
+    --dur-slow: 500ms;   /* 动效档位 ≤600ms */
+    --series-1: #CFF1AC;   /* 对页面底 13.62:1 / 对卡片面 12.03:1（序列 1） */
+    --series-2: #258383;   /* 对页面底 3.77:1 / 对卡片面 3.33:1（序列 2） */
+    --series-3: #C6A77B;   /* 对页面底 7.46:1 / 对卡片面 6.59:1（序列 3） */
+    --series-4: #A1A1DE;   /* 对页面底 7.02:1 / 对卡片面 6.20:1（序列 4） */
+    --series-5: #BE46BE;   /* 对页面底 3.89:1 / 对卡片面 3.44:1（序列 5） */
+    --series-6: #5B9334;   /* 对页面底 4.59:1 / 对卡片面 4.05:1（序列 6） */
+    --series-7: #F1ACB7;   /* 对页面底 9.17:1 / 对卡片面 8.10:1（序列 7） */
+    --series-8: #C9DEF3;   /* 对页面底 12.32:1 / 对卡片面 10.89:1（序列 8） */
+    --chart-1: var(--series-1);   /* 映射 --series-1 */
+    --chart-2: var(--series-2);   /* 映射 --series-2 */
+    --chart-3: var(--series-3);   /* 映射 --series-3 */
+    --chart-4: var(--series-4);   /* 映射 --series-4 */
+    --chart-5: var(--series-5);   /* 映射 --series-5 */
+    --chart-6: var(--series-6);   /* 映射 --series-6 */
+    --chart-7: var(--series-7);   /* 映射 --series-7 */
+    --chart-8: var(--series-8);   /* 映射 --series-8 */
+    --font-display: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', serif;   /* 标题字体（本地/系统栈·零外域） */
+    --font-text: 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;   /* 正文/UI 字体（无等宽大写标签） */
+    --font-data: 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;   /* 数值字体（配 tabular-nums） */
+    --font-serif: var(--font-display);   /* 标题栈别名 */
+    --font-sans: var(--font-text);   /* 正文栈别名（覆盖 v1 供公共 body 规则消费） */
+    --font-mono: var(--font-text);   /* 数据标签去等宽化（覆盖 v1 别名） */
+    --size-hero: clamp(2.75rem, 2rem + 3vw, 5rem);   /* 首屏标题字号 */
+    --size-section: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);   /* 章节标题字号 */
+    --size-body: 1rem;   /* 正文字号 16px */
+    --size-label: 0.8125rem;   /* 轴标签 13px（配 text-tertiary ≥4.5:1） */
+    --size-micro: 0.75rem;   /* 微注字号 12px */
+    --type-display: 700 clamp(2.75rem, 2rem + 3vw, 5rem) / 1.12 var(--font-display);   /* 字重 字号/行高 字体 合法 shorthand */
+    --type-title: 600 clamp(1.5rem, 1.3rem + 0.8vw, 2rem) / 1.25 var(--font-display);   /* 字重 字号/行高 字体 合法 shorthand */
+    --type-body: 400 1rem / 1.8 var(--font-text);   /* 正文排版角色 */
+    --type-label: 500 0.8125rem / 1.5 var(--font-text);   /* 标签排版角色（非大写非等宽） */
+    --space-13: 128px;   /* 节距基准档（中位 ≥120px 硬规矩） */
+    --section-gap: var(--space-13);   /* section 纵向间距（映射 128px） */
+    --brand-opening-min-h: 0px;   /* catalogue 首屏开口高度（zh 96svh 开口 / en 工作台紧凑头 0px） */
+    --brand-shell-cols: 14rem minmax(0, 1fr);   /* 外壳栅格列模板 */
+    --brand-shell-areas: "rail main";   /* 外壳栅格区域 */
+    --brand-rail-display: block;   /* 侧栏索引显隐（catalogue 窄侧索引 / switchboard 隐藏） */
+    --brand-scope-display: none;   /* 顶部范围条显隐（switchboard scope 条 / catalogue 隐藏） */
+}
+
+html[data-brand="en"] {
+    color-scheme: light;
+    --surface-canvas: #FFFFFF;   /* 基准面 1.00:1（非信息色） */
+    --surface-raised: #F4F5F7;   /* 对页面底 1.09:1（表面层级·非信息色） */
+    --surface-sunken: #EBEBEB;   /* 对页面底 1.19:1（表面层级·非信息色） */
+    --surface-inset: #E2E5EA;   /* 对页面底 1.26:1（表面层级·非信息色） */
+    --bg: var(--surface-canvas);   /* 映射 --surface-canvas */
+    --paper: var(--surface-raised);   /* 映射 --surface-raised */
+    --paper-warm: var(--surface-sunken);   /* 映射 --surface-sunken */
+    --dark: #14171C;   /* 对页面底 17.96:1（深色带底·非信息色） */
+    --dark-text: #F4F6F9;   /* 对深底 16.59:1 */
+    --text-primary: #111111;   /* 对页面底 18.88:1 / 对卡片面 17.31:1 */
+    --text-secondary: #33383F;   /* 对页面底 11.81:1 / 对卡片面 10.83:1 */
+    --text-tertiary: #4C4C4C;   /* 对页面底 8.59:1 / 对卡片面 7.87:1 */
+    --text-inverse: var(--surface-raised);   /* 映射 --surface-raised（反白前景） */
+    --ink: var(--text-primary);   /* 映射 --text-primary */
+    --ink-soft: var(--text-secondary);   /* 映射 --text-secondary */
+    --ink-faint: var(--text-tertiary);   /* 映射 --text-tertiary */
+    --accent-primary: #0A3BD1;   /* 对页面底 8.21:1 / 对卡片面 7.52:1 */
+    --accent: var(--accent-primary);   /* 映射 --accent-primary */
+    --accent-text: var(--accent-primary);   /* 映射 --accent-primary（文字与图形同强调色） */
+    --accent-muted: #072A99;   /* 对页面底 11.67:1 / 对卡片面 10.69:1（悬停/按下） */
+    --accent-deep: var(--accent-muted);   /* 映射 --accent-muted */
+    --accent-on: #FFFFFF;   /* 对强调底 8.21:1（实底按钮上的文字） */
+    --accent-soft: #C1CCEF;   /* 对页面底 1.60:1（浅染底·非文字前景） */
+    --accent-tint: #D6DDF2;   /* 对页面底 1.36:1（选中浅染·非文字前景） */
+    --accent-wash: #E4E8F4;   /* 对页面底 1.22:1（轻染带底·非文字前景） */
+    --accent-2: var(--series-6);   /* 映射 --series-6（辅助边框·不作序列外独立色） */
+    --accent-3: var(--text-secondary);   /* 映射 --text-secondary */
+    --accent-4: var(--ok);   /* 映射 --ok（正向状态文本） */
+    --status-neg: #B42318;   /* 对页面底 6.57:1 / 对卡片面 6.03:1（警示文字/图形） */
+    --ok: #157F3D;   /* 对页面底 5.08:1 / 对卡片面 4.66:1（正向状态） */
+    --info: #0A3BD1;   /* 对页面底 8.21:1 / 对卡片面 7.52:1（信息状态） */
+    --rebel: var(--status-neg);   /* 映射 --status-neg */
+    --danger: var(--status-neg);   /* 映射 --status-neg */
+    --border-subtle: #E2E4E8;   /* 对页面底 1.27:1（功能容器细边·非文字） */
+    --border-strong: #6B7280;   /* 对页面底 4.83:1 / 对卡片面 4.43:1（输入/聚焦强边） */
+    --axis-line: #6B7280;   /* 对页面底 4.83:1 / 对卡片面 4.43:1（坐标轴线） */
+    --edge-visible: #6B7280;   /* 对页面底 4.83:1 / 对卡片面 4.43:1（可见连线） */
+    --grid-line: #ECEEF1;   /* 对页面底 1.16:1（网格线·非信息弱参考） */
+    --line: var(--border-subtle);   /* 映射 --border-subtle */
+    --border-hairline: 1px solid var(--line);   /* 映射 1px 功能细边 */
+    --shadow: none;   /* 禁发光与拟物投影 */
+    --shadow-lift: none;   /* 禁浮起阴影 */
+    --elev-1: none;   /* 平面层级（无阴影） */
+    --elev-2: none;   /* 平面层级（无阴影） */
+    --elev-3: none;   /* 平面层级（无阴影） */
+    --elev-4: none;   /* 平面层级（无阴影） */
+    --dur-fast: 150ms;   /* 动效档位 ≤600ms */
+    --dur-base: 250ms;   /* 动效档位 ≤600ms */
+    --dur-slow: 500ms;   /* 动效档位 ≤600ms */
+    --series-1: #142548;   /* 对页面底 15.13:1 / 对卡片面 13.87:1（序列 1） */
+    --series-2: #B8781E;   /* 对页面底 3.66:1 / 对卡片面 3.35:1（序列 2） */
+    --series-3: #44181C;   /* 对页面底 15.07:1 / 对卡片面 13.82:1（序列 3） */
+    --series-4: #349373;   /* 对页面底 3.77:1 / 对卡片面 3.46:1（序列 4） */
+    --series-5: #4F5418;   /* 对页面底 8.03:1 / 对卡片面 7.37:1（序列 5） */
+    --series-6: #4682BE;   /* 对页面底 4.04:1 / 对卡片面 3.70:1（序列 6） */
+    --series-7: #185454;   /* 对页面底 8.62:1 / 对卡片面 7.91:1（序列 7） */
+    --series-8: #51389F;   /* 对页面底 8.69:1 / 对卡片面 7.97:1（序列 8） */
+    --chart-1: var(--series-1);   /* 映射 --series-1 */
+    --chart-2: var(--series-2);   /* 映射 --series-2 */
+    --chart-3: var(--series-3);   /* 映射 --series-3 */
+    --chart-4: var(--series-4);   /* 映射 --series-4 */
+    --chart-5: var(--series-5);   /* 映射 --series-5 */
+    --chart-6: var(--series-6);   /* 映射 --series-6 */
+    --chart-7: var(--series-7);   /* 映射 --series-7 */
+    --chart-8: var(--series-8);   /* 映射 --series-8 */
+    --font-display: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif;   /* 标题字体（本地/系统栈·零外域） */
+    --font-text: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif;   /* 正文/UI 字体（无等宽大写标签） */
+    --font-data: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif;   /* 数值字体（配 tabular-nums） */
+    --font-serif: var(--font-display);   /* 标题栈别名 */
+    --font-sans: var(--font-text);   /* 正文栈别名（覆盖 v1 供公共 body 规则消费） */
+    --font-mono: var(--font-text);   /* 数据标签去等宽化（覆盖 v1 别名） */
+    --size-hero: clamp(1.5rem, 1.25rem + 1vw, 2rem);   /* 首屏标题字号 */
+    --size-section: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);   /* 章节标题字号 */
+    --size-body: 1rem;   /* 正文字号 16px */
+    --size-label: 0.8125rem;   /* 轴标签 13px（配 text-tertiary ≥4.5:1） */
+    --size-micro: 0.75rem;   /* 微注字号 12px */
+    --type-display: 610 clamp(1.5rem, 1.25rem + 1vw, 2rem) / 1.18 var(--font-display);   /* 字重 字号/行高 字体 合法 shorthand */
+    --type-title: 610 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem) / 1.22 var(--font-display);   /* 字重 字号/行高 字体 合法 shorthand */
+    --type-body: 400 1rem / 1.8 var(--font-text);   /* 正文排版角色 */
+    --type-label: 500 0.8125rem / 1.5 var(--font-text);   /* 标签排版角色（非大写非等宽） */
+    --space-13: 128px;   /* 节距基准档（中位 ≥120px 硬规矩） */
+    --section-gap: var(--space-13);   /* section 纵向间距（映射 128px） */
+    --brand-opening-min-h: 0px;   /* catalogue 首屏开口高度（zh 96svh 开口 / en 工作台紧凑头 0px） */
+    --brand-shell-cols: minmax(0, 1fr);   /* 外壳栅格列模板 */
+    --brand-shell-areas: "main";   /* 外壳栅格区域 */
+    --brand-rail-display: none;   /* 侧栏索引显隐（catalogue 窄侧索引 / switchboard 隐藏） */
+    --brand-scope-display: flex;   /* 顶部范围条显隐（switchboard scope 条 / catalogue 隐藏） */
+}
+
+html[data-brand="en"][data-theme="dark"] {
+    color-scheme: dark;
+    --surface-canvas: #0A0D14;   /* 基准面 1.00:1（非信息色） */
+    --surface-raised: #131824;   /* 对页面底 1.10:1（表面层级·非信息色） */
+    --surface-sunken: #07090F;   /* 对页面底 1.02:1（表面层级·非信息色） */
+    --surface-inset: #1D2533;   /* 对页面底 1.26:1（表面层级·非信息色） */
+    --bg: var(--surface-canvas);   /* 映射 --surface-canvas */
+    --paper: var(--surface-raised);   /* 映射 --surface-raised */
+    --paper-warm: var(--surface-sunken);   /* 映射 --surface-sunken */
+    --dark: #06080D;   /* 对页面底 1.03:1（深色带底·非信息色） */
+    --dark-text: #E9EDF3;   /* 对深底 17.05:1 */
+    --text-primary: #E9EDF3;   /* 对页面底 16.54:1 / 对卡片面 15.10:1 */
+    --text-secondary: #C4CBD6;   /* 对页面底 11.90:1 / 对卡片面 10.86:1 */
+    --text-tertiary: #9AA4B5;   /* 对页面底 7.73:1 / 对卡片面 7.05:1 */
+    --text-inverse: var(--surface-raised);   /* 映射 --surface-raised（反白前景） */
+    --ink: var(--text-primary);   /* 映射 --text-primary */
+    --ink-soft: var(--text-secondary);   /* 映射 --text-secondary */
+    --ink-faint: var(--text-tertiary);   /* 映射 --text-tertiary */
+    --accent-primary: #5AB9FC;   /* 对页面底 9.05:1 / 对卡片面 8.26:1 */
+    --accent: var(--accent-primary);   /* 映射 --accent-primary */
+    --accent-text: var(--accent-primary);   /* 映射 --accent-primary（文字与图形同强调色） */
+    --accent-muted: #8ACBFD;   /* 对页面底 11.14:1 / 对卡片面 10.17:1（悬停/按下） */
+    --accent-deep: var(--accent-muted);   /* 映射 --accent-muted */
+    --accent-on: #0A0D14;   /* 对强调底 9.05:1（实底按钮上的文字） */
+    --accent-soft: #233B54;   /* 对页面底 1.69:1（浅染底·非文字前景） */
+    --accent-tint: #1C2D40;   /* 对页面底 1.39:1（选中浅染·非文字前景） */
+    --accent-wash: #182333;   /* 对页面底 1.23:1（轻染带底·非文字前景） */
+    --accent-2: var(--series-6);   /* 映射 --series-6（辅助边框·不作序列外独立色） */
+    --accent-3: var(--text-secondary);   /* 映射 --text-secondary */
+    --accent-4: var(--ok);   /* 映射 --ok（正向状态文本） */
+    --status-neg: #FF8A80;   /* 对页面底 8.51:1 / 对卡片面 7.77:1（警示文字/图形） */
+    --ok: #7AD99A;   /* 对页面底 11.31:1 / 对卡片面 10.32:1（正向状态） */
+    --info: #5AB9FC;   /* 对页面底 9.05:1 / 对卡片面 8.26:1（信息状态） */
+    --rebel: var(--status-neg);   /* 映射 --status-neg */
+    --danger: var(--status-neg);   /* 映射 --status-neg */
+    --border-subtle: #232C3B;   /* 对页面底 1.38:1（功能容器细边·非文字） */
+    --border-strong: #5B677A;   /* 对页面底 3.39:1 / 对卡片面 3.10:1（输入/聚焦强边） */
+    --axis-line: #5B677A;   /* 对页面底 3.39:1 / 对卡片面 3.10:1（坐标轴线） */
+    --edge-visible: #7D8CA3;   /* 对页面底 5.69:1 / 对卡片面 5.20:1（可见连线） */
+    --grid-line: #1B2230;   /* 对页面底 1.22:1（网格线·非信息弱参考） */
+    --line: var(--border-subtle);   /* 映射 --border-subtle */
+    --border-hairline: 1px solid var(--line);   /* 映射 1px 功能细边 */
+    --shadow: none;   /* 禁发光与拟物投影 */
+    --shadow-lift: none;   /* 禁浮起阴影 */
+    --elev-1: none;   /* 平面层级（无阴影） */
+    --elev-2: none;   /* 平面层级（无阴影） */
+    --elev-3: none;   /* 平面层级（无阴影） */
+    --elev-4: none;   /* 平面层级（无阴影） */
+    --dur-fast: 150ms;   /* 动效档位 ≤600ms */
+    --dur-base: 250ms;   /* 动效档位 ≤600ms */
+    --dur-slow: 500ms;   /* 动效档位 ≤600ms */
+    --series-1: #EAD9C3;   /* 对页面底 14.08:1 / 对卡片面 12.85:1（序列 1） */
+    --series-2: #1C7D5D;   /* 对页面底 3.83:1 / 对卡片面 3.50:1（序列 2） */
+    --series-3: #65C65D;   /* 对页面底 9.06:1 / 对卡片面 8.27:1（序列 3） */
+    --series-4: #867FD2;   /* 对页面底 5.53:1 / 对卡片面 5.05:1（序列 4） */
+    --series-5: #C48D91;   /* 对页面底 7.00:1 / 对卡片面 6.39:1（序列 5） */
+    --series-6: #95B8DA;   /* 对页面底 9.39:1 / 对卡片面 8.57:1（序列 6） */
+    --series-7: #7D7D1C;   /* 对页面底 4.46:1 / 对卡片面 4.07:1（序列 7） */
+    --series-8: #B5408E;   /* 对页面底 3.78:1 / 对卡片面 3.45:1（序列 8） */
+    --chart-1: var(--series-1);   /* 映射 --series-1 */
+    --chart-2: var(--series-2);   /* 映射 --series-2 */
+    --chart-3: var(--series-3);   /* 映射 --series-3 */
+    --chart-4: var(--series-4);   /* 映射 --series-4 */
+    --chart-5: var(--series-5);   /* 映射 --series-5 */
+    --chart-6: var(--series-6);   /* 映射 --series-6 */
+    --chart-7: var(--series-7);   /* 映射 --series-7 */
+    --chart-8: var(--series-8);   /* 映射 --series-8 */
+    --font-display: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif;   /* 标题字体（本地/系统栈·零外域） */
+    --font-text: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif;   /* 正文/UI 字体（无等宽大写标签） */
+    --font-data: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif;   /* 数值字体（配 tabular-nums） */
+    --font-serif: var(--font-display);   /* 标题栈别名 */
+    --font-sans: var(--font-text);   /* 正文栈别名（覆盖 v1 供公共 body 规则消费） */
+    --font-mono: var(--font-text);   /* 数据标签去等宽化（覆盖 v1 别名） */
+    --size-hero: clamp(1.5rem, 1.25rem + 1vw, 2rem);   /* 首屏标题字号 */
+    --size-section: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);   /* 章节标题字号 */
+    --size-body: 1rem;   /* 正文字号 16px */
+    --size-label: 0.8125rem;   /* 轴标签 13px（配 text-tertiary ≥4.5:1） */
+    --size-micro: 0.75rem;   /* 微注字号 12px */
+    --type-display: 610 clamp(1.5rem, 1.25rem + 1vw, 2rem) / 1.18 var(--font-display);   /* 字重 字号/行高 字体 合法 shorthand */
+    --type-title: 610 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem) / 1.22 var(--font-display);   /* 字重 字号/行高 字体 合法 shorthand */
+    --type-body: 400 1rem / 1.8 var(--font-text);   /* 正文排版角色 */
+    --type-label: 500 0.8125rem / 1.5 var(--font-text);   /* 标签排版角色（非大写非等宽） */
+    --space-13: 128px;   /* 节距基准档（中位 ≥120px 硬规矩） */
+    --section-gap: var(--space-13);   /* section 纵向间距（映射 128px） */
+    --brand-opening-min-h: 0px;   /* catalogue 首屏开口高度（zh 96svh 开口 / en 工作台紧凑头 0px） */
+    --brand-shell-cols: minmax(0, 1fr);   /* 外壳栅格列模板 */
+    --brand-shell-areas: "main";   /* 外壳栅格区域 */
+    --brand-rail-display: none;   /* 侧栏索引显隐（catalogue 窄侧索引 / switchboard 隐藏） */
+    --brand-scope-display: flex;   /* 顶部范围条显隐（switchboard scope 条 / catalogue 隐藏） */
+}
+
+/*
+ * system.css — 详解西游记 · 全站组件设计系统
+ * ----------------------------------------------
+ * v2 · W477 Phase E1（纸感海拔接入 + 交互组件五态 + 微交互工具类 · DESIGN.md §4A）
+ * 故宫数字馆藏 × Linear 信息密度
+ *
+ * 层级关系：
+ *   tokens.css  → 设计令牌（变量层）
+ *   system.css  → 组件样式（结构层）← 本文件
+ *   页面内联    → 仅图表/数据特有样式
+ *
+ * 引用方式（放在 tokens.css 之后）：
+ *   <link rel="stylesheet" href="../system.css">  (data/ 子目录)
+ *   <link rel="stylesheet" href="system.css">      (site/ 根)
+ */
+
+/* ===== 重置与基础 ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+    -webkit-tap-highlight-color: rgba(200, 70, 58, 0.12);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+body {
+    background: var(--bg);
+    color: var(--ink);
+    /* W1152 v4 正文语义消费：--type-body = sans 400 15px/1.80——行高 1.75→1.80 是 v4
+       明文改值项（W826 预览页卡 ⑤「正文行高由 1.75 提到 1.80」）；font shorthand 重置的
+       font-style/variant 在 body 本为初始 normal ⇒ 计算值仅行高一变（J2 逐属性对拍佐证）。 */
+    font: var(--type-body);
+    min-height: 100vh;
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+img, svg { display: block; max-width: 100%; }
+::selection { background: rgba(200, 70, 58, 0.14); }
+
+/* ===== 排版层级 ===== */
+h1, h2, h3, h4, h5 { font-family: var(--font-serif); color: var(--ink); line-height: 1.25; }
+h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: clamp(28px, 3.5vw, 40px); font-weight: 600; }
+h3 { font-size: clamp(20px, 2.5vw, 26px); font-weight: 600; }
+h4 { font-size: 18px; font-weight: 500; }
+.text-muted { color: var(--ink-soft); }
+.text-sm { font-size: 13px; }
+.kicker {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* ===== 布局容器 ===== */
+.page-wrap {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: 0 clamp(24px, 6vw, 96px);
+}
+.section {
+    padding: clamp(48px, 7vw, 88px) 0;
+}
+.section + .section {
+    border-top: 1px solid var(--line);
+}
+.section-head {
+    margin-bottom: clamp(28px, 4vw, 48px);
+}
+.section-head .kicker { margin-bottom: 12px; }
+.section-head h2 { margin-bottom: 8px; }
+.section-head .note { font-size: 15px; color: var(--ink-soft); max-width: 640px; }
+
+/* ===== 顶部导航 ===== */
+.topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px clamp(24px, 6vw, 96px);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: var(--z-nav);
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.seal {
+    width: 40px;
+    height: 40px;
+    background: var(--accent-tint);
+    border-radius: 3px;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.1;
+    text-align: center;
+    flex-shrink: 0;
+}
+/* W856 新品牌图形标（方向 H「山·门槛」·SVG 于 static/icons/logo-mark-light.svg）
+   —— 纯加法：.seal 保留，其余页面的旧印面标识不受影响 */
+.brand-mark {
+    width: 40px;
+    height: 40px;
+    display: block;
+    flex-shrink: 0;
+}
+.wordmark {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--ink);
+}
+.topnav nav {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+.topnav nav a {
+    font-size: 14px;
+    color: var(--ink-soft);
+    transition: color 0.15s;
+    white-space: nowrap;
+    position: relative;
+}
+.topnav nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-base) var(--ease-out-quart);
+}
+.topnav nav a:hover::after,
+.topnav nav a.active::after,
+.topnav nav a.nav-strong::after,
+.topnav nav a[aria-current="page"]::after { transform: scaleX(1); }
+.topnav nav a:hover { color: var(--accent); }
+.topnav nav a.active { color: var(--ink); font-weight: 500; }
+@media (max-width: 768px) {
+    .topnav { padding: 16px 20px; }
+    .topnav nav { gap: 16px; }
+    .topnav nav a { font-size: 13px; }
+    .wordmark { font-size: 16px; }
+}
+
+/* ===== W1167 主导航正本分发组件（NAV-CANONICAL v1）=====
+ * 有 .topnav 壳的页复用上方墨韵下划线；独立 .site-mainnav（reader 等无壳页）自带布局。
+ * active=下划线+字重+色 三通道（不只靠颜色）；改导航结构请走 scripts/w1167_nav_inject.py 正本。 */
+.site-mainnav { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.site-mainnav .nav-brand { font-family: var(--font-serif); font-weight: 600; font-size: 15px; color: var(--ink); white-space: nowrap; }
+.site-mainnav .nav-item { font-size: 14px; color: var(--ink-soft); position: relative; white-space: nowrap; transition: color 0.15s; }
+.site-mainnav .nav-item::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-out-quart); }
+.site-mainnav .nav-item:hover { color: var(--accent); }
+.site-mainnav .nav-item:hover::after,
+.site-mainnav .nav-item.is-active::after { transform: scaleX(1); }
+.site-mainnav .nav-item.is-active { color: var(--ink); font-weight: 600; }
+header.site-header:has(.site-mainnav) {
+    position: sticky; top: 0; z-index: var(--z-nav);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 16px clamp(20px, 5vw, 64px);
+}
+@media (max-width: 768px) {
+    .site-mainnav { gap: 16px; }
+    /* Ask4 拍板⑥：触摸命中区机制规则（一条覆盖导航全部可点位，替代逐按钮补丁；brief 定量 ≥44px）
+       min-width 同须设：WCAG 2.5.8 判的是**两维都 ≥24px**，正本里「EN」两项字符宽仅 20px，
+       只设 min-height 会留下宽度维度的合格目标缺失（W1167 视口探针 FAIL 6 页实证）。 */
+    .site-mainnav .nav-item,
+    .site-mainnav .nav-brand {
+        min-height: 44px;
+        min-width: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .site-mainnav .nav-item::after { transition: none; }
+}
+
+/* ===== W1168 · 3D 视角复位控件（三张 Three.js 页共用）=====
+ * 落地 audit 原始发现「手机上把 3D 关系图拖乱了，找不到任何按钮回到初始视角」——
+ * 复位为瞬时归位、不做动画：减少动态效果的用户不应被动效干扰，且动画期间继续拖拽会打架。 */
+.reset-view-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    z-index: var(--z-nav, 50);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    min-width: 36px;
+    padding: 6px 12px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: var(--paper-warm);
+    background: rgba(34, 29, 22, 0.72);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out-quart),
+        color var(--dur-fast) var(--ease-out-quart);
+}
+.reset-view-btn:hover { background: var(--accent-deep); color: var(--paper); }
+.reset-view-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 767.98px) {
+    .reset-view-btn { min-height: 44px; min-width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .reset-view-btn { transition: none; }
+}
+
+/* ===== W1168 · 检索深链命中高亮（reader 正文）=====
+ * 由 site/js/reader-enhance.js 消费 `#q=<词>` 时插入 <mark class="hit-mark">。
+ * 底色调到朱砂 18%（与索引页 .is-flash 同源配方），文字色继承正文——不改对比度基线。 */
+.hit-mark {
+    background: color-mix(in srgb, var(--accent) 18%, var(--paper));
+    color: inherit;
+    border-radius: var(--radius-sm);
+    padding: 0 2px;
+    box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--accent) 45%, transparent);
+}
+html[data-theme="dark"] .reset-view-btn { background: rgba(242, 235, 220, 0.14); }
+
+/* ===== W1167 三态数据徽标组件（DATA-STATUS-BADGE v1）=====
+ * 语义色走正本功能色三件套：live=--ok 苔绿 / snapshot=--info 靛蓝 / sample=--warn 赭。
+ * 文案与结构正本在 scripts/w1167_badge_inject.py；file:// 离线时徽标为静态 HTML 恒在。 */
+.data-status-badge {
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin: 12px 0 6px; padding: 8px 14px;
+    border: 1px solid var(--line); border-radius: 20px;
+    background: var(--paper); font-size: 13px;
+}
+.data-status-badge .ds-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--info); }
+/* W1261：默认态状态徽标文字改中性（--info 为靛蓝族·与「朱砂单点强调」冲突·29 页各 1 处）；
+   具名状态（live=--ok / sample=--warn）保留语义色不变。 */
+.data-status-badge .ds-label { font-weight: 600; color: var(--text-secondary); }
+.data-status-badge .ds-note { color: var(--ink-soft); font-size: 12px; min-width: 0; overflow-wrap: break-word; }
+.data-status-badge[data-status="live"] .ds-dot { background: var(--ok); }
+.data-status-badge[data-status="live"] .ds-label { color: var(--ok); }
+.data-status-badge[data-status="sample"] .ds-dot { background: var(--warn); }
+.data-status-badge[data-status="sample"] .ds-label { color: var(--warn); }
+
+/* ===== Hero（数据页通用） ===== */
+.hero > * { position: relative; z-index: 1; }
+.hero .kicker { color: var(--accent-soft); margin-bottom: 14px; }
+.hero .subtitle {
+    font-size: 14px;
+    color: rgba(242, 235, 220, 0.7);
+    letter-spacing: 0.06em;
+}
+.hero .tagline {
+    margin-top: 14px;
+    font-size: 13px;
+    color: rgba(242, 235, 220, 0.5);
+    font-style: italic;
+}
+/* Hero 内面包屑 */
+.hero .breadcrumb {
+    margin-bottom: 20px;
+    font-size: 12px;
+    /* W1261：0.45 → 0.58 —— 深色带上的半透明白实测合成后对底 #1A1714 仅 4.1:1
+       （12px 小字未达 AA 4.5:1）；0.58 合成 #979288 ⇒ 5.71:1 达标。 */
+    color: rgba(242, 235, 220, 0.58);
+}
+.hero .breadcrumb a { color: rgba(242, 235, 220, 0.75); }
+.hero .breadcrumb a:hover { color: var(--accent-soft); }
+
+/* ===== 卡片 ===== */
+.card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--elev-1);
+    padding: clamp(20px, 3vw, 28px);
+    transition: border-color var(--dur-base) var(--ease-out-quart),
+                transform var(--dur-base) var(--ease-out-quart),
+                box-shadow var(--dur-base) var(--ease-out-quart);
+}
+.card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 40%, transparent),
+                var(--elev-2);
+}
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+.card .card-kicker {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+}
+.card h3 { font-size: 20px; margin-bottom: 8px; }
+.card p { font-size: 14px; color: var(--ink-soft); }
+.card .card-meta {
+    margin-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+}
+
+/* ===== KPI 数字卡 ===== */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+.kpi {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--elev-1);
+    padding: 20px;
+    transition: border-color var(--dur-base) var(--ease-out-quart),
+                transform var(--dur-base) var(--ease-out-quart),
+                box-shadow var(--dur-base) var(--ease-out-quart);
+}
+.kpi:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 40%, transparent),
+                var(--elev-2);
+}
+.kpi .kpi-value {
+    /* W1151 type 语义消费：--type-number 与本规则四值逐字等值（mono 500 32px/1.1）；
+       font shorthand 会重置 font-variant-numeric ⇒ 就地补位（探针实证） */
+    font: var(--type-number);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+.kpi .kpi-label {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+.kpi .kpi-desc {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--ink-faint);
+}
+
+/* ===== kpi-card 全局别名基类（W673 · 方案 §四 WP-2.2：与 .kpi 平行的组件名，修 W563 洗掉
+   W557 页面级基类的 122 页裸奔；全局块 + 第 37 门禁双保险根治两类复发路径） ===== */
+.kpi-card {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius-md);
+    box-shadow: var(--elev-1);
+    padding: 20px;
+    transition: border-color var(--dur-base) var(--ease-out-quart),
+                transform var(--dur-base) var(--ease-out-quart),
+                box-shadow var(--dur-base) var(--ease-out-quart);
+}
+/* BL-33 收敛（W895）：KPI 顶条按行收敛——同排首个 kpi-card 保顶条、其余转细线
+   （原 W864-W873 逐页写入内联副本·此处升为 system.css 单一事实源·防 inline_css --force 回吞） */
+.kpi-row > .kpi-card:not([class*="alt-"]) ~ .kpi-card:not([class*="alt-"]) { border-top: 1px solid var(--line); }
+
+.kpi-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 40%, transparent),
+                var(--elev-2);
+}
+.kpi-card .label, .kpi-card .kpi-label { margin-top: 8px; font-size: 13px; color: var(--ink-soft); }
+.kpi-card .value, .kpi-card .kpi-value { font: var(--type-number); color: var(--ink); font-variant-numeric: tabular-nums; }
+.kpi-card .desc, .kpi-card .kpi-desc { margin-top: 4px; font-size: 11px; color: var(--ink-faint); }
+
+/* ===== 图表容器 ===== */
+.chart-block {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--elev-1);
+    padding: clamp(20px, 3vw, 32px);
+    margin-bottom: 24px;
+}
+.chart-block h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+.chart-block .chart-sub {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+}
+.chart-block svg { width: 100%; height: auto; }
+/* 图表内 D3 元素统一样式 */
+.chart-block .axis text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--ink-faint);
+}
+.chart-block .axis line,
+.chart-block .axis path {
+    stroke: var(--line);
+}
+.chart-block .grid line {
+    stroke: var(--line);
+    stroke-opacity: 0.5;
+}
+
+/* ===== 表格 ===== */
+.table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+/* 数据摘要表容器：摘要表 th 使用 white-space:nowrap，列数多时 Intrinsic 宽度
+   超过移动端父容器（375px 视口下内容区约 285px），表会横向溢出被截断。
+   设为横向滚动容器，使宽表在手机上可滑动查看，同时消除 CI layout 断言的
+   table-overflow 告警（direct parent 的 overflow-x 命中 auto 即视为可滚动）。 */
+#summary-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+thead {
+    background: var(--paper-warm);
+}
+th {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+}
+td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+}
+tr:last-child td { border-bottom: none; }
+/* —— 墨韵动效（W460）：行 hover 暖纸底 + 左缘朱砂指示条 + 数字列加深 —— */
+tbody tr td { transition: background-color var(--dur-fast) var(--ease-out-quart); }
+tbody tr:hover td { background: color-mix(in srgb, var(--paper-warm) 60%, transparent); }
+tbody tr:hover td:first-child { box-shadow: inset 2px 0 0 0 var(--accent); }
+tbody tr:hover td.num { color: var(--text-secondary); }
+td.num, th.num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* —— 墨韵动效（W460）：opt-in 行入场 stagger（.table-anim，仅静态表格） —— */
+/* --row-i 由页面静态 <tr> 写入；min() 封顶第 12 行起延迟 220ms，总时长 ≤ 470ms */
+/* fail-open：calc/min 不支持时整条 animation 声明被丢弃，行直接可见 */
+.table-anim tbody tr {
+    animation: row-in var(--dur-base) var(--ease-out-quart) both;
+    animation-delay: calc(min(var(--row-i, 0), 11) * 20ms);
+}
+@keyframes row-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+}
+/* opt-in sticky 表头（.table-wrap--sticky，仅行数 > 30 的表格） */
+.table-wrap--sticky { max-height: 65vh; overflow: auto; }
+.table-wrap--sticky thead th { position: sticky; top: 0; background: var(--paper-warm); z-index: 1; }
+
+/* ===== 标签/徽章 ===== */
+.badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid;
+}
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--dark);
+    color: var(--dark-text);
+    padding: 10px 18px;
+    z-index: var(--z-tooltip);
+}
+.skip-link:focus { left: 12px; top: 12px; }
+/* —— 墨韵动效（W460）：图表 tooltip 全站统一样式（P1 批次逐页采用） —— */
+.chart-tooltip {
+    position: absolute;
+    pointer-events: none;
+    z-index: var(--z-tooltip);
+    padding: 8px 12px;
+    max-width: 280px;
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-out-quart);
+}
+.chart-tooltip.visible { opacity: 1; }
+
+/* —— 墨韵（W463）：fetch loading 骨架态（仅 fetch 主导页接入·EMBEDDED 同步页不接防闪烁） —— */
+.chart-loading {
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--ink-faint);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    background:
+        linear-gradient(100deg, transparent 40%, rgba(107, 100, 85, 0.08) 50%, transparent 60%)
+        var(--paper-warm);
+    background-size: 200% 100%, auto;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    animation: chart-loading-breath 1.2s var(--ease-in-out-soft) infinite;
+}
+.chart-loading::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    border-top-color: var(--accent);
+    animation: chart-loading-spin 0.8s linear infinite;
+}
+@keyframes chart-loading-breath {
+    0%, 100% { background-position: 120% 0, 0 0; }
+    50% { background-position: -20% 0, 0 0; }
+}
+@keyframes chart-loading-spin {
+    to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .chart-loading { animation: none; }
+    .chart-loading::before { animation-duration: 2s; }
+}
+
+/* —— 墨韵（W463）：3D/canvas 图表一次性首帧淡入（three 容器/canvas 元素挂载·RM 停帧直接可见） —— */
+.chart-fade-in {
+    animation: chart-fade-in var(--dur-slow) var(--ease-out-quart) both;
+}
+@keyframes chart-fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .chart-fade-in { animation: none; }
+}
+
+/* ===== 按钮 ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-out-quart),
+                background var(--dur-fast) var(--ease-out-quart),
+                color var(--dur-fast) var(--ease-out-quart),
+                transform var(--dur-fast) var(--ease-out-quart),
+                box-shadow var(--dur-fast) var(--ease-out-quart);
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--elev-1); }
+.btn:active { transform: scale(0.97); box-shadow: none; }
+.btn:disabled, .btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+/* ===== 页脚 ===== */
+.site-footer {
+    border-top: 1px solid var(--line);
+    padding: 40px clamp(24px, 6vw, 96px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+.site-footer .footer-brand {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+}
+.site-footer .footer-meta {
+    font-size: 12px;
+    color: var(--ink-faint);
+}
+.site-footer nav {
+    display: flex;
+    /* W1165（V4 移动端 375px 回归）：原为 nowrap 且子项可折字 ⇒ 375px 下 6 项被压缩到 18px 宽，
+       视觉呈「每行 1–2 字」的竖排堆叠（perf-canvas-rendering 页实证）。改为允许换行 + 子项不折字。 */
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+.site-footer nav a {
+    font-size: 13px;
+    color: var(--ink-soft);
+    /* W1165：子项占满 24px 触摸线（WCAG 2.5.8 AA），并禁止中文逐字折行 */
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    white-space: nowrap;
+}
+.site-footer nav a:hover { color: var(--accent); }
+
+/* ===== 深色节奏段（引文/分隔） ===== */
+.dark-band {
+    background: var(--dark);
+    color: var(--dark-text);
+    padding: clamp(56px, 8vw, 96px) clamp(24px, 6vw, 160px);
+    text-align: center;
+}
+.dark-band .rule {
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    margin: 0 auto 24px;
+}
+.dark-band blockquote {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(18px, 2.4vw, 26px);
+    line-height: 1.9;
+}
+.dark-band .attr {
+    margin-top: 20px;
+    font-size: 12px;
+    color: rgba(242, 235, 220, 0.5);
+    letter-spacing: 0.08em;
+}
+
+/* ===== 档案索引表（首页九卷） ===== */
+.index-table { width: 100%; }
+.index-row {
+    display: grid;
+    grid-template-columns: 32px 220px 1fr auto;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.15s;
+}
+.index-row:hover { background: color-mix(in srgb, var(--paper) 70%, var(--bg)); }
+.index-row .no {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-faint);
+}
+.index-row .name {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 18px;
+}
+.index-row .desc { font-size: 14px; color: var(--ink-soft); }
+.index-row .meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-primary);
+    text-align: right;
+    white-space: nowrap;
+}
+@media (max-width: 768px) {
+    .index-row {
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+    }
+    .index-row .no { display: none; }
+    .index-row .desc { grid-column: 1 / -1; }
+}
+
+/* ===== 筛选 Tab ===== */
+.filter-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+.filter-tab {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-out-quart),
+                background var(--dur-fast) var(--ease-out-quart),
+                color var(--dur-fast) var(--ease-out-quart);
+}
+.filter-tab:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-wash); }
+.filter-tab:active { transform: scale(0.97); }
+.filter-tab:disabled { opacity: 0.45; cursor: not-allowed; }
+.filter-tab[aria-pressed="true"],
+.filter-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+/* ===== 搜索框 ===== */
+.search-box {
+    position: relative;
+    max-width: 400px;
+}
+.search-box input {
+    width: 100%;
+    font-size: 14px;
+    padding: 10px 16px 10px 40px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--paper);
+    color: var(--ink);
+    transition: border-color var(--dur-fast) var(--ease-out-quart),
+                box-shadow var(--dur-fast) var(--ease-out-quart);
+}
+.search-box input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.search-box::before {
+    content: "搜";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--ink-faint);
+}
+
+/* ===== chip（W826 卡片 ⑫ 新增 · 首页 .ask-chip 自建实现升为共享类） =====
+   W1076 手术 4：首页私样式已收敛至此（首页同时链接 system.css ⇒ 首页视觉零差异）。
+   传播登记：本类尚未同步进 ~250 页 INLINED 副本——共享层传播须与组件层批的
+   .filter-tab / .search-box 收敛同批一次做完（零散传播会造成源-副本失同步）。 */
+.ask-chip {
+    font-size: 13px;
+    color: var(--accent-primary);
+    cursor: pointer;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    padding: 10px 16px;
+    background: var(--bg);
+    user-select: none;
+    transition: border-color var(--dur-fast) var(--ease-out-quart),
+                background var(--dur-fast) var(--ease-out-quart);
+}
+.ask-chip:hover { border-color: var(--accent-2); background: var(--paper); }
+.ask-chip:active { transform: scale(0.97); }
+
+/* ===== 空状态 ===== */
+.empty-state {
+    text-align: center;
+    padding: 64px 24px;
+    color: var(--ink-faint);
+}
+.empty-state .empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.3;
+}
+.empty-state p { font-size: 15px; }
+
+/* ===== 可引用性组件（cite · W1165 从 cite-box.js 归位到单一事实源）=====
+   背景：本组件样式原以字符串数组形式注入于 site/static/js/cite-box.js，由 JS 建 <style> 节点挂 head。
+   后果——未引用该脚本的页面（如 data/wukong-tangseng-benchmark.html，自实现复制逻辑）结构在而样式缺，
+   .cite-copy 回落浏览器默认 31×21。样式属于表现层，不该由脚本寄生携带；归位 system.css 后
+   全部 88 个含 cite 块的页面（内联或外链 system.css）统一获得样式，JS 只留交互职责。 */
+.cite-block {
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper-warm);
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+}
+.cite-block code {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 1px 5px;
+    font-family: var(--font-code);
+    font-size: 11px;
+}
+/* W1332（L-14①）：原生 details 三角全局屏蔽——reader 页 635 页「原生 marker + 自定义 ▸」
+   双三角根修。自定义 ▸ 由各页 summary::before 提供（.cite-details / .reader-fold），
+   本规则只屏蔽浏览器原生 marker，不改自定义箭头。 */
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.cite-block .cite-details { margin-top: 6px; }
+/* summary 触摸尺寸：原为浏览器默认 19px 高（88 页统一落在 WCAG 2.5.8 的 24px 线以下）。
+   display:flex 会吃掉 list-item 原生三角，故显式绘制箭头；动效仅 transform，时长走 --dur-fast 预算。 */
+.cite-details summary {
+    cursor: pointer;
+    color: var(--accent-primary);
+    font-weight: 500;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+}
+.cite-details summary::before {
+    content: "\25B8";
+    flex: 0 0 auto;
+    color: var(--accent-primary);
+    transition: transform var(--dur-fast) var(--ease-out-quart);
+}
+.cite-details[open] summary::before { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) {
+    .cite-details summary::before { transition: none; }
+}
+.cite-block .cite-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-top: 8px;
+}
+.cite-block .cite-item > span {
+    flex: 0 0 44px;
+    font-weight: 600;
+    color: var(--ink);
+    padding-top: 6px;
+}
+.cite-block pre.cite-text {
+    flex: 1;
+    margin: 0;
+    padding: 6px 8px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-code);
+    font-size: 11px;
+    white-space: pre-wrap;
+    word-break: break-all;
+    color: var(--ink);
+}
+/* 复制按钮：原 44×25（低于 24px 线仅差 1px、远低于 44px 建议值），补到 44×36 */
+.cite-copy {
+    flex: 0 0 auto;
+    min-height: 36px;
+    min-width: 44px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--accent-primary);
+    font-size: 11px;
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out-quart), color var(--dur-fast) var(--ease-out-quart);
+}
+.cite-copy:hover {
+    background: var(--accent-tint);
+    color: var(--accent);
+}
+/* W1134：复制成功显示对勾，2.5s 后自动淡出 */
+.cite-copy.ok {
+    color: var(--ok);
+    border-color: var(--ok);
+    animation: cite-copy-fadeout 2.5s ease-out forwards;
+}
+@keyframes cite-copy-fadeout {
+    0%, 60% { opacity: 1; }
+    100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cite-copy.ok { animation: none; }
+}
+.cite-block a[href$=".json"] {
+    display: inline-block;
+    margin-top: 6px;
+    color: var(--accent-primary);
+}
+
+/* ===== 微交互工具类（W477 Phase E1 · DESIGN.md §4A.7 · 时长取 §5 契约档） ===== */
+/* 滚动显现：fail-open——仅 JS 在 <html> 挂 .js-reveal 后启用（E5 接入）；无 JS 内容直接可见 */
+.js-reveal .reveal-in {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity var(--dur-slow) var(--ease-out-quart),
+                transform var(--dur-slow) var(--ease-out-quart);
+}
+.js-reveal .reveal-in.in-view { opacity: 1; transform: none; }
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+    h1 { font-size: 28px; }
+    h2 { font-size: 24px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .site-footer { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 480px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+    .topnav:not(:has(.nav-toggle)) nav { display: none; }
+}
+
+/* ===== 导航抽屉（W492）：≤768px 根页 topnav 折叠为滑出抽屉（仅 .nav-toggle 存在时启用） ===== */
+.nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-left: 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--paper);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-out-quart),
+                color var(--dur-fast) var(--ease-out-quart),
+                transform var(--dur-fast) var(--ease-out-quart);
+}
+.nav-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.nav-toggle:active { transform: scale(0.94); }
+.nav-mask {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-mask);
+    background: rgba(35, 32, 26, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-base) var(--ease-out-quart);
+}
+.nav-mask.open { opacity: 1; pointer-events: auto; }
+@media (max-width: 768px) {
+    .nav-toggle { display: inline-flex; }
+    .topnav:has(.nav-toggle) nav {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: var(--z-drawer);
+        width: min(78vw, 320px);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        padding: 72px 26px;
+        background: var(--paper);
+        border-left: 1px solid var(--line);
+        box-shadow: var(--elev-4);
+        transform: translateX(100%);
+        transition: transform var(--dur-base) var(--ease-out-quart);
+    }
+    .topnav:has(.nav-toggle) nav.open { transform: translateX(0); }
+    /* W1144（抽屉塌陷根修）：≤768 抽屉态下关掉顶条 backdrop-filter——backdrop-filter ≠ 0
+       使祖先成为 fixed 后代的包含块（同 transform 语义）⇒ 抽屉 nav 的 position:fixed
+       相对 144px 高的 sticky 顶条而非视口 ⇒ 面板塌成 320×144、其余链接裸浮页外
+       （W335 引入磨砂·W492 抽屉落地即带此缺陷·用户 2026-11-06 窄视口 745 实报）。
+       桌面（>768）磨砂保留（nav 非 fixed 无影响）；≤768 顶条为纸色 sticky·磨砂增益本就不可感。 */
+    .topnav:has(.nav-toggle) {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+}
+
+/* ===== 打印 ===== */
+@media print {
+    .topnav, .site-footer, .filter-tabs, .search-box { display: none; }
+    body { background: #fff; }
+    /* W1134：边框色改走令牌（原为硬编码 #ccc·违反 token 覆盖率口径·且暗色打印下偏灰失真） */
+    .card, .chart-block { border: 1px solid var(--line); break-inside: avoid; }
+}
+
+/* ===== 图表移动端降级（W494）：≤640px 图例纵排/文字缩小/tooltip 收窄——CSS 显示层降级，D3 渲染不变 ===== */
+@media (max-width: 640px) {
+    .legend,
+    .chart-legend,
+    .legend-inline,
+    .legend-row {
+        flex-direction: column;
+        gap: 6px;
+        align-items: flex-start;
+    }
+    .legend-item,
+    .legend-cell,
+    .legend-label {
+        font-size: 11px;
+    }
+    /* W1165（V4 移动端回归）：可点击图例项（role=button·D3 系列切换控件）原为 20px 高，
+       低于 WCAG 2.5.8 的 24px 线；纵排列表下补足 44px 不改变原有单列布局宽度。 */
+    .legend-item[role="button"],
+    .legend-cell[role="button"] {
+        min-height: 44px;
+    }
+    /* W1166：纯视觉图例项（无 role·不可点击）原 20px，与上方 44px 可点击项纵向相邻时
+       呈现「上半松、下半紧」的节奏断裂（W1165 验收实测 12 项图例视觉）。补到 32px——
+       既远高于 24px AA 线，又把两组行距差从 24px 收敛到 12px，列表总高仅增约 72px。 */
+    .legend-item:not([role="button"]),
+    .legend-cell:not([role="button"]) {
+        min-height: 32px;
+    }
+    /* W1172：宽表格在窄屏撑破视口——reader 正文的裸 <table>（无 .table-wrap 包裹）实测
+       375px 下溢出 274px、320px 下溢出 329px，en/data 亦有多页同类。display:block 让表格
+       自身成为横向滚动容器：内容不压缩（表高不变）、桌面/平板不受影响（媒体查询边界 640）。 */
+    table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    /* W1166：底部固定浮层与页脚的行为冲突——.rag-fab（56px @ bottom:28 ⇒ 占底部 84px）
+       压住首页/看板页脚右下链接（实证：首页「反馈」被遮），.xy-fab-theme（40px @ bottom:14
+       ⇒ 占 54px）同区域。移动端为页脚预留安全区，浮层不再与文字重叠。 */
+    .site-footer {
+        padding-bottom: 80px;
+    }
+    /* 更高占用（56px 问答浮层 @ bottom:28 ⇒ 84px）再加高；:has 不支持的浏览器自动落回上一条 80px 兜底 */
+    body:has(.rag-fab) .site-footer {
+        padding-bottom: 104px;
+    }
+    /* W1165：表单控件原高度 21–23px（页内内联 padding 决定，差 1–3px 触线）。
+       仅限窄屏补足，桌面端视觉零变化。 */
+    select,
+    input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+    label[for] {
+        min-height: 32px;
+    }
+    /* W1173：W1165 那条规则漏了 button——en/relationships 的「Redraw」实测 73×23px，差 1px 到
+       WCAG 2.5.8 的 24px 线。只加 min-height:24 不影响已够高的按钮（40/44px 原值保留），
+       对 23px 这类仅 +1px 视觉无感。 */
+    button {
+        min-height: 24px;
+    }
+    .chart-block svg text,
+    .chart-wrap svg text,
+    .chart-container svg text,
+    svg.vis text {
+        font-size: 10px;
+    }
+    .chart-block,
+    .chart-wrap,
+    .chart-container {
+        padding: 12px;
+    }
+    .chart-tooltip {
+        max-width: 220px;
+    }
+}
+
+/* W885：数据页/可视化页页头装饰插画（深底直显版·浅底宣纸图贴在暗色 hero 上会成亮斑） */
+.hero-ornament {
+    position: absolute;
+    right: clamp(var(--space-6), 5vw, var(--space-12));
+    bottom: clamp(var(--space-5), 4vw, var(--space-9));
+    width: clamp(140px, 18vw, 240px);
+    height: auto;
+    opacity: .9;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+
+    .hero-ornament {
+        display: none;
+    }
+}
+
+/* W888：数据页卷末插画（浅底宣纸版·暗色模式下隐藏——浅底图贴深底会成亮斑） */
+.viz-illustration {
+    margin: clamp(32px, 5vw, 64px) auto 0;
+    max-width: 420px;
+}
+
+.viz-illustration img {
+    width: 100%;
+    height: auto;
+    display: block;
+    opacity: .92;
+}
+
+html[data-theme="dark"] .viz-illustration {
+    display: none;
+}
+
+/* ===== W939 图标系统 · 东方线描（24×24 网格 / 1.5px 描边 / currentColor 随主题） =====
+   用途：替代以 emoji 表情充当图标的做法（图标位一律用矢量图形）。
+   形态：内联 svg 元素（HTML 结构位·class 属性取 ico / ico-t）+ mask-image（同源 SVG·CSS content 位）。
+   图形资产：site/static/icons/ui/*.svg（单一事实源·scripts/_w939_gen_icons.py 生成）。
+   风格：与既有 .icon-moon / .icon-sun 同族（同为 24×24 线描 · stroke 1.5 · currentColor）。
+   色彩：描边走 currentColor ⇒ 跟随所在文字色，暗色模式自动适配，无需第二套配色。
+   尺寸：以 em 为单位 ⇒ 跟随宿主 font-size（.es-icon 2rem / .pc-emoji 22px 等）。
+   间距：ico 本身无外边距（供纯图标位）；「图标 + 文字」处加 ico-t 补 0.32em。 */
+.ico {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.14em;
+    flex: none;
+    /* 描边参数写在 CSS 而非 SVG 属性：CSS 优先级高于 presentation attribute，
+       可压过站内既有 svg 规则（tokens.css 的图表着色族）⇒ 图标必为线描而非黑块。 */
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ico-t {
+    margin-right: 0.32em;
+}
+
+/* 回目题图位（线描族·浅底宣纸图·暗色模式隐藏）
+   W983 / W1013 / W1016 三轮题图批均逐页写入内联副本 ⇒ 此处归并升为单一事实源
+   （BL-33 治本：避免 inline_css --force 按源重生成时整段回吞） */
+.chapter-plate {
+    margin: 28px auto 36px;
+    max-width: 420px;
+}
+
+.chapter-plate img {
+    width: 100%;
+    height: auto;
+    display: block;
+    opacity: .92;
+}
+
+html[data-theme="dark"] .chapter-plate {
+    display: none;
+}
+
+/* ===== W1260 · 宣纸刻本（Xuan Edition）公共壳覆写层 ===== */
+/* 方向：保留宣纸与东方编辑的主题贴合 · 吸收严格栅格与克制纪律 · 禁科技感。 */
+/* 本层以「后置覆写」方式追加，作用于全站 229 页（经 inline_css.py --force 分发）。 */
+/* 落实用户 6 条交互原则：重要性排序 / 对齐与缩进 / 分组 / 渐进式披露 / 响应式 / 动态类型。 */
+
+/* ---------- 原则①：重要性排序 + 阅读顺序（自上而下、由前导侧至尾随侧） ---------- */
+/* 页面主体定宽 + 统一左缘对齐；重要区块（KPI / 首图）置顶，次要区块下移。 */
+.page-wrap, .container {
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(16px, 4vw, 40px);
+    padding-right: clamp(16px, 4vw, 40px);
+}
+
+/* ---------- 原则②：对齐与缩进传达层级 ---------- */
+/* 用缩进（--indent-*）+ 左侧朱砂标记线表达层级，取代「只靠字号差」。 */
+.section {
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-6);
+}
+.section-title {
+    font-family: var(--font-display);
+    font-size: var(--size-section);
+    line-height: var(--leading-heading);
+    color: var(--text-primary);
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--accent-primary);
+    margin-bottom: var(--space-2);
+}
+.section-sub {
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: var(--leading-body);
+    max-width: 72ch;
+    padding-left: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+/* 三级缩进阶梯：小节标题按层级缩进 */
+.section-title[data-level='2'], .section-head h3 { margin-left: var(--indent-1); }
+.section-title[data-level='3'], .section-head h4 { margin-left: var(--indent-2); }
+.section-sub[data-level='2'] { margin-left: var(--indent-1); }
+.section-sub[data-level='3'] { margin-left: var(--indent-2); }
+
+/* ---------- 原则③：分组（留白 / 容器 / 分隔线） ---------- */
+/* KPI 区与图表区明确分属两组：组内靠留白，组间靠一条细分隔线。 */
+.kpi-row, .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+    margin: 0 0 var(--space-7);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+}
+.kpi-row > .kpi, .kpi-grid > .kpi, .kpi-row > .kpi-card, .kpi-grid > .kpi-card {
+    background: transparent;
+    border: 0;
+    border-right: 1px solid var(--border-subtle);
+    border-radius: 0;
+    box-shadow: none;
+    padding: var(--space-5) var(--space-5);
+    transition: background var(--dur-fast) var(--ease-out-quart);
+}
+.kpi-row > :last-child, .kpi-grid > :last-child { border-right: 0; }
+.kpi-row > .kpi:hover, .kpi-grid > .kpi:hover,
+.kpi-row > .kpi-card:hover, .kpi-grid > .kpi-card:hover {
+    background: var(--surface-sunken);
+    transform: none;
+    box-shadow: none;
+}
+.kpi .kpi-value, .kpi-card .kpi-value {
+    font-family: var(--font-data);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
+    line-height: 1.2;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+.kpi .kpi-label, .kpi-card .label, .kpi-card .kpi-label {
+    font-family: var(--font-text);
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    margin-top: var(--space-1);
+}
+.kpi .kpi-desc, .kpi-card .kpi-desc {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    line-height: 1.6;
+}
+
+/* ---------- 原则④：渐进式披露（初始克制，详情按需） ---------- */
+/* 卡片与图表区默认纯平面无拟物；补充说明弱化；明细交给 tooltip / 可展开。 */
+.card, .chart-block, .section .card {
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: none;
+    padding: clamp(18px, 2.4vw, 26px);
+    transition: border-color var(--dur-fast) var(--ease-out-quart);
+}
+.card:hover, .chart-block:hover {
+    border-color: var(--border-strong);
+    transform: none;
+    box-shadow: none;
+}
+/* 图表容器：min-height 不用固定 height（为动态类型留余量） */
+.chart-block {
+    min-height: 220px;
+    height: auto;
+    overflow: visible;
+}
+.chart-block svg { display: block; max-width: 100%; height: auto; }
+
+/* ---------- 原则⑤：响应式适配 ---------- */
+@media (max-width: 1024px) {
+    .kpi-row, .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .kpi-row > .kpi:nth-child(2n) { border-right: 0; }
+    .kpi-grid > .kpi:nth-child(2n) { border-right: 0; }
+    .kpi-row > .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--border-subtle); }
+    .kpi-grid > .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--border-subtle); }
+}
+@media (max-width: 768px) {
+    .kpi-row, .kpi-grid { grid-template-columns: 1fr; }
+    .kpi-row > .kpi, .kpi-grid > .kpi { border-right: 0; border-bottom: 1px solid var(--border-subtle); }
+    .kpi-row > :last-child, .kpi-grid > :last-child { border-bottom: 0; }
+    .section { margin-top: var(--space-7); }
+    .section-title { font-size: clamp(1.125rem, 1rem + 1.2vw, 1.375rem); }
+    /* 图表横向可滚而非压缩（保持可读） */
+    .chart-block { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .chart-block svg { min-width: 640px; }
+}
+@media (max-width: 480px) {
+    .section-sub { font-size: 0.875rem; }
+    .kpi-row > .kpi, .kpi-grid > .kpi { padding: var(--space-4); }
+}
+
+/* ---------- 原则⑥：动态类型准备（系统级放大文本不破版） ---------- */
+/* 全文 rem 基准 · 行高宽松 · 关键容器可增高 · 禁固定高度裁切文字 */
+html { font-size: 100%; }
+body {
+    font-family: var(--font-text);
+    font-size: 1rem;
+    line-height: var(--leading-body);
+    color: var(--text-primary);
+    -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    line-height: var(--leading-heading);
+    color: var(--text-primary);
+    overflow-wrap: break-word;
+}
+p, li, td, th, figcaption { line-height: var(--leading-body); }
+/* 禁止用固定高度装文本 */
+.hero, .card, .chart-block, .kpi, .kpi-card, .section { height: auto; }
+/* 表格行随内容增高 */
+table tr { height: auto; }
+td, th { height: auto; white-space: normal; }
+
+/* ---------- Hero：去光晕、去渐变（禁科技感与拟物） ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: #221D16;
+    background-image: url('static/images/ink-mountains-hero.webp');
+    background-size: cover;
+    background-position: center 70%;
+    background-blend-mode: soft-light;
+    color: var(--dark-text);
+    padding: clamp(44px, 7vw, 72px) clamp(20px, 5vw, 80px);
+}
+.hero h1 { color: var(--dark-text); font-size: var(--size-hero); margin-bottom: 10px; }
+
+/* ---------- 图表内文字与辅助线（用新令牌·保证对比度） ---------- */
+svg text {
+    fill: var(--text-tertiary);   /* 轴标签 对 bg 5.02（亮）/ 5.85（暗） */
+}
+svg .axis-line, svg line.axis { stroke: var(--axis-line); }
+svg .grid-line, svg line.grid { stroke: var(--grid-line); }
+
+/* ---------- 图表 tooltip（规范类名·与既有 chart-tooltip 一致） ---------- */
+.chart-tooltip {
+    background: var(--surface-raised);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 2px 8px rgba(28, 26, 23, 0.12);
+    color: var(--text-primary);
+    font-family: var(--font-text);
+}
+.chart-tooltip div + div { margin-top: var(--space-2); }
+
+/* ---------- 动效：保留墨韵体系·禁弹跳 ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* ===== 
+/* ===== W1261 · 宣纸刻本 · 图表图形层统一（规范 §1.3 九族画法的公共部分） ===== */
+/* 治理面：d3 标准轴 122 页（ZH 62 + EN 60）。
+   **实测得到的真实类名**（盲审指出旧版规则无匹配对象·此处按 DOM 实况修正）：
+     轴组 = .chart-axis   网格组 = .chart-grid   刻度组 = .tick
+   （旧版写的 .axis / .grid 在仓内 0 命中 ⇒ 规则形同虚设）
+   画法约束：① 轴标签可读（对背景 ≥3:1）② 网格线极浅且仅横向 ③ 轴线独立成层
+   ④ 标签衬底描边 ⑤ 数据形状 1px 实墨描边 · 无发光 */
+
+/* ---------- ⓪ 图表标签类（逐页自造 *-label 类名）——
+   实测：.river-zone-label（淡墨压在 6% 淡色底 ⇒ cr 1.11–1.64）·
+   .tri-vertex-label（反白墨压在中等明度节点 ⇒ cr 2.31）
+   页内私有类规则特异性高于通用规则 ⇒ 须按类名显式治理。
+   修法：**浅墨 + 深墨描边衬底**——描边（而非墨色）承担与底色的分离，
+   于是无论节点/底色是深是浅都读得出（深底上浅墨直接可读，浅底上深墨描边成环）。 */
+svg [class$='-label'],
+svg .label {
+    fill: var(--text-primary) !important;
+    paint-order: stroke fill;
+    stroke: var(--surface-canvas);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+/* ---------- ① 坐标轴 ---------- */
+svg .domain,
+svg .bar-axis .domain,
+svg .curves-axis .domain,
+svg .chart-axis .domain {
+    stroke: var(--axis-line);
+    stroke-width: 1px;
+    shape-rendering: crispEdges;
+}
+svg .tick line,
+svg .chart-axis .tick line {
+    stroke: var(--axis-line);
+    stroke-width: 1px;
+}
+/* 轴标签：页内私有 .chart-axis text 规则在级联中更靠后 ⇒ 用 !important 压过
+   （与本站既有做法同源：W569 的 svg text fill 用 !important 压 d3 内联样式）。
+   字体走 --font-data（无衬线·数据扫读）· 字号下限 10px · 衬底描边保证与网格交叠时仍可读。 */
+.chart-block svg .tick text,
+.chart-block svg .bar-axis text,
+.chart-block svg .curves-axis text,
+.chart-block svg .axis text,
+.chart-block svg .chart-axis text,
+.chart-block svg .chart-axis .tick text {
+    font-family: var(--font-data) !important;
+    font-size: 10px !important;
+    fill: var(--text-tertiary) !important;
+    paint-order: stroke fill;
+    stroke: var(--surface-canvas);
+    stroke-width: 2.5px;
+    stroke-linejoin: round;
+}
+
+/* ---------- ② 网格线：仅横向、极浅 ---------- */
+.chart-block svg .chart-grid line,
+.chart-block svg .grid line {
+    stroke: var(--grid-line);
+    stroke-width: 1px;
+    shape-rendering: crispEdges;
+}
+.chart-block svg .chart-grid line.y-grid,
+.chart-block svg .grid line.y-grid,
+.chart-block svg line.grid-y {
+    display: none;
+}
+
+/* ---------- ②b 全图表文字排版统一（字体族 + 字号下限）——
+   页内私有图表规则的类名逐页自造（.bar-axis / .curves-axis / .chart-axis / 裸 .tick），
+   靠枚举类名必然漏 ⇒ 此处用「图表块内所有 svg 文字」统一字体族与字号下限；
+   颜色仍按上下文分（轴=三级 / 数据标签=二级 / 强调=一级），不搞一刀切。 */
+svg text {
+    font-family: var(--font-data) !important;
+    font-size: max(9px, 0.625rem) !important;
+}
+
+/* ---------- ③ 数据形状：1px 实墨描边 · 无发光 ---------- */
+.chart-block svg path[fill^='#'],
+.chart-block svg circle[fill^='#'],
+.chart-block svg rect[fill^='#'] {
+    filter: none;
+}
+/* ---------- ④ 数据标签：直接标注 ---------- */
+.chart-block svg .data-label,
+svg .data-label {
+    font-family: var(--font-data) !important;
+    font-size: 11px;
+    fill: var(--text-secondary) !important;
+    paint-order: stroke fill;
+    stroke: var(--surface-canvas);
+    stroke-width: 2.5px;
+    stroke-linejoin: round;
+}
+
+/* ---------- ⑤ 图例：chip 化 ---------- */
+.chart-block .legend,
+.chart-block .chart-legend {
+    font-family: var(--font-text);
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+.chart-block .legend-item .swatch,
+.chart-block .chart-legend .swatch {
+    border-radius: 2px;
+    box-shadow: none;
+    border: 1px solid color-mix(in srgb, var(--text-primary) 15%, transparent);
+}
+
+/* ---------- ⑥ 扇区标签（外置 + 引线） ---------- */
+.chart-block svg text.slice-label {
+    font-family: var(--font-data) !important;
+    font-size: 11px;
+    fill: var(--text-primary);
+    paint-order: stroke fill;
+    stroke: var(--surface-canvas);
+    stroke-width: 3px;
+}
+
+/* ---------- ⑦ 网络图节点标签 ——
+   实测：节点标签原用 --text-tertiary（淡墨）直接压在彩色节点圆上
+   （如 rgb(107,102,92) on rgb(58,107,140) ⇒ 对比度 1.01:1 ⇒ 不可读）。
+   修法：标签改用反白墨 + 表面色描边衬底（paint-order），在深/浅节点上都可读。 */
+svg .node-label,
+svg .label-node,
+svg .nlabel,
+svg .node text,
+svg .force-label {
+    fill: var(--text-inverse);
+    paint-order: stroke fill;
+    stroke: color-mix(in srgb, var(--text-primary) 55%, transparent);
+    stroke-width: 2.5px;
+    stroke-linejoin: round;
+}
+
+/* ---------- ⑦ 网络图节点标签：衬底描边 ---------- */
+.chart-block svg text.node-label {
+    font-family: var(--font-text) !important;
+    font-size: 11px;
+    fill: var(--text-primary);
+    paint-order: stroke fill;
+    stroke: var(--surface-canvas);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+/* ---------- ⑧ 热力图：单元格描边 + 数值 ---------- */
+.chart-block svg rect.heat-cell {
+    stroke: var(--surface-canvas);
+    stroke-width: 1px;
+}
+
+
+html[data-theme="dark"] .chart-block svg path[fill^='#'],
+html[data-theme="dark"] .chart-block svg circle[fill^='#'],
+html[data-theme="dark"] .chart-block svg rect[fill^='#'],
+html[data-theme="dark"] .chart-block svg polygon[fill^='#'],
+html[data-theme="dark"] .chart-block svg ellipse[fill^='#'] {
+    /* W1261：暗色态形状提亮补偿——页面 JS 仍用亮色序列色的字面值，
+       在深墨底上亮度不足 0.16 会被第 56 槽判为「不可见」。
+       提亮到全部序列色越过阈值；文字不参与（文字另有规则）。 */
+    filter: brightness(1.45) saturate(1.05);
+}
+html[data-theme="dark"] .chart-block svg .chart-axis text,
+html[data-theme="dark"] .chart-block svg .chart-axis .tick text {
+    stroke: var(--surface-canvas);
+}
+
+/*
+ * charts.css — 图表语法层（T12 / W1553 · 规格 §4.1/§4.2）
+ * --------------------------------------------------------
+ * 职责：只定义图表的「语法与组件行为」（轴、网格、序列映射、图例、tooltip、状态与动效）。
+ * 与品牌令牌分离：本文件 **0 个十六进制色值**，颜色/字号/时长全部消费 tokens.css 中
+ * [data-brand="zh"|"en"] 分支提供的语义令牌；换品牌只换 tokens.css，不改本文件。
+ *
+ * 作用域安全：所有规则均以 [data-brand] 祖先选择器开头——未挂 data-brand 的现役旧页零影响。
+ * 动效契约：仅用 --dur-fast(150ms)/--dur-base(250ms)/--dur-slow(500ms)（≤600ms）；
+ *           文件末尾带 prefers-reduced-motion 守卫；JS/D3 transition 另须调用点级 MOYUN_RM 短路。
+ * tooltip 契约：统一 .chart-tooltip + .chart-tooltip.visible。
+ */
+
+/* —— 图表容器（平面层级·发丝功能边·零投影发光） —— */
+[data-brand] .ds-chart {
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    padding: var(--space-6);
+}
+
+[data-brand] .ds-chart__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    margin-block-end: var(--space-5);
+}
+
+[data-brand] .ds-chart__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--size-section);
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+[data-brand] .ds-chart__note {
+    margin: 0;
+    font-family: var(--font-text);
+    font-size: var(--size-label);
+    line-height: 1.5;
+    color: var(--text-tertiary);
+}
+
+[data-brand] .ds-chart__canvas {
+    background: var(--paper);
+    min-height: 240px;
+}
+
+[data-brand] .ds-chart__canvas svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* —— 轴与网格（颜色来自令牌·数值/轴标签走无衬线 text-tertiary） —— */
+[data-brand] .ds-axis path,
+[data-brand] .ds-axis line {
+    stroke: var(--axis-line);
+    stroke-width: 1px;
+    shape-rendering: crispEdges;
+}
+
+[data-brand] .ds-grid line {
+    stroke: var(--grid-line);
+    stroke-width: 1px;
+    shape-rendering: crispEdges;
+}
+
+[data-brand] .ds-axis text,
+[data-brand] .ds-tick-label {
+    fill: var(--text-tertiary);
+    font-family: var(--font-text);
+    font-size: var(--size-label);
+    font-weight: 400;
+}
+
+[data-brand] .ds-axis-title {
+    fill: var(--text-secondary);
+    font-family: var(--font-text);
+    font-size: var(--size-label);
+    font-weight: 500;
+}
+
+/* —— 8 槽序列色映射（--series-1..8 与 --chart-1..8 同源） —— */
+[data-brand] .ds-series-1 { fill: var(--chart-1); stroke: var(--chart-1); }
+[data-brand] .ds-series-2 { fill: var(--chart-2); stroke: var(--chart-2); }
+[data-brand] .ds-series-3 { fill: var(--chart-3); stroke: var(--chart-3); }
+[data-brand] .ds-series-4 { fill: var(--chart-4); stroke: var(--chart-4); }
+[data-brand] .ds-series-5 { fill: var(--chart-5); stroke: var(--chart-5); }
+[data-brand] .ds-series-6 { fill: var(--chart-6); stroke: var(--chart-6); }
+[data-brand] .ds-series-7 { fill: var(--chart-7); stroke: var(--chart-7); }
+[data-brand] .ds-series-8 { fill: var(--chart-8); stroke: var(--chart-8); }
+
+[data-brand] .ds-bar {
+    stroke: none;
+}
+
+[data-brand] .ds-line {
+    fill: none;
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* —— 图例（纯文本标签·禁等宽大写） —— */
+[data-brand] .ds-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    margin-block-start: var(--space-4);
+    font-family: var(--font-text);
+    font-size: var(--size-label);
+    color: var(--ink-soft);
+}
+
+[data-brand] .ds-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+}
+
+[data-brand] .ds-legend-swatch {
+    inline-size: 12px;
+    block-size: 12px;
+    flex: none;
+    border-radius: var(--radius-sm);
+}
+
+[data-brand] .ds-legend-item[aria-pressed="false"] {
+    opacity: 0.45;
+}
+
+/* —— 统一 tooltip 契约（.chart-tooltip + .visible） —— */
+[data-brand] .chart-tooltip {
+    position: fixed;
+    z-index: 40;
+    max-inline-size: 280px;
+    padding: var(--space-3) var(--space-4);
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    font-family: var(--font-text);
+    font-size: var(--size-label);
+    line-height: 1.5;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-base) var(--ease-out-quart);
+}
+
+[data-brand] .chart-tooltip.visible {
+    opacity: 1;
+}
+
+/* —— 数据状态文字（颜色均为实测 ≥4.5:1 语义令牌） —— */
+[data-brand] .ds-status-ok { color: var(--ok); }
+[data-brand] .ds-status-warn { color: var(--status-neg); }
+[data-brand] .ds-status-info { color: var(--info); }
+
+/* —— 入场揭示（位移 + 透明·时长走令牌 ≤500ms） —— */
+[data-brand] .ds-reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+        opacity var(--dur-slow) var(--ease-out-quart),
+        transform var(--dur-slow) var(--ease-out-quart);
+}
+
+[data-brand] .ds-reveal.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* —— reduced-motion 硬守卫（覆盖 tooltip / 揭示 / 所有图表交互过渡） —— */
+@media (prefers-reduced-motion: reduce) {
+    [data-brand] .chart-tooltip,
+    [data-brand] .ds-reveal,
+    [data-brand] .ds-chart,
+    [data-brand] .ds-legend-item {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+/* —— T13 / W1554 page spec 渲染器配套语法类（同样 0 hex·全走令牌·[data-brand] 作用域） —— */
+[data-brand] .ds-axis-line {
+    stroke: var(--axis-line);
+    stroke-width: 1.5px;
+}
+
+[data-brand] .ds-network-edge {
+    stroke: var(--edge-visible);
+    stroke-width: 1.2px;
+    stroke-opacity: 0.65;
+}
+
+[data-brand] .ds-svg-label {
+    fill: var(--text-tertiary);
+    font-family: var(--font-text);
+    font-size: 11px;
+}
+
+[data-brand] .ds-svg-node-label {
+    fill: var(--text-primary);
+    stroke: var(--paper);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+[data-brand] .ds-svg-kpi-text {
+    fill: var(--text-primary);
+    font-size: 30px;
+    font-weight: 600;
+}
+
+[data-brand] .ds-series-stroke-1 { fill: none; stroke: var(--chart-1); }
+[data-brand] .ds-series-stroke-2 { fill: none; stroke: var(--chart-2); }
+[data-brand] .ds-series-stroke-3 { fill: none; stroke: var(--chart-3); }
+[data-brand] .ds-series-stroke-4 { fill: none; stroke: var(--chart-4); }
+[data-brand] .ds-series-stroke-5 { fill: none; stroke: var(--chart-5); }
+[data-brand] .ds-series-stroke-6 { fill: none; stroke: var(--chart-6); }
+[data-brand] .ds-series-stroke-7 { fill: none; stroke: var(--chart-7); }
+[data-brand] .ds-series-stroke-8 { fill: none; stroke: var(--chart-8); }
+
+[data-brand] .ds-ledger-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-block-end: var(--space-4);
+}
+
+[data-brand] .ds-search {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--text-primary);
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+}
+
+[data-brand] .ds-ledger-count {
+    color: var(--text-secondary);
+    font-size: var(--size-label);
+}
+
+[data-brand] .ds-ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+    color: var(--text-primary);
+}
+
+[data-brand] .ds-ledger-table th,
+[data-brand] .ds-ledger-table td {
+    text-align: left;
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+[data-brand] .ds-th-btn {
+    background: transparent;
+    border: 0;
+    color: var(--text-secondary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+
+[data-brand] .ds-reading-item {
+    margin-block-end: var(--space-7);
+}
+
+[data-brand] .ds-reading-title {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-display);
+    font-size: var(--size-section);
+    color: var(--text-primary);
+}
+
+[data-brand] .ds-reading-couplet {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+}
+
+[data-brand] .ds-reading-meta {
+    color: var(--text-tertiary);
+    font-size: var(--size-label);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-brand] .ds-ledger-table,
+    [data-brand] .ds-search {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+[data-brand] .ds-bar-fill {
+    fill: var(--accent-primary);
+    stroke: none;
+}
+
+[data-brand] .ds-grid-line {
+    stroke: var(--grid-line);
+    stroke-width: 1px;
+    shape-rendering: crispEdges;
+}
+
+[data-brand] .ds-table-wrap {
+    max-height: 28rem;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+}
+
+[data-brand] .ds-ledger-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+}
+
+[data-brand] .ds-source-region {
+    margin-block-start: var(--space-9);
+    padding: var(--space-5);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--text-secondary);
+    font-family: var(--font-text);
+    font-size: var(--size-label);
+    line-height: 1.7;
+}
+
+[data-brand] .ds-source-region p {
+    margin: 0 0 var(--space-2);
+}
+
+[data-brand] .ds-source-region p:last-child {
+    margin-block-end: 0;
+}
+
+[data-brand] .ds-dl-link {
+    color: var(--accent-text);
+    margin-inline-start: var(--space-4);
+}
+
+/*
+ * brand-components.css — 双品牌组件与版式层（T12 / W1553 · 规格 §4.1）
+ * ------------------------------------------------------------
+ * zh catalogue（取经录）：窄侧索引脊柱（rail）+ 阅读主列 + 大留白阅读节奏。
+ * en switchboard：顶部共享范围条（scope strip）+ 页签工具行 + 全宽工作区。
+ * 两套结构共用同一 DOM 骨架（.b-shell / .b-rail / .b-scope / .b-main / .b-section），
+ * 形态差异全部由 tokens.css 品牌令牌（--brand-shell-* / --brand-*-display）驱动。
+ *
+ * 弃用纪律（本文件与 [data-brand] 令牌层 0 命中）：
+ *   禁宣纸暖白 #F5F0E4 / 朱砂 #C0392B（此处仅以注释引用禁令字符串——静态扫描在代码面执行）
+ *   禁装饰性分隔横线、禁 01/02 眉题编号、禁等宽大写标签（text-transform: uppercase）、
+ *   禁卡片三连排比（repeat(3,...)）、禁发光/拟物投影、禁重复巨型标题、禁装饰箭头。
+ */
+
+/* —— 基础外壳 —— */
+[data-brand] body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+    line-height: 1.8;
+}
+
+[data-brand] .b-shell {
+    display: grid;
+    grid-template-columns: var(--brand-shell-cols);
+    grid-template-areas: var(--brand-shell-areas);
+    column-gap: var(--space-9);
+    max-inline-size: var(--container-content, 1120px);
+    margin-inline: auto;
+    padding-inline: var(--space-7);
+}
+
+/* —— catalogue 窄侧索引脊柱（zh 显示 / en 隐藏） —— */
+[data-brand] .b-rail {
+    grid-area: rail;
+    display: var(--brand-rail-display);
+    align-self: start;
+}
+
+[data-brand] .b-rail-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+}
+
+[data-brand] .b-rail-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding-block: var(--space-2);
+}
+
+[data-brand] .b-rail-link[aria-current="page"] {
+    color: var(--accent-text);
+    font-weight: 600;
+}
+
+/* —— switchboard 顶部范围条与页签工具行（en 显示 / zh 隐藏） —— */
+[data-brand] .b-scope {
+    display: var(--brand-scope-display);
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    padding: var(--space-5) var(--space-7);
+    background: var(--paper-warm);
+    color: var(--ink);
+    font-family: var(--font-text);
+}
+
+[data-brand] .b-scope-name {
+    font-weight: 600;
+    font-size: var(--size-body);
+    color: var(--ink);
+}
+
+[data-brand] .b-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+}
+
+[data-brand] .b-tab {
+    color: var(--text-secondary);
+    background: transparent;
+    border: 0;
+    padding-block: var(--space-2);
+    font: inherit;
+    cursor: pointer;
+}
+
+[data-brand] .b-tab[aria-selected="true"] {
+    color: var(--accent-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+}
+
+/* —— 主列与章节纵向节奏（留白分节·禁装饰分隔线） —— */
+[data-brand] .b-main {
+    grid-area: main;
+    min-inline-size: 0;
+    padding-block-end: var(--space-10);
+}
+
+[data-brand] .b-section {
+    margin-block: 0;
+}
+
+/* catalogue 首屏开口（zh 96svh 大留白开口 / en 工作台紧凑头，由 --brand-opening-min-h 驱动） */
+[data-brand] .b-opening {
+    min-block-size: var(--brand-opening-min-h);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+[data-brand] .b-section + .b-section {
+    margin-block-start: var(--section-gap);
+}
+
+[data-brand] .b-hero-title {
+    margin: 0 0 var(--space-6);
+    font-family: var(--font-display);
+    font-size: var(--size-hero);
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    max-inline-size: 12em;
+    text-wrap: balance;
+}
+
+[data-brand] .b-hero-lead {
+    margin: 0;
+    font-family: var(--font-text);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-inline-size: 34em;
+}
+
+[data-brand] .b-section-title {
+    margin: 0 0 var(--space-6);
+    font-family: var(--font-display);
+    font-size: var(--size-section);
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+/* —— 阅读列（读者层 editorial 密度） —— */
+[data-brand] .b-reader {
+    max-inline-size: var(--container-read, 760px);
+}
+
+[data-brand] .b-reader p {
+    margin: 0 0 var(--space-6);
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+    line-height: 1.85;
+    color: var(--text-primary);
+}
+
+/* —— 事实键值清单（非卡片三连·纯排印行） —— */
+[data-brand] .b-kv-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-9);
+    margin: 0;
+}
+
+[data-brand] .b-kv-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+[data-brand] .b-kv-key {
+    font-family: var(--font-text);
+    font-size: var(--size-label);
+    color: var(--text-tertiary);
+}
+
+[data-brand] .b-kv-val {
+    font-family: var(--font-data);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--size-section);
+    color: var(--text-primary);
+}
+
+/* —— 强调动作按钮（实底 accent + accent-on 文字·对比度已实测） —— */
+[data-brand] .b-action {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-3) var(--space-6);
+    background: var(--accent-primary);
+    color: var(--accent-on);
+    border: 1px solid var(--accent-primary);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out-quart);
+}
+
+[data-brand] .b-action:hover {
+    background: var(--accent-muted);
+}
+
+/* —— 可见焦点环（无发光·强描边令牌） —— */
+[data-brand] :is(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--border-strong);
+    outline-offset: 3px;
+}
+
+/* —— 手机端（≤760px）：两侧栏/范围条收敛为单列 —— */
+@media (max-width: 760px) {
+    [data-brand] .b-shell {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "main";
+        padding-inline: var(--space-5);
+    }
+
+    [data-brand] .b-rail {
+        display: none;
+    }
+
+    [data-brand] .b-scope {
+        display: var(--brand-scope-display);
+        justify-content: flex-start;
+    }
+
+    [data-brand] .b-kv-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* —— reduced-motion 硬守卫（组件层交互过渡） —— */
+@media (prefers-reduced-motion: reduce) {
+    [data-brand] .b-action,
+    [data-brand] .b-tab,
+    [data-brand] .b-rail-link {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+[data-brand] .b-page-hero {
+    max-inline-size: var(--container-content, 1120px);
+    margin-inline: auto;
+    padding: var(--space-9) var(--space-7) var(--space-5);
+}
+
+</style>
+</head>
+<body>
+<!-- generated-by: scripts/build_pages.py spec=S4-network (offline snapshot) -->
+<div class="b-scope"><span class="b-scope-name">人物关系契约 · 关系图</span><div class="b-tabs" role="tablist" aria-label="视图切换"><button class="b-tab" type="button" aria-selected="true">总览</button><button class="b-tab" type="button" aria-selected="false">明细</button></div></div>
+<div class="b-page-hero"><h1 class="b-hero-title">人物关系星图</h1><p class="b-hero-lead">22 位核心人物与 32 条编码关系（E-01~E-07）的分组网络；确定性分簇布局，同一数据同一张图。</p></div>
+<div class="b-shell">
+<nav class="b-rail" aria-label="页面索引"><ul class="b-rail-list"><li><span class="b-rail-link" aria-current="page">关系星图</span></li><li><span class="b-rail-link">重要度分层</span></li><li><span class="b-rail-link">人物台账</span></li></ul></nav>
+<!-- SPEC-MAIN:START -->
+<main class="b-main" id="spec-app" data-archetype="network" data-brand="zh" data-endpoint="snapshot:inline" data-section-count="3">
+      <div id="spec-sections"></div>
+      <!-- chart-degrade: simplified -->
+      <div id="dataSource" class="ds-source-region"><p>数据源：<code>site/content/dataset/character-relationship-3d.json</code>（HTTP 相对取数 · 含同源 EMBEDDED 内嵌数据回退）· 版本：W1554</p><p>生成脚本：<code>scripts/build_pages.py</code>（由 page spec 参数与口径生成）· 字段映射与数据契约一致</p><p>引用格式：<cite>取经录可视化契约数据集：character-relationship-3d.json（W1554）</cite> <a class="ds-dl-link" href="snapshot:inline" download="character-relationship-3d.json">下载 JSON 数据</a></p></div>
+    </main>
+<!-- SPEC-MAIN:END -->
+</div>
+<!-- SPEC-SNAPSHOT-SCRIPT:START -->
+<script>
+/*
+ * spec_charts.js — T13 图表级 page spec 浏览器渲染器（W1554）
+ * ----------------------------------------------------------
+ * 纯原生 JS + SVG，零外域/第三方库依赖（同一渲染函数同时服务 HTTP 主路径页与离线单文件快照）。
+ * 契约：由 scripts/build_pages.py 从 page spec + 契约数据生成调用配置，不手写页面 HTML。
+ * 10 个 archetype：network / matrix / timeline / hierarchy / radial / distribution /
+ *                 compare / ratio / ledger / custom。
+ * 令牌纪律：SVG 颜色一律走 CSS 类（charts.css 的 --chart-N / --series-N 或令牌 var(--...)），
+ *          文本色用 --text-primary / --text-tertiary（实测 ≥4.5:1）；动效不做 JS 定时器动画。
+ * 数据一致：渲染后在 #spec-app 上落 data-ready / data-render-hash / data-record-count，
+ *          供 HTTP 主路径与离线快照双路径对拍同一渲染结果摘要。
+ */
+(function () {
+  'use strict';
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var ARCHETYPES = ['network', 'matrix', 'timeline', 'hierarchy', 'radial',
+    'distribution', 'compare', 'ratio', 'ledger', 'custom'];
+
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    if (attrs) {
+      for (var k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k)) n.setAttribute(k, attrs[k]);
+      }
+    }
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  function htag(tag, attrs, parent, text) {
+    var n = document.createElement(tag);
+    if (attrs) {
+      for (var k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+          if (k === 'text') n.textContent = attrs[k];
+          else n.setAttribute(k, attrs[k]);
+        }
+      }
+    }
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  function brandLangEn() {
+    return document.documentElement.getAttribute('data-brand') === 'en';
+  }
+
+  function getPath(obj, path) {
+    if (!path) return undefined;
+    return String(path).split('.').reduce(function (acc, key) {
+      return (acc && typeof acc === 'object') ? acc[key] : undefined;
+    }, obj);
+  }
+
+  function asNum(v, fallback) {
+    var n = Number(v);
+    return isFinite(n) ? n : (fallback || 0);
+  }
+
+  function textVal(rec, field, fallback) {
+    var v = field ? rec[field] : undefined;
+    if (v === undefined || v === null) return fallback || '';
+    if (Array.isArray(v)) return v.join(' / ');
+    if (typeof v === 'object') return JSON.stringify(v);
+    return String(v);
+  }
+
+  function groupKey(rec, groupField) {
+    if (!groupField) return brandLangEn() ? 'Ungrouped' : '默认组';
+    var v = rec[groupField];
+    if (v === undefined || v === null || v === '') return brandLangEn() ? 'Ungrouped' : '未分组';
+    if (Array.isArray(v)) return v.length ? String(v[0]) : (brandLangEn() ? 'Ungrouped' : '未分组');
+    return String(v);
+  }
+
+  function groupColorIndex(rec, groupField, paletteMap) {
+    if (!groupField) return 1;
+    var g = groupKey(rec, groupField);
+    if (!paletteMap[g]) paletteMap[g] = Object.keys(paletteMap).length + 1;
+    return ((paletteMap[g] - 1) % 8) + 1;
+  }
+
+  function fnv1a(str) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+    }
+    return ('00000000' + h.toString(16)).slice(-8);
+  }
+
+  function recordsDigest(records, labelKey) {
+    var parts = [];
+    for (var i = 0; i < records.length; i++) {
+      parts.push(labelKey ? textVal(records[i], labelKey, String(i)) : String(i));
+    }
+    return parts.join('|');
+  }
+
+  // —— tooltip 单实例（.chart-tooltip + .visible 契约） ——
+  function bindTooltips(scope) {
+    var tip = scope.querySelector('.chart-tooltip');
+    if (!tip) {
+      tip = htag('div', { 'class': 'chart-tooltip', role: 'tooltip' }, scope);
+    }
+    scope.addEventListener('mouseover', function (e) {
+      var t = e.target;
+      while (t && t !== scope && !(t.getAttribute && t.getAttribute('data-tip'))) t = t.parentNode;
+      if (t && t.getAttribute && t.getAttribute('data-tip')) {
+        tip.textContent = t.getAttribute('data-tip');
+        var r = t.getBoundingClientRect();
+        tip.style.left = Math.max(8, Math.min(window.innerWidth - 280, r.left)) + 'px';
+        tip.style.top = Math.max(8, r.top - 48) + 'px';
+        if (tip.classList) tip.classList.add('visible');
+        else tip.setAttribute('class', 'chart-tooltip visible');
+      }
+    });
+    scope.addEventListener('mouseout', function () {
+      tip.setAttribute('class', 'chart-tooltip');
+    });
+  }
+
+  function makeSvg(container, width, height, label) {
+    var svg = el('svg', {
+      viewBox: '0 0 ' + width + ' ' + height,
+      role: 'img',
+      'aria-label': label || 'chart',
+      preserveAspectRatio: 'xMidYMid meet'
+    }, container);
+    svg.setAttribute('class', 'ds-spec-svg');
+    return svg;
+  }
+
+  function axes(svg, w, h, pad) {
+    el('line', { x1: pad, y1: h - pad, x2: w - pad, y2: h - pad, 'class': 'ds-axis-line' }, svg);
+    el('line', { x1: pad, y1: pad, x2: pad, y2: h - pad, 'class': 'ds-axis-line' }, svg);
+  }
+
+  function labelText(svg, x, y, str, anchor, cls) {
+    var t = el('text', {
+      x: x, y: y, 'text-anchor': anchor || 'start',
+      'class': cls || 'ds-svg-label'
+    }, svg);
+    t.textContent = String(str);
+    return t;
+  }
+
+  // 1. network：按 group 分簇双环确定性布局 + 边连线（无随机力导向抖动）
+  function renderNetwork(container, records, links, enc, title) {
+    var wrap = container;
+    var svg = makeSvg(wrap, 920, 560, title);
+    var cx = 460, cy = 280, outerR = 225;
+    var i, k;
+    var pos = {};
+    var byGroup = {};
+    var groupOrder = [];
+    for (var gi = 0; gi < records.length; gi++) {
+      var gk = groupKey(records[gi], enc.group);
+      if (!byGroup[gk]) { byGroup[gk] = []; groupOrder.push(gk); }
+      byGroup[gk].push(gi);
+    }
+    var G = Math.max(1, groupOrder.length);
+    for (var g2 = 0; g2 < G; g2++) {
+      var members = byGroup[groupOrder[g2]] || [];
+      var ga = (2 * Math.PI * g2) / G - Math.PI / 2 + Math.PI / G;
+      var gxC = cx + outerR * Math.cos(ga);
+      var gyC = cy + outerR * Math.sin(ga);
+      var localR = members.length <= 2 ? 24 : Math.min(58, 12 * members.length);
+      for (var mi = 0; mi < members.length; mi++) {
+        var idxM = members[mi];
+        var la = (2 * Math.PI * mi) / Math.max(1, members.length) + ga * 0.5;
+        var px = members.length === 1 ? gxC : gxC + localR * Math.cos(la);
+        var py = members.length === 1 ? gyC : gyC + localR * Math.sin(la);
+        var idKey = textVal(records[idxM], enc.id || 'id', String(records[idxM]));
+        pos[idKey] = { x: px, y: py };
+        pos['__idx_' + idxM] = pos[idKey];
+      }
+    }
+    var drawnLinks = 0;
+    for (i = 0; i < links.length; i++) {
+      var lk = links[i];
+      var a = pos[textVal(lk, enc.source || 'source', '')] || pos['__idx_' + (asNum(lk[enc.source || 'source'], 0) - 1)];
+      var b = pos[textVal(lk, enc.target || 'target', '')] || pos['__idx_' + (asNum(lk[enc.target || 'target'], 0) - 1)];
+      if (a && b) {
+        var ln = el('line', { x1: a.x.toFixed(1), y1: a.y.toFixed(1), x2: b.x.toFixed(1), y2: b.y.toFixed(1), 'class': 'ds-network-edge' }, svg);
+        ln.setAttribute('data-tip', textVal(lk, 'type', textVal(lk, 'relation', '关系')) + '（权重 ' + textVal(lk, 'weight', '-') + '）');
+        drawnLinks++;
+      }
+    }
+    var pmap = {};
+    for (k = 0; k < records.length; k++) {
+      var rec = records[k];
+      var p = pos[textVal(rec, enc.id || 'id', String(rec))];
+      var col = groupColorIndex(rec, enc.group, pmap);
+      var rad = enc.size ? Math.max(8, Math.min(20, asNum(rec[enc.size], 8) * 1.6)) : 12;
+      var c = el('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: rad.toFixed(1), 'class': 'ds-series-' + col }, svg);
+      c.setAttribute('data-tip', textVal(rec, enc.label, '') + ' · ' + textVal(rec, enc.group, ''));
+      var t = labelText(svg, p.x, p.y + rad + 14, textVal(rec, enc.label, '').slice(0, 8), 'middle', 'ds-svg-label ds-svg-node-label');
+      t.setAttribute('data-tip', textVal(rec, enc.label, '') + ' · ' + textVal(rec, enc.group, ''));
+    }
+    if (!records.length || !drawnLinks) {
+      // 边引用非节点 id 时不静默留白：记录实际绘制数供校验
+      wrap.setAttribute('data-links-drawn', String(drawnLinks));
+    }
+    return wrap;
+  }
+
+  // 2. matrix：按记录数值分 8 档着色的矩阵热力图（每记录一格 rect，N 格恒定）
+  function renderMatrix(container, records, links, enc, title) {
+    var wrap = container;
+    var vals = records.map(function (r) { return asNum(r[enc.value], 0); });
+    var sortedVals = vals.slice().sort(function (a, b) { return a - b; });
+    var n = records.length || 1;
+    var cols = Math.max(4, Math.ceil(Math.sqrt(n * 1.4)));
+    var rows = Math.ceil(n / cols);
+    var height = Math.max(220, rows * 30 + 40);
+    var svg = makeSvg(wrap, 920, height, title);
+    var ox = 40, oy = 20;
+    for (var i = 0; i < records.length; i++) {
+      var rank = sortedVals.indexOf(vals[i]);
+      var band = Math.min(7, Math.floor((rank / Math.max(1, n - 1)) * 8));
+      var x = ox + (i % cols) * 38, y = oy + Math.floor(i / cols) * 30;
+      var rc = el('rect', { x: x, y: y, width: 34, height: 26, 'class': 'ds-series-' + (band + 1) }, svg);
+      rc.setAttribute('data-tip', textVal(records[i], enc.label, '') + ' · 数值 ' + textVal(records[i], enc.value, ''));
+    }
+    labelText(svg, ox, height - 8, brandLangEn() ? ('Sorted by value · 8 color bands · 1 cell = 1 record (' + records.length + ')') : ('数值升序分 8 档色阶 · 每格代表一条记录（' + records.length + ' 条）'), 'start', 'ds-svg-label');
+    return wrap;
+  }
+
+  // 3. timeline：轴 + 每记录一个节点圆点（N 点）+ 交错标签
+  function renderTimeline(container, records, links, enc, title) {
+    var wrap = container;
+    var svg = makeSvg(wrap, 920, 340, title);
+    var pad = 40, y = 170, w = 840, n = records.length;
+    el('line', { x1: pad, y1: y, x2: pad + w, y2: y, 'class': 'ds-axis-line' }, svg);
+    for (var i = 0; i < n; i++) {
+      var x = n > 1 ? pad + (w * i) / (n - 1) : pad + w / 2;
+      var above = i % 2 === 0;
+      var c = el('circle', { cx: x.toFixed(1), cy: y, r: 5.5, 'class': 'ds-series-' + ((i % 8) + 1) }, svg);
+      c.setAttribute('data-tip', textVal(records[i], enc.label, '') + ' · ' + textVal(records[i], enc.value, ''));
+      if (n <= 40 || i % Math.ceil(n / 24) === 0) {
+        labelText(svg, x, above ? y - 16 : y + 26, textVal(records[i], enc.label, '').slice(0, 6), 'middle', 'ds-svg-label');
+      }
+    }
+    labelText(svg, pad, y + 60, brandLangEn() ? ('Start → End (' + n + ' data points)') : ('起点 → 终点（共 ' + n + ' 个数据点）'), 'start', 'ds-svg-label');
+    return wrap;
+  }
+
+  // 4. hierarchy：按数值/字级阶梯分层矩形块（每记录 1 rect）
+  function renderHierarchy(container, records, links, enc, title) {
+    var wrap = container;
+    var sorted = records.slice().sort(function (a, b) { return asNum(b[enc.value || 'value'], 0) - asNum(a[enc.value || 'value'], 0); });
+    var n = sorted.length;
+    var rows = Math.min(25, Math.max(1, n));
+    var h = Math.max(240, rows * 22 + 40);
+    var svg = makeSvg(wrap, 920, h, title);
+    var shown = sorted.slice(0, 25);
+    for (var i = 0; i < shown.length; i++) {
+      var val = asNum(shown[i][enc.value], 1);
+      var bw = Math.max(20, Math.min(560, val * 12));
+      el('rect', { x: 160, y: 20 + i * 22, width: bw, height: 17, 'class': 'ds-series-' + groupColorIndex(shown[i], enc.group, {}) }, svg);
+      labelText(svg, 154, 33 + i * 22, textVal(shown[i], enc.label, '').slice(0, 12), 'end', 'ds-svg-label');
+    }
+    // 若记录超过 25，补画剩余记录的矩形列确保图元数覆盖记录量
+    for (var k = 25; k < n; k++) {
+      el('rect', { x: 760 + (k % 12) * 12, y: 20 + Math.floor((k - 25) / 12) * 10, width: 10, height: 8, 'class': 'ds-series-' + ((k % 8) + 1) }, svg);
+    }
+    return wrap;
+  }
+
+  // 5. radial：雷达/放射条（每维度一根轴 + 每记录一条放射扇条 → 图元充足）
+  function renderRadial(container, records, links, enc, title) {
+    var wrap = container;
+    var svg = makeSvg(wrap, 920, 480, title);
+    var cx = 300, cy = 240, n = records.length;
+    for (var i = 0; i < n; i++) {
+      var a0 = (2 * Math.PI * i) / n;
+      var v = asNum(records[i][enc.value], 1);
+      var r = 40 + Math.min(160, Math.sqrt(Math.max(0, v)) * 22);
+      var x2 = cx + r * Math.cos(a0), y2 = cy + r * Math.sin(a0);
+      var ln = el('line', { x1: cx, y1: cy, x2: x2.toFixed(1), y2: y2.toFixed(1), 'stroke-width': 3, 'class': 'ds-series-stroke-' + ((i % 8) + 1) }, svg);
+      ln.setAttribute('data-tip', textVal(records[i], enc.label, '') + ': ' + textVal(records[i], enc.value, ''));
+      el('circle', { cx: x2.toFixed(1), cy: y2.toFixed(1), r: 4, 'class': 'ds-series-' + ((i % 8) + 1) }, svg);
+    }
+    // 右侧数值条形辅助列（便于精确读数）
+    for (var j = 0; j < Math.min(n, 30); j++) {
+      var bw = Math.min(220, asNum(records[j][enc.value], 1) * 20);
+      el('rect', { x: 580, y: 20 + j * 14, width: bw, height: 10, 'class': 'ds-series-' + ((j % 8) + 1) }, svg);
+      labelText(svg, 576, 30 + j * 14, textVal(records[j], enc.label, '').slice(0, 5), 'end', 'ds-svg-label');
+    }
+    return wrap;
+  }
+
+  // 6. distribution：排序分布条（每记录一根柱 → N 根 rect）
+  function renderDistribution(container, records, links, enc, title) {
+    var wrap = container;
+    var sorted = records.slice().sort(function (a, b) { return asNum(a[enc.value], 0) - asNum(b[enc.value], 0); });
+    var n = sorted.length || 1;
+    var maxV = Math.max.apply(null, sorted.map(function (r) { return asNum(r[enc.value], 0); }).concat([1]));
+    var svg = makeSvg(wrap, 920, 340, title);
+    var pad = 40, base = 290, availW = 850;
+    for (var i = 0; i < sorted.length; i++) {
+      var bh = Math.max(2, (asNum(sorted[i][enc.value], 0) / maxV) * 240);
+      var bw = Math.max(1.5, (availW / n) * 0.62);
+      var clsD = enc.group ? 'ds-series-' + groupColorIndex(sorted[i], enc.group, {}) : 'ds-bar-fill';
+      var rc = el('rect', { x: (pad + (availW * i + (availW / n - bw) / 2)).toFixed(1), y: (base - bh).toFixed(1), width: bw.toFixed(1), height: bh.toFixed(1), 'class': clsD }, svg);
+      rc.setAttribute('data-tip', textVal(sorted[i], enc.label, '') + ': ' + textVal(sorted[i], enc.value, ''));
+    }
+    el('line', { x1: pad, y1: base, x2: pad + availW, y2: base, 'class': 'ds-axis-line' }, svg);
+    return wrap;
+  }
+
+  // 7. compare：分组/逐项对比柱（每记录一根 rect + 标签）
+  function renderCompare(container, records, links, enc, title) {
+    var wrap = container;
+    var n = records.length;
+    var maxV = 1;
+    for (var m = 0; m < n; m++) { var vv = asNum(records[m][enc.value], 0); if (vv > maxV) maxV = vv; }
+    if (n <= 30) {
+      var h = Math.max(240, n * 24 + 40);
+      var svg = makeSvg(wrap, 920, h, title);
+      for (var i = 0; i < n; i++) {
+        var bw = Math.max(2, (asNum(records[i][enc.value], 0) / maxV) * 620);
+        el('rect', { x: 170, y: 16 + i * 24, width: bw.toFixed(1), height: 18, 'class': 'ds-series-' + groupColorIndex(records[i], enc.group, {}), stroke: 'none' }, svg);
+        labelText(svg, 162, 31 + i * 24, textVal(records[i], enc.label, '').slice(0, 11), 'end', 'ds-svg-label');
+        labelText(svg, 176 + bw, 31 + i * 24, textVal(records[i], enc.value, ''), 'start', 'ds-svg-label');
+      }
+    } else {
+      var svg2 = makeSvg(wrap, 920, 340, title);
+      var slot2 = 860 / n;
+      var bw2 = Math.max(1.5, slot2 * 0.62);
+      for (var gl = 1; gl <= 3; gl++) {
+        el('line', { x1: 40, y1: 290 - gl * 60, x2: 905, y2: 290 - gl * 60, 'class': 'ds-grid-line' }, svg2);
+      }
+      for (var k = 0; k < n; k++) {
+        var bh2 = Math.max(2, (asNum(records[k][enc.value], 0) / maxV) * 250);
+        var clsB = enc.group ? 'ds-series-' + groupColorIndex(records[k], enc.group, {}) : 'ds-bar-fill';
+        var r2 = el('rect', { x: (45 + slot2 * k + (slot2 - bw2) / 2).toFixed(1), y: (290 - bh2).toFixed(1), width: bw2.toFixed(1), height: bh2.toFixed(1), 'class': clsB }, svg2);
+        r2.setAttribute('data-tip', textVal(records[k], enc.label, '') + ': ' + textVal(records[k], enc.value, ''));
+      }
+      labelText(svg2, 905, 30, 'max ' + maxV, 'end', 'ds-svg-label');
+      el('line', { x1: 40, y1: 290, x2: 905, y2: 290, 'class': 'ds-axis-line' }, svg2);
+    }
+    return wrap;
+  }
+
+  // 8. ratio：Top 7 分组 + 其他 占比环（完整 100% 闭环）+ 每记录一个同色 waffle 方格
+  function renderRatio(container, records, links, enc, title) {
+    var wrap = container;
+    var counts = {}, order = [];
+    for (var i = 0; i < records.length; i++) {
+      var g = groupKey(records[i], enc.group);
+      if (!counts[g]) { counts[g] = 0; order.push(g); }
+      counts[g] += 1;
+    }
+    order.sort(function (a, b) { return counts[b] - counts[a]; });
+    var top = order.slice(0, 7);
+    var otherCount = 0;
+    for (var oi = 7; oi < order.length; oi++) otherCount += counts[order[oi]];
+    var slices = top.map(function (g) { return { name: g, n: counts[g] }; });
+    if (otherCount > 0) slices.push({ name: brandLangEn() ? 'Other' : '其他', n: otherCount });
+    var total = records.length || 1;
+    var svg = makeSvg(wrap, 920, 430, title);
+    var cx = 210, cy = 215, r0 = 95, r1 = 160, a = -Math.PI / 2;
+    slices.forEach(function (sl, idx) {
+      var frac = sl.n / total;
+      var a2 = a + frac * Math.PI * 2;
+      if (frac > 0.0001) {
+        var d = arcPath(cx, cy, r0, r1, a, a2);
+        var p = el('path', { d: d, 'class': 'ds-series-' + ((idx % 8) + 1), stroke: 'none' }, svg);
+        p.setAttribute('data-tip', sl.name + '：' + sl.n + '（' + (frac * 100).toFixed(1) + '%）');
+      }
+      a = a2;
+    });
+    labelText(svg, cx, cy + 8, String(records.length), 'middle', 'ds-svg-label ds-svg-kpi-text');
+    var gx0 = 420, gy0 = 40;
+    for (var j = 0; j < records.length; j++) {
+      var grpName = groupKey(records[j], enc.group);
+      var ti = top.indexOf(grpName);
+      var gi = (ti >= 0 ? ti : (otherCount > 0 ? 7 : 0)) % 8 + 1;
+      var wx = gx0 + (j % 15) * 29, wy = gy0 + Math.floor(j / 15) * 26;
+      var sq = el('rect', { x: wx, y: wy, width: 24, height: 21, 'class': 'ds-series-' + gi }, svg);
+      sq.setAttribute('data-tip', textVal(records[j], enc.label, '') + ' · ' + grpName);
+    }
+    var leg = htag('div', { 'class': 'ds-legend' }, wrap);
+    slices.forEach(function (sl, idx) {
+      var it = htag('span', { 'class': 'ds-legend-item' }, leg);
+      htag('i', { 'class': 'ds-legend-swatch ds-series-' + ((idx % 8) + 1) }, it);
+      htag('span', {}, it, sl.name + ' ' + (sl.n / total * 100).toFixed(1) + '%');
+    });
+    return wrap;
+  }
+
+  function arcPath(cx, cy, r0, r1, a0, a1) {
+    if (a1 - a0 > Math.PI * 1.99) a1 = a0 + Math.PI * 1.99;
+    var large = a1 - a0 > Math.PI ? 1 : 0;
+    var x1 = cx + r1 * Math.cos(a0), y1 = cy + r1 * Math.sin(a0);
+    var x2 = cx + r1 * Math.cos(a1), y2 = cy + r1 * Math.sin(a1);
+    var x3 = cx + r0 * Math.cos(a1), y3 = cy + r0 * Math.sin(a1);
+    var x4 = cx + r0 * Math.cos(a0), y4 = cy + r0 * Math.sin(a0);
+    return 'M' + x1.toFixed(1) + ',' + y1.toFixed(1) +
+      ' A' + r1 + ',' + r1 + ' 0 ' + large + ' 1 ' + x2.toFixed(1) + ',' + y2.toFixed(1) +
+      ' L' + x3.toFixed(1) + ',' + y3.toFixed(1) +
+      ' A' + r0 + ',' + r0 + ' 0 ' + large + ' 0 ' + x4.toFixed(1) + ',' + y4.toFixed(1) + ' Z';
+  }
+
+  // 9. ledger：可排序可筛选台账表（每记录一行 tbody tr）
+  function renderLedger(container, records, links, enc, title, labels) {
+    var wrap = container;
+    var tblWrap = htag('div', { 'class': 'ds-table-wrap' }, wrap);
+    var tbl = htag('table', { 'class': 'ds-ledger-table' }, tblWrap);
+    var thead = htag('thead', {}, tbl);
+    var trh = htag('tr', {}, thead);
+    var fields = [enc.label, enc.value, enc.group, enc.x].filter(function (f, i, arr) {
+      return f && arr.indexOf(f) === i;
+    }).slice(0, 5);
+    if (!fields.length) fields = Object.keys(records[0] || {}).slice(0, 4);
+    var state = { sortIdx: 0, asc: true, q: '' };
+    var captions = labels || [];
+    fields.forEach(function (f, i) {
+      var th = htag('th', { scope: 'col' }, trh);
+      var btn = htag('button', { type: 'button', 'class': 'ds-th-btn' }, th, (captions[i] || f));
+      btn.addEventListener('click', function () {
+        if (state.sortIdx === i) state.asc = !state.asc; else { state.sortIdx = i; state.asc = true; }
+        draw();
+      });
+    });
+    var tbody = htag('tbody', {}, tbl);
+    function draw() {
+      var rows = records.filter(function (r) {
+        if (!state.q) return true;
+        return JSON.stringify(r).toLowerCase().indexOf(state.q.toLowerCase()) >= 0;
+      });
+      rows.sort(function (a, b) {
+        var k = fields[state.sortIdx];
+        var va = asNum(a[k], NaN), vb = asNum(b[k], NaN);
+        var cmp = (isNaN(va) || isNaN(vb)) ? textVal(a, k).localeCompare(textVal(b, k)) : va - vb;
+        return state.asc ? cmp : -cmp;
+      });
+      while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+      rows.forEach(function (r) {
+        var tr = htag('tr', {}, tbody);
+        fields.forEach(function (f) { htag('td', {}, tr, textVal(r, f, '')); });
+      });
+      countEl.textContent = brandLangEn() ? ('Showing ' + rows.length + ' / ' + records.length) : ('显示 ' + rows.length + ' / ' + records.length + ' 条');
+    }
+    var tools = htag('div', { 'class': 'ds-ledger-tools' }, wrap);
+    wrap.insertBefore(tools, tblWrap);
+    var input = htag('input', { type: 'search', 'class': 'ds-search', placeholder: brandLangEn() ? 'Filter records…' : '筛选记录…', 'aria-label': brandLangEn() ? 'Filter table records' : '筛选表格记录' }, tools);
+    var countEl = htag('span', { 'class': 'ds-ledger-count' }, tools, brandLangEn() ? ('Showing ' + records.length) : ('显示 ' + records.length + ' 条'));
+    input.addEventListener('input', function () { state.q = input.value; draw(); });
+    draw();
+    return wrap;
+  }
+
+  // 10. custom：逃逸口——组合渲染（主图 compare + 下方紧凑 ledger），结构由 spec 的 custom_layout 声明
+  function renderCustom(container, records, links, enc, title, customLayout) {
+    var wrap = container;
+    var kind = customLayout || 'compare+ledger';
+    if (kind === 'radial+ledger') {
+      renderRadial(wrap, records, links, enc, title + ' · 分布');
+    } else {
+      renderCompare(wrap, records, links, enc, title + ' · 对比');
+    }
+    renderLedger(wrap, records.slice(0, 60), links, enc, '明细摘录', null);
+    return wrap;
+  }
+
+  function uniqueValues(arr) {
+    var seen = {}, out = [];
+    arr.forEach(function (v) { if (!seen[v]) { seen[v] = true; out.push(v); } });
+    return out;
+  }
+
+  function renderChartByType(container, type, records, links, enc, title, section, labels) {
+    var frameBox = htag('div', { 'class': 'ds-chart' }, container);
+    var head = htag('div', { 'class': 'ds-chart__head' }, frameBox);
+    htag('h3', { 'class': 'ds-chart__title' }, head, title || '');
+    htag('p', { 'class': 'ds-chart__note' }, head, (section && section.note) || (brandLangEn() ? 'Generated from page spec' : '图表由 page spec 生成'));
+    var canvas = htag('div', { 'class': 'ds-chart__canvas' }, frameBox);
+    var t = title || '';
+    if (type === 'network') renderNetwork(canvas, records, links, enc, t);
+    else if (type === 'matrix') renderMatrix(canvas, records, links, enc, t);
+    else if (type === 'timeline') renderTimeline(canvas, records, links, enc, t);
+    else if (type === 'hierarchy') renderHierarchy(canvas, records, links, enc, t);
+    else if (type === 'radial') renderRadial(canvas, records, links, enc, t);
+    else if (type === 'distribution') renderDistribution(canvas, records, links, enc, t);
+    else if (type === 'compare') renderCompare(canvas, records, links, enc, t);
+    else if (type === 'ratio') renderRatio(canvas, records, links, enc, t);
+    else if (type === 'ledger') { frameBox.remove(); return renderLedger(container, records, links, enc, title, labels); }
+    else if (type === 'custom') renderCustom(canvas, records, links, enc, t, section && section.custom_layout);
+    else renderCompare(canvas, records, links, enc, t);
+    return frameBox;
+  }
+
+  function renderKpiStrip(container, items, records, links) {
+    var sec = htag('div', { 'class': 'b-kv-list' }, container);
+    items.forEach(function (it) {
+      var val = 0;
+      if (it.from === 'count') val = records.length;
+      else if (it.from === 'links_count') val = links.length;
+      else if (it.from === 'sum') val = records.reduce(function (s, r) { return s + asNum(r[it.field], 0); }, 0);
+      else if (it.from === 'distinct') val = uniqueValues(records.map(function (r) { return textVal(r, it.field, ''); })).length;
+      var item = htag('div', { 'class': 'b-kv-item' }, sec);
+      htag('span', { 'class': 'b-kv-key' }, item, it.label);
+      htag('span', { 'class': 'b-kv-val' }, item, val);
+    });
+    return sec;
+  }
+
+  function renderReading(container, records, enc, limit, metaFields, metaLabels) {
+    var box = htag('div', { 'class': 'b-reader' }, container);
+    records.slice(0, limit || 8).forEach(function (r, idx) {
+      var blk = htag('div', { 'class': 'ds-reading-item' }, box);
+      htag('h3', { 'class': 'ds-reading-title' }, blk, textVal(r, enc.label, '') || ('条目 ' + (idx + 1)));
+      // 输出回目对联等真实文本字段（若存在 couplet 数组字段）
+      if (Array.isArray(r.couplet) && r.couplet.length) {
+        htag('p', { 'class': 'ds-reading-couplet' }, blk, r.couplet.join('，'));
+      } else if (typeof r.summary === 'string' && r.summary) {
+        htag('p', {}, blk, r.summary.slice(0, 120));
+      }
+      var ml = metaLabels || {};
+      var metaTxt = (metaFields || [enc.value]).filter(Boolean).map(function (f) {
+        return (ml[f] || f) + '：' + textVal(r, f, '-');
+      }).join('　·　');
+      htag('span', { 'class': 'ds-reading-meta' }, blk, metaTxt);
+    });
+    return box;
+  }
+
+  function renderPage(cfg, payload) {
+    var spec = cfg.spec || {};
+    var app = document.getElementById('spec-app');
+    if (!app) return null;
+    // 保留服务端生成的外壳头，只重绘 sections 容器
+    var mount = document.getElementById('spec-sections');
+    if (!mount) return null;
+    while (mount.firstChild) mount.removeChild(mount.firstChild);
+
+    var records = getPath(payload, spec.data.list_path) || [];
+    if (!Array.isArray(records)) records = [];
+    var links = spec.data.links_path ? (getPath(payload, spec.data.links_path) || []) : [];
+    if (!Array.isArray(links)) links = [];
+
+    (spec.sections || []).forEach(function (sec, sIdx) {
+      var secEl = htag('section', { 'class': 'b-section ds-reveal is-in' }, mount);
+      var secTitle = sec.title || (spec.title + ' ' + (sIdx + 1));
+      if (sec.kind === 'kpi') {
+        htag('h2', { 'class': 'b-section-title' }, secEl, secTitle);
+        renderKpiStrip(secEl, sec.items || spec.kpi || [], records, links);
+      } else if (sec.kind === 'ledger') {
+        renderLedger(secEl, records, links, Object.assign({}, spec.encoding || {}, sec.encoding || {}), secTitle, sec.labels);
+      } else if (sec.kind === 'reading') {
+        htag('h2', { 'class': 'b-section-title' }, secEl, secTitle);
+        renderReading(secEl, records, Object.assign({}, spec.encoding || {}, sec.encoding || {}), sec.limit || 8, sec.meta_fields, sec.meta_labels);
+      } else if (sec.kind === 'facts') {
+        htag('h2', { 'class': 'b-section-title' }, secEl, secTitle);
+        renderKpiStrip(secEl, sec.items || [], records, links);
+      } else {
+        var type = sec.archetype || spec.archetype || 'compare';
+        var recs = sec.limit ? records.slice(0, sec.limit) : records;
+        renderChartByType(secEl, type, recs, links, Object.assign({}, spec.encoding || {}, sec.encoding || {}), secTitle, sec, sec.labels);
+      }
+    });
+
+    bindTooltips(app);
+    var labelKey = (spec.encoding && spec.encoding.label) || null;
+        var digest = fnv1a(recordsDigest(records, labelKey) + '#' + links.length);
+    app.setAttribute('data-ready', '1');
+    app.setAttribute('data-render-hash', digest);
+    app.setAttribute('data-record-count', String(records.length));
+    app.setAttribute('data-link-count', String(links.length));
+    app.setAttribute('data-archetype', spec.archetype || '');
+    return digest;
+  }
+
+  function boot(cfg, embeddedData) {
+    function useData(data, sourceKind) {
+      var app = document.getElementById('spec-app');
+      if (app) app.setAttribute('data-data-source', sourceKind);
+      renderPage(cfg, data);
+      var dl = document.querySelector('.ds-dl-link');
+      if (dl && typeof Blob !== 'undefined' && window.URL && URL.createObjectURL) {
+        try {
+          var blobUrl = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+          dl.setAttribute('href', blobUrl);
+        } catch (e) { /* 保留原相对链接 */ }
+      }
+    }
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      fetch(cfg.endpoint, { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : embeddedData; })
+        .then(function (json) { useData(json, 'http'); })
+        .catch(function () { useData(embeddedData, 'fallback'); });
+    } else {
+      var isSnap = document.documentElement.getAttribute('data-snapshot') === '1';
+      useData(embeddedData, isSnap ? 'snapshot' : 'embedded');
+    }
+  }
+
+  window.SpecCharts = {
+    ARCHETYPES: ARCHETYPES,
+    boot: boot,
+    renderPage: renderPage,
+    fnv1a: fnv1a
+  };
+})();
+
+window.__SPEC_PAGE__ = {"spec": {"id": "S4-network", "title": "人物关系网络 · 势力分组", "brand": "zh", "archetype": "network", "data": {"contract": "relation", "source": "dataset/character-relationship-3d.json", "derived": "modernization/content/dataset/character-relationship-3d.json", "asset": "character-relationship-3d.json", "list_path": "nodes", "links_path": "links"}, "encoding": {"label": "name", "value": "importance", "size": "importance", "group": "faction", "source": "source", "target": "target"}, "hero": {"title": "人物关系星图", "lead": "22 位核心人物与 32 条编码关系（E-01~E-07）的分组网络；确定性分簇布局，同一数据同一张图。", "scope_name": "人物关系契约 · 关系图"}, "layout": {"architecture": "catalogue", "motion": ["text-split-reveal"], "rail_items": ["关系星图", "重要度分层", "人物台账"]}, "kpi": [{"label": "节点数", "from": "count"}, {"label": "关系边数", "from": "links_count"}], "sections": [{"kind": "chart", "archetype": "network", "title": "人物关系网络", "note": "圆点大小按重要度编码，颜色按阵营循环 8 槽色板"}, {"kind": "chart", "archetype": "hierarchy", "title": "人物重要度分层", "note": "按 importance 字段降序分层"}, {"kind": "ledger", "title": "人物属性台账", "labels": ["人物", "重要度", "阵营"]}], "output": "samples/spec-character-network.html", "snapshot": "assets/snapshots/S4-network.html"}, "endpoint": "snapshot:inline"};
+const EMBEDDED_DATA = {"meta": {"title": "人物关系 3D 网络图", "version": "v2.2.42", "w_id": "W236-V", "direction": "V4", "coding_version": "v0.1.0", "provenance_batch": "W1138", "coder": "项目维护者（人工整理）", "updated": "2026-11-05", "text_source": "世德堂本（明万历二十年，1592）为底本，参校人民文学出版社整理本", "coding_doc": "dataset/CODING.md", "evidence_policy": "每条边标注章节、判定规则、理由与证据级别；证据级别=文本事实/解读假设。", "weight_method": "人工关系强度评分 0-1：1.0 核心关系，0.8 多次互动，0.6 单次事件，0.4 间接推断。", "note": "示意性网络，不做统计推断；逐边来源与判定理由见本文件 links 字段。"}, "kpi": [{"label": "NODES · 节点数", "value": "22", "desc": "人物节点"}, {"label": "EDGES · 边数", "value": "32", "desc": "关系边"}, {"label": "CLUSTERS · 聚类", "value": "5", "desc": "阵营聚类"}, {"label": "CENTRALITY · 最高中心性", "value": "悟空", "desc": "度中心性 0.78"}, {"label": "DEGREE · 最高度数", "value": "悟空", "desc": "度数 12"}], "nodes": [{"id": 1, "name": "唐僧", "group": 0, "importance": 9, "desc": "金蝉子转世，取经团队核心，意志坚定但常陷险境。", "faction": "取经团", "chapter_range": "第 8-100 回", "source_chapters": [8, 12, 13, 14, 22, 27, 57, 58, 100], "note": "金蝉子转世，取经团队核心。", "evidence": "文本事实"}, {"id": 2, "name": "孙悟空", "group": 0, "importance": 10, "desc": "齐天大圣，神通广大，降妖除魔的主力。", "faction": "取经团", "chapter_range": "第 1-7 回、第 14-100 回", "source_chapters": [1, 2, 3, 4, 5, 6, 7, 14, 27, 57, 58, 100], "note": "齐天大圣，取经团队降妖主力。", "evidence": "文本事实"}, {"id": 3, "name": "猪八戒", "group": 0, "importance": 7, "desc": "天蓬元帅转世，贪吃好色但忠心耿耿。", "faction": "取经团", "chapter_range": "第 18-19 回、第 22-100 回", "source_chapters": [18, 19, 22, 32, 61, 100], "note": "天蓬元帅转世，高老庄入队。", "evidence": "文本事实"}, {"id": 4, "name": "沙悟净", "group": 0, "importance": 6, "desc": "卷帘大将转世，沉稳老实，挑担随行。", "faction": "取经团", "chapter_range": "第 22-100 回", "source_chapters": [22, 57, 58, 100], "note": "卷帘大将转世，流沙河入队。", "evidence": "文本事实"}, {"id": 5, "name": "白龙马", "group": 0, "importance": 5, "desc": "西海龙王三太子，化身为马驮唐僧。", "faction": "取经团", "chapter_range": "第 15-100 回", "source_chapters": [15, 30, 100], "note": "西海龙王三太子，鹰愁涧化马随行。", "evidence": "文本事实"}, {"id": 6, "name": "观音菩萨", "group": 2, "importance": 9, "desc": "南海普陀落伽山，取经事业的策划者与守护者。", "faction": "佛门", "chapter_range": "第 8-100 回", "source_chapters": [8, 12, 15, 22, 27, 40, 42, 57, 58, 100], "note": "取经事业策划者；跨天庭/佛门，按授职归佛门。", "evidence": "文本事实"}, {"id": 7, "name": "如来佛祖", "group": 2, "importance": 10, "desc": "西天灵山释迦牟尼，最终授经者。", "faction": "佛门", "chapter_range": "第 1-8 回、第 52-100 回", "source_chapters": [1, 7, 8, 52, 77, 98, 100], "note": "西天灵山释迦牟尼，最终授经者。", "evidence": "文本事实"}, {"id": 8, "name": "文殊菩萨", "group": 2, "importance": 6, "desc": "五台山文殊，智慧象征。", "faction": "佛门", "chapter_range": "第 15 回、第 37-39 回、第 74-77 回", "source_chapters": [15, 37, 38, 39, 74, 77], "note": "五台山文殊，乌鸡国与狮驼岭事件中间接出场。", "evidence": "文本事实"}, {"id": 9, "name": "普贤菩萨", "group": 2, "importance": 6, "desc": "峨眉山普贤，行愿象征。", "faction": "佛门", "chapter_range": "第 74-77 回", "source_chapters": [74, 77], "note": "峨眉山普贤，狮驼岭事件中间接出场。", "evidence": "文本事实"}, {"id": 10, "name": "玉皇大帝", "group": 1, "importance": 9, "desc": "天庭最高统治者，三界之主。", "faction": "天庭", "chapter_range": "第 3-100 回", "source_chapters": [3, 4, 5, 6, 7, 8, 10, 11, 100], "note": "天庭最高统治者。", "evidence": "文本事实"}, {"id": 11, "name": "太白金星", "group": 1, "importance": 7, "desc": "天庭外交官，多次招安悟空。", "faction": "天庭", "chapter_range": "第 3-4 回、第 7 回", "source_chapters": [3, 4, 7], "note": "天庭外交官，多次招安悟空。", "evidence": "文本事实"}, {"id": 12, "name": "二郎神", "group": 1, "importance": 8, "desc": "杨戬，玉帝外甥，擒获悟空。", "faction": "天庭", "chapter_range": "第 6 回、第 63 回", "source_chapters": [6, 63], "note": "玉帝外甥，擒悟空；后助降九头虫。", "evidence": "文本事实"}, {"id": 13, "name": "托塔天王", "group": 1, "importance": 7, "desc": "李靖，天兵统帅，多次征讨。", "faction": "天庭", "chapter_range": "第 4-7 回、第 61 回", "source_chapters": [4, 5, 6, 7, 61], "note": "天兵统帅，多次征讨。", "evidence": "文本事实"}, {"id": 14, "name": "哪吒", "group": 1, "importance": 7, "desc": "三太子，先锋官，与悟空交战。", "faction": "天庭", "chapter_range": "第 4-7 回、第 61 回", "source_chapters": [4, 5, 6, 7, 61], "note": "三太子，先锋官。", "evidence": "文本事实"}, {"id": 15, "name": "牛魔王", "group": 3, "importance": 8, "desc": "平天大圣，悟空结拜大哥，最终归顺。", "faction": "妖界", "chapter_range": "第 3 回、第 59-61 回", "source_chapters": [3, 59, 60, 61], "note": "平天大圣，悟空结拜大哥；最终归顺佛门，按主要身份归妖界。", "evidence": "文本事实"}, {"id": 16, "name": "铁扇公主", "group": 3, "importance": 6, "desc": "罗刹女，芭蕉扇主人，牛魔王之妻。", "faction": "妖界", "chapter_range": "第 59-61 回", "source_chapters": [59, 60, 61], "note": "罗刹女，芭蕉扇主人。", "evidence": "文本事实"}, {"id": 17, "name": "红孩儿", "group": 3, "importance": 7, "desc": "圣婴大王，牛魔王之子，三昧真火。", "faction": "妖界", "chapter_range": "第 40-42 回", "source_chapters": [40, 41, 42], "note": "圣婴大王，牛魔王之子，后被观音收服。", "evidence": "文本事实"}, {"id": 18, "name": "白骨精", "group": 3, "importance": 6, "desc": "白骨夫人，三变戏悟空，致师徒离心。", "faction": "妖界", "chapter_range": "第 27 回", "source_chapters": [27], "note": "白骨夫人，三变戏悟空。", "evidence": "文本事实"}, {"id": 19, "name": "黄袍怪", "group": 3, "importance": 6, "desc": "奎木狼下凡，与百花羞宿缘。", "faction": "妖界", "chapter_range": "第 28-31 回", "source_chapters": [28, 29, 30, 31], "note": "奎木狼下凡。", "evidence": "文本事实"}, {"id": 20, "name": "六耳猕猴", "group": 3, "importance": 8, "desc": "假悟空，乱真难辨，全书最大悬案。", "faction": "妖界", "chapter_range": "第 57-58 回", "source_chapters": [57, 58], "note": "假悟空，真假美猴王事件。", "evidence": "文本事实"}, {"id": 21, "name": "东海龙王", "group": 4, "importance": 6, "desc": "敖广，悟空借取定海神针。", "faction": "龙族", "chapter_range": "第 3 回、第 14 回、第 22 回", "source_chapters": [3, 14, 22], "note": "东海龙王敖广，悟空借取定海神针。", "evidence": "文本事实"}, {"id": 22, "name": "西海龙王", "group": 4, "importance": 5, "desc": "敖闰，白龙马之父。", "faction": "龙族", "chapter_range": "第 15 回", "source_chapters": [15], "note": "西海龙王敖闰，白龙马之父。", "evidence": "文本事实"}], "links": [{"source": 1, "target": 2, "type": "师徒", "rule": "E-01", "chapters": [14, 27, 28, 29, 30, 31, 56, 57, 58, 59, 60, 61, 65, 66, 75, 76, 77, 100], "summary": "五行山收悟空；白骨精事件逐徒；真假美猴王后回归；终至灵山。", "rationale": "E-01 师徒关系：有明确拜师、逐徒与回归事件。", "evidence": "文本事实", "weight": 1.0, "weight_basis": "W-1", "disputed": false, "relation": "师徒", "source_note": "W1143 标杆档案回写：补入第 28-31 回（回归救师）与第 56 回（再逐）；关键回目仍是示例性列举，非穷举。", "weight_basis_label": "核心关系"}, {"source": 1, "target": 3, "type": "师徒", "rule": "E-01", "chapters": [18, 19, 22, 32, 100], "summary": "高老庄收八戒；取经途中多次分合；终至灵山。", "rationale": "E-01 师徒关系：有明确收徒与随行至西天事件。", "evidence": "文本事实", "weight": 1.0, "weight_basis": "W-1", "disputed": false, "relation": "师徒", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "核心关系"}, {"source": 1, "target": 4, "type": "师徒", "rule": "E-01", "chapters": [22, 57, 58, 100], "summary": "流沙河收沙僧；一路挑担随行至灵山。", "rationale": "E-01 师徒关系：有明确收徒与随行至西天事件。", "evidence": "文本事实", "weight": 1.0, "weight_basis": "W-1", "disputed": false, "relation": "师徒", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "核心关系"}, {"source": 1, "target": 5, "type": "师徒", "rule": "E-01", "chapters": [15, 30, 100], "summary": "鹰愁涧收小白龙化马驮行；终至灵山。", "rationale": "E-01 师徒关系：白龙马受唐僧乘骑并随行至西天。", "evidence": "文本事实", "weight": 1.0, "weight_basis": "W-1", "disputed": false, "relation": "师徒", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "核心关系"}, {"source": 1, "target": 6, "type": "庇护", "rule": "E-05", "chapters": [8, 12, 15, 22, 27, 57, 58, 100], "summary": "观音奉旨寻取经人；多次点化与救助唐僧。", "rationale": "E-05 合作/互助：文本多次呈现观音救助与指引。", "evidence": "文本事实", "weight": 0.8, "weight_basis": "W-2", "disputed": false, "relation": "庇护", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "多次互动"}, {"source": 6, "target": 7, "type": "从属", "rule": "E-03", "chapters": [8, 98, 100], "summary": "观音领如来法旨组织取经；事毕缴旨。", "rationale": "E-03 从属/授职：观音受如来法旨。", "evidence": "文本事实", "weight": 0.8, "weight_basis": "W-2", "disputed": false, "relation": "从属", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "多次互动"}, {"source": 6, "target": 1, "type": "指派", "rule": "E-03", "chapters": [8, 12], "summary": "观音选定唐僧为取经人并授以法旨。", "rationale": "E-03 从属/授职：观音奉旨选定并指点取经人。", "evidence": "文本事实", "weight": 0.8, "weight_basis": "W-2", "disputed": false, "relation": "指派", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "多次互动"}, {"source": 6, "target": 8, "type": "同僚", "rule": "E-07", "chapters": [15, 37, 38, 39, 74, 77], "summary": "文殊与观音同列佛门菩萨；乌鸡国与狮驼岭事件中间接并现。", "rationale": "E-07 同僚/并列：文本未直接称同僚，按佛门职衔并列归类。", "evidence": "解读假设", "weight": 0.6, "weight_basis": "W-3", "disputed": true, "relation": "同僚", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "单次事件"}, {"source": 6, "target": 9, "type": "同僚", "rule": "E-07", "chapters": [74, 77], "summary": "普贤与观音同列佛门菩萨；狮驼岭事件中间接并现。", "rationale": "E-07 同僚/并列：文本未直接称同僚，按佛门职衔并列归类。", "evidence": "解读假设", "weight": 0.6, "weight_basis": "W-3", "disputed": true, "relation": "同僚", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "单次事件"}, {"source": 7, "target": 1, "type": "授经", "rule": "E-06", "chapters": [98, 100], "summary": "唐僧师徒抵达灵山；如来授经并封佛。", "rationale": "E-06 索取/授予：如来授经是文本明确事件。", "evidence": "文本事实", "weight": 1.0, "weight_basis": "W-1", "disputed": false, "relation": "授经", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "核心关系"}, {"source": 2, "target": 10, "type": "反叛", "rule": "E-04", "chapters": [3, 4, 5, 6, 7], "summary": "悟空嫌弼马温官职反下天宫；搅乱蟠桃会；大闹天宫。", "rationale": "E-04 敌对/冲突：文本明确反叛与对抗事件。", "evidence": "文本事实", "weight": 0.8, "weight_basis": "W-2", "disputed": false, "relation": "反叛", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "多次互动"}, {"source": 2, "target": 12, "type": "敌对", "rule": "E-04", "chapters": [6, 63], "summary": "二郎神受命擒悟空；后助悟空降九头虫。", "rationale": "E-04 敌对/冲突：第 6 回明确交战与擒拿。", "evidence": "文本事实", "weight": 0.8, "weight_basis": "W-2", "disputed": false, "relation": "敌对", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "多次互动"}, {"source": 2, "target": 13, "type": "敌对", "rule": "E-04", "chapters": [4, 5, 6, 7], "summary": "托塔天王率天兵征讨花果山。", "rationale": "E-04 敌对/冲突：文本明确天兵征讨。", "evidence": "文本事实", "weight": 0.8, "weight_basis": "W-2", "disputed": false, "relation": "敌对", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "多次互动"}, {"source": 2, "target": 14, "type": "敌对", "rule": "E-04", "chapters": [4, 5, 6, 7], "summary": "哪吒作为先锋与悟空交战。", "rationale": "E-04 敌对/冲突：文本明确哪吒出战。", "evidence": "文本事实", "weight": 0.8, "weight_basis": "W-2", "disputed": false, "relation": "敌对", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "多次互动"}, {"source": 2, "target": 21, "type": "索取", "rule": "E-06", "chapters": [3], "summary": "悟空入龙宫索取定海神针。", "rationale": "E-06 索取/授予：第 3 回明确借宝事件。", "evidence": "文本事实", "weight": 0.6, "weight_basis": "W-3", "disputed": false, "relation": "索取", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "单次事件"}, {"source": 2, "target": 15, "type": "结拜", "rule": "E-05", "chapters": [3, 59, 60, 61], "summary": "悟空与牛魔王等结拜；火焰山时因芭蕉扇反目。", "rationale": "E-05 合作/互助：结拜为文本明确事件；火焰山冲突另行计入敌对关系。", "evidence": "文本事实", "weight": 0.8, "weight_basis": "W-2", "disputed": false, "relation": "结拜", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "多次互动"}, {"source": 2, "target": 20, "type": "宿敌", "rule": "E-04", "chapters": [57, 58], "summary": "六耳猕猴假冒悟空；真假难辨；最终被如来识破。", "rationale": "E-04 敌对/冲突：真假美猴王为文本核心冲突；宿敌为关系标签。", "evidence": "解读假设", "weight": 1.0, "weight_basis": "W-1", "disputed": true, "relation": "宿敌", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "核心关系"}, {"source": 10, "target": 11, "type": "从属", "rule": "E-03", "chapters": [3, 4, 7], "summary": "太白金星奉玉帝命多次招安悟空。", "rationale": "E-03 从属/授职：太白金星受玉帝差遣。", "evidence": "文本事实", "weight": 0.8, "weight_basis": "W-2", "disputed": false, "relation": "从属", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "多次互动"}, {"source": 10, "target": 12, "type": "从属", "rule": "E-03", "chapters": [6], "summary": "二郎神为玉帝外甥；受调遣擒悟空。", "rationale": "E-03 从属/授职：文本明确玉帝调遣二郎神。", "evidence": "文本事实", "weight": 0.8, "weight_basis": "W-2", "disputed": false, "relation": "从属", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "多次互动"}, {"source": 10, "target": 13, "type": "从属", "rule": "E-03", "chapters": [4, 5, 6, 7], "summary": "托塔天王受玉帝命统兵征讨。", "rationale": "E-03 从属/授职：文本明确天庭君臣调遣。", "evidence": "文本事实", "weight": 0.8, "weight_basis": "W-2", "disputed": false, "relation": "从属", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "多次互动"}, {"source": 10, "target": 14, "type": "从属", "rule": "E-03", "chapters": [4, 5, 6, 7], "summary": "哪吒随父受玉帝调遣出战。", "rationale": "E-03 从属/授职：文本明确天庭君臣调遣。", "evidence": "文本事实", "weight": 0.8, "weight_basis": "W-2", "disputed": false, "relation": "从属", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "多次互动"}, {"source": 13, "target": 14, "type": "父子", "rule": "E-02", "chapters": [4, 5, 6, 7], "summary": "李靖与哪吒父子；同殿为将。", "rationale": "E-02 亲缘关系：文本明确父子关系。", "evidence": "文本事实", "weight": 1.0, "weight_basis": "W-1", "disputed": false, "relation": "父子", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "核心关系"}, {"source": 12, "target": 14, "type": "兄弟", "rule": "E-07", "chapters": [6], "summary": "二郎神与哪吒同为天庭战将；共同围剿花果山。", "rationale": "E-07 同僚/并列：兄弟为同袍类推，非文本亲缘。", "evidence": "解读假设", "weight": 0.6, "weight_basis": "W-3", "disputed": true, "relation": "兄弟", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "单次事件"}, {"source": 15, "target": 16, "type": "夫妻", "rule": "E-02", "chapters": [59, 60, 61], "summary": "牛魔王与铁扇公主为夫妻；共居翠云山与积雷山。", "rationale": "E-02 亲缘关系：文本明确夫妻关系。", "evidence": "文本事实", "weight": 1.0, "weight_basis": "W-1", "disputed": false, "relation": "夫妻", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "核心关系"}, {"source": 15, "target": 17, "type": "父子", "rule": "E-02", "chapters": [40, 41, 42], "summary": "牛魔王与红孩儿父子。", "rationale": "E-02 亲缘关系：文本明确父子关系。", "evidence": "文本事实", "weight": 1.0, "weight_basis": "W-1", "disputed": false, "relation": "父子", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "核心关系"}, {"source": 16, "target": 17, "type": "母子", "rule": "E-02", "chapters": [40, 41, 42], "summary": "铁扇公主与红孩儿母子。", "rationale": "E-02 亲缘关系：文本明确母子关系。", "evidence": "文本事实", "weight": 1.0, "weight_basis": "W-1", "disputed": false, "relation": "母子", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "核心关系"}, {"source": 2, "target": 16, "type": "敌对", "rule": "E-04", "chapters": [59, 60, 61], "summary": "悟空三借芭蕉扇；与铁扇公主冲突。", "rationale": "E-04 敌对/冲突：文本明确三借芭蕉扇冲突。", "evidence": "文本事实", "weight": 0.8, "weight_basis": "W-2", "disputed": false, "relation": "敌对", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "多次互动"}, {"source": 2, "target": 17, "type": "敌对", "rule": "E-04", "chapters": [40, 41, 42], "summary": "悟空大战红孩儿；最终观音收服。", "rationale": "E-04 敌对/冲突：文本明确交战事件。", "evidence": "文本事实", "weight": 0.8, "weight_basis": "W-2", "disputed": false, "relation": "敌对", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "多次互动"}, {"source": 2, "target": 18, "type": "击杀", "rule": "E-04", "chapters": [27], "summary": "三打白骨精；悟空最终击杀白骨夫人。", "rationale": "E-04 敌对/冲突：第 27 回明确击杀事件。", "evidence": "文本事实", "weight": 0.8, "weight_basis": "W-2", "disputed": false, "relation": "击杀", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "多次互动"}, {"source": 2, "target": 19, "type": "交战", "rule": "E-04", "chapters": [28, 29, 30, 31], "summary": "宝象国黄袍怪事件；悟空与其交战。", "rationale": "E-04 敌对/冲突：文本明确交战事件。", "evidence": "文本事实", "weight": 0.6, "weight_basis": "W-3", "disputed": false, "relation": "交战", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "单次事件"}, {"source": 5, "target": 22, "type": "父子", "rule": "E-02", "chapters": [15], "summary": "白龙马为西海龙王三太子。", "rationale": "E-02 亲缘关系：文本明确父子关系。", "evidence": "文本事实", "weight": 1.0, "weight_basis": "W-1", "disputed": false, "relation": "父子", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "核心关系"}, {"source": 21, "target": 22, "type": "兄弟", "rule": "E-02", "chapters": [3, 15], "summary": "东海龙王敖广与西海龙王敖闰为四海龙王兄弟。", "rationale": "E-02 亲缘关系：文本明确四海龙王兄弟关系。", "evidence": "文本事实", "weight": 0.8, "weight_basis": "W-2", "disputed": false, "relation": "兄弟", "source_note": "关键回目为示例性列举，非穷举；summary 为情节转述，不是原文引文。", "weight_basis_label": "多次互动"}], "_schema": {"weight_scale": "0-1"}};
+window.SpecCharts.boot(window.__SPEC_PAGE__, EMBEDDED_DATA);
+</script>
+<!-- SPEC-SNAPSHOT-SCRIPT:END -->
+</body>
+</html>

@@ -1,0 +1,73 @@
+{
+  "id": "S4-network",
+  "title": "人物关系网络 · 势力分组",
+  "brand": "zh",
+  "archetype": "network",
+  "data": {
+    "contract": "relation",
+    "source": "dataset/character-relationship-3d.json",
+    "derived": "modernization/content/dataset/character-relationship-3d.json",
+    "asset": "character-relationship-3d.json",
+    "list_path": "nodes",
+    "links_path": "links"
+  },
+  "encoding": {
+    "label": "name",
+    "value": "importance",
+    "size": "importance",
+    "group": "faction",
+    "source": "source",
+    "target": "target"
+  },
+  "hero": {
+    "title": "人物关系星图",
+    "lead": "22 位核心人物与 32 条编码关系（E-01~E-07）的分组网络；确定性分簇布局，同一数据同一张图。",
+    "scope_name": "人物关系契约 · 关系图"
+  },
+  "layout": {
+    "architecture": "catalogue",
+    "motion": [
+      "text-split-reveal"
+    ],
+    "rail_items": [
+      "关系星图",
+      "重要度分层",
+      "人物台账"
+    ]
+  },
+  "kpi": [
+    {
+      "label": "节点数",
+      "from": "count"
+    },
+    {
+      "label": "关系边数",
+      "from": "links_count"
+    }
+  ],
+  "sections": [
+    {
+      "kind": "chart",
+      "archetype": "network",
+      "title": "人物关系网络",
+      "note": "圆点大小按重要度编码，颜色按阵营循环 8 槽色板"
+    },
+    {
+      "kind": "chart",
+      "archetype": "hierarchy",
+      "title": "人物重要度分层",
+      "note": "按 importance 字段降序分层"
+    },
+    {
+      "kind": "ledger",
+      "title": "人物属性台账",
+      "labels": [
+        "人物",
+        "重要度",
+        "阵营"
+      ]
+    }
+  ],
+  "output": "samples/spec-character-network.html",
+  "snapshot": "assets/snapshots/S4-network.html"
+}

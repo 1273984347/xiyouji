@@ -1,0 +1,131 @@
+{
+  "id": "S1-home",
+  "title": "取经录 · 首页样板",
+  "brand": "zh",
+  "archetype": "timeline",
+  "data": {
+    "contract": "event",
+    "source": "dataset/chapters-metadata.json",
+    "derived": "modernization/content/dataset/chapters-metadata.json",
+    "asset": "chapters-metadata.json",
+    "list_path": "chapters"
+  },
+  "encoding": {
+    "label": "full_title",
+    "value": "word_count",
+    "x": "num",
+    "group": null
+  },
+  "hero": {
+    "title": "取经录",
+    "lead": "以百回为纲，逐回核字句、列人物、标地点。本页由 page spec 从百回元数据契约生成。",
+    "scope_name": "百回总目 · 读者版"
+  },
+  "layout": {
+    "architecture": "catalogue",
+    "motion": [
+      "text-split-reveal"
+    ],
+    "rail_items": [
+      "百回总览",
+      "篇幅分布",
+      "名录检索",
+      "回目选读"
+    ]
+  },
+  "kpi": [
+    {
+      "label": "收录回数",
+      "from": "count"
+    },
+    {
+      "label": "字数合计",
+      "from": "sum",
+      "field": "word_count"
+    }
+  ],
+  "sections": [
+    {
+      "kind": "kpi",
+      "title": "全书包络",
+      "items": [
+        {
+          "label": "收录回数",
+          "from": "count"
+        },
+        {
+          "label": "字数合计",
+          "from": "sum",
+          "field": "word_count"
+        }
+      ]
+    },
+    {
+      "kind": "chart",
+      "archetype": "compare",
+      "title": "百回篇幅逐项对比",
+      "note": "按契约字段 word_count 绘制全部 100 回"
+    },
+    {
+      "kind": "chart",
+      "archetype": "distribution",
+      "title": "百回篇幅升序分布",
+      "note": "由短至长排列百回篇幅"
+    },
+    {
+      "kind": "chart",
+      "archetype": "timeline",
+      "title": "百回时序脉络",
+      "note": "第 1 回至第 100 回逐回节点"
+    },
+    {
+      "kind": "chart",
+      "archetype": "ratio",
+      "title": "首列人物分组占比",
+      "note": "按各回 main_characters 首项分组（Top 7 + 其他）",
+      "encoding": {
+        "group": "main_characters"
+      }
+    },
+    {
+      "kind": "ledger",
+      "title": "百回名录台账",
+      "labels": [
+        "回目全称",
+        "字数",
+        "回序"
+      ]
+    },
+    {
+      "kind": "reading",
+      "title": "前十回回目选读",
+      "limit": 10,
+      "meta_fields": [
+        "word_count",
+        "num"
+      ],
+      "meta_labels": {
+        "word_count": "字数",
+        "num": "回序"
+      }
+    },
+    {
+      "kind": "facts",
+      "title": "结构与去重核对",
+      "items": [
+        {
+          "label": "回目编号唯一数",
+          "from": "distinct",
+          "field": "num"
+        },
+        {
+          "label": "回目全称重数唯一数",
+          "from": "distinct",
+          "field": "full_title"
+        }
+      ]
+    }
+  ],
+  "output": "samples/spec-home.html",
+  "snapshot": "assets/snapshots/S1-home.html"
+}

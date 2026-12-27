@@ -1,0 +1,796 @@
+{
+  "datasets": [
+    {
+      "id": "dataset-81-hardships",
+      "type": "dataset",
+      "title": "81-hardships",
+      "path": "dataset/81-hardships.json",
+      "schema": "dataset/_schemas/81-hardships.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "by_cause",
+        "by_difficulty",
+        "by_ending",
+        "cross_cause_ending",
+        "hardships",
+        "total"
+      ],
+      "original_path": "dataset/81-hardships.json",
+      "size_bytes": 17083
+    },
+    {
+      "id": "dataset-ai-dialogue",
+      "type": "dataset",
+      "title": "ai-dialogue",
+      "path": "dataset/ai-dialogue.json",
+      "schema": "dataset/_schemas/ai-dialogue.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "celebrities",
+        "journey_quotes",
+        "quick_topics"
+      ],
+      "original_path": "dataset/ai-dialogue.json",
+      "size_bytes": 20769
+    },
+    {
+      "id": "dataset-cave-estate",
+      "type": "dataset",
+      "title": "cave-estate",
+      "path": "dataset/cave-estate.json",
+      "schema": "dataset/_schemas/cave-estate.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "by_owner_rank",
+        "by_region",
+        "caves",
+        "top_luxury"
+      ],
+      "original_path": "dataset/cave-estate.json",
+      "size_bytes": 20201
+    },
+    {
+      "id": "dataset-century-dialogue",
+      "type": "dataset",
+      "title": "century-dialogue",
+      "path": "dataset/century-dialogue.json",
+      "schema": "dataset/_schemas/century-dialogue.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "roundtable_topics",
+        "triangle_dialogue"
+      ],
+      "original_path": "dataset/century-dialogue.json",
+      "size_bytes": 1871
+    },
+    {
+      "id": "dataset-chapter-structure-graph",
+      "type": "dataset",
+      "title": "回目结构图谱",
+      "path": "dataset/chapter-structure-graph.json",
+      "schema": "dataset/_schemas/chapter-structure-graph.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "cluster",
+        "heatmap",
+        "kpi",
+        "meta",
+        "wordCount"
+      ],
+      "original_path": "dataset/chapter-structure-graph.json",
+      "size_bytes": 8262
+    },
+    {
+      "id": "dataset-chapters-metadata",
+      "type": "dataset",
+      "title": "A1 逐回结构化元数据",
+      "path": "dataset/chapters-metadata.json",
+      "schema": "dataset/_schemas/chapters-metadata.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "chapters",
+        "meta"
+      ],
+      "original_path": "dataset/chapters-metadata.json",
+      "size_bytes": 48364
+    },
+    {
+      "id": "dataset-character-relationship-3d",
+      "type": "dataset",
+      "title": "人物关系 3D 网络图",
+      "path": "dataset/character-relationship-3d.json",
+      "schema": "dataset/_schemas/character-relationship-3d.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "_schema",
+        "kpi",
+        "links",
+        "meta",
+        "nodes"
+      ],
+      "original_path": "dataset/character-relationship-3d.json",
+      "size_bytes": 30495
+    },
+    {
+      "id": "dataset-concept-device",
+      "type": "dataset",
+      "title": "concept-device",
+      "path": "dataset/concept-device.json",
+      "schema": "dataset/_schemas/concept-device.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "cipher",
+        "commentators",
+        "danmaku",
+        "detective",
+        "insights",
+        "mobius",
+        "nav",
+        "prism",
+        "radio"
+      ],
+      "original_path": "dataset/concept-device.json",
+      "size_bytes": 13482
+    },
+    {
+      "id": "dataset-criticism-history",
+      "type": "dataset",
+      "title": "criticism-history",
+      "path": "dataset/criticism-history.json",
+      "schema": "dataset/_schemas/criticism-history.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "_schema",
+        "alchemy",
+        "candidates",
+        "critics",
+        "lu_xun_words",
+        "streams",
+        "summary",
+        "triangle"
+      ],
+      "original_path": "dataset/criticism-history.json",
+      "size_bytes": 12052
+    },
+    {
+      "id": "dataset-cross-time-danmaku",
+      "type": "dataset",
+      "title": "cross-time-danmaku",
+      "path": "dataset/cross-time-danmaku.json",
+      "schema": "dataset/_schemas/cross-time-danmaku.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "age_groups",
+        "celebrity_profiles",
+        "global_adaptations",
+        "international_critics",
+        "modern_commentary",
+        "mouthpiece_quotes"
+      ],
+      "original_path": "dataset/cross-time-danmaku.json",
+      "size_bytes": 12331
+    },
+    {
+      "id": "dataset-edge-wukong-tangseng",
+      "type": "dataset",
+      "title": "唐僧—孙悟空：一条关系边的完整档案",
+      "path": "dataset/edge-wukong-tangseng.json",
+      "schema": "dataset/_schemas/edge-wukong-tangseng.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "_schema",
+        "aggregate",
+        "disputed_points",
+        "edge",
+        "events",
+        "meta",
+        "quote_policy"
+      ],
+      "original_path": "dataset/edge-wukong-tangseng.json",
+      "size_bytes": 11291
+    },
+    {
+      "id": "dataset-emotional-heatmap",
+      "type": "dataset",
+      "title": "情感热力图",
+      "path": "dataset/emotional-heatmap.json",
+      "schema": "dataset/_schemas/emotional-heatmap.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "hardships",
+        "meta",
+        "reactions",
+        "scholars"
+      ],
+      "original_path": "dataset/emotional-heatmap.json",
+      "size_bytes": 38008
+    },
+    {
+      "id": "dataset-entities-characters",
+      "type": "dataset",
+      "title": "A1 chapter-meta 实体聚合（main_characters）",
+      "path": "dataset/entities/characters.json",
+      "schema": "dataset/_schemas/entities-characters.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "count",
+        "entities",
+        "generated",
+        "method",
+        "source",
+        "title",
+        "w_id"
+      ],
+      "original_path": "dataset/entities/characters.json",
+      "size_bytes": 13064
+    },
+    {
+      "id": "dataset-entities-locations",
+      "type": "dataset",
+      "title": "A1 chapter-meta 实体聚合（locations）",
+      "path": "dataset/entities/locations.json",
+      "schema": "dataset/_schemas/entities-locations.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "count",
+        "entities",
+        "generated",
+        "method",
+        "source",
+        "title",
+        "w_id"
+      ],
+      "original_path": "dataset/entities/locations.json",
+      "size_bytes": 12171
+    },
+    {
+      "id": "dataset-famous-time-travel",
+      "type": "dataset",
+      "title": "famous-time-travel",
+      "path": "dataset/famous-time-travel.json",
+      "schema": "dataset/_schemas/famous-time-travel.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "scene_illustrations",
+        "travel_identities"
+      ],
+      "original_path": "dataset/famous-time-travel.json",
+      "size_bytes": 2201
+    },
+    {
+      "id": "dataset-four-dimensional-research-network",
+      "type": "dataset",
+      "title": "西游四维研究网络图谱",
+      "path": "dataset/four-dimensional-research-network.json",
+      "schema": "dataset/_schemas/four-dimensional-research-network.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "dimensions",
+        "indicators",
+        "meta",
+        "network",
+        "polarExtra",
+        "radar",
+        "theorists",
+        "timeline"
+      ],
+      "original_path": "dataset/four-dimensional-research-network.json",
+      "size_bytes": 13296
+    },
+    {
+      "id": "dataset-four-heavenly-kings-artifacts",
+      "type": "dataset",
+      "title": "four-heavenly-kings-artifacts",
+      "path": "dataset/four-heavenly-kings-artifacts.json",
+      "schema": "dataset/_schemas/four-heavenly-kings-artifacts.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "_schema",
+        "chord",
+        "kings",
+        "radar",
+        "timeline"
+      ],
+      "original_path": "dataset/four-heavenly-kings-artifacts.json",
+      "size_bytes": 5305
+    },
+    {
+      "id": "dataset-glossary",
+      "type": "dataset",
+      "title": "glossary",
+      "path": "dataset/glossary.json",
+      "schema": "dataset/_schemas/glossary.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "groups",
+        "note",
+        "source"
+      ],
+      "original_path": "dataset/glossary.json",
+      "size_bytes": 9811
+    },
+    {
+      "id": "dataset-guanyin-six-roles-network",
+      "type": "dataset",
+      "title": "guanyin-six-roles-network",
+      "path": "dataset/guanyin-six-roles-network.json",
+      "schema": "dataset/_schemas/guanyin-six-roles-network.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "_schema",
+        "intensity",
+        "network",
+        "radar",
+        "roles",
+        "sankey",
+        "timeline"
+      ],
+      "original_path": "dataset/guanyin-six-roles-network.json",
+      "size_bytes": 16907
+    },
+    {
+      "id": "dataset-heaven-power-network",
+      "type": "dataset",
+      "title": "heaven-power-network",
+      "path": "dataset/heaven-power-network.json",
+      "schema": "dataset/_schemas/heaven-power-network.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "hierarchy",
+        "network",
+        "radar",
+        "sankey",
+        "summary",
+        "timeline"
+      ],
+      "original_path": "dataset/heaven-power-network.json",
+      "size_bytes": 16161
+    },
+    {
+      "id": "dataset-intertextuality-network",
+      "type": "dataset",
+      "title": "intertextuality-network",
+      "path": "dataset/intertextuality-network.json",
+      "schema": "dataset/_schemas/intertextuality-network.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "intertextuality"
+      ],
+      "original_path": "dataset/intertextuality-network.json",
+      "size_bytes": 14584
+    },
+    {
+      "id": "dataset-journey-geo-semiotics",
+      "type": "dataset",
+      "title": "journey-geo-semiotics",
+      "path": "dataset/journey-geo-semiotics.json",
+      "schema": "dataset/_schemas/journey-geo-semiotics.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "links",
+        "nodes"
+      ],
+      "original_path": "dataset/journey-geo-semiotics.json",
+      "size_bytes": 1981
+    },
+    {
+      "id": "dataset-journey-map-interactive",
+      "type": "dataset",
+      "title": "取经路线交互式地图",
+      "path": "dataset/journey-map-interactive.json",
+      "schema": "dataset/_schemas/journey-map-interactive.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "kpi",
+        "meta",
+        "nodes"
+      ],
+      "original_path": "dataset/journey-map-interactive.json",
+      "size_bytes": 6461
+    },
+    {
+      "id": "dataset-language-style-radar",
+      "type": "dataset",
+      "title": "语言风格雷达图",
+      "path": "dataset/language-style-radar.json",
+      "schema": "dataset/_schemas/language-style-radar.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "characters",
+        "dimensions",
+        "kpi",
+        "meta",
+        "pca"
+      ],
+      "original_path": "dataset/language-style-radar.json",
+      "size_bytes": 2845
+    },
+    {
+      "id": "dataset-magic-system",
+      "type": "dataset",
+      "title": "magic-system",
+      "path": "dataset/magic-system.json",
+      "schema": "dataset/_schemas/magic-system.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "magic_arrays",
+        "magic_energy_sankey",
+        "magic_fire",
+        "magic_system",
+        "magic_treasures"
+      ],
+      "original_path": "dataset/magic-system.json",
+      "size_bytes": 16783
+    },
+    {
+      "id": "dataset-material-archaeology",
+      "type": "dataset",
+      "title": "material-archaeology",
+      "path": "dataset/material-archaeology.json",
+      "schema": "dataset/_schemas/material-archaeology.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "artifact_materials",
+        "cave_architecture",
+        "costume_archaeology",
+        "summary"
+      ],
+      "original_path": "dataset/material-archaeology.json",
+      "size_bytes": 27208
+    },
+    {
+      "id": "dataset-ming-political-thought-comparison",
+      "type": "dataset",
+      "title": "明代政治思想对照图谱",
+      "path": "dataset/ming-political-thought-comparison.json",
+      "schema": "dataset/_schemas/ming-political-thought-comparison.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "_schema",
+        "heatmap",
+        "kpi",
+        "meta",
+        "polar",
+        "radar",
+        "sankey",
+        "timeline"
+      ],
+      "original_path": "dataset/ming-political-thought-comparison.json",
+      "size_bytes": 5931
+    },
+    {
+      "id": "dataset-monster-capability-radar",
+      "type": "dataset",
+      "title": "妖怪能力雷达图",
+      "path": "dataset/monster-capability-radar.json",
+      "schema": "dataset/_schemas/monster-capability-radar.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "bar",
+        "kpi",
+        "kpi_extreme",
+        "meta",
+        "radar",
+        "sankey",
+        "scatter"
+      ],
+      "original_path": "dataset/monster-capability-radar.json",
+      "size_bytes": 6164
+    },
+    {
+      "id": "dataset-monster-ecology-network",
+      "type": "dataset",
+      "title": "妖怪生态网络图谱",
+      "path": "dataset/monster-ecology-network.json",
+      "schema": "dataset/_schemas/monster-ecology-network.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "kpi",
+        "meta",
+        "network",
+        "radar",
+        "sankey",
+        "timeline"
+      ],
+      "original_path": "dataset/monster-ecology-network.json",
+      "size_bytes": 18513
+    },
+    {
+      "id": "dataset-monster-female-network",
+      "type": "dataset",
+      "title": "monster-female-network",
+      "path": "dataset/monster-female-network.json",
+      "schema": "dataset/_schemas/monster-female-network.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "monsterFemale"
+      ],
+      "original_path": "dataset/monster-female-network.json",
+      "size_bytes": 18085
+    },
+    {
+      "id": "dataset-monster-hierarchy-network",
+      "type": "dataset",
+      "title": "monster-hierarchy-network",
+      "path": "dataset/monster-hierarchy-network.json",
+      "schema": "dataset/_schemas/monster-hierarchy-network.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "network",
+        "radar",
+        "sankey",
+        "summary",
+        "tiers",
+        "timeline"
+      ],
+      "original_path": "dataset/monster-hierarchy-network.json",
+      "size_bytes": 16644
+    },
+    {
+      "id": "dataset-monster-victims-network",
+      "type": "dataset",
+      "title": "monster-victims-network",
+      "path": "dataset/monster-victims-network.json",
+      "schema": "dataset/_schemas/monster-victims-network.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "_schema",
+        "network",
+        "radar",
+        "sankey",
+        "timeline",
+        "victims"
+      ],
+      "original_path": "dataset/monster-victims-network.json",
+      "size_bytes": 11932
+    },
+    {
+      "id": "dataset-music-structure",
+      "type": "dataset",
+      "title": "music-structure",
+      "path": "dataset/music-structure.json",
+      "schema": "dataset/_schemas/music-structure.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "movement",
+        "rhythm",
+        "sounds",
+        "summary",
+        "symmetry"
+      ],
+      "original_path": "dataset/music-structure.json",
+      "size_bytes": 21269
+    },
+    {
+      "id": "dataset-narratology-12d-network",
+      "type": "dataset",
+      "title": "narratology-12d-network",
+      "path": "dataset/narratology-12d-network.json",
+      "schema": "dataset/_schemas/narratology-12d-network.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "narratology"
+      ],
+      "original_path": "dataset/narratology-12d-network.json",
+      "size_bytes": 22020
+    },
+    {
+      "id": "dataset-narratology-13d-network",
+      "type": "dataset",
+      "title": "narratology-13d-network",
+      "path": "dataset/narratology-13d-network.json",
+      "schema": "dataset/_schemas/narratology-13d-network.schema.json",
+      "status": "included",
+      "deprecated": true,
+      "top_level_keys": [
+        "deprecated",
+        "deprecation_note",
+        "narratology",
+        "replacement_page"
+      ],
+      "original_path": "dataset/narratology-13d-network.json",
+      "size_bytes": 30314
+    },
+    {
+      "id": "dataset-pilgrim-team-dynamic-network",
+      "type": "dataset",
+      "title": "取经团队动力学关系网络",
+      "path": "dataset/pilgrim-team-dynamic-network.json",
+      "schema": "dataset/_schemas/pilgrim-team-dynamic-network.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "belbin",
+        "kpi",
+        "meta",
+        "network",
+        "phases"
+      ],
+      "original_path": "dataset/pilgrim-team-dynamic-network.json",
+      "size_bytes": 6478
+    },
+    {
+      "id": "dataset-pilgrim-team-psychology-arc",
+      "type": "dataset",
+      "title": "取经团队心理变化曲线",
+      "path": "dataset/pilgrim-team-psychology-arc.json",
+      "schema": "dataset/_schemas/pilgrim-team-psychology-arc.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "boxplot",
+        "cohesion_heatmap",
+        "kpi",
+        "meta",
+        "psychology_arc",
+        "radar",
+        "turning_points"
+      ],
+      "original_path": "dataset/pilgrim-team-psychology-arc.json",
+      "size_bytes": 5550
+    },
+    {
+      "id": "dataset-poetry-rhythm-analysis",
+      "type": "dataset",
+      "title": "诗词韵律分析图谱",
+      "path": "dataset/poetry-rhythm-analysis.json",
+      "schema": "dataset/_schemas/poetry-rhythm-analysis.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "boxplot",
+        "heatmap",
+        "kpi",
+        "meta",
+        "pie",
+        "stacked",
+        "timeline"
+      ],
+      "original_path": "dataset/poetry-rhythm-analysis.json",
+      "size_bytes": 4376
+    },
+    {
+      "id": "dataset-six-senses-narratology-network",
+      "type": "dataset",
+      "title": "six-senses-narratology-network",
+      "path": "dataset/six-senses-narratology-network.json",
+      "schema": "dataset/_schemas/six-senses-narratology-network.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "sixSenses"
+      ],
+      "original_path": "dataset/six-senses-narratology-network.json",
+      "size_bytes": 18208
+    },
+    {
+      "id": "dataset-text-evolution",
+      "type": "dataset",
+      "title": "text-evolution",
+      "path": "dataset/text-evolution.json",
+      "schema": "dataset/_schemas/text-evolution.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "authors",
+        "commentators",
+        "summary",
+        "variants",
+        "versions"
+      ],
+      "original_path": "dataset/text-evolution.json",
+      "size_bytes": 13431
+    },
+    {
+      "id": "dataset-text-search",
+      "type": "dataset",
+      "title": "text-search",
+      "path": null,
+      "status": "excluded-generated",
+      "note": "搜索索引生成产物，构建时再生，不进内容包",
+      "original_path": "dataset/text-search.json",
+      "size_bytes": 2141386
+    },
+    {
+      "id": "dataset-theological-intervention-network",
+      "type": "dataset",
+      "title": "三教神学干预网络图谱",
+      "path": "dataset/theological-intervention-network.json",
+      "schema": "dataset/_schemas/theological-intervention-network.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "meta",
+        "network",
+        "radar",
+        "sankey",
+        "timeline"
+      ],
+      "original_path": "dataset/theological-intervention-network.json",
+      "size_bytes": 10669
+    },
+    {
+      "id": "dataset-timeline",
+      "type": "dataset",
+      "title": "timeline",
+      "path": "dataset/timeline.json",
+      "schema": "dataset/_schemas/timeline.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "timeline"
+      ],
+      "original_path": "dataset/timeline.json",
+      "size_bytes": 5674
+    },
+    {
+      "id": "dataset-underworld-power-network",
+      "type": "dataset",
+      "title": "underworld-power-network",
+      "path": "dataset/underworld-power-network.json",
+      "schema": "dataset/_schemas/underworld-power-network.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "hierarchy",
+        "network",
+        "radar",
+        "sankey",
+        "summary",
+        "timeline"
+      ],
+      "original_path": "dataset/underworld-power-network.json",
+      "size_bytes": 14357
+    },
+    {
+      "id": "dataset-yuanqi-graph",
+      "type": "dataset",
+      "title": "佛法=AI=西游 三元映射图谱（W326）",
+      "path": "dataset/yuanqi-graph.json",
+      "schema": "dataset/_schemas/yuanqi-graph.schema.json",
+      "status": "included",
+      "deprecated": false,
+      "top_level_keys": [
+        "edges",
+        "meta",
+        "nodes"
+      ],
+      "original_path": "dataset/yuanqi-graph.json",
+      "size_bytes": 9137
+    }
+  ]
+}
