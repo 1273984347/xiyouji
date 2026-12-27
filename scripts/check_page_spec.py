@@ -156,6 +156,9 @@ def render_main_block(spec: dict, endpoint: str) -> str:
     sections_n = len(spec.get("sections") or [])
     asset = html.escape(spec["data"]["asset"], quote=True)
     ep_esc = html.escape(endpoint, quote=True)
+    # W1555：快照页 endpoint="snapshot:inline" 是内联哨兵不是可下载路径——直接写进 href 会被
+    # 全仓链接检查判成断链（assets/snapshots/snapshot:inline·W1555 推前门禁实证 4 broken）
+    dl_href = "#" if endpoint == "snapshot:inline" else ep_esc
     return (
         f'<main class="b-main" id="spec-app" data-archetype="{arc}" data-brand="{brand}" '
         f'data-endpoint="{endpoint}" data-section-count="{sections_n}">\n'
@@ -165,7 +168,7 @@ def render_main_block(spec: dict, endpoint: str) -> str:
         f'<p>数据源：<code>site/content/dataset/{asset}</code>（HTTP 相对取数 · 含同源 EMBEDDED 内嵌数据回退）· 版本：W1554</p>'
         f'<p>生成脚本：<code>scripts/build_pages.py</code>（由 page spec 参数与口径生成）· 字段映射与数据契约一致</p>'
         f'<p>引用格式：<cite>取经录可视化契约数据集：{asset}（W1554）</cite> '
-        f'<a class="ds-dl-link" href="{ep_esc}" download="{asset}">下载 JSON 数据</a></p>'
+        f'<a class="ds-dl-link" href="{dl_href}" download="{asset}">下载 JSON 数据</a></p>'
         f'</div>\n'
         f'    </main>'
     )
