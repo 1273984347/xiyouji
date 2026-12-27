@@ -15,6 +15,7 @@ Exit code: 0 = no failures (known-gaps reported but tolerated),
 """
 import argparse
 import collections
+import hashlib
 import json
 import os
 import pathlib
@@ -630,6 +631,90 @@ def check_graph_entities_mirror(ctx, inv):
                    "名称/类型/别名/主条目/条目数镜像一致")
 
 
+# ------------------------------------------------------- anchor hash pins ---
+ANCHOR_HASH_NORMALIZATION = (
+    "段落文本 = 相邻 <!-- pNNN --> 锚点注释之间的正文（末段至文件尾）；"
+    "去 frontmatter 与标题（标题在首锚点之前，不入段）；"
+    "CRLF/CR 统一为 LF；每行去尾随空白；首尾空行去除；"
+    "内部空行与行内空白保留。SHA-256 对规范化文本的 UTF-8 字节计算。"
+)
+
+
+def normalize_paragraph(raw):
+    raw = raw.replace("\r\n", "\n").replace("\r", "\n")
+    lines = [line.rstrip() for line in raw.split("\n")]
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    while lines and not lines[-1].strip():
+        lines.pop()
+    return "\n".join(lines)
+
+
+def source_paragraph_hashes(ctx):
+    """{source-0NN#pNNN: sha256hex}，重复锚点记入 failures 由调用方处理。"""
+    hashes, duplicates = {}, []
+    for d in ctx.docs:
+        if d["type"] != "source" or not d["id"]:
+            continue
+        parts = re.split(r"<!-- p(\d{3}) -->", d["text"])
+        # parts: [首锚点前, 编号, 段落, 编号, 段落, ...]
+        for i in range(1, len(parts) - 1, 2):
+            key = f"{d['id']}#p{parts[i]}"
+            digest = hashlib.sha256(
+                normalize_paragraph(parts[i + 1]).encode("utf-8")).hexdigest()
+            if key in hashes:
+                duplicates.append(key)
+            hashes[key] = digest
+    return hashes, duplicates
+
+
+def build_anchor_hash_manifest(ctx):
+    hashes, duplicates = source_paragraph_hashes(ctx)
+    if duplicates:
+        raise ValueError(f"重复段落锚点: {duplicates[:10]}")
+    return {
+        "schema": "anchor-hashes/v1",
+        "generated_by": "tools/check_invariants.py --write-anchor-hashes",
+        "normalization": ANCHOR_HASH_NORMALIZATION,
+        "paragraph_count": len(hashes),
+        "hashes": dict(sorted(hashes.items())),
+    }
+
+
+def check_anchor_hashes(ctx, inv):
+    # INV-23: 原文段落哈希钉。锚点存在/连续（INV-03）抓不住
+    # 「段落文本被改而锚点仍在」的漂移；逐段 SHA-256 清单给底本上锁，
+    # 原文修订必须同步重生成清单并在 PR 说明理由。
+    path = find_file(ctx.stats, ctx.root, "anchor-hashes.json")
+    if path is None:
+        return verdict(inv, 0, ["anchor-hashes.json 不存在（清单缺失）"], "")
+    manifest = ctx.load_json(path)
+    pinned = manifest.get("hashes") or {}
+    if not pinned:
+        return verdict(inv, 0, ["anchor-hashes.json 清单为空"], "")
+    failures = []
+    if manifest.get("paragraph_count") != len(pinned):
+        failures.append(
+            f"清单 paragraph_count={manifest.get('paragraph_count')} "
+            f"!= hashes 条数 {len(pinned)}")
+    actual, duplicates = source_paragraph_hashes(ctx)
+    for key in duplicates:
+        failures.append(f"重复段落锚点: {key}")
+    for key in sorted(set(pinned) - set(actual)):
+        failures.append(f"清单有而原文无（段落删除/改号）: {key}")
+    for key in sorted(set(actual) - set(pinned)):
+        failures.append(f"原文有而清单无（段落新增未钉）: {key}")
+    drift = [k for k in sorted(set(pinned) & set(actual))
+             if pinned[k] != actual[k]]
+    for key in drift:
+        failures.append(f"段落哈希漂移: {key} 清单={pinned[key][:12]}… "
+                        f"实际={actual[key][:12]}…")
+    return verdict(inv, len(actual), failures,
+                   f"{len(actual)} 段原文与哈希清单逐段比对"
+                   f"（清单 {len(pinned)} 条，漂移 {len(drift)}）")
+
+
+
 CHECKS = {name: fn for name, fn in list(globals().items())
           if name.startswith("check_") and callable(fn)}
 
@@ -643,9 +728,27 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true", help="JSON 输出")
     ap.add_argument("--strict", action="store_true",
                     help="known-gap 也视为失败（退出码 1）")
+    ap.add_argument("--write-anchor-hashes", nargs="?", const="",
+                    default=None, metavar="PATH",
+                    help="生成/更新段落哈希清单（默认写 stats 目录或本地根的 "
+                         "anchor-hashes.json）后退出；原文修订时用，"
+                         "须在 PR 说明修订理由")
     args = ap.parse_args(argv)
 
     ctx = Ctx(args.root)
+    if args.write_anchor_hashes is not None:
+        manifest = build_anchor_hash_manifest(ctx)
+        if args.write_anchor_hashes:
+            out = pathlib.Path(args.write_anchor_hashes)
+        elif ctx.layout in ("repo", "repo-modernization-dir"):
+            out = ctx.stats / "anchor-hashes.json"
+        else:
+            out = ctx.root / "anchor-hashes.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(manifest, ensure_ascii=False, indent=1,
+                                  sort_keys=False) + "\n", encoding="utf-8")
+        print(f"wrote {out}: {manifest['paragraph_count']} 段哈希")
+        return 0
     registry, registry_path = load_registry(ctx.root, ctx.stats, args.registry)
     results = []
     for inv in registry.get("invariants", []):
