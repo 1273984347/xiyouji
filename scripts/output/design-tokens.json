@@ -1,19 +1,23 @@
 {
  "meta": {
   "generator": "scripts/export_design_tokens.py",
-  "generated": "2026-12-07",
+  "generated": "2026-12-28",
   "source": [
    "site/tokens.css"
   ],
   "spec": "W3C Design Tokens 风格（DTCG 简化：$value/$type/$description + group/line 元数据）",
   "counts": {
-   "declarations": 215,
-   "tokens": 215,
+   "declarations": 563,
+   "tokens": 563,
    "themes": {
     "light": 160,
-    "dark": 55
+    "dark": 55,
+    "html[data-brand=\"zh\"]": 87,
+    "html[data-brand=\"zh\"][data-theme=\"dark\"]": 87,
+    "html[data-brand=\"en\"]": 87,
+    "html[data-brand=\"en\"][data-theme=\"dark\"]": 87
    },
-   "sections": 7
+   "sections": 8
   },
   "warnings": []
  },
@@ -1737,6 +1741,2790 @@
    "name": "--series-8",
    "group": "W1260 · 宣纸刻本 · 暗色态（独立令牌·非反色）",
    "line": 592
+  },
+  "html[data-brand=\"zh\"]/surface-canvas": {
+   "$value": "#F7F2E9",
+   "$type": "color",
+   "$description": "基准面 1.00:1（非信息色）",
+   "name": "--surface-canvas",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 614
+  },
+  "html[data-brand=\"zh\"]/surface-raised": {
+   "$value": "#FCF9F3",
+   "$type": "color",
+   "$description": "对页面底 1.06:1（表面层级·非信息色）",
+   "name": "--surface-raised",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 615
+  },
+  "html[data-brand=\"zh\"]/surface-sunken": {
+   "$value": "#EBE3D4",
+   "$type": "color",
+   "$description": "对页面底 1.14:1（表面层级·非信息色）",
+   "name": "--surface-sunken",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 616
+  },
+  "html[data-brand=\"zh\"]/surface-inset": {
+   "$value": "#E2D8C5",
+   "$type": "color",
+   "$description": "对页面底 1.27:1（表面层级·非信息色）",
+   "name": "--surface-inset",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 617
+  },
+  "html[data-brand=\"zh\"]/bg": {
+   "$value": "var(--surface-canvas)",
+   "$type": "other",
+   "$description": "映射 --surface-canvas",
+   "name": "--bg",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 618
+  },
+  "html[data-brand=\"zh\"]/paper": {
+   "$value": "var(--surface-raised)",
+   "$type": "other",
+   "$description": "映射 --surface-raised",
+   "name": "--paper",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 619
+  },
+  "html[data-brand=\"zh\"]/paper-warm": {
+   "$value": "var(--surface-sunken)",
+   "$type": "other",
+   "$description": "映射 --surface-sunken",
+   "name": "--paper-warm",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 620
+  },
+  "html[data-brand=\"zh\"]/dark": {
+   "$value": "#2B2118",
+   "$type": "color",
+   "$description": "对页面底 14.12:1（深色带底·非信息色）",
+   "name": "--dark",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 621
+  },
+  "html[data-brand=\"zh\"]/dark-text": {
+   "$value": "#F5EEE3",
+   "$type": "color",
+   "$description": "对深底 13.66:1",
+   "name": "--dark-text",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 622
+  },
+  "html[data-brand=\"zh\"]/text-primary": {
+   "$value": "#2B241E",
+   "$type": "color",
+   "$description": "对页面底 13.71:1 / 对卡片面 14.55:1",
+   "name": "--text-primary",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 623
+  },
+  "html[data-brand=\"zh\"]/text-secondary": {
+   "$value": "#4A413A",
+   "$type": "color",
+   "$description": "对页面底 8.93:1 / 对卡片面 9.48:1",
+   "name": "--text-secondary",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 624
+  },
+  "html[data-brand=\"zh\"]/text-tertiary": {
+   "$value": "#6B5E52",
+   "$type": "color",
+   "$description": "对页面底 5.62:1 / 对卡片面 5.97:1",
+   "name": "--text-tertiary",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 625
+  },
+  "html[data-brand=\"zh\"]/text-inverse": {
+   "$value": "var(--surface-raised)",
+   "$type": "other",
+   "$description": "映射 --surface-raised（反白前景）",
+   "name": "--text-inverse",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 626
+  },
+  "html[data-brand=\"zh\"]/ink": {
+   "$value": "var(--text-primary)",
+   "$type": "other",
+   "$description": "映射 --text-primary",
+   "name": "--ink",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 627
+  },
+  "html[data-brand=\"zh\"]/ink-soft": {
+   "$value": "var(--text-secondary)",
+   "$type": "other",
+   "$description": "映射 --text-secondary",
+   "name": "--ink-soft",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 628
+  },
+  "html[data-brand=\"zh\"]/ink-faint": {
+   "$value": "var(--text-tertiary)",
+   "$type": "other",
+   "$description": "映射 --text-tertiary",
+   "name": "--ink-faint",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 629
+  },
+  "html[data-brand=\"zh\"]/accent-primary": {
+   "$value": "#A3472B",
+   "$type": "color",
+   "$description": "对页面底 5.39:1 / 对卡片面 5.72:1",
+   "name": "--accent-primary",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 630
+  },
+  "html[data-brand=\"zh\"]/accent": {
+   "$value": "var(--accent-primary)",
+   "$type": "other",
+   "$description": "映射 --accent-primary",
+   "name": "--accent",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 631
+  },
+  "html[data-brand=\"zh\"]/accent-text": {
+   "$value": "var(--accent-primary)",
+   "$type": "other",
+   "$description": "映射 --accent-primary（文字与图形同强调色）",
+   "name": "--accent-text",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 632
+  },
+  "html[data-brand=\"zh\"]/accent-muted": {
+   "$value": "#7E341D",
+   "$type": "color",
+   "$description": "对页面底 7.86:1 / 对卡片面 8.34:1（悬停/按下）",
+   "name": "--accent-muted",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 633
+  },
+  "html[data-brand=\"zh\"]/accent-deep": {
+   "$value": "var(--accent-muted)",
+   "$type": "other",
+   "$description": "映射 --accent-muted",
+   "name": "--accent-deep",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 634
+  },
+  "html[data-brand=\"zh\"]/accent-on": {
+   "$value": "#FCF9F3",
+   "$type": "color",
+   "$description": "对强调底 5.72:1（实底按钮上的文字）",
+   "name": "--accent-on",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 635
+  },
+  "html[data-brand=\"zh\"]/accent-soft": {
+   "$value": "#E8D2C7",
+   "$type": "color",
+   "$description": "对页面底 1.30:1（浅染底·非文字前景）",
+   "name": "--accent-soft",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 636
+  },
+  "html[data-brand=\"zh\"]/accent-tint": {
+   "$value": "#F0E2D9",
+   "$type": "color",
+   "$description": "对页面底 1.14:1（选中浅染·非文字前景）",
+   "name": "--accent-tint",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 637
+  },
+  "html[data-brand=\"zh\"]/accent-wash": {
+   "$value": "#F6EDE5",
+   "$type": "color",
+   "$description": "对页面底 1.04:1（轻染带底·非文字前景）",
+   "name": "--accent-wash",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 638
+  },
+  "html[data-brand=\"zh\"]/accent-2": {
+   "$value": "var(--series-6)",
+   "$type": "other",
+   "$description": "映射 --series-6（辅助边框·不作序列外独立色）",
+   "name": "--accent-2",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 639
+  },
+  "html[data-brand=\"zh\"]/accent-3": {
+   "$value": "var(--text-secondary)",
+   "$type": "other",
+   "$description": "映射 --text-secondary",
+   "name": "--accent-3",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 640
+  },
+  "html[data-brand=\"zh\"]/accent-4": {
+   "$value": "var(--ok)",
+   "$type": "other",
+   "$description": "映射 --ok（正向状态文本）",
+   "name": "--accent-4",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 641
+  },
+  "html[data-brand=\"zh\"]/status-neg": {
+   "$value": "#9E2A2B",
+   "$type": "color",
+   "$description": "对页面底 6.68:1 / 对卡片面 7.09:1（警示文字/图形）",
+   "name": "--status-neg",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 642
+  },
+  "html[data-brand=\"zh\"]/ok": {
+   "$value": "#2C6E49",
+   "$type": "color",
+   "$description": "对页面底 5.48:1 / 对卡片面 5.82:1（正向状态）",
+   "name": "--ok",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 643
+  },
+  "html[data-brand=\"zh\"]/info": {
+   "$value": "#2B5F8F",
+   "$type": "color",
+   "$description": "对页面底 6.00:1 / 对卡片面 6.37:1（信息状态）",
+   "name": "--info",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 644
+  },
+  "html[data-brand=\"zh\"]/rebel": {
+   "$value": "var(--status-neg)",
+   "$type": "other",
+   "$description": "映射 --status-neg",
+   "name": "--rebel",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 645
+  },
+  "html[data-brand=\"zh\"]/danger": {
+   "$value": "var(--status-neg)",
+   "$type": "other",
+   "$description": "映射 --status-neg",
+   "name": "--danger",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 646
+  },
+  "html[data-brand=\"zh\"]/border-subtle": {
+   "$value": "#DED5C4",
+   "$type": "color",
+   "$description": "对页面底 1.31:1（功能容器细边·非文字）",
+   "name": "--border-subtle",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 647
+  },
+  "html[data-brand=\"zh\"]/border-strong": {
+   "$value": "#8C7D6B",
+   "$type": "color",
+   "$description": "对页面底 3.58:1 / 对卡片面 3.80:1（输入/聚焦强边）",
+   "name": "--border-strong",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 648
+  },
+  "html[data-brand=\"zh\"]/axis-line": {
+   "$value": "#8C7D6B",
+   "$type": "color",
+   "$description": "对页面底 3.58:1 / 对卡片面 3.80:1（坐标轴线）",
+   "name": "--axis-line",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 649
+  },
+  "html[data-brand=\"zh\"]/edge-visible": {
+   "$value": "#7A6B59",
+   "$type": "color",
+   "$description": "对页面底 4.62:1 / 对卡片面 4.90:1（可见连线）",
+   "name": "--edge-visible",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 650
+  },
+  "html[data-brand=\"zh\"]/grid-line": {
+   "$value": "#E9E1D2",
+   "$type": "color",
+   "$description": "对页面底 1.16:1（网格线·非信息弱参考）",
+   "name": "--grid-line",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 651
+  },
+  "html[data-brand=\"zh\"]/line": {
+   "$value": "var(--border-subtle)",
+   "$type": "other",
+   "$description": "映射 --border-subtle",
+   "name": "--line",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 652
+  },
+  "html[data-brand=\"zh\"]/border-hairline": {
+   "$value": "1px solid var(--line)",
+   "$type": "other",
+   "$description": "映射 1px 功能细边",
+   "name": "--border-hairline",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 653
+  },
+  "html[data-brand=\"zh\"]/shadow": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "禁发光与拟物投影",
+   "name": "--shadow",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 654
+  },
+  "html[data-brand=\"zh\"]/shadow-lift": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "禁浮起阴影",
+   "name": "--shadow-lift",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 655
+  },
+  "html[data-brand=\"zh\"]/elev-1": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "平面层级（无阴影）",
+   "name": "--elev-1",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 656
+  },
+  "html[data-brand=\"zh\"]/elev-2": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "平面层级（无阴影）",
+   "name": "--elev-2",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 657
+  },
+  "html[data-brand=\"zh\"]/elev-3": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "平面层级（无阴影）",
+   "name": "--elev-3",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 658
+  },
+  "html[data-brand=\"zh\"]/elev-4": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "平面层级（无阴影）",
+   "name": "--elev-4",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 659
+  },
+  "html[data-brand=\"zh\"]/dur-fast": {
+   "$value": "150ms",
+   "$type": "duration",
+   "$description": "动效档位 ≤600ms",
+   "name": "--dur-fast",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 660
+  },
+  "html[data-brand=\"zh\"]/dur-base": {
+   "$value": "250ms",
+   "$type": "duration",
+   "$description": "动效档位 ≤600ms",
+   "name": "--dur-base",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 661
+  },
+  "html[data-brand=\"zh\"]/dur-slow": {
+   "$value": "500ms",
+   "$type": "duration",
+   "$description": "动效档位 ≤600ms",
+   "name": "--dur-slow",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 662
+  },
+  "html[data-brand=\"zh\"]/series-1": {
+   "$value": "#183244",
+   "$type": "color",
+   "$description": "对页面底 11.93:1 / 对卡片面 12.66:1（序列 1）",
+   "name": "--series-1",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 663
+  },
+  "html[data-brand=\"zh\"]/series-2": {
+   "$value": "#C6655D",
+   "$type": "color",
+   "$description": "对页面底 3.47:1 / 对卡片面 3.69:1（序列 2）",
+   "name": "--series-2",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 664
+  },
+  "html[data-brand=\"zh\"]/series-3": {
+   "$value": "#4F291C",
+   "$type": "color",
+   "$description": "对页面底 11.30:1 / 对卡片面 11.99:1（序列 3）",
+   "name": "--series-3",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 665
+  },
+  "html[data-brand=\"zh\"]/series-4": {
+   "$value": "#B564DD",
+   "$type": "color",
+   "$description": "对页面底 3.23:1 / 对卡片面 3.43:1（序列 4）",
+   "name": "--series-4",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 666
+  },
+  "html[data-brand=\"zh\"]/series-5": {
+   "$value": "#6B5F1E",
+   "$type": "color",
+   "$description": "对页面底 5.74:1 / 对卡片面 6.09:1（序列 5）",
+   "name": "--series-5",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 667
+  },
+  "html[data-brand=\"zh\"]/series-6": {
+   "$value": "#4E6097",
+   "$type": "color",
+   "$description": "对页面底 5.47:1 / 对卡片面 5.80:1（序列 6）",
+   "name": "--series-6",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 668
+  },
+  "html[data-brand=\"zh\"]/series-7": {
+   "$value": "#308888",
+   "$type": "color",
+   "$description": "对页面底 3.76:1 / 对卡片面 3.99:1（序列 7）",
+   "name": "--series-7",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 669
+  },
+  "html[data-brand=\"zh\"]/series-8": {
+   "$value": "#4136BF",
+   "$type": "color",
+   "$description": "对页面底 7.52:1 / 对卡片面 7.98:1（序列 8）",
+   "name": "--series-8",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 670
+  },
+  "html[data-brand=\"zh\"]/chart-1": {
+   "$value": "var(--series-1)",
+   "$type": "other",
+   "$description": "映射 --series-1",
+   "name": "--chart-1",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 671
+  },
+  "html[data-brand=\"zh\"]/chart-2": {
+   "$value": "var(--series-2)",
+   "$type": "other",
+   "$description": "映射 --series-2",
+   "name": "--chart-2",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 672
+  },
+  "html[data-brand=\"zh\"]/chart-3": {
+   "$value": "var(--series-3)",
+   "$type": "other",
+   "$description": "映射 --series-3",
+   "name": "--chart-3",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 673
+  },
+  "html[data-brand=\"zh\"]/chart-4": {
+   "$value": "var(--series-4)",
+   "$type": "other",
+   "$description": "映射 --series-4",
+   "name": "--chart-4",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 674
+  },
+  "html[data-brand=\"zh\"]/chart-5": {
+   "$value": "var(--series-5)",
+   "$type": "other",
+   "$description": "映射 --series-5",
+   "name": "--chart-5",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 675
+  },
+  "html[data-brand=\"zh\"]/chart-6": {
+   "$value": "var(--series-6)",
+   "$type": "other",
+   "$description": "映射 --series-6",
+   "name": "--chart-6",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 676
+  },
+  "html[data-brand=\"zh\"]/chart-7": {
+   "$value": "var(--series-7)",
+   "$type": "other",
+   "$description": "映射 --series-7",
+   "name": "--chart-7",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 677
+  },
+  "html[data-brand=\"zh\"]/chart-8": {
+   "$value": "var(--series-8)",
+   "$type": "other",
+   "$description": "映射 --series-8",
+   "name": "--chart-8",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 678
+  },
+  "html[data-brand=\"zh\"]/font-display": {
+   "$value": "'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', serif",
+   "$type": "fontFamily",
+   "$description": "标题字体（本地/系统栈·零外域）",
+   "name": "--font-display",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 679
+  },
+  "html[data-brand=\"zh\"]/font-text": {
+   "$value": "'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "$type": "fontFamily",
+   "$description": "正文/UI 字体（无等宽大写标签）",
+   "name": "--font-text",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 680
+  },
+  "html[data-brand=\"zh\"]/font-data": {
+   "$value": "'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "$type": "fontFamily",
+   "$description": "数值字体（配 tabular-nums）",
+   "name": "--font-data",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 681
+  },
+  "html[data-brand=\"zh\"]/font-serif": {
+   "$value": "var(--font-display)",
+   "$type": "fontFamily",
+   "$description": "标题栈别名",
+   "name": "--font-serif",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 682
+  },
+  "html[data-brand=\"zh\"]/font-sans": {
+   "$value": "var(--font-text)",
+   "$type": "fontFamily",
+   "$description": "正文栈别名（覆盖 v1 供公共 body 规则消费）",
+   "name": "--font-sans",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 683
+  },
+  "html[data-brand=\"zh\"]/font-mono": {
+   "$value": "var(--font-text)",
+   "$type": "fontFamily",
+   "$description": "数据标签去等宽化（覆盖 v1 别名）",
+   "name": "--font-mono",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 684
+  },
+  "html[data-brand=\"zh\"]/size-hero": {
+   "$value": "clamp(2.75rem, 2rem + 3vw, 5rem)",
+   "$type": "dimension",
+   "$description": "首屏标题字号",
+   "name": "--size-hero",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 685
+  },
+  "html[data-brand=\"zh\"]/size-section": {
+   "$value": "clamp(1.5rem, 1.3rem + 0.8vw, 2rem)",
+   "$type": "dimension",
+   "$description": "章节标题字号",
+   "name": "--size-section",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 686
+  },
+  "html[data-brand=\"zh\"]/size-body": {
+   "$value": "1rem",
+   "$type": "dimension",
+   "$description": "正文字号 16px",
+   "name": "--size-body",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 687
+  },
+  "html[data-brand=\"zh\"]/size-label": {
+   "$value": "0.8125rem",
+   "$type": "dimension",
+   "$description": "轴标签 13px（配 text-tertiary ≥4.5:1）",
+   "name": "--size-label",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 688
+  },
+  "html[data-brand=\"zh\"]/size-micro": {
+   "$value": "0.75rem",
+   "$type": "dimension",
+   "$description": "微注字号 12px",
+   "name": "--size-micro",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 689
+  },
+  "html[data-brand=\"zh\"]/type-display": {
+   "$value": "700 clamp(2.75rem, 2rem + 3vw, 5rem) / 1.12 var(--font-display)",
+   "$type": "fontFamily",
+   "$description": "字重 字号/行高 字体 合法 shorthand",
+   "name": "--type-display",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 690
+  },
+  "html[data-brand=\"zh\"]/type-title": {
+   "$value": "600 clamp(1.5rem, 1.3rem + 0.8vw, 2rem) / 1.25 var(--font-display)",
+   "$type": "fontFamily",
+   "$description": "字重 字号/行高 字体 合法 shorthand",
+   "name": "--type-title",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 691
+  },
+  "html[data-brand=\"zh\"]/type-body": {
+   "$value": "400 1rem / 1.8 var(--font-text)",
+   "$type": "fontFamily",
+   "$description": "正文排版角色",
+   "name": "--type-body",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 692
+  },
+  "html[data-brand=\"zh\"]/type-label": {
+   "$value": "500 0.8125rem / 1.5 var(--font-text)",
+   "$type": "fontFamily",
+   "$description": "标签排版角色（非大写非等宽）",
+   "name": "--type-label",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 693
+  },
+  "html[data-brand=\"zh\"]/space-13": {
+   "$value": "128px",
+   "$type": "dimension",
+   "$description": "节距基准档（中位 ≥120px 硬规矩）",
+   "name": "--space-13",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 694
+  },
+  "html[data-brand=\"zh\"]/section-gap": {
+   "$value": "var(--space-13)",
+   "$type": "other",
+   "$description": "section 纵向间距（映射 128px）",
+   "name": "--section-gap",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 695
+  },
+  "html[data-brand=\"zh\"]/brand-opening-min-h": {
+   "$value": "0px",
+   "$type": "dimension",
+   "$description": "catalogue 首屏开口高度（zh 96svh 开口 / en 工作台紧凑头 0px）",
+   "name": "--brand-opening-min-h",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 696
+  },
+  "html[data-brand=\"zh\"]/brand-shell-cols": {
+   "$value": "14rem minmax(0, 1fr)",
+   "$type": "other",
+   "$description": "外壳栅格列模板",
+   "name": "--brand-shell-cols",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 697
+  },
+  "html[data-brand=\"zh\"]/brand-shell-areas": {
+   "$value": "\"rail main\"",
+   "$type": "other",
+   "$description": "外壳栅格区域",
+   "name": "--brand-shell-areas",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 698
+  },
+  "html[data-brand=\"zh\"]/brand-rail-display": {
+   "$value": "block",
+   "$type": "other",
+   "$description": "侧栏索引显隐（catalogue 窄侧索引 / switchboard 隐藏）",
+   "name": "--brand-rail-display",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 699
+  },
+  "html[data-brand=\"zh\"]/brand-scope-display": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "顶部范围条显隐（switchboard scope 条 / catalogue 隐藏）",
+   "name": "--brand-scope-display",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 700
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/surface-canvas": {
+   "$value": "#221B15",
+   "$type": "color",
+   "$description": "基准面 1.00:1（非信息色）",
+   "name": "--surface-canvas",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 705
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/surface-raised": {
+   "$value": "#2E251D",
+   "$type": "color",
+   "$description": "对页面底 1.13:1（表面层级·非信息色）",
+   "name": "--surface-raised",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 706
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/surface-sunken": {
+   "$value": "#1A140F",
+   "$type": "color",
+   "$description": "对页面底 1.07:1（表面层级·非信息色）",
+   "name": "--surface-sunken",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 707
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/surface-inset": {
+   "$value": "#372D23",
+   "$type": "color",
+   "$description": "对页面底 1.26:1（表面层级·非信息色）",
+   "name": "--surface-inset",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 708
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/bg": {
+   "$value": "var(--surface-canvas)",
+   "$type": "other",
+   "$description": "映射 --surface-canvas",
+   "name": "--bg",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 709
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/paper": {
+   "$value": "var(--surface-raised)",
+   "$type": "other",
+   "$description": "映射 --surface-raised",
+   "name": "--paper",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 710
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/paper-warm": {
+   "$value": "var(--surface-sunken)",
+   "$type": "other",
+   "$description": "映射 --surface-sunken",
+   "name": "--paper-warm",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 711
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/dark": {
+   "$value": "#16110D",
+   "$type": "color",
+   "$description": "对页面底 1.10:1（深色带底·非信息色）",
+   "name": "--dark",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 712
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/dark-text": {
+   "$value": "#EFE7DB",
+   "$type": "color",
+   "$description": "对深底 15.29:1",
+   "name": "--dark-text",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 713
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/text-primary": {
+   "$value": "#EFE7DB",
+   "$type": "color",
+   "$description": "对页面底 13.86:1 / 对卡片面 12.24:1",
+   "name": "--text-primary",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 714
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/text-secondary": {
+   "$value": "#C9BFB2",
+   "$type": "color",
+   "$description": "对页面底 9.37:1 / 对卡片面 8.28:1",
+   "name": "--text-secondary",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 715
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/text-tertiary": {
+   "$value": "#A89C8E",
+   "$type": "color",
+   "$description": "对页面底 6.32:1 / 对卡片面 5.59:1",
+   "name": "--text-tertiary",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 716
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/text-inverse": {
+   "$value": "var(--surface-raised)",
+   "$type": "other",
+   "$description": "映射 --surface-raised（反白前景）",
+   "name": "--text-inverse",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 717
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/ink": {
+   "$value": "var(--text-primary)",
+   "$type": "other",
+   "$description": "映射 --text-primary",
+   "name": "--ink",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 718
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/ink-soft": {
+   "$value": "var(--text-secondary)",
+   "$type": "other",
+   "$description": "映射 --text-secondary",
+   "name": "--ink-soft",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 719
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/ink-faint": {
+   "$value": "var(--text-tertiary)",
+   "$type": "other",
+   "$description": "映射 --text-tertiary",
+   "name": "--ink-faint",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 720
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/accent-primary": {
+   "$value": "#E08A63",
+   "$type": "color",
+   "$description": "对页面底 6.46:1 / 对卡片面 5.71:1",
+   "name": "--accent-primary",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 721
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/accent": {
+   "$value": "var(--accent-primary)",
+   "$type": "other",
+   "$description": "映射 --accent-primary",
+   "name": "--accent",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 722
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/accent-text": {
+   "$value": "var(--accent-primary)",
+   "$type": "other",
+   "$description": "映射 --accent-primary（文字与图形同强调色）",
+   "name": "--accent-text",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 723
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/accent-muted": {
+   "$value": "#EBA07E",
+   "$type": "color",
+   "$description": "对页面底 7.98:1 / 对卡片面 7.05:1（悬停/按下）",
+   "name": "--accent-muted",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 724
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/accent-deep": {
+   "$value": "var(--accent-muted)",
+   "$type": "other",
+   "$description": "映射 --accent-muted",
+   "name": "--accent-deep",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 725
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/accent-on": {
+   "$value": "#221B15",
+   "$type": "color",
+   "$description": "对强调底 6.46:1（实底按钮上的文字）",
+   "name": "--accent-on",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 726
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/accent-soft": {
+   "$value": "#553B2C",
+   "$type": "color",
+   "$description": "对页面底 1.66:1（浅染底·非文字前景）",
+   "name": "--accent-soft",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 727
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/accent-tint": {
+   "$value": "#453226",
+   "$type": "color",
+   "$description": "对页面底 1.41:1（选中浅染·非文字前景）",
+   "name": "--accent-tint",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 728
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/accent-wash": {
+   "$value": "#3A2C22",
+   "$type": "color",
+   "$description": "对页面底 1.27:1（轻染带底·非文字前景）",
+   "name": "--accent-wash",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 729
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/accent-2": {
+   "$value": "var(--series-6)",
+   "$type": "other",
+   "$description": "映射 --series-6（辅助边框·不作序列外独立色）",
+   "name": "--accent-2",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 730
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/accent-3": {
+   "$value": "var(--text-secondary)",
+   "$type": "other",
+   "$description": "映射 --text-secondary",
+   "name": "--accent-3",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 731
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/accent-4": {
+   "$value": "var(--ok)",
+   "$type": "other",
+   "$description": "映射 --ok（正向状态文本）",
+   "name": "--accent-4",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 732
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/status-neg": {
+   "$value": "#F08A7E",
+   "$type": "color",
+   "$description": "对页面底 6.99:1 / 对卡片面 6.18:1（警示文字/图形）",
+   "name": "--status-neg",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 733
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/ok": {
+   "$value": "#8CCF9E",
+   "$type": "color",
+   "$description": "对页面底 9.33:1 / 对卡片面 8.25:1（正向状态）",
+   "name": "--ok",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 734
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/info": {
+   "$value": "#8EC5F2",
+   "$type": "color",
+   "$description": "对页面底 9.24:1 / 对卡片面 8.16:1（信息状态）",
+   "name": "--info",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 735
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/rebel": {
+   "$value": "var(--status-neg)",
+   "$type": "other",
+   "$description": "映射 --status-neg",
+   "name": "--rebel",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 736
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/danger": {
+   "$value": "var(--status-neg)",
+   "$type": "other",
+   "$description": "映射 --status-neg",
+   "name": "--danger",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 737
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/border-subtle": {
+   "$value": "#3F352A",
+   "$type": "color",
+   "$description": "对页面底 1.42:1（功能容器细边·非文字）",
+   "name": "--border-subtle",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 738
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/border-strong": {
+   "$value": "#847462",
+   "$type": "color",
+   "$description": "对页面底 3.77:1 / 对卡片面 3.33:1（输入/聚焦强边）",
+   "name": "--border-strong",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 739
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/axis-line": {
+   "$value": "#847462",
+   "$type": "color",
+   "$description": "对页面底 3.77:1 / 对卡片面 3.33:1（坐标轴线）",
+   "name": "--axis-line",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 740
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/edge-visible": {
+   "$value": "#9A8874",
+   "$type": "color",
+   "$description": "对页面底 4.98:1 / 对卡片面 4.40:1（可见连线）",
+   "name": "--edge-visible",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 741
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/grid-line": {
+   "$value": "#2E261E",
+   "$type": "color",
+   "$description": "对页面底 1.14:1（网格线·非信息弱参考）",
+   "name": "--grid-line",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 742
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/line": {
+   "$value": "var(--border-subtle)",
+   "$type": "other",
+   "$description": "映射 --border-subtle",
+   "name": "--line",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 743
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/border-hairline": {
+   "$value": "1px solid var(--line)",
+   "$type": "other",
+   "$description": "映射 1px 功能细边",
+   "name": "--border-hairline",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 744
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/shadow": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "禁发光与拟物投影",
+   "name": "--shadow",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 745
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/shadow-lift": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "禁浮起阴影",
+   "name": "--shadow-lift",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 746
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/elev-1": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "平面层级（无阴影）",
+   "name": "--elev-1",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 747
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/elev-2": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "平面层级（无阴影）",
+   "name": "--elev-2",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 748
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/elev-3": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "平面层级（无阴影）",
+   "name": "--elev-3",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 749
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/elev-4": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "平面层级（无阴影）",
+   "name": "--elev-4",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 750
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/dur-fast": {
+   "$value": "150ms",
+   "$type": "duration",
+   "$description": "动效档位 ≤600ms",
+   "name": "--dur-fast",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 751
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/dur-base": {
+   "$value": "250ms",
+   "$type": "duration",
+   "$description": "动效档位 ≤600ms",
+   "name": "--dur-base",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 752
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/dur-slow": {
+   "$value": "500ms",
+   "$type": "duration",
+   "$description": "动效档位 ≤600ms",
+   "name": "--dur-slow",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 753
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/series-1": {
+   "$value": "#CFF1AC",
+   "$type": "color",
+   "$description": "对页面底 13.62:1 / 对卡片面 12.03:1（序列 1）",
+   "name": "--series-1",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 754
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/series-2": {
+   "$value": "#258383",
+   "$type": "color",
+   "$description": "对页面底 3.77:1 / 对卡片面 3.33:1（序列 2）",
+   "name": "--series-2",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 755
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/series-3": {
+   "$value": "#C6A77B",
+   "$type": "color",
+   "$description": "对页面底 7.46:1 / 对卡片面 6.59:1（序列 3）",
+   "name": "--series-3",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 756
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/series-4": {
+   "$value": "#A1A1DE",
+   "$type": "color",
+   "$description": "对页面底 7.02:1 / 对卡片面 6.20:1（序列 4）",
+   "name": "--series-4",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 757
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/series-5": {
+   "$value": "#BE46BE",
+   "$type": "color",
+   "$description": "对页面底 3.89:1 / 对卡片面 3.44:1（序列 5）",
+   "name": "--series-5",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 758
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/series-6": {
+   "$value": "#5B9334",
+   "$type": "color",
+   "$description": "对页面底 4.59:1 / 对卡片面 4.05:1（序列 6）",
+   "name": "--series-6",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 759
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/series-7": {
+   "$value": "#F1ACB7",
+   "$type": "color",
+   "$description": "对页面底 9.17:1 / 对卡片面 8.10:1（序列 7）",
+   "name": "--series-7",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 760
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/series-8": {
+   "$value": "#C9DEF3",
+   "$type": "color",
+   "$description": "对页面底 12.32:1 / 对卡片面 10.89:1（序列 8）",
+   "name": "--series-8",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 761
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/chart-1": {
+   "$value": "var(--series-1)",
+   "$type": "other",
+   "$description": "映射 --series-1",
+   "name": "--chart-1",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 762
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/chart-2": {
+   "$value": "var(--series-2)",
+   "$type": "other",
+   "$description": "映射 --series-2",
+   "name": "--chart-2",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 763
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/chart-3": {
+   "$value": "var(--series-3)",
+   "$type": "other",
+   "$description": "映射 --series-3",
+   "name": "--chart-3",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 764
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/chart-4": {
+   "$value": "var(--series-4)",
+   "$type": "other",
+   "$description": "映射 --series-4",
+   "name": "--chart-4",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 765
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/chart-5": {
+   "$value": "var(--series-5)",
+   "$type": "other",
+   "$description": "映射 --series-5",
+   "name": "--chart-5",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 766
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/chart-6": {
+   "$value": "var(--series-6)",
+   "$type": "other",
+   "$description": "映射 --series-6",
+   "name": "--chart-6",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 767
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/chart-7": {
+   "$value": "var(--series-7)",
+   "$type": "other",
+   "$description": "映射 --series-7",
+   "name": "--chart-7",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 768
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/chart-8": {
+   "$value": "var(--series-8)",
+   "$type": "other",
+   "$description": "映射 --series-8",
+   "name": "--chart-8",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 769
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/font-display": {
+   "$value": "'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', serif",
+   "$type": "fontFamily",
+   "$description": "标题字体（本地/系统栈·零外域）",
+   "name": "--font-display",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 770
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/font-text": {
+   "$value": "'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "$type": "fontFamily",
+   "$description": "正文/UI 字体（无等宽大写标签）",
+   "name": "--font-text",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 771
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/font-data": {
+   "$value": "'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+   "$type": "fontFamily",
+   "$description": "数值字体（配 tabular-nums）",
+   "name": "--font-data",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 772
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/font-serif": {
+   "$value": "var(--font-display)",
+   "$type": "fontFamily",
+   "$description": "标题栈别名",
+   "name": "--font-serif",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 773
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/font-sans": {
+   "$value": "var(--font-text)",
+   "$type": "fontFamily",
+   "$description": "正文栈别名（覆盖 v1 供公共 body 规则消费）",
+   "name": "--font-sans",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 774
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/font-mono": {
+   "$value": "var(--font-text)",
+   "$type": "fontFamily",
+   "$description": "数据标签去等宽化（覆盖 v1 别名）",
+   "name": "--font-mono",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 775
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/size-hero": {
+   "$value": "clamp(2.75rem, 2rem + 3vw, 5rem)",
+   "$type": "dimension",
+   "$description": "首屏标题字号",
+   "name": "--size-hero",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 776
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/size-section": {
+   "$value": "clamp(1.5rem, 1.3rem + 0.8vw, 2rem)",
+   "$type": "dimension",
+   "$description": "章节标题字号",
+   "name": "--size-section",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 777
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/size-body": {
+   "$value": "1rem",
+   "$type": "dimension",
+   "$description": "正文字号 16px",
+   "name": "--size-body",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 778
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/size-label": {
+   "$value": "0.8125rem",
+   "$type": "dimension",
+   "$description": "轴标签 13px（配 text-tertiary ≥4.5:1）",
+   "name": "--size-label",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 779
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/size-micro": {
+   "$value": "0.75rem",
+   "$type": "dimension",
+   "$description": "微注字号 12px",
+   "name": "--size-micro",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 780
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/type-display": {
+   "$value": "700 clamp(2.75rem, 2rem + 3vw, 5rem) / 1.12 var(--font-display)",
+   "$type": "fontFamily",
+   "$description": "字重 字号/行高 字体 合法 shorthand",
+   "name": "--type-display",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 781
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/type-title": {
+   "$value": "600 clamp(1.5rem, 1.3rem + 0.8vw, 2rem) / 1.25 var(--font-display)",
+   "$type": "fontFamily",
+   "$description": "字重 字号/行高 字体 合法 shorthand",
+   "name": "--type-title",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 782
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/type-body": {
+   "$value": "400 1rem / 1.8 var(--font-text)",
+   "$type": "fontFamily",
+   "$description": "正文排版角色",
+   "name": "--type-body",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 783
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/type-label": {
+   "$value": "500 0.8125rem / 1.5 var(--font-text)",
+   "$type": "fontFamily",
+   "$description": "标签排版角色（非大写非等宽）",
+   "name": "--type-label",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 784
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/space-13": {
+   "$value": "128px",
+   "$type": "dimension",
+   "$description": "节距基准档（中位 ≥120px 硬规矩）",
+   "name": "--space-13",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 785
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/section-gap": {
+   "$value": "var(--space-13)",
+   "$type": "other",
+   "$description": "section 纵向间距（映射 128px）",
+   "name": "--section-gap",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 786
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/brand-opening-min-h": {
+   "$value": "0px",
+   "$type": "dimension",
+   "$description": "catalogue 首屏开口高度（zh 96svh 开口 / en 工作台紧凑头 0px）",
+   "name": "--brand-opening-min-h",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 787
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/brand-shell-cols": {
+   "$value": "14rem minmax(0, 1fr)",
+   "$type": "other",
+   "$description": "外壳栅格列模板",
+   "name": "--brand-shell-cols",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 788
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/brand-shell-areas": {
+   "$value": "\"rail main\"",
+   "$type": "other",
+   "$description": "外壳栅格区域",
+   "name": "--brand-shell-areas",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 789
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/brand-rail-display": {
+   "$value": "block",
+   "$type": "other",
+   "$description": "侧栏索引显隐（catalogue 窄侧索引 / switchboard 隐藏）",
+   "name": "--brand-rail-display",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 790
+  },
+  "html[data-brand=\"zh\"][data-theme=\"dark\"]/brand-scope-display": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "顶部范围条显隐（switchboard scope 条 / catalogue 隐藏）",
+   "name": "--brand-scope-display",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 791
+  },
+  "html[data-brand=\"en\"]/surface-canvas": {
+   "$value": "#FFFFFF",
+   "$type": "color",
+   "$description": "基准面 1.00:1（非信息色）",
+   "name": "--surface-canvas",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 796
+  },
+  "html[data-brand=\"en\"]/surface-raised": {
+   "$value": "#F4F5F7",
+   "$type": "color",
+   "$description": "对页面底 1.09:1（表面层级·非信息色）",
+   "name": "--surface-raised",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 797
+  },
+  "html[data-brand=\"en\"]/surface-sunken": {
+   "$value": "#EBEBEB",
+   "$type": "color",
+   "$description": "对页面底 1.19:1（表面层级·非信息色）",
+   "name": "--surface-sunken",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 798
+  },
+  "html[data-brand=\"en\"]/surface-inset": {
+   "$value": "#E2E5EA",
+   "$type": "color",
+   "$description": "对页面底 1.26:1（表面层级·非信息色）",
+   "name": "--surface-inset",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 799
+  },
+  "html[data-brand=\"en\"]/bg": {
+   "$value": "var(--surface-canvas)",
+   "$type": "other",
+   "$description": "映射 --surface-canvas",
+   "name": "--bg",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 800
+  },
+  "html[data-brand=\"en\"]/paper": {
+   "$value": "var(--surface-raised)",
+   "$type": "other",
+   "$description": "映射 --surface-raised",
+   "name": "--paper",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 801
+  },
+  "html[data-brand=\"en\"]/paper-warm": {
+   "$value": "var(--surface-sunken)",
+   "$type": "other",
+   "$description": "映射 --surface-sunken",
+   "name": "--paper-warm",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 802
+  },
+  "html[data-brand=\"en\"]/dark": {
+   "$value": "#14171C",
+   "$type": "color",
+   "$description": "对页面底 17.96:1（深色带底·非信息色）",
+   "name": "--dark",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 803
+  },
+  "html[data-brand=\"en\"]/dark-text": {
+   "$value": "#F4F6F9",
+   "$type": "color",
+   "$description": "对深底 16.59:1",
+   "name": "--dark-text",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 804
+  },
+  "html[data-brand=\"en\"]/text-primary": {
+   "$value": "#111111",
+   "$type": "color",
+   "$description": "对页面底 18.88:1 / 对卡片面 17.31:1",
+   "name": "--text-primary",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 805
+  },
+  "html[data-brand=\"en\"]/text-secondary": {
+   "$value": "#33383F",
+   "$type": "color",
+   "$description": "对页面底 11.81:1 / 对卡片面 10.83:1",
+   "name": "--text-secondary",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 806
+  },
+  "html[data-brand=\"en\"]/text-tertiary": {
+   "$value": "#4C4C4C",
+   "$type": "color",
+   "$description": "对页面底 8.59:1 / 对卡片面 7.87:1",
+   "name": "--text-tertiary",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 807
+  },
+  "html[data-brand=\"en\"]/text-inverse": {
+   "$value": "var(--surface-raised)",
+   "$type": "other",
+   "$description": "映射 --surface-raised（反白前景）",
+   "name": "--text-inverse",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 808
+  },
+  "html[data-brand=\"en\"]/ink": {
+   "$value": "var(--text-primary)",
+   "$type": "other",
+   "$description": "映射 --text-primary",
+   "name": "--ink",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 809
+  },
+  "html[data-brand=\"en\"]/ink-soft": {
+   "$value": "var(--text-secondary)",
+   "$type": "other",
+   "$description": "映射 --text-secondary",
+   "name": "--ink-soft",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 810
+  },
+  "html[data-brand=\"en\"]/ink-faint": {
+   "$value": "var(--text-tertiary)",
+   "$type": "other",
+   "$description": "映射 --text-tertiary",
+   "name": "--ink-faint",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 811
+  },
+  "html[data-brand=\"en\"]/accent-primary": {
+   "$value": "#0A3BD1",
+   "$type": "color",
+   "$description": "对页面底 8.21:1 / 对卡片面 7.52:1",
+   "name": "--accent-primary",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 812
+  },
+  "html[data-brand=\"en\"]/accent": {
+   "$value": "var(--accent-primary)",
+   "$type": "other",
+   "$description": "映射 --accent-primary",
+   "name": "--accent",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 813
+  },
+  "html[data-brand=\"en\"]/accent-text": {
+   "$value": "var(--accent-primary)",
+   "$type": "other",
+   "$description": "映射 --accent-primary（文字与图形同强调色）",
+   "name": "--accent-text",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 814
+  },
+  "html[data-brand=\"en\"]/accent-muted": {
+   "$value": "#072A99",
+   "$type": "color",
+   "$description": "对页面底 11.67:1 / 对卡片面 10.69:1（悬停/按下）",
+   "name": "--accent-muted",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 815
+  },
+  "html[data-brand=\"en\"]/accent-deep": {
+   "$value": "var(--accent-muted)",
+   "$type": "other",
+   "$description": "映射 --accent-muted",
+   "name": "--accent-deep",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 816
+  },
+  "html[data-brand=\"en\"]/accent-on": {
+   "$value": "#FFFFFF",
+   "$type": "color",
+   "$description": "对强调底 8.21:1（实底按钮上的文字）",
+   "name": "--accent-on",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 817
+  },
+  "html[data-brand=\"en\"]/accent-soft": {
+   "$value": "#C1CCEF",
+   "$type": "color",
+   "$description": "对页面底 1.60:1（浅染底·非文字前景）",
+   "name": "--accent-soft",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 818
+  },
+  "html[data-brand=\"en\"]/accent-tint": {
+   "$value": "#D6DDF2",
+   "$type": "color",
+   "$description": "对页面底 1.36:1（选中浅染·非文字前景）",
+   "name": "--accent-tint",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 819
+  },
+  "html[data-brand=\"en\"]/accent-wash": {
+   "$value": "#E4E8F4",
+   "$type": "color",
+   "$description": "对页面底 1.22:1（轻染带底·非文字前景）",
+   "name": "--accent-wash",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 820
+  },
+  "html[data-brand=\"en\"]/accent-2": {
+   "$value": "var(--series-6)",
+   "$type": "other",
+   "$description": "映射 --series-6（辅助边框·不作序列外独立色）",
+   "name": "--accent-2",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 821
+  },
+  "html[data-brand=\"en\"]/accent-3": {
+   "$value": "var(--text-secondary)",
+   "$type": "other",
+   "$description": "映射 --text-secondary",
+   "name": "--accent-3",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 822
+  },
+  "html[data-brand=\"en\"]/accent-4": {
+   "$value": "var(--ok)",
+   "$type": "other",
+   "$description": "映射 --ok（正向状态文本）",
+   "name": "--accent-4",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 823
+  },
+  "html[data-brand=\"en\"]/status-neg": {
+   "$value": "#B42318",
+   "$type": "color",
+   "$description": "对页面底 6.57:1 / 对卡片面 6.03:1（警示文字/图形）",
+   "name": "--status-neg",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 824
+  },
+  "html[data-brand=\"en\"]/ok": {
+   "$value": "#157F3D",
+   "$type": "color",
+   "$description": "对页面底 5.08:1 / 对卡片面 4.66:1（正向状态）",
+   "name": "--ok",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 825
+  },
+  "html[data-brand=\"en\"]/info": {
+   "$value": "#0A3BD1",
+   "$type": "color",
+   "$description": "对页面底 8.21:1 / 对卡片面 7.52:1（信息状态）",
+   "name": "--info",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 826
+  },
+  "html[data-brand=\"en\"]/rebel": {
+   "$value": "var(--status-neg)",
+   "$type": "other",
+   "$description": "映射 --status-neg",
+   "name": "--rebel",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 827
+  },
+  "html[data-brand=\"en\"]/danger": {
+   "$value": "var(--status-neg)",
+   "$type": "other",
+   "$description": "映射 --status-neg",
+   "name": "--danger",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 828
+  },
+  "html[data-brand=\"en\"]/border-subtle": {
+   "$value": "#E2E4E8",
+   "$type": "color",
+   "$description": "对页面底 1.27:1（功能容器细边·非文字）",
+   "name": "--border-subtle",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 829
+  },
+  "html[data-brand=\"en\"]/border-strong": {
+   "$value": "#6B7280",
+   "$type": "color",
+   "$description": "对页面底 4.83:1 / 对卡片面 4.43:1（输入/聚焦强边）",
+   "name": "--border-strong",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 830
+  },
+  "html[data-brand=\"en\"]/axis-line": {
+   "$value": "#6B7280",
+   "$type": "color",
+   "$description": "对页面底 4.83:1 / 对卡片面 4.43:1（坐标轴线）",
+   "name": "--axis-line",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 831
+  },
+  "html[data-brand=\"en\"]/edge-visible": {
+   "$value": "#6B7280",
+   "$type": "color",
+   "$description": "对页面底 4.83:1 / 对卡片面 4.43:1（可见连线）",
+   "name": "--edge-visible",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 832
+  },
+  "html[data-brand=\"en\"]/grid-line": {
+   "$value": "#ECEEF1",
+   "$type": "color",
+   "$description": "对页面底 1.16:1（网格线·非信息弱参考）",
+   "name": "--grid-line",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 833
+  },
+  "html[data-brand=\"en\"]/line": {
+   "$value": "var(--border-subtle)",
+   "$type": "other",
+   "$description": "映射 --border-subtle",
+   "name": "--line",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 834
+  },
+  "html[data-brand=\"en\"]/border-hairline": {
+   "$value": "1px solid var(--line)",
+   "$type": "other",
+   "$description": "映射 1px 功能细边",
+   "name": "--border-hairline",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 835
+  },
+  "html[data-brand=\"en\"]/shadow": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "禁发光与拟物投影",
+   "name": "--shadow",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 836
+  },
+  "html[data-brand=\"en\"]/shadow-lift": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "禁浮起阴影",
+   "name": "--shadow-lift",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 837
+  },
+  "html[data-brand=\"en\"]/elev-1": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "平面层级（无阴影）",
+   "name": "--elev-1",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 838
+  },
+  "html[data-brand=\"en\"]/elev-2": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "平面层级（无阴影）",
+   "name": "--elev-2",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 839
+  },
+  "html[data-brand=\"en\"]/elev-3": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "平面层级（无阴影）",
+   "name": "--elev-3",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 840
+  },
+  "html[data-brand=\"en\"]/elev-4": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "平面层级（无阴影）",
+   "name": "--elev-4",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 841
+  },
+  "html[data-brand=\"en\"]/dur-fast": {
+   "$value": "150ms",
+   "$type": "duration",
+   "$description": "动效档位 ≤600ms",
+   "name": "--dur-fast",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 842
+  },
+  "html[data-brand=\"en\"]/dur-base": {
+   "$value": "250ms",
+   "$type": "duration",
+   "$description": "动效档位 ≤600ms",
+   "name": "--dur-base",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 843
+  },
+  "html[data-brand=\"en\"]/dur-slow": {
+   "$value": "500ms",
+   "$type": "duration",
+   "$description": "动效档位 ≤600ms",
+   "name": "--dur-slow",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 844
+  },
+  "html[data-brand=\"en\"]/series-1": {
+   "$value": "#142548",
+   "$type": "color",
+   "$description": "对页面底 15.13:1 / 对卡片面 13.87:1（序列 1）",
+   "name": "--series-1",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 845
+  },
+  "html[data-brand=\"en\"]/series-2": {
+   "$value": "#B8781E",
+   "$type": "color",
+   "$description": "对页面底 3.66:1 / 对卡片面 3.35:1（序列 2）",
+   "name": "--series-2",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 846
+  },
+  "html[data-brand=\"en\"]/series-3": {
+   "$value": "#44181C",
+   "$type": "color",
+   "$description": "对页面底 15.07:1 / 对卡片面 13.82:1（序列 3）",
+   "name": "--series-3",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 847
+  },
+  "html[data-brand=\"en\"]/series-4": {
+   "$value": "#349373",
+   "$type": "color",
+   "$description": "对页面底 3.77:1 / 对卡片面 3.46:1（序列 4）",
+   "name": "--series-4",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 848
+  },
+  "html[data-brand=\"en\"]/series-5": {
+   "$value": "#4F5418",
+   "$type": "color",
+   "$description": "对页面底 8.03:1 / 对卡片面 7.37:1（序列 5）",
+   "name": "--series-5",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 849
+  },
+  "html[data-brand=\"en\"]/series-6": {
+   "$value": "#4682BE",
+   "$type": "color",
+   "$description": "对页面底 4.04:1 / 对卡片面 3.70:1（序列 6）",
+   "name": "--series-6",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 850
+  },
+  "html[data-brand=\"en\"]/series-7": {
+   "$value": "#185454",
+   "$type": "color",
+   "$description": "对页面底 8.62:1 / 对卡片面 7.91:1（序列 7）",
+   "name": "--series-7",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 851
+  },
+  "html[data-brand=\"en\"]/series-8": {
+   "$value": "#51389F",
+   "$type": "color",
+   "$description": "对页面底 8.69:1 / 对卡片面 7.97:1（序列 8）",
+   "name": "--series-8",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 852
+  },
+  "html[data-brand=\"en\"]/chart-1": {
+   "$value": "var(--series-1)",
+   "$type": "other",
+   "$description": "映射 --series-1",
+   "name": "--chart-1",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 853
+  },
+  "html[data-brand=\"en\"]/chart-2": {
+   "$value": "var(--series-2)",
+   "$type": "other",
+   "$description": "映射 --series-2",
+   "name": "--chart-2",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 854
+  },
+  "html[data-brand=\"en\"]/chart-3": {
+   "$value": "var(--series-3)",
+   "$type": "other",
+   "$description": "映射 --series-3",
+   "name": "--chart-3",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 855
+  },
+  "html[data-brand=\"en\"]/chart-4": {
+   "$value": "var(--series-4)",
+   "$type": "other",
+   "$description": "映射 --series-4",
+   "name": "--chart-4",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 856
+  },
+  "html[data-brand=\"en\"]/chart-5": {
+   "$value": "var(--series-5)",
+   "$type": "other",
+   "$description": "映射 --series-5",
+   "name": "--chart-5",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 857
+  },
+  "html[data-brand=\"en\"]/chart-6": {
+   "$value": "var(--series-6)",
+   "$type": "other",
+   "$description": "映射 --series-6",
+   "name": "--chart-6",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 858
+  },
+  "html[data-brand=\"en\"]/chart-7": {
+   "$value": "var(--series-7)",
+   "$type": "other",
+   "$description": "映射 --series-7",
+   "name": "--chart-7",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 859
+  },
+  "html[data-brand=\"en\"]/chart-8": {
+   "$value": "var(--series-8)",
+   "$type": "other",
+   "$description": "映射 --series-8",
+   "name": "--chart-8",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 860
+  },
+  "html[data-brand=\"en\"]/font-display": {
+   "$value": "'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif",
+   "$type": "fontFamily",
+   "$description": "标题字体（本地/系统栈·零外域）",
+   "name": "--font-display",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 861
+  },
+  "html[data-brand=\"en\"]/font-text": {
+   "$value": "'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif",
+   "$type": "fontFamily",
+   "$description": "正文/UI 字体（无等宽大写标签）",
+   "name": "--font-text",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 862
+  },
+  "html[data-brand=\"en\"]/font-data": {
+   "$value": "'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif",
+   "$type": "fontFamily",
+   "$description": "数值字体（配 tabular-nums）",
+   "name": "--font-data",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 863
+  },
+  "html[data-brand=\"en\"]/font-serif": {
+   "$value": "var(--font-display)",
+   "$type": "fontFamily",
+   "$description": "标题栈别名",
+   "name": "--font-serif",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 864
+  },
+  "html[data-brand=\"en\"]/font-sans": {
+   "$value": "var(--font-text)",
+   "$type": "fontFamily",
+   "$description": "正文栈别名（覆盖 v1 供公共 body 规则消费）",
+   "name": "--font-sans",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 865
+  },
+  "html[data-brand=\"en\"]/font-mono": {
+   "$value": "var(--font-text)",
+   "$type": "fontFamily",
+   "$description": "数据标签去等宽化（覆盖 v1 别名）",
+   "name": "--font-mono",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 866
+  },
+  "html[data-brand=\"en\"]/size-hero": {
+   "$value": "clamp(1.5rem, 1.25rem + 1vw, 2rem)",
+   "$type": "dimension",
+   "$description": "首屏标题字号",
+   "name": "--size-hero",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 867
+  },
+  "html[data-brand=\"en\"]/size-section": {
+   "$value": "clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)",
+   "$type": "dimension",
+   "$description": "章节标题字号",
+   "name": "--size-section",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 868
+  },
+  "html[data-brand=\"en\"]/size-body": {
+   "$value": "1rem",
+   "$type": "dimension",
+   "$description": "正文字号 16px",
+   "name": "--size-body",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 869
+  },
+  "html[data-brand=\"en\"]/size-label": {
+   "$value": "0.8125rem",
+   "$type": "dimension",
+   "$description": "轴标签 13px（配 text-tertiary ≥4.5:1）",
+   "name": "--size-label",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 870
+  },
+  "html[data-brand=\"en\"]/size-micro": {
+   "$value": "0.75rem",
+   "$type": "dimension",
+   "$description": "微注字号 12px",
+   "name": "--size-micro",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 871
+  },
+  "html[data-brand=\"en\"]/type-display": {
+   "$value": "610 clamp(1.5rem, 1.25rem + 1vw, 2rem) / 1.18 var(--font-display)",
+   "$type": "fontFamily",
+   "$description": "字重 字号/行高 字体 合法 shorthand",
+   "name": "--type-display",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 872
+  },
+  "html[data-brand=\"en\"]/type-title": {
+   "$value": "610 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem) / 1.22 var(--font-display)",
+   "$type": "fontFamily",
+   "$description": "字重 字号/行高 字体 合法 shorthand",
+   "name": "--type-title",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 873
+  },
+  "html[data-brand=\"en\"]/type-body": {
+   "$value": "400 1rem / 1.8 var(--font-text)",
+   "$type": "fontFamily",
+   "$description": "正文排版角色",
+   "name": "--type-body",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 874
+  },
+  "html[data-brand=\"en\"]/type-label": {
+   "$value": "500 0.8125rem / 1.5 var(--font-text)",
+   "$type": "fontFamily",
+   "$description": "标签排版角色（非大写非等宽）",
+   "name": "--type-label",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 875
+  },
+  "html[data-brand=\"en\"]/space-13": {
+   "$value": "128px",
+   "$type": "dimension",
+   "$description": "节距基准档（中位 ≥120px 硬规矩）",
+   "name": "--space-13",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 876
+  },
+  "html[data-brand=\"en\"]/section-gap": {
+   "$value": "var(--space-13)",
+   "$type": "other",
+   "$description": "section 纵向间距（映射 128px）",
+   "name": "--section-gap",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 877
+  },
+  "html[data-brand=\"en\"]/brand-opening-min-h": {
+   "$value": "0px",
+   "$type": "dimension",
+   "$description": "catalogue 首屏开口高度（zh 96svh 开口 / en 工作台紧凑头 0px）",
+   "name": "--brand-opening-min-h",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 878
+  },
+  "html[data-brand=\"en\"]/brand-shell-cols": {
+   "$value": "minmax(0, 1fr)",
+   "$type": "other",
+   "$description": "外壳栅格列模板",
+   "name": "--brand-shell-cols",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 879
+  },
+  "html[data-brand=\"en\"]/brand-shell-areas": {
+   "$value": "\"main\"",
+   "$type": "other",
+   "$description": "外壳栅格区域",
+   "name": "--brand-shell-areas",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 880
+  },
+  "html[data-brand=\"en\"]/brand-rail-display": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "侧栏索引显隐（catalogue 窄侧索引 / switchboard 隐藏）",
+   "name": "--brand-rail-display",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 881
+  },
+  "html[data-brand=\"en\"]/brand-scope-display": {
+   "$value": "flex",
+   "$type": "other",
+   "$description": "顶部范围条显隐（switchboard scope 条 / catalogue 隐藏）",
+   "name": "--brand-scope-display",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 882
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/surface-canvas": {
+   "$value": "#0A0D14",
+   "$type": "color",
+   "$description": "基准面 1.00:1（非信息色）",
+   "name": "--surface-canvas",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 887
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/surface-raised": {
+   "$value": "#131824",
+   "$type": "color",
+   "$description": "对页面底 1.10:1（表面层级·非信息色）",
+   "name": "--surface-raised",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 888
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/surface-sunken": {
+   "$value": "#07090F",
+   "$type": "color",
+   "$description": "对页面底 1.02:1（表面层级·非信息色）",
+   "name": "--surface-sunken",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 889
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/surface-inset": {
+   "$value": "#1D2533",
+   "$type": "color",
+   "$description": "对页面底 1.26:1（表面层级·非信息色）",
+   "name": "--surface-inset",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 890
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/bg": {
+   "$value": "var(--surface-canvas)",
+   "$type": "other",
+   "$description": "映射 --surface-canvas",
+   "name": "--bg",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 891
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/paper": {
+   "$value": "var(--surface-raised)",
+   "$type": "other",
+   "$description": "映射 --surface-raised",
+   "name": "--paper",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 892
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/paper-warm": {
+   "$value": "var(--surface-sunken)",
+   "$type": "other",
+   "$description": "映射 --surface-sunken",
+   "name": "--paper-warm",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 893
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/dark": {
+   "$value": "#06080D",
+   "$type": "color",
+   "$description": "对页面底 1.03:1（深色带底·非信息色）",
+   "name": "--dark",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 894
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/dark-text": {
+   "$value": "#E9EDF3",
+   "$type": "color",
+   "$description": "对深底 17.05:1",
+   "name": "--dark-text",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 895
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/text-primary": {
+   "$value": "#E9EDF3",
+   "$type": "color",
+   "$description": "对页面底 16.54:1 / 对卡片面 15.10:1",
+   "name": "--text-primary",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 896
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/text-secondary": {
+   "$value": "#C4CBD6",
+   "$type": "color",
+   "$description": "对页面底 11.90:1 / 对卡片面 10.86:1",
+   "name": "--text-secondary",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 897
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/text-tertiary": {
+   "$value": "#9AA4B5",
+   "$type": "color",
+   "$description": "对页面底 7.73:1 / 对卡片面 7.05:1",
+   "name": "--text-tertiary",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 898
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/text-inverse": {
+   "$value": "var(--surface-raised)",
+   "$type": "other",
+   "$description": "映射 --surface-raised（反白前景）",
+   "name": "--text-inverse",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 899
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/ink": {
+   "$value": "var(--text-primary)",
+   "$type": "other",
+   "$description": "映射 --text-primary",
+   "name": "--ink",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 900
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/ink-soft": {
+   "$value": "var(--text-secondary)",
+   "$type": "other",
+   "$description": "映射 --text-secondary",
+   "name": "--ink-soft",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 901
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/ink-faint": {
+   "$value": "var(--text-tertiary)",
+   "$type": "other",
+   "$description": "映射 --text-tertiary",
+   "name": "--ink-faint",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 902
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/accent-primary": {
+   "$value": "#5AB9FC",
+   "$type": "color",
+   "$description": "对页面底 9.05:1 / 对卡片面 8.26:1",
+   "name": "--accent-primary",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 903
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/accent": {
+   "$value": "var(--accent-primary)",
+   "$type": "other",
+   "$description": "映射 --accent-primary",
+   "name": "--accent",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 904
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/accent-text": {
+   "$value": "var(--accent-primary)",
+   "$type": "other",
+   "$description": "映射 --accent-primary（文字与图形同强调色）",
+   "name": "--accent-text",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 905
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/accent-muted": {
+   "$value": "#8ACBFD",
+   "$type": "color",
+   "$description": "对页面底 11.14:1 / 对卡片面 10.17:1（悬停/按下）",
+   "name": "--accent-muted",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 906
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/accent-deep": {
+   "$value": "var(--accent-muted)",
+   "$type": "other",
+   "$description": "映射 --accent-muted",
+   "name": "--accent-deep",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 907
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/accent-on": {
+   "$value": "#0A0D14",
+   "$type": "color",
+   "$description": "对强调底 9.05:1（实底按钮上的文字）",
+   "name": "--accent-on",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 908
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/accent-soft": {
+   "$value": "#233B54",
+   "$type": "color",
+   "$description": "对页面底 1.69:1（浅染底·非文字前景）",
+   "name": "--accent-soft",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 909
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/accent-tint": {
+   "$value": "#1C2D40",
+   "$type": "color",
+   "$description": "对页面底 1.39:1（选中浅染·非文字前景）",
+   "name": "--accent-tint",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 910
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/accent-wash": {
+   "$value": "#182333",
+   "$type": "color",
+   "$description": "对页面底 1.23:1（轻染带底·非文字前景）",
+   "name": "--accent-wash",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 911
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/accent-2": {
+   "$value": "var(--series-6)",
+   "$type": "other",
+   "$description": "映射 --series-6（辅助边框·不作序列外独立色）",
+   "name": "--accent-2",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 912
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/accent-3": {
+   "$value": "var(--text-secondary)",
+   "$type": "other",
+   "$description": "映射 --text-secondary",
+   "name": "--accent-3",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 913
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/accent-4": {
+   "$value": "var(--ok)",
+   "$type": "other",
+   "$description": "映射 --ok（正向状态文本）",
+   "name": "--accent-4",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 914
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/status-neg": {
+   "$value": "#FF8A80",
+   "$type": "color",
+   "$description": "对页面底 8.51:1 / 对卡片面 7.77:1（警示文字/图形）",
+   "name": "--status-neg",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 915
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/ok": {
+   "$value": "#7AD99A",
+   "$type": "color",
+   "$description": "对页面底 11.31:1 / 对卡片面 10.32:1（正向状态）",
+   "name": "--ok",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 916
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/info": {
+   "$value": "#5AB9FC",
+   "$type": "color",
+   "$description": "对页面底 9.05:1 / 对卡片面 8.26:1（信息状态）",
+   "name": "--info",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 917
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/rebel": {
+   "$value": "var(--status-neg)",
+   "$type": "other",
+   "$description": "映射 --status-neg",
+   "name": "--rebel",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 918
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/danger": {
+   "$value": "var(--status-neg)",
+   "$type": "other",
+   "$description": "映射 --status-neg",
+   "name": "--danger",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 919
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/border-subtle": {
+   "$value": "#232C3B",
+   "$type": "color",
+   "$description": "对页面底 1.38:1（功能容器细边·非文字）",
+   "name": "--border-subtle",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 920
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/border-strong": {
+   "$value": "#5B677A",
+   "$type": "color",
+   "$description": "对页面底 3.39:1 / 对卡片面 3.10:1（输入/聚焦强边）",
+   "name": "--border-strong",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 921
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/axis-line": {
+   "$value": "#5B677A",
+   "$type": "color",
+   "$description": "对页面底 3.39:1 / 对卡片面 3.10:1（坐标轴线）",
+   "name": "--axis-line",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 922
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/edge-visible": {
+   "$value": "#7D8CA3",
+   "$type": "color",
+   "$description": "对页面底 5.69:1 / 对卡片面 5.20:1（可见连线）",
+   "name": "--edge-visible",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 923
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/grid-line": {
+   "$value": "#1B2230",
+   "$type": "color",
+   "$description": "对页面底 1.22:1（网格线·非信息弱参考）",
+   "name": "--grid-line",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 924
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/line": {
+   "$value": "var(--border-subtle)",
+   "$type": "other",
+   "$description": "映射 --border-subtle",
+   "name": "--line",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 925
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/border-hairline": {
+   "$value": "1px solid var(--line)",
+   "$type": "other",
+   "$description": "映射 1px 功能细边",
+   "name": "--border-hairline",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 926
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/shadow": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "禁发光与拟物投影",
+   "name": "--shadow",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 927
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/shadow-lift": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "禁浮起阴影",
+   "name": "--shadow-lift",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 928
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/elev-1": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "平面层级（无阴影）",
+   "name": "--elev-1",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 929
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/elev-2": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "平面层级（无阴影）",
+   "name": "--elev-2",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 930
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/elev-3": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "平面层级（无阴影）",
+   "name": "--elev-3",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 931
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/elev-4": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "平面层级（无阴影）",
+   "name": "--elev-4",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 932
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/dur-fast": {
+   "$value": "150ms",
+   "$type": "duration",
+   "$description": "动效档位 ≤600ms",
+   "name": "--dur-fast",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 933
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/dur-base": {
+   "$value": "250ms",
+   "$type": "duration",
+   "$description": "动效档位 ≤600ms",
+   "name": "--dur-base",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 934
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/dur-slow": {
+   "$value": "500ms",
+   "$type": "duration",
+   "$description": "动效档位 ≤600ms",
+   "name": "--dur-slow",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 935
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/series-1": {
+   "$value": "#EAD9C3",
+   "$type": "color",
+   "$description": "对页面底 14.08:1 / 对卡片面 12.85:1（序列 1）",
+   "name": "--series-1",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 936
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/series-2": {
+   "$value": "#1C7D5D",
+   "$type": "color",
+   "$description": "对页面底 3.83:1 / 对卡片面 3.50:1（序列 2）",
+   "name": "--series-2",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 937
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/series-3": {
+   "$value": "#65C65D",
+   "$type": "color",
+   "$description": "对页面底 9.06:1 / 对卡片面 8.27:1（序列 3）",
+   "name": "--series-3",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 938
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/series-4": {
+   "$value": "#867FD2",
+   "$type": "color",
+   "$description": "对页面底 5.53:1 / 对卡片面 5.05:1（序列 4）",
+   "name": "--series-4",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 939
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/series-5": {
+   "$value": "#C48D91",
+   "$type": "color",
+   "$description": "对页面底 7.00:1 / 对卡片面 6.39:1（序列 5）",
+   "name": "--series-5",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 940
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/series-6": {
+   "$value": "#95B8DA",
+   "$type": "color",
+   "$description": "对页面底 9.39:1 / 对卡片面 8.57:1（序列 6）",
+   "name": "--series-6",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 941
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/series-7": {
+   "$value": "#7D7D1C",
+   "$type": "color",
+   "$description": "对页面底 4.46:1 / 对卡片面 4.07:1（序列 7）",
+   "name": "--series-7",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 942
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/series-8": {
+   "$value": "#B5408E",
+   "$type": "color",
+   "$description": "对页面底 3.78:1 / 对卡片面 3.45:1（序列 8）",
+   "name": "--series-8",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 943
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/chart-1": {
+   "$value": "var(--series-1)",
+   "$type": "other",
+   "$description": "映射 --series-1",
+   "name": "--chart-1",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 944
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/chart-2": {
+   "$value": "var(--series-2)",
+   "$type": "other",
+   "$description": "映射 --series-2",
+   "name": "--chart-2",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 945
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/chart-3": {
+   "$value": "var(--series-3)",
+   "$type": "other",
+   "$description": "映射 --series-3",
+   "name": "--chart-3",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 946
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/chart-4": {
+   "$value": "var(--series-4)",
+   "$type": "other",
+   "$description": "映射 --series-4",
+   "name": "--chart-4",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 947
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/chart-5": {
+   "$value": "var(--series-5)",
+   "$type": "other",
+   "$description": "映射 --series-5",
+   "name": "--chart-5",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 948
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/chart-6": {
+   "$value": "var(--series-6)",
+   "$type": "other",
+   "$description": "映射 --series-6",
+   "name": "--chart-6",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 949
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/chart-7": {
+   "$value": "var(--series-7)",
+   "$type": "other",
+   "$description": "映射 --series-7",
+   "name": "--chart-7",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 950
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/chart-8": {
+   "$value": "var(--series-8)",
+   "$type": "other",
+   "$description": "映射 --series-8",
+   "name": "--chart-8",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 951
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/font-display": {
+   "$value": "'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif",
+   "$type": "fontFamily",
+   "$description": "标题字体（本地/系统栈·零外域）",
+   "name": "--font-display",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 952
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/font-text": {
+   "$value": "'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif",
+   "$type": "fontFamily",
+   "$description": "正文/UI 字体（无等宽大写标签）",
+   "name": "--font-text",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 953
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/font-data": {
+   "$value": "'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif",
+   "$type": "fontFamily",
+   "$description": "数值字体（配 tabular-nums）",
+   "name": "--font-data",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 954
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/font-serif": {
+   "$value": "var(--font-display)",
+   "$type": "fontFamily",
+   "$description": "标题栈别名",
+   "name": "--font-serif",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 955
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/font-sans": {
+   "$value": "var(--font-text)",
+   "$type": "fontFamily",
+   "$description": "正文栈别名（覆盖 v1 供公共 body 规则消费）",
+   "name": "--font-sans",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 956
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/font-mono": {
+   "$value": "var(--font-text)",
+   "$type": "fontFamily",
+   "$description": "数据标签去等宽化（覆盖 v1 别名）",
+   "name": "--font-mono",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 957
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/size-hero": {
+   "$value": "clamp(1.5rem, 1.25rem + 1vw, 2rem)",
+   "$type": "dimension",
+   "$description": "首屏标题字号",
+   "name": "--size-hero",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 958
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/size-section": {
+   "$value": "clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)",
+   "$type": "dimension",
+   "$description": "章节标题字号",
+   "name": "--size-section",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 959
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/size-body": {
+   "$value": "1rem",
+   "$type": "dimension",
+   "$description": "正文字号 16px",
+   "name": "--size-body",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 960
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/size-label": {
+   "$value": "0.8125rem",
+   "$type": "dimension",
+   "$description": "轴标签 13px（配 text-tertiary ≥4.5:1）",
+   "name": "--size-label",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 961
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/size-micro": {
+   "$value": "0.75rem",
+   "$type": "dimension",
+   "$description": "微注字号 12px",
+   "name": "--size-micro",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 962
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/type-display": {
+   "$value": "610 clamp(1.5rem, 1.25rem + 1vw, 2rem) / 1.18 var(--font-display)",
+   "$type": "fontFamily",
+   "$description": "字重 字号/行高 字体 合法 shorthand",
+   "name": "--type-display",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 963
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/type-title": {
+   "$value": "610 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem) / 1.22 var(--font-display)",
+   "$type": "fontFamily",
+   "$description": "字重 字号/行高 字体 合法 shorthand",
+   "name": "--type-title",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 964
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/type-body": {
+   "$value": "400 1rem / 1.8 var(--font-text)",
+   "$type": "fontFamily",
+   "$description": "正文排版角色",
+   "name": "--type-body",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 965
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/type-label": {
+   "$value": "500 0.8125rem / 1.5 var(--font-text)",
+   "$type": "fontFamily",
+   "$description": "标签排版角色（非大写非等宽）",
+   "name": "--type-label",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 966
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/space-13": {
+   "$value": "128px",
+   "$type": "dimension",
+   "$description": "节距基准档（中位 ≥120px 硬规矩）",
+   "name": "--space-13",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 967
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/section-gap": {
+   "$value": "var(--space-13)",
+   "$type": "other",
+   "$description": "section 纵向间距（映射 128px）",
+   "name": "--section-gap",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 968
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/brand-opening-min-h": {
+   "$value": "0px",
+   "$type": "dimension",
+   "$description": "catalogue 首屏开口高度（zh 96svh 开口 / en 工作台紧凑头 0px）",
+   "name": "--brand-opening-min-h",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 969
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/brand-shell-cols": {
+   "$value": "minmax(0, 1fr)",
+   "$type": "other",
+   "$description": "外壳栅格列模板",
+   "name": "--brand-shell-cols",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 970
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/brand-shell-areas": {
+   "$value": "\"main\"",
+   "$type": "other",
+   "$description": "外壳栅格区域",
+   "name": "--brand-shell-areas",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 971
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/brand-rail-display": {
+   "$value": "none",
+   "$type": "other",
+   "$description": "侧栏索引显隐（catalogue 窄侧索引 / switchboard 隐藏）",
+   "name": "--brand-rail-display",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 972
+  },
+  "html[data-brand=\"en\"][data-theme=\"dark\"]/brand-scope-display": {
+   "$value": "flex",
+   "$type": "other",
+   "$description": "顶部范围条显隐（switchboard scope 条 / catalogue 隐藏）",
+   "name": "--brand-scope-display",
+   "group": "T12 / W1553 · 双品牌令牌层（zh catalogue · en switchboard）",
+   "line": 973
   }
  }
 }

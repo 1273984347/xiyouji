@@ -1,3 +1,14 @@
+### W1553（2026-12-28）：T12 设计层双品牌令牌：tokens.css 双分支 + charts.css + 组件层 + 弃用显式登记
+
+> **来源**：TODOS T12（W1549/W1550 登记，用户 2026-12-28 指令「开 T12」）；规格 docs/superpowers/specs/2026-12-26-taste-skill-product-redesign-design.md §4.1 / §5.2。
+> - **tokens.css 双品牌四块**：追加 `html[data-brand="zh"]` / `[data-theme="dark"]` 与 `en` 对应四块，**键集合完全相同（87 键）**、取值独立（zh 基底 taste-skill `flour-terracotta` 陶纸赭陶 `#A3472B` + Noto Serif SC；en 基底 `white-link-blue` 钴蓝 `#0A3BD1` + Public Sans 本地可变字体 `site/static/fonts/PublicSans-Latin.woff2` 26.8KB·OFL 许可证全文置 `licenses/OFL-PublicSans.txt`）；v1 `:root` 与 `html[data-theme="dark"]` 原样保留，旧页无 `data-brand` ⇒ 零渲染变化、内联副本零重刷。
+> - **charts.css 图表语法层 + brand-components.css 组件版式层**：两文件 0 hex，全消费 `var()` 品牌令牌且全部规则带 `[data-brand]` 作用域；组件层提供 `catalogue` 96svh 首屏开口 `.b-opening` 与窄侧索引 / `switchboard` 范围条共享同一 DOM 骨架（由 `--brand-shell-*` 与显隐令牌驱动）。
+> - **弃用清单与显式登记**：`#F5F0E4` / `#C0392B` / 非 none 阴影 / `uppercase` / `repeat(3,…)` / 装饰分隔线在品牌段与两新 CSS 代码面 0 命中；v1 legacy 区两个旧 hex 按精确代码次数（1 与 4）登记于 `scripts/guardrails/deprecated-style-exemptions.json`（多/少一次即红·禁静默放宽）。
+> - **配套根修（PR #194 合并断点）**：`scripts/batch_cascade.py` `_face_agents` 原硬断言旧脚注尾句「如与上述权威文档冲突…」，#194 极简 AGENTS 退役滚动脚注链后任何批次跑收官链都会崩；根修为识别极简形态幂等跳过该面（未知形态仍 fail-closed），补 3 个回归单测。
+> - **七项判据实测**：① zh≠en computed 令牌实测对拍不同而 87 键同构；② 124 处 hex 对比度注释与 WCAG 计算逐一吻合、SVG 轴字实测 5.97–15.1:1、既有 SVG 文字对比度门禁 0 FAIL；③ 8 槽序列色两两 min ΔE（Machado 双型 + CIEDE2000）zh-light 14.29 / zh-dark 12.92 / en-light 16.09 / en-dark 15.25 全 ≥10；④ 弃用清单新作用域 0 命中（静态 + DOM computed 双验）；⑤ 1440×900 实测 section 间距中位 128px（≥120）、读者层屏均词数 26.0（≤30）；⑥ 动效 150/250/500ms（≤600）且 reduced-motion 实测 transitionDuration=0s、tooltip `.visible` 生效；⑦ 见验证行全量门禁。
+> - **验证**：`check_dual_brand_tokens.py --gate` 静态+Chromium 实测全过；`tests/unit/test_dual_brand_tokens.py` 18 例全过（含色盲撞色/注释伪造/9 类弃用负样本）；`verify_delivery.py --scope full --no-replay` 89 段全绿（由收官链 gate 实跑确认）。
+> - **状态**：已落地（认领 W1553·已提交·hash 待下批反填）。
+> - **文件**：site/tokens.css、site/charts.css、site/brand-components.css、site/static/fonts/PublicSans-Latin.woff2、licenses/OFL-PublicSans.txt、scripts/guardrails/deprecated-style-exemptions.json、scripts/check_dual_brand_tokens.py、tests/unit/test_dual_brand_tokens.py、scripts/batch_cascade.py、DESIGN.md、docs/00-导读/design.md、TODOS.md、HANDOVER.md、CHANGELOG.md
 ### W1552（2026-12-27）：once_call 薄包装内联（M1+M2+M4）——删 3 个单调用点函数、净减 13 行
 
 > **来源**：用户 2026-12-27 批准「现在执行 M1+M2+M4」——承接 29 条候选按调用点分组评估（`once_call` 145 条中 29 条候选），仅内联 3 个纯表达式薄包装，跳过 M3 `first_heading`（可读性收益低于行数收益）。
@@ -810,7 +821,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1552），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1553），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

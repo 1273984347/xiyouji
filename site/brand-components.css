@@ -1,0 +1,258 @@
+/*
+ * brand-components.css — 双品牌组件与版式层（T12 / W1553 · 规格 §4.1）
+ * ------------------------------------------------------------
+ * zh catalogue（取经录）：窄侧索引脊柱（rail）+ 阅读主列 + 大留白阅读节奏。
+ * en switchboard：顶部共享范围条（scope strip）+ 页签工具行 + 全宽工作区。
+ * 两套结构共用同一 DOM 骨架（.b-shell / .b-rail / .b-scope / .b-main / .b-section），
+ * 形态差异全部由 tokens.css 品牌令牌（--brand-shell-* / --brand-*-display）驱动。
+ *
+ * 弃用纪律（本文件与 [data-brand] 令牌层 0 命中）：
+ *   禁宣纸暖白 #F5F0E4 / 朱砂 #C0392B（此处仅以注释引用禁令字符串——静态扫描在代码面执行）
+ *   禁装饰性分隔横线、禁 01/02 眉题编号、禁等宽大写标签（text-transform: uppercase）、
+ *   禁卡片三连排比（repeat(3,...)）、禁发光/拟物投影、禁重复巨型标题、禁装饰箭头。
+ */
+
+/* —— 基础外壳 —— */
+[data-brand] body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+    line-height: 1.8;
+}
+
+[data-brand] .b-shell {
+    display: grid;
+    grid-template-columns: var(--brand-shell-cols);
+    grid-template-areas: var(--brand-shell-areas);
+    column-gap: var(--space-9);
+    max-inline-size: var(--container-content, 1120px);
+    margin-inline: auto;
+    padding-inline: var(--space-7);
+}
+
+/* —— catalogue 窄侧索引脊柱（zh 显示 / en 隐藏） —— */
+[data-brand] .b-rail {
+    grid-area: rail;
+    display: var(--brand-rail-display);
+    align-self: start;
+}
+
+[data-brand] .b-rail-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+}
+
+[data-brand] .b-rail-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding-block: var(--space-2);
+}
+
+[data-brand] .b-rail-link[aria-current="page"] {
+    color: var(--accent-text);
+    font-weight: 600;
+}
+
+/* —— switchboard 顶部范围条与页签工具行（en 显示 / zh 隐藏） —— */
+[data-brand] .b-scope {
+    display: var(--brand-scope-display);
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    padding: var(--space-5) var(--space-7);
+    background: var(--paper-warm);
+    color: var(--ink);
+    font-family: var(--font-text);
+}
+
+[data-brand] .b-scope-name {
+    font-weight: 600;
+    font-size: var(--size-body);
+    color: var(--ink);
+}
+
+[data-brand] .b-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+}
+
+[data-brand] .b-tab {
+    color: var(--text-secondary);
+    background: transparent;
+    border: 0;
+    padding-block: var(--space-2);
+    font: inherit;
+    cursor: pointer;
+}
+
+[data-brand] .b-tab[aria-selected="true"] {
+    color: var(--accent-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+}
+
+/* —— 主列与章节纵向节奏（留白分节·禁装饰分隔线） —— */
+[data-brand] .b-main {
+    grid-area: main;
+    min-inline-size: 0;
+    padding-block-end: var(--space-10);
+}
+
+[data-brand] .b-section {
+    margin-block: 0;
+}
+
+/* catalogue 首屏开口（zh 96svh 大留白开口 / en 工作台紧凑头，由 --brand-opening-min-h 驱动） */
+[data-brand] .b-opening {
+    min-block-size: var(--brand-opening-min-h);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+[data-brand] .b-section + .b-section {
+    margin-block-start: var(--section-gap);
+}
+
+[data-brand] .b-hero-title {
+    margin: 0 0 var(--space-6);
+    font-family: var(--font-display);
+    font-size: var(--size-hero);
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    max-inline-size: 12em;
+    text-wrap: balance;
+}
+
+[data-brand] .b-hero-lead {
+    margin: 0;
+    font-family: var(--font-text);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-inline-size: 34em;
+}
+
+[data-brand] .b-section-title {
+    margin: 0 0 var(--space-6);
+    font-family: var(--font-display);
+    font-size: var(--size-section);
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+/* —— 阅读列（读者层 editorial 密度） —— */
+[data-brand] .b-reader {
+    max-inline-size: var(--container-read, 760px);
+}
+
+[data-brand] .b-reader p {
+    margin: 0 0 var(--space-6);
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+    line-height: 1.85;
+    color: var(--text-primary);
+}
+
+/* —— 事实键值清单（非卡片三连·纯排印行） —— */
+[data-brand] .b-kv-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-9);
+    margin: 0;
+}
+
+[data-brand] .b-kv-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+[data-brand] .b-kv-key {
+    font-family: var(--font-text);
+    font-size: var(--size-label);
+    color: var(--text-tertiary);
+}
+
+[data-brand] .b-kv-val {
+    font-family: var(--font-data);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--size-section);
+    color: var(--text-primary);
+}
+
+/* —— 强调动作按钮（实底 accent + accent-on 文字·对比度已实测） —— */
+[data-brand] .b-action {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-3) var(--space-6);
+    background: var(--accent-primary);
+    color: var(--accent-on);
+    border: 1px solid var(--accent-primary);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out-quart);
+}
+
+[data-brand] .b-action:hover {
+    background: var(--accent-muted);
+}
+
+/* —— 可见焦点环（无发光·强描边令牌） —— */
+[data-brand] :is(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--border-strong);
+    outline-offset: 3px;
+}
+
+/* —— 手机端（≤760px）：两侧栏/范围条收敛为单列 —— */
+@media (max-width: 760px) {
+    [data-brand] .b-shell {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "main";
+        padding-inline: var(--space-5);
+    }
+
+    [data-brand] .b-rail {
+        display: none;
+    }
+
+    [data-brand] .b-scope {
+        display: var(--brand-scope-display);
+        justify-content: flex-start;
+    }
+
+    [data-brand] .b-kv-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* —— reduced-motion 硬守卫（组件层交互过渡） —— */
+@media (prefers-reduced-motion: reduce) {
+    [data-brand] .b-action,
+    [data-brand] .b-tab,
+    [data-brand] .b-rail-link {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+    }
+}

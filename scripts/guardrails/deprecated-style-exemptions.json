@@ -1,0 +1,33 @@
+{
+  "_format": "deprecated-style-exemptions-v1",
+  "batch": "W1553 (T12)",
+  "spec": "docs/superpowers/specs/2026-12-26-taste-skill-product-redesign-design.md §4.1 弃用清单 + §5.2 迁移期双轨",
+  "approval": "用户 2026-12-28 指令「开 T12」——TODOS T12 明文要求「迁移期两套令牌并存须显式登记豁免（禁静默放宽门禁）」，本文件为该显式登记载体",
+  "scope_rule": "仅允许 site/tokens.css 在品牌段标记「T12 / W1553 · 双品牌令牌层」之前的 v1 legacy 区保留下列精确代码出现次数；标记之后及 site/charts.css、site/brand-components.css 全部 0 豁免、0 命中。",
+  "legacy_hex_allowances": {
+    "#f5f0e4": {
+      "code_count": 1,
+      "carriers": [":root --surface-canvas（现役 v1 页面底色）"],
+      "note": "不在旧页挂 data-brand，故旧内联副本不改动即零渲染变化"
+    },
+    "#c0392b": {
+      "code_count": 4,
+      "carriers": [
+        ":root --accent-primary（v1 朱砂强调）",
+        ":root --series-1（v1 第一序列）",
+        "html[data-theme=dark] svg [fill=\"#C0392B\"] 属性映射选择器（大小写两行）"
+      ]
+    }
+  },
+  "never_exempt_patterns": [
+    "#f5f0e4 或 #c0392b 出现在 [data-brand] 令牌层 / charts.css / brand-components.css",
+    "非 none 的 box-shadow / text-shadow（发光或拟物投影）",
+    "text-transform: uppercase（等宽大写标签或任何形式大写标签）",
+    "repeat(3, 卡片三连排比",
+    "装饰性分隔线类（hr / .divider / .rule-line / .b-section 顶边线）",
+    "01/02 眉题编号文本（DOM 实测）",
+    "时长 > 600ms 或缺 prefers-reduced-motion 守卫"
+  ],
+  "owner": "设计层维护（T12/T13 主会话）",
+  "retire_condition": "90 页全部迁移到 [data-brand] 双品牌令牌后，删除 tokens.css v1 段与本登记文件，并由 T13 页级门禁接管"
+}

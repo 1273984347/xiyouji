@@ -974,3 +974,29 @@ if (!data || data.length === 0) {
 `icon-maskable-512.svg` / `favicon-32.svg`（SVG 矢量源）。
 生成：`python modernization/brand/generate_assets.py`；预览：`modernization/brand/preview.html`。
 落地顺序（改页面）见 `modernization/brand/README.md` §9，另批执行。
+
+## 13. 双品牌令牌与迁移期双轨（Taste-Skill · T12 / W1553）
+
+> 权威规格：`docs/superpowers/specs/2026-12-26-taste-skill-product-redesign-design.md` §4.1 / §5.2（D2 中英双品牌并存）。
+
+### 13.1 三层文件分工
+
+| 文件 | 职责 | 品牌 hex 值 |
+|---|---|---|
+| `site/tokens.css`（末尾品牌段） | 四块令牌：`html[data-brand="zh"]`、`html[data-brand="zh"][data-theme="dark"]` 与对应 `en` 两块；**键集合完全相同（87 键）**、取值各自独立 | 有（zh 基底 taste-skill `flour-terracotta`；en 基底 `white-link-blue`） |
+| `site/charts.css` | 图表语法层：轴/网格/8 序列/图例/tooltip/状态/揭示动效与 reduced-motion 守卫 | **0 hex**（只消费 `var(--...)` 令牌） |
+| `site/brand-components.css` | 组件版式层：catalogue 开口与窄侧索引（zh）/ switchboard 范围条与工作区（en）共用 `.b-*` 骨架，形态由 `--brand-shell-*` / `--brand-*-display` 驱动 | **0 hex** |
+
+### 13.2 迁移期双轨与弃用纪律
+
+- **旧页零影响**：上方 v1 `:root` 与 `html[data-theme="dark"]` 原样保留（不删不改 `--surface-canvas: #F5F0E4`、`--accent-primary: #C0392B`）；未挂 `data-brand` 的现役页计算样式不变。挂 `data-brand` 仅允许出现在新生成页/新组件根上。
+- **弃用清单在新作用域硬清零**：`#F5F0E4`、`#C0392B`、非 `none` 阴影（发光/拟物）、`text-transform: uppercase`（等宽大写标签）、`repeat(3, …)`（卡片三连）、装饰分隔线（`hr`/`.divider` 顶边线）、`01/02` 眉题编号在品牌令牌段、`charts.css`、`brand-components.css` 中 **0 豁免 0 命中**。
+- **迁移期豁免显式登记**：v1 保留的两个旧 hex 仅在 `tokens.css` 品牌段标记之前的 legacy 代码区允许按登记次数存在（`#f5f0e4` ×1、`#c0392b` ×4），登记于 `scripts/guardrails/deprecated-style-exemptions.json`；多一次少一次都判红，杜绝「静默放宽门禁」。90 页迁移清零后随 v1 段一并退役。
+- **序列色色盲门槛**：8 槽 `--series-1..8`（与 `--chart-1..8` 同源映射）在 Machado 2009 deuter/protan 模拟下两两 CIEDE2000 min ΔE 分别为 zh-light 14.29 / zh-dark 12.92 / en-light 16.09 / en-dark 15.25（阈值 ≥10）。
+
+### 13.3 复算命令
+
+```bash
+py -3 scripts/check_dual_brand_tokens.py --gate           # 静态 + Chromium computed 实测（①–⑥）
+py -3 scripts/verify_delivery.py --scope full --no-replay # ⑦ 全量门禁实跑
+```

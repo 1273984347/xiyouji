@@ -5,7 +5,7 @@
 >
 > 数据源：`verify_delivery.py` 的 `Gate(script=…)` 注册 · `.github/workflows/*.yml` · `.githooks/*` · `Makefile` 目标 · `scripts/` 内其他脚本正文中的文件名引用 · `tests/` 单测引用 · `docs/` 与根级治理文档中的 `scripts/<name>`（排除 `archive/`、`CHANGELOG.md`、`scripts/output/`）。
 >
-> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **256** 个。
+> 归类规则：每个脚本只进一类，优先级 **门禁 > CI > 钩子 > Makefile > 脚本互调 > 单测覆盖 > 文档指令 > 无入口**；所以「CI 独立」= 有 CI 调用但没挂门禁，「钩子」= 钩子调用但没挂门禁。统计面：`scripts/*.py` 与 `*.js` 共 **257** 个。
 
 ## 摘要
 
@@ -16,7 +16,7 @@
 | 钩子 | 2 | 由 git 钩子调用、且未挂门禁 |
 | Makefile 目标 | 11 | 无门禁/CI/钩子入口，由 Makefile 目标触发（人工 `make <目标>`） |
 | 脚本互调 | 61 | 无门禁/CI/钩子/Makefile 入口，由 scripts/ 下其他脚本调起（子检查、辅助工具） |
-| 单测覆盖 | 47 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
+| 单测覆盖 | 48 | 无门禁/CI/钩子/脚本调用，但 tests/ 有单测引用（第 42 槽测试面）；跑 pytest 时执行 |
 | 文档指令 | 5 | 只在文档里出现，靠文档中的命令人工触发 |
 | 无入口 | 26 | 五类入口都没命中：多为一次性/取证脚本，也可能是漏登记的入口——**不要直接删，先确认** |
 
@@ -200,7 +200,7 @@
 | `scripts/check_registration_surface.py` | `batch_closeout.py` |
 | `scripts/check_review_trigger.py` | `preflight_check.py` |
 | `scripts/doc_areas.py` | `agent_start.py`、`check_doc_sync.py`（另 1 处） |
-| `scripts/export_design_tokens.py` | `check_chart_colorblind.py`、`check_design_doc_drift.py` |
+| `scripts/export_design_tokens.py` | `check_chart_colorblind.py`、`check_design_doc_drift.py`（另 1 处） |
 | `scripts/fetch_gate_stats.py` | `stat_event_probe.py` |
 | `scripts/gen_dataset_index.py` | `check_dataset_manifest.py` |
 | `scripts/gen_rss.py` | `check_reader_rss_fresh.py` |
@@ -231,7 +231,7 @@
 | `scripts/w1167_nav_inject.py` | `agent_start.py`、`check_nav_parity.py`（另 2 处） |
 | `scripts/w1327_related_links.py` | `check_batch_naming.py` |
 
-## 单测覆盖（47）
+## 单测覆盖（48）
 
 | 脚本 | 入口来源 |
 |---|---|
@@ -246,6 +246,7 @@
 | `scripts/check_crop.py` | `tests/unit/test_w1230_wire_archive.py` |
 | `scripts/check_css_inline_residue.py` | `tests/unit/test_css_inline_residue.py` |
 | `scripts/check_dark_heatmap_ramps.py` | `tests/unit/test_dark_heatmap_ramps.py` |
+| `scripts/check_dual_brand_tokens.py` | `tests/unit/test_dual_brand_tokens.py` |
 | `scripts/check_page_css_deps.py` | `tests/unit/test_page_css_deps.py` |
 | `scripts/check_path_form.py` | `tests/unit/test_check_path_form.py` |
 | `scripts/check_pitfalls_split.py` | `tests/unit/test_pitfalls_split.py` |

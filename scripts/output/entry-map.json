@@ -1,13 +1,13 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 256,
+ "total_scripts": 257,
  "by_category": {
   "gate": 77,
   "ci": 27,
   "hook": 2,
   "make": 11,
   "script": 61,
-  "test": 47,
+  "test": 48,
   "doc": 5,
   "none": 26
  },
@@ -477,6 +477,7 @@
     "tests/unit/test_cascade_chain_entry_date_prefix.py",
     "tests/unit/test_cascade_handover_rotate.py",
     "tests/unit/test_cascade_precheck.py",
+    "tests/unit/test_dual_brand_tokens.py",
     "tests/unit/test_milestone_block_regex.py",
     "tests/unit/test_preflight_touches.py",
     "tests/unit/test_w1122_cascade_idempotence.py",
@@ -958,6 +959,7 @@
    "hook": [],
    "by_script": [
     "agent_start.py",
+    "check_dual_brand_tokens.py",
     "new_page.py"
    ],
    "make": [],
@@ -1734,6 +1736,23 @@
     "check_external_rule_coverage.py"
    ],
    "docs": []
+  },
+  {
+   "script": "scripts/check_dual_brand_tokens.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_dual_brand_tokens.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "DESIGN.md",
+    "docs/00-导读/W批次编号对账表.md"
+   ]
   },
   {
    "script": "scripts/check_dual_source_scan.py",
@@ -3162,7 +3181,8 @@
    "hook": [],
    "by_script": [
     "check_chart_colorblind.py",
-    "check_design_doc_drift.py"
+    "check_design_doc_drift.py",
+    "check_dual_brand_tokens.py"
    ],
    "make": [],
    "tests": [
@@ -4720,6 +4740,7 @@
     "check_capacity_budget.py",
     "check_commit_scope.py",
     "check_doc_sync.py",
+    "check_dual_brand_tokens.py",
     "check_gov_doc_claims.py",
     "check_gsap_motion.py",
     "check_index_health.py",
@@ -4735,6 +4756,7 @@
    ],
    "docs": [
     "AGENTS.md",
+    "DESIGN.md",
     "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/文档规范.md",
     "docs/00-导读/新Agent启动Prompt.md",

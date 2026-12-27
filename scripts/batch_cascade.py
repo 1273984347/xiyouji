@@ -927,9 +927,16 @@ def _face_agents(ctx):
     # 本版恢复该面，使 agents_note 重新落地并把脚注指针刷新到当前批（清掉 W1515-W1515 异常字面）。
     p = "AGENTS.md"
     s, nl = load(p)
-    tail = _AGENTS_TAIL
     _m_tail = locate_agents_tail(s)
-    assert _m_tail is not None, "AGENTS 脚注尾锚点异常（尾句须恰好 1 处）"
+    if _m_tail is None:
+        # W1553 根修（PR #194 合并断点）：极简根指令 AGENTS 已退役滚动脚注链，
+        # 尾句为「*本文件由极简根指令于 … 落地…*」不含「如与上述权威文档冲突」锚点。
+        # 幂等跳过本面，不在极简 AGENTS 上复活已退役的 W 脚注链；其它未知形态仍 fail-closed。
+        if "*本文件由极简根指令" in s:
+            print("[AGENTS] 极简根指令形态（无滚动脚注链）——幂等跳过旧 AGENTS 脚注级联")
+            return
+        raise AssertionError("AGENTS 脚注尾锚点异常（既非旧滚动链亦非极简根指令形态）")
+    tail = _AGENTS_TAIL
     _sep = "" if s[: _m_tail.start()].rstrip().endswith("；") else "；"
     _note_text = ctx.spec["agents_note"].rstrip("。")
     _spans = _locate_agents_note(s, ctx.batch)
