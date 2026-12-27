@@ -816,7 +816,7 @@ def _run_regsurface(batch):
     """登记面一致性闸（W1116·六项·判据在 scripts/check_registration_surface.py）。
 
     六项：① 台账本批认领行存在 ② HANDOVER 最后更新链首 == CHANGELOG 现役段
-    ③ CHANGELOG 编号规则段上限 == 现役段 ④ HANDOVER 最后更新链条目 ≤3
+    ③ CHANGELOG 编号规则段上限 == 现役段 ④ HANDOVER+TODOS 最后更新链条目/单条模板（W1555）
     ⑤ file-index 含本批段 ⑥ 台账正本数据行 ≤ 窗口（行口径复用 archive_ledger_rows.ROW_RE）。
     """
     script = os.path.join(ROOT, 'scripts', 'check_registration_surface.py')

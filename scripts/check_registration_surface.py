@@ -6,7 +6,7 @@
   ① 台账本批行的「CHANGELOG 版段」列（漏回填 ⇒ 永久「—（待回填）」）
   ② HANDOVER「最后更新」链首（漏更新 ⇒ 与现役段不一致·治理契约判红）
   ③ CHANGELOG 编号规则段上限（漏 bump ⇒「W001-W1114」与最新段不一致）
-  ④ HANDOVER「最后更新」链条目数（堆太多 ⇒ 体积窗 C7 判红）
+  ④ HANDOVER + TODOS「最后更新」链条目数/单条模板（W1555：两文档同口径走 utils.update_chain）
   ⑤ file-index 的本批段登记（漏同步 ⇒ 索引健康判红）
   ⑥ 台账正本数据行数（加行前未腾窗 ⇒ 行数窗判红）
 
@@ -26,10 +26,18 @@ import os
 import re
 import sys
 
-ROOT = os.environ.get("XIYOUJI_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+
+# W1555：交接链唯一判据/裁剪事实源
+from utils import update_chain as uc  # noqa: E402
+
+ROOT = os.environ.get("XIYOUJI_ROOT") or os.path.dirname(_HERE)
 LEDGER = "docs/00-导读/W批次编号对账表.md"
 CHANGELOG = "CHANGELOG.md"
 HANDOVER = "HANDOVER.md"
+TODOS = "TODOS.md"
 WINDOW = 200  # W1544（B 级瘦身批 2）：archive 退役·台账行窗 60→200（与 gate_common.LEDGER_WINDOW 同步）
 
 
@@ -84,28 +92,28 @@ def _rule_upper(text):
     return m.group(1) if m else ""
 
 
-def _check_handover_chain(top, hov, fails, notes):
-    """②④ HANDOVER 最后更新链首与条目数（W1121 结构拆分·行为不变）。"""
-    # ②④ HANDOVER 最后更新链首与条目数
-    # 只取真正的链条目行（「最后更新：<日期>（W#### …」形态）⇒ 排除阅读契约/维护契约里
-    # 仅提到「最后更新」字样的说明行（否则把说明行当链条目 ⇒ 假阳）
-    upd = [ln for ln in (hov or "").splitlines()
-           if re.search(r"最后更新：\d{4}-\d{2}-\d{2}（W\d{4}", ln)]
-    if not upd:
-        fails.append("HANDOVER 无「最后更新」行 ⇒ 交接链首未维护")
-    for i, ln in enumerate(upd, 1):
-        # 条目数只数「批次摘要」⇒ 排除「（W#### 及更早批次详见 CHANGELOG.md）」这类指针
-        # 条目数 = 该链条目行内「W####」的出现次数（后续条目用「；」或「·」分隔·不带前缀）
-        ws = [w for w in re.findall(r"W(\d{4})", ln) if not re.search(r"W%s[^）]*及更早" % w, ln)]
-        if not ws:
-            fails.append("HANDOVER 第 %d 处「最后更新」行无 W 号" % i)
+def _check_update_chains(top, docs, fails, notes):
+    """②④ 交接文档「最后更新」链首与条目模板（W1555：HANDOVER + TODOS 同口径）。
+
+    判据本体在 utils.update_chain（条目 ≤3 · 单条 ≤40 字「日期（W### 主题）」· 禁验证细节 ·
+    指针不计条目）；本函数只补「链首 == CHANGELOG 现役段」与文档缺失 fail-closed。
+    """
+    for name, text in docs:
+        if text is None:
+            fails.append("%s 缺失 ⇒ 交接链不可核（fail-closed）" % name)
             continue
-        if int(ws[0]) != top:
-            fails.append("HANDOVER 第 %d 处「最后更新」链首 W%s ≠ CHANGELOG 现役段 W%d ⇒ 每批须前置最新条目" % (i, ws[0], top))
-        if len(ws) > 3:
-            fails.append("HANDOVER 第 %d 处「最后更新」链条目 %d 条 > 3 ⇒ 保留最新 3 条其余迁 CHANGELOG" % (i, len(ws)))
-    if upd:
-        notes.append("HANDOVER 最后更新 %d 处（链首与条目数已核）" % len(upd))
+        lines = uc.find_chain_lines(text)
+        if not lines:
+            fails.append("%s 无「最后更新」行 ⇒ 交接链首未维护" % name)
+            continue
+        for i, line in enumerate(lines, 1):
+            fails.extend(uc.check_line(line, name))
+            entries = uc.split_line(line)[1]
+            m = re.match(r"^\d{4}-\d{2}-\d{2}（(?:v[\d.]+\s+)?W(\d+)", entries[0]) if entries else None
+            if m and int(m.group(1)) != top:
+                fails.append("%s 第 %d 处「最后更新」链首 W%s ≠ CHANGELOG 现役段 W%d ⇒ 每批须前置最新条目"
+                             % (name, i, m.group(1), top))
+        notes.append("%s 最后更新 %d 处（链首与条目模板已核）" % (name, len(lines)))
 
 def _check_rule_and_index(top, batch, chg, fails, notes):
     """③ 编号规则段上限（W1121 结构拆分；⑤ file-index 段登记随目录文档层退役·W1521）。"""
@@ -125,6 +133,7 @@ def check_all(batch):
     chg = _read(CHANGELOG)
     led = _read(LEDGER)
     hov = _read(HANDOVER)
+    todos = _read(TODOS)
     row_re = _row_re()
     if row_re is None:
         return ["行解析唯一事实源不可用（scripts/archive_ledger_rows.py 缺失或不可导入）"], notes
@@ -159,7 +168,7 @@ def check_all(batch):
     else:
         notes.append("台账正本 %d 数据行 ≤ 窗口 %d" % (n, WINDOW))
 
-    _check_handover_chain(top, hov, fails, notes)
+    _check_update_chains(top, [("HANDOVER.md", hov), ("TODOS.md", todos)], fails, notes)
     _check_rule_and_index(top, batch, chg, fails, notes)
     return fails, notes
 

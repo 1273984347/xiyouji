@@ -15,7 +15,9 @@ W1340 把段数窗改为**由字节窗推导**——原固定 110 段在 3.7KB/�
   C8 正本体积字节 ≤ MAX_DOC_BYTES（262144·单一事实源在 utils/gate_common·W1315 下沉）
      —— **双阈值「先到者为准」**：段数窗与字节窗任一超即红（W1120 立）
      —— 字节阈值常量自 W1315 起由共享层持有（原寄居 batch_closeout 顶层 ⇒ 入口互引成环）
-  报告值（不判红）：四文件行数 / HANDOVER 里程碑概要块数 / AGENTS 脚注体积
+  C7  交接文档（HANDOVER + TODOS）「最后更新」链：条目 ≤3 · 单条 ≤40 字「日期（W### 主题）」·
+      禁验证细节（W1555 起 TODOS 同判·唯一事实源 utils/update_chain；此前只查 HANDOVER）
+  报告值（不判红）：四文件行数 / 交接链条目数 / HANDOVER 里程碑概要块数 / AGENTS 脚注体积
   （旧 50KB 线按 W921 后实态废止·由本门禁的窗口制替代，见文档规范 §8；
     KB 自 W1120 起由报告值升为判据·口径同步见文档规范 §8 的 W1120 双阈值条目）。
 
@@ -40,7 +42,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # W1315：体积阈值与台账行窗的**单一事实源**在 utils/gate_common（原寄居 batch_closeout 顶层·
 # W1119 立；入口模块兼职共享库导致 8 模块强连通）。共享层导入失败 ⇒ 模块加载即抛错
 # （比原「引用失败静默降级为 None」更早暴露且无法被吞掉）。
+# W1555：交接文档「最后更新」链唯一判据/裁剪（同行注释不得接在 noqa 后——ruff 判 noqa 失效）
 from utils import gate_common as _gc  # noqa: E402
+from utils import update_chain as _uc  # noqa: E402
 
 # W1315：下列绑定 = 显式再导出面（单测按本模块取用）；实现本体只在 gate_common 一份。
 MAX_DOC_BYTES = _gc.MAX_DOC_BYTES
@@ -93,7 +97,10 @@ BYTE_CAPS = {
 REPORT_FILES = WINDOWS | {
     os.path.join("AGENTS.md"): None,
     os.path.join("HANDOVER.md"): None,
+    os.path.join("TODOS.md"): None,
 }
+# W1555：「最后更新」链走同一判据的两份交接文档（原先只有 HANDOVER·TODOS 无上限实证堆到 1574 字）
+CHAIN_DOCS = (os.path.join("HANDOVER.md"), os.path.join("TODOS.md"))
 
 
 def count_segments(text, kind):
@@ -223,6 +230,15 @@ def collect():
                 extra, face_fails = _agents_face(t)
                 extra_fails.extend(face_fails)
                 extra_fails.extend(_agents_budget(t))  # W1148 a 方案：正本双预算
+            if rel in CHAIN_DOCS:
+                # W1555：HANDOVER/TODOS 同一判据（条目 ≤3 · 单条 ≤40 字 · 禁验证细节）
+                _lines = _uc.find_chain_lines(t)
+                if not _lines:
+                    extra_fails.append("体积窗口 C7: %s 无「最后更新」链行" % os.path.basename(rel))
+                for _line in _lines:
+                    extra_fails.extend(["体积窗口 C7: " + f for f in _uc.check_line(_line, os.path.basename(rel))])
+                if _lines:
+                    extra += "  链条目 %s" % "/".join(str(len(_uc.split_line(_l)[1])) for _l in _lines)
             lines.append("体积报告  %-38s %7.1f KB %6d 行%s" % (rel, kb, nlines, extra))
 
     extra_fails.extend(_version_line_anchors())
@@ -299,16 +315,20 @@ def _handover_face(t):
         fails.append(
             "体积窗口 C7: HANDOVER「当前 HEAD」句形态失配（W973 清理批实证·级联下批锚点被破坏）"
             "——修法=恢复「当前 HEAD = W###（…；详见 CHANGELOG）。」")
-    for hl in re.findall(r"[^\n]*最后更新：[^\n]*", t):
-        _seg = hl[hl.find("最后更新：") + len("最后更新："):]  # W982 修：只数更新条目——尾链行含「创建于 2026-07-25」同 line 会误计
-        if len(re.findall(r"20\d{2}-\d{2}-\d{2}（", _seg)) > 3:
-            fails.append(
-                "体积窗口 C7: HANDOVER 更新链条目 >3（W961/W963 手搓粘连实证·维护契约②）"
-                "——修法=保留最新 3 条其余迁 CHANGELOG")
+    # W1555：「最后更新」链条目判据已收敛到 utils.update_chain（HANDOVER+TODOS 同源·
+    # 原内联 regex 只认 HANDOVER 且与登记面闸/裁剪器三套口径）——collect() 统一调用。
     if blocks > 6:
         fails.append(
             "体积窗口 C7: HANDOVER 概要块 %d > 6（里程碑只插不旋·W961/W963 积 19 块实证）"
             "——修法=走 batch_cascade 滚动淘汰最老块" % blocks)
+    # W1555 根修：历史概要指针行只做指针——滚动履历此前逐批追加成 348 字长行（W1341→W1533）
+    for pl in [ln for ln in t.splitlines() if ln.lstrip().startswith("> 历史概要（")]:
+        if re.search(r"滚动：W\d", pl):
+            fails.append(
+                "体积窗口 C7: HANDOVER 历史概要指针行含滚动履历——只做指针，逐批履历写 CHANGELOG")
+        if len(pl) > 160:
+            fails.append(
+                "体积窗口 C7: HANDOVER 历史概要指针行 %d 字 > 160——只做指针（履历写 CHANGELOG）" % len(pl))
     hkb = len(t.encode("utf-8")) / 1024
     if hkb > 45:
         fails.append(
@@ -443,6 +463,20 @@ def _self_test() -> int:
         fails.append("超字节上限必须恰好 1 条 C8 FAIL 且指引 archive_segments")
     if evaluate_sizes({}) == []:
         fails.append("负样本：体积不可读必须 fail-closed 判红（禁静默跳过）")
+
+    # W1555：交接链判据（条目 ≤3 · 单条 ≤40 字 · 禁验证细节）——正负样本自证
+    ok_line = ("> 最后更新：2026-12-28（W1554 T13 四样板落地）·2026-12-28（W1553 T12 双品牌令牌）"
+               "·2026-12-27（W1551 INV-20 根因清偿）·（W1550 及更早批次详见 CHANGELOG.md）")
+    if _uc.check_line(ok_line, "TODOS.md") != []:
+        fails.append("正样本：3 条合法链必须 0 FAIL（指针不计条目）")
+    bad4 = ok_line.replace("·2026-12-27（W1551 INV-20 根因清偿）", "·2026-12-27（W1551 a）·2026-12-26（W1550 b）")
+    if not any("> 3" in f for f in _uc.check_line(bad4, "TODOS.md")):
+        fails.append("负样本：4 条 > 3 必须判红")
+    long_entry = "> 最后更新：2026-12-28（W1554 T13 四样板落地" + "x" * 30 + "）"
+    if not any("> 40" in f for f in _uc.check_line(long_entry, "TODOS.md")):
+        fails.append("负样本：单条 >40 字必须判红")
+    if not any("判据=" in f for f in _uc.check_line("> 最后更新：2026-12-28（W1554 判据=全绿）", "TODOS.md")):
+        fails.append("负样本：条目含验证细节必须判红")
 
     print()
     if fails:

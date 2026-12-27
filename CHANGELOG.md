@@ -1,3 +1,13 @@
+### W1555（2026-12-28）：交接链判据单源化与总账/TODOS 对账（L-31/L-32 未清偿登记·L-21 重号订正 L-33）
+
+> **来源**：用户 2026-12-28 指令「顺手把这次改的 L 号重号也提交进去」——承接同日治理根修（TODOS 头行 16 条堆积根因 + 遗留总账/TODOS 冲突对账）。
+> - **交接链判据单源化**：新建 `scripts/utils/update_chain.py`（条目 ≤3 · 单条 ≤40 字「日期（W### 主题）」· 禁判据=/实测/单测/验证= · 指针不计条目 · 裁剪幂等）；第 74 槽 C7、登记面一致性闸、`batch_cascade.trim_head_chain` 三处统一接入，HANDOVER+TODOS 同口径（此前仅 HANDOVER 有门禁·TODOS 无上限）；C7 另补历史概要指针行 ≤160 字且禁滚动履历判据。
+> - **总账/TODOS 对账**：遗留总账登记未清偿 **L-31**（A10 关系端点悬挂 368/1476·清偿入口 T11）与 **L-32**（发布镜像与快照门禁未落地·清偿入口 T14），标题「当前 2 项」；TODOS T11/T14 行补「清偿 L-31/L-32」、头部补「交接三层」互指行；重号 L-21（§二暗色基线）订正为 **L-33**；章节重排为一~六+附录修复断序；`preflight._step_legacy_links` 增补 L 号重号与 §一 标题计数一致性判据。
+> - **HANDOVER 指针行清理**：第 46 行历史概要指针行去除 7 条滚动履历（348 字→纯指针一句，履历归 CHANGELOG）。
+> - **验证**：`pytest tests/unit` 2370 passed / 12 skipped；`verify_delivery.py --scope full --no-replay` 89 段全绿；`check_registration_surface --batch 1555` 待收官链复核。
+> - **状态**：已落地（认领登记 W1555·待提交·hash 待下批回填）。
+> - **文件**：CHANGELOG.md、CITATION.cff、HANDOVER.md、TODOS.md、docs/00-导读/文档规范.md、docs/00-导读/遗留总账.md、pytest.ini、scripts/batch_cascade.py、scripts/batch_closeout.py、scripts/check_doc_size_budget.py、scripts/check_registration_surface.py、scripts/preflight_check.py、scripts/utils/update_chain.py、site/data/cross-time-danmaku.html、site/data/tag-cloud.html、site/dukou-engine.html、site/index.html、tests/unit/test_agents_tail_anchor.py、tests/unit/test_doc_size_budget.py、tests/unit/test_update_chain.py、tests/unit/test_w1116_selfcheck_gates.py
+
 ### W1554（2026-12-28）：T13 图表级 page spec + 10 archetype + build_pages 生成器与四样板（含第 43 槽 waitStable 采样饥饿根修）
 
 > **来源**：用户 2026-12-28 指令「一起修，开 T13，做完推送并盯到 GitHub CI 结果」——「一起修」同时授权第 43 槽 `waitStable` 判据根修（非豁免非放宽），T13 按 TODOS 与规格 §4.2–4.5 施工。
@@ -832,7 +842,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1554），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1555），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

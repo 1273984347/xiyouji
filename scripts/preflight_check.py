@@ -864,6 +864,16 @@ def _step_legacy_links(problems):
         issues.append(f"{i} 被 TODOS/HANDOVER 引用但总账无此号（悬空引用）")
     for i in silent:
         issues.append(f"{i} 在总账未闭合但 TODOS 无对应条目（账本沉底·中断后接不上）")
+    # W1555：总账自身完整性——L 号唯一 + §一 标题计数 == 实有未闭合行（原 L-21 重号 + 标题「当前 0 项」
+    # 与手工维护脱节均曾静默通过）
+    for lid in sorted(ledger_ids):
+        cnt = len(re.findall(r"\*\*" + re.escape(lid) + r"\*\*", ledger))
+        if cnt > 1:
+            issues.append(f"{lid} 在总账重号 {cnt} 次（每个欠账编号唯一，重号会让未闭合/已闭合判定串面）")
+    m_cnt = re.search(r"## 一、未清偿项（当前 (\d+) 项）", ledger)
+    if m_cnt and int(m_cnt.group(1)) != len(open_ids):
+        issues.append(
+            f"总账「一、未清偿项（当前 {m_cnt.group(1)} 项）」与实有未闭合行 {len(open_ids)} 项不一致")
     if issues:
         for ln in issues:
             print("FAIL  交接三层：" + ln)

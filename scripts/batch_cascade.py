@@ -21,6 +21,7 @@ import time
 
 import cascade_idempotence as ci  # W1122：级联插入型面的幂等原语（单一事实源）
 import version_surface  # W1114：版本面字面量的共享单一事实源（只引用不复制）
+from utils import update_chain as uc  # W1555：交接文档「最后更新」链唯一判据/裁剪
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _root = os.path.realpath(ROOT)
@@ -853,23 +854,14 @@ def _locate_agents_note(s, batch):
 
 
 def trim_head_chain(head_line):
-    """HANDOVER 头链「最后更新」条目裁剪（与登记面一致性闸**同口径**·W1272）。
+    """交接文档头链「最后更新」条目裁剪（W1272 立·W1555 收敛到 utils.update_chain 单源）。
 
-    原实现按「·YYYY-MM-DD（」计数且**不计链首**（`len(entries) + 1 > 3`），
-    而下游判据（check_registration_surface）按「（W####」计**全部**条目（含链首与尾注）
-    ⇒ 两侧口径不一致 ⇒ cascade 写出的链（链首 + 2 条历史 + 尾注 = 4）必被下游判红
-    （本批实证·收官链 regsurface 步 FAIL「条目 4 条 > 3」）。
-    ⇒ 统一为：链首 + 历史 + 尾注 ≤ 3 条（= 链首 + 1 条历史 + 尾注）。
+    W1555 根因：裁剪器与两处门禁（体积窗 C7 / 登记面闸）各自写一套条目计数正则，
+    且三处都只管 HANDOVER ⇒ TODOS 头行无上限堆到 16 条。现统一由
+    utils.update_chain.split_line/trim_line 定义「条目」，裁剪保留最新 MAX_ENTRIES(3) 条
+    + 指针项，与门禁同源同口径（幂等）。
     """
-    entries = re.findall(r"·20\d{2}-\d{2}-\d{2}（", head_line)
-    while len(entries) + 2 > 3:
-        note_idx = head_line.find("·（W")
-        assert note_idx != -1, "未找到历史注记锚点"
-        oldest = head_line.rfind("·20", 0, note_idx)
-        assert oldest != -1, "未找到历史条目锚点"
-        head_line = head_line[:oldest] + head_line[note_idx:]
-        entries = re.findall(r"·20\d{2}-\d{2}-\d{2}（", head_line)
-    return head_line
+    return uc.trim_line(head_line, keep=uc.MAX_ENTRIES)
 
 
 def _locate_handover_head_entry(s, entry):

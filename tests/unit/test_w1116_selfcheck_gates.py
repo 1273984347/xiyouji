@@ -21,7 +21,8 @@ reg = _load("check_registration_surface")
 
 
 def _mk_repo(tmp_path, seg="W1116（2026-11-04）", top=1116, rule=1116, ledger_rows=1,
-              handover_head=1116, handover_items=2, chain_in_file_index=True):
+              handover_head=1116, handover_items=2, chain_in_file_index=True,
+              todos_head=1116, todos_items=2, todos_line=None):
     """造一个「登记面全对」的最小仓样例（各参数可破坏单项以造负样本）。"""
     (tmp_path / "docs" / "00-导读").mkdir(parents=True, exist_ok=True)
     (tmp_path / "scripts" / "output").mkdir(parents=True, exist_ok=True)
@@ -33,9 +34,12 @@ def _mk_repo(tmp_path, seg="W1116（2026-11-04）", top=1116, rule=1116, ledger_
     for i in range(max(0, ledger_rows - 1)):
         rows.append("| W%d | 填充行 | abc1234 | W1000（2026-11-01） | 已收官 | 会话 | files |" % (1000 + i))
     (tmp_path / "docs" / "00-导读" / "W批次编号对账表.md").write_text(chr(10).join(rows) + chr(10), encoding="utf-8")
-    items = "；".join("2026-11-03（W%d 摘要%d）" % (handover_head - i, i) for i in range(handover_items))
+    items = "·".join("2026-11-03（W%d 摘要%d）" % (handover_head - i, i) for i in range(handover_items))
     hv = "> 最后更新：%s" % items + chr(10) + chr(10) + "## 一、当前进度（W%d 样例）" % handover_head + chr(10) + chr(10) + "文末注释：最后更新：%s" % items + chr(10)
     (tmp_path / "HANDOVER.md").write_text(hv, encoding="utf-8")
+    tline = todos_line if todos_line is not None else "> 最后更新：%s" % "·".join(
+        "2026-11-03（W%d 待办摘要%d）" % (todos_head - i, i) for i in range(todos_items))
+    (tmp_path / "TODOS.md").write_text(tline + chr(10) + chr(10) + "## 二、待办" + chr(10), encoding="utf-8")
     fi = ""
     if chain_in_file_index:
         fi = "## W1116 样例段（2026-11-04）" + chr(10) + chr(10) + "| 文件 | W | 说明 |" + chr(10) + "|---|---|---|" + chr(10)
@@ -162,7 +166,8 @@ def test_registration_handover_pointer_not_counted(tmp_path, monkeypatch):
     repo = _mk_repo(tmp_path, handover_items=3)
     hv = repo / "HANDOVER.md"
     txt = hv.read_text(encoding="utf-8")
-    txt = txt + "\n> 指针：（W1063 及更早批次详见 CHANGELOG.md）\n"
+    txt = txt.replace("> 最后更新：", "> 最后更新：", 1).replace(
+        "摘要2）", "摘要2）·（W1063 及更早批次详见 CHANGELOG.md）", 1)
     hv.write_text(txt, encoding="utf-8")
     _use_repo(repo, monkeypatch, reg)
     fails, _ = reg.check_all("1116")
@@ -206,3 +211,48 @@ def test_rule_upper_picks_rule_line_not_history_mention():
     assert reg._rule_upper(body) == "1119"
     # 无本体行时回退旧行为（兼容既有样本）
     assert reg._rule_upper("编号规则 W001-W0900") == "0900"
+
+
+# ---- W1555：TODOS 纳入同一「最后更新」链判据（此前完全无门禁）----
+
+def test_registration_todos_too_many_items_red(tmp_path, monkeypatch):
+    """负样本：TODOS 头行堆 4 条（W1555 病根形态）→ 登记面闸判红。"""
+    repo = _mk_repo(tmp_path, todos_items=4)
+    _use_repo(repo, monkeypatch, reg)
+    fails, _ = reg.check_all("1116")
+    assert any("TODOS.md" in f and "条目 4 条 > 3" in f for f in fails), fails
+
+
+def test_registration_todos_entry_too_long_red(tmp_path, monkeypatch):
+    """负样本：TODOS 单条超 40 字（含验证细节）→ 判红。"""
+    long_line = "> 最后更新：2026-11-03（W1116 " + "长" * 30 + "）"
+    repo = _mk_repo(tmp_path, todos_line=long_line)
+    _use_repo(repo, monkeypatch, reg)
+    fails, _ = reg.check_all("1116")
+    assert any("TODOS.md" in f and "> 40" in f for f in fails), fails
+
+
+def test_registration_todos_head_mismatch_red(tmp_path, monkeypatch):
+    """负样本：TODOS 链首批号滞后 → 判红（链首新鲜度与 HANDOVER 同口径）。"""
+    repo = _mk_repo(tmp_path, todos_head=1115)
+    _use_repo(repo, monkeypatch, reg)
+    fails, _ = reg.check_all("1116")
+    assert any("TODOS.md" in f and "链首" in f for f in fails), fails
+
+
+def test_registration_todos_missing_fail_closed(tmp_path, monkeypatch):
+    """负样本：TODOS.md 缺失 → fail-closed 判红（不得静默跳过）。"""
+    repo = _mk_repo(tmp_path)
+    (repo / "TODOS.md").unlink()
+    _use_repo(repo, monkeypatch, reg)
+    fails, _ = reg.check_all("1116")
+    assert any("TODOS.md 缺失" in f for f in fails), fails
+
+
+def test_registration_todos_valid_chain_passes(tmp_path, monkeypatch):
+    """正样本：3 条内 + 单条 ≤40 字 + 指针项 → 不因 TODOS 判红。"""
+    repo = _mk_repo(tmp_path, todos_items=3)
+    _use_repo(repo, monkeypatch, reg)
+    fails, notes = reg.check_all("1116")
+    assert not any("TODOS.md" in f for f in fails), fails
+    assert any("TODOS.md 最后更新" in n for n in notes), notes

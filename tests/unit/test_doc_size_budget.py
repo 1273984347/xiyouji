@@ -132,6 +132,7 @@ def _c7_fixtures():
             "## 一、当前进度（W982 x；更早批次详见 CHANGELOG.md）\n"
             "- **W982 x**：\n> 历史概要（W1 及更早）的详细记录见 a\n"),
         "AGENTS.md": "*本文件由 x\n",
+        "TODOS.md": "> 最后更新：2026-10-27（W982 x）·2026-10-27（W981 y）·2026-10-26（W980 z）·（W449 及更早批次详见 CHANGELOG.md）\n",
         "CHANGELOG.md": "",
         os.path.join("scripts", "output", "file-index.md"): "",
         os.path.join("docs", "00-导读", "W批次编号对账表.md"): "",
@@ -159,4 +160,49 @@ def test_c7_broken_anchors_fail_closed(monkeypatch):
     c7 = [f for f in extra if f.startswith("体积窗口 C7")]
     assert any("README" in f and "·A1-A6" in f for f in c7)
     assert any("HEAD」句" in f for f in c7)
-    assert any(">3" in f for f in c7)
+    assert any("> 3" in f for f in c7)
+
+
+# ---- W1555 交接链判据覆盖 TODOS（根因：条目 ≤3 判据此前只查 HANDOVER）----
+
+def test_c7_todos_chain_too_many_entries_red(monkeypatch):
+    """负样本：TODOS「最后更新」堆 4 条 → C7 判红（W1555 根因回归锁）。"""
+    fx = _c7_fixtures()
+    fx["TODOS.md"] = ("> 最后更新：2026-10-27（W982 x）·2026-10-27（W981 y）"
+                      "·2026-10-26（W980 z）·2026-10-25（W979 w）\n")
+    monkeypatch.setattr(dsb, "_read", lambda rel: fx.get(rel.replace("\\", "/"), ""))
+    _, _, extra = dsb.collect()
+    c7 = [f for f in extra if f.startswith("体积窗口 C7")]
+    assert any("TODOS.md" in f and "> 3" in f for f in c7), c7
+
+
+def test_c7_todos_chain_entry_too_long_red(monkeypatch):
+    """负样本：TODOS 单条 >40 字（把 CHANGELOG 摘要灌进头行）→ C7 判红。"""
+    fx = _c7_fixtures()
+    fx["TODOS.md"] = ("> 最后更新：2026-10-27（W982 " + "x" * 40 + "）"
+                      "·（W449 及更早批次详见 CHANGELOG.md）\n")
+    monkeypatch.setattr(dsb, "_read", lambda rel: fx.get(rel.replace("\\", "/"), ""))
+    _, _, extra = dsb.collect()
+    assert any("TODOS.md" in f and "> 40" in f for f in extra), extra
+
+
+def test_c7_todos_chain_forbidden_detail_red(monkeypatch):
+    """负样本：TODOS 条目含验证细节「判据=」→ C7 判红。"""
+    fx = _c7_fixtures()
+    fx["TODOS.md"] = "> 最后更新：2026-10-27（W982 判据=全绿）\n"
+    monkeypatch.setattr(dsb, "_read", lambda rel: fx.get(rel.replace("\\", "/"), ""))
+    _, _, extra = dsb.collect()
+    assert any("TODOS.md" in f and "判据=" in f for f in extra), extra
+
+
+def test_c7_history_pointer_line_accumulated_rotations_red(monkeypatch):
+    """负样本：HANDOVER 历史概要指针行混入滚动履历（W1555 修·原 348 字长行回归锁）。"""
+    fx = _c7_fixtures()
+    fx["HANDOVER.md"] = fx["HANDOVER.md"].replace(
+        "> 历史概要（W1 及更早）的详细记录见 a\n",
+        "> 历史概要（W1 及更早）的详细记录见 a（W534 裁剪；W1341 滚动：W1335 块淘汰；"
+        "W1342 滚动：W1336 块淘汰；W1343 滚动：W1337 块淘汰；W1344 滚动：W1338 块淘汰）\n")
+    monkeypatch.setattr(dsb, "_read", lambda rel: fx.get(rel.replace("\\", "/"), ""))
+    _, _, extra = dsb.collect()
+    c7 = [f for f in extra if f.startswith("体积窗口 C7")]
+    assert any("历史概要指针行" in f for f in c7), c7

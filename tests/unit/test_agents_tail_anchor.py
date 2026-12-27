@@ -20,6 +20,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import batch_cascade  # noqa: E402
 from check_doc_size_budget import footnote_tail_shape_ok  # noqa: E402
+from utils import update_chain  # noqa: E402
 
 BODY = "如与上述权威文档冲突，以权威文档为准。*"
 OK_LINE = "*本文件由 x 生成；2026-11-18（W1271）：旧条目。" + BODY
@@ -78,9 +79,12 @@ def test_trim_head_chain_matches_gate_counting():
     _line = ("2026-11-18（W1272 新条目）·2026-11-18（W1271 旧条目）"
              "·2026-11-18（W1266 更旧条目）·（W1260 及更早批次详见 CHANGELOG.md）")
     _out = batch_cascade.trim_head_chain(_line)
-    _w = re.findall(r"（W(\d{4})", _out)
-    assert len(_w) <= 3, "裁剪后条目数应 ≤ 3（判据口径）·实得 %d" % len(_w)
+    # W1555：条目口径收敛到 utils.update_chain（指针项「（W#### 及更早…）」不计条目）
+    _entries = update_chain.split_line(_out)[1]
+    _w = re.findall(r"（W(\d{4})", "·".join(_entries))
+    assert len(_entries) == update_chain.MAX_ENTRIES, "裁剪后条目数应 ≤ %d（判据口径）·实得 %d" % (update_chain.MAX_ENTRIES, len(_entries))
     assert _w[0] == "1272", "链首必须保留现役批号"
+    assert update_chain.split_line(_out)[2] == ["（W1260 及更早批次详见 CHANGELOG.md）"], "指针项必须保留"
 
 
 def test_chain_upsert_is_idempotent_on_shape_change():
