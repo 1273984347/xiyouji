@@ -1,9 +1,9 @@
 # MAINTAINING.md — 治理文件维护契约（W1279 拆出自 AGENTS·W1282 批）
 
-> **📖 定位**：改治理文件（AGENTS.md / pitfalls.md / docs/agent/gates.md / 路由表）前**必读本文**。
+> **📖 定位**：改治理文件（AGENTS.md / pitfalls.md / docs/agent/archive-criteria/gates.md / 路由表）前**必读本文**。
 > AGENTS.md 是每会话加载的**行为地图**（铁律+路由+命令）——它只留极简维护契约，全文在此。
 > 载体铁则（16-⑥）：本文在仓内可检索·私有记忆仅镜像。
-> **L2 三件**（41 槽 C1 对象）= docs/agent/gates.md + pitfalls.md + docs/agent/agent-web.md——三件存在且含阅读契约由第 41 槽 C1 守护；本文件（MAINTAINING）与 AGENTS 路由表另由 41 槽 C2 路由行判据守护。
+> **L2 三件**（41 槽 C1 对象）= docs/agent/archive-criteria/gates.md + pitfalls.md + docs/agent/agent-web.md——三件存在且含阅读契约由第 41 槽 C1 守护；本文件（MAINTAINING）与 AGENTS 路由表另由 41 槽 C2 路由行判据守护。
 
 ## 一、体量预算与「超限即拆」
 
@@ -11,7 +11,7 @@
 |---|---|---|
 | AGENTS.md | ≤200 行（地图形态·铁律前移+路由表） | 74 槽 BYTE_CAPS 34000 字节 + 41 槽 C3 行数 |
 | CLAUDE.md | ≤60 行（导入 AGENTS + Claude 专属） | 32 槽 C3 |
-| pitfalls.md + docs/agent/pitfalls-topics/（六主题正本） | 索引壳 ≤262144 字节；**每个主题正本各 ≤262144 字节**（W1290 按主题独立写窗·**总量不设闸**——主题涨满即该主题再拆细；全局硬窗·test_w1120 实测口径） | 74 槽 BYTE_CAPS 262144 |
+| pitfalls.md + docs/agent/archive-criteria/pitfalls-topics/（六主题正本） | 索引壳 ≤262144 字节；**每个主题正本各 ≤262144 字节**（W1290 按主题独立写窗·**总量不设闸**——主题涨满即该主题再拆细；全局硬窗·test_w1120 实测口径） | 74 槽 BYTE_CAPS 262144 |
 | gates.md / STRUCTURE.md 等接收方 | 摘要外移时**同步定接收方预算**（防膨胀转移） | 74 槽 BYTE_CAPS 随批挂载 |
 
 **超限动作 = 拆分或修剪，禁压缩凑数**（W1278 教训：压缩后正本失去可执行性——后续已按

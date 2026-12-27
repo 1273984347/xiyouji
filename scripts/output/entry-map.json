@@ -1,13 +1,13 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 255,
+ "total_scripts": 256,
  "by_category": {
   "gate": 77,
   "ci": 27,
   "hook": 2,
   "make": 11,
   "script": 61,
-  "test": 46,
+  "test": 47,
   "doc": 5,
   "none": 26
  },
@@ -44,7 +44,7 @@
     "check_dark_state_gate.js"
    ],
    "docs": [
-    "docs/agent/pitfalls-topics/flow-collab.md",
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md",
     "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
    ]
   },
@@ -90,7 +90,7 @@
    "tests": [],
    "weak_refs": [],
    "docs": [
-    "docs/agent/pitfalls-topics/data-trust.md",
+    "docs/agent/archive-criteria/pitfalls-topics/data-trust.md",
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
    ]
   },
@@ -115,7 +115,7 @@
    ],
    "docs": [
     "docs/00-导读/文档规范.md",
-    "docs/agent/gates.md",
+    "docs/agent/archive-criteria/gates.md",
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
    ]
   },
@@ -182,7 +182,7 @@
     "check_script_coverage.py"
    ],
    "docs": [
-    "docs/agent/pitfalls-topics/data-trust.md",
+    "docs/agent/archive-criteria/pitfalls-topics/data-trust.md",
     "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
    ]
   },
@@ -242,6 +242,7 @@
     "AGENTS.md",
     "CLAUDE.md",
     "docs/10-方法论沉淀/治理文档分层与按需查表.md",
+    "docs/agent/archive-criteria/AGENTS-2026-12-26-pre-minimal.md",
     "docs/superpowers/plans/2026-10-11-agents-layered-restructure.md"
    ]
   },
@@ -262,8 +263,8 @@
    ],
    "weak_refs": [],
    "docs": [
-    "AGENTS.md",
-    "docs/agent/agent-relay-protocol.md"
+    "docs/agent/agent-relay-protocol.md",
+    "docs/agent/archive-criteria/AGENTS-2026-12-26-pre-minimal.md"
    ]
   },
   {
@@ -499,7 +500,7 @@
     "docs/10-方法论沉淀/幂等守卫与判定口径三类自相矛盾根修.md",
     "docs/10-方法论沉淀/批次交付流水线.md",
     "docs/10-方法论沉淀/改动后影响面扫描.md",
-    "docs/agent/pitfalls-topics/cascade-changelog.md",
+    "docs/agent/archive-criteria/pitfalls-topics/cascade-changelog.md",
     "docs/superpowers/plans/2026-10-11-version-space-inventory.md"
    ]
   },
@@ -541,10 +542,10 @@
     "rebuild_section.py"
    ],
    "docs": [
-    "AGENTS.md",
     "docs/00-导读/W批次编号对账表.md",
+    "docs/agent/archive-criteria/AGENTS-2026-12-26-pre-minimal.md",
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md",
     "docs/agent/periodic-ops-checklist.md",
-    "docs/agent/pitfalls-topics/flow-collab.md",
     "docs/superpowers/plans/2026-12-26-contract-layer-implementation.md"
    ]
   },
@@ -566,7 +567,7 @@
     "pre_release_screenshot.py"
    ],
    "docs": [
-    "docs/agent/pitfalls-topics/js-csp-runtime.md"
+    "docs/agent/archive-criteria/pitfalls-topics/js-csp-runtime.md"
    ]
   },
   {
@@ -591,7 +592,7 @@
     "check_script_coverage.py"
    ],
    "docs": [
-    "docs/agent/pitfalls-topics/data-trust.md"
+    "docs/agent/archive-criteria/pitfalls-topics/data-trust.md"
    ]
   },
   {
@@ -631,8 +632,8 @@
    ],
    "docs": [
     "DESIGN.md",
-    "docs/agent/gates.md",
-    "docs/agent/pitfalls-topics/flow-collab.md",
+    "docs/agent/archive-criteria/gates.md",
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md",
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
    ]
   },
@@ -668,7 +669,7 @@
     "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/文档规范.md",
     "docs/00-导读/统计口径说明.md",
-    "docs/agent/pitfalls-topics/git-concurrency.md",
+    "docs/agent/archive-criteria/pitfalls-topics/git-concurrency.md",
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
     "docs/superpowers/plans/2026-10-11-version-space-inventory.md"
    ]
@@ -1044,7 +1045,7 @@
     "verify_delivery.py"
    ],
    "docs": [
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -1242,7 +1243,7 @@
     "verify_delivery.py"
    ],
    "docs": [
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -1260,7 +1261,7 @@
     "check_script_coverage.py"
    ],
    "docs": [
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -1280,7 +1281,7 @@
    ],
    "weak_refs": [],
    "docs": [
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -1464,7 +1465,7 @@
     "check_script_coverage.py"
    ],
    "docs": [
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -1485,7 +1486,7 @@
     "verify_delivery.py"
    ],
    "docs": [
-    "docs/agent/pitfalls-topics/flow-collab.md",
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md",
     "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
    ]
   },
@@ -1713,8 +1714,8 @@
     "docs/00-导读/文档规范.md",
     "docs/10-方法论沉淀/E2文档同步区分历史vs现役.md",
     "docs/agent-guardrails/merge-patch.md",
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md",
     "docs/agent/closeout-agent-prompt.md",
-    "docs/agent/pitfalls-topics/flow-collab.md",
     "docs/superpowers/plans/2026-10-11-version-space-inventory.md"
    ]
   },
@@ -2182,7 +2183,7 @@
     "verify_delivery.py"
    ],
    "docs": [
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -2237,7 +2238,7 @@
     "judge_gate.py"
    ],
    "docs": [
-    "docs/agent/pitfalls-topics/flow-collab.md",
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md",
     "docs/superpowers/plans/2026-12-02-reader-data-source-recovery.md"
    ]
   },
@@ -2462,7 +2463,7 @@
    ],
    "docs": [
     "docs/00-导读/W批次编号对账表.md",
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -2791,7 +2792,7 @@
    ],
    "docs": [
     "docs/10-方法论沉淀/前端显示问题诊断SOP.md",
-    "docs/agent/pitfalls-topics/css-visual.md",
+    "docs/agent/archive-criteria/pitfalls-topics/css-visual.md",
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
     "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
    ]
@@ -2925,8 +2926,8 @@
    "docs": [
     "README.md",
     "docs/00-导读/W批次编号对账表.md",
-    "docs/agent/gates.md",
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/gates.md",
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -2963,7 +2964,7 @@
    ],
    "docs": [
     "docs/10-方法论沉淀/CSS包含块退化与交互后态机检范式.md",
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -3011,7 +3012,7 @@
    ],
    "weak_refs": [],
    "docs": [
-    "docs/agent/pitfalls-topics/data-trust.md"
+    "docs/agent/archive-criteria/pitfalls-topics/data-trust.md"
    ]
   },
   {
@@ -3060,7 +3061,7 @@
    ],
    "weak_refs": [],
    "docs": [
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -3120,7 +3121,7 @@
    "docs": [
     "docs/00-导读/文档规范.md",
     "docs/INDEX.md",
-    "docs/agent/gates.md"
+    "docs/agent/archive-criteria/gates.md"
    ]
   },
   {
@@ -3193,7 +3194,7 @@
    "tests": [],
    "weak_refs": [],
    "docs": [
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -3355,7 +3356,7 @@
     "verify_delivery.py"
    ],
    "docs": [
-    "docs/agent/gates.md"
+    "docs/agent/archive-criteria/gates.md"
    ]
   },
   {
@@ -3395,7 +3396,7 @@
     "verify_delivery.py"
    ],
    "docs": [
-    "docs/agent/gates.md"
+    "docs/agent/archive-criteria/gates.md"
    ]
   },
   {
@@ -3417,7 +3418,7 @@
     "check_script_coverage.py"
    ],
    "docs": [
-    "docs/agent/gates.md",
+    "docs/agent/archive-criteria/gates.md",
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
    ]
   },
@@ -3475,8 +3476,9 @@
     "docs/00-导读/文档规范.md",
     "docs/00-导读/新Agent启动Prompt.md",
     "docs/10-方法论沉淀/前端显示问题诊断SOP.md",
-    "docs/agent/gates.md",
-    "docs/agent/pitfalls-topics/js-csp-runtime.md",
+    "docs/agent/archive-criteria/AGENTS-2026-12-26-pre-minimal.md",
+    "docs/agent/archive-criteria/gates.md",
+    "docs/agent/archive-criteria/pitfalls-topics/js-csp-runtime.md",
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
     "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
    ]
@@ -3655,7 +3657,7 @@
    "docs": [
     "DESIGN.md",
     "docs/10-方法论沉淀/白屏三连根因复盘与防回归清单.md",
-    "docs/agent/pitfalls-topics/css-visual.md",
+    "docs/agent/archive-criteria/pitfalls-topics/css-visual.md",
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md",
     "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
    ]
@@ -3773,7 +3775,7 @@
     "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/文档规范.md",
     "docs/10-方法论沉淀/批次交付流水线.md",
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -3880,7 +3882,7 @@
    ],
    "docs": [
     "docs/00-导读/W批次编号对账表.md",
-    "docs/agent/gates.md"
+    "docs/agent/archive-criteria/gates.md"
    ]
   },
   {
@@ -4071,11 +4073,11 @@
     "batch_closeout.py"
    ],
    "docs": [
-    "AGENTS.md",
     "docs/00-导读/W批次编号对账表.md",
     "docs/10-方法论沉淀/批次交付流水线.md",
-    "docs/agent/periodic-ops-checklist.md",
-    "docs/agent/pitfalls-topics/css-visual.md"
+    "docs/agent/archive-criteria/AGENTS-2026-12-26-pre-minimal.md",
+    "docs/agent/archive-criteria/pitfalls-topics/css-visual.md",
+    "docs/agent/periodic-ops-checklist.md"
    ]
   },
   {
@@ -4131,7 +4133,8 @@
     "docs/10-方法论沉淀/并行Edit竞态问题.md",
     "docs/10-方法论沉淀/批次交付流水线.md",
     "docs/10-方法论沉淀/改动后影响面扫描.md",
-    "docs/agent/pitfalls-topics/git-concurrency.md",
+    "docs/agent/archive-criteria/AGENTS-2026-12-26-pre-minimal.md",
+    "docs/agent/archive-criteria/pitfalls-topics/git-concurrency.md",
     "docs/superpowers/plans/2026-10-14-interference-governance-roadmap.md",
     "docs/superpowers/plans/2026-12-26-contract-layer-implementation.md"
    ]
@@ -4157,8 +4160,8 @@
    ],
    "docs": [
     "docs/00-导读/W批次编号对账表.md",
-    "docs/agent/gates.md",
-    "docs/agent/pitfalls-topics/cascade-changelog.md"
+    "docs/agent/archive-criteria/gates.md",
+    "docs/agent/archive-criteria/pitfalls-topics/cascade-changelog.md"
    ]
   },
   {
@@ -4260,8 +4263,9 @@
     "AGENTS.md",
     "docs/10-方法论沉淀/批次交付流水线.md",
     "docs/agent-guardrails/merge-patch.md",
-    "docs/agent/pitfalls-topics/cascade-changelog.md",
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/AGENTS-2026-12-26-pre-minimal.md",
+    "docs/agent/archive-criteria/pitfalls-topics/cascade-changelog.md",
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -4344,7 +4348,8 @@
     "AGENTS.md",
     "docs/10-方法论沉淀/多Agent干扰治理与touches纪律.md",
     "docs/10-方法论沉淀/批次交付流水线.md",
-    "docs/agent/pitfalls-topics/git-concurrency.md",
+    "docs/agent/archive-criteria/AGENTS-2026-12-26-pre-minimal.md",
+    "docs/agent/archive-criteria/pitfalls-topics/git-concurrency.md",
     "docs/superpowers/plans/2026-12-26-contract-layer-implementation.md"
    ]
   },
@@ -4379,7 +4384,7 @@
    "tests": [],
    "weak_refs": [],
    "docs": [
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -4524,8 +4529,8 @@
    "docs": [
     "docs/00-导读/文档规范.md",
     "docs/00-导读/遗留总账.md",
-    "docs/agent/gates.md",
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/gates.md",
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -4545,7 +4550,7 @@
     "check_script_coverage.py"
    ],
    "docs": [
-    "docs/agent/pitfalls-topics/git-concurrency.md"
+    "docs/agent/archive-criteria/pitfalls-topics/git-concurrency.md"
    ]
   },
   {
@@ -4573,7 +4578,7 @@
    ],
    "docs": [
     "docs/10-方法论沉淀/归档分卷维护手册.md",
-    "docs/agent/gates.md"
+    "docs/agent/archive-criteria/gates.md"
    ]
   },
   {
@@ -4738,6 +4743,8 @@
     "docs/10-方法论沉淀/幂等守卫与判定口径三类自相矛盾根修.md",
     "docs/10-方法论沉淀/批次交付流水线.md",
     "docs/agent-guardrails/merge-patch.md",
+    "docs/agent/archive-criteria/AGENTS-2026-12-26-pre-minimal.md",
+    "docs/agent/archive-criteria/gates.md",
     "docs/agent/closeout-agent-prompt.md",
     "docs/agent/gates.md",
     "docs/agent/periodic-ops-checklist.md",
@@ -4800,7 +4807,7 @@
    ],
    "docs": [
     "DESIGN.md",
-    "docs/agent/pitfalls-topics/css-visual.md"
+    "docs/agent/archive-criteria/pitfalls-topics/css-visual.md"
    ]
   },
   {
@@ -4841,8 +4848,8 @@
     "check_data_badge_coverage.py"
    ],
    "docs": [
-    "docs/agent/gates.md",
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/gates.md",
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
   },
   {
@@ -4944,8 +4951,22 @@
     "pre_push_gate.py"
    ],
    "docs": [
-    "docs/agent/pitfalls-topics/flow-collab.md"
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md"
    ]
+  },
+  {
+   "script": "scripts/w286_merge_yuanwen_shendu.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w286_tombstone.py"
+   ],
+   "weak_refs": [],
+   "docs": []
   },
   {
    "script": "scripts/worktree_rehearse.py",

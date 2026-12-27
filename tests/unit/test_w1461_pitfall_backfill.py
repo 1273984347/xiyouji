@@ -18,7 +18,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 
 def _pitfalls(topic):
-    return (ROOT / "docs" / "agent" / "pitfalls-topics" / topic).read_text(encoding="utf-8")
+    return (ROOT / "docs" / "agent" / "archive-criteria" / "pitfalls-topics" / topic).read_text(encoding="utf-8")
 
 
 # ---------------- L48：条目须反映现行链 ----------------

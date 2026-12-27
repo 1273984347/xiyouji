@@ -80,12 +80,12 @@ BYTE_CAPS = {
     # 六个主题正本文件**各自**与全局 MAX_DOC_BYTES 同窗；**总量不设闸**——某主题涨满即该主题再拆细。
     # 这是**用户批准的窗口口径变更**（非自行放宽判据）：原口径为「单文件 262144」，
     # 现口径为「每主题文件各 262144·总量不设闸」⇒ 写窗天花板由 1×262144 变为 6×262144。
-    os.path.join("docs", "agent", "pitfalls-topics", "css-visual.md"): 262144,
-    os.path.join("docs", "agent", "pitfalls-topics", "js-csp-runtime.md"): 262144,
-    os.path.join("docs", "agent", "pitfalls-topics", "git-concurrency.md"): 262144,
-    os.path.join("docs", "agent", "pitfalls-topics", "cascade-changelog.md"): 262144,
-    os.path.join("docs", "agent", "pitfalls-topics", "data-trust.md"): 262144,
-    os.path.join("docs", "agent", "pitfalls-topics", "flow-collab.md"): 262144,
+    os.path.join("docs", "agent", "archive-criteria", "pitfalls-topics", "css-visual.md"): 262144,
+    os.path.join("docs", "agent", "archive-criteria", "pitfalls-topics", "js-csp-runtime.md"): 262144,
+    os.path.join("docs", "agent", "archive-criteria", "pitfalls-topics", "git-concurrency.md"): 262144,
+    os.path.join("docs", "agent", "archive-criteria", "pitfalls-topics", "cascade-changelog.md"): 262144,
+    os.path.join("docs", "agent", "archive-criteria", "pitfalls-topics", "data-trust.md"): 262144,
+    os.path.join("docs", "agent", "archive-criteria", "pitfalls-topics", "flow-collab.md"): 262144,
     os.path.join("AGENTS.md"): 34000,
 }
 
