@@ -6,6 +6,7 @@
 > - **M4**：`modernization/tools/relocate_content_links.py` 删 `entries`（4L），`run` 内直接读 `index.json` 并构建 `mapping`。
 > - **保留 26 条**：3 个递归函数、4 个跨模块契约 API、2 个 `CHECKS` 表注册判据、11 个 ≥7 行内聚逻辑与 CLI 入口等，内联将扩大调用者或破坏单一事实源；逐条调用点分组与判定见 `tmpe/_once_call_29_评估与合并清单.md`（工作区临时件）。
 > - **验证**：`once_call` 145→142；`check_contract.py --gate` 13 项 OK（抽样 12,124）；`check_invariants.py --strict` 20 pass / 0 fail / 0 known-gap / 3 manual；`lint_links_rs/build.py --check --check-dir .` 36,715 行 0 差异；`verify_delivery.py --scope full --no-replay` 89 段全绿。
+> - **合并吸收 PR #193/#194 + A7 跨平台假红根修（2026-12-28）**：本地合并 `origin/main`（含 #193 INV-23 哈希钉与 #194 极简 AGENTS/判据迁归档 `docs/agent/archive-criteria/`），解决 4 处冲突（AGENTS 取 #194 极简正本；HANDOVER 与台账取双方并集；`stats.json` 重算 `pytest_collected`）。合并后本地第 86 槽 A7 报 13 项源漂移而 CI 全绿——根因：本地 `dataset/` 恰好 13 个源文件工作树带 CRLF（git `text=auto` 判 clean，CI Linux 为 LF），而 `contract.py` / `check_contract.py` / `check_content_sync.py` 三处直接对原始磁盘字节 `read_bytes()` 取 SHA-256。根修法＝收口 `contract.source_content_sha256`（CRLF→LF 规范化后取哈希，写入与两处校验共用，45 份既有 LF 产物 `source_sha` 全部不变、非放宽判据），补「CRLF 不红 / 真实内容改动必红」双样本单测 2 例。验证：`pre_push_gate.py` 全绿（verify 89/89、pytest 2572 passed/12 skipped、ci_sim 15/15）。
 > - **状态**：已落地（认领 W1552·待收官提交）。
 > - **文件**：modernization/tools/contract.py、modernization/tools/contract_schema.py、modernization/tools/relocate_content_links.py、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md
 
