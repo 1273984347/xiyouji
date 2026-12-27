@@ -47,10 +47,6 @@ EXPECT_PATH = HERE / "contract_expectations.json"
 META_KEYS = ("meta", "_schema", "deprecated", "deprecation_note", "replacement_page")
 
 
-def _sha256_bytes(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
 def _load_json(path: pathlib.Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -623,7 +619,7 @@ def build_contract(src_path: pathlib.Path, entry, batch):
         "meta": {
             "generator": "modernization/tools/contract.py",
             "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
-            "source_sha": _sha256_bytes(raw_bytes),
+            "source_sha": hashlib.sha256(raw_bytes).hexdigest(),
             "contract_type": entry.get("contract_type", S.AUXILIARY),
             "weight_scale": entry.get("weight_scale"),
             "original_path": ctx["source"],

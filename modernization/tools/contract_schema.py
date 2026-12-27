@@ -296,14 +296,9 @@ _CHAPTER_RE = re.compile(r"^(?:chapter|回目)$")
 _NUM_IN_TEXT_RE = re.compile(r"(\d{1,3})")
 
 
-def weight_scale_range(scale):
-    """量纲 → (lo, hi)；未知量纲返回 None。"""
-    return WEIGHT_SCALE_RANGES.get(scale)
-
-
 def in_weight_scale(value, scale):
     """值是否落在声明量纲区间内；未知量纲判 False（fail-closed）。"""
-    rng = weight_scale_range(scale)
+    rng = WEIGHT_SCALE_RANGES.get(scale)
     if rng is None:
         return False
     lo, hi = rng

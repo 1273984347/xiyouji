@@ -1,3 +1,14 @@
+### W1552（2026-12-27）：once_call 薄包装内联（M1+M2+M4）——删 3 个单调用点函数、净减 13 行
+
+> **来源**：用户 2026-12-27 批准「现在执行 M1+M2+M4」——承接 29 条候选按调用点分组评估（`once_call` 145 条中 29 条候选），仅内联 3 个纯表达式薄包装，跳过 M3 `first_heading`（可读性收益低于行数收益）。
+> - **M1**：`modernization/tools/contract.py` 删 `_sha256_bytes`（2L），调用点 `build_contract` 改为 `hashlib.sha256(raw_bytes).hexdigest()`。
+> - **M2**：`modernization/tools/contract_schema.py` 删 `weight_scale_range`（3L），调用点 `in_weight_scale` 改为 `WEIGHT_SCALE_RANGES.get(scale)`。
+> - **M4**：`modernization/tools/relocate_content_links.py` 删 `entries`（4L），`run` 内直接读 `index.json` 并构建 `mapping`。
+> - **保留 26 条**：3 个递归函数、4 个跨模块契约 API、2 个 `CHECKS` 表注册判据、11 个 ≥7 行内聚逻辑与 CLI 入口等，内联将扩大调用者或破坏单一事实源；逐条调用点分组与判定见 `tmpe/_once_call_29_评估与合并清单.md`（工作区临时件）。
+> - **验证**：`once_call` 145→142；`check_contract.py --gate` 13 项 OK（抽样 12,124）；`check_invariants.py --strict` 20 pass / 0 fail / 0 known-gap / 3 manual；`lint_links_rs/build.py --check --check-dir .` 36,715 行 0 差异；`verify_delivery.py --scope full --no-replay` 89 段全绿。
+> - **状态**：已落地（认领 W1552·待收官提交）。
+> - **文件**：modernization/tools/contract.py、modernization/tools/contract_schema.py、modernization/tools/relocate_content_links.py、HANDOVER.md、CHANGELOG.md、docs/00-导读/W批次编号对账表.md
+
 ### W1551（2026-12-27）：INV-20 根因清偿——派生链接重定位契约 + 归档断链清理（全仓 36,709 链接 0 broken）
 
 > **来源**：用户 2026-12-27 裁决「根治 1157 条内容断链」并批准推送 W1545–W1550 六笔后合并 #193；推送闸暴露全仓链接 1,157 broken（INV-20 已登记 known-gap 1,142 + 15 条归档残留），按用户裁决从根因根治，不采用排除/豁免。
@@ -798,7 +809,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1551），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1552），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

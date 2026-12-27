@@ -36,3 +36,5 @@ tests/unit/test_w1142_volume_remedies.py  TestArchiveKeepFloor.test_small_migrat
 scripts/check_doc_sync.py  agents_gate_list_max  # W1522 治理精简第三批（W1279 重锚后无调用方的死函数）
 tests/unit/test_w1383_mutation_step.py  test_mutation_step_calls_prepare_then_apply  # W1530 T7③：mutation 副本生命周期内聚测试台（链内一次 --apply），契约由 test_mutation_step_delegates_copies_to_lab 承接
 tests/unit/test_w1383_mutation_step.py  test_mutation_step_refuses_existing_worktree  # W1530 T7③：拒复用副本守卫随生命周期移入测试台，由 test_lab_refuses_reusing_existing_copy 承接
+modernization/tools/contract_schema.py  weight_scale_range  # W1552 once_call 薄包装内联 M2：单行 dict.get 内联至 in_weight_scale
+modernization/tools/relocate_content_links.py  entries  # W1552 once_call 薄包装内联 M4：index.json 读取内联至 run

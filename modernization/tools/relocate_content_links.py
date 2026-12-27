@@ -22,14 +22,10 @@ CONTENT = MOD / "content"
 from link_relocation import relocate_markdown  # noqa: E402
 
 
-def entries():
-    data = json.loads((CONTENT / "index.json").read_text(encoding="utf-8"))
-    return {e["path"]: e["original_path"] for e in data["entries"]
-            if e.get("path") and e.get("original_path")}
-
-
 def run(write: bool):
-    mapping = entries()
+    data = json.loads((CONTENT / "index.json").read_text(encoding="utf-8"))
+    mapping = {e["path"]: e["original_path"] for e in data["entries"]
+               if e.get("path") and e.get("original_path")}
     files = 0
     links_fixed = 0
     for out_rel, src_rel in sorted(mapping.items()):
