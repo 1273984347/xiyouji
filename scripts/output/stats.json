@@ -154,7 +154,7 @@
     "generator": "scripts/stats.py",
     "introduced_by": "W830",
     "last_changed_by": "W1544",
-    "value": 2553
+    "value": 2554
   },
   "report_docs": {
     "domain": "docs/11-方案报告/**/*.md（含索引 README·W757 目录改名与子目录化）",
