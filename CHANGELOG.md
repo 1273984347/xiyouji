@@ -1,3 +1,10 @@
+### W1571（2026-12-29）：T23 存量体积清理与升轨菜单批
+
+> **来源**：用户批准 T23（存量体积删除）并令 T21③ 升轨点名
+> - **T1**：T23 清偿——6 件可复算大件 git rm（_w1076_j2_before/after 渲染态档案 16143916 B + _w1533_dual_rs/py_all 与 _rs/py_site 四件 Rust 双拍输出 13455832 B·合计 29599748 B≈28.2 MiB·活码零引用复验过·git 历史可恢复；保留面=字体源/活体 text-search.json 双面/citation-verification-part1 对账链件）；T21③ 点名菜单产出落方案 §10.5——A 组 88 实体（私仓 entities 纯超集 217=129+88·主仓独有 0·新增为四海龙王/假芭蕉扇/金睛兽等正经实体·推荐升）/ B 组 judge 校准资产（calibration+holdout2/3+shadow-results+disagreements+judge-prompts 5 md·推荐升·log 与 judge-work 进行中不升）/ C1 工程史互证约 10 件（推荐升）/ C2 外部方法研究笔记 4 件（公开涉 Muse 署名须拍板）/ C3 workflow 草案 2 件（主仓已有正式版不升）——TODOS T21 行更新为等勾选
+> - **验证（全绿）**：preflight PASS + check-spec 四检过 + cascade dry-run 全过 + verify_delivery 全量绿
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：docs/11-方案报告/审查与评审/W1560-全项目盲点审计与处置方案.md、docs/00-导读/遗留总账.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md
 ### W1570（2026-12-29）：T14④ Electron 侧断言批
 
 > **来源**：用户令「T14」——按 TODOS T14 余项④（L-32④ 清偿）开工
@@ -970,7 +977,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1570），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1571），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
