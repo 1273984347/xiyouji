@@ -369,6 +369,31 @@
                 </p>
             </section>
 
+            <section class="section reveal-in" aria-labelledby="data-privacy-title">
+                <div class="section-head">
+                    <p class="kicker">DATA &amp; PRIVACY</p>
+                    <h2 id="data-privacy-title">数据与统计说明（隐私三要素）</h2>
+                    <p class="note">站点收集什么、不收集什么、外联到哪里——三件事一次说清（W1563 裁决显性化）。</p>
+                </div>
+                <div class="tradeoff-grid">
+                    <div class="tradeoff">
+                        <h3>收集什么</h3>
+                        <p>两类匿名聚合计数：页面计数服务（无 cookie、不建用户画像）与自建事件统计（页面事件、检索词、未处理异常事件）。用途只有一个：判断内容是否有人读、检索是否好用。</p>
+                        <span class="tradeoff-cost">口径：聚合计数，无逐人画像</span>
+                    </div>
+                    <div class="tradeoff">
+                        <h3>不收集什么</h3>
+                        <p>无账户体系、无 cookie 标识、无个人身份信息；不跟踪跨站行为；桌面端与离线快照形态完全不外联。</p>
+                        <span class="tradeoff-cost">口径：读页面不留身份</span>
+                    </div>
+                    <div class="tradeoff">
+                        <h3>外联到哪里</h3>
+                        <p>唯一运行时外域为页面计数服务的统计端点（CSP 具名例外，守卫脚本逐批对账）；无第三方 CDN、无第三方字体——字体与图标全部自托管。数字口径详见 <code>docs/00-导读/统计口径说明.md</code>。</p>
+                        <span class="tradeoff-cost">口径：外域仅统计一项</span>
+                    </div>
+                </div>
+            </section>
+
             <section class="section reveal-in" id="route" aria-labelledby="route-title">
                 <div class="section-head">
                     <p class="kicker">5-MINUTE ROUTE</p>

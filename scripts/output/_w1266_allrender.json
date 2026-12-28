@@ -5982,36 +5982,6 @@
       "basis": "渲染后可见图例 3 项（≥2 ⇒ 多系列且图例齐备）"
     },
     {
-      "page": "site/about.html",
-      "sha": "84b4ce2e3b40",
-      "static": {
-        "svg": true,
-        "cls": false,
-        "lib": false
-      },
-      "pageVerdict": "no_chart",
-      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
-      "svgKinds": [
-        {
-          "cls": "icon-moon",
-          "id": "",
-          "w": 18,
-          "h": 18,
-          "marks": 1,
-          "texts": 0,
-          "kind": "icon",
-          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
-        }
-      ],
-      "legendItems": 0,
-      "visibleLegend": false,
-      "seriesEvidence": 0,
-      "seriesDesc": "",
-      "consoleErrors": 4,
-      "verdict": "nochart",
-      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
-    },
-    {
       "page": "site/curated.html",
       "sha": "5925d7ff6241",
       "static": {
@@ -12293,7 +12263,7 @@
     },
     {
       "page": "site/data/cross-time-danmaku.html",
-      "sha": "db4933061b34",
+      "sha": "8ceeae2e0e0d",
       "static": {
         "svg": true,
         "cls": true,
@@ -12383,7 +12353,7 @@
     },
     {
       "page": "site/data/tag-cloud.html",
-      "sha": "a8574958dc69",
+      "sha": "70fc93a011d5",
       "static": {
         "svg": false,
         "cls": true,
@@ -12412,8 +12382,38 @@
       "basis": "渲染后无图表 svg·但静态有图表语义容器/图表库调用 ⇒ 环境性未加载（file:// fetch 失败等）⇒ 不计入真无图 ⇒ 渲染级不可判定（环境性未加载）"
     },
     {
+      "page": "site/about.html",
+      "sha": "36dff0d4d64c",
+      "static": {
+        "svg": true,
+        "cls": false,
+        "lib": false
+      },
+      "pageVerdict": "no_chart",
+      "pageBasis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图",
+      "svgKinds": [
+        {
+          "cls": "icon-moon",
+          "id": "",
+          "w": 18,
+          "h": 18,
+          "marks": 1,
+          "texts": 0,
+          "kind": "icon",
+          "basis": "18x18·图元 1·无文本（小尺寸·无文本 ⇒ 图标）"
+        }
+      ],
+      "legendItems": 0,
+      "visibleLegend": false,
+      "seriesEvidence": 0,
+      "seriesDesc": "",
+      "consoleErrors": 4,
+      "verdict": "nochart",
+      "basis": "渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用"
+    },
+    {
       "page": "site/dukou-engine.html",
-      "sha": "116c616bc00c",
+      "sha": "b6dbc7240b51",
       "static": {
         "svg": true,
         "cls": false,
@@ -12432,7 +12432,7 @@
     },
     {
       "page": "site/index.html",
-      "sha": "256e1843e8fd",
+      "sha": "d141a20466fd",
       "static": {
         "svg": true,
         "cls": false,

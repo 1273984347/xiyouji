@@ -9,7 +9,6 @@
 
 | 页面 | 页面级结论 | 图表svg | 图例项 | 系列证据 | 可见图例 | 判定 | 依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| site/about.html | no_chart | 0 | 0 | 0 | 无 | nochart | 渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用 |
 | site/curated.html | no_chart | 0 | 0 | 0 | 无 | nochart | 渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用 |
 | site/dashboard.html | has_chart | 3 | 18 | 4 | 有 | multi_legend | 渲染后可见图例 18 项（≥2 ⇒ 多系列且图例齐备） |
 | site/data/81-hardships.html | has_chart | 4 | 9 | 5 | 有 | multi_legend | 渲染后可见图例 9 项（≥2 ⇒ 多系列且图例齐备） |
@@ -24,6 +23,7 @@
 | site/en/guide.html | no_chart | 0 | 0 | 0 | 无 | nochart | 渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用 |
 | site/en/text-search.html | no_chart | 0 | 0 | 0 | 无 | nochart | 渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用 |
 | site/guide.html | no_chart | 0 | 0 | 0 | 无 | nochart | 渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用 |
+| site/about.html | no_chart | 0 | 0 | 0 | 无 | nochart | 渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用 |
 | site/dukou-engine.html | no_chart | 0 | 0 | 0 | 无 | nochart | 渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用 |
 | site/index.html | no_chart | 0 | 0 | 0 | 无 | nochart | 渲染后无图表 svg·全部 svg 为图标/插画且静态无图表语义 ⇒ 真无图 ⇒ 本无图·图例判据不适用 |
 

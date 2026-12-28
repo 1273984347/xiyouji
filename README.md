@@ -261,6 +261,7 @@ python detect_unwrapped_tables.py   # 静态表格扫描（双轨之二）
 - **发现性口径**：依赖 Pages 自然收录；未注册 Search Console、无收录监控（如需再议另立项）。
 - **打包发布**：`packaging/xiyouji-analysis` 与 `mcp-server`（xiyouji-mcp）为**本地工具，不发布 PyPI**（如需发布另立项）。
 - **桌面端更新**：electron-updater 走 GitHub Releases；安装包未做代码签名，完整性以 Releases 的 `latest*.yml` sha512 为准。
+- **PWA 口径（W1563 裁决）**：Service Worker 由首页注册（W563 应用壳·预缓存外壳+导航离线回退，装机后服务全站导航）；未首访首页的用户无 SW。安装/离线的**正式交付形态 = HTTP 主路径 + EMBEDDED 离线快照 + 桌面端**，不以 PWA 为承诺面。
 
 </details>
 

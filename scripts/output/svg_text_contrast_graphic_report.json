@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T15:04:12.161Z",
+ "generated_at": "2026-12-28T15:19:32.313Z",
  "threshold": 3,
  "scope": "all",
  "bg_mode": "graphic",
@@ -187,13 +187,13 @@
   "en/underworld-power-network.html": "4dd7d51127a7",
   "en/visual-art.html": "18991a30300f",
   "en/workplace.html": "7f1747af4f7b",
-  "about.html": "84b4ce2e3b40",
   "curated.html": "5925d7ff6241",
   "dashboard.html": "a3bedf5addf8",
   "guide.html": "390e5f94b0cc",
-  "dukou-engine.html": "116c616bc00c",
-  "index.html": "256e1843e8fd",
-  "data/cross-time-danmaku.html": "db4933061b34"
+  "dukou-engine.html": "b6dbc7240b51",
+  "about.html": "36dff0d4d64c",
+  "data/cross-time-danmaku.html": "8ceeae2e0e0d",
+  "index.html": "d141a20466fd"
  },
  "by_page": {}
 }
