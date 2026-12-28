@@ -7,7 +7,7 @@
 > 本文件用于跨 session 交接，记录当前进度、下一步可推进方向、方法论沉淀与待办事项。
 > **交接三层（W1426·文档规范 §3.1）**：本文件＝**状态与断点**（接手第一入口，在途唯一落本锚点〔W1521 收敛〕）；后续队列见 [TODOS.md](TODOS.md)；跨批欠账见 [docs/00-导读/遗留总账.md](docs/00-导读/遗留总账.md)。
 > 创建于 2026-07-25（v2.0.41 W068 后）
-> 最后更新：2026-12-29（W1569 T18 备份与拨测基建批）·2026-12-29（W1568 第163期复盘批）·2026-12-29（W1567 T22 权威面死指针清理批）·（W1542 及更早批次详见 CHANGELOG.md）
+> 最后更新：2026-12-29（W1570 T14④ Electron 侧断言批）·2026-12-29（W1569 T18 备份与拨测基建批）·2026-12-29（W1568 第163期复盘批）·（W1542 及更早批次详见 CHANGELOG.md）
 > 与 [CHANGELOG.md](CHANGELOG.md)（变更日志）/ [STRUCTURE.md](STRUCTURE.md)（目录结构）/ [README.md](README.md)（项目说明）/ [docs/00-导读/项目说明.md](docs/00-导读/项目说明.md)（项目状态）配套使用。
 > **维护契约（防乱写）**：本文件是项目进度中枢，只允许结构性编辑——① 保持「零 / 一 / 二 / 三」四段骨架不变；②「最后更新」行只写最新 1–3 批摘要（每批 ≤ 1 行），**禁止把历史批次堆进该行**（历史已归档 / 在 CHANGELOG）；③ 每批详细记录只写 CHANGELOG + 归档（历史段禁改）；④ 任何「当前 HEAD / 当前版本」表述必须与 `git rev-parse --short HEAD` 核对后更新；⑤ 本文件是状态快照，与 CHANGELOG（时间线）冲突时以 CHANGELOG 为准；⑥ **在途续接（W1411·用户 2026-12-04 令）**：§一开头「当前在途 = 无|W####」是机器锚点（第 22 槽 C8 与 preflight 第 8 检同源读取）——开工即写批次号 + 断点（当前步骤 / 下一步），每完成一个步骤即同步，收官当批改回「无」（W1521 起在途唯一落 HANDOVER，TODOS 只承载后续队列）。
 > **历史归档**：v2.0.39-v2.2.49（W066-W280）段的详细进度记录已随 W1544 移出至 `archive/docs/HANDOVER-ARCHIVE.md`（git 历史可恢复）。本文件仅保留 v2.2.50+（W277）现役记录与全局概要。
@@ -22,26 +22,26 @@
 
 
 
-**长期阻塞面（W1525 §零指针化·原巨墙 W402-W459 已处置史不再留副本）**：唯一长期阻塞「档 B 真实生成需 LLM_API_KEY」已于 W402 解除（provider 化 Base URL·渡口问津生成式问答·密钥配于本地 .env 已 gitignore）；W403-W459 各批处置史（访问数据基线/S2 分发/GoatCounter 自托管/安全审计 P0-P3/W424 对抗审查与 SRI·CSP/文档健康/内容质量与死链/A1 SD 错位/截图提速/W422 全量治理/W459 V2 收尾）逐批见 [CHANGELOG.md](CHANGELOG.md)（按 W 号 grep），更早交接全文见 `archive/docs/HANDOVER-ARCHIVE.md`。**仍活三件**：① 平行入口 xiyouji-agent-web（OpenAI-compatible 自研引擎·W680 起·引擎三键配于服务端 .env·默认 acceptEdits+可选 TOKEN 认证·仅回环监听）——**代码面可用，引擎凭证当前缺配**（`xiyouji-agent-web/.env` 不存在·W980 订正史；`cp .env.example .env` 配 LLM_API_BASE/LLM_API_KEY/LLM_MODEL 后重启生效·W1531 订正）；② 真实跨访客读者量待回传验证（部署生效后观察后台数据·无流量则停止内容生产）；③ P1-3 密钥吊销轮换需用户在 DeepSeek 控制台操作（机器不可代·仅告知）。当前 HEAD = W1569（T18备份与拨测：专用备份仓恢复演练三项全等，周拨测九URL原单；详见 CHANGELOG）。
+**长期阻塞面（W1525 §零指针化·原巨墙 W402-W459 已处置史不再留副本）**：唯一长期阻塞「档 B 真实生成需 LLM_API_KEY」已于 W402 解除（provider 化 Base URL·渡口问津生成式问答·密钥配于本地 .env 已 gitignore）；W403-W459 各批处置史（访问数据基线/S2 分发/GoatCounter 自托管/安全审计 P0-P3/W424 对抗审查与 SRI·CSP/文档健康/内容质量与死链/A1 SD 错位/截图提速/W422 全量治理/W459 V2 收尾）逐批见 [CHANGELOG.md](CHANGELOG.md)（按 W 号 grep），更早交接全文见 `archive/docs/HANDOVER-ARCHIVE.md`。**仍活三件**：① 平行入口 xiyouji-agent-web（OpenAI-compatible 自研引擎·W680 起·引擎三键配于服务端 .env·默认 acceptEdits+可选 TOKEN 认证·仅回环监听）——**代码面可用，引擎凭证当前缺配**（`xiyouji-agent-web/.env` 不存在·W980 订正史；`cp .env.example .env` 配 LLM_API_BASE/LLM_API_KEY/LLM_MODEL 后重启生效·W1531 订正）；② 真实跨访客读者量待回传验证（部署生效后观察后台数据·无流量则停止内容生产）；③ P1-3 密钥吊销轮换需用户在 DeepSeek 控制台操作（机器不可代·仅告知）。当前 HEAD = W1570（T14④断言批：打包契约三环测试43绿并闭合L-32全环；详见 CHANGELOG）。
 
 **冻结适用范围（W793 立·单一权威表述）**：内容扩容维持 W626 归档裁决冻结（2026-09-30 起判归档；**2026-10-27 重判=中间态**——账号 10-01 重启、数据链恢复、30 日 UV=78，归档线已脱离但分发线 200 未达·W793 二选一维持；详见《读者数据复盘》（W1542 瘦身移出·git 历史 `bd574a080` 可恢复）W981 订正注）；已点名解冻项（WP-D2/E、B-5/B-6 第二步、B-7）均已全部收官，不再另议；工程/治理/门禁批不受限（W626 原文即「仅推进 P0/P1 工程批」）；新增内容扩容批须二选一：**用户点名**，或 **judge_gate 重判为「继续分发」**（**W1395 口径订正·与脚本同源**：分发 = 7 日 UV≥100 或 30 日 UV≥200；中间态 = 其余；归档 = 30 日 UV<30——原文「30 日 UV≥30」误把**脱离归档线**当成**分发线**，同一条款可推出相反结论（2026-12-02 复算实证：78 分 = 中间态，按原文却像已解冻）；数据源现状见 §零 数据链声明）。
 
 **周期运维阻塞登记（W1517→W1529 已清偿）**：PG 恢复演练于 2026-12-23 执行通过（sessions/messages/feedback/schema_migrations 四表源=恢复行数全等）——「本机无 PostgreSQL 运行时」系误记（%LOCALAPPDATA%/pg16 免安装实例一直在·真实缺口=实例未运行 + backup.sh 依赖 archive_mode 的归档 WAL 而归档 0 段，已根修 -X stream 自包含备份）；清单已回填（最近执行 W1529·下次到期 2027-01-23）；机器哨 check_periodic_ops 实跑逾期 0 项。
-## 一、当前进度（W1569 T18备份与拨测基建批落地备份镜像专用仓恢复演练与周拨测workflow；更早批次详见 CHANGELOG.md）
+## 一、当前进度（W1570 T14④Electron侧断言批落地打包契约测试并闭合L-32全环；更早批次详见 CHANGELOG.md）
 
 > **近四批已收官并推送（W1396–W1399·2026-12-03）**：W1396 Harness phase-1（doc-sync 适配器）/ W1397 pre-commit P0 根修 / W1398 Harness phase-2（a11y 单门禁）/ W1399 坑表 E-325 + Delivery Gate 近 19 批耗时实算——四批均已入 `origin/main`（区间 `553a7ad8b`..`6cb9feafd`），CI 全绿，细节见各批 CHANGELOG 段；此前「未 push / 在途」表述已由本批按 git 实况订正。
-> **当前在途 = 无**（T18 备份与拨测基建批·用户已批方案 a：① 备份链已建成并实推——专用私有备份仓 **xiyouji-backup**（原定 xiyouji-private 被其服务端 LFS 校验拒·GH008 307 unknown·仓级开关 API 不可关·报备后改专用仓）`main:public-mirror` 孤儿分支，恢复演练 commit/树哈希/可达对象数三项全等（74cdbfaca/19b9b70e/112100）；② 拨测=uptime.yml 周三 18:00 UTC 拨 W1559 九 URL 原单，失败分支演示 4×200+1×404 精确触发；当前步骤：演练完成；下一步：spec → 级联 → verify full → safe_commit（不推 origin）；L-32 ④ Electron 断言仍待 xiyouji-desktop 检出）
+> **当前在途 = 无**（T14④ Electron 侧断言·L-32④ 清偿：桌面应用实为主仓 xiyouji-desktop/（无独立仓·T14「须检出」为陈旧表述·本批订正）——新增 tests/packaged-content.test.mjs 断言打包契约三环（extraResources ../site→site 整取形态+dataset 镜像 40+件与三关键端点非空+负样本自证两例）npm test 43/43 绿；L-32 全环闭合、T14 销号；当前步骤：施工完成；下一步：spec → 级联 → verify full → safe_commit（不推 origin））
 > **更早批次（W1396–W1443）已全部收官并推送**——逐批叙事见 [CHANGELOG.md](CHANGELOG.md)（按 W 号检索），此处不再留副本（W973 契约：HANDOVER 五区只进不出 ⇒ 已完成条目清除 + 指针化）。
 
 > **待办单一入口（2026-11-27 用户令）**：未完成项、进行中项与其可复算判据集中在 [TODOS.md](TODOS.md)（只列未完成·完成即删）；本区只记已完成批次的结论。
 
+- **W1570 T14④ Electron 侧断言批**：打包契约三环断言落桌面 tests（npm test 43/43 绿）·L-32 全环闭合·T14 销号
 - **W1569 T18 备份与拨测基建批**：备份链建成实推（专用仓 xiyouji-backup·恢复演练三项全等）+ 周拨测 workflow 九 URL 原单（失败分支精确触发演示）
 - **W1568 第163期复盘批**：覆盖 W1529-W1567 四主线七 nuggets；根修复盘哨目录面双源死路径（W1542/W1544 叠加缺陷）
 - **W1567 T22 权威面死指针清理批**：多文件甄别清理+复扫终验权威面归零；L-34 缩窄至挂槽候选（第 89 槽建议·须作者批准）
 - **W1566 T21 私有仓治理可见性与对账批**：README 分工节+对账定性（719 同/251 链接差/entities +88 未升轨）；T21 仅余③升轨点名
 - **W1565 T20 桌面签名批零成本半**：notes 校验命令+SECURITY 取舍条目+desktop README 校验节；证书采购挂 U4 用户拍板
-- **W1564 T19 钉扎与 CI 一致性小批**：钉扎文件+node 双带统一至 22+cache/sarif 版面对齐+workflow-lint 错峰；存量体积清理建议挂 T23 待批
-> 历史概要（W1564 及更早）的详细记录见 [CHANGELOG.md](CHANGELOG.md)（按 W 号检索；滚动淘汰履历见对应批次 CHANGELOG 段——本行只做指针，不记履历）
+> 历史概要（W1565 及更早）的详细记录见 [CHANGELOG.md](CHANGELOG.md)（按 W 号检索；滚动淘汰履历见对应批次 CHANGELOG 段——本行只做指针，不记履历）
 
 > 更早批次条目已清（W973 契约：只进不出复发 ⇒ 逐批叙事见 CHANGELOG.md 按 W 号检索）。
 

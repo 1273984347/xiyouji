@@ -1,3 +1,10 @@
+### W1570（2026-12-29）：T14④ Electron 侧断言批
+
+> **来源**：用户令「T14」——按 TODOS T14 余项④（L-32④ 清偿）开工
+> - **T1**：桌面应用归属核实=主仓 xiyouji-desktop/（gh 证实无独立仓·T14/L-32「仓不在本地·检出后补」为陈旧表述·本批订正）；新增 xiyouji-desktop/tests/packaged-content.test.mjs 打包契约断言三环——① extraResources ../site→site 整取形态锁 ② site/content/dataset 镜像实存（40+ 件·chapters-metadata/emotional-heatmap/character-relationship-3d 三端点非空）③ 负样本自证两例（映射被改/目录为空皆红）——npm test 43/43 绿；遗留总账 L-32 翻 ✅ 已闭合（①②③④ 全环）+ 头部计数 2 至 1；TODOS T14 销号
+> - **验证（全绿）**：preflight PASS + check-spec 四检过 + cascade dry-run 全过 + verify_delivery 全量绿 + desktop npm test 43/43
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：xiyouji-desktop/tests/packaged-content.test.mjs、docs/00-导读/遗留总账.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md
 ### W1569（2026-12-29）：T18 备份与拨测基建批
 
 > **来源**：用户批准 T18（备份与拨测基建批·盲点 A3+A5 清偿）并选定备份方案 a（私有 GitHub 作备份远端）
@@ -963,7 +970,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1569），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1570），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
