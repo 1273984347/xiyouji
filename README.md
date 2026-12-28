@@ -263,6 +263,7 @@ python detect_unwrapped_tables.py   # 静态表格扫描（双轨之二）
 - **桌面端更新**：electron-updater 走 GitHub Releases；安装包未做代码签名，完整性以 Releases 的 `latest*.yml` sha512 为准。
 - **PWA 口径（W1563 裁决）**：Service Worker 由首页注册（W563 应用壳·预缓存外壳+导航离线回退，装机后服务全站导航）；未首访首页的用户无 SW。安装/离线的**正式交付形态 = HTTP 主路径 + EMBEDDED 离线快照 + 桌面端**，不以 PWA 为承诺面。
 - **私有同步仓分工（W1566·口径经用户亲述确认）**：`1273984347/xiyouji-private`（私有）＝用户在 Muse 云电脑上所做任务文件与成果的**跨机器传输通道**兼工作区快照；本公开仓＝发布层。judge 校准、事件层、导读判定修复、证据包修复等**明文不进公开仓**；其 normalized/ 内容包由本仓 docs/dataset/source 生成（main→private 方向，**勿反向整仓合并**）。普查与对账详见 [W1560 盲点审计方案 §10](docs/11-方案报告/审查与评审/W1560-全项目盲点审计与处置方案.md)。
+- **备份与拨测（W1569·用户批准）**：仓库备份＝每次推送后 `python scripts/push_mirror_backup.py` 把 main 推到专用私有备份仓 **xiyouji-backup** 的 **public-mirror 孤儿分支**（指针形态·不含 LFS 二进制，防账号共享配额挤占；每克隆一次性 `git remote add backup https://github.com/1273984347/xiyouji-backup.git`）；线上可用性＝`Uptime Probe` workflow 周三 18:00 UTC 拨测 9 个<!--doc-sync:exempt-->关键 URL（复用 W1559 原单），异常自动开 issue。
 
 </details>
 

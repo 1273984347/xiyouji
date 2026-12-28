@@ -1,13 +1,13 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 261,
+ "total_scripts": 262,
  "by_category": {
   "gate": 79,
   "ci": 27,
   "hook": 2,
   "make": 11,
   "script": 63,
-  "test": 48,
+  "test": 49,
   "doc": 5,
   "none": 26
  },
@@ -4247,6 +4247,23 @@
     "docs/agent/archive-criteria/pitfalls-topics/git-concurrency.md",
     "docs/superpowers/plans/2026-10-14-interference-governance-roadmap.md",
     "docs/superpowers/plans/2026-12-26-contract-layer-implementation.md"
+   ]
+  },
+  {
+   "script": "scripts/push_mirror_backup.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1569_push_mirror_backup.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "README.md",
+    "docs/10-方法论沉淀/批次交付流水线.md"
    ]
   },
   {

@@ -1,0 +1,36 @@
+# T18（W1569·用户批准）：线上可用性周拨测——盲点审计 A5 清偿件
+# 9 URL 清单 = W1559 live 抽验原单（4 样板页 + 3 数据端点 + index + tag-cloud）
+# 任一非 200 ⇒ 自动开 issue；额度克制：周频单 job（约 1 分钟/周）
+name: Uptime Probe
+on:
+  schedule:
+    - cron: '0 18 * * 3'   # 周三 18:00 UTC（与周一 cron 簇/周日依赖审计错峰）
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  issues: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe 9 URLs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE: https://1273984347.github.io/xiyouji
+        run: |
+          urls="$BASE/ $BASE/samples/spec-home.html $BASE/samples/spec-chapter-reader.html $BASE/samples/spec-workbench.html $BASE/samples/spec-character-network.html $BASE/content/dataset/chapters-metadata.json $BASE/content/dataset/emotional-heatmap.json $BASE/content/dataset/character-relationship-3d.json $BASE/data/tag-cloud.html"
+          fail=0
+          report=""
+          for u in $urls; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$u")
+            echo "$code  $u"
+            if [ "$code" != "200" ]; then
+              fail=$((fail+1))
+              report="$report - [$code] $u;"
+            fi
+          done
+          if [ "$fail" -gt 0 ]; then
+            gh issue create --title "拨测失败：$fail 个 URL 异常（周拨测）" --body "自动化拨测（uptime.yml）检出异常端点：$report 处理入口：TODOS 与 docs/00-导读/遗留总账；复跑 = gh workflow run Uptime Probe。" || true
+            exit 1
+          fi
+          echo "ALL GREEN：9/9"

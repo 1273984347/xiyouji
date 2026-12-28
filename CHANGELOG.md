@@ -1,3 +1,10 @@
+### W1569（2026-12-29）：T18 备份与拨测基建批
+
+> **来源**：用户批准 T18（备份与拨测基建批·盲点 A3+A5 清偿）并选定备份方案 a（私有 GitHub 作备份远端）
+> - **T1**：备份链=scripts/push_mirror_backup.py（推 main 至备份远端 public-mirror 孤儿分支+ls-remote 双端校验+--no-verify 跳过 origin 闸门链+WARN 非阻断）；拨测=.github/workflows/uptime.yml（周三 18:00 UTC 拨 W1559 九 URL 原单·非 200 自动开 issue·workflow_dispatch 可手动）；README 部署口径与批次交付流水线第 6 步各补口径行。**演练实录**：备份目标原定 xiyouji-private 被其服务端 LFS 校验拒（GH008 推引用 307 unknown objects；仓级 LFS 开关 DELETE/POST API 均 404 不可关）⇒ 报备后改建专用私有仓 xiyouji-backup（LFS 默认关·指针形态不含 LFS 二进制防账号共享配额挤占）实推成功（new branch public-mirror）；恢复演练=克隆备份仓比对 commit/树哈希/可达对象数三项全等（74cdbfaca / 19b9b70e / 112100=112100）；拨测失败分支演示=4 真实 URL 全 200+人造 __drill_404__ 精确 404 触发 FAIL 分支；CI 首跑在首次推送后由 Actions 实证
+> - **验证（全绿）**：preflight PASS + check-spec 四检过 + cascade dry-run 全过 + verify_delivery 全量绿 + 两项演练实录（恢复三项全等/拨测失败分支精确触发）
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：.github/workflows/uptime.yml、scripts/push_mirror_backup.py、README.md、docs/10-方法论沉淀/批次交付流水线.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md
 ### W1568（2026-12-29）：第163期复盘批
 
 > **来源**：preflight 复盘哨 W1164 硬拦（超阈 1 倍）——W1567 开工实证后按清偿纪律认领复盘批
@@ -956,7 +963,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1568），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1569），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
