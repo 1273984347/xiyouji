@@ -46,6 +46,10 @@ chmod +x xiyouji-desktop-linux-x86_64.AppImage
 
 若提示缺少 FUSE：`sudo apt install libfuse2`。也可直接双击 AppImage 运行。
 
+### 校验安装包（可选，W1565 起提供口径）
+
+安装包**未做代码签名**（Gatekeeper/SmartScreen 提示属预期）。如需核验完整性：各平台安装包的 SHA512 见 Release 附件 `latest*.yml` 的 `sha512` 字段；本地计算用 `certutil -hashfile <文件> SHA512`（Windows）或 `shasum -a 512 <文件>`（macOS/Linux），值一致即为完整。
+
 ---
 
 ## 二、自动更新

@@ -277,6 +277,9 @@ jobs:
           ### 🔐 完整性校验
 
           - 各平台安装包的 SHA512 校验值见 latest*.yml（latest.yml / latest-mac.yml / latest-linux.yml）的 sha512 字段。
+          - 手动核验（计算值须与 latest*.yml 中对应条目一致）：
+            - Windows（PowerShell）：certutil -hashfile xiyouji-desktop-win-x64.exe SHA512
+            - macOS / Linux：shasum -a 512 xiyouji-desktop-mac-universal.dmg（Linux 换对应文件名）
 
           完整内容变更见 [CHANGELOG.md](https://github.com/1273984347/xiyouji/blob/main/CHANGELOG.md)。
           EOF

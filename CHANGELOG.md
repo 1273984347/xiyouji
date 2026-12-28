@@ -1,3 +1,10 @@
+### W1565（2026-12-28）：T20 桌面签名批零成本半
+
+> **来源**：用户令「继续」——按排程 T20（盲点批 5·桌面签名批零成本半）开工
+> - **T1**：release.yml Release notes 完整性校验节补手动核验命令（certutil -hashfile SHA512 / shasum -a 512·须与 latest*.yml 条目一致）；SECURITY.md 已知设计取舍补条目（安装包未代码签名属产品决策非漏洞·Gatekeeper/SmartScreen 提示属预期·完整性以 latest*.yml sha512 为准）；xiyouji-desktop/README 新增校验安装包节（同口径面向用户）。证书采购（Apple Developer 与 Windows 证书）涉钱挂用户拍板（方案 §六 U4），不进本批
+> - **验证（全绿）**：preflight PASS + check-spec 四检过 + cascade dry-run 全过 + verify_delivery 全量绿
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：.github/workflows/release.yml、SECURITY.md、xiyouji-desktop/README.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md
 ### W1564（2026-12-28）：T19 钉扎与 CI 一致性小批
 
 > **来源**：用户令「继续」——按排程 T19（盲点批 4·钉扎与 CI 一致性小批）开工
@@ -928,7 +935,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1564），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1565），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
