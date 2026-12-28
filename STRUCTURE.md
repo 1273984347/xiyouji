@@ -92,6 +92,10 @@
 
 | `.gitignore` | Git 忽略规则 |
 
+| `.nvmrc` | Node 版本钉扎（22·与 CI 主带及 desktop/agent-web engines 对齐） |
+
+| `.python-version` | Python 版本钉扎（3.12·与 CI 一致） |
+
 
 
 ## docs/ 子板块说明

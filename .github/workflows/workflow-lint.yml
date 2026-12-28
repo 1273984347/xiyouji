@@ -37,7 +37,8 @@ on:
       - '**/*.sh'
   schedule:
     # W1067：每周一次「action ref 存在性」联网扫描（语义族：40-hex 但该仓库无此 commit）
-    - cron: '0 3 * * 1'
+    # W1564：错峰至 04:00（原与 scorecard 同槽 03:00）
+    - cron: '0 4 * * 1'
   workflow_dispatch:
 
 permissions:

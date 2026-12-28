@@ -100,7 +100,7 @@ jobs:
       - name: Set up Node.js 20
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
           cache-dependency-path: scripts/package-lock.json
 
@@ -381,7 +381,7 @@ jobs:
       - name: Set up Node.js 20
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
-          node-version: '20'
+          node-version: "22"
 
       # W757 修复：本 job 此前只装 Python + Node，从未安装 Playwright——而第 43 门禁
       # check_chart_values.js 硬依赖 require('playwright')（scripts/node_modules 被 gitignore），
@@ -426,7 +426,7 @@ jobs:
       #   `restore-keys` 前缀取**最近一份**（cache 服务按前缀取最新）⇒ 每轮都会落一份新缓存，
       #   未改动页面在下一轮命中。判据防回退见 tests/unit/test_w1409_probe_cache_key.py。
       - name: Restore SVG probe incremental cache (W1301·跨 run 增量·W1409 改增量键)
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
             scripts/output/_svg_probe_cache_graphic.json
@@ -456,7 +456,7 @@ jobs:
       - name: Restore probe report artifacts (W1286·避免 CI 自身产物触发 C4-f)
         run: git checkout -- scripts/output/svg_text_contrast_graphic_report.json scripts/output/svg_text_contrast_report.json
       - name: Save SVG probe incremental cache (W1301·W1409 增量键·本次 run 唯一)
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
             scripts/output/_svg_probe_cache_graphic.json
@@ -501,7 +501,7 @@ jobs:
       - name: Set up Node.js 20
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
           cache-dependency-path: scripts/package-lock.json
 

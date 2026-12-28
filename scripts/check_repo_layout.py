@@ -47,6 +47,8 @@ ROOT_FILES = {
     "Makefile", "pyproject.toml", "pytest.ini", "mypy.ini", "eslint.config.mjs",
     ".gitignore", ".gitattributes", ".git-blame-ignore-revs", ".pre-commit-config.yaml",
     ".env.example",
+    # 运行时钉扎（W1564·T19）：与 CI 主带 node 22 / python 3.12 对齐
+    ".nvmrc", ".python-version",
 }
 
 # 顶层目录角色（与 STRUCTURE.md「目录职责」表一一对应）

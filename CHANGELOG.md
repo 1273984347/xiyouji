@@ -1,3 +1,10 @@
+### W1564（2026-12-28）：T19 钉扎与 CI 一致性小批
+
+> **来源**：用户令「继续」——按排程 T19（盲点批 4·钉扎与 CI 一致性小批）开工
+> - **T1**：根新增 .nvmrc（22）与 .python-version（3.12）钉扎文件 + check_repo_layout ROOT_FILES 白名单声明 + STRUCTURE 顶层表两行；CI node 双带统一——ci.yml 三处 node-version 20 至 22、screenshot-review.yml 两处 20 至 22（engines 主带 desktop/agent-web 均 22+·pages-smoke/verify-delivery/截图链的 node 脚本与版本无耦合）；cache restore+save 由孤立 SHA 钉至与 actions/cache 主引用同仓 v6 提交（55cc8345·restore/action.yml 在位经 API 实证）并补注记；scorecard upload-sarif 升 v4（33d7b85d·与 security.yml codeql 同版同 SHA）；workflow-lint cron 错峰 03:00 至 04:00（原与 scorecard 同槽）；scripts/output 存量体积盘点——清理建议约 30MB（_w1076_j2 两件渲染态档案 + _w1533_dual_* 四件 Rust 双拍输出）挂 T23 待用户批准（删除类授权边界），保留面=字体源/活体数据/对账链件
+> - **验证（全绿）**：preflight PASS + check-spec 四检过 + cascade dry-run 全过 + verify_delivery 全量绿；CI 行为面（node 22 实跑）首次推送后由 workflow-lint/CI 实证
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：.nvmrc、.python-version、scripts/check_repo_layout.py、.github/workflows/ci.yml、.github/workflows/screenshot-review.yml、.github/workflows/scorecard.yml、.github/workflows/workflow-lint.yml、STRUCTURE.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md
 ### W1563（2026-12-28）：T17 隐私与统计口径批
 
 > **来源**：用户令「安排 TODOS 任务顺序准备开工」——按排程 T17（盲点批 2·隐私与统计口径批）开工
@@ -921,7 +928,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1563），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1564），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
