@@ -255,6 +255,13 @@ python detect_unwrapped_tables.py   # 静态表格扫描（双轨之二）
 - 更新项目文档前请先阅读 [文档规范](docs/00-导读/文档规范.md)（防膨胀·归档规则·Keep a Changelog/SemVer/Conventional Commits/Diátaxis）
 - 跨 session 接续流程见 [HANDOVER.md](HANDOVER.md)
 
+### 部署与发布口径（W1562 裁决·盲点审计显性化）
+
+- **部署形态**：GitHub Pages（workflow 构建）· 默认域 `1273984347.github.io/xiyouji`——**维持默认域，无自定义域/CNAME**（购域须另立项拍板）。
+- **发现性口径**：依赖 Pages 自然收录；未注册 Search Console、无收录监控（如需再议另立项）。
+- **打包发布**：`packaging/xiyouji-analysis` 与 `mcp-server`（xiyouji-mcp）为**本地工具，不发布 PyPI**（如需发布另立项）。
+- **桌面端更新**：electron-updater 走 GitHub Releases；安装包未做代码签名，完整性以 Releases 的 `latest*.yml` sha512 为准。
+
 </details>
 
 ---

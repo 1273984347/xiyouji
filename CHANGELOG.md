@@ -1,3 +1,11 @@
+### W1562（2026-12-28）：T16 治理口径小批
+
+> **来源**：用户令「安排 TODOS 任务顺序准备开工」——按排程 T16（盲点批 1·治理口径小批）开工
+> - **T1**：浏览器支持矩阵入 DESIGN §6.5（evergreen 四内核·firefox/webkit 显式豁免）/README 部署与发布口径（默认域维持·无 Search Console·packaging 与 mcp 不发布 PyPI·桌面未签名 sha512 口径）/阅读指南 EN 双轨口径（独立注解版·不强制回填）/统计口径说明（原文底本对校明文裁决=现状即终态 + 可视化一次性分析件终态定性）/遗留总账 L-34 登记（散文死路径无机检·112 目标/143 处实测）+ TODOS T16 销号 T22 登记 + scripts/rag 目录下 retrieval_cli 脚本零引用退役（git rm·全仓零命中实证）
+> - **验证（全绿）**：preflight PASS + check-spec 四检过 + batch_cascade dry-run 全过 + verify_delivery 全量绿
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：DESIGN.md、README.md、docs/00-导读/阅读指南.md、docs/00-导读/统计口径说明.md、docs/00-导读/遗留总账.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md、scripts/output/_w1562_cascade_files.txt
+
 ### W1561（2026-12-28）：盲点审计补扫与私有仓普查落盘
 
 > **来源**：用户追问「确定审查全面了吗？D:/xiyouji-private 是不是要并进主项目」——补两路取证：现役 md 死指针确定性扫描（2460 文件·精化后 112 目标/143 处·权威面真死指针待甄别）与 xiyouji-private 私有仓普查（发布层/工作区通道分工实读·normalized 884 md↔主仓 879 md·明文不进公开仓清单在案·裁决建议=不整仓合并分四档处置）
@@ -906,7 +914,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1561），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1562），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

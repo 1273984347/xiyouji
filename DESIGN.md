@@ -819,6 +819,12 @@ fetch 主导页（无 EMBEDDED 同步回退）在数据到达前于图表区显�
 - 所有表格必须包裹 `.table-wrapper`。
 - 移动端通过横向滚动查看完整表格，禁止压缩列宽导致文字换行混乱。
 
+### 6.5 浏览器支持矩阵（W1562 裁决·盲点审计 B1 显性化）
+
+- **支持目标**：近两年 evergreen 版本的 Chrome / Edge / Firefox / Safari（桌面）与 iOS Safari / Android Chromium（移动）。
+- **不支持**：IE 全版本、Legacy Edge、国产壳浏览器的历史兼容视图。
+- **自动化覆盖**：Playwright chromium 单核（E2E / 图表探针 / 截图审查）；firefox 与 webkit **未自动化（显式豁免，非支持承诺）**——CSS/JS 仅使用基线广泛可用特性，不按 UA 分叉。
+
 ---
 
 ## 7. 无障碍（a11y）
