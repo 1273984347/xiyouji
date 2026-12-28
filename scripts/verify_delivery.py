@@ -123,6 +123,8 @@ EXPECTED_SECTION_NAMES = [
     "性能影子",
     "计划方案合规",
     "契约门禁",
+    "发布镜像",
+    "快照对拍",
     "朱砂实底",
     "GSAP写法",
     "仓库布局",
@@ -1303,6 +1305,32 @@ _STRICT_GATES = [
         ok_msg="契约门禁槽通过（%s）",
         ok_line=-1,
     ),
+    # W1557：发布镜像闭合与同哈希（W1547 规格 D8·契约 JSON 构建期镜像进 Pages 发布范围）·第 87 槽
+    _StrictGate(
+        section="发布镜像",
+        script="check_content_publish.py",
+        args=("--gate",),
+        timeout=120,
+        marker="---- 第 87 门禁 发布镜像：",
+        crash_msg="发布镜像槽执行异常（第 87 槽·crash 即拦）: %s",
+        fail_msg="发布镜像不达标（覆盖/同哈希/零多杂任一红·跑 build_pages 重建镜像）",
+        marker_msg="发布镜像槽输出缺汇总行（疑似未真正执行·防静默跳过）：%r",
+        ok_msg="发布镜像门禁通过（%s）",
+        ok_line=-1,
+    ),
+    # W1557：离线快照 == HTTP 主路径数据对拍（W1547 规格 §3.3·防双份漂移）·第 88 槽
+    _StrictGate(
+        section="快照对拍",
+        script="check_snapshot_parity.py",
+        args=("--gate",),
+        timeout=120,
+        marker="---- 第 88 门禁 快照对拍：",
+        crash_msg="快照对拍槽执行异常（第 88 槽·crash 即拦）: %s",
+        fail_msg="快照对拍不达标（EMBEDDED 内联数据与 HTTP 主路径不等值或端点非相对·跑 build_pages 重建）",
+        marker_msg="快照对拍槽输出缺汇总行（疑似未真正执行·防静默跳过）：%r",
+        ok_msg="快照对拍门禁通过（%s）",
+        ok_line=-1,
+    ),
     # W899：timeout 600 → 1800——CI runner 上 856 页 browser 实测慢于本地（本地约 4.5 分钟·
     # CI 慢 2~3 倍）⇒ 600s 超时即被判「crash 即拦」红（W831 语义·非判据失败）。
     # 只放宽时限，不改判据与阈值。
@@ -1860,7 +1888,8 @@ _GATE_SUMMARY_MARKERS = {g.section: g.marker for g in _STRICT_GATES if getattr(g
 
 # 仅 full 档生效的门禁段（刻意登记·不在任何 scope 子集）：仓库全域面，docs/site 变更子集
 # 不触碰其判据分母——漏登记此集合的段会在 R-1 断言红（W713 内联段盲区同族的显式化）。
-_FULL_ONLY_SECTIONS = {"脚本覆盖", "目录文档", "design 资产清单", "明暗两态截图差异", "契约门禁"}
+_FULL_ONLY_SECTIONS = {"脚本覆盖", "目录文档", "design 资产清单", "明暗两态截图差异", "契约门禁",
+                       "发布镜像", "快照对拍"}
 
 
 def _assert_registry_consistent() -> None:

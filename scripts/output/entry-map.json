@@ -1,8 +1,8 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 259,
+ "total_scripts": 261,
  "by_category": {
-  "gate": 77,
+  "gate": 79,
   "ci": 27,
   "hook": 2,
   "make": 11,
@@ -621,6 +621,7 @@
    "ci": [],
    "hook": [],
    "by_script": [
+    "check_content_publish.py",
     "check_page_spec.py"
    ],
    "make": [],
@@ -628,6 +629,7 @@
     "tests/unit/test_page_spec_t13.py"
    ],
    "weak_refs": [
+    "check_content_publish.py",
     "check_page_spec.py"
    ],
    "docs": [
@@ -1224,6 +1226,22 @@
    "weak_refs": [
     "batch_cascade.py",
     "check_script_coverage.py"
+   ],
+   "docs": []
+  },
+  {
+   "script": "scripts/check_content_publish.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1557_publish_parity.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
    ],
    "docs": []
   },
@@ -2811,6 +2829,22 @@
    "docs": [
     "docs/superpowers/plans/2026-09-21-demand-side-optimization-master-plan.md"
    ]
+  },
+  {
+   "script": "scripts/check_snapshot_parity.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1557_publish_parity.py"
+   ],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
   },
   {
    "script": "scripts/check_stat_events.py",

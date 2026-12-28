@@ -165,13 +165,13 @@
         {
           "target": "docs/agent/archive-criteria/gates.md",
           "type": "replace_text",
-          "find": "86. **契约门禁槽**",
-          "replace": "86x **契约门禁槽**"
+          "find": "88. **快照对拍槽**",
+          "replace": "88x **快照对拍槽**"
         }
       ],
       "expect": "FAIL",
       "expect_marker": "1 FAIL",
-      "note": "破坏 gates.md 顶槽编号形态（第 86 条不再被识别）⇒ 两方编号对账失配。风险：门禁清单与实现悄悄脱钩。新增槽位时须同步本目标。"
+      "note": "破坏 gates.md 顶槽编号形态（顶槽条目不再被识别）⇒ 两方编号对账失配。风险：门禁清单与实现悄悄脱钩。新增槽位时须同步本目标（L-30 根修锁 test_mut009_targets_current_gates_top_slot 兜底）。W1557：顶槽 86→88 同步。"
     },
     {
       "id": "MUT-010",

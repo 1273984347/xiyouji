@@ -1,3 +1,15 @@
+### W1557（2026-12-28）：T14 发布镜像与快照门禁（清偿 L-32 ①②）：第 87/88 槽双门禁 + gates 正本 88 槽
+
+> **来源**：TODOS T14（清偿 L-32·W1547 规格 §3.1/§3.3 已裁定未施工面）；用户 2026-12-28 指令接续队列「T14（发布镜像与快照门禁·清偿 L-32）、T15（backlog 对账）」。
+> - **取证修正认知**：镜像本体（site/content/dataset/ 43 件）与页面相对 endpoint（../content/dataset/<asset>）**W1554 已由 build_pages.py 步 [1/9] 建好且哈希全新**——L-32 真缺口是两道门禁防线，非镜像施工。
+> - **第 87 槽 发布镜像**（新增 check_content_publish.py --gate）：P1 覆盖（权威根 43 件全有镜像）/ P2 同哈希（SHA-256 逐字节一致·禁改写）/ P3 零多杂（镜像面不得有权威根之外文件·防陈旧孤儿与第二派生根回潮·规格 D3/D8）。实测 43 件对拍 OK；自证缺件/篡改/多杂三类全红。
+> - **第 88 槽 快照对拍**（新增 check_snapshot_parity.py --gate）：Q1 离线快照（assets/snapshots/*.html）与 Q2 页内回退（site/samples/*.html）内嵌 EMBEDDED_DATA 须与 HTTP 主路径（site/content/dataset/<asset>）JSON 语义等值（canonical 逐键）/ Q3 endpoint 禁根路径（Pages 子路径 /xiyouji/ 下根路径 404）。实测 4 页 OK；自证快照漂移/回退漂移/根路径端点三类全红。
+> - **挂槽与正本**：verify_delivery 增两 _StrictGate（EXPECTED_SECTION_NAMES + _FULL_ONLY_SECTIONS 同步登记·R-1 自洽锁当场抓漏两面）；gates 正本 86→88（86 槽文同步 W1556 现势：14 判据/A10 阻断 0/1156/A12/10 类注入——W1556 遗留的槽文陈旧一并订正）；stats gate_count 标记自动跟随 6 处。
+> - **③④ 残留如实登记**（TODOS T14 + 遗留总账 L-32 ⏳ 清偿中）：③ Pages live 抽验 ≥5 页零 404 须先推送；④ Electron 断言归 xiyouji-desktop/tests/（仓不在本地检出·规格 §3.3 打包脚本无需改——extraResources 整取 ../site，site/content/ 自动随包）。
+> - **验证**：两新门禁 --gate 双绿；--self-test 6 类负样本全可判红；tests/unit/test_w1557_publish_parity.py 9/9；verify_delivery --scope docs 全绿（R-1 自洽锁两处漏改当场抓出即修）；check_doc_sync --gate 0 FAIL。
+> - **状态**：已落地（认领登记 W1557·已提交·hash 待下批反填）。
+> - **文件**：scripts/check_content_publish.py、scripts/check_snapshot_parity.py、scripts/verify_delivery.py、scripts/ENTRY-MAP.md、scripts/output/entry-map.json、scripts/output/stats.json、scripts/output/stats-changelog.json、scripts/output/stats-index.md、pytest.ini、docs/agent/archive-criteria/gates.md、tests/unit/test_w1557_publish_parity.py、TODOS.md、HANDOVER.md、CHANGELOG.md、docs/00-导读/遗留总账.md、docs/00-导读/W批次编号对账表.md
+
 ### W1556（2026-12-28）：T11 契约层拓扑核定（清偿 L-31）：A10 升阻断 0/1156 + A12 登记表一致性判据
 
 > **来源**：TODOS T11（W1555 登记为 L-31 清偿入口）；用户 2026-12-28 对拓扑核定方案 v1 拍板「按照你推荐走，开工」——四项裁定：① 5 份 sankey 裁可视化级转 auxiliary；② narratology-13d deprecated 拓扑照修不豁免；③ 验收分母以重生成后实测为准；④ 零悬挂为常设纪律（新增含网络数据集须先登记拓扑）。
@@ -855,7 +867,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1556），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1557），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
