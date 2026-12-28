@@ -1,7 +1,7 @@
 {
   "meta": {
     "generator": "modernization/tools/contract.py",
-    "generated_at": "2026-12-26T15:54:16+00:00",
+    "generated_at": "2026-12-28T00:46:45+00:00",
     "source_sha": "2c1098954d0d58d5f570382a4175224a330eb4228d2feb8291296c7218a86d2a",
     "contract_type": "relation",
     "weight_scale": null,
@@ -9,7 +9,7 @@
     "schema_version": "1.0.0",
     "record_counts": {
       "entity": 24,
-      "relation": 38,
+      "relation": 16,
       "event": 8,
       "metric": 0
     },
@@ -139,9 +139,126 @@
             "语言引用": 70
           }
         ]
+      },
+      {
+        "path": "intertextuality.sankey",
+        "count": 22,
+        "basis": "W1556 拓扑核定转级（登记表 contract_topology.json·用户拍板）：值流可视化行·端点为显示标签非实体关系断言·relation→auxiliary·内容原样保留受 A11② 等值保护",
+        "content": [
+          {
+            "source": "克里斯蒂娃",
+            "target": "文本间性",
+            "value": 4
+          },
+          {
+            "source": "克里斯蒂娃",
+            "target": "对话性",
+            "value": 3
+          },
+          {
+            "source": "克里斯蒂娃",
+            "target": "符号化",
+            "value": 3
+          },
+          {
+            "source": "巴特",
+            "target": "作者之死",
+            "value": 4
+          },
+          {
+            "source": "巴特",
+            "target": "文本编织",
+            "value": 4
+          },
+          {
+            "source": "巴特",
+            "target": "读者诞生",
+            "value": 3
+          },
+          {
+            "source": "热奈特",
+            "target": "引用类型",
+            "value": 3
+          },
+          {
+            "source": "热奈特",
+            "target": "改造类型",
+            "value": 4
+          },
+          {
+            "source": "热奈特",
+            "target": "翻译类型",
+            "value": 2
+          },
+          {
+            "source": "里法特尔",
+            "target": "超文本性",
+            "value": 4
+          },
+          {
+            "source": "里法特尔",
+            "target": "读者反应",
+            "value": 3
+          },
+          {
+            "source": "文本间性",
+            "target": "西游-前置文本网络",
+            "value": 3
+          },
+          {
+            "source": "对话性",
+            "target": "师徒复调对话",
+            "value": 3
+          },
+          {
+            "source": "符号化",
+            "target": "西游象征系统",
+            "value": 2
+          },
+          {
+            "source": "作者之死",
+            "target": "吴承恩作者问题",
+            "value": 3
+          },
+          {
+            "source": "文本编织",
+            "target": "西游引文网络",
+            "value": 4
+          },
+          {
+            "source": "读者诞生",
+            "target": "读者解读西游",
+            "value": 3
+          },
+          {
+            "source": "引用类型",
+            "target": "西游引用佛道经典",
+            "value": 3
+          },
+          {
+            "source": "改造类型",
+            "target": "西游改造取经诗话",
+            "value": 4
+          },
+          {
+            "source": "翻译类型",
+            "target": "西游语言转译",
+            "value": 2
+          },
+          {
+            "source": "超文本性",
+            "target": "西游作为超文本",
+            "value": 4
+          },
+          {
+            "source": "读者反应",
+            "target": "读者解码西游",
+            "value": 3
+          }
+        ]
       }
     ],
-    "auxiliary_total": 14,
+    "auxiliary_total": 36,
     "path_types": {
       "intertextuality.links": {
         "type": "relation",
@@ -150,10 +267,6 @@
       "intertextuality.nodes": {
         "type": "entity",
         "count": 12
-      },
-      "intertextuality.sankey": {
-        "type": "relation",
-        "count": 22
       },
       "intertextuality.texts": {
         "type": "entity",
@@ -181,7 +294,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -201,7 +314,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -221,7 +334,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -241,7 +354,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -261,7 +374,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -281,7 +394,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -301,7 +414,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -321,7 +434,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -339,7 +452,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -357,7 +470,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -375,7 +488,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -393,7 +506,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -415,7 +528,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -437,7 +550,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -459,7 +572,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -481,7 +594,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -503,7 +616,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -525,7 +638,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -547,7 +660,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -569,7 +682,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -592,7 +705,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -615,7 +728,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -638,7 +751,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -661,7 +774,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -681,7 +794,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -706,7 +819,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -731,7 +844,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -756,7 +869,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -781,7 +894,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -806,7 +919,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -831,7 +944,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -856,7 +969,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -881,7 +994,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -906,7 +1019,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -931,7 +1044,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -956,7 +1069,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -981,7 +1094,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1006,7 +1119,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1031,7 +1144,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1056,7 +1169,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1069,534 +1182,6 @@
       "type_freeform": true,
       "source_path": "intertextuality.links",
       "source_index": 15
-    },
-    {
-      "source": "克里斯蒂娃",
-      "target": "文本间性",
-      "value": 4,
-      "id": "克里斯蒂娃->文本间性",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 0
-    },
-    {
-      "source": "克里斯蒂娃",
-      "target": "对话性",
-      "value": 3,
-      "id": "克里斯蒂娃->对话性",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 1
-    },
-    {
-      "source": "克里斯蒂娃",
-      "target": "符号化",
-      "value": 3,
-      "id": "克里斯蒂娃->符号化",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 2
-    },
-    {
-      "source": "巴特",
-      "target": "作者之死",
-      "value": 4,
-      "id": "巴特->作者之死",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 3
-    },
-    {
-      "source": "巴特",
-      "target": "文本编织",
-      "value": 4,
-      "id": "巴特->文本编织",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 4
-    },
-    {
-      "source": "巴特",
-      "target": "读者诞生",
-      "value": 3,
-      "id": "巴特->读者诞生",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 5
-    },
-    {
-      "source": "热奈特",
-      "target": "引用类型",
-      "value": 3,
-      "id": "热奈特->引用类型",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 6
-    },
-    {
-      "source": "热奈特",
-      "target": "改造类型",
-      "value": 4,
-      "id": "热奈特->改造类型",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 7
-    },
-    {
-      "source": "热奈特",
-      "target": "翻译类型",
-      "value": 2,
-      "id": "热奈特->翻译类型",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 8
-    },
-    {
-      "source": "里法特尔",
-      "target": "超文本性",
-      "value": 4,
-      "id": "里法特尔->超文本性",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 9
-    },
-    {
-      "source": "里法特尔",
-      "target": "读者反应",
-      "value": 3,
-      "id": "里法特尔->读者反应",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 10
-    },
-    {
-      "source": "文本间性",
-      "target": "西游-前置文本网络",
-      "value": 3,
-      "id": "文本间性->西游-前置文本网络",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 11
-    },
-    {
-      "source": "对话性",
-      "target": "师徒复调对话",
-      "value": 3,
-      "id": "对话性->师徒复调对话",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 12
-    },
-    {
-      "source": "符号化",
-      "target": "西游象征系统",
-      "value": 2,
-      "id": "符号化->西游象征系统",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 13
-    },
-    {
-      "source": "作者之死",
-      "target": "吴承恩作者问题",
-      "value": 3,
-      "id": "作者之死->吴承恩作者问题",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 14
-    },
-    {
-      "source": "文本编织",
-      "target": "西游引文网络",
-      "value": 4,
-      "id": "文本编织->西游引文网络",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 15
-    },
-    {
-      "source": "读者诞生",
-      "target": "读者解读西游",
-      "value": 3,
-      "id": "读者诞生->读者解读西游",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 16
-    },
-    {
-      "source": "引用类型",
-      "target": "西游引用佛道经典",
-      "value": 3,
-      "id": "引用类型->西游引用佛道经典",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 17
-    },
-    {
-      "source": "改造类型",
-      "target": "西游改造取经诗话",
-      "value": 4,
-      "id": "改造类型->西游改造取经诗话",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 18
-    },
-    {
-      "source": "翻译类型",
-      "target": "西游语言转译",
-      "value": 2,
-      "id": "翻译类型->西游语言转译",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 19
-    },
-    {
-      "source": "超文本性",
-      "target": "西游作为超文本",
-      "value": 4,
-      "id": "超文本性->西游作为超文本",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 20
-    },
-    {
-      "source": "读者反应",
-      "target": "读者解码西游",
-      "value": 3,
-      "id": "读者反应->读者解码西游",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "intertextuality.sankey",
-      "source_index": 21
     }
   ],
   "event": [
@@ -1614,7 +1199,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1637,7 +1222,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1660,7 +1245,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1683,7 +1268,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1706,7 +1291,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1729,7 +1314,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1752,7 +1337,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1775,7 +1360,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/intertextuality-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },

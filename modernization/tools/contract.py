@@ -42,6 +42,8 @@ DATASET_DIR = REPO / "dataset"
 CONTRACT_DIR = MOD / "content" / "contract"
 MAP_PATH = HERE / "contract_map.json"
 EXPECT_PATH = HERE / "contract_expectations.json"
+#: 拓扑核定登记表（W1556·T11）：关系端点节点池/序号基准/跨文件引用/转级裁定的裁定正本
+TOPOLOGY_PATH = HERE / "contract_topology.json"
 
 #: 判定时跳过的元信息键（非记录数组）
 META_KEYS = ("meta", "_schema", "deprecated", "deprecation_note", "replacement_page")
@@ -60,6 +62,15 @@ def source_content_sha256(raw: bytes) -> str:
 
 def _load_json(path: pathlib.Path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _load_topology():
+    """拓扑核定登记表（W1556·T11）：缺失视为空表——未登记数据集走通用解析
+    （entity 桶 + 数组序号表），已登记数据集按裁定执行；判据面一致性由
+    check_contract.py A12 机械化。"""
+    if not TOPOLOGY_PATH.exists():
+        return {}
+    return _load_json(TOPOLOGY_PATH)
 
 
 def source_datasets():
@@ -456,25 +467,137 @@ def _apply_relation_type(rec, out):
         out["type_missing"] = True
 
 
+def _build_endpoint_id_index(obj):
+    """建「父路径 → {节点声明 id 值: 节点名}」映射（登记表 index_basis="id" 用）。
+
+    W1556 根修（R-C 序号基准错位）：character-relationship-3d 节点 id 为 1 基整数
+    （1..22），边端点引用**声明 id**而非数组序号——position 表（0..21）查不到
+    id=22 ⇒ 2 端点悬挂。本表按节点声明的 id 值建键，与 position 表并存；
+    仅登记表声明 index_basis="id" 的关系数组消费它（与 position 表同一 walk 口径：
+    只收 nodes/entities 数组）。
+    """
+    index = {}
+
+    def add(parent, nodes):
+        if not isinstance(nodes, list):
+            return
+        m = {}
+        for nd in nodes:
+            if isinstance(nd, dict):
+                nid = nd.get("id")
+                if nid is None or isinstance(nid, (list, dict, bool)):
+                    continue
+                name = nd.get("name") or nd.get("label")
+                m[nid] = name if name is not None else str(nid)
+        if m:
+            index.setdefault(parent, {}).update(m)
+
+    def walk(o, prefix):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k in META_KEYS:
+                    continue
+                p = (prefix + "." + k).lstrip(".")
+                if k in ("nodes", "entities") and isinstance(v, list):
+                    parent = p.rsplit(".", 1)[0] if "." in p else ""
+                    add(parent, v)
+                walk(v, p)
+        elif isinstance(o, list):
+            for it in o:
+                if isinstance(it, dict):
+                    walk(it, prefix)
+
+    walk(obj, "")
+    return index
+
+
+def _build_topo_pool(obj, arr_cfg):
+    """登记表 node_pool → 端点值集合（字符串端点本地二级解析用·W1556 R-A）。
+
+    池值来自**登记表声明的节点数组与字段**（不整表扫全源）：字符串端点先对
+    entity 桶（全局语义不变），未中再对本地池，仍未中才标悬挂（A10 阻断）。
+    """
+    vals = set()
+    for pool in arr_cfg.get("node_pool") or []:
+        arr = _resolve_path(obj, pool.get("pool_path") or "")
+        if not isinstance(arr, list):
+            continue
+        fields = pool.get("fields") or ("id", "name")
+        for nd in arr:
+            if not isinstance(nd, dict):
+                continue
+            for f in fields:
+                v = nd.get(f)
+                if v is None or isinstance(v, (list, dict, bool)):
+                    continue
+                vals.add(v if isinstance(v, (int, float, str)) else str(v))
+    return vals
+
+
+def _build_cross_file_pool(ref):
+    """跨文件节点池：{声明键值: 节点名}（W1556 R-D·edge-wukong-tangseng）。
+
+    本档案无节点数组、端点为另一数据集节点表声明 id 的引用；池键 = 目标数组
+    节点的 key 字段值，池值 = 目标节点名（端点解析出可读 id）。
+    """
+    path = REPO / (ref.get("dataset") or "")
+    if not path.exists():
+        return {}
+    arr = _resolve_path(_load_json(path), ref.get("array") or "")
+    if not isinstance(arr, list):
+        return {}
+    key = ref.get("key") or "id"
+    pool = {}
+    for nd in arr:
+        if not isinstance(nd, dict):
+            continue
+        kv = nd.get(key)
+        if kv is None or isinstance(kv, (list, dict, bool)):
+            continue
+        name = nd.get("name") or nd.get("label")
+        pool[kv] = name if name is not None else str(kv)
+    return pool
+
+
 def _apply_endpoints(rec, out, ctx):
-    """关系端点引用完整性：序号 → 节点表解析；字符串 → entity id 集合；否则标未解析。"""
+    """关系端点引用完整性（W1556 T11 重构·解析序逐级兜底·全部机器可复算）：
+
+    1. 整数端点：登记表 index_basis 裁定用 position 表（数组序号·默认）或
+       id 表（节点声明 id 值）；未中再对跨文件池（cross_file 声明）。
+    2. 字符串端点：entity 桶 id（全局语义·不变）→ 登记表 node_pool 本地池
+       → 否则标未解析（A10 升阻断后即判红）。
+    """
+    arr_path = ctx.get("record_path") or ""
     parent = ctx.get("record_parent") or ""
-    idx_map = (ctx.get("endpoint_index") or {}).get(parent) or {}
+    topo_arr = ((ctx.get("topology") or {}).get("arrays") or {}).get(arr_path) or {}
+    basis = topo_arr.get("index_basis") or "position"
+    pos_maps = ctx.get("endpoint_index") or {}
+    id_maps = ctx.get("endpoint_id_index") or {}
     ent_ids = ctx.get("entity_ids") or set()
+    pool = (ctx.get("topo_pools") or {}).get(arr_path) or set()
+    xpool = (ctx.get("cross_file_pools") or {}).get(arr_path) or {}
     for side in ("source", "target"):
         raw = rec.get(side)
         if raw is None or isinstance(raw, bool):
             continue
         if isinstance(raw, int):
-            if raw in idx_map:
-                out[side + "_id"] = idx_map[raw]
-                out[side + "_resolved_by"] = "index"
-            else:
-                out[side + "_unresolved"] = True
+            m = (id_maps if basis == "id" else pos_maps).get(parent) or {}
+            if raw in m:
+                out[side + "_id"] = m[raw]
+                out[side + "_resolved_by"] = "index" if basis != "id" else "index_id"
+                continue
+            if raw in xpool:
+                out[side + "_id"] = xpool[raw]
+                out[side + "_resolved_by"] = "cross_file"
+                continue
+            out[side + "_unresolved"] = True
         elif isinstance(raw, str):
             if raw in ent_ids:
                 out[side + "_id"] = raw
                 out[side + "_resolved_by"] = "entity"
+            elif raw in pool:
+                out[side + "_id"] = raw
+                out[side + "_resolved_by"] = "pool"
             else:
                 out[side + "_unresolved"] = True
         else:
@@ -579,6 +702,7 @@ def _normalize_block(buckets, seen_ids, ctype, arr, path, ctx):
         if not isinstance(rec, dict):
             continue
         ctx["record_parent"] = path.rsplit(".", 1)[0] if "." in path else ""
+        ctx["record_path"] = path
         norm = _normalize_record(ctype, rec, ctx)
         norm["source_path"] = path
         norm["source_index"] = idx
@@ -596,6 +720,8 @@ def build_contract(src_path: pathlib.Path, entry, batch):
     """源数据集 → 契约产物对象。"""
     raw_bytes = src_path.read_bytes()
     obj = _load_json(src_path)
+    topo = (_load_topology().get("datasets") or {}).get(
+        entry.get("file", src_path.relative_to(REPO).as_posix())) or {}
     ctx = {
         "source": entry.get("file", src_path.relative_to(REPO).as_posix()),
         "batch": batch,
@@ -604,10 +730,19 @@ def build_contract(src_path: pathlib.Path, entry, batch):
         "weight_scale": entry.get("weight_scale"),
         "chapter_scope": entry.get("chapter_scope", "non_chapter_timeline"),
         "endpoint_index": _build_endpoint_index(obj),
+        "endpoint_id_index": _build_endpoint_id_index(obj),
         "record_parent": "",
+        "record_path": "",
         "entity_ids": set(),
+        "topology": topo,
+        "topo_pools": {},
+        "cross_file_pools": {},
     }
     ctx["entity_ids"] = _collect_entity_ids(obj, entry)
+    for arr_path, arr_cfg in (topo.get("arrays") or {}).items():
+        ctx["topo_pools"][arr_path] = _build_topo_pool(obj, arr_cfg)
+        if arr_cfg.get("cross_file"):
+            ctx["cross_file_pools"][arr_path] = _build_cross_file_pool(arr_cfg["cross_file"])
     buckets = {"entity": [], "relation": [], "event": [], "metric": []}
     aux = []
     seen_ids = set()

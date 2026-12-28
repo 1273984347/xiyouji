@@ -1,7 +1,7 @@
 {
   "meta": {
     "generator": "modernization/tools/contract.py",
-    "generated_at": "2026-12-27T16:13:02+00:00",
+    "generated_at": "2026-12-28T00:46:45+00:00",
     "source_sha": "fc01f3afd271194197521bd9ecbf1ddc4b31af514d30ec39478e474408f99932",
     "contract_type": "relation",
     "weight_scale": "0-10",
@@ -92,7 +92,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -116,7 +116,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -140,7 +140,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -164,7 +164,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -184,7 +184,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -212,7 +212,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -240,7 +240,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -268,7 +268,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -296,7 +296,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -324,7 +324,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -352,7 +352,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -380,7 +380,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -408,7 +408,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -436,7 +436,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -468,7 +468,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -490,7 +490,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -512,7 +512,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -534,7 +534,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -556,7 +556,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -578,7 +578,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -600,7 +600,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -622,7 +622,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/four-heavenly-kings-artifacts.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },

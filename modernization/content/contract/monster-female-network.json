@@ -1,7 +1,7 @@
 {
   "meta": {
     "generator": "modernization/tools/contract.py",
-    "generated_at": "2026-12-26T15:54:16+00:00",
+    "generated_at": "2026-12-28T00:46:45+00:00",
     "source_sha": "36b394b859394b216dd16d99762d79ec6e49c4a39026561b1536e67d3e655401",
     "contract_type": "relation",
     "weight_scale": null,
@@ -9,7 +9,7 @@
     "schema_version": "1.0.0",
     "record_counts": {
       "entity": 17,
-      "relation": 52,
+      "relation": 32,
       "event": 14,
       "metric": 0
     },
@@ -139,9 +139,116 @@
             "悲剧性": 25
           }
         ]
+      },
+      {
+        "path": "monsterFemale.sankey",
+        "count": 20,
+        "basis": "W1556 拓扑核定转级（登记表 contract_topology.json·用户拍板）：值流可视化行·端点为显示标签非实体关系断言·relation→auxiliary·内容原样保留受 A11② 等值保护",
+        "content": [
+          {
+            "source": "蜘蛛精大姐",
+            "target": "孙悟空",
+            "value": 1
+          },
+          {
+            "source": "蜘蛛精二姐",
+            "target": "孙悟空",
+            "value": 1
+          },
+          {
+            "source": "蜘蛛精三姐",
+            "target": "孙悟空",
+            "value": 1
+          },
+          {
+            "source": "蜘蛛精四姐",
+            "target": "孙悟空",
+            "value": 1
+          },
+          {
+            "source": "蜘蛛精五姐",
+            "target": "孙悟空",
+            "value": 1
+          },
+          {
+            "source": "蜘蛛精六姐",
+            "target": "孙悟空",
+            "value": 1
+          },
+          {
+            "source": "蜘蛛精七妹",
+            "target": "孙悟空",
+            "value": 1
+          },
+          {
+            "source": "白骨精",
+            "target": "孙悟空",
+            "value": 1
+          },
+          {
+            "source": "蝎子精",
+            "target": "昴日星官",
+            "value": 1
+          },
+          {
+            "source": "杏仙",
+            "target": "猪八戒",
+            "value": 1
+          },
+          {
+            "source": "玉面狐狸",
+            "target": "猪八戒",
+            "value": 1
+          },
+          {
+            "source": "玉兔精",
+            "target": "太阴星君",
+            "value": 1
+          },
+          {
+            "source": "老鼠精",
+            "target": "托塔李天王",
+            "value": 1
+          },
+          {
+            "source": "铁扇公主",
+            "target": "自修",
+            "value": 1
+          },
+          {
+            "source": "孙悟空",
+            "target": "消灭",
+            "value": 8
+          },
+          {
+            "source": "猪八戒",
+            "target": "消灭",
+            "value": 2
+          },
+          {
+            "source": "昴日星官",
+            "target": "消灭",
+            "value": 1
+          },
+          {
+            "source": "太阴星君",
+            "target": "归位",
+            "value": 1
+          },
+          {
+            "source": "托塔李天王",
+            "target": "收编",
+            "value": 1
+          },
+          {
+            "source": "自修",
+            "target": "修行",
+            "value": 1
+          }
+        ]
       }
     ],
-    "auxiliary_total": 17,
+    "auxiliary_total": 37,
     "path_types": {
       "monsterFemale.links": {
         "type": "relation",
@@ -150,10 +257,6 @@
       "monsterFemale.nodes": {
         "type": "entity",
         "count": 17
-      },
-      "monsterFemale.sankey": {
-        "type": "relation",
-        "count": 20
       },
       "monsterFemale.timeline": {
         "type": "event",
@@ -181,7 +284,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -208,7 +311,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -235,7 +338,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -262,7 +365,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -289,7 +392,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -316,7 +419,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -343,7 +446,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -370,7 +473,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -397,7 +500,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -424,7 +527,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -451,7 +554,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -478,7 +581,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -505,7 +608,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -532,7 +635,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -559,7 +662,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -587,7 +690,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -614,7 +717,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -635,7 +738,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -660,7 +763,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -685,7 +788,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -710,7 +813,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -735,7 +838,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -760,7 +863,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -785,7 +888,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -810,7 +913,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -835,7 +938,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -860,7 +963,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -885,7 +988,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -910,7 +1013,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -935,7 +1038,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -960,7 +1063,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -985,7 +1088,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1010,7 +1113,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1035,7 +1138,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1060,7 +1163,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1085,7 +1188,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1110,7 +1213,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1135,7 +1238,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1160,7 +1263,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1185,7 +1288,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1210,7 +1313,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1235,7 +1338,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1260,7 +1363,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1285,7 +1388,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1310,7 +1413,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1335,7 +1438,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1360,7 +1463,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1385,7 +1488,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1410,7 +1513,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1423,486 +1526,6 @@
       "type_freeform": true,
       "source_path": "monsterFemale.links",
       "source_index": 31
-    },
-    {
-      "source": "蜘蛛精大姐",
-      "target": "孙悟空",
-      "value": 1,
-      "id": "蜘蛛精大姐->孙悟空",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 0
-    },
-    {
-      "source": "蜘蛛精二姐",
-      "target": "孙悟空",
-      "value": 1,
-      "id": "蜘蛛精二姐->孙悟空",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 1
-    },
-    {
-      "source": "蜘蛛精三姐",
-      "target": "孙悟空",
-      "value": 1,
-      "id": "蜘蛛精三姐->孙悟空",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 2
-    },
-    {
-      "source": "蜘蛛精四姐",
-      "target": "孙悟空",
-      "value": 1,
-      "id": "蜘蛛精四姐->孙悟空",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 3
-    },
-    {
-      "source": "蜘蛛精五姐",
-      "target": "孙悟空",
-      "value": 1,
-      "id": "蜘蛛精五姐->孙悟空",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 4
-    },
-    {
-      "source": "蜘蛛精六姐",
-      "target": "孙悟空",
-      "value": 1,
-      "id": "蜘蛛精六姐->孙悟空",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 5
-    },
-    {
-      "source": "蜘蛛精七妹",
-      "target": "孙悟空",
-      "value": 1,
-      "id": "蜘蛛精七妹->孙悟空",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 6
-    },
-    {
-      "source": "白骨精",
-      "target": "孙悟空",
-      "value": 1,
-      "id": "白骨精->孙悟空",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 7
-    },
-    {
-      "source": "蝎子精",
-      "target": "昴日星官",
-      "value": 1,
-      "id": "蝎子精->昴日星官",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 8
-    },
-    {
-      "source": "杏仙",
-      "target": "猪八戒",
-      "value": 1,
-      "id": "杏仙->猪八戒",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 9
-    },
-    {
-      "source": "玉面狐狸",
-      "target": "猪八戒",
-      "value": 1,
-      "id": "玉面狐狸->猪八戒",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 10
-    },
-    {
-      "source": "玉兔精",
-      "target": "太阴星君",
-      "value": 1,
-      "id": "玉兔精->太阴星君",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 11
-    },
-    {
-      "source": "老鼠精",
-      "target": "托塔李天王",
-      "value": 1,
-      "id": "老鼠精->托塔李天王",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 12
-    },
-    {
-      "source": "铁扇公主",
-      "target": "自修",
-      "value": 1,
-      "id": "铁扇公主->自修",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 13
-    },
-    {
-      "source": "孙悟空",
-      "target": "消灭",
-      "value": 8,
-      "id": "孙悟空->消灭",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 14
-    },
-    {
-      "source": "猪八戒",
-      "target": "消灭",
-      "value": 2,
-      "id": "猪八戒->消灭",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 15
-    },
-    {
-      "source": "昴日星官",
-      "target": "消灭",
-      "value": 1,
-      "id": "昴日星官->消灭",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 16
-    },
-    {
-      "source": "太阴星君",
-      "target": "归位",
-      "value": 1,
-      "id": "太阴星君->归位",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 17
-    },
-    {
-      "source": "托塔李天王",
-      "target": "收编",
-      "value": 1,
-      "id": "托塔李天王->收编",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 18
-    },
-    {
-      "source": "自修",
-      "target": "修行",
-      "value": 1,
-      "id": "自修->修行",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "monsterFemale.sankey",
-      "source_index": 19
     }
   ],
   "event": [
@@ -1920,7 +1543,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1942,7 +1565,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1964,7 +1587,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1986,7 +1609,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2008,7 +1631,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2030,7 +1653,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2052,7 +1675,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2075,7 +1698,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2098,7 +1721,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2121,7 +1744,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2144,7 +1767,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2167,7 +1790,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2190,7 +1813,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2212,7 +1835,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/monster-female-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },

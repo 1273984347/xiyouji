@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "note": "人工审核冻结的期望集：文件/记录路径 → 契约型 + 条数。**形成方式（如实记录）**：以探测器（contract.py --detect·字段形状判定）产出初稿，再逐条人工审核修订（复合型数据集改记录级定型、补录单对象记录等）；**F2 修复后探测器已可复现本冻结集·当前 detect 与冻结集零差异**。本文件作为契约门禁 A6 的对拍基准·**不由 detect 运行时判定**——与映射表（contract_map.json·由 gen_contract_map.py 仅从本文件派生）构成「静态裁定 vs 运行时产物」的对拍关系。逐条修订的可复算性由 A9（源记录块覆盖）+ A11（内容与源等值）机械兜底。auxiliary = 非契约四型记录块（内容**真实保留**在产物 meta.auxiliary[].content·不只留计数）。",
+  "note": "人工审核冻结的期望集：文件/记录路径 → 契约型 + 条数。**形成方式（如实记录）**：以探测器（contract.py --detect·字段形状判定）产出初稿，再逐条人工审核修订（复合型数据集改记录级定型、补录单对象记录等）；**F2 修复后探测器已可复现本冻结集**（W1548 时点 detect 与冻结集零差异）；**W1556 起存在 5 处裁定性偏离**：五份数据集的 sankey 路径经拓扑核定由 detect 形态（relation）裁为 auxiliary（登记表 contract_topology.json 留证·A12 T4 机器对拍）——这是人工裁定对探测器形状判定的有意覆盖，非漂移。本文件作为契约门禁 A6 的对拍基准·**不由 detect 运行时判定**——与映射表（contract_map.json·由 gen_contract_map.py 仅从本文件派生）构成「静态裁定 vs 运行时产物」的对拍关系。逐条修订的可复算性由 A9（源记录块覆盖）+ A11（内容与源等值）机械兜底。auxiliary = 非契约四型记录块（内容**真实保留**在产物 meta.auxiliary[].content·不只留计数）。",
   "datasets": {
     "dataset/81-hardships.json": {
       "contract_type": "event",
@@ -598,8 +598,9 @@
         },
         {
           "path": "intertextuality.sankey",
-          "type": "relation",
-          "count": 22
+          "type": "auxiliary",
+          "count": 22,
+          "basis": "W1556 拓扑核定转级（登记表 contract_topology.json·用户拍板）：值流可视化行·端点为显示标签非实体关系断言·relation→auxiliary·内容原样保留受 A11② 等值保护"
         },
         {
           "path": "intertextuality.texts",
@@ -929,8 +930,9 @@
         },
         {
           "path": "monsterFemale.sankey",
-          "type": "relation",
-          "count": 20
+          "type": "auxiliary",
+          "count": 20,
+          "basis": "W1556 拓扑核定转级（登记表 contract_topology.json·用户拍板）：值流可视化行·端点为显示标签非实体关系断言·relation→auxiliary·内容原样保留受 A11② 等值保护"
         },
         {
           "path": "monsterFemale.timeline",
@@ -1098,8 +1100,9 @@
         },
         {
           "path": "narratology.sankey",
-          "type": "relation",
-          "count": 30
+          "type": "auxiliary",
+          "count": 30,
+          "basis": "W1556 拓扑核定转级（登记表 contract_topology.json·用户拍板）：值流可视化行·端点为显示标签非实体关系断言·relation→auxiliary·内容原样保留受 A11② 等值保护"
         },
         {
           "path": "narratology.sankeyTheoristColors",
@@ -1139,8 +1142,9 @@
         },
         {
           "path": "narratology.sankey",
-          "type": "relation",
-          "count": 32
+          "type": "auxiliary",
+          "count": 32,
+          "basis": "W1556 拓扑核定转级（登记表 contract_topology.json·用户拍板）：值流可视化行·端点为显示标签非实体关系断言·relation→auxiliary·内容原样保留受 A11② 等值保护"
         },
         {
           "path": "narratology.sankeyTheoristColors",
@@ -1306,8 +1310,9 @@
         },
         {
           "path": "sixSenses.sankey",
-          "type": "relation",
-          "count": 56
+          "type": "auxiliary",
+          "count": 56,
+          "basis": "W1556 拓扑核定转级（登记表 contract_topology.json·用户拍板）：值流可视化行·端点为显示标签非实体关系断言·relation→auxiliary·内容原样保留受 A11② 等值保护"
         },
         {
           "path": "sixSenses.senses",

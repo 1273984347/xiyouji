@@ -1,0 +1,125 @@
+{
+  "version": "1.0.0",
+  "note": "拓扑核定登记表（W1556·T11/L-31 清偿·用户 2026-12-28 拍板四项裁定：① sankey 裁可视化级转 auxiliary；② narratology-13d deprecated 拓扑照修不豁免；③ 验收分母以重生成后实测为准；④ 新增含网络数据集零悬挂常设纪律）。逐数据集核定关系端点引用的节点池/序号基准/跨文件引用；转级裁定与冻结期望集 contract_expectations.json 机器对拍（check_contract.py A12·T1-T6）。本表是裁定正本：contract.py 依此做端点二级解析，A10 按此阻断零悬挂。",
+  "datasets": {
+    "dataset/six-senses-narratology-network.json": {
+      "arrays": {
+        "sixSenses.links": {
+          "node_pool": [
+            { "pool_path": "sixSenses.nodes", "fields": ["id", "name"] }
+          ],
+          "evidence": "实测 links 68/68 端点可由本地节点池解析（id/name 精确等值）·2026-12-28 取证"
+        }
+      },
+      "viz_rulings": [
+        {
+          "path": "sixSenses.sankey",
+          "ruling": "auxiliary",
+          "rationale": "值流可视化行（56 行·{source,target,value}）：端点为显示标签——sense 短名（「时间」）+ 底本无对应数组的隐式术语标签（「循环结构」「九齿钉钯」等·源只记「术语数 28」无术语清单）·非实体关系断言；W1548 实测 112/1476 端点悬挂全源于此，硬解须臆造节点表·故裁转 auxiliary（内容原样保留·受 A11② 等值校验保护）"
+        }
+      ]
+    },
+    "dataset/narratology-12d-network.json": {
+      "arrays": {
+        "narratology.links": {
+          "node_pool": [
+            { "pool_path": "narratology.dimensions", "fields": ["id"] },
+            { "pool_path": "narratology.theorists", "fields": ["id", "name"] }
+          ],
+          "evidence": "端点为维度 id（shi/kong）与理论家 id·dimensions 定型 metric 桶不进 entity 集合⇒须登记本地池解析；实测 44/44 端点可解"
+        }
+      },
+      "viz_rulings": [
+        {
+          "path": "narratology.sankey",
+          "ruling": "auxiliary",
+          "rationale": "值流可视化行（30 行）：端点为显示标签——维度短名（「时」vs id「shi」）+ 理论家显示名与缩写（「热奈特」「佐伦」vs id「genette」「zoran」）+ 隐式术语标签（「三界时空体」「互文网络建构」底本无数组）·非实体关系断言·裁转 auxiliary"
+        }
+      ]
+    },
+    "dataset/narratology-13d-network.json": {
+      "deprecation": {
+        "note": "源内 deprecated=true·页面已升级为 narratology-12d（replacement_page 见源）；拓扑照修不因废弃豁免（用户裁定②）",
+        "replacement_page": "site/data/narratology-12d-network"
+      },
+      "arrays": {
+        "narratology.links": {
+          "node_pool": [
+            { "pool_path": "narratology.dimensions", "fields": ["id", "name"] },
+            { "pool_path": "narratology.externalNodes", "fields": ["id", "name"] },
+            { "pool_path": "narratology.theorists", "fields": ["id", "name"] }
+          ],
+          "evidence": "端点为维度标识（W161 等）与外部理论节点 id·当前经 entity 桶已可解（dimensions 定型 entity）·登记显式节点池固化判据防定型再漂移；实测 56/56 端点可解"
+        }
+      },
+      "viz_rulings": [
+        {
+          "path": "narratology.sankey",
+          "ruling": "auxiliary",
+          "rationale": "同 narratology-12d·值流可视化行（32 行）·显示标签端点（「时」「不可靠叙述者」等）·裁转 auxiliary"
+        }
+      ]
+    },
+    "dataset/intertextuality-network.json": {
+      "arrays": {
+        "intertextuality.links": {
+          "node_pool": [
+            { "pool_path": "intertextuality.nodes", "fields": ["id", "name"] },
+            { "pool_path": "intertextuality.texts", "fields": ["id", "name"] },
+            { "pool_path": "intertextuality.theorists", "fields": ["id", "name"] }
+          ],
+          "evidence": "端点为节点/文本/理论家 id（dtshq/xyj 等）·实测 32/32 端点可由本地池解析"
+        }
+      },
+      "viz_rulings": [
+        {
+          "path": "intertextuality.sankey",
+          "ruling": "auxiliary",
+          "rationale": "值流可视化行（22 行）：端点为显示标签（理论家显示名「克里斯蒂娃」vs id、概念标签「作者之死」「对话性」底本无独立数组）·非实体关系断言·裁转 auxiliary"
+        }
+      ]
+    },
+    "dataset/monster-female-network.json": {
+      "arrays": {
+        "monsterFemale.links": {
+          "node_pool": [
+            { "pool_path": "monsterFemale.nodes", "fields": ["id", "name"] }
+          ],
+          "evidence": "实测 links 64/64 端点可由本地节点池解析（id/name 精确等值）"
+        }
+      },
+      "viz_rulings": [
+        {
+          "path": "monsterFemale.sankey",
+          "ruling": "auxiliary",
+          "rationale": "值流可视化行（20 行）：端点为显示标签（妖怪名显示形态+情节阶段「归位」「修行」等底本无数组）·非实体关系断言·裁转 auxiliary"
+        }
+      ]
+    },
+    "dataset/character-relationship-3d.json": {
+      "arrays": {
+        "links": {
+          "index_basis": "id",
+          "node_pool": [
+            { "pool_path": "nodes", "fields": ["id", "name"] }
+          ],
+          "evidence": "节点 id 为 1 基整数（1..22 连续：id=1 唐僧·id=5 白龙马·id=22 西海龙王）·边端点引用声明 id 而非数组序号：实测悬挂边 target=22 即声明 id=22（西海龙王·边语义「白龙马↔西海龙王 父子」）·W1548 的 0 基序号表（0..21）查无 22⇒序号基准错位（R-C）·按 id 基准裁定后可解"
+        }
+      },
+      "viz_rulings": []
+    },
+    "dataset/edge-wukong-tangseng.json": {
+      "arrays": {
+        "edge": {
+          "cross_file": {
+            "dataset": "dataset/character-relationship-3d.json",
+            "array": "nodes",
+            "key": "id"
+          },
+          "evidence": "本档案无节点数组（单对象 edge 记录）·source=1/target=2 为跨文件引用 character-relationship-3d 节点 id·与自带 source_name=唐僧/target_name=孙悟空 逐一吻合（id=1 唐僧·id=2 孙悟空）·R-D 跨文件拓扑"
+        }
+      },
+      "viz_rulings": []
+    }
+  }
+}

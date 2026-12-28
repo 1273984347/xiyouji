@@ -1,7 +1,7 @@
 {
   "meta": {
     "generator": "modernization/tools/contract.py",
-    "generated_at": "2026-12-27T16:13:02+00:00",
+    "generated_at": "2026-12-28T00:46:45+00:00",
     "source_sha": "7e6809c6e313e140ff4e7809f5cba91090cd6696ef3ca954ec8231ce97d4aeaf",
     "contract_type": "relation",
     "weight_scale": null,
@@ -91,7 +91,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -112,7 +112,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -133,7 +133,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -154,7 +154,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -175,7 +175,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -196,7 +196,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -215,7 +215,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -234,7 +234,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -253,7 +253,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -272,7 +272,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -291,7 +291,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -310,7 +310,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -329,7 +329,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -348,7 +348,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -367,7 +367,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -386,7 +386,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -405,7 +405,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -424,7 +424,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -443,7 +443,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -462,7 +462,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -481,7 +481,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -500,7 +500,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -519,7 +519,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -538,7 +538,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -557,7 +557,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -576,7 +576,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -598,7 +598,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -620,7 +620,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -642,7 +642,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -664,7 +664,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -686,7 +686,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -708,7 +708,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -730,7 +730,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -752,7 +752,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -774,7 +774,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -796,7 +796,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -818,7 +818,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -840,7 +840,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -862,7 +862,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -884,7 +884,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -906,7 +906,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -928,7 +928,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -945,7 +945,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -962,7 +962,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -979,7 +979,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -996,7 +996,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1013,7 +1013,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1030,7 +1030,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1047,7 +1047,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1064,7 +1064,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1081,7 +1081,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1098,7 +1098,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1115,7 +1115,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1133,7 +1133,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1151,7 +1151,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1169,7 +1169,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1187,7 +1187,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1205,7 +1205,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1224,7 +1224,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1248,7 +1248,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1272,7 +1272,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1296,7 +1296,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1320,7 +1320,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1344,7 +1344,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1368,7 +1368,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1392,7 +1392,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1416,7 +1416,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1440,7 +1440,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1464,7 +1464,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1488,7 +1488,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1512,7 +1512,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1536,7 +1536,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1560,7 +1560,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1584,7 +1584,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1608,7 +1608,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1632,7 +1632,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1656,7 +1656,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1680,7 +1680,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1704,7 +1704,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1728,7 +1728,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1752,7 +1752,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1776,7 +1776,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1800,7 +1800,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1824,7 +1824,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1848,7 +1848,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1872,7 +1872,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1898,7 +1898,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1924,7 +1924,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1950,7 +1950,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1976,7 +1976,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2002,7 +2002,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2028,7 +2028,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2054,7 +2054,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2080,7 +2080,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2106,7 +2106,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2132,7 +2132,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2158,7 +2158,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2184,7 +2184,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2210,7 +2210,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2241,7 +2241,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2261,7 +2261,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2281,7 +2281,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2301,7 +2301,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2321,7 +2321,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2341,7 +2341,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2361,7 +2361,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2381,7 +2381,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2401,7 +2401,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2425,7 +2425,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2447,7 +2447,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2469,7 +2469,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2491,7 +2491,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2513,7 +2513,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2535,7 +2535,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2557,7 +2557,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2580,7 +2580,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2603,7 +2603,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2626,7 +2626,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2649,7 +2649,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2672,7 +2672,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2695,7 +2695,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/heaven-power-network.json",
-        "batch": "unknown",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },

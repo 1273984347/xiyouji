@@ -704,7 +704,7 @@
         },
         {
           "path": "intertextuality.sankey",
-          "type": "relation",
+          "type": "auxiliary",
           "count": 22,
           "basis": "冻结期望集（人工审核）"
         },
@@ -1095,7 +1095,7 @@
         },
         {
           "path": "monsterFemale.sankey",
-          "type": "relation",
+          "type": "auxiliary",
           "count": 20,
           "basis": "冻结期望集（人工审核）"
         },
@@ -1294,7 +1294,7 @@
         },
         {
           "path": "narratology.sankey",
-          "type": "relation",
+          "type": "auxiliary",
           "count": 30,
           "basis": "冻结期望集（人工审核）"
         },
@@ -1342,7 +1342,7 @@
         },
         {
           "path": "narratology.sankey",
-          "type": "relation",
+          "type": "auxiliary",
           "count": 32,
           "basis": "冻结期望集（人工审核）"
         },
@@ -1540,7 +1540,7 @@
         },
         {
           "path": "sixSenses.sankey",
-          "type": "relation",
+          "type": "auxiliary",
           "count": 56,
           "basis": "冻结期望集（人工审核）"
         },

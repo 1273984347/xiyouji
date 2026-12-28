@@ -1,7 +1,7 @@
 {
   "meta": {
     "generator": "modernization/tools/contract.py",
-    "generated_at": "2026-12-26T15:54:16+00:00",
+    "generated_at": "2026-12-28T00:46:45+00:00",
     "source_sha": "d6c47a0b6b41344d48d533e77fd04b35bffe7e7e5a0c9ac3804a333beb05474a",
     "contract_type": "event",
     "weight_scale": null,
@@ -37,7 +37,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -58,7 +58,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -79,7 +79,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -100,7 +100,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -121,7 +121,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -142,7 +142,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -163,7 +163,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -184,7 +184,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -205,7 +205,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -226,7 +226,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -247,7 +247,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -268,7 +268,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -289,7 +289,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -310,7 +310,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -331,7 +331,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -352,7 +352,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -373,7 +373,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -394,7 +394,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -415,7 +415,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -436,7 +436,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -457,7 +457,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -478,7 +478,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/timeline.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },

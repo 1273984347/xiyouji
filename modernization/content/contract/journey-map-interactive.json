@@ -1,7 +1,7 @@
 {
   "meta": {
     "generator": "modernization/tools/contract.py",
-    "generated_at": "2026-12-26T15:54:16+00:00",
+    "generated_at": "2026-12-28T00:46:45+00:00",
     "source_sha": "9baee13572d3e7489d9a3ecec0e2457ae42d208f608fa16c263607e375fe07b0",
     "contract_type": "entity",
     "weight_scale": null,
@@ -39,7 +39,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -58,7 +58,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -77,7 +77,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -96,7 +96,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -115,7 +115,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -138,7 +138,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -162,7 +162,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -186,7 +186,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -210,7 +210,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -234,7 +234,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -258,7 +258,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -284,7 +284,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -308,7 +308,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -334,7 +334,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -358,7 +358,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -384,7 +384,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -410,7 +410,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -436,7 +436,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -462,7 +462,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -488,7 +488,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -514,7 +514,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -538,7 +538,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/journey-map-interactive.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },

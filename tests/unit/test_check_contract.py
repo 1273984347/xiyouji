@@ -38,9 +38,9 @@ def test_self_test_proves_discrimination():
                        capture_output=True, text=True, cwd=str(ROOT), timeout=600)
     assert r.returncode == 0, r.stdout + r.stderr
     assert "全部可判红" in r.stdout
-    # 9 类坏数据各自须被捕获
+    # 10 类坏数据各自须被捕获（W1556 增 endpoints）
     for kind in ("weight", "enum", "chapter", "id", "unit", "extra", "bandfact",
-                 "nokind", "values"):
+                 "nokind", "values", "endpoints"):
         assert ("注入[%s]" % kind) in r.stdout, "缺 %s 类负样本" % kind
 
 
@@ -150,6 +150,63 @@ def test_map_generator_is_deterministic():
     r = subprocess.run([PY, str(TOOLS / "gen_contract_map.py"), "--check"],
                        capture_output=True, text=True, cwd=str(ROOT), timeout=120)
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_a10_endpoint_hang_detected():
+    """A10 阻断（W1556 升级）：relation 端点悬挂 ⇒ 判红。"""
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="t_a10_"))
+    try:
+        backup = tmp / "contract"
+        shutil.copytree(C.CONTRACT_DIR, backup)
+        p = backup / "character-relationship-3d.json"
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        for rec in obj.get("relation") or []:
+            rec["target_unresolved"] = True
+            break
+        p.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+        line, fails = C._run_against(backup)
+        assert any("端点悬挂" in f for f in fails), fails[:3]
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_a12_topology_registry_consistency():
+    """A12（W1556）：真实登记表 0 违例；「裁定未落地/路径漏登记」负例必红。"""
+    n, fails = C.check_a12_topology_registry()
+    assert not fails, fails[:5]
+    assert n > 0
+    topo = {"datasets": {"dataset/six-senses-narratology-network.json": {
+        "arrays": {},
+        "viz_rulings": [{"path": "sixSenses.links", "ruling": "auxiliary"}],
+    }}}
+    exp = json.loads((TOOLS / "contract_expectations.json").read_text(encoding="utf-8"))["datasets"]
+    _vn, vf = C._topo_registry_violations(topo, exp)
+    assert any("T3" in x for x in vf), vf
+    assert any("T4" in x for x in vf), vf
+
+
+def test_topology_resolutions_zero_hang():
+    """W1556 拓扑核定实证（0/1156 的构成）：char-3d id 基准、edge 跨文件、
+    12d 本地池、5 份 sankey 转 auxiliary 且内容保留。"""
+    d = C.CONTRACT_DIR
+    c3 = json.loads((d / "character-relationship-3d.json").read_text(encoding="utf-8"))
+    dragon = [r for r in c3["relation"] if str(r.get("target")) == "22"]
+    assert dragon and dragon[0].get("target_resolved_by") == "index_id"
+    # id=22 → 西海龙王（节点表 1 基 id：id=5 白龙马·id=22 西海龙王）
+    assert dragon[0].get("target_id") == "西海龙王"
+    ew = json.loads((d / "edge-wukong-tangseng.json").read_text(encoding="utf-8"))
+    edge = ew["relation"][0]
+    assert edge.get("source_resolved_by") == "cross_file" and edge.get("source_id") == "唐僧"
+    assert edge.get("target_resolved_by") == "cross_file" and edge.get("target_id") == "孙悟空"
+    n12 = json.loads((d / "narratology-12d-network.json").read_text(encoding="utf-8"))
+    assert all(not r.get("source_unresolved") and not r.get("target_unresolved")
+               for r in n12["relation"]), "12d links 仍有悬挂"
+    assert any(r.get("source_resolved_by") == "pool" for r in n12["relation"]), \
+        "12d links 未走登记表本地池解析"
+    six = json.loads((d / "six-senses-narratology-network.json").read_text(encoding="utf-8"))
+    aux_paths = {a["path"] for a in six["meta"]["auxiliary"]}
+    assert "sixSenses.sankey" in aux_paths, "sankey 转级后内容未保留"
+    assert not [r for r in six["relation"] if r.get("source_path") == "sixSenses.sankey"]
 
 
 def test_detector_finds_single_object_records():

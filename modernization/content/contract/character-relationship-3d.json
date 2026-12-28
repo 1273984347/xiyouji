@@ -1,7 +1,7 @@
 {
   "meta": {
     "generator": "modernization/tools/contract.py",
-    "generated_at": "2026-12-26T15:54:16+00:00",
+    "generated_at": "2026-12-28T00:46:45+00:00",
     "source_sha": "3f209ec0e8533f5d05b98ea3963ff1ebce3c15ab0f24566252e87892572c17c6",
     "contract_type": "relation",
     "weight_scale": "0-1",
@@ -43,7 +43,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -62,7 +62,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -81,7 +81,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -100,7 +100,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -119,7 +119,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -151,7 +151,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -186,7 +186,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -215,7 +215,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -242,7 +242,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -268,7 +268,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -301,7 +301,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -331,7 +331,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -360,7 +360,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -385,7 +385,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -417,7 +417,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -443,7 +443,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -468,7 +468,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -496,7 +496,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -524,7 +524,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -551,7 +551,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -577,7 +577,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -603,7 +603,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -627,7 +627,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -654,7 +654,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -679,7 +679,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -705,7 +705,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -729,7 +729,7 @@
       "name_source": "name",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -776,14 +776,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 2,
-      "source_resolved_by": "index",
-      "target_id": 3,
-      "target_resolved_by": "index",
+      "source_id": "唐僧",
+      "source_resolved_by": "index_id",
+      "target_id": "孙悟空",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -818,14 +818,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 2,
-      "source_resolved_by": "index",
-      "target_id": 4,
-      "target_resolved_by": "index",
+      "source_id": "唐僧",
+      "source_resolved_by": "index_id",
+      "target_id": "猪八戒",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -859,14 +859,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 2,
-      "source_resolved_by": "index",
-      "target_id": 5,
-      "target_resolved_by": "index",
+      "source_id": "唐僧",
+      "source_resolved_by": "index_id",
+      "target_id": "沙悟净",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -899,14 +899,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 2,
-      "source_resolved_by": "index",
-      "target_id": 6,
-      "target_resolved_by": "index",
+      "source_id": "唐僧",
+      "source_resolved_by": "index_id",
+      "target_id": "白龙马",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -944,14 +944,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 2,
-      "source_resolved_by": "index",
-      "target_id": 7,
-      "target_resolved_by": "index",
+      "source_id": "唐僧",
+      "source_resolved_by": "index_id",
+      "target_id": "观音菩萨",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -984,14 +984,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 7,
-      "source_resolved_by": "index",
-      "target_id": 8,
-      "target_resolved_by": "index",
+      "source_id": "观音菩萨",
+      "source_resolved_by": "index_id",
+      "target_id": "如来佛祖",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1023,14 +1023,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 7,
-      "source_resolved_by": "index",
-      "target_id": 2,
-      "target_resolved_by": "index",
+      "source_id": "观音菩萨",
+      "source_resolved_by": "index_id",
+      "target_id": "唐僧",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1066,14 +1066,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 7,
-      "source_resolved_by": "index",
-      "target_id": 9,
-      "target_resolved_by": "index",
+      "source_id": "观音菩萨",
+      "source_resolved_by": "index_id",
+      "target_id": "文殊菩萨",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1105,14 +1105,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 7,
-      "source_resolved_by": "index",
-      "target_id": 10,
-      "target_resolved_by": "index",
+      "source_id": "观音菩萨",
+      "source_resolved_by": "index_id",
+      "target_id": "普贤菩萨",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1144,14 +1144,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 8,
-      "source_resolved_by": "index",
-      "target_id": 2,
-      "target_resolved_by": "index",
+      "source_id": "如来佛祖",
+      "source_resolved_by": "index_id",
+      "target_id": "唐僧",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1186,14 +1186,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 3,
-      "source_resolved_by": "index",
-      "target_id": 11,
-      "target_resolved_by": "index",
+      "source_id": "孙悟空",
+      "source_resolved_by": "index_id",
+      "target_id": "玉皇大帝",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1225,14 +1225,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 3,
-      "source_resolved_by": "index",
-      "target_id": 13,
-      "target_resolved_by": "index",
+      "source_id": "孙悟空",
+      "source_resolved_by": "index_id",
+      "target_id": "二郎神",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1266,14 +1266,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 3,
-      "source_resolved_by": "index",
-      "target_id": 14,
-      "target_resolved_by": "index",
+      "source_id": "孙悟空",
+      "source_resolved_by": "index_id",
+      "target_id": "托塔天王",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1307,14 +1307,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 3,
-      "source_resolved_by": "index",
-      "target_id": 15,
-      "target_resolved_by": "index",
+      "source_id": "孙悟空",
+      "source_resolved_by": "index_id",
+      "target_id": "哪吒",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1345,14 +1345,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 3,
-      "source_resolved_by": "index",
-      "target_id": 22,
-      "target_resolved_by": "index",
+      "source_id": "孙悟空",
+      "source_resolved_by": "index_id",
+      "target_id": "东海龙王",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1386,14 +1386,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 3,
-      "source_resolved_by": "index",
-      "target_id": 16,
-      "target_resolved_by": "index",
+      "source_id": "孙悟空",
+      "source_resolved_by": "index_id",
+      "target_id": "牛魔王",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1425,14 +1425,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 3,
-      "source_resolved_by": "index",
-      "target_id": 21,
-      "target_resolved_by": "index",
+      "source_id": "孙悟空",
+      "source_resolved_by": "index_id",
+      "target_id": "六耳猕猴",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1465,14 +1465,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 11,
-      "source_resolved_by": "index",
-      "target_id": 12,
-      "target_resolved_by": "index",
+      "source_id": "玉皇大帝",
+      "source_resolved_by": "index_id",
+      "target_id": "太白金星",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1503,14 +1503,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 11,
-      "source_resolved_by": "index",
-      "target_id": 13,
-      "target_resolved_by": "index",
+      "source_id": "玉皇大帝",
+      "source_resolved_by": "index_id",
+      "target_id": "二郎神",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1544,14 +1544,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 11,
-      "source_resolved_by": "index",
-      "target_id": 14,
-      "target_resolved_by": "index",
+      "source_id": "玉皇大帝",
+      "source_resolved_by": "index_id",
+      "target_id": "托塔天王",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1585,14 +1585,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 11,
-      "source_resolved_by": "index",
-      "target_id": 15,
-      "target_resolved_by": "index",
+      "source_id": "玉皇大帝",
+      "source_resolved_by": "index_id",
+      "target_id": "哪吒",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1626,14 +1626,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 14,
-      "source_resolved_by": "index",
-      "target_id": 15,
-      "target_resolved_by": "index",
+      "source_id": "托塔天王",
+      "source_resolved_by": "index_id",
+      "target_id": "哪吒",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1664,14 +1664,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 13,
-      "source_resolved_by": "index",
-      "target_id": 15,
-      "target_resolved_by": "index",
+      "source_id": "二郎神",
+      "source_resolved_by": "index_id",
+      "target_id": "哪吒",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1704,14 +1704,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 16,
-      "source_resolved_by": "index",
-      "target_id": 17,
-      "target_resolved_by": "index",
+      "source_id": "牛魔王",
+      "source_resolved_by": "index_id",
+      "target_id": "铁扇公主",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1744,14 +1744,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 16,
-      "source_resolved_by": "index",
-      "target_id": 18,
-      "target_resolved_by": "index",
+      "source_id": "牛魔王",
+      "source_resolved_by": "index_id",
+      "target_id": "红孩儿",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1784,14 +1784,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 17,
-      "source_resolved_by": "index",
-      "target_id": 18,
-      "target_resolved_by": "index",
+      "source_id": "铁扇公主",
+      "source_resolved_by": "index_id",
+      "target_id": "红孩儿",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1824,14 +1824,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 3,
-      "source_resolved_by": "index",
-      "target_id": 17,
-      "target_resolved_by": "index",
+      "source_id": "孙悟空",
+      "source_resolved_by": "index_id",
+      "target_id": "铁扇公主",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1864,14 +1864,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 3,
-      "source_resolved_by": "index",
-      "target_id": 18,
-      "target_resolved_by": "index",
+      "source_id": "孙悟空",
+      "source_resolved_by": "index_id",
+      "target_id": "红孩儿",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1902,14 +1902,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 3,
-      "source_resolved_by": "index",
-      "target_id": 19,
-      "target_resolved_by": "index",
+      "source_id": "孙悟空",
+      "source_resolved_by": "index_id",
+      "target_id": "白骨精",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1943,14 +1943,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 3,
-      "source_resolved_by": "index",
-      "target_id": 20,
-      "target_resolved_by": "index",
+      "source_id": "孙悟空",
+      "source_resolved_by": "index_id",
+      "target_id": "黄袍怪",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -1981,13 +1981,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 6,
-      "source_resolved_by": "index",
-      "target_unresolved": true,
+      "source_id": "白龙马",
+      "source_resolved_by": "index_id",
+      "target_id": "西海龙王",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,
@@ -2019,13 +2020,14 @@
       "id_source": "derived:source|target",
       "provenance": {
         "source": "dataset/character-relationship-3d.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_id": 22,
-      "source_resolved_by": "index",
-      "target_unresolved": true,
+      "source_id": "东海龙王",
+      "source_resolved_by": "index_id",
+      "target_id": "西海龙王",
+      "target_resolved_by": "index_id",
       "relation_type_kind": "coded",
       "relation_type_source": "rule",
       "type_freeform": false,

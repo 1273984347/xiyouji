@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """check_contract.py — 统一数据契约门禁（W1548 · Taste-Skill 重设计数据层）
 
-判据（计划 §3）：
+判据（W1548 立 A1-A11+共享语义·W1556 增 A12 与 A10 升阻断）：
   A1 覆盖        45/45 源数据集完成契约化
   A2 零无类型    无「未定型」残留（auxiliary 是显式标记·不计入无类型）
   A3 枚举零丢失  E-01~E-07 与 W-1~W-4 在源 ↔ 契约双向可查（含示例级对拍）
   A4 量纲合法    档位权重对拍 W-1~W-4；连续权重按声明量纲区间；未声明量纲 ⇒ 未验证·不可放行
   A5 派生根唯一  全仓无 dataset/derived/；派生只读包仅 modernization/content/
+  A6 冻结期望集  期望集 ↔ 映射表 ↔ 产物三方逐条对拍（路径 → 契约型 + 条数）
+  A7 源漂移      产物 source_sha == 源当前内容哈希（源改未重跑即红）
+  A8 id 唯一     (source_path, id) 主键唯一
+  A9 块覆盖      源每个记录块都被期望集登记（无静默缺口）
+  A10 端点完整性 relation 端点零悬挂（**阻断级**·W1556 由 WARN 升级）
+  A11 映射表/aux 映射表与冻结集一致 + auxiliary 内容与源等值 + 不臆造
+  A12 拓扑登记表 contract_topology.json 与冻结期望集耦合对拍（W1556·T11）
 
 用法：
   py -3 scripts/check_contract.py --gate        # 门禁模式：退出码 0/1 + 汇总行
@@ -34,6 +41,8 @@ CONTRACT_DIR = ROOT / "modernization" / "content" / "contract"
 CONTRACT_DIR_OVERRIDE = None
 MAP_PATH = TOOLS / "contract_map.json"
 EXPECT_PATH = TOOLS / "contract_expectations.json"
+#: 拓扑核定登记表（W1556·T11）：关系端点拓扑裁定正本（A12 对拍 + A10 阻断依据）
+TOPOLOGY_PATH = TOOLS / "contract_topology.json"
 CODING_DOC = ROOT / "dataset" / "CODING.md"
 MARKER = "---- 契约门禁："
 
@@ -536,20 +545,20 @@ def _source_blocks(obj, prefix="", depth=0, out=None):
 
 
 def check_a10_endpoint_refs():
-    """A10 关系端点引用完整性（覆盖率口径·**WARN 级·不阻断**）。
+    """A10 关系端点引用完整性（**阻断级**·W1556 T11/L-31 升级）。
 
-    判据：关系记录的端点须能解析到实体（字符串端点对照 entity 桶 id；
-    整数端点按同父路径节点数组序号表解析）。解析不到者记为悬挂端点。
+    判据：relation 记录的每个端点须解析到节点——字符串端点 entity 桶 →
+    登记表 node_pool 本地池兜底；整数端点按登记表 index_basis（position/id）
+    与 cross_file 跨文件声明解析。解析失败即 FAIL（零悬挂常设纪律：
+    新增含网络数据集入仓须先在 contract_topology.json 登记拓扑·用户
+    2026-12-28 拍板）。
 
-    **口径声明（诚实·勿误读为通过）**：本批归一后悬挂端点从 460/1476 降至 368/1476；
-    剩余悬挂的根因是**源数据拓扑本身跨数组**（边指向与节点集不同的数组，
-    如 narratology.links → narratology.dimensions，而 dimensions 被判为 metric 桶）——
-    零悬挂无法由归一层单独达成，须逐数据集核定拓扑 ⇒ **登记为下批待办**。
-    本判据输出覆盖率与悬挂明细，使缺口**可见可测**（而非静默）。
+    历史：W1548 盲审实测 460/1476 悬挂 → 归一层 368/1476（WARN 覆盖率口径）；
+    W1556 拓扑核定（本地池/序号基准/跨文件声明 + 5 份 sankey 转级 auxiliary）
+    后清零（总数见汇总行·sankey 转级后 relation 端点分母相应缩小）。
     """
     total = 0
-    unresolved = 0
-    detail = []
+    fails = []
     for p in sorted(_contract_dir().glob("*.json")):
         obj = _load(p)
         for rec in obj.get("relation") or []:
@@ -558,13 +567,83 @@ def check_a10_endpoint_refs():
                     continue
                 total += 1
                 if rec.get(side + "_unresolved"):
-                    unresolved += 1
-                    detail.append("%s:%s->%s" % (p.name, rec.get(side), rec.get(side)))
-    rate = (unresolved / total) if total else 0.0
-    if unresolved:
-        print("NOTE  A10 端点悬挂 %d/%d（%.1f%%）·源拓扑跨数组·下批核定：%s"
-              % (unresolved, total, rate * 100, "、".join(detail[:5])))
-    return total, []
+                    fails.append("%s: relation 端点悬挂（id=%s·%s=%s）"
+                                 % (p.name, rec.get("id"), side, rec.get(side)))
+    return total, fails
+
+
+def _topo_registry_violations(topo, exp):
+    """拓扑登记表 ↔ 冻结期望集一致性（纯函数·可单测负例）。
+
+    T1 登记数据集键须在期望集内；
+    T2 arrays 键须为该数据集 relation 型路径（登记跟随定型）；
+    T3 登记数据集的每个 relation 型路径都须有 arrays 条目（逐数据集全覆盖）；
+    T4 viz_rulings 路径须已在期望集定型为 auxiliary（裁定已落地·否则登记与
+       冻结集脱钩——转级须两处同步改，单改一处即红）；
+    T5 node_pool.pool_path / cross_file 目标数组须为期望集登记路径；
+    T6 index_basis 枚举 {position, id}。
+    """
+    fails = []
+    datasets = topo.get("datasets") or {}
+    n = 0
+    for f, cfg in sorted(datasets.items()):
+        n += 1
+        v = exp.get(f)
+        if v is None:
+            fails.append("T1 登记数据集不在期望集：%s" % f)
+            continue
+        rel_paths = {r["path"] for r in v["records"] if r["type"] == "relation"}
+        exp_paths = {r["path"] for r in v["records"]}
+        arrays = cfg.get("arrays") or {}
+        for ap, acfg in sorted(arrays.items()):
+            n += 1
+            if ap not in rel_paths:
+                fails.append("T2 %s::%s 非 relation 型路径（登记须跟随期望集定型）" % (f, ap))
+            if (acfg.get("index_basis") or "position") not in ("position", "id"):
+                fails.append("T6 %s::%s index_basis 非法：%s" % (f, ap, acfg.get("index_basis")))
+            for pool in acfg.get("node_pool") or []:
+                pp = pool.get("pool_path")
+                n += 1
+                if pp not in exp_paths:
+                    fails.append("T5 %s::%s node_pool 路径未登记：%s" % (f, ap, pp))
+            ref = acfg.get("cross_file")
+            if ref is not None:
+                n += 1
+                tgt = exp.get(ref.get("dataset") or "")
+                tgt_paths = {r["path"] for r in (tgt or {}).get("records", [])}
+                if tgt is None or ref.get("array") not in tgt_paths:
+                    fails.append("T5 %s::%s cross_file 目标未登记：%s::%s"
+                                 % (f, ap, ref.get("dataset"), ref.get("array")))
+        for ap in sorted(rel_paths - set(arrays)):
+            fails.append("T3 %s relation 路径未登记拓扑：%s" % (f, ap))
+        for rv in cfg.get("viz_rulings") or []:
+            n += 1
+            rp = rv.get("path")
+            rtype = next((r["type"] for r in v["records"] if r["path"] == rp), None)
+            if rtype != "auxiliary":
+                fails.append("T4 %s::%s 裁定 %s 未落地（期望集定型=%s·须同步转级）"
+                             % (f, rp, rv.get("ruling"), rtype))
+    return n, fails
+
+
+def check_a12_topology_registry():
+    """A12 拓扑核定登记表一致性（W1556·T11 新增）。
+
+    登记表（contract_topology.json）是关系端点拓扑的**裁定正本**：逐数据集
+    声明节点池/序号基准/跨文件引用/可视化转级裁定。本判据把登记表与冻结
+    期望集的耦合机械化（T1-T6·见 _topo_registry_violations）——转级裁定
+    单改登记表或单改期望集都会红，防两处漂移。
+    """
+    fails = []
+    if not TOPOLOGY_PATH.exists():
+        # 登记表可选：全仓 relation 数组都走通用解析时合法；但任何数据集一旦
+        # 出现悬挂，A10 必红——零悬挂纪律下登记表事实上必在。
+        return 0, fails
+    topo = _load(TOPOLOGY_PATH)
+    exp = _load(EXPECT_PATH)["datasets"]
+    n, fs = _topo_registry_violations(topo, exp)
+    fails.extend(fs)
+    return n, fails
 
 
 def _a11_check_map_consistency(fails):
@@ -709,7 +788,8 @@ def check_a11_map_and_aux_content():
 CHECKS = (
     ("A1 覆盖", check_a1_covered),
     ("A11 映射表与aux内容", check_a11_map_and_aux_content),
-    ("A10 端点引用覆盖率", check_a10_endpoint_refs),
+    ("A10 端点引用完整性", check_a10_endpoint_refs),
+    ("A12 拓扑登记表一致性", check_a12_topology_registry),
     ("A9 源记录块覆盖", check_a9_source_coverage),
     ("A6 冻结期望集对拍", check_a6_expectations),
     ("A7 源漂移", check_a7_source_drift),
@@ -872,6 +952,18 @@ def _inject_values(target):
     _write_product(target, p.name, o)
 
 
+def _inject_endpoint(target):
+    """relation 端点悬挂（A10 阻断判据·W1556 升级后必红）。"""
+    p = target / "character-relationship-3d.json"
+    if not p.exists():
+        return
+    o = _load(p)
+    for rec in o.get("relation") or []:
+        rec["target_unresolved"] = True
+        break
+    _write_product(target, p.name, o)
+
+
 #: 坏数据类别 → 注入函数（每类一个函数·分派表）
 INJECTORS = {
     "weight": _inject_weight,
@@ -883,6 +975,7 @@ INJECTORS = {
     "bandfact": _inject_band_fact,
     "nokind": _inject_no_kind,
     "values": _inject_values,
+    "endpoints": _inject_endpoint,
 }
 
 
@@ -935,11 +1028,18 @@ def _self_test():
     ok = not S.chapter_ok(0) and not S.chapter_ok(101)
     results.append(("回目越界必红", ok))
 
+    # 负例 6：拓扑登记表裁定与期望集脱钩（A12·W1556）
+    ok = bool(_topo_registry_violations(
+        {"datasets": {"dataset/x.json": {"arrays": {}, "viz_rulings": [
+            {"path": "a.sankey", "ruling": "auxiliary"}]}}},
+        {"dataset/x.json": {"records": [{"path": "a.sankey", "type": "relation"}]}}))
+    results.append(("登记表裁定未落地必红", ok))
+
     # ---- 端到端：真实产物副本注入坏记录 ⇒ --gate 必须非零 ----
     tmpdir = pathlib.Path(tempfile.mkdtemp(prefix="contract_selftest_"))
     try:
         for kind in ("weight", "enum", "chapter", "id", "unit", "extra", "bandfact",
-                     "nokind", "values"):
+                     "nokind", "values", "endpoints"):
             backup = pathlib.Path(tmpdir / ("c_" + kind))
             shutil.copytree(CONTRACT_DIR, backup)
             try:

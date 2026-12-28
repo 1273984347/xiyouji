@@ -1,7 +1,7 @@
 {
   "meta": {
     "generator": "modernization/tools/contract.py",
-    "generated_at": "2026-12-26T15:54:16+00:00",
+    "generated_at": "2026-12-28T00:46:45+00:00",
     "source_sha": "3c69f6b01e48a2bdcd60e55793b4d1b4cbd45919d0d949020e0107dcf6a868ef",
     "contract_type": "relation",
     "weight_scale": null,
@@ -9,11 +9,168 @@
     "schema_version": "1.0.0",
     "record_counts": {
       "entity": 14,
-      "relation": 52,
+      "relation": 22,
       "event": 15,
       "metric": 12
     },
     "auxiliary": [
+      {
+        "path": "narratology.sankey",
+        "count": 30,
+        "basis": "W1556 拓扑核定转级（登记表 contract_topology.json·用户拍板）：值流可视化行·端点为显示标签非实体关系断言·relation→auxiliary·内容原样保留受 A11② 等值保护",
+        "content": [
+          {
+            "source": "时",
+            "target": "热奈特",
+            "value": 4
+          },
+          {
+            "source": "时",
+            "target": "米克·巴尔",
+            "value": 2
+          },
+          {
+            "source": "空",
+            "target": "巴赫金",
+            "value": 4
+          },
+          {
+            "source": "空",
+            "target": "佐伦",
+            "value": 3
+          },
+          {
+            "source": "听",
+            "target": "奥哈尔",
+            "value": 3
+          },
+          {
+            "source": "嗅",
+            "target": "廷克",
+            "value": 3
+          },
+          {
+            "source": "触",
+            "target": "帕特森",
+            "value": 3
+          },
+          {
+            "source": "视",
+            "target": "马尔凯",
+            "value": 3
+          },
+          {
+            "source": "味",
+            "target": "克劳",
+            "value": 3
+          },
+          {
+            "source": "文",
+            "target": "克里斯蒂娃",
+            "value": 4
+          },
+          {
+            "source": "文",
+            "target": "热奈特",
+            "value": 3
+          },
+          {
+            "source": "修",
+            "target": "布斯",
+            "value": 4
+          },
+          {
+            "source": "知",
+            "target": "赫尔曼",
+            "value": 4
+          },
+          {
+            "source": "性别",
+            "target": "兰瑟",
+            "value": 4
+          },
+          {
+            "source": "后殖民",
+            "target": "萨义德",
+            "value": 4
+          },
+          {
+            "source": "热奈特",
+            "target": "取经时间结构",
+            "value": 3
+          },
+          {
+            "source": "热奈特",
+            "target": "引用改造分析",
+            "value": 3
+          },
+          {
+            "source": "米克·巴尔",
+            "target": "叙事层次分析",
+            "value": 2
+          },
+          {
+            "source": "巴赫金",
+            "target": "三界时空体",
+            "value": 4
+          },
+          {
+            "source": "佐伦",
+            "target": "取经地理空间",
+            "value": 3
+          },
+          {
+            "source": "奥哈尔",
+            "target": "咒语声景",
+            "value": 3
+          },
+          {
+            "source": "廷克",
+            "target": "妖气嗅觉标记",
+            "value": 3
+          },
+          {
+            "source": "帕特森",
+            "target": "金箍棒触感",
+            "value": 3
+          },
+          {
+            "source": "马尔凯",
+            "target": "视觉幻象聚焦",
+            "value": 3
+          },
+          {
+            "source": "克劳",
+            "target": "蟠桃味觉隐喻",
+            "value": 3
+          },
+          {
+            "source": "克里斯蒂娃",
+            "target": "互文网络建构",
+            "value": 4
+          },
+          {
+            "source": "布斯",
+            "target": "隐喻修辞系统",
+            "value": 4
+          },
+          {
+            "source": "赫尔曼",
+            "target": "角色心智建模",
+            "value": 4
+          },
+          {
+            "source": "兰瑟",
+            "target": "女性角色声音",
+            "value": 4
+          },
+          {
+            "source": "萨义德",
+            "target": "跨文化解读",
+            "value": 4
+          }
+        ]
+      },
       {
         "path": "narratology.sankeyTheoristColors",
         "count": 14,
@@ -36,7 +193,7 @@
         }
       }
     ],
-    "auxiliary_total": 14,
+    "auxiliary_total": 44,
     "path_types": {
       "narratology.dimensions": {
         "type": "metric",
@@ -45,10 +202,6 @@
       "narratology.links": {
         "type": "relation",
         "count": 22
-      },
-      "narratology.sankey": {
-        "type": "relation",
-        "count": 30
       },
       "narratology.theorists": {
         "type": "entity",
@@ -78,7 +231,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -102,7 +255,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -126,7 +279,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -150,7 +303,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -174,7 +327,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -198,7 +351,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -222,7 +375,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -246,7 +399,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -270,7 +423,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -294,7 +447,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -318,7 +471,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -342,7 +495,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -366,7 +519,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -390,7 +543,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -410,12 +563,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "shi",
+      "source_resolved_by": "pool",
+      "target_id": "kong",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -433,12 +588,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "shi",
+      "source_resolved_by": "pool",
+      "target_id": "wen",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -456,12 +613,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "shi",
+      "source_resolved_by": "pool",
+      "target_id": "zhi",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -479,12 +638,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "kong",
+      "source_resolved_by": "pool",
+      "target_id": "shijue",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -502,12 +663,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "kong",
+      "source_resolved_by": "pool",
+      "target_id": "zhi",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -525,12 +688,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "ting",
+      "source_resolved_by": "pool",
+      "target_id": "shijue",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -548,12 +713,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "ting",
+      "source_resolved_by": "pool",
+      "target_id": "xiuci",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -571,12 +738,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "xiu",
+      "source_resolved_by": "pool",
+      "target_id": "wei",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -594,12 +763,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "xiu",
+      "source_resolved_by": "pool",
+      "target_id": "zhi",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -617,12 +788,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "chu",
+      "source_resolved_by": "pool",
+      "target_id": "shijue",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -640,12 +813,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "shijue",
+      "source_resolved_by": "pool",
+      "target_id": "xiuci",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -663,12 +838,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "wen",
+      "source_resolved_by": "pool",
+      "target_id": "xiuci",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -686,12 +863,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "wen",
+      "source_resolved_by": "pool",
+      "target_id": "wei",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -709,12 +888,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "xiuci",
+      "source_resolved_by": "pool",
+      "target_id": "zhi",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -732,12 +913,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "zhi",
+      "source_resolved_by": "pool",
+      "target_id": "ting",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -755,12 +938,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "xingbie",
+      "source_resolved_by": "pool",
+      "target_id": "wen",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -778,12 +963,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "xingbie",
+      "source_resolved_by": "pool",
+      "target_id": "xiuci",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -801,12 +988,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "houzhimin",
+      "source_resolved_by": "pool",
+      "target_id": "wen",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -824,12 +1013,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "houzhimin",
+      "source_resolved_by": "pool",
+      "target_id": "xingbie",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -847,12 +1038,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "shijue",
+      "source_resolved_by": "pool",
+      "target_id": "wen",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -870,12 +1063,14 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "wei",
+      "source_resolved_by": "pool",
+      "target_id": "wen",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
@@ -893,737 +1088,19 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
-      "source_unresolved": true,
-      "target_unresolved": true,
+      "source_id": "kong",
+      "source_resolved_by": "pool",
+      "target_id": "wen",
+      "target_resolved_by": "pool",
       "relation_type_kind": "freeform",
       "relation_type_source": "type",
       "type_freeform": true,
       "source_path": "narratology.links",
       "source_index": 21
-    },
-    {
-      "source": "时",
-      "target": "热奈特",
-      "value": 4,
-      "id": "时->热奈特",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 0
-    },
-    {
-      "source": "时",
-      "target": "米克·巴尔",
-      "value": 2,
-      "id": "时->米克·巴尔",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 1
-    },
-    {
-      "source": "空",
-      "target": "巴赫金",
-      "value": 4,
-      "id": "空->巴赫金",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 2
-    },
-    {
-      "source": "空",
-      "target": "佐伦",
-      "value": 3,
-      "id": "空->佐伦",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 3
-    },
-    {
-      "source": "听",
-      "target": "奥哈尔",
-      "value": 3,
-      "id": "听->奥哈尔",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 4
-    },
-    {
-      "source": "嗅",
-      "target": "廷克",
-      "value": 3,
-      "id": "嗅->廷克",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 5
-    },
-    {
-      "source": "触",
-      "target": "帕特森",
-      "value": 3,
-      "id": "触->帕特森",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 6
-    },
-    {
-      "source": "视",
-      "target": "马尔凯",
-      "value": 3,
-      "id": "视->马尔凯",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 7
-    },
-    {
-      "source": "味",
-      "target": "克劳",
-      "value": 3,
-      "id": "味->克劳",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 8
-    },
-    {
-      "source": "文",
-      "target": "克里斯蒂娃",
-      "value": 4,
-      "id": "文->克里斯蒂娃",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 9
-    },
-    {
-      "source": "文",
-      "target": "热奈特",
-      "value": 3,
-      "id": "文->热奈特",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 10
-    },
-    {
-      "source": "修",
-      "target": "布斯",
-      "value": 4,
-      "id": "修->布斯",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 11
-    },
-    {
-      "source": "知",
-      "target": "赫尔曼",
-      "value": 4,
-      "id": "知->赫尔曼",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 12
-    },
-    {
-      "source": "性别",
-      "target": "兰瑟",
-      "value": 4,
-      "id": "性别->兰瑟",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 13
-    },
-    {
-      "source": "后殖民",
-      "target": "萨义德",
-      "value": 4,
-      "id": "后殖民->萨义德",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 14
-    },
-    {
-      "source": "热奈特",
-      "target": "取经时间结构",
-      "value": 3,
-      "id": "热奈特->取经时间结构",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 15
-    },
-    {
-      "source": "热奈特",
-      "target": "引用改造分析",
-      "value": 3,
-      "id": "热奈特->引用改造分析",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 16
-    },
-    {
-      "source": "米克·巴尔",
-      "target": "叙事层次分析",
-      "value": 2,
-      "id": "米克·巴尔->叙事层次分析",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 17
-    },
-    {
-      "source": "巴赫金",
-      "target": "三界时空体",
-      "value": 4,
-      "id": "巴赫金->三界时空体",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 18
-    },
-    {
-      "source": "佐伦",
-      "target": "取经地理空间",
-      "value": 3,
-      "id": "佐伦->取经地理空间",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 19
-    },
-    {
-      "source": "奥哈尔",
-      "target": "咒语声景",
-      "value": 3,
-      "id": "奥哈尔->咒语声景",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 20
-    },
-    {
-      "source": "廷克",
-      "target": "妖气嗅觉标记",
-      "value": 3,
-      "id": "廷克->妖气嗅觉标记",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 21
-    },
-    {
-      "source": "帕特森",
-      "target": "金箍棒触感",
-      "value": 3,
-      "id": "帕特森->金箍棒触感",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 22
-    },
-    {
-      "source": "马尔凯",
-      "target": "视觉幻象聚焦",
-      "value": 3,
-      "id": "马尔凯->视觉幻象聚焦",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 23
-    },
-    {
-      "source": "克劳",
-      "target": "蟠桃味觉隐喻",
-      "value": 3,
-      "id": "克劳->蟠桃味觉隐喻",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 24
-    },
-    {
-      "source": "克里斯蒂娃",
-      "target": "互文网络建构",
-      "value": 4,
-      "id": "克里斯蒂娃->互文网络建构",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 25
-    },
-    {
-      "source": "布斯",
-      "target": "隐喻修辞系统",
-      "value": 4,
-      "id": "布斯->隐喻修辞系统",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 26
-    },
-    {
-      "source": "赫尔曼",
-      "target": "角色心智建模",
-      "value": 4,
-      "id": "赫尔曼->角色心智建模",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 27
-    },
-    {
-      "source": "兰瑟",
-      "target": "女性角色声音",
-      "value": 4,
-      "id": "兰瑟->女性角色声音",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 28
-    },
-    {
-      "source": "萨义德",
-      "target": "跨文化解读",
-      "value": 4,
-      "id": "萨义德->跨文化解读",
-      "id_source": "derived:source|target",
-      "evidence": null,
-      "evidence_status": "unknown",
-      "provenance": {
-        "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
-        "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
-        "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
-      },
-      "source_unresolved": true,
-      "target_unresolved": true,
-      "relation_type_kind": null,
-      "relation_type_source": null,
-      "type": null,
-      "type_freeform": false,
-      "type_missing": true,
-      "source_path": "narratology.sankey",
-      "source_index": 29
     }
   ],
   "event": [
@@ -1643,7 +1120,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1668,7 +1145,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1693,7 +1170,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1718,7 +1195,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1743,7 +1220,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1768,7 +1245,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1793,7 +1270,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1818,7 +1295,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1843,7 +1320,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1868,7 +1345,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1893,7 +1370,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1918,7 +1395,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1943,7 +1420,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1968,7 +1445,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -1993,7 +1470,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2031,7 +1508,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2065,7 +1542,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2099,7 +1576,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2133,7 +1610,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2167,7 +1644,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2201,7 +1678,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2235,7 +1712,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2269,7 +1746,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2303,7 +1780,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2337,7 +1814,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2371,7 +1848,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
@@ -2405,7 +1882,7 @@
       "evidence_status": "unknown",
       "provenance": {
         "source": "dataset/narratology-12d-network.json",
-        "batch": "W1548",
+        "batch": "W1556",
         "rule_version": "CODING.md v0.1.0 (E-01~E-07 / W-1~W-4)",
         "boundary_note": "契约归一由 modernization/tools/contract.py 生成·禁手改；源为唯一编辑源"
       },
