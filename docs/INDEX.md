@@ -1,6 +1,6 @@
 # docs/ 文档索引
 
-> 自动生成 by `python scripts/docs_index.py` · 共 716 篇文档
+> 自动生成 by `python scripts/docs_index.py` · 共 728 篇文档
 
 ## 00 · 导读
 
@@ -736,7 +736,19 @@
 
 ## 11 · 方案报告
 
+- [Hamel Husain 的 evals 方法论，及对 xiyouji 的可借鉴之处](11-方案报告/审查与评审/hamel-husain-evals-and-xiyouji.md)
+- [土豆姐（Lauren Tan / @poteto）核心提示词，及对 xiyouji 的可借鉴之处](11-方案报告/审查与评审/poteto-core-prompts-and-xiyouji.md)
+- [土豆姐方法可复用提示词手册](11-方案报告/审查与评审/poteto-reusable-prompts.md)
+- [Rust 重写《西游记》对照深挖：可借清单与事件层落地设计](11-方案报告/审查与评审/rust-xiyouji-comparison.md)
+- [Simon Willison 方法论，及对 xiyouji 的可借鉴之处](11-方案报告/审查与评审/simon-willison-methods-and-xiyouji.md)
 - [全项目盲点审计与处置方案（W1560·2026-12-28）](11-方案报告/审查与评审/W1560-全项目盲点审计与处置方案.md)
+- [xiyouji 文本清债消融试点报告（任务①引文修正，9 次）](11-方案报告/审查与评审/xiyouji-ablation-pilot.md)
+- [xiyouji 文本清债消融报告（任务②③，18 次）](11-方案报告/审查与评审/xiyouji-ablation-tasks23.md)
+- [xiyouji 人物变体聚合层执行报告](11-方案报告/审查与评审/xiyouji-aggregation-result.md)
+- [xiyouji AI 导读检索排序 v2 报告](11-方案报告/审查与评审/xiyouji-ai-guide-ranking-v2.md)
+- [xiyouji AI 导读检索原型报告](11-方案报告/审查与评审/xiyouji-ai-guide-retrieval.md)
+- [xiyouji 人物关系图谱报告](11-方案报告/审查与评审/xiyouji-character-graph.md)
+- [xiyouji 段落级引用对齐报告](11-方案报告/审查与评审/xiyouji-citation-alignment.md)
 - [第 163 期复盘报告：W1529-W1567（2026-12-29）](11-方案报告/工作复盘与优化分析报告/第163期复盘报告-W1529-W1567-2026-12-29.md)
 - [W1556 · T11 契约层拓扑核定方案（清偿 L-31）——裁定正本与实施记录](11-方案报告/设计与架构方案/W1556-T11契约层拓扑核定方案.md)
 

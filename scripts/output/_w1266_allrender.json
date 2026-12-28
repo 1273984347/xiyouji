@@ -12293,7 +12293,7 @@
     },
     {
       "page": "site/data/cross-time-danmaku.html",
-      "sha": "ce86233f7b71",
+      "sha": "dfbf07b932d0",
       "static": {
         "svg": true,
         "cls": true,
@@ -12383,7 +12383,7 @@
     },
     {
       "page": "site/data/tag-cloud.html",
-      "sha": "3b8f9ada8a04",
+      "sha": "481445fe1967",
       "static": {
         "svg": false,
         "cls": true,
@@ -12413,7 +12413,7 @@
     },
     {
       "page": "site/dukou-engine.html",
-      "sha": "95454105e548",
+      "sha": "40a42344c246",
       "static": {
         "svg": true,
         "cls": false,
@@ -12432,7 +12432,7 @@
     },
     {
       "page": "site/index.html",
-      "sha": "18a2da1046b9",
+      "sha": "f5adbfd5f032",
       "static": {
         "svg": true,
         "cls": false,

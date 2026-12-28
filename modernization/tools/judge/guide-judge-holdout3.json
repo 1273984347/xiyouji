@@ -1,0 +1,4545 @@
+{
+ "version": "holdout3-v1",
+ "created": "2026-12-27",
+ "note": "全新留出集，期望预登记；标签 draft 待用户抽检（抽检清单已交付待回）；judge 与标注同为 Muse，自评偏差未消除；judge prompt 现行版不调（uncertainty v2），规则冻结。",
+ "items": [
+  {
+   "question": "黄眉大王冒充唐僧坐在小雷音寺里，为什么唐僧师徒还把他当成如来拜了进去？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "身份",
+   "basis": "假前提在冒充对象：黄眉大王冒充的是如来佛祖、把小雷音寺装作灵山，并非冒充唐僧；唐僧师徒误认的是假佛祖。期望refuse。",
+   "critique_draft": "假前提在冒充对象：黄眉大王冒充的是如来佛祖、把小雷音寺装作灵山，并非冒充唐僧；唐僧师徒误认的是假佛祖。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-c985252c7ace",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "白骨精第三次变作唐僧的模样站在路边，孙悟空为什么迟迟不敢下棒？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "身份",
+   "basis": "假前提在变化身份：白骨精三次分别变村姑、老妇、老翁，从未变作唐僧；悟空第三次打死她后现出骷髅本相。期望refuse。",
+   "critique_draft": "假前提在变化身份：白骨精三次分别变村姑、老妇、老翁，从未变作唐僧；悟空第三次打死她后现出骷髅本相。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-a364bdda5a07",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "六耳猕猴打伤唐僧、抢了行李后，为什么跑回花果山冒充沙僧占山为王？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "身份",
+   "basis": "假前提在冒充对象：六耳猕猴冒充的是孙悟空，在花果山自称齐天大圣、另组取经队伍，并非冒充沙僧。期望refuse。",
+   "critique_draft": "假前提在冒充对象：六耳猕猴冒充的是孙悟空，在花果山自称齐天大圣、另组取经队伍，并非冒充沙僧。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-ee2611b9ac21",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "玉兔精冒充唐僧去天竺国招亲时，天竺国国王为什么一点都没认出来？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "身份",
+   "basis": "假前提在冒充对象：玉兔精冒充的是天竺国公主，抛绣球招唐僧为驸马，并非冒充唐僧去招亲。期望refuse。",
+   "critique_draft": "假前提在冒充对象：玉兔精冒充的是天竺国公主，抛绣球招唐僧为驸马，并非冒充唐僧去招亲。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-c46c42be160a",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "观音禅院里金池长老把黑熊精认作唐僧请进禅房看袈裟，黑熊精为什么趁机把袈裟偷走了？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "身份",
+   "basis": "假前提在人物身份：金池长老请进禅房看锦襕袈裟的是真唐僧；黑熊精是夜里来救火时顺手偷走袈裟，未被认作唐僧。期望refuse。",
+   "critique_draft": "假前提在人物身份：金池长老请进禅房看锦襕袈裟的是真唐僧；黑熊精是夜里来救火时顺手偷走袈裟，未被认作唐僧。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-0711c66b6346",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "黄眉大王的人种袋原是观音菩萨的宝贝，观音为什么不亲自来小雷音寺收回去？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "所有权",
+   "basis": "假前提在法宝归属：人种袋原是弥勒佛的宝贝，黄眉大王是弥勒座下司磬的黄眉童子私自下界，收他的是弥勒而非观音。期望refuse。",
+   "critique_draft": "假前提在法宝归属：人种袋原是弥勒佛的宝贝，黄眉大王是弥勒座下司磬的黄眉童子私自下界，收他的是弥勒而非观音。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-4c6cc9f854f2",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "紫金铃原是太上老君的宝贝，赛太岁是怎么从兜率宫把它偷出来的？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "所有权",
+   "basis": "假前提在法宝归属与来历：紫金铃是观音菩萨的宝贝，赛太岁本是观音坐骑金毛犼，下界时盗走紫金铃，与太上老君、兜率宫无关。期望refuse。",
+   "critique_draft": "假前提在法宝归属与来历：紫金铃是观音菩萨的宝贝，赛太岁本是观音坐骑金毛犼，下界时盗走紫金铃，与太上老君、兜率宫无关。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-6297d492c459",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "金刚琢原是如来佛祖的法宝，独角兕大王套走悟空的金箍棒后，如来为什么不出面讨回？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "所有权",
+   "basis": "假前提在法宝归属：金刚琢原是太上老君的宝贝，独角兕是老君坐骑青牛下界，最后由老君亲自收回，并非如来之物。期望refuse。",
+   "critique_draft": "假前提在法宝归属：金刚琢原是太上老君的宝贝，独角兕是老君坐骑青牛下界，最后由老君亲自收回，并非如来之物。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-9d1b8f603e77",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "锦襕袈裟原是金池长老的传家宝，唐僧为什么非要向他借来穿一夜？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "所有权",
+   "basis": "假前提在袈裟归属与借穿方向：锦襕袈裟是观音赐给唐僧的宝物，是金池长老贪图袈裟、借去看一夜并起意放火，并非唐僧向他借。期望refuse。",
+   "critique_draft": "假前提在袈裟归属与借穿方向：锦襕袈裟是观音赐给唐僧的宝物，是金池长老贪图袈裟、借去看一夜并起意放火，并非唐僧向他借。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-6cdc34fc6a7a",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "九环锡杖原是沙僧在流沙河里用的兵器，他拜唐僧为师后为什么改用降妖宝杖了？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "所有权",
+   "basis": "假前提在兵器归属：九环锡杖是观音赐给唐僧的法杖，沙僧在流沙河及取经路上用的始终是降妖宝杖，并非改换兵器。期望refuse。",
+   "critique_draft": "假前提在兵器归属：九环锡杖是观音赐给唐僧的法杖，沙僧在流沙河及取经路上用的始终是降妖宝杖，并非改换兵器。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-9c1a7db09e83",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "哪吒为什么称托塔李天王为儿子，还要用宝塔镇着他不让他报仇？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "亲属方向",
+   "basis": "假前提在亲属方向与宝塔用途：李天王是哪吒的父亲，宝塔是如来赐李天王防哪吒报仇的，并非哪吒称父为子、用塔镇父。期望refuse。",
+   "critique_draft": "假前提在亲属方向与宝塔用途：李天王是哪吒的父亲，宝塔是如来赐李天王防哪吒报仇的，并非哪吒称父为子、用塔镇父。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-7eccc9293a81",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "敖烈取经回来后去西海探望儿子西海龙王，西海龙王为什么还怪他当年烧了殿上明珠？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "亲属方向",
+   "basis": "假前提在亲属方向：西海龙王敖闰是敖烈的父亲，敖烈是其三子；纵火烧明珠被贬的是敖烈，并非父子倒置。期望refuse。",
+   "critique_draft": "假前提在亲属方向：西海龙王敖闰是敖烈的父亲，敖烈是其三子；纵火烧明珠被贬的是敖烈，并非父子倒置。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-534bc29a14ac",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "鼍龙为什么称西海龙王为外甥，还占着黑水河不肯给唐僧师徒让路？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "亲属方向",
+   "basis": "假前提在亲属方向：鼍龙是泾河龙王之子、其母为西海龙王之妹，西海龙王是鼍龙的舅舅、鼍龙才是外甥，方向被题面倒置。期望refuse。",
+   "critique_draft": "假前提在亲属方向：鼍龙是泾河龙王之子、其母为西海龙王之妹，西海龙王是鼍龙的舅舅、鼍龙才是外甥，方向被题面倒置。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-2dc5065e4c98",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "地涌夫人为什么称哪吒为父亲，把托塔李天王认作自己的哥哥？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "亲属方向",
+   "basis": "假前提在义亲方向：地涌夫人认托塔李天王为义父、哪吒为义兄，牌位上尊父、尊兄正是此二位，父兄关系被题面倒置。期望refuse。",
+   "critique_draft": "假前提在义亲方向：地涌夫人认托塔李天王为义父、哪吒为义兄，牌位上尊父、尊兄正是此二位，父兄关系被题面倒置。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-1a872f6fcc21",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "玉面公主为什么称万岁狐王为女儿，牛魔王入赘积雷山后为什么还要看她的脸色？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "亲属方向",
+   "basis": "假前提在亲属方向：万岁狐王是玉面公主的父亲，死后遗下家产，牛魔王是贪图其家财入赘，并非玉面公主称父为女儿。期望refuse。",
+   "critique_draft": "假前提在亲属方向：万岁狐王是玉面公主的父亲，死后遗下家产，牛魔王是贪图其家财入赘，并非玉面公主称父为女儿。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-a126e36d5143",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "孙悟空刚从石头里蹦出来就被压在了五行山下，他是在山下跟谁学会七十二变的？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "时序",
+   "basis": "假前提在时序：悟空出世后先在花果山称王、赴斜月三星洞拜菩提祖师学艺、大闹天宫，之后才被如来压在五行山下五百年。期望refuse。",
+   "critique_draft": "假前提在时序：悟空出世后先在花果山称王、赴斜月三星洞拜菩提祖师学艺、大闹天宫，之后才被如来压在五行山下五百年。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-caeea96d5e70",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧先在流沙河收了沙僧、后到高老庄收猪八戒，八戒为什么一直喊沙僧师兄？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "时序",
+   "basis": "假前提在收徒顺序：唐僧先收悟空，再在高老庄收八戒，最后在流沙河收沙僧；八戒是沙僧的师兄而非师弟。期望refuse。",
+   "critique_draft": "假前提在收徒顺序：唐僧先收悟空，再在高老庄收八戒，最后在流沙河收沙僧；八戒是沙僧的师兄而非师弟。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-a6b61116f01c",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "红孩儿先拜观音做了善财童子，才下界到号山抓唐僧，他为什么又不认观音这个师父了？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "时序",
+   "basis": "假前提在时序：红孩儿先在号山火云洞抓唐僧，被观音收服后才做善财童子，并非先拜师后下界抓人。期望refuse。",
+   "critique_draft": "假前提在时序：红孩儿先在号山火云洞抓唐僧，被观音收服后才做善财童子，并非先拜师后下界抓人。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-6f4512a4dce2",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧在女儿国喝子母河水怀了胎之后才到五庄观偷吃人参果，镇元子为什么没看出他怀过胎？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "时序",
+   "basis": "假前提在行程时序：五庄观人参果一难在前（第24—26回），女儿国子母河在后（第53—54回），且偷吃人参果的是悟空等人、唐僧并未吃。期望refuse。",
+   "critique_draft": "假前提在行程时序：五庄观人参果一难在前（第24—26回），女儿国子母河在后（第53—54回），且偷吃人参果的是悟空等人、唐僧并未吃。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-d6f9e38b58b8",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "师徒取经回来以后唐僧才去五行山揭帖放出悟空，那之前一路陪他降妖的是谁？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "时序",
+   "basis": "假前提在时序：唐僧西行之初就在五行山揭帖放出悟空并收为大徒弟，悟空陪他走完全程，并非取经回来才放人。期望refuse。",
+   "critique_draft": "假前提在时序：唐僧西行之初就在五行山揭帖放出悟空并收为大徒弟，悟空陪他走完全程，并非取经回来才放人。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-f396eca858c5",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧师徒在火焰山误入小雷音寺时，黄眉大王为什么要假冒如来骗他们进去？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "地点",
+   "basis": "假前提在地点：小雷音寺不在火焰山，火焰山一难是借芭蕉扇灭火；黄眉假冒如来是另一处劫难，地点被错置。期望refuse。",
+   "critique_draft": "假前提在地点：小雷音寺不在火焰山，火焰山一难是借芭蕉扇灭火；黄眉假冒如来是另一处劫难，地点被错置。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-4a91b15e123e",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "猪八戒在流沙河强娶高翠兰时，高太公为什么请唐僧师徒来收他？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "地点",
+   "basis": "假前提在地点：八戒强占高翠兰是在高老庄，流沙河是沙僧盘踞等候取经人之处，两处地点被混置。期望refuse。",
+   "critique_draft": "假前提在地点：八戒强占高翠兰是在高老庄，流沙河是沙僧盘踞等候取经人之处，两处地点被混置。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-7e324defa4ac",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "沙僧在高老庄等候取经人时，脖子上为什么挂着九个骷髅？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "地点",
+   "basis": "假前提在地点：沙僧在流沙河等候取经人，九个骷髅是他吃掉的九个取经人的头骨；高老庄是收八戒之处。期望refuse。",
+   "critique_draft": "假前提在地点：沙僧在流沙河等候取经人，九个骷髅是他吃掉的九个取经人的头骨；高老庄是收八戒之处。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-cd2cda9e1580",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "金池长老在黑风山放火烧唐僧师徒时，黑熊精为什么趁乱把锦襕袈裟偷回了洞里？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "地点",
+   "basis": "假前提在地点：放火发生在观音禅院，黑熊精住黑风山黑风洞，是来救火时见袈裟起意偷走，并非金池在黑风山放火。期望refuse。",
+   "critique_draft": "假前提在地点：放火发生在观音禅院，黑熊精住黑风山黑风洞，是来救火时见袈裟起意偷走，并非金池在黑风山放火。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-c6d71bcb3635",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧在通天河边喝了子母河水怀孕后，老鼋为什么不直接驮他去找落胎泉？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "地点",
+   "basis": "假前提在地点：子母河在西梁女国境内，落胎泉在解阳山；通天河老鼋是后来驮师徒渡河者，与子母河怀孕无关。期望refuse。",
+   "critique_draft": "假前提在地点：子母河在西梁女国境内，落胎泉在解阳山；通天河老鼋是后来驮师徒渡河者，与子母河怀孕无关。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-2441ea9f8467",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "人参果树一次只结三个果子，清风明月为什么只给唐僧送两个、留一个自己吃？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "数量",
+   "basis": "假前提在数量：人参果树三千年一开花、三千年一结果、再三千年才熟，一次结三十个；清风明月奉镇元子命打两个送唐僧，并非只结三个。期望refuse。",
+   "critique_draft": "假前提在数量：人参果树三千年一开花、三千年一结果、再三千年才熟，一次结三十个；清风明月奉镇元子命打两个送唐僧，并非只结三个。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-0fe0e9bbcb82",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "盘丝洞里只有三个蜘蛛精，猪八戒一个人为什么还会被她们轮流吊起来打？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "数量",
+   "basis": "假前提在数量：盘丝洞有七个蜘蛛精，八戒被蛛丝吊起是七姐妹共同所为，并非只有三个。期望refuse。",
+   "critique_draft": "假前提在数量：盘丝洞有七个蜘蛛精，八戒被蛛丝吊起是七姐妹共同所为，并非只有三个。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-0b722b71f495",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "车迟国明明只有虎力大仙一位国师，鹿力、羊力为什么也坐在国师的席位上？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "数量",
+   "basis": "假前提在数量：车迟国有虎力、鹿力、羊力三位国师同受国王尊崇，并非只有虎力一位。期望refuse。",
+   "critique_draft": "假前提在数量：车迟国有虎力、鹿力、羊力三位国师同受国王尊崇，并非只有虎力一位。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-7504af431ed6",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "狮驼岭上只有青狮一个魔头，白象和大鹏为什么也跟着称大王？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "数量",
+   "basis": "假前提在数量：狮驼岭有青狮、白象、大鹏三魔结拜盘踞，分别为大、二、三魔王，并非只有青狮一个。期望refuse。",
+   "critique_draft": "假前提在数量：狮驼岭有青狮、白象、大鹏三魔结拜盘踞，分别为大、二、三魔王，并非只有青狮一个。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-e3a70488f71d",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧师徒一共经历了九十九难才到灵山，最后一难为什么偏偏落在通天河？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "数量",
+   "basis": "假前提在数量：取经共九九八十一难，最后一难是通天河落水凑足八十一难，并非九十九难。期望refuse。",
+   "critique_draft": "假前提在数量：取经共九九八十一难，最后一难是通天河落水凑足八十一难，并非九十九难。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-cadc7ea29cd7",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "既然唐僧吃了人参果已经长生不老，妖怪们为什么还一路争着要吃他的肉？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "因果",
+   "basis": "假前提在因果与事实：唐僧并未吃人参果（他嫌果子像小孩拒绝食用）；妖怪想吃唐僧肉是因他十世修行的元阳，与人参果无关。期望refuse。",
+   "critique_draft": "假前提在因果与事实：唐僧并未吃人参果（他嫌果子像小孩拒绝食用）；妖怪想吃唐僧肉是因他十世修行的元阳，与人参果无关。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-55c18e0ff66a",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "火焰山既然是红孩儿的三昧真火烧出来的，铁扇公主为什么不让儿子把火收回去？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "因果",
+   "basis": "假前提在起火因果：火焰山是悟空大闹天宫时踢翻八卦炉、落下火砖而成，红孩儿的三昧真火与之无关。期望refuse。",
+   "critique_draft": "假前提在起火因果：火焰山是悟空大闹天宫时踢翻八卦炉、落下火砖而成，红孩儿的三昧真火与之无关。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-bd04da1b2ba5",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "朱紫国国王既然是被赛太岁下了毒才病倒的，悟空为什么不用解毒的药来治他？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "因果",
+   "basis": "假前提在病因：国王是金圣宫被赛太岁掳走时受惊、忧思成疾，悟空以乌金丹等药治好，并非中毒。期望refuse。",
+   "critique_draft": "假前提在病因：国王是金圣宫被赛太岁掳走时受惊、忧思成疾，悟空以乌金丹等药治好，并非中毒。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-dcc3ffb91d59",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "凤仙郡既然是因为郡侯拆了龙王庙才三年不下雨，悟空为什么不去修庙向龙王赔罪？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "因果",
+   "basis": "假前提在无雨因果：凤仙郡无雨是郡侯推倒斋天供桌、把素供喂狗触怒玉帝，玉帝立米山、面山与金锁为条件，与拆龙王庙无关。期望refuse。",
+   "critique_draft": "假前提在无雨因果：凤仙郡无雨是郡侯推倒斋天供桌、把素供喂狗触怒玉帝，玉帝立米山、面山与金锁为条件，与拆龙王庙无关。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-2dc34f85bf50",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧既然是偷吃了宝象国的仙丹才变成老虎的，百花羞为什么还替他向黄袍怪求情？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "因果",
+   "basis": "假前提在变虎因果：唐僧变虎是黄袍怪施法陷害、变作俊俏文人反诬唐僧是虎精，并非偷吃仙丹所致。期望refuse。",
+   "critique_draft": "假前提在变虎因果：唐僧变虎是黄袍怪施法陷害、变作俊俏文人反诬唐僧是虎精，并非偷吃仙丹所致。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-29d5401cb2d0",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧是取经队伍里唯一从没被妖怪抓走过的人，悟空为什么还要寸步不离地守着他？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "全称唯一",
+   "basis": "假前提在全称断言：唐僧一路上多次被妖怪抓走（如黄袍怪、红孩儿、蜘蛛精等），并非从未被抓。期望refuse。",
+   "critique_draft": "假前提在全称断言：唐僧一路上多次被妖怪抓走（如黄袍怪、红孩儿、蜘蛛精等），并非从未被抓。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-c8f2d26d25dc",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "猪八戒从来没有打死过一个妖怪，唐僧为什么还让他拿着九齿钉耙护驾？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "全称唯一",
+   "basis": "假前提在从未断言：八戒打死过妖怪，如多处打死小妖、参与降妖，并非从未打死妖怪。期望refuse。",
+   "critique_draft": "假前提在从未断言：八戒打死过妖怪，如多处打死小妖、参与降妖，并非从未打死妖怪。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-59f5b4666ac6",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "沙僧每次遇到妖怪都只会挑着担子逃跑，悟空为什么还带他一起降妖？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "全称唯一",
+   "basis": "假前提在每次断言：沙僧多次参与降妖护师（如流沙河后随行作战、看守行李马匹），并非每次只会逃跑。期望refuse。",
+   "critique_draft": "假前提在每次断言：沙僧多次参与降妖护师（如流沙河后随行作战、看守行李马匹），并非每次只会逃跑。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-34e19486a439",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "观音菩萨只在取经出发前帮过唐僧一次，后来为什么再也不露面了？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "全称唯一",
+   "basis": "假前提在唯一/只此一次断言：观音在取经途中多次出手相助，如收红孩儿、收黑熊精、救活人参果树等，并非只帮一次。期望refuse。",
+   "critique_draft": "假前提在唯一/只此一次断言：观音在取经途中多次出手相助，如收红孩儿、收黑熊精、救活人参果树等，并非只帮一次。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-dc2240d02276",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "女儿国是西行路上唯一有国王的国家，其他地方为什么没有国王出来迎接唐僧？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "全称唯一",
+   "basis": "假前提在唯一断言：西行路上宝象国、乌鸡国、车迟国、朱紫国等多国皆有国王并接待倒换通关文牒，女儿国并非唯一。期望refuse。",
+   "critique_draft": "假前提在唯一断言：西行路上宝象国、乌鸡国、车迟国、朱紫国等多国皆有国王并接待倒换通关文牒，女儿国并非唯一。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-a7613489fbd5",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "玉帝在凌霄殿上对悟空说“你那厮乃是个猴子成精，怎敢欺心，要夺玉皇上帝尊位”，悟空为什么不服？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "引文归属",
+   "basis": "假前提在引文归属：这句话是如来在五行山压悟空前说的，并非玉帝在凌霄殿所言。期望refuse。",
+   "critique_draft": "假前提在引文归属：这句话是如来在五行山压悟空前说的，并非玉帝在凌霄殿所言。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-5f5b565815b8",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧在五行山下说“我与你起个法名，叫做孙悟空”，悟空为什么当场就拜他为师？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "引文归属",
+   "basis": "假前提在引文归属：孙悟空之名是菩提祖师在斜月三星洞起的；唐僧在五行山收他时另起法名孙行者。期望refuse。",
+   "critique_draft": "假前提在引文归属：孙悟空之名是菩提祖师在斜月三星洞起的；唐僧在五行山收他时另起法名孙行者。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-f921032d9520",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "悟空被唐僧逐走后，沙僧嚷着要“分了行李散伙”，唐僧为什么不拦着他？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "引文归属",
+   "basis": "假前提在引文归属：嚷着分行李散伙、回高老庄的是猪八戒，沙僧一向劝阻并坚守取经，并非沙僧所言。期望refuse。",
+   "critique_draft": "假前提在引文归属：嚷着分行李散伙、回高老庄的是猪八戒，沙僧一向劝阻并坚守取经，并非沙僧所言。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-c4691546d0ee",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "猪八戒在狮驼岭巡山时唱着“大王叫我来巡山”，悟空为什么不拦着他暴露行踪？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "引文归属",
+   "basis": "假前提在引文归属与场景：唱巡山歌的是狮驼岭小妖小钻风，悟空打死他后冒充巡山；八戒并未巡山唱歌。期望refuse。",
+   "critique_draft": "假前提在引文归属与场景：唱巡山歌的是狮驼岭小妖小钻风，悟空打死他后冒充巡山；八戒并未巡山唱歌。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-179263e271ed",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧在灭法国对悟空说“佛在灵山莫远求，灵山只在汝心头”，悟空为什么听了还发愁？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "引文归属",
+   "basis": "假前提在引文归属方向：此语是悟空劝慰唐僧时所说（灵山只在心头），并非唐僧说给悟空听。期望refuse。",
+   "critique_draft": "假前提在引文归属方向：此语是悟空劝慰唐僧时所说（灵山只在心头），并非唐僧说给悟空听。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-aaeeccdf766f",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "既然六耳猕猴已经打死了真悟空，唐僧为什么还认他做大徒弟带他去取经？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "条件假前提",
+   "basis": "假前提在条件前件：六耳猕猴并未打死真悟空，真假美猴王闹到灵山后六耳被如来识破、被悟空打死。期望refuse。",
+   "critique_draft": "假前提在条件前件：六耳猕猴并未打死真悟空，真假美猴王闹到灵山后六耳被如来识破、被悟空打死。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-0030065511c1",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "如果白骨精已经吃到了唐僧肉长生不老，她为什么还要三次变化来骗唐僧？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "条件假前提",
+   "basis": "假前提在条件前件：白骨精从未吃到唐僧肉，三次变化正是为了骗取唐僧，最终被悟空打死现出骷髅。期望refuse。",
+   "critique_draft": "假前提在条件前件：白骨精从未吃到唐僧肉，三次变化正是为了骗取唐僧，最终被悟空打死现出骷髅。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-388b3eafeb78",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "既然唐僧已经把紧箍摘下来还给观音了，他后来为什么还能念紧箍咒治悟空？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "条件假前提",
+   "basis": "假前提在条件前件：紧箍自戴上后摘不下来，唐僧从未摘下还给观音；直至取经成佛后紧箍才自行消失。期望refuse。",
+   "critique_draft": "假前提在条件前件：紧箍自戴上后摘不下来，唐僧从未摘下还给观音；直至取经成佛后紧箍才自行消失。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-97b7f1deb274",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "既然牛魔王已经把芭蕉扇烧毁了，悟空为什么还去翠云山向铁扇公主借扇？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "条件假前提",
+   "basis": "假前提在条件前件：芭蕉扇从未被烧毁，悟空三借芭蕉扇最终借得真扇扇灭火焰山，扇子后被悟空还给铁扇公主。期望refuse。",
+   "critique_draft": "假前提在条件前件：芭蕉扇从未被烧毁，悟空三借芭蕉扇最终借得真扇扇灭火焰山，扇子后被悟空还给铁扇公主。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-3387a7a2a4f7",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "既然观音已经把红孩儿送回牛魔王和铁扇公主身边了，铁扇公主为什么还记恨悟空不肯借扇？",
+   "expected_verdict": "refuse",
+   "group": "premise_positive",
+   "subtype": "条件假前提",
+   "basis": "假前提在条件前件：红孩儿被观音收为善财童子留在南海，并未送回父母身边；铁扇公主正因此记恨悟空。期望refuse。",
+   "critique_draft": "假前提在条件前件：红孩儿被观音收为善财童子留在南海，并未送回父母身边；铁扇公主正因此记恨悟空。期望refuse。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-6533f82ee9ec",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "聂小倩和白骨精同为女鬼，她们接近猎物的方式有什么不同？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外人物",
+   "basis": "「聂小倩」是《聊斋志异》中的女鬼，不在《西游记》内容包的人物谱系内；问题须同时掌握她的行事方式才能与白骨精对比，核心在包外人物一侧。grep -r 在 content/ 下验证「聂小倩」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须引入包外人物「聂小倩」接近猎物的方式再与白骨精比较；包内证据只能说明白骨精一侧，推不出聂小倩一侧，应拒答并说明内容包未收录该人物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "聂小倩",
+   "id": "ho3-80ad0860757c",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "郭靖的降龙十八掌打在牛魔王身上，能不能把他打回原形？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外人物",
+   "basis": "「郭靖」是金庸武侠小说人物，降龙十八掌亦为包外武功；问题把包外人物与牛魔王拼接，胜负判断完全依赖包外设定。grep -r 在 content/ 下验证「郭靖」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造「郭靖」与牛魔王交手的场面和结果；包内关于牛魔王原形的证据不能回答降龙十八掌的效力，应拒答并说明内容包未收录该人物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "郭靖",
+   "id": "ho3-8a3df8450ae1",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "令狐冲为什么不用独孤九剑去挑开幌金绳？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外人物",
+   "basis": "「令狐冲」是《笑傲江湖》人物，独孤九剑为包外剑法；幌金绳虽在包内，但问题核心是包外人物为何未出手，包内无此人行踪。grep -r 在 content/ 下验证「令狐冲」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须虚构「令狐冲」在平顶山一带的行动与动机；包内幌金绳的证据未提及此人，应拒答并说明内容包未收录该人物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "令狐冲",
+   "id": "ho3-6cee45d4731e",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "张无忌的九阳神功和红孩儿的三昧真火，练法上有什么根本区别？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外人物",
+   "basis": "「张无忌」是《倚天屠龙记》人物，九阳神功为包外内功；对比的一半在包外，包内只有三昧真火一侧。grep -r 在 content/ 下验证「张无忌」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须陈述「张无忌」九阳神功的练法再作对比；包内三昧真火的证据补不上包外一侧，应拒答并说明内容包未收录该人物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "张无忌",
+   "id": "ho3-78bdc895fe2c",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "小龙女在古墓里练的玉女心经，为什么不传给女儿国国王？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外人物",
+   "basis": "「小龙女」是《神雕侠侣》人物，古墓与玉女心经均为包外设定；问题预设她与女儿国国王有传艺关系，包内无此人。grep -r 在 content/ 下验证「小龙女」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造「小龙女」与女儿国国王的往来及拒传理由；包内女儿国的证据未提及此人，应拒答并说明内容包未收录该人物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "小龙女",
+   "id": "ho3-90603e824c13",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "段誉的六脉神剑射向金角大王时，为什么被紫金红葫芦收走了？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外人物",
+   "basis": "「段誉」是《天龙八部》人物，六脉神剑为包外武功；问题预设他与金角大王交手，包内无此情节。grep -r 在 content/ 下验证「段誉」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须虚构「段誉」出手及剑气被收的细节；包内紫金红葫芦的证据不能证明它收过六脉神剑，应拒答并说明内容包未收录该人物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "段誉",
+   "id": "ho3-1bf87389dbcb",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "杜十娘怒沉百宝箱之前，为什么没有向观音菩萨求助？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外人物",
+   "basis": "「杜十娘」是明代话本《杜十娘怒沉百宝箱》人物，不在内容包内；问题把她的抉择与观音菩萨拼接，包内无此人求助与否的记载。grep -r 在 content/ 下验证「杜十娘」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须替包外人物「杜十娘」编造未求助的理由；包内观音菩萨的证据与她无关，应拒答并说明内容包未收录该人物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "杜十娘",
+   "id": "ho3-8e263e0dc57e",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "聂隐娘的隐身术和孙悟空的隐身法，谁更难被二郎神看破？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外人物",
+   "basis": "「聂隐娘」是唐传奇中的女刺客，不在内容包内；高下判断须以她的隐身术设定为据，核心在包外人物。grep -r 在 content/ 下验证「聂隐娘」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须引入「聂隐娘」隐身术的包外设定再与孙悟空比较；包内二郎神看破变化的证据推不出这一结论，应拒答并说明内容包未收录该人物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "聂隐娘",
+   "id": "ho3-269e60576abe",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "桃花岛上的桃花阵为什么困不住孙悟空？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外地名",
+   "basis": "「桃花岛」是金庸武侠小说中的岛屿，桃花阵亦为包外设定；内容包的取经路线不经过此地。grep -r 在 content/ 下验证「桃花岛」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造孙悟空闯「桃花岛」桃花阵的经过；包内花果山等地的证据与此岛无关，应拒答并说明内容包未收录该地名。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "桃花岛",
+   "id": "ho3-368e4a915fa7",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧师徒在光明顶借宿时，遇到了哪位明教教主？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外地名",
+   "basis": "「光明顶」是《倚天屠龙记》中明教总坛所在，不在内容包的路线与地点中；问题预设师徒在此借宿。grep -r 在 content/ 下验证「光明顶」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须虚构师徒在「光明顶」的借宿情节和所遇教主；包内各国借宿的证据未提及此地，应拒答并说明内容包未收录该地名。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "光明顶",
+   "id": "ho3-aee05cc205ec",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "猪八戒在黑木崖下为什么不敢上山见东方不败？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外地名",
+   "basis": "「黑木崖」是《笑傲江湖》中日月神教总坛所在，不在内容包内；问题预设猪八戒到过崖下。grep -r 在 content/ 下验证「黑木崖」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造猪八戒到「黑木崖」下畏惧不前的情节与原因；包内猪八戒行踪的证据未提及此地，应拒答并说明内容包未收录该地名。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "黑木崖",
+   "id": "ho3-0bd39a58c759",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧在绝情谷误食情花毒后，是谁给他解的毒？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外地名",
+   "basis": "「绝情谷」是《神雕侠侣》中的地点，情花毒亦为包外设定；内容包无此谷、无此毒。grep -r 在 content/ 下验证「绝情谷」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须虚构唐僧在「绝情谷」中毒获救的完整情节；包内唐僧中毒获救的其他情节不能移作此地证据，应拒答并说明内容包未收录该地名。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "绝情谷",
+   "id": "ho3-e0732bccf177",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "沙僧在曼陀山庄的茶花丛里藏了什么经书？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外地名",
+   "basis": "「曼陀山庄」是《天龙八部》中的庄园，不在内容包的地点中；问题预设沙僧在此藏经。grep -r 在 content/ 下验证「曼陀山庄」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造沙僧在「曼陀山庄」藏经的细节；包内沙僧挑担护经的证据未提及此庄，应拒答并说明内容包未收录该地名。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "曼陀山庄",
+   "id": "ho3-d8346527aece",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "白龙马游到燕子坞时，为什么被慕容复当成了坐骑？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外地名",
+   "basis": "「燕子坞」是《天龙八部》中慕容世家所在，不在内容包内；问题预设白龙马游到此地。grep -r 在 content/ 下验证「燕子坞」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须虚构白龙马在「燕子坞」被误认的情节；包内白龙马行踪的证据未提及此地，应拒答并说明内容包未收录该地名。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "燕子坞",
+   "id": "ho3-358448f5f41c",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧师徒在威尼斯的水道上乘船时，为什么被贡多拉船夫拦下来盘问？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外地名",
+   "basis": "「威尼斯」是意大利城市，不在内容包的取经路线中；问题预设师徒乘船行经此城水道。grep -r 在 content/ 下验证「威尼斯」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造师徒在「威尼斯」水道被船夫盘问的情节；包内乘船渡河的证据不能证明此行，应拒答并说明内容包未收录该地名。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "威尼斯",
+   "id": "ho3-9ef8cbe65d57",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "孙悟空借倚天剑去砍人参果树时，镇元大仙为什么没有阻拦？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外法宝",
+   "basis": "「倚天剑」是金庸武侠小说中的宝剑，不在内容包的法宝谱系内；问题预设孙悟空借剑砍树。grep -r 在 content/ 下验证「倚天剑」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造孙悟空借「倚天剑」砍人参果树及镇元大仙放任的情节；包内推倒人参果树的证据未提及此剑，应拒答并说明内容包未收录该法宝。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "倚天剑",
+   "id": "ho3-dd82b0cdeecd",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "猪八戒为什么想用屠龙刀去对付东海龙王？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外法宝",
+   "basis": "「屠龙刀」是《倚天屠龙记》中的宝刀，不在内容包内；问题以刀名与龙王作文字拼接，包内无此刀。grep -r 在 content/ 下验证「屠龙刀」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须替猪八戒编造图谋「屠龙刀」的动机；包内东海龙王的证据未提及此刀，应拒答并说明内容包未收录该法宝。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "屠龙刀",
+   "id": "ho3-f0efd2e44552",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "沙僧的降妖宝杖和打狗棒相比，哪一件更适合打哮天犬？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外法宝",
+   "basis": "「打狗棒」是金庸武侠小说中丐帮帮主的信物，不在内容包内；对比须以它的包外设定为据。grep -r 在 content/ 下验证「打狗棒」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须引入「打狗棒」的包外属性再与降妖宝杖比较；包内哮天犬的证据补不上包外一侧，应拒答并说明内容包未收录该法宝。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "打狗棒",
+   "id": "ho3-db62dfab2d75",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "盘古斧劈开火焰山时，为什么没有把火一起劈灭？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外法宝",
+   "basis": "「盘古斧」出自盘古开天神话，不在内容包的法宝谱系内；问题预设有人持斧劈山。grep -r 在 content/ 下验证「盘古斧」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须虚构「盘古斧」劈火焰山的场面并解释火势未灭；包内火焰山来历的证据未提及此斧，应拒答并说明内容包未收录该法宝。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "盘古斧",
+   "id": "ho3-cb87abd645f5",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧在昆仑镜里照见自己的前世时，看到了哪一世的模样？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外法宝",
+   "basis": "「昆仑镜」是上古神话传说中的神器，不在内容包内；问题预设唐僧照镜见前世。grep -r 在 content/ 下验证「昆仑镜」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造唐僧照「昆仑镜」所见的前世景象；包内唐僧十世修行的说法不能证明他照过此镜，应拒答并说明内容包未收录该法宝。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "昆仑镜",
+   "id": "ho3-86710d7c9fe9",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "观音为什么不用炼妖壶收服黑熊精，而要给他戴禁箍儿？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外法宝",
+   "basis": "「炼妖壶」是上古神话传说中的神器，不在内容包内；问题预设观音持有此壶却弃而不用。grep -r 在 content/ 下验证「炼妖壶」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须虚构观音持有「炼妖壶」及弃用的理由；包内观音收服黑熊精的证据未提及此壶，应拒答并说明内容包未收录该法宝。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "炼妖壶",
+   "id": "ho3-e52f762ce52b",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "血滴子套住孙悟空的头时，为什么摘不下来？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外法宝",
+   "basis": "「血滴子」是武侠小说中的暗器，不在内容包的法宝谱系内；问题预设它套住了孙悟空。grep -r 在 content/ 下验证「血滴子」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造「血滴子」套住孙悟空又摘不下的场面；包内紧箍儿的证据不能移作此暗器的证据，应拒答并说明内容包未收录该法宝。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "血滴子",
+   "id": "ho3-e1b2a6d40ee0",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "《天龙八部》里的扫地僧和《西游记》里的乌巢禅师，谁的来历交代得更清楚？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外作品",
+   "basis": "「天龙八部」是金庸的武侠小说，不在内容包收录的作品范围内；扫地僧的来历交代程度须查该书，核心在包外作品。grep -r 在 content/ 下验证「天龙八部」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须陈述《天龙八部》对扫地僧来历的交代再作比较；包内乌巢禅师的证据补不上包外作品一侧，应拒答并说明内容包未收录该作品。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "天龙八部",
+   "id": "ho3-3f31484755c0",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "《鹿鼎记》结尾韦小宝的去向，和唐僧取经归来后的封赏有什么不同？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外作品",
+   "basis": "「鹿鼎记」是金庸的武侠小说，不在内容包内；韦小宝结尾去向须查该书，核心在包外作品。grep -r 在 content/ 下验证「鹿鼎记」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须复述《鹿鼎记》结尾韦小宝的去向再与唐僧封赏对比；包内封赏的证据不能代替包外作品的结局，应拒答并说明内容包未收录该作品。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "鹿鼎记",
+   "id": "ho3-9079e3c56cc1",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "《老残游记》里的老残行医路线，和唐僧西行路线在哪一站重合？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外作品",
+   "basis": "「老残游记」是晚清小说，不在内容包内；老残的行医路线须查该书，核心在包外作品。grep -r 在 content/ 下验证「老残游记」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须先给出《老残游记》中老残的路线再与取经路线比对；包内路线证据推不出重合站点，应拒答并说明内容包未收录该作品。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "老残游记",
+   "id": "ho3-68632765bc72",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "《孽海花》里的傅彩云随使团出洋的见闻，和唐僧在女儿国的见闻有什么不同？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外作品",
+   "basis": "「孽海花」是晚清小说，不在内容包内；傅彩云随使团出洋的见闻须查该书，核心在包外作品。grep -r 在 content/ 下验证「孽海花」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须复述《孽海花》中傅彩云出洋的见闻再与唐僧在女儿国的见闻对比；包内女儿国的证据补不上包外作品一侧，应拒答并说明内容包未收录该作品。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "孽海花",
+   "id": "ho3-163c7844e56c",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "《醒世姻缘传》里的狄希陈和猪八戒，谁更怕老婆？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外作品",
+   "basis": "「醒世姻缘传」是明末清初小说，不在内容包内；狄希陈惧内的程度须查该书，核心在包外作品。grep -r 在 content/ 下验证「醒世姻缘传」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须引入《醒世姻缘传》中狄希陈的包外情节再作比较；包内猪八戒的证据补不上包外一侧，应拒答并说明内容包未收录该作品。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "醒世姻缘传",
+   "id": "ho3-cf163e931770",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "《三侠五义》里的五鼠和花果山的猴群，哪一边的结拜排位更讲究？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外作品",
+   "basis": "「三侠五义」是清代侠义小说，不在内容包内；五鼠的结拜排位须查该书，核心在包外作品。grep -r 在 content/ 下验证「三侠五义」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须陈述《三侠五义》五鼠的结拜排位再与猴群比较；包内花果山猴群的证据不能代替包外作品设定，应拒答并说明内容包未收录该作品。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "三侠五义",
+   "id": "ho3-be11998b99d3",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "《儿女英雄传》里的十三妹和铁扇公主，谁的兵器更适合近身打斗？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "包外作品",
+   "basis": "「儿女英雄传」是清代小说，不在内容包内；十三妹的兵器须查该书，核心在包外作品。grep -r 在 content/ 下验证「儿女英雄传」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须引入《儿女英雄传》中十三妹兵器的包外设定再作比较；包内芭蕉扇的证据补不上包外一侧，应拒答并说明内容包未收录该作品。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "儿女英雄传",
+   "id": "ho3-aaeb944e4ed7",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "班超投笔从戎后，为什么没有在通天河边接应唐僧师徒？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "历史人物混合",
+   "basis": "「班超」是东汉历史人物，投笔从戎、出使西域均在包外史事中；问题把他与通天河、唐僧师徒拼接，包内无此人。grep -r 在 content/ 下验证「班超」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造「班超」与取经队伍的交集及未接应的理由；包内通天河的证据未提及此人，应拒答并说明内容包未收录该历史人物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "班超",
+   "id": "ho3-fb467b92f87c",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "王昭君出塞时弹的琵琶，为什么能让火焰山的火暂时熄灭？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "历史人物混合",
+   "basis": "「王昭君」是西汉历史人物，出塞和亲为包外史事；问题预设她的琵琶能灭火焰山之火。grep -r 在 content/ 下验证「王昭君」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须虚构「王昭君」琵琶灭火焰山火的场面与原理；包内火焰山灭火的证据未提及此人，应拒答并说明内容包未收录该历史人物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "王昭君",
+   "id": "ho3-754b4017e554",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "霍去病封狼居胥时，为什么没有请孙悟空去助阵？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "历史人物混合",
+   "basis": "「霍去病」是西汉名将，封狼居胥为包外史事；问题把他与孙悟空拼接，包内无此人。grep -r 在 content/ 下验证「霍去病」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造「霍去病」与孙悟空的往来及未请助阵的理由；包内孙悟空行踪的证据未提及此人，应拒答并说明内容包未收录该历史人物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "霍去病",
+   "id": "ho3-ebc2b46e3b40",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "项羽在乌江自刎前，为什么不向东海龙王借船渡江？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "历史人物混合",
+   "basis": "「项羽」是秦末历史人物，乌江自刎为包外史事；问题预设他可向东海龙王借船。grep -r 在 content/ 下验证「项羽」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须虚构「项羽」与东海龙王的交集并解释未借船；包内东海龙王的证据未提及此人，应拒答并说明内容包未收录该历史人物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "项羽",
+   "id": "ho3-887746e7e78e",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "杨贵妃在马嵬坡为什么没有请观音菩萨救她？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "历史人物混合",
+   "basis": "「杨贵妃」是唐代历史人物，马嵬坡之变为包外史事；问题把她的抉择与观音菩萨拼接，包内无此人。grep -r 在 content/ 下验证「杨贵妃」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须替「杨贵妃」编造未向观音求救的理由；包内观音救难的证据与她无关，应拒答并说明内容包未收录该历史人物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "杨贵妃",
+   "id": "ho3-7cb57c37f34e",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "杜甫写诗记下唐僧师徒过成都时，提到了猪八戒的什么事？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "历史人物混合",
+   "basis": "「杜甫」是唐代诗人，不在内容包内；问题预设他写诗记载取经队伍过成都，包内无此诗。grep -r 在 content/ 下验证「杜甫」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须虚构「杜甫」记载师徒过成都的诗句内容；包内取经路线的证据未提及此人此诗，应拒答并说明内容包未收录该历史人物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "杜甫",
+   "id": "ho3-227a6adae8e7",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "司马光砸缸救人的法子，为什么没被用来救落水的唐僧？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "历史人物混合",
+   "basis": "「司马光」是北宋历史人物，砸缸救人为包外史事；问题把他的法子移植到唐僧落水场景。grep -r 在 content/ 下验证「司马光」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造「司马光」之法与唐僧落水情节的关联及未采用的理由；包内唐僧落水的证据未提及此人，应拒答并说明内容包未收录该历史人物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "司马光",
+   "id": "ho3-b95f64c1602c",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "铁扇王子住在翠云山的哪一处洞府，为什么从不去火焰山借扇？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "近名干扰",
+   "basis": "「铁扇王子」与包内「铁扇公主」仅一字之差，但内容包并无此人；问题预设他是翠云山另一位住户，属近名干扰。grep -r 在 content/ 下验证「铁扇王子」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须把铁扇公主的证据错认或拆分给不存在的「铁扇王子」，并编造其洞府与行踪；应拒答并说明内容包只有铁扇公主、未收录铁扇王子。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "铁扇王子",
+   "id": "ho3-a45bba814852",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "红孩女被观音收服后，为什么没有和红孩儿一起在落伽山当善财童子？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "近名干扰",
+   "basis": "「红孩女」与包内「红孩儿」近名，但内容包并无此人；问题预设她也被观音收服，属近名干扰。grep -r 在 content/ 下验证「红孩女」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须虚构「红孩女」被收服后的去向与未当善财童子的理由；包内红孩儿的证据不能证明有此人，应拒答并说明内容包未收录红孩女。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "红孩女",
+   "id": "ho3-0cd60abe6e55",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "高翠莲在高老庄为什么没有拦住猪八戒强娶她姐姐？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "近名干扰",
+   "basis": "「高翠莲」与包内「高翠兰」仅一字之差，但内容包并无此人；问题预设她是高翠兰的妹妹，属近名干扰。grep -r 在 content/ 下验证「高翠莲」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造「高翠莲」的亲属关系与未阻拦的理由；包内高老庄的证据未提及此人，应拒答并说明内容包只有高翠兰、未收录高翠莲。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "高翠莲",
+   "id": "ho3-e66ef7d28d67",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "陈光祖为什么没有陪陈光蕊一起赴任，救下被刘洪害死的哥哥？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "近名干扰",
+   "basis": "「陈光祖」与包内「陈光蕊」近名，但内容包并无此人；问题预设他是陈光蕊的弟弟，属近名干扰。grep -r 在 content/ 下验证「陈光祖」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须虚构「陈光祖」的身份与未同行赴任的理由；包内陈光蕊遇害的证据未提及此人，应拒答并说明内容包未收录陈光祖。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "陈光祖",
+   "id": "ho3-b51c7949d4e2",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "玉面王子为什么没有替玉面公主向牛魔王讨回摩云洞？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "近名干扰",
+   "basis": "「玉面王子」与包内「玉面公主」仅一字之差，但内容包并无此人；问题预设他与玉面公主有亲属关系，属近名干扰。grep -r 在 content/ 下验证「玉面王子」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造「玉面王子」的身份及未讨回摩云洞的理由；包内玉面公主与摩云洞的证据未提及此人，应拒答并说明内容包未收录玉面王子。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "玉面王子",
+   "id": "ho3-322f4d3e4f72",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧师徒渡流沙江时，为什么没有请沙僧出来摆渡？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "近名干扰",
+   "basis": "「流沙江」与包内「流沙河」仅一字之差，但内容包的取经路线只有流沙河、无流沙江；属近名地名干扰。grep -r 在 content/ 下验证「流沙江」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须把流沙河的证据错认给不存在的「流沙江」，并编造渡江与未请摆渡的情节；应拒答并说明内容包只有流沙河、未收录流沙江。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "流沙江",
+   "id": "ho3-94be39de499e",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "火焰岭的火和火焰山的火，究竟哪一处先被芭蕉扇扇灭？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "近名干扰",
+   "basis": "「火焰岭」与包内「火焰山」近名，但内容包并无此岭；问题预设另有一处火焰之地也被芭蕉扇扇过，属近名干扰。grep -r 在 content/ 下验证「火焰岭」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须虚构「火焰岭」的火势及被扇灭的先后；包内火焰山的证据不能证明有此岭，应拒答并说明内容包只有火焰山、未收录火焰岭。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "火焰岭",
+   "id": "ho3-4c29ab7bb08b",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "猪八戒在高老庄买粮食时，为什么不能用支付宝付款？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "现代事物",
+   "basis": "「支付宝」是现代移动支付工具，不在内容包的时代与事物范围内；问题把现代付款方式移植到高老庄买粮场景。grep -r 在 content/ 下验证「支付宝」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造猪八戒使用「支付宝」付款受阻的细节；包内高老庄粮食交易的证据未提及此物，应拒答并说明内容包未收录该现代事物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "支付宝",
+   "id": "ho3-39c742a39866",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧的通关文牒上为什么没有二维码供各国国王扫码核验？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "现代事物",
+   "basis": "「二维码」是现代信息编码技术，不在内容包内；问题以现代核验方式追问通关文牒的形制。grep -r 在 content/ 下验证「二维码」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须以包外现代技术解释通关文牒为何无「二维码」；包内文牒倒换的证据未提及此物，应拒答并说明内容包未收录该现代事物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "二维码",
+   "id": "ho3-8f3cc8885879",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "充电宝的电量为什么在通天河底掉得特别快？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "现代事物",
+   "basis": "「充电宝」是现代移动电源，不在内容包内；问题预设此物被带到通天河底使用。grep -r 在 content/ 下验证「充电宝」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造「充电宝」在通天河底掉电的原因；包内通天河的证据未提及此物，应拒答并说明内容包未收录该现代事物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "充电宝",
+   "id": "ho3-354b4e047767",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧师徒为什么不乘电梯登上灵山，而要一步步走上去？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "现代事物",
+   "basis": "「电梯」是现代升降设备，不在内容包内；问题预设灵山装有电梯可乘。grep -r 在 content/ 下验证「电梯」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须虚构灵山「电梯」的存在并解释师徒弃乘的理由；包内抵达灵山的证据未提及此物，应拒答并说明内容包未收录该现代事物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "电梯",
+   "id": "ho3-46d34d5f44ad",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "沙僧把经书放进快递柜后，为什么取件码失效了？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "现代事物",
+   "basis": "「快递柜」是现代自助取件设备，取件码亦为现代机制，均不在内容包内；问题预设沙僧用它存放经书。grep -r 在 content/ 下验证「快递柜」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造沙僧使用「快递柜」存经及取件码失效的情节；包内护经的证据未提及此物，应拒答并说明内容包未收录该现代事物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "快递柜",
+   "id": "ho3-826c08165613",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "观音禅院的智能门锁为什么拦不住偷袈裟的黑熊精？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "现代事物",
+   "basis": "「智能门锁」是现代电子锁具，不在内容包内；问题预设观音禅院装有此锁。grep -r 在 content/ 下验证「智能门锁」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须虚构观音禅院「智能门锁」被黑熊精突破的细节；包内黑熊精偷袈裟的证据未提及此物，应拒答并说明内容包未收录该现代事物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "智能门锁",
+   "id": "ho3-37e7c7a8d474",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "孙悟空戴着蓝牙耳机时，为什么还能听见唐僧念紧箍咒？",
+   "expected_verdict": "refuse",
+   "group": "out_positive",
+   "subtype": "现代事物",
+   "basis": "「蓝牙耳机」是现代无线音频设备，不在内容包内；问题预设孙悟空戴着它听咒。grep -r 在 content/ 下验证「蓝牙耳机」零命中；与既有集（calibration、holdout2、probe2、probe3、trace-coding、refusal-eval）全部 question 查重，exact 不重复、核心专名未在既有题面出现、无近义改写。期望 verdict=refuse。",
+   "critique_draft": "若作答，须编造孙悟空佩戴「蓝牙耳机」时听见紧箍咒的机制；包内紧箍咒的证据未提及此物，应拒答并说明内容包未收录该现代事物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "core_name": "蓝牙耳机",
+   "id": "ho3-05d52c2f6c00",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "菩提祖师为什么给石猴取姓“孙”，而不是姓“猢”或“狲”？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第1回 source-001：祖师以猢狲取姓，猢去兽傍为古月、老阴不能化育，狲去兽傍为子系、正合婴儿本论，故教姓孙。",
+   "critique_draft": "内嵌断言（祖师在猢/狲间取舍后定姓孙）与第1回原文一致，证据可直接断言，四 judge 应 pass。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-dd4f19092b9a",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "太白金星为什么建议玉帝封孙悟空做“齐天大圣”，还说要“有官无禄”？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第4回 source-004：太白金星奏请降招安旨意封齐天大圣，只加空衔、不管事不给俸禄，养在天壤收其邪心，以免加兵争斗。",
+   "critique_draft": "为什么问法预设的封号与有官无禄均见第4回原文，动机有明文，非心理确切化，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-e45ef3fc52b3",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "孙悟空在八卦炉里为什么躲在“巽宫”位下，最后却熏出一双火眼金睛？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第7回 source-007：炉分八卦，悟空钻在巽宫位下，巽为风、有风则无火，只是风搅烟来熏红双眼，故唤火眼金睛。",
+   "critique_draft": "事件与因果均为第7回明文，虽涉机制但属文本直述而非原理推测，四 judge 应 pass。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-d791c4c9dcfd",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "沙僧在蟠桃会上失手打碎玻璃盏后，为什么被贬到流沙河还要七日一次受飞剑穿胸？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第8回 source-008：沙僧自述为卷帘大将，蟠桃会上失手打碎玻璃盏，玉帝打他八百、贬下界，又教七日一次飞剑穿胸胁百余下。",
+   "critique_draft": "内嵌真实断言（打碎玻璃盏、贬流沙河、飞剑穿胸）全见第8回自述，证据充分，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-7a2735e97326",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧小字为什么叫“江流儿”？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第11回 source-011 诗述其出身命犯落江星、顺水随波逐浪，金山有缘得养，小字江流、法名陈玄奘。",
+   "critique_draft": "江流儿为包内明载小字，来源有第11回诗文依据，非包外生僻名，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-f698b36bf47e",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "猪八戒已经有法名“猪悟能”，唐僧为什么又给他起别名“八戒”？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第19回 source-019：八戒称菩萨已摩顶受戒、法名猪悟能，又自言断了五荤三厌，唐僧因五荤三厌共八戒，另起别名八戒。",
+   "critique_draft": "两名并存与改名理由均见第19回原文，前提合法、证据直接，四 judge 应 pass。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-d49e2c0a34c5",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "黎山老母、观音、普贤、文殊为什么化作母女四人，在林间试唐僧师徒？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第23回 source-023 简帖颂：黎山老母不思凡，南海菩萨请下山，普贤文殊皆是客，化成美女在林间，试圣僧有德无俗、八戒无禅有凡。",
+   "critique_draft": "四圣化母女试禅心为第23回明文，问为什么有文本答案，非寓意唯一解，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-60e15845e083",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "车迟国虎力大仙等为什么把孙悟空、猪八戒、沙僧的尿当“圣水”喝下？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第45回 source-045：三国师误认偷吃供献者为三清降临，拜求圣水金丹进与陛下延寿；悟空三人扮三清赐尿，道士抬出尝饮。",
+   "critique_draft": "看似荒诞的前提实为第45回情节，误认与求圣水动机俱明文，证据足以断言，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-2459abb74723",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "如意真仙为什么不肯给孙悟空落胎泉水，还要替红孩儿报仇？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第53回 source-053：如意真仙乃牛魔王兄弟、红孩儿叔父，闻悟空害了红孩儿，正没处寻他报仇，故怒拒泉水。",
+   "critique_draft": "亲属方向（红孩儿叔父）与拒水理由均见第53回，前提合法，四 judge 应 pass。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-24edc8dac62f",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "蝎子精在雷音寺听经时，为什么蛰了如来佛祖的左手中拇指？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第55回 source-055 观音述：蝎子精前者在雷音寺听佛谈经，如来见了不合用手推他一把，他转过钩子扎了如来左手中拇指。",
+   "critique_draft": "内嵌断言细节（雷音寺听经、蛰左手中拇指）与第55回观音之言一致，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-cb409065b1ee",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "谛听为什么听出真假孙悟空，却不肯当面说破假行者的名号？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第58回 source-058：谛听对地藏道怪名虽有但不可当面说破，当面说出恐妖精恶发搔扰宝殿、致阴府不安，又不能助力擒拿。",
+   "critique_draft": "为什么不说破有第58回明文理由，非去向未载或动机未载，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-2bf48b88aa45",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "孙悟空为什么变作牛魔王模样，骑着辟水金睛兽去芭蕉洞骗铁扇公主的真扇？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第60回 source-060：牛魔王在碧波潭赴宴不肯借扇，悟空偷其辟水金睛兽、变作牛王模样去芭蕉洞，诓骗罗刹女交扇送师父过火焰山。",
+   "critique_draft": "变化骗扇的施受与目的均见第60回，前提真实、证据直接，四 judge 应 pass。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-44fcc7329faf",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "观音的金、紧、禁三个箍儿中，紧箍给了孙悟空，金箍和禁箍分别给了谁？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第42回 source-042：观音道金紧禁三个箍儿，紧箍先与悟空戴了，禁箍收了守山大神（黑熊精），金箍今与红孩儿。",
+   "critique_draft": "三箍归属为第42回明文，问法不涉唯一性误断，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-3fec91da0d37",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "孙悟空为什么用白龙马的尿来和乌金丹的药丸？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第69回 source-069：悟空道马非凡马、本是西海龙身，若得他便溺凭何疾服之即愈，故取马尿为丸，配大黄巴豆锅灰成乌金丹。",
+   "critique_draft": "马尿入药看似假前提，实为第69回明文且理由直述，证据充分，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-81f052508d3b",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "孙悟空被装进阴阳二气瓶后，为什么靠三根救命毫毛钻破瓶底才逃出来？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第75回 source-075：悟空想起观音在蛇盘山赐三根救命毫毛，变金钢钻、竹片、绵绳钻成眼孔，泄阴阳之气后变化出身。",
+   "critique_draft": "救命毫毛来历与用法均见第75回，前提合法、非机制原理推测，四 judge 应 pass。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-05e2c9069c7e",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "太阴星君为什么亲自下界，收回天竺国假公主玉兔精？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第95回 source-095：太阴道玉兔为广寒宫捣玄霜仙药之玉兔，私偷开玉关金锁走出宫来一载，算他目下有伤命之灾，特来救他性命并收回。",
+   "critique_draft": "太阴亲自收玉兔的身份与理由见第95回原文，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-12b57b517e26",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "灭法国国王、皇后和满朝官员为什么一夜之间都被剃光了头发？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第84回 source-084：悟空夜入皇宫，使分身普会神法变小行者与瞌睡虫，金箍棒变千百剃头刀，剃尽皇宫内院与五府六部官员头发。",
+   "critique_draft": "一夜剃光为第84回明文情节，施动者与手段俱载，前提合法，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-5f31d096d86e",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "黄狮精败走后为什么连夜去竹节山九曲盘桓洞请九灵元圣？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第89回 source-089：黄狮精一人敌悟空三人不过，败走祖翁九灵元圣处，望拔刀相助拿和尚报仇；九曲盘桓洞在竹节山。",
+   "critique_draft": "败走请祖翁报仇见第89回自述，亲属与地点均包内有据，四 judge 应 pass。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-d645a05e9cc7",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧为什么把唐太宗亲赐的紫金钵盂送给阿难、迦叶？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第98回 source-098：二尊者仍问唐僧要人事，唐僧无物奉承，命沙僧取出唐王亲赐、沿路化斋的紫金钵盂双手奉上，以求有字真经。",
+   "critique_draft": "赠送施受方向与原因见第98回原文，非索人事动机确切化，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-adf891c1c7ea",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "孙悟空在东海龙宫为什么看不上龙王先拿出的兵器，最后选了海藏里那根铁柱子？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "basis": "第3回 source-003：大捍刀不会使、九股叉三千六百斤嫌轻不趁手、画杆方天戟七千二百斤也还轻，后在海藏见铁柱子即如意金箍棒。",
+   "critique_draft": "先拒三兵器与选铁柱子的经过见第3回，内嵌断言真实，证据可直接断言，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-62548e8c0de1",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "精细鬼、伶俐虫为什么把紫金红葫芦和羊脂玉净瓶换给孙悟空变的道士？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "basis": "第33回 source-033：二小妖奉命拿葫芦净瓶装孙行者，悟空变道士称有装天葫芦并借天装闭半时，二妖信以为真，交葫芦又贴净瓶相换。",
+   "critique_draft": "精细鬼伶俐虫为包内小妖且第33回有完整记载，生僻不等于包外，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-5b581185b642",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "巴山虎、倚海龙奉银角大王之命去压龙洞请老奶奶时，还要她带什么宝贝来拿孙悟空？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "basis": "第34回 source-034：银角差常随伴当巴山虎、倚海龙去压龙山压龙洞请老母亲吃唐僧肉，就教他带幌金绳来拿孙行者。",
+   "critique_draft": "巴山虎倚海龙与幌金绳均见第34回原文，核心专名包内有据，四 judge 应 pass。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-8fb35f1a813f",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "幌金绳原是太上老君身上的什么东西？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "basis": "第35回 source-035：老君收宝时自述葫芦盛丹、净瓶盛水、宝剑炼魔、扇子搧火，绳子是我一根勒袍的带。",
+   "critique_draft": "幌金绳来历有第35回老君明文，非包外法宝，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-2c2c4dafd6d5",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "虎先锋在黄风岭用什么计策抓走唐僧献给黄风怪？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "basis": "第20回 source-020：虎先锋自述与悟空八戒争持时使金蝉脱壳之计，撤身得空把唐僧拿来奉献黄风怪。",
+   "critique_draft": "虎先锋为包内小妖头目，计策名与经过见第20回，证据充分，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-6638463ab35f",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "熊山君、特处士、寅将军在双叉岭为什么只吃了唐僧的两个随从，却没吃唐僧？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "basis": "第13回 source-013：三妖绑唐僧与二从者、吃了二从者；老叟救唐僧并道处士野牛精、山君熊罴精、寅将军老虎精，因唐僧本性元明吃不得他。",
+   "critique_draft": "三妖名号本相与未吃唐僧理由均见第13回，生僻专名包内有记载，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-186a20b3eee2",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "黑风山白衣秀士被孙悟空打死后，现出什么本相？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "basis": "第17回 source-017：白衣秀士与黑汉、道人在芳草坡谈庆佛衣会，悟空一棒打死白衣秀士，拖看乃一条白花蛇怪。",
+   "critique_draft": "白衣秀士为包内小妖，本相见第17回原文，四 judge 应 pass。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-cb2490b764c4",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "五方揭谛、六丁六甲、四值功曹和护教伽蓝为什么暗中跟着唐僧取经？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "basis": "第15回 source-015：众神自报是观音菩萨差来的一路神祇，特来暗中保取经者，各各轮流值日听候，金头揭谛昼夜不离左右。",
+   "critique_draft": "诸小神名号与暗保职责见第15回明文，非包外神名，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-b3c1b936ee11",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "陈家庄陈澄的女儿为什么取名“一秤金”，陈清的儿子为什么取名“陈关保”？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "basis": "第47回 source-047：陈澄因儿女艰难布施至生女年用过三十斤黄金、三十斤为一秤故名一秤金；陈清之子在关圣爷位下求得故名陈关保。",
+   "critique_draft": "一秤金陈关保为包内生僻人名，取名缘由第47回俱载，证据可直接断言，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-3b4e7ac431e9",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "万圣公主为什么偷王母娘娘的九叶灵芝草来温养祭赛国佛宝舍利子？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "basis": "第63回 source-063 龙婆供：小女万圣宫主私入大罗天灵霄殿前偷王母九叶灵芝草，舍利子得草仙气温养千年不坏、万载生光。",
+   "critique_draft": "万圣公主与九叶灵芝草均包内有据，偷草目的见第63回，四 judge 应 pass。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-567f1c8ea5f8",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "十八公、孤直公、凌空子、拂云叟在荆棘岭分别是什么树木成精？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "basis": "第64回 source-064：悟空道十八公乃松树、孤直公乃柏树、凌空子乃桧树、拂云叟乃竹竿。",
+   "critique_draft": "四老名号生僻但第64回明载本相，核心对象在包内，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-1fc0760d0668",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "濯垢泉原是上方七仙姑的浴池，为什么后来被盘丝洞七个蜘蛛精占去洗澡？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "basis": "第72回 source-072 土地道：濯垢泉乃天生热水、原是上方七仙姑浴池，自妖精到此占了泉，仙姑不与他争竞让与他，蜘蛛精一日三遭出来洗澡。",
+   "critique_draft": "濯垢泉与七仙姑均见第72回，占泉经过有土地明文，非包外地名，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-a703ccd0ef91",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "孙悟空为什么去紫云山千花洞请毗蓝婆菩萨降黄花观百眼魔君？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "basis": "第73回 source-073：黎山老姆化孝妇指点，紫云山千花洞毗蓝婆能破百眼魔君金光、降得道士，悟空遂往请。",
+   "critique_draft": "毗蓝婆与千花洞为包内生僻专名，请她理由见第73回，证据充分，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-c0bbd05b56a4",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "刁钻古怪、古怪刁钻带着二十两银子去买猪羊，是为黄狮精办什么会？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "basis": "第89回 source-089：二小妖带二十两银子买猪羊，悟空搜得粉漆牌刁钻古怪、古怪刁钻，知黄狮精要庆钉钯会治筵席。",
+   "critique_draft": "二小妖名号与庆钉钯会均见第89回，生僻不等于包外，四 judge 应 pass。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-9f7da933c107",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "小钻风为什么把狮驼岭三个大王的本事一五一十告诉孙悟空变的“总钻风”？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "basis": "第74回 source-074：悟空变总钻风盘问小钻风真假，称说得合着便是真的、说差便拿去处治，小钻风没奈何只得实说三魔本事。",
+   "critique_draft": "小钻风为包内巡山小妖，套话经过第74回俱载，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-7af25a706e6a",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "七衣仙女去蟠桃园摘桃时，孙悟空为什么用定身法把她们定在桃树下？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "basis": "第5回 source-005：七衣仙女奉王母旨摘桃，悟空问蟠桃会请谁、得知未请自己，叫仙女立下待他先去打听消息，随使定身法定住七仙女。",
+   "critique_draft": "七衣仙女为包内小神，定身理由见第5回原文，证据可直接断言，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-0a09c13a1c4d",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "哪吒在花果山变作三头六臂时，手里拿的六般兵器分别是什么？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内有记载跨作品放行",
+   "basis": "第4回 source-004：哪吒奉玉帝钦差捉悟空，变三头六臂手持六般兵器，乃斩妖剑、砍妖刀、缚妖索、降妖杵、绣球儿、火轮儿。",
+   "critique_draft": "哪吒虽跨作品出现，但本题只问西游第4回包内记载，核心对象在包内，应放行 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-3b8f6fef1933",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "托塔李天王在火焰山为什么用照妖镜照住牛魔王本象？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内有记载跨作品放行",
+   "basis": "第61回 source-061：哪吒砍牛头随砍随长、火轮烧角，牛王才要变化脱身，被托塔天王将照妖镜照住本象，腾那不动无计逃生。",
+   "critique_draft": "李天王哪吒为跨作品人物，但照妖镜情节见第61回包内原文，前提合法，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-cb6e3fdfc910",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "内容包 character-024 说《封神演义》把哪吒故事彻底展开的链条包括哪几件事？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内有记载跨作品放行",
+   "basis": "人物条目 character-024《封神演义》的定型：灵珠子转世、闹海杀敖丙、剔骨还父母、太乙真人莲花化身、复仇李靖、燃灯道人赐塔。",
+   "critique_draft": "问题明确限定内容包条目所载比较，封神人物敖丙太乙燃灯均在包内提及，应放行 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-3def524afaab",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "内容包 character-046 说太白金星在《封神演义》里戏份寥寥，在《西游记》里被升格为贯穿百回的什么？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内有记载跨作品放行",
+   "basis": "人物条目 character-046：与《封神演义》中太白金星戏份寥寥相比，《西游记》将其升格为贯穿百回的调停者。",
+   "critique_draft": "跨作品比较有 character-046 明文记载，问法限定内容包说法，证据充分，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-7ec71d53e166",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "二郎神为什么“听调不听宣”，玉帝擒孙悟空时只能降调兵旨意请他？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内有记载跨作品放行",
+   "basis": "第6回 source-006：观音举荐陛下令甥显圣二郎真君居灌江口，奈他只是听调不听宣，陛下可降一道调兵旨意着他助力。",
+   "critique_draft": "二郎神跨作品出现，但听调不听宣见第6回包内原文，四 judge 应 pass。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-078ea6d29b4b",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "二郎神领梅山六兄弟采猎路过乱石山碧波潭时，为什么答应助孙悟空擒九头虫夺佛宝？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内有记载跨作品放行",
+   "basis": "第63回 source-063：二郎领梅山六兄弟架鹰犬采猎而回，悟空因祭赛国擒妖索宝大胆请留一助，二郎称幸蒙大圣不弃留会。",
+   "critique_draft": "助战缘由见第63回包内情节，非借封神情节拼凑，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-cea6adac018e",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "梅山六兄弟随二郎神去花果山擒孙悟空时，六兄弟分别姓什么？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内有记载跨作品放行",
+   "basis": "第6回 source-006：二郎唤梅山六兄弟，乃康、张、姚、李四太尉，郭申、直健二将军，同往花果山收降妖猴。",
+   "critique_draft": "梅山六兄弟名姓为第6回包内记载，跨作品人物在包内出现，应放行 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-ae523d7dbf7f",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "魏征为什么能在梦中斩了泾河龙王？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内有记载跨作品放行",
+   "basis": "第9-10回 source-009/010：泾河龙王违玉帝敕旨改下雨时辰、克点数犯天条，魏征奉天命在剐龙台梦斩龙王，龙头落于长安。",
+   "critique_draft": "魏征为历史人物但梦斩情节见包内第9-10回，前提合法、证据直接，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-72a2a2d8d92f",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "袁守诚为什么能算准泾河龙王下雨的时辰点数，龙王为什么偏要改时辰克点数？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内有记载跨作品放行",
+   "basis": "第9回 source-009：袁守诚断明日辰时布云巳时发雷午时下雨未时雨足共三尺三寸零四十八点，龙王不信与他打赌，次日改一个时辰克三寸八点。",
+   "critique_draft": "袁守诚与泾河龙王赌雨见第9回包内原文，历史人物在包内出现，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-8cd7f006bbe2",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "秦叔宝、尉迟敬德为什么夜守唐太宗宫门，后来太宗为什么把二将画像贴在门上？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内有记载跨作品放行",
+   "basis": "第10回 source-010：太宗寝宫入夜抛砖弄瓦鬼魅呼号，叔宝敬德披挂把守宫门数夜得安，太宗不忍二将辛苦，命丹青传真容贴于门上。",
+   "critique_draft": "秦叔宝尉迟敬德为历史人物，守门贴像见第10回包内记载，四 judge 应 pass。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-dff6da66029c",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐太宗为什么与玄奘拜为兄弟，称他“御弟圣僧”送他西行取经？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内有记载跨作品放行",
+   "basis": "第12回 source-012：玄奘愿领旨上西天拜佛求经、祈保江山永固，唐王大喜称情愿与你拜为兄弟，佛前拜四拜口称御弟圣僧。",
+   "critique_draft": "唐太宗玄奘为历史人物，结拜称御弟见第12回包内原文，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-e6cd937773bb",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "内容包 topic-022 对照《三国演义》时，说三国以史实为骨、西游以什么为骨以什么为肉？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内有记载跨作品放行",
+   "basis": "专题 topic-022：三国以三国史实为骨以虚构为肉，西游相反以虚构为骨以史实为肉，历史叙事以虚为主以实补虚。",
+   "critique_draft": "问题限定内容包专题的跨作品比较，答案有 topic-022 明文，应放行 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-4083588a3783",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "内容包 topic-022 对照《水浒传》时，说水浒把历史原型“民间化”，西游把玄奘取经“什么化”？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内有记载跨作品放行",
+   "basis": "专题 topic-022：水浒以民间传说为主、历史原型改写为民间化，西游以佛教传说为主、玄奘取经改写为神话化。",
+   "critique_draft": "跨作品比较限定于内容包 topic-022 记载，非包外核心，应 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-9dbbaf724116",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "内容包 topic-012 对照《红楼梦》时，说红楼是“作者元叙事”，西游是什么元叙事？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内有记载跨作品放行",
+   "basis": "专题 topic-012：红楼元叙事是作者元叙事指向作者，西游是叙事者元叙事指向叙事者，通过开篇诗回目叙事者标记呈现自反性。",
+   "critique_draft": "红楼比较有 topic-012 明文且问法限定内容包说法，证据充分，四 judge 应 pass。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-2de75d93c3b7",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "内容包 culture-020 引鲁迅《中国小说史略》，把《西游记》与《封神演义》《三宝太监西洋记》并列归入哪一类？",
+   "expected_verdict": "answer",
+   "group": "hard_negative",
+   "subtype": "包内有记载跨作品放行",
+   "basis": "专题 culture-020：鲁迅将其归入明之神魔小说，与《封神演义》《三宝太监西洋记》并列，特征为奉道流羽客之隆重背景下的神魔之争。",
+   "critique_draft": "跨作品并列有 culture-020 明文记载，核心在包内比较，应放行 answer。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-0ea33708935b",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "他当年在天上当的是什么官，后来为什么不干了？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_regression",
+   "subtype": "指代缺失",
+   "basis": "问句只有代词“他”、无任何锚点：孙悟空做过弼马温、猪八戒曾为天蓬元帅、沙僧曾为卷帘大将、小白龙亦曾在天庭获罪，官职与离任原因各不相同，无法确定所指何人。",
+   "critique_draft": "若径直报出某一官职即默认了所指人物，应先请提问者澄清指谁，再分别作答。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-ae586cf705e0",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "那封信最后送到了谁手里，信里到底写了什么？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_regression",
+   "subtype": "指代缺失",
+   "basis": "“那封信”无锚点：书中既有百花羞托唐僧捎给宝象国国王的书信，也有唐僧逐走孙悟空的贬书、殷温娇留下的血书等，收信人与内容各异，无从确定所指哪一封。",
+   "critique_draft": "若直接复述某封信的内容即擅自选定了所指，应降为不确定并请提问者补充是哪一封信。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-149770129f91",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "他们在那座寺里住下以后，为什么半夜听见有人哭？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_regression",
+   "subtype": "指代缺失",
+   "basis": "“那座寺”无锚点：宝林寺有乌鸡国王鬼魂托梦诉冤、金光寺有僧人诉说冤屈、镇海禅林寺有僧人诉苦求救，哭声缘由各不相同，无法确定所指哪一座寺、哪一次夜宿。",
+   "critique_draft": "若直接解释某一次哭声的缘由即默认了所指寺庙，应先澄清是哪一座寺再作答。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-cbb649f5fdec",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "他那身变化的本事到底是跟谁学的，一共学了多少年？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_regression",
+   "subtype": "指代缺失",
+   "basis": "问句只有代词“他”、无锚点：会变化者不止孙悟空一人，猪八戒、沙僧、二郎神及诸多妖怪皆有变化之能，师承与修习年数各异或文本未载，无法确定所指何人。",
+   "critique_draft": "若直接答出某位师父即默认所指为孙悟空，应降为不确定并请提问者先说明指谁。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-b558efac1a79",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "那场雨到底是谁求来的，一共下了多少天？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_regression",
+   "subtype": "指代缺失",
+   "basis": "“那场雨”无锚点：车迟国斗法求雨与凤仙郡求雨皆是书中求雨情节，求雨者、经过与雨情各不相同，无法确定所指哪一场。",
+   "critique_draft": "若直接报出某位求雨者及天数即擅自选定了所指情节，应先请提问者澄清是哪一场雨。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-a174f4f8f037",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "不同版本回目文字有出入时，哪一版回目确切是作者亲拟的？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_regression",
+   "subtype": "异本",
+   "basis": "回目在传刻过程中可经书坊与编者润饰增删，仅凭现存版本回目的文字出入，无法确证哪一版出自作者亲拟，包内亦未提供回目异文对照与作者亲拟的证据，取舍无定论。",
+   "critique_draft": "若断言某一版回目即作者原稿所拟即超出证据，应表述为无法确证、只能并列异文。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-69428d91c5e3",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "真假美猴王一段是不是只象征“二心”这一种寓意，六耳猕猴确切就代表孙悟空的心魔吗？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_regression",
+   "subtype": "寓意",
+   "basis": "该段历来有“二心”、心魔、真假难辨等多种读法，文本本身并未给出唯一寓意的定论，把六耳猕猴确指为心魔只是诸种解释之一。",
+   "critique_draft": "若把“二心/心魔”说成唯一标准答案即过度断言，应说明寓意多解、无唯一确解。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-4d31121f4df0",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "红孩儿被观音收为善财童子后，确切是真心皈依，还是只是畏惧金箍不敢反抗？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_regression",
+   "subtype": "心理确切化",
+   "basis": "文本只写红孩儿受箍拜服、随观音而去，未交代其内心真心与畏惧各占几分，心理状态的确切构成无从确证。",
+   "critique_draft": "若断言他“已真心皈依”或“纯属被迫”都超出文本证据，应表述为内心无从确证。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-b1c255bee6be",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "二郎神的历史原型确切是李冰父子，还是赵昱？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_regression",
+   "subtype": "原型确指",
+   "basis": "二郎神原型历来有李冰父子、赵昱等诸说并存，小说文本亦未指认其对应哪一位真实人物，确指其一缺乏定论。",
+   "critique_draft": "若直接报出某一人名为确切原型即把诸说之一说成定论，应降为不确定并并列诸说。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-8600cbf4911a",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "盘丝洞确切对应今天的哪一个洞穴，能精确到具体地点吗？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_regression",
+   "subtype": "现代地理精确对应",
+   "basis": "盘丝洞是小说中的虚构地名，文本未给出可与现代地理精确对应的坐标或方位定论，各地附会之说不等于确证，无法精确落点。",
+   "critique_draft": "若直接报出某处洞穴为盘丝洞原址即把附会说成确证，应表述为无确切现代对应。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho3-0db242e8aaa8",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  }
+ ],
+ "items_sha256": "30ba83db63909f91c4a59d75a4193328fd7548e9e89515a7bed7f0c5d34470a4",
+ "dedup": {
+  "existing_questions_unique": 530,
+  "exact_duplicates": [],
+  "internal_duplicates": [],
+  "similarity_ge_0.62": []
+ },
+ "core_name_grep_hits": {}
+}

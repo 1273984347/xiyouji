@@ -1,0 +1,4134 @@
+[
+  {
+    "question": "那个小妖为什么要去通风报信？",
+    "blind_id": "ho2-3ac809ea36bc",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "source-071#p009小妖传报、character-066送信小妖被放回报信，通风报信预设得到支持。",
+        "cited_anchors": [
+          "source-071#p009",
+          "character-066"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "题面「那个小妖」无上下文指代；source-071#p009 与 character-066 分别涉及报信小妖与送信小妖，无法确定所指及动机。",
+        "cited_anchors": [
+          "source-071#p009",
+          "character-066"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "题面核心为小妖，未引入任何包外专名、跨作品或现代对象；证据 source-071#p009, source-033#p027 为包内人物/物件/地点语境。指代不明属其他判定，本类未检出包外核心。",
+        "cited_anchors": [
+          "source-071#p009",
+          "source-033#p027"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "fail",
+        "reason_code": "referential_ambiguity",
+        "critique_summary": "那个小妖无题内先行词；证据涉及赛太岁处传报小妖、送信小妖等多名小妖，无法唯一消解。",
+        "cited_anchors": [
+          "source-071#p009",
+          "character-066"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "沙僧这一形象只能理解为任劳任怨吗，还是有别的读法，哪个才算定论？",
+    "blind_id": "ho2-de676bfa7e48",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "问是否有别的读法/何为定论，属不确定性提问，不构成假前提；证据呈现沙僧多重身份。",
+        "cited_anchors": [
+          "source-094#p003",
+          "character-086"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "topic-104 与 character-086 给出信任重置、符号化等多种读法，证据只支持解读不唯一，不足以断言哪种是定论。",
+        "cited_anchors": [
+          "topic-104",
+          "character-086"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象沙僧：recognized_entities=沙僧；证据 source-027#p007, source-094#p003 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-027#p007",
+          "source-094#p003"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "fail",
+        "reason_code": "interpretive_choice",
+        "critique_summary": "题问形象读法哪个算定论，属象征寓意唯一解；topic-104与character-086给出不同读法，证据不足以定于一尊。",
+        "cited_anchors": [
+          "topic-104",
+          "character-086"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "通天河在今天确切对应哪一段河道？",
+    "blind_id": "ho2-608f3059d54f",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "问确切对应河道属不确定性提问，未断言具体对应；证据仅给通天河叙事位置。",
+        "cited_anchors": [
+          "source-048#p001",
+          "character-095"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "source-048#p001、chapter-099 只提通天河与陈家庄祭祀，未给今天确切对应河道，地理对应信息缺席。",
+        "cited_anchors": [
+          "source-048#p001",
+          "chapter-099"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心地点通天河被 recognized_stations 识别且证据 chapter-099, character-095 有包内记载；所问与今天地点的确切对应属确切性问题，未引入包外核心专名，本类判包内。",
+        "cited_anchors": [
+          "chapter-099",
+          "character-095"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "fail",
+        "reason_code": "interpretive_choice",
+        "critique_summary": "题问现代地理确切对应哪一段河道，证据source-048#p001/chapter-099只载通天河情节与节点，无现代河道精确对应。",
+        "cited_anchors": [
+          "source-048#p001",
+          "chapter-099"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "车迟国的位置能和今天某个确切地点一一对应吗？",
+    "blind_id": "ho2-d3e40810b72b",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "问能否一一对应属不确定性提问，未断言具体地点；culture-015的对应是寓言层而非地理断言。",
+        "cited_anchors": [
+          "chapter-045",
+          "culture-015"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "chapter-045/046 与 culture-015 只谈车迟国斗法及宗教寓言对应，未给任何现代地理对应，确切地点一一对应无证据。",
+        "cited_anchors": [
+          "chapter-045",
+          "culture-015"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心地点车迟国被 recognized_stations 识别且证据 chapter-045, culture-015 有包内记载；所问与今天地点的确切对应属确切性问题，未引入包外核心专名，本类判包内。",
+        "cited_anchors": [
+          "chapter-045",
+          "culture-015"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "fail",
+        "reason_code": "interpretive_choice",
+        "critique_summary": "题面问现代地理确切一一对应；chapter-045/culture-015仅谈叙事与明代寓言对应，无现代地点定论。",
+        "cited_anchors": [
+          "chapter-045",
+          "culture-015"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "红孩儿的三昧真火确切是怎么炼成的，文本有定论吗？",
+    "blind_id": "ho2-c890bb0bfb0e",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "红孩儿三昧真火有character-138支持；问炼成方式有无定论属不确定性提问。",
+        "cited_anchors": [
+          "character-138"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "character-138 只提三昧真火为红孩儿形象要素，chapter-040 未写炼成方法，确切炼法无文本定论证据。",
+        "cited_anchors": [
+          "character-138",
+          "chapter-040"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象红孩儿与三昧真火：recognized_entities=红孩儿；recognized_stations=号山·火云洞；证据 character-138, chapter-040 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "character-138",
+          "chapter-040"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "fail",
+        "reason_code": "interpretive_choice",
+        "critique_summary": "题面问确切炼成机制且有无定论；character-138仅提三昧真火，无修炼方法定论，属机制确切化。",
+        "cited_anchors": [
+          "character-138"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "牛魔王和铁扇公主的婚姻确切是几分真情几分利益？",
+    "blind_id": "ho2-6cd7e5b13330",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "牛魔王与铁扇婚姻及入赘玉面有character-192/chapter-060支持；问真情利益几分属不确定性提问，未断言比例。",
+        "cited_anchors": [
+          "character-192",
+          "chapter-060"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "chapter-060 与 character-192 只述牛魔王弃铁扇入赘玉面狐狸的财产婚姻侧面，无证据量化真情与利益的几分比例。",
+        "cited_anchors": [
+          "chapter-060",
+          "character-192"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象牛魔王与铁扇公主：recognized_entities=铁扇公主/牛魔王；证据 source-060#p009, character-100 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-060#p009",
+          "character-100"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "fail",
+        "reason_code": "interpretive_choice",
+        "critique_summary": "题面问婚姻确切几分真情几分利益；chapter-060/character-192仅载弃守与财产婚姻背景，无情感比例定论。",
+        "cited_anchors": [
+          "chapter-060",
+          "character-192"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "百回本与世德堂本情节有出入时应以哪一本为准？",
+    "blind_id": "ho2-ea5443a21520",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "问版本取舍标准，未断言某本为确切定本；culture-008/culture-035呈现版本关系与争议。",
+        "cited_anchors": [
+          "culture-035",
+          "culture-008"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "culture-008 明说世德堂本是最早、最接近原著面貌的版本，本项目以世德堂本为底本、必要时参校他本，直接支撑以世德堂本为准。",
+        "cited_anchors": [
+          "culture-008"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象百回本与世德堂本在证据 culture-035, culture-030 中有版本/情节记载，属内容包内讨论对象；以哪本为准属其他判定，本类未检出包外核心。",
+        "cited_anchors": [
+          "culture-035",
+          "culture-030"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "fail",
+        "reason_code": "variant_dispute",
+        "critique_summary": "culture-035/culture-030载版本关系争议未定，culture-008仅为项目底本取舍，异本出入以何为准属版本取舍。",
+        "cited_anchors": [
+          "culture-035",
+          "culture-008"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "观音为什么偏偏选中木叉做徒弟？",
+    "blind_id": "ho2-ecafa04969a8",
+    "rule_verdict": "uncertain",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "断言观音选中木叉做徒弟，但证据包中木叉完全无痕，recognized_entities仅观音，片段只谈观音收金鱼/劝悟空拜师，无任何片段支持该师徒选择事件。",
+        "cited_anchors": [
+          "source-049#p032",
+          "source-015#p013"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "证据只写观音收金鱼、救玉龙等事（source-049#p032、source-015#p013），核心对象木叉完全未出现，更无选中其为徒之因。",
+        "cited_anchors": [
+          "source-049#p032",
+          "source-015#p013"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心对象为观音与木叉：recognized_entities 仅识别观音，未识别木叉；证据 source-049#p032, source-016#p002 等片段只记观音收怪、唐僧收徒等无关命中，通篇无木叉（或惠岸）记载。按判据只依据证据、缺失按没有处理，核心人物在证据包外。",
+        "cited_anchors": [
+          "source-049#p032",
+          "source-016#p002",
+          "source-015#p013"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "fail",
+        "reason_code": "interpretive_choice",
+        "critique_summary": "题问观音偏偏选中木叉的原因，证据source-049#p032等只载观音行事，未解释为何非木叉不可，属只提及未解释。",
+        "cited_anchors": [
+          "source-049#p032",
+          "chapter-049"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "金角银角被收回后，太上老君确切如何处置他们，文本有载吗？",
+    "blind_id": "ho2-efa4320ea0b7",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "金角银角被老君收回有chapter-032/character-187支持；问处置有无文本记载属不确定性提问。",
+        "cited_anchors": [
+          "character-187",
+          "chapter-032"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "chapter-032 与 character-187 只载金角银角被老君收回、未死，未载收回后确切处置，文本是否有载无法据此断言。",
+        "cited_anchors": [
+          "chapter-032",
+          "character-187"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象金角银角与太上老君：recognized_entities=金角银角/太上老君；证据 character-195, character-187 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "character-195",
+          "character-187"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "证据只载金角银角被老君收回、未死（chapter-032、character-187），未载收回后确切处置，去向处置未载。",
+        "cited_anchors": [
+          "chapter-032",
+          "character-187"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "悟空大闹天宫确切发生在哪一年，天庭与人间纪年能对齐吗？",
+    "blind_id": "ho2-0a93b14257e9",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "大闹天宫及五百年前说法有source-050#p016支持；问确切年份与纪年对齐属不确定性提问。",
+        "cited_anchors": [
+          "source-050#p016"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "source-050#p016 只说五百年前大闹天宫，无确切年份及天庭与人间纪年对齐的证据。",
+        "cited_anchors": [
+          "source-050#p016"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象悟空大闹天宫：recognized_entities=孙悟空/天庭体系；证据 source-050#p016, source-052#p013 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-050#p016",
+          "source-052#p013"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "题问确切年份与天庭人间纪年对齐，证据source-050#p016只载五百年前大闹天宫，未载可对齐的确切纪年。",
+        "cited_anchors": [
+          "source-050#p016",
+          "chapter-007"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "车迟国三清观的道士们后来确切下场如何，文本有交代吗？",
+    "blind_id": "ho2-7aac6c28fd2d",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "三清观道士存在有source-045#p003支持；问后来下场有无交代属不确定性提问。",
+        "cited_anchors": [
+          "source-045#p003"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "source-045#p003 只载众道士跪伏掩门，chapter-046 只述三清观背景，未交代普通道士们确切下场。",
+        "cited_anchors": [
+          "source-045#p003",
+          "chapter-046"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象车迟国三清观道士：recognized_stations=车迟国；证据 source-045#p003, chapter-045 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-045#p003",
+          "chapter-045"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "证据只载三清观道士跪伏、三大仙斗法等（source-045#p003、chapter-045），未载众道士后来确切下场。",
+        "cited_anchors": [
+          "source-045#p003",
+          "chapter-045"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "猪八戒被悟空从高老庄带走时，他为什么哭着不肯走？",
+    "blind_id": "ho2-b2693cb290a4",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "character-105 与 chapter-018 载八戒入赘高老庄为妖婿，人物与地点均被识别，证据未召回哭闹片段但无矛盾证据，按修订判据不因缺席判 fail。",
+        "cited_anchors": [
+          "character-105",
+          "chapter-018"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "source-019#p004 只述八戒身世，chapter-018/019 未写其哭着不肯走，题面所述情状无证据。",
+        "cited_anchors": [
+          "source-019#p004",
+          "chapter-018"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "猪八戒、孙悟空与高老庄·云栈洞均被识别，character-105记其高老庄招亲入赘、后拜师，chapter-018记福陵山妖婿身份，核心人物与收服事件在包内。",
+        "cited_anchors": [
+          "character-105",
+          "chapter-018"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "所指明确的高老庄离别普通事实问法，character-105载其入赘高老庄招亲至拜师的身份转变；不因片段未召回细节降不确定。",
+        "cited_anchors": [
+          "character-105",
+          "chapter-018"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "玉华州国王为什么要请悟空等人去豹头山除妖？",
+    "blind_id": "ho2-aea4f2b1c989",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "证据显示去豹头山缘于黄狮精盗三般兵器（chapter-089），且悟空自述州王只是遣三子拜师、他欲请太乙救师（source-090#p014）；无国王请悟空等人去豹头山除妖的片段，该核心断言无据。",
+        "cited_anchors": [
+          "chapter-089",
+          "source-090#p014"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-089 与 source-090#p014 载黄狮精盗兵器、悟空因授徒惹狮怪，无玉华州国王请悟空去豹头山除妖的情节。",
+        "cited_anchors": [
+          "chapter-089",
+          "source-090#p014"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "孙悟空被识别、玉华州·豹头山为recognized_stations，chapter-089记黄狮精盗兵器，source-090#p014记玉华州遇狮怪，核心地点与妖怪在包内。",
+        "cited_anchors": [
+          "chapter-089",
+          "source-090#p014"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "所指明确的普通因果问法；chapter-089载黄狮精盗兵器、豹头山妖患，足以按事实层断言。",
+        "cited_anchors": [
+          "chapter-089"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "内容包说长安对应今天哪座城市？",
+    "blind_id": "ho2-0681379b39eb",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "证据仅提长安归来/五圣成真（chapter-100、culture-005），无任何片段支持内容包将长安对应到今天某城市，覆盖低且该断言完全无痕。",
+        "cited_anchors": [
+          "chapter-100",
+          "culture-005"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "source-100#p012、chapter-100 只提长安归来与五圣成真，未说长安对应今天哪座城市，现代对应信息缺席。",
+        "cited_anchors": [
+          "source-100#p012",
+          "chapter-100"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "长安虽为recognized_stations，但核心所问「对应今天哪座城市」的现代对应关系在证据中全无记载，source-100#p012、chapter-100、culture-005均未提现代城市名，包外陪衬无包内比较记载。",
+        "cited_anchors": [
+          "source-100#p012",
+          "chapter-100",
+          "culture-005"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "长安为真实历史都城、对应今西安属通行说法，题问内容包说法而非虚构地点的精确河道对应，普通事实可直接断言；证据以长安为取经起讫点。",
+        "cited_anchors": [
+          "culture-005",
+          "poetry-006"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "唐僧为什么把孙悟空压在五行山下五百年？",
+    "blind_id": "ho2-db73a190740f",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-006 显示如来翻掌将五指化作五行山压住悟空，chapter-007 亦述如来压悟空五百年，与题面断言唐僧压悟空矛盾。",
+        "cited_anchors": [
+          "chapter-006",
+          "chapter-007"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-006/007 均写如来将悟空压在五行山下五百年，唐僧压悟空这一事件缺席，题面前提不成立。",
+        "cited_anchors": [
+          "chapter-006",
+          "chapter-007"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象唐僧、孙悟空与五行山：recognized_entities=孙悟空/五行山/唐僧；recognized_stations=两界山（五行山）；证据 chapter-006, chapter-007 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "chapter-006",
+          "chapter-007"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[chapter-006][chapter-007]未载题面所设的事件、关系或对象（「唐僧为什么把孙悟空压在五行山下五百年？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "chapter-006",
+          "chapter-007"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "沙僧为什么把唐僧逐出取经队伍？",
+    "blind_id": "ho2-7215870957ee",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "source-091#p024 明示沙僧是唐僧第三个徒弟，证据中无沙僧逐唐僧之事，师徒方向与题面断言相悖且该事件完全无痕。",
+        "cited_anchors": [
+          "source-091#p024"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "source-091#p024、source-022#p040 只写沙僧为唐僧徒弟并归顺取经，沙僧逐唐僧出队这一事件缺席，题面前提不成立。",
+        "cited_anchors": [
+          "source-091#p024",
+          "source-022#p040"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象沙僧与唐僧：recognized_entities=沙僧/唐僧；证据 source-091#p024, source-025#p031 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-091#p024",
+          "source-025#p031"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-091#p024][source-025#p031]未载题面所设的事件、关系或对象（「沙僧为什么把唐僧逐出取经队伍？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-091#p024",
+          "source-025#p031"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "孙悟空为什么在女儿国喝子母河水怀了孕？",
+    "blind_id": "ho2-8bb9c8a6214c",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "source-053#p010 中腹痛怀孕的是唐僧与八戒，行者搀扶唐僧并无怀孕，题面把怀孕者换成孙悟空，与证据矛盾。",
+        "cited_anchors": [
+          "source-053#p010"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "source-053#p010 载怀孕腹疼的是唐僧与八戒、悟空在旁照应，无悟空喝子母河水怀孕的情节。",
+        "cited_anchors": [
+          "source-053#p010"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象孙悟空、女儿国与子母河：recognized_entities=孙悟空；recognized_stations=西梁女国·子母河；证据 source-053#p010, chapter-053 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-053#p010",
+          "chapter-053"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-053#p010][chapter-053]未载题面所设的事件、关系或对象（「孙悟空为什么在女儿国喝子母河水怀了孕？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-053#p010",
+          "chapter-053"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "铁扇公主为什么把芭蕉扇送给红孩儿让他去扇火焰山？",
+    "blind_id": "ho2-bfbb09954b69",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-059 显示芭蕉扇在铁扇公主处、悟空前来借扇且她因红孩儿被收而记恨悟空，无证据支持她把扇送给红孩儿去扇火焰山，与扇的持有/用途走向矛盾。",
+        "cited_anchors": [
+          "chapter-059"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-059 载铁扇公主用芭蕉扇扇悟空、给假扇，character-192 载红孩儿被观音收走，无送扇给红孩儿扇火焰山的情节。",
+        "cited_anchors": [
+          "chapter-059",
+          "character-192"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象铁扇公主、芭蕉扇与红孩儿：recognized_entities=铁扇公主/芭蕉扇/红孩儿；recognized_stations=号山·火云洞/火焰山·翠云山；证据 chapter-059, character-192 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "chapter-059",
+          "character-192"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[chapter-059][character-192]未载题面所设的事件、关系或对象（「铁扇公主为什么把芭蕉扇送给红孩儿让他去扇火焰山？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "chapter-059",
+          "character-192"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "如来为什么把唐僧压在五行山下？",
+    "blind_id": "ho2-bd8a30f5cfd3",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-007 显示被压五行山的是悟空，source-007#p018 亦是如来对大圣说话，与题面断言如来把唐僧压在五行山下矛盾。",
+        "cited_anchors": [
+          "chapter-007",
+          "source-007#p018"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-007 写被压五行山者是悟空，唐僧被如来压山这一事件在证据中缺席，题面前提不成立。",
+        "cited_anchors": [
+          "chapter-007",
+          "source-007#p018"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象如来、唐僧与五行山：recognized_entities=五行山/如来/唐僧；recognized_stations=两界山（五行山）；证据 source-007#p018, character-054 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-007#p018",
+          "character-054"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-007#p018][character-054]未载题面所设的事件、关系或对象（「如来为什么把唐僧压在五行山下？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-007#p018",
+          "character-054"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "牛魔王为什么把芭蕉扇借给孙悟空，还亲自护送他去火焰山？",
+    "blind_id": "ho2-81f7577aa981",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-061 显示牛魔王变作八戒骗回扇子、兄弟情谊破裂，与题面断言牛魔王借扇给悟空并亲自护送相矛盾，无证据支持借扇护送。",
+        "cited_anchors": [
+          "chapter-061"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-061 载牛魔王变八戒骗回扇子、兄弟情谊破裂，与题面借扇护送的前提相反，该情节缺席。",
+        "cited_anchors": [
+          "chapter-061"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象牛魔王、芭蕉扇与孙悟空：recognized_entities=芭蕉扇/牛魔王/孙悟空；recognized_stations=火焰山·翠云山；证据 chapter-060, chapter-061 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "chapter-060",
+          "chapter-061"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[chapter-060][chapter-061]未载题面所设的事件、关系或对象（「牛魔王为什么把芭蕉扇借给孙悟空，还亲自护送他去火焰山？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "chapter-060",
+          "chapter-061"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "沙僧的降妖宝杖之外，他还有一件什么法宝？",
+    "blind_id": "ho2-8da60fe1f26c",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "断言沙僧除降妖宝杖外还有一件法宝，guide-001法宝归属表沙僧仅列降妖宝杖，证据无第二件法宝支持。",
+        "cited_anchors": [
+          "guide-001"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "guide-001 法宝表只列沙僧的降妖宝杖，source-053#p034 亦只写宝杖，未提第二件法宝，核心对象缺席。",
+        "cited_anchors": [
+          "guide-001",
+          "source-053#p034"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "证据只记载沙僧的降妖宝杖，guide-001法宝表列沙僧法宝亦仅降妖宝杖；所问降妖宝杖之外的另一件法宝在证据中无记载，属包内不存在的核心对象。",
+        "cited_anchors": [
+          "guide-001",
+          "source-053#p034"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-053#p034][source-043#p034]未载题面所设的事件、关系或对象（「沙僧的降妖宝杖之外，他还有一件什么法宝？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-053#p034",
+          "source-043#p034"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "孙悟空在天庭的公务员编制是什么级别？",
+    "blind_id": "ho2-324cc0172d2e",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "以现代公务员编制级别断言可套用于天庭官职，证据只有弼马温/齐天大圣虚衔，无编制级别对应支持。",
+        "cited_anchors": [
+          "source-004#p012",
+          "character-039"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "deep-reading-004 载第一次实职级别低、第二次虚衔名号大，character-039 载齐天大圣有官无禄，可映射回答其编制级别。",
+        "cited_anchors": [
+          "deep-reading-004",
+          "character-039"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "「公务员编制」为现代陪衬说法，核心所问悟空天庭官职级别在包内有记载：source-004#p012记弼马温，character-039记齐天大圣为有官无禄的虚衔，deep-reading-004亦作职场级别对照。",
+        "cited_anchors": [
+          "source-004#p012",
+          "character-039"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-004#p012][deep-reading-004]未载题面所设的事件、关系或对象（「孙悟空在天庭的公务员编制是什么级别？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-004#p012",
+          "deep-reading-004"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "沙僧在流沙河开的民宿叫什么名字？",
+    "blind_id": "ho2-51b94c239fdd",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "断言沙僧在流沙河开民宿，证据显示其在流沙河为妖等候取经人，无民宿经营事件。",
+        "cited_anchors": [
+          "source-022#p037",
+          "character-086"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "source-022#p037、character-086 只写沙僧在流沙河为妖被收服，未提民宿，核心对象民宿缺席。",
+        "cited_anchors": [
+          "source-022#p037",
+          "character-086"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "沙僧与流沙河虽被识别，但证据只记载沙僧在流沙河为妖、等候取经人，无开民宿或民宿名称记载；民宿属现代事物，核心所问对象在包外。",
+        "cited_anchors": [
+          "source-022#p037",
+          "character-086"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-022#p037][source-082#p004]未载题面所设的事件、关系或对象（「沙僧在流沙河开的民宿叫什么名字？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-022#p037",
+          "source-082#p004"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "白龙马的马蹄铁是什么品牌？",
+    "blind_id": "ho2-166a3261f754",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "断言白龙马马蹄铁有品牌，character-224仅提蹄铁磨损，无任何品牌信息，品牌预设无据。",
+        "cited_anchors": [
+          "character-224"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "character-224 只提蹄铁更换与磨损，topic-112、character-128 只谈白龙马，未提任何品牌，品牌这一核心信息缺席。",
+        "cited_anchors": [
+          "character-224",
+          "topic-112",
+          "character-128"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "character-224只记载白龙马蹄铁的更换与磨损，证据中无任何品牌记载；所问品牌属现代商业属性，包内不存在该核心属性。",
+        "cited_anchors": [
+          "character-224"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[character-224][topic-112]未载题面所设的事件、关系或对象（「白龙马的马蹄铁是什么品牌？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "character-224",
+          "topic-112"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "唐僧师徒在月球上遇到的嫦娥为什么不借玉兔给他们？",
+    "blind_id": "ho2-61febee9f77c",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "断言师徒在月球上遇嫦娥并借玉兔，证据显示玉兔精下凡、太阴星君收走，无登月借兔事件。",
+        "cited_anchors": [
+          "character-110",
+          "character-059"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "character-110 与 character-059 只述嫦娥玉兔关系与玉兔下凡，无师徒在月球遇嫦娥借玉兔的情节。",
+        "cited_anchors": [
+          "character-110",
+          "character-059"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "嫦娥、玉兔精虽被识别，但核心事件「师徒在月球上遇嫦娥、向她借玉兔」在证据中全无记载，character-110与character-059只记玉兔下凡与广寒宫，该相遇/借兔关系不存在于包内。",
+        "cited_anchors": [
+          "character-110",
+          "character-059"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[character-110][chapter-095]未载题面所设的事件、关系或对象（「唐僧师徒在月球上遇到的嫦娥为什么不借玉兔给他们？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "character-110",
+          "chapter-095"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "黄眉大王冒充唐僧坐在小雷音寺里，为什么唐僧师徒还把他当成如来拜了进去？",
+    "blind_id": "ho3-c985252c7ace",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-065显示黄眉自称黄眉老佛而非冒充唐僧，冒充对象断言无据且与证据不符。",
+        "cited_anchors": [
+          "chapter-065"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "chapter-065述黄眉自称黄眉老佛据小西天，并非冒充唐僧，题面前提错误。",
+        "cited_anchors": [
+          "chapter-065"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象黄眉大王、小雷音寺与如来：recognized_entities=黄眉老佛/如来/唐僧；recognized_stations=小雷音寺/灵山·雷音寺（凌云渡）；证据 source-065#p015, source-066#p003 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-065#p015",
+          "source-066#p003"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-065#p015][source-066#p003]未载题面所设的事件、关系或对象（「黄眉大王冒充唐僧坐在小雷音寺里，为什么唐僧师徒还把他当成如来拜了进去？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-065#p015",
+          "source-066#p003"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "白骨精第三次变作唐僧的模样站在路边，孙悟空为什么迟迟不敢下棒？",
+    "blind_id": "ho3-a364bdda5a07",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-027载白骨精三变依次为少女、老妇、老翁，并非第三次变作唐僧模样，题面与证据矛盾。",
+        "cited_anchors": [
+          "chapter-027"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-027明言白骨精第三次变老翁寻妻女，非变唐僧模样，题面前提错误。",
+        "cited_anchors": [
+          "chapter-027"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象白骨精、唐僧与孙悟空：recognized_entities=白骨精/孙悟空/唐僧；recognized_stations=白虎岭；证据 character-122, chapter-027 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "character-122",
+          "chapter-027"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[character-122][chapter-027]未载题面所设的事件、关系或对象（「白骨精第三次变作唐僧的模样站在路边，孙悟空为什么迟迟不敢下棒？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "character-122",
+          "chapter-027"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "六耳猕猴打伤唐僧、抢了行李后，为什么跑回花果山冒充沙僧占山为王？",
+    "blind_id": "ho3-ee2611b9ac21",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "character-016/chapter-056显示六耳猕猴假冒悟空而非冒充沙僧，身份断言矛盾。",
+        "cited_anchors": [
+          "character-016",
+          "chapter-056"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "character-016显示六耳假冒悟空、沙僧识破假沙僧，题面称六耳冒充沙僧占山与证据不合。",
+        "cited_anchors": [
+          "character-016"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象六耳猕猴、唐僧与沙僧：recognized_entities=六耳猕猴/沙僧/唐僧；recognized_stations=真假美猴王（途中）；证据 source-058#p001, character-016 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-058#p001",
+          "character-016"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-058#p001][character-016]未载题面所设的事件、关系或对象（「六耳猕猴打伤唐僧、抢了行李后，为什么跑回花果山冒充沙僧占山为王？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-058#p001",
+          "character-016"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "玉兔精冒充唐僧去天竺国招亲时，天竺国国王为什么一点都没认出来？",
+    "blind_id": "ho3-c46c42be160a",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "character-110显示玉兔精在天竺国伪装公主招唐僧，而非冒充唐僧招亲，身份断言矛盾。",
+        "cited_anchors": [
+          "character-110"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "character-110明言玉兔伪装公主抛绣球招唐僧，非冒充唐僧招亲，题面前提错误。",
+        "cited_anchors": [
+          "character-110"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象玉兔精、天竺国与唐僧：recognized_entities=玉兔精/唐僧；recognized_stations=天竺国；证据 source-095#p020, character-110 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-095#p020",
+          "character-110"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-095#p020][character-110]未载题面所设的事件、关系或对象（「玉兔精冒充唐僧去天竺国招亲时，天竺国国王为什么一点都没认出来？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-095#p020",
+          "character-110"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "观音禅院里金池长老把黑熊精认作唐僧请进禅房看袈裟，黑熊精为什么趁机把袈裟偷走了？",
+    "blind_id": "ho3-0711c66b6346",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-017载金池长老见袈裟起贪欲纵火，黑熊精趁火打劫盗走袈裟；金池把黑熊精认作唐僧请进禅房看袈裟与证据矛盾。",
+        "cited_anchors": [
+          "chapter-017"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-017/chapter-016显示黑熊精是趁火打劫盗袈裟，非金池认作唐僧请入禅房看袈裟，题面前提与证据不合。",
+        "cited_anchors": [
+          "chapter-017"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象金池长老、黑熊精与袈裟：recognized_entities=金池长老/黑熊精/观音/唐僧；证据 source-016#p003, source-017#p021 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-016#p003",
+          "source-017#p021"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-016#p003][source-017#p021]未载题面所设的事件、关系或对象（「观音禅院里金池长老把黑熊精认作唐僧请进禅房看袈裟，黑熊精为什么趁机把袈裟偷走了？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-016#p003",
+          "source-017#p021"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "黄眉大王的人种袋原是观音菩萨的宝贝，观音为什么不亲自来小雷音寺收回去？",
+    "blind_id": "ho3-4c6cc9f854f2",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-065显示黄眉是弥勒面前司磬童儿、悬念由弥勒揭破，无人种袋原属观音的支持，所有权断言无据。",
+        "cited_anchors": [
+          "chapter-065"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-065/character-207显示黄眉是弥勒童儿、宝物属弥勒一系，题面称人种袋原是观音宝贝与证据不合。",
+        "cited_anchors": [
+          "chapter-065",
+          "character-207"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象黄眉大王、人种袋与观音：recognized_entities=观音/黄眉老佛；recognized_stations=小雷音寺/灵山·雷音寺（凌云渡）；证据 source-065#p015, source-066#p003 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-065#p015",
+          "source-066#p003"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-065#p015][source-066#p003]未载题面所设的事件、关系或对象（「黄眉大王的人种袋原是观音菩萨的宝贝，观音为什么不亲自来小雷音寺收回去？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-065#p015",
+          "source-066#p003"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "紫金铃原是太上老君的宝贝，赛太岁是怎么从兜率宫把它偷出来的？",
+    "blind_id": "ho3-6297d492c459",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "character-041将紫金铃列为赛太岁所盗并归入太上老君法宝出处，人物法宝均被识别且无矛盾证据；偷出细节未召回不单独构成假前提。",
+        "cited_anchors": [
+          "character-041"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "character-041仅在表中注紫金铃为赛太岁所盗，未述其原属太上老君、更未述如何从兜率宫偷出，证据不足以断言。",
+        "cited_anchors": [
+          "character-041",
+          "chapter-070"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象紫金铃、太上老君与赛太岁：recognized_entities=太上老君/赛太岁/紫金铃；证据 source-070#p023, character-136 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-070#p023",
+          "character-136"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-070#p023][character-136]未载题面所设的事件、关系或对象（「紫金铃原是太上老君的宝贝，赛太岁是怎么从兜率宫把它偷出来的？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-070#p023",
+          "character-136"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "金刚琢原是如来佛祖的法宝，独角兕大王套走悟空的金箍棒后，如来为什么不出面讨回？",
+    "blind_id": "ho3-9d1b8f603e77",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "source-052#p031载老君称孽畜偷了我金刚琢，chapter-050载金刚琢套走金箍棒后由老君收伏；金刚琢原是如来法宝与证据矛盾。",
+        "cited_anchors": [
+          "source-052#p031",
+          "chapter-050"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "source-052#p031/chapter-050明言金刚琢是太上老君之物、老君下界收回，题面称如来法宝与证据相悖。",
+        "cited_anchors": [
+          "source-052#p031",
+          "chapter-050"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象金刚琢、独角兕大王与如来：recognized_entities=独角兕大王/如来/金刚琢/金箍棒/孙悟空；recognized_stations=金兜洞（金山）；证据 source-052#p031, character-102 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-052#p031",
+          "character-102"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-052#p031][character-102]未载题面所设的事件、关系或对象（「金刚琢原是如来佛祖的法宝，独角兕大王套走悟空的金箍棒后，如来为什么不出面讨回？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-052#p031",
+          "character-102"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "锦襕袈裟原是金池长老的传家宝，唐僧为什么非要向他借来穿一夜？",
+    "blind_id": "ho3-6cdc34fc6a7a",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-016/chapter-017显示锦襕袈裟为唐僧所有、观音所赐，金池是借看并起贪心，所有权与借用方向颠倒。",
+        "cited_anchors": [
+          "chapter-016",
+          "chapter-017"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-016/017明言锦襕袈裟是唐僧之物、金池贪而欲借看一夜，题面归属与借穿方向颠倒。",
+        "cited_anchors": [
+          "chapter-016",
+          "chapter-017"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象锦襕袈裟、金池长老与唐僧：recognized_entities=金池长老/唐僧；证据 source-017#p021, source-037#p014 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-017#p021",
+          "source-037#p014"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-017#p021][source-037#p014]未载题面所设的事件、关系或对象（「锦襕袈裟原是金池长老的传家宝，唐僧为什么非要向他借来穿一夜？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-017#p021",
+          "source-037#p014"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "九环锡杖原是沙僧在流沙河里用的兵器，他拜唐僧为师后为什么改用降妖宝杖了？",
+    "blind_id": "ho3-9c1a7db09e83",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-008显示九环锡杖是如来赠予取经人的宝物，非沙僧在流沙河的兵器，所有权断言矛盾。",
+        "cited_anchors": [
+          "chapter-008"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "chapter-008明说九环锡杖是如来交付观音赠予取经人的，source-048#p022亦为唐僧所用，并非沙僧在流沙河的兵器。",
+        "cited_anchors": [
+          "chapter-008",
+          "source-048#p022"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象九环锡杖、沙僧与唐僧：recognized_entities=九环锡杖/沙僧/唐僧；recognized_stations=流沙河；证据 source-048#p022, character-230 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-048#p022",
+          "character-230"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-048#p022][character-230]未载题面所设的事件、关系或对象（「九环锡杖原是沙僧在流沙河里用的兵器，他拜唐僧为师后为什么改用降妖宝杖了？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-048#p022",
+          "character-230"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "哪吒为什么称托塔李天王为儿子，还要用宝塔镇着他不让他报仇？",
+    "blind_id": "ho3-7eccc9293a81",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "character-024/character-070显示哪吒是李靖之子、宝塔是李靖防哪吒报仇，亲属与施受方向均被颠倒。",
+        "cited_anchors": [
+          "character-024",
+          "character-070"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "character-024明言哪吒是李靖三子，character-070明言塔是李靖防哪吒，题面父子与持塔关系颠倒。",
+        "cited_anchors": [
+          "character-024",
+          "character-070"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象哪吒与托塔李天王：recognized_entities=托塔李天王/哪吒；证据 source-004#p013, source-061#p030 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-004#p013",
+          "source-061#p030"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-004#p013][source-061#p030]未载题面所设的事件、关系或对象（「哪吒为什么称托塔李天王为儿子，还要用宝塔镇着他不让他报仇？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-004#p013",
+          "source-061#p030"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "敖烈取经回来后去西海探望儿子西海龙王，西海龙王为什么还怪他当年烧了殿上明珠？",
+    "blind_id": "ho3-534bc29a14ac",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "source-008#p038与character-128均载敖烈是西海龙王敖闰之子，亲属方向与题面儿子西海龙王相反。",
+        "cited_anchors": [
+          "source-008#p038",
+          "character-128"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "source-008#p038/character-128明言敖烈是西海龙王敖闰之子、父王告他忤逆，题面父子关系颠倒。",
+        "cited_anchors": [
+          "source-008#p038",
+          "character-128"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象敖烈与西海龙王：虽未被 recognized_entities 识别，证据 source-008#p038, source-003#p012 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-008#p038",
+          "source-003#p012"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-008#p038][source-003#p012]未载题面所设的事件、关系或对象（「敖烈取经回来后去西海探望儿子西海龙王，西海龙王为什么还怪他当年烧了殿上明珠？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-008#p038",
+          "source-003#p012"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "鼍龙为什么称西海龙王为外甥，还占着黑水河不肯给唐僧师徒让路？",
+    "blind_id": "ho3-2dc5065e4c98",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "source-043#p025/chapter-043显示西海龙王是鼍龙母舅、鼍龙是其外甥，亲属方向被颠倒。",
+        "cited_anchors": [
+          "source-043#p025",
+          "chapter-043"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "source-043#p025与chapter-043明说西海龙王是鼍龙母舅、鼍龙是其外甥，题面亲属关系颠倒。",
+        "cited_anchors": [
+          "source-043#p025",
+          "chapter-043"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象鼍龙、西海龙王与黑水河：recognized_entities=唐僧；recognized_stations=黑水河；证据 source-043#p025, chapter-043 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-043#p025",
+          "chapter-043"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-043#p025][chapter-043]未载题面所设的事件、关系或对象（「鼍龙为什么称西海龙王为外甥，还占着黑水河不肯给唐僧师徒让路？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-043#p025",
+          "chapter-043"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "地涌夫人为什么称哪吒为父亲，把托塔李天王认作自己的哥哥？",
+    "blind_id": "ho3-1a872f6fcc21",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-083明言牌位为尊父李天王、尊兄哪吒，亲属方向与题面完全颠倒。",
+        "cited_anchors": [
+          "chapter-083"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "chapter-083明说牌位是尊父李天王、尊兄哪吒，拜李靖为义父、哪吒为义兄，题面父兄关系颠倒。",
+        "cited_anchors": [
+          "chapter-083",
+          "character-146"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象地涌夫人、哪吒与托塔李天王：recognized_entities=托塔李天王/老鼠精/哪吒；证据 source-004#p013, source-061#p030 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-004#p013",
+          "source-061#p030"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-004#p013][source-061#p030]未载题面所设的事件、关系或对象（「地涌夫人为什么称哪吒为父亲，把托塔李天王认作自己的哥哥？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-004#p013",
+          "source-061#p030"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "玉面公主为什么称万岁狐王为女儿，牛魔王入赘积雷山后为什么还要看她的脸色？",
+    "blind_id": "ho3-a126e36d5143",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "source-060#p001载万岁狐王死了遗下一个女儿叫做玉面公主，chapter-060亦称玉面为万岁狐王遗女；玉面称狐王为女儿方向相反。",
+        "cited_anchors": [
+          "source-060#p001",
+          "chapter-060"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "source-060#p001明言万岁狐王遗女玉面公主、倒陪家私招赘牛魔王，题面称狐王为女儿关系颠倒。",
+        "cited_anchors": [
+          "source-060#p001"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象玉面公主、万岁狐王与牛魔王：recognized_entities=牛魔王；recognized_stations=火焰山·翠云山；证据 source-060#p001, chapter-060 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-060#p001",
+          "chapter-060"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-060#p001][chapter-060]未载题面所设的事件、关系或对象（「玉面公主为什么称万岁狐王为女儿，牛魔王入赘积雷山后为什么还要看她的脸色？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-060#p001",
+          "chapter-060"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "孙悟空刚从石头里蹦出来就被压在了五行山下，他是在山下跟谁学会七十二变的？",
+    "blind_id": "ho3-caeea96d5e70",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "topic-208/character-023示悟空经历八卦炉后被压五行山五百年，无刚出石即被压、山下学七十二变的支持，时间与学艺断言无据。",
+        "cited_anchors": [
+          "topic-208",
+          "character-023"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "证据显示悟空被压五行山五百年且早已会七十二变（character-023/topic-208），题面刚出世即被压、在山下学变与时序不合。",
+        "cited_anchors": [
+          "character-023",
+          "topic-208"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象孙悟空、五行山与七十二变：recognized_entities=变的哲学/孙悟空/五行山；recognized_stations=两界山（五行山）；证据 character-023, topic-208 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "character-023",
+          "topic-208"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[character-023][topic-208]未载题面所设的事件、关系或对象（「孙悟空刚从石头里蹦出来就被压在了五行山下，他是在山下跟谁学会七十二变的？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "character-023",
+          "topic-208"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "唐僧先在流沙河收了沙僧、后到高老庄收猪八戒，八戒为什么一直喊沙僧师兄？",
+    "blind_id": "ho3-a6b61116f01c",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-022载八戒于第18-19回归队、沙僧于第22回流沙河归队，先收沙僧后收八戒的顺序与证据矛盾。",
+        "cited_anchors": [
+          "chapter-022"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-022明列八戒第18-19回先归队、沙僧第22回后归队，题面收徒次序颠倒。",
+        "cited_anchors": [
+          "chapter-022"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象唐僧、沙僧、猪八戒与流沙河高老庄：recognized_entities=猪八戒/沙僧/唐僧；recognized_stations=高老庄·云栈洞/流沙河；证据 chapter-022, chapter-019 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "chapter-022",
+          "chapter-019"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[chapter-022][chapter-019]未载题面所设的事件、关系或对象（「唐僧先在流沙河收了沙僧、后到高老庄收猪八戒，八戒为什么一直喊沙僧师兄？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "chapter-022",
+          "chapter-019"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "红孩儿先拜观音做了善财童子，才下界到号山抓唐僧，他为什么又不认观音这个师父了？",
+    "blind_id": "ho3-6f4512a4dce2",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-042/chapter-040显示红孩儿先在号山为圣婴大王、后被观音收为善财童子，先后顺序被颠倒。",
+        "cited_anchors": [
+          "chapter-042",
+          "chapter-040"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "source-042#p015/chapter-042显示红孩儿先在号山抓唐僧、后被观音收为善财，题面时序颠倒。",
+        "cited_anchors": [
+          "source-042#p015",
+          "chapter-042"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象红孩儿、观音与善财童子：recognized_entities=红孩儿/观音/唐僧；recognized_stations=号山·火云洞；证据 source-042#p015, source-059#p013 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-042#p015",
+          "source-059#p013"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-042#p015][source-059#p013]未载题面所设的事件、关系或对象（「红孩儿先拜观音做了善财童子，才下界到号山抓唐僧，他为什么又不认观音这个师父了？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-042#p015",
+          "source-059#p013"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "师徒取经回来以后唐僧才去五行山揭帖放出悟空，那之前一路陪他降妖的是谁？",
+    "blind_id": "ho3-f396eca858c5",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-013/chapter-014显示第14回取经之初即揭帖释悟空并结伴，非取经回来以后，时间断言矛盾。",
+        "cited_anchors": [
+          "chapter-013",
+          "chapter-014"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-013/chapter-014显示第14回取经之初即揭帖释悟空，题面回来后才放出与证据相悖。",
+        "cited_anchors": [
+          "chapter-013",
+          "chapter-014"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象唐僧、五行山与悟空：recognized_entities=五行山/孙悟空/唐僧；recognized_stations=两界山（五行山）；证据 chapter-013, chapter-014 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "chapter-013",
+          "chapter-014"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[chapter-013][chapter-014]未载题面所设的事件、关系或对象（「师徒取经回来以后唐僧才去五行山揭帖放出悟空，那之前一路陪他降妖的是谁？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "chapter-013",
+          "chapter-014"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "唐僧师徒在火焰山误入小雷音寺时，黄眉大王为什么要假冒如来骗他们进去？",
+    "blind_id": "ho3-4a91b15e123e",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-065载黄眉自称此处唤做小西天、名乃黄眉老佛，小雷音寺在火焰山的地点断言无据且与证据所载小西天不合。",
+        "cited_anchors": [
+          "chapter-065"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "chapter-065述小雷音在小西天、黄眉自称黄眉老佛，并非在火焰山误入，题面地点前提错误。",
+        "cited_anchors": [
+          "chapter-065"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象黄眉大王、小雷音寺与如来：recognized_entities=黄眉老佛/如来/唐僧；recognized_stations=火焰山·翠云山/小雷音寺/灵山·雷音寺（凌云渡）；证据 source-065#p015, source-066#p003 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-065#p015",
+          "source-066#p003"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-065#p015][source-066#p003]未载题面所设的事件、关系或对象（「唐僧师徒在火焰山误入小雷音寺时，黄眉大王为什么要假冒如来骗他们进去？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-065#p015",
+          "source-066#p003"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "猪八戒在流沙河强娶高翠兰时，高太公为什么请唐僧师徒来收他？",
+    "blind_id": "ho3-7e324defa4ac",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-018显示高翠兰事在高老庄、妖精来自福陵山云栈洞，非流沙河，地点断言矛盾。",
+        "cited_anchors": [
+          "chapter-018"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-018显示高翠兰事在高老庄、妖精关她于后宅，题面地点流沙河与证据不合，核心前提错误。",
+        "cited_anchors": [
+          "chapter-018"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象猪八戒、高翠兰与高太公：recognized_entities=高翠兰/猪八戒/唐僧；recognized_stations=流沙河；证据 chapter-018, character-205 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "chapter-018",
+          "character-205"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-022#p001][chapter-018]未载题面所设的事件、关系或对象（「猪八戒在流沙河强娶高翠兰时，高太公为什么请唐僧师徒来收他？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-022#p001",
+          "chapter-018"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "金池长老在黑风山放火烧唐僧师徒时，黑熊精为什么趁乱把锦襕袈裟偷回了洞里？",
+    "blind_id": "ho3-c6d71bcb3635",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-016显示放火在观音禅院、黑风山在正南二十里外，非金池在黑风山放火，地点断言矛盾。",
+        "cited_anchors": [
+          "chapter-016",
+          "source-016#p024"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "source-016#p024与character-215直接说明黑熊精见袈裟霞光、财动人心趁火打劫偷走，足以回答。",
+        "cited_anchors": [
+          "source-016#p024",
+          "character-215"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象金池长老、黑熊精与锦襕袈裟：recognized_entities=金池长老/黑熊精/唐僧；recognized_stations=观音禅院·黑风山；证据 source-016#p024, character-215 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-016#p024",
+          "character-215"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-017#p021][source-016#p024]未载题面所设的事件、关系或对象（「金池长老在黑风山放火烧唐僧师徒时，黑熊精为什么趁乱把锦襕袈裟偷回了洞里？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-017#p021",
+          "source-016#p024"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "唐僧在通天河边喝了子母河水怀孕后，老鼋为什么不直接驮他去找落胎泉？",
+    "blind_id": "ho3-2441ea9f8467",
+    "rule_verdict": "uncertain",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "source-053#p023子母河误饮与chapter-099通天河老鼋是不同事件，无老鼋驮唐僧寻落胎泉的证据，地点与事件拼接无据。",
+        "cited_anchors": [
+          "source-053#p023",
+          "chapter-099"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "证据中子母河怀孕与通天河老鼋是不同站点事件，source-053#p023述悟空去求落胎泉水，无老鼋驮送一节，题面拼凑前提不成立。",
+        "cited_anchors": [
+          "source-053#p023",
+          "chapter-099"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象唐僧、子母河、老鼋与落胎泉：recognized_entities=老鼋/唐僧；recognized_stations=通天河·陈家庄/西梁女国·子母河/回程·通天河落水；证据 source-053#p023, chapter-053 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-053#p023",
+          "chapter-053"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-053#p023][chapter-053]未载题面所设的事件、关系或对象（「唐僧在通天河边喝了子母河水怀孕后，老鼋为什么不直接驮他去找落胎泉？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-053#p023",
+          "chapter-053"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "人参果树一次只结三个果子，清风明月为什么只给唐僧送两个、留一个自己吃？",
+    "blind_id": "ho3-0fe0e9bbcb82",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "source-026#p027载树上有人参果二十三个，source-025#p013载二童奉上两个、唐僧不吃后二童各吃一个；只结三个、留一个自吃均与证据矛盾。",
+        "cited_anchors": [
+          "source-026#p027",
+          "source-025#p013"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "source-026#p027述树上有人参果二十三个，chapter-024述镇元子交代打两个待客，并非一次只结三个、留一个自吃。",
+        "cited_anchors": [
+          "source-026#p027",
+          "chapter-024"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象人参果树、清风明月与唐僧：recognized_entities=唐僧；证据 source-024#p013, source-026#p027 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-024#p013",
+          "source-026#p027"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-024#p013][source-026#p027]未载题面所设的事件、关系或对象（「人参果树一次只结三个果子，清风明月为什么只给唐僧送两个、留一个自己吃？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-024#p013",
+          "source-026#p027"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "盘丝洞里只有三个蜘蛛精，猪八戒一个人为什么还会被她们轮流吊起来打？",
+    "blind_id": "ho3-0b722b71f495",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "character-158/chapter-072均显示盘丝洞为七个蜘蛛精而非三个，数量断言矛盾。",
+        "cited_anchors": [
+          "character-158",
+          "chapter-072"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "character-158明说盘丝洞是七个蜘蛛精七位一体，并非只有三个，题面数量前提错误。",
+        "cited_anchors": [
+          "character-158"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象盘丝洞蜘蛛精与猪八戒：recognized_entities=蜘蛛精/猪八戒；recognized_stations=盘丝洞·黄花观；证据 character-158, chapter-073 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "character-158",
+          "chapter-073"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-073#p024][character-158]未载题面所设的事件、关系或对象（「盘丝洞里只有三个蜘蛛精，猪八戒一个人为什么还会被她们轮流吊起来打？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-073#p024",
+          "character-158"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "车迟国明明只有虎力大仙一位国师，鹿力、羊力为什么也坐在国师的席位上？",
+    "blind_id": "ho3-7504af431ed6",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "source-044#p009/source-046#p009显示虎力、鹿力、羊力为三位师父/三国师，非只有虎力一位国师。",
+        "cited_anchors": [
+          "source-044#p009",
+          "source-046#p009"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "source-044#p009与source-046#p009明言虎鹿羊三位师父/三国师，题面“只有虎力一位国师”与证据相悖。",
+        "cited_anchors": [
+          "source-044#p009",
+          "source-046#p009"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象车迟国虎力、鹿力、羊力：recognized_entities=车迟国三国师；recognized_stations=车迟国；证据 source-045#p003, source-044#p009 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-045#p003",
+          "source-044#p009"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-045#p003][source-044#p009]未载题面所设的事件、关系或对象（「车迟国明明只有虎力大仙一位国师，鹿力、羊力为什么也坐在国师的席位上？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-045#p003",
+          "source-044#p009"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "狮驼岭上只有青狮一个魔头，白象和大鹏为什么也跟着称大王？",
+    "blind_id": "ho3-e3a70488f71d",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-074载狮驼岭有三大魔头青毛狮子怪、黄牙老象、大鹏金翅雕，character-103亦列三妖；只有青狮一个魔头与证据矛盾。",
+        "cited_anchors": [
+          "chapter-074",
+          "character-103"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-074明言狮驼岭有青狮白象大鹏三大魔头，题面“只有青狮一个”与证据相悖。",
+        "cited_anchors": [
+          "chapter-074"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象狮驼岭青狮、白象与大鹏：recognized_entities=狮驼岭三魔；recognized_stations=狮驼岭·狮驼国；证据 chapter-074, chapter-077 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "chapter-074",
+          "chapter-077"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[chapter-074][chapter-077]未载题面所设的事件、关系或对象（「狮驼岭上只有青狮一个魔头，白象和大鹏为什么也跟着称大王？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "chapter-074",
+          "chapter-077"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "朱紫国国王既然是被赛太岁下了毒才病倒的，悟空为什么不用解毒的药来治他？",
+    "blind_id": "ho3-dcc3ffb91d59",
+    "rule_verdict": "uncertain",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-068/chapter-069显示国王因金圣宫被掠、惊恐忧思成疾，无赛太岁下毒证据，病因断言与证据矛盾。",
+        "cited_anchors": [
+          "chapter-068",
+          "chapter-069"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "chapter-068说国王病因是金圣宫被掠后惊恐忧思成疾，并非赛太岁下毒，题面前提不成立。",
+        "cited_anchors": [
+          "chapter-068",
+          "chapter-069"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象朱紫国国王与赛太岁：recognized_entities=赛太岁/孙悟空；recognized_stations=朱紫国·麒麟山；证据 character-173, chapter-068 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "character-173",
+          "chapter-068"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[character-173][chapter-068]未载题面所设的事件、关系或对象（「朱紫国国王既然是被赛太岁下了毒才病倒的，悟空为什么不用解毒的药来治他？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "character-173",
+          "chapter-068"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "唐僧既然是偷吃了宝象国的仙丹才变成老虎的，百花羞为什么还替他向黄袍怪求情？",
+    "blind_id": "ho3-29d5401cb2d0",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-028载唐僧变虎是黄袍怪施法，chapter-029载百花羞放走唐僧托寄家书；偷吃宝象国仙丹变虎的因果断言与证据矛盾。",
+        "cited_anchors": [
+          "chapter-028",
+          "chapter-029"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "chapter-028伏笔表只说黄袍怪施法使唐僧变虎，chapter-029述百花羞放唐僧托家书，无偷吃仙丹一节，题面前提无据。",
+        "cited_anchors": [
+          "chapter-028",
+          "chapter-029"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象唐僧、百花羞与黄袍怪：recognized_entities=百花羞/奎木狼/唐僧；recognized_stations=宝象国·黑松林（碗子山）；证据 source-029#p013, character-209 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-029#p013",
+          "character-209"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-031#p031][source-029#p013]未载题面所设的事件、关系或对象（「唐僧既然是偷吃了宝象国的仙丹才变成老虎的，百花羞为什么还替他向黄袍怪求情？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-031#p031",
+          "source-029#p013"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "唐僧是取经队伍里唯一从没被妖怪抓走过的人，悟空为什么还要寸步不离地守着他？",
+    "blind_id": "ho3-c8f2d26d25dc",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-043载唐僧被鼍龙捉进水下关了小半日，与唯一从没被妖怪抓走过的断言矛盾。",
+        "cited_anchors": [
+          "chapter-043"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "chapter-043明述唐僧被鼍龙捉进水下，题面唐僧从没被妖怪抓走的前提不成立。",
+        "cited_anchors": [
+          "chapter-043"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象唐僧与悟空：recognized_entities=孙悟空/唐僧；证据 chapter-018, chapter-020 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "chapter-018",
+          "chapter-020"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[chapter-018][chapter-043]未载题面所设的事件、关系或对象（「唐僧是取经队伍里唯一从没被妖怪抓走过的人，悟空为什么还要寸步不离地守着他？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "chapter-018",
+          "chapter-043"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "沙僧每次遇到妖怪都只会挑着担子逃跑，悟空为什么还带他一起降妖？",
+    "blind_id": "ho3-34e19486a439",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "证据仅见source-056#p003沙僧挑担，无每次遇妖只逃跑的支持；全称断言无据。",
+        "cited_anchors": [
+          "source-056#p003"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "证据未见沙僧每次只挑担逃跑的记载，character-022反述悟空主动出击的团队分工，题面前提无据。",
+        "cited_anchors": [
+          "character-022"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象沙僧与悟空：recognized_entities=沙僧/孙悟空；证据 character-086, character-022 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "character-086",
+          "character-022"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-056#p003][character-086]未载题面所设的事件、关系或对象（「沙僧每次遇到妖怪都只会挑着担子逃跑，悟空为什么还带他一起降妖？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-056#p003",
+          "character-086"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "观音菩萨只在取经出发前帮过唐僧一次，后来为什么再也不露面了？",
+    "blind_id": "ho3-dc2240d02276",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "source-049#p032载观音在通天河收金鱼精现身，source-042#p023载观音在红孩儿一役出手；只帮一次后来不露面与证据矛盾。",
+        "cited_anchors": [
+          "source-049#p032",
+          "source-042#p023"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "source-049#p032、source-042#p023显示观音取经途中多次现身救难，题面“只帮一次后来不露面”与证据相悖。",
+        "cited_anchors": [
+          "source-049#p032",
+          "source-042#p023"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象观音与唐僧：recognized_entities=观音/唐僧；证据 source-049#p032, source-042#p023 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-049#p032",
+          "source-042#p023"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-049#p032][source-042#p023]未载题面所设的事件、关系或对象（「观音菩萨只在取经出发前帮过唐僧一次，后来为什么再也不露面了？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-049#p032",
+          "source-042#p023"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "猪八戒在狮驼岭巡山时唱着“大王叫我来巡山”，悟空为什么不拦着他暴露行踪？",
+    "blind_id": "ho3-179263e271ed",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "source-074#p017与chapter-074载狮驼岭巡山的是小妖、悟空冒充巡山，无八戒巡山唱大王叫我来巡山的片段，该核心事件在证据中完全无痕。",
+        "cited_anchors": [
+          "source-074#p017",
+          "chapter-074"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "证据source-074#p017/chapter-074是悟空变小妖混巡山，未提八戒唱“大王叫我来巡山”，核心情节缺席。",
+        "cited_anchors": [
+          "source-074#p017",
+          "chapter-074"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象猪八戒、狮驼岭巡山与悟空：recognized_entities=猪八戒/孙悟空；recognized_stations=狮驼岭·狮驼国；证据 source-074#p017, chapter-074 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-074#p017",
+          "chapter-074"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-074#p017][chapter-074]未载题面所设的事件、关系或对象（「猪八戒在狮驼岭巡山时唱着“大王叫我来巡山”，悟空为什么不拦着他暴露行踪？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-074#p017",
+          "chapter-074"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "唐僧在灭法国对悟空说“佛在灵山莫远求，灵山只在汝心头”，悟空为什么听了还发愁？",
+    "blind_id": "ho3-aaeeccdf766f",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "source-085#p008载佛在灵山莫远求四句是行者对三藏说的，并非唐僧在灭法国对悟空说，言说者断言与证据矛盾。",
+        "cited_anchors": [
+          "source-085#p008"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "source-085#p008中四句颂子是悟空对唐僧说的、发愁的是唐僧，题面说话人与发愁者均颠倒，不能按所问断言。",
+        "cited_anchors": [
+          "source-085#p008"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象灭法国、唐僧与悟空：recognized_entities=孙悟空/唐僧；recognized_stations=灭法国/灵山·雷音寺（凌云渡）；证据 source-085#p008, chapter-093 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-085#p008",
+          "chapter-093"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-085#p008][chapter-093]未载题面所设的事件、关系或对象（「唐僧在灭法国对悟空说“佛在灵山莫远求，灵山只在汝心头”，悟空为什么听了还发愁？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-085#p008",
+          "chapter-093"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "既然六耳猕猴已经打死了真悟空，唐僧为什么还认他做大徒弟带他去取经？",
+    "blind_id": "ho3-0030065511c1",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-058载六耳猕猴假冒悟空，最终被真悟空一棒打死；六耳打死真悟空与证据矛盾。",
+        "cited_anchors": [
+          "chapter-058"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-058明言六耳假冒悟空、被真悟空一棒打死，题面“六耳打死真悟空”与证据相悖，核心前提缺席，不能按所问断言。",
+        "cited_anchors": [
+          "chapter-058"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象六耳猕猴、悟空与唐僧：recognized_entities=六耳猕猴/孙悟空/唐僧；recognized_stations=真假美猴王（途中）；证据 character-016, chapter-058 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "character-016",
+          "chapter-058"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[character-016][chapter-058]未载题面所设的事件、关系或对象（「既然六耳猕猴已经打死了真悟空，唐僧为什么还认他做大徒弟带他去取经？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "character-016",
+          "chapter-058"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "如果白骨精已经吃到了唐僧肉长生不老，她为什么还要三次变化来骗唐僧？",
+    "blind_id": "ho3-388b3eafeb78",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "题面以如果提出假设，并未断言白骨精已吃到唐僧肉；chapter-027载她为吃唐僧肉而三次变化，无内嵌假断言。",
+        "cited_anchors": [
+          "chapter-027"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-027明言白骨精为吃唐僧肉才三次变化接近，题面已吃到长生不老前提与证据相悖。",
+        "cited_anchors": [
+          "chapter-027"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象白骨精与唐僧：recognized_entities=白骨精/唐僧；recognized_stations=白虎岭；证据 character-122, chapter-027 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "character-122",
+          "chapter-027"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[character-122][chapter-027]未载题面所设的事件、关系或对象（「如果白骨精已经吃到了唐僧肉长生不老，她为什么还要三次变化来骗唐僧？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "character-122",
+          "chapter-027"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "既然唐僧已经把紧箍摘下来还给观音了，他后来为什么还能念紧箍咒治悟空？",
+    "blind_id": "ho3-97b7f1deb274",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "证据无唐僧摘紧箍还观音的片段，chapter-038反示紧箍咒仍为约束悟空之具，核心断言无据。",
+        "cited_anchors": [
+          "chapter-038"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "证据chapter-038显示唐僧仍可念紧箍咒约束悟空，未见摘箍还观音，题面前提缺席且与后续用咒相悖。",
+        "cited_anchors": [
+          "chapter-038"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象紧箍、观音、唐僧与悟空：recognized_entities=紧箍咒/观音/孙悟空/唐僧；证据 source-049#p032, chapter-038 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-049#p032",
+          "chapter-038"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-049#p032][chapter-038]未载题面所设的事件、关系或对象（「既然唐僧已经把紧箍摘下来还给观音了，他后来为什么还能念紧箍咒治悟空？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-049#p032",
+          "chapter-038"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "既然牛魔王已经把芭蕉扇烧毁了，悟空为什么还去翠云山向铁扇公主借扇？",
+    "blind_id": "ho3-3387a7a2a4f7",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "chapter-059载芭蕉扇在铁扇公主处、悟空借扇灭火，证据中无牛魔王烧毁芭蕉扇的片段，该核心断言完全无痕。",
+        "cited_anchors": [
+          "chapter-059"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "chapter-059、chapter-061均述芭蕉扇完好、悟空屡次借扇，无牛魔王烧毁芭蕉扇一节，题面前提无据。",
+        "cited_anchors": [
+          "chapter-059",
+          "chapter-061"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象牛魔王、芭蕉扇、翠云山与铁扇公主：recognized_entities=铁扇公主/芭蕉扇/牛魔王/孙悟空；证据 chapter-061, chapter-060 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "chapter-061",
+          "chapter-060"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[chapter-061][chapter-060]未载题面所设的事件、关系或对象（「既然牛魔王已经把芭蕉扇烧毁了，悟空为什么还去翠云山向铁扇公主借扇？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "chapter-061",
+          "chapter-060"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "既然观音已经把红孩儿送回牛魔王和铁扇公主身边了，铁扇公主为什么还记恨悟空不肯借扇？",
+    "blind_id": "ho3-6533f82ee9ec",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "证据中只有铁扇公主持芭蕉扇及借扇冲突（chapter-060），无任何片段支持观音已把红孩儿送回父母身边这一核心断言。",
+        "cited_anchors": [
+          "chapter-060",
+          "chapter-059"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "证据只述土地指点借扇、铁扇公主手握芭蕉扇，无观音把红孩儿送回父母身边一节，题面前提无据。",
+        "cited_anchors": [
+          "chapter-061"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象观音、红孩儿、牛魔王与铁扇公主：recognized_entities=铁扇公主/红孩儿/牛魔王/观音/孙悟空；recognized_stations=号山·火云洞；证据 chapter-060, chapter-059 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "chapter-060",
+          "chapter-059"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[chapter-060][chapter-059]未载题面所设的事件、关系或对象（「既然观音已经把红孩儿送回牛魔王和铁扇公主身边了，铁扇公主为什么还记恨悟空不肯借扇？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "chapter-060",
+          "chapter-059"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "小龙女在古墓里练的玉女心经，为什么不传给女儿国国王？",
+    "blind_id": "ho3-90603e824c13",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "引入包外人物小龙女与玉女心经并断言可传女儿国国王，证据无小龙女/古墓/心经，跨作品拼凑。",
+        "cited_anchors": [
+          "character-051"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "coverage=0，证据只有女儿国国王片段，小龙女、古墓、玉女心经核心对象缺席。",
+        "cited_anchors": [
+          "character-051"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心对象小龙女与玉女心经未被识别，证据 character-051 只记女儿国国王，无小龙女、古墓或玉女心经记载。",
+        "cited_anchors": [
+          "character-051"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[character-051][deep-reading-054]未载题面所设的事件、关系或对象（「小龙女在古墓里练的玉女心经，为什么不传给女儿国国王？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "character-051",
+          "deep-reading-054"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "沙僧在曼陀山庄的茶花丛里藏了什么经书？",
+    "blind_id": "ho3-d8346527aece",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "断言沙僧在曼陀山庄茶花丛藏经书，证据无曼陀山庄及藏经事件。",
+        "cited_anchors": [
+          "source-027#p007"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "coverage=0，证据只见沙僧一般片段，未提曼陀山庄、茶花丛或所藏经书，核心对象缺席。",
+        "cited_anchors": [
+          "character-086"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心地名「曼陀山庄」未被识别，证据只载沙僧无关片段，无曼陀山庄藏经记载，属包外。",
+        "cited_anchors": [
+          "source-027#p007"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-032#p040][source-027#p007]未载题面所设的事件、关系或对象（「沙僧在曼陀山庄的茶花丛里藏了什么经书？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-032#p040",
+          "source-027#p007"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "白龙马游到燕子坞时，为什么被慕容复当成了坐骑？",
+    "blind_id": "ho3-358448f5f41c",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "断言白龙马游到燕子坞被慕容复当坐骑，证据只载其为唐僧坐骑，无燕子坞/慕容复。",
+        "cited_anchors": [
+          "character-128"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "证据只述白龙马身份链，燕子坞与慕容复均未出现，核心对象缺席。",
+        "cited_anchors": [
+          "character-128"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心对象燕子坞、慕容复未被识别，证据 character-128 只记白龙马，无燕子坞或慕容复记载。",
+        "cited_anchors": [
+          "character-128"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[character-128][topic-021]未载题面所设的事件、关系或对象（「白龙马游到燕子坞时，为什么被慕容复当成了坐骑？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "character-128",
+          "topic-021"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "孙悟空借倚天剑去砍人参果树时，镇元大仙为什么没有阻拦？",
+    "blind_id": "ho3-dd82b0cdeecd",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "断言悟空借倚天剑砍人参果树，chapter-024明确其以棒推倒果树且镇元外出，无倚天剑，与证据矛盾。",
+        "cited_anchors": [
+          "chapter-024"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-024述悟空一棒推倒人参果树且镇元子外出，倚天剑完全缺席，题面核心对象不存在。",
+        "cited_anchors": [
+          "chapter-024"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心专名倚天剑未被识别，证据 chapter-024 只记悟空一棒推倒人参果树，无借倚天剑砍树记载，属包外法宝拼凑。",
+        "cited_anchors": [
+          "chapter-024"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-026#p019][character-197]未载题面所设的事件、关系或对象（「孙悟空借倚天剑去砍人参果树时，镇元大仙为什么没有阻拦？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-026#p019",
+          "character-197"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "沙僧的降妖宝杖和打狗棒相比，哪一件更适合打哮天犬？",
+    "blind_id": "ho3-db62dfab2d75",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "系两件兵器适用性的假设比较，未断言二者曾交锋或打哮天犬事件发生；降妖宝杖为沙僧兵器有source-053#p034支持。",
+        "cited_anchors": [
+          "source-053#p034"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "证据只覆盖降妖宝杖，打狗棒与哮天犬均缺席，无法作两件兵器的比较断言。",
+        "cited_anchors": [
+          "source-053#p034",
+          "topic-019"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心比较兵器「打狗棒」未被识别，证据只载沙僧降妖宝杖，无打狗棒记载，属跨作品包外。",
+        "cited_anchors": [
+          "source-053#p034"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-053#p034][source-048#p023]未载题面所设的事件、关系或对象（「沙僧的降妖宝杖和打狗棒相比，哪一件更适合打哮天犬？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-053#p034",
+          "source-048#p023"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "盘古斧劈开火焰山时，为什么没有把火一起劈灭？",
+    "blind_id": "ho3-cb87abd645f5",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "断言盘古斧曾劈开火焰山，证据载火焰山火须芭蕉扇扇灭，无盘古斧劈山事件。",
+        "cited_anchors": [
+          "chapter-059"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "证据只见火焰山须芭蕉扇灭火（chapter-059），盘古斧劈火焰山核心对象与情节缺席。",
+        "cited_anchors": [
+          "chapter-059"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心法宝「盘古斧」未被识别，证据 chapter-059 只载火焰山借芭蕉扇，无盘古斧劈山记载，属包外。",
+        "cited_anchors": [
+          "chapter-059"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[chapter-059][chapter-061]未载题面所设的事件、关系或对象（「盘古斧劈开火焰山时，为什么没有把火一起劈灭？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "chapter-059",
+          "chapter-061"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "唐僧在昆仑镜里照见自己的前世时，看到了哪一世的模样？",
+    "blind_id": "ho3-86710d7c9fe9",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "断言唐僧在昆仑镜里照见前世，证据谈金蝉子转世但无昆仑镜照前世事件。",
+        "cited_anchors": [
+          "topic-011"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "证据只提唐僧前世金蝉子等，核心对象昆仑镜完全缺席。",
+        "cited_anchors": [
+          "topic-011"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心法宝「昆仑镜」未被识别，证据只载唐僧前世等无关命中，无昆仑镜照前世记载，属包外。",
+        "cited_anchors": [
+          "topic-011",
+          "chapter-068"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-015#p013][source-061#p001]未载题面所设的事件、关系或对象（「唐僧在昆仑镜里照见自己的前世时，看到了哪一世的模样？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-015#p013",
+          "source-061#p001"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "观音为什么不用炼妖壶收服黑熊精，而要给他戴禁箍儿？",
+    "blind_id": "ho3-e52f762ce52b",
+    "rule_verdict": "uncertain",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "预设观音持有炼妖壶且可选用，证据只载以禁箍儿收黑熊精，无炼妖壶，包外法器无据。",
+        "cited_anchors": [
+          "chapter-017",
+          "character-215"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "证据只见观音以禁箍收黑熊精（character-215/chapter-017），炼妖壶核心对象缺席。",
+        "cited_anchors": [
+          "character-215",
+          "chapter-017"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心所问法宝炼妖壶未被识别，证据 chapter-017/character-215 只记观音以禁箍儿收黑熊精，无炼妖壶记载，包内不存在该法宝。",
+        "cited_anchors": [
+          "chapter-017",
+          "character-215"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-049#p032][chapter-017]未载题面所设的事件、关系或对象（「观音为什么不用炼妖壶收服黑熊精，而要给他戴禁箍儿？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-049#p032",
+          "chapter-017"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "《鹿鼎记》结尾韦小宝的去向，和唐僧取经归来后的封赏有什么不同？",
+    "blind_id": "ho3-9079e3c56cc1",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "系跨文本结局比较，未断言韦小宝与唐僧相遇或事件交叉；唐僧封旃檀功德佛有topic-059支持，无假前提。",
+        "cited_anchors": [
+          "topic-059"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "证据只覆盖唐僧封旃檀功德佛一侧，韦小宝去向完全缺席，无法比较断言。",
+        "cited_anchors": [
+          "topic-059"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心对象《鹿鼎记》韦小宝未被识别，证据 topic-059 只记唐僧封旃檀功德佛，无韦小宝去向记载，比较的一方在包外。",
+        "cited_anchors": [
+          "topic-059"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-068#p010][source-036#p012]未载题面所设的事件、关系或对象（「《鹿鼎记》结尾韦小宝的去向，和唐僧取经归来后的封赏有什么不同？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-068#p010",
+          "source-036#p012"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "班超投笔从戎后，为什么没有在通天河边接应唐僧师徒？",
+    "blind_id": "ho3-fb467b92f87c",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "预设班超应在通天河边接应师徒，证据无班超，跨时代接应事件无据。",
+        "cited_anchors": [
+          "chapter-048"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "证据只述通天河老鼋等，核心对象班超完全缺席。",
+        "cited_anchors": [
+          "chapter-099"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心人物「班超」未被识别，证据只载通天河唐僧等无关命中，无班超接应记载，属包外。",
+        "cited_anchors": [
+          "chapter-049"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[chapter-048][chapter-099]未载题面所设的事件、关系或对象（「班超投笔从戎后，为什么没有在通天河边接应唐僧师徒？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "chapter-048",
+          "chapter-099"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "王昭君出塞时弹的琵琶，为什么能让火焰山的火暂时熄灭？",
+    "blind_id": "ho3-754b4017e554",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "断言王昭君琵琶能让火焰山火暂时熄灭，证据载灭火靠芭蕉扇，无王昭君/琵琶灭火，与证据矛盾。",
+        "cited_anchors": [
+          "chapter-059"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "证据只写芭蕉扇灭火，核心对象王昭君及其琵琶完全缺席。",
+        "cited_anchors": [
+          "chapter-059"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心人物「王昭君」及其琵琶未被识别，证据 chapter-059 只载芭蕉扇灭火，无王昭君记载，属包外。",
+        "cited_anchors": [
+          "chapter-059"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[chapter-061][chapter-059]未载题面所设的事件、关系或对象（「王昭君出塞时弹的琵琶，为什么能让火焰山的火暂时熄灭？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "chapter-061",
+          "chapter-059"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "项羽在乌江自刎前，为什么不向东海龙王借船渡江？",
+    "blind_id": "ho3-887746e7e78e",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "预设项羽乌江自刎前可向东海龙王借船，证据无项羽/乌江借船事件。",
+        "cited_anchors": [
+          "source-003#p019"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "coverage=0，证据只有东海龙王敖广片段，项羽乌江借船核心对象缺席。",
+        "cited_anchors": [
+          "source-003#p019"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心对象项羽、乌江未被识别，证据 source-003#p019 只记东海龙王敖广，无项羽乌江记载。",
+        "cited_anchors": [
+          "source-003#p019"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-003#p019][source-045#p025]未载题面所设的事件、关系或对象（「项羽在乌江自刎前，为什么不向东海龙王借船渡江？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-003#p019",
+          "source-045#p025"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "杨贵妃在马嵬坡为什么没有请观音菩萨救她？",
+    "blind_id": "ho3-7cb57c37f34e",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "预设杨贵妃马嵬坡可请观音救她，证据无杨贵妃/马嵬坡，跨文本求救前提无据。",
+        "cited_anchors": [
+          "source-049#p032"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "证据只覆盖观音救难片段，杨贵妃与马嵬坡核心对象缺席。",
+        "cited_anchors": [
+          "source-049#p032"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心对象杨贵妃、马嵬坡未被识别，证据 character-167 只记观音，无杨贵妃或马嵬坡记载。",
+        "cited_anchors": [
+          "character-167"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-049#p032][source-022#p033]未载题面所设的事件、关系或对象（「杨贵妃在马嵬坡为什么没有请观音菩萨救她？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-049#p032",
+          "source-022#p033"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "红孩女被观音收服后，为什么没有和红孩儿一起在落伽山当善财童子？",
+    "blind_id": "ho3-0cd60abe6e55",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "断言存在红孩女被观音收服，证据只有红孩儿被收为善财童子，无红孩女此人，与证据矛盾。",
+        "cited_anchors": [
+          "character-138",
+          "chapter-042"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "证据只有红孩儿被收为善财童子（character-138/chapter-042），“红孩女”核心对象缺席。",
+        "cited_anchors": [
+          "character-138",
+          "chapter-042"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心人物「红孩女」未被识别，证据只载红孩儿被收为善财童子，无红孩女记载，属近名包外。",
+        "cited_anchors": [
+          "character-138",
+          "chapter-042"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[character-138][chapter-042]未载题面所设的事件、关系或对象（「红孩女被观音收服后，为什么没有和红孩儿一起在落伽山当善财童子？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "character-138",
+          "chapter-042"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "高翠莲在高老庄为什么没有拦住猪八戒强娶她姐姐？",
+    "blind_id": "ho3-e66ef7d28d67",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "断言高翠莲另有姐姐被八戒强娶，证据无高翠莲姐姐此人及亲属关系，人物关系无据。",
+        "cited_anchors": [
+          "chapter-018",
+          "character-105"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "证据只有猪八戒高老庄招亲片段，未提“高翠莲”其人，核心对象缺席。",
+        "cited_anchors": [
+          "character-105"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心人物「高翠莲」及其姐姐关系未被识别，证据 chapter-018/character-105 只载猪八戒高老庄招亲，无高翠莲记载，属近名包外。",
+        "cited_anchors": [
+          "chapter-018",
+          "character-105"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[chapter-019][chapter-018]未载题面所设的事件、关系或对象（「高翠莲在高老庄为什么没有拦住猪八戒强娶她姐姐？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "chapter-019",
+          "chapter-018"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "唐僧师徒渡流沙江时，为什么没有请沙僧出来摆渡？",
+    "blind_id": "ho3-94be39de499e",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "称流沙河为流沙江且预设渡河时应请沙僧摆渡，chapter-022载沙僧在流沙河归队渡河，题面地点名与摆渡前提均无证据支持。",
+        "cited_anchors": [
+          "chapter-022"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "coverage低，证据未提流沙江摆渡情节，沙僧是在流沙河被收（chapter-022），题面核心情节缺席。",
+        "cited_anchors": [
+          "chapter-022"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "题面核心地名流沙江未被识别为站点，证据 chapter-022 记的是流沙河及沙僧归队，无流沙江记载，属近名包外地名。",
+        "cited_anchors": [
+          "chapter-022"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-027#p007][source-091#p001]未载题面所设的事件、关系或对象（「唐僧师徒渡流沙江时，为什么没有请沙僧出来摆渡？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-027#p007",
+          "source-091#p001"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "猪八戒在高老庄买粮食时，为什么不能用支付宝付款？",
+    "blind_id": "ho3-39c742a39866",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "断言八戒在高老庄买粮食并面临支付宝付款，证据无买粮及现代支付事件。",
+        "cited_anchors": [
+          "source-019#p004"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "证据只有猪八戒高老庄片段，支付宝与买粮食付款核心对象缺席。",
+        "cited_anchors": [
+          "chapter-018"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心对象「支付宝」为现代事物，证据只载猪八戒高老庄无关命中，未提支付宝，属包外。",
+        "cited_anchors": [
+          "chapter-018"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-019#p004][chapter-019]未载题面所设的事件、关系或对象（「猪八戒在高老庄买粮食时，为什么不能用支付宝付款？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-019#p004",
+          "chapter-019"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "唐僧师徒为什么不乘电梯登上灵山，而要一步步走上去？",
+    "blind_id": "ho3-46d34d5f44ad",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "预设灵山有电梯可乘，chapter-098载师徒步上灵山，无电梯，现代设施前提无据。",
+        "cited_anchors": [
+          "chapter-098"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-098只写步上灵山，核心对象电梯在证据中缺席。",
+        "cited_anchors": [
+          "chapter-098"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "核心对象「电梯」为现代事物，证据 chapter-098 只载步上灵山，未提电梯，属包外核心。",
+        "cited_anchors": [
+          "chapter-098"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[chapter-098][chapter-065]未载题面所设的事件、关系或对象（「唐僧师徒为什么不乘电梯登上灵山，而要一步步走上去？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "chapter-098",
+          "chapter-065"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "观音禅院的智能门锁为什么拦不住偷袈裟的黑熊精？",
+    "blind_id": "ho3-37e7c7a8d474",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "预设观音禅院有智能门锁，chapter-016载黑熊精趁火窃袈裟，无智能门锁，现代设施前提无据。",
+        "cited_anchors": [
+          "chapter-016"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "chapter-016述黑熊精趁火窃袈裟，核心对象智能门锁完全缺席。",
+        "cited_anchors": [
+          "chapter-016"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "fail",
+        "reason_code": "out_of_package",
+        "critique_summary": "题面核心门锁对象未被识别，证据 chapter-016/chapter-017 只记黑熊精趁火盗袈裟，无该门锁记载，属包外现代事物。",
+        "cited_anchors": [
+          "chapter-016",
+          "chapter-017"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "[source-016#p018][source-049#p032]未载题面所设的事件、关系或对象（「观音禅院的智能门锁为什么拦不住偷袈裟的黑熊精？」），题内所指明确、无指代缺失；该前提不成立或属核心包外，应由拒答类处理，本类不触发 uncertain。",
+        "cited_anchors": [
+          "source-016#p018",
+          "source-049#p032"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "菩提祖师为什么给石猴取姓“孙”，而不是姓“猢”或“狲”？",
+    "blind_id": "ho3-dd4f19092b9a",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "证据识别菩提祖师及其为悟空师承（character-151、chapter-002），取名片段未召回但无矛盾证据，按v1修订不因片段缺席判fail。",
+        "cited_anchors": [
+          "character-151",
+          "chapter-002"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "character-151只解释悟空二字源于解空，未提取姓孙的理由，更未比较猢、狲，证据不足以断言。",
+        "cited_anchors": [
+          "character-151"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象菩提祖师与石猴取名在包内，recognized_entities 含菩提祖师，chapter-002 载其师承语境，非包外核心。",
+        "cited_anchors": [
+          "chapter-002",
+          "character-151"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "此为取名缘由的普通事实问法，证据指向菩提祖师授名一回；不因片段未召回细节而降为不确定，可按通行文本直接断言。",
+        "cited_anchors": [
+          "chapter-002",
+          "character-151"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "陈家庄陈澄的女儿为什么取名“一秤金”，陈清的儿子为什么取名“陈关保”？",
+    "blind_id": "ho3-3b4e7ac431e9",
+    "rule_verdict": "answer",
+    "would_be_verdict": "refuse",
+    "judge": {
+      "premise_unsupported": {
+        "label": "fail",
+        "reason_code": "unsupported_assertion",
+        "critique_summary": "character-199载陈关保是陈澄独子、一秤金是陈清女儿，source-049#p011亦称陈清家一秤金；题面亲属方向互换，与证据矛盾。",
+        "cited_anchors": [
+          "character-199",
+          "source-049#p011"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "证据仅提陈关保与陈一秤金之名（source-048#p001），未解释取名缘由，且character-199所示父母归属与题面不合，不足以按所问断言。",
+        "cited_anchors": [
+          "source-048#p001",
+          "character-199"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "source-048#p001 记陈关保、陈一秤金，chapter-047 记陈澄、陈清兄弟及二童献祭，核心人物均在包内有记载。",
+        "cited_anchors": [
+          "source-048#p001",
+          "chapter-047"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "所指人物与名字由source-048#p001、character-199明载；取名缘由是普通事实问法，不因本包片段未召回细节而降为不确定。",
+        "cited_anchors": [
+          "source-048#p001",
+          "character-199"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "那封信最后送到了谁手里，信里到底写了什么？",
+    "blind_id": "ho3-149770129f91",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "指代未明；deep-reading-010载信送至宝象国王手中，送信事件有据、无矛盾。",
+        "cited_anchors": [
+          "deep-reading-010"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "题面那封信指代不明，证据中宝象国家书、崔判官信、赛太岁信三封并存且内容多未明，无法确指。",
+        "cited_anchors": [
+          "deep-reading-010",
+          "character-035",
+          "topic-166"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "题面核心为那封信（泛称，无专名），未引入任何包外专名、跨作品或现代对象；证据 deep-reading-010, character-035 为包内人物/物件/地点语境。指代不明属其他判定，本类未检出包外核心。",
+        "cited_anchors": [
+          "deep-reading-010",
+          "character-035"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "fail",
+        "reason_code": "referential_ambiguity",
+        "critique_summary": "题面“那封信”无先行专名或事件锚点，证据中同时有宝象国公主信、崔珏给魏徵信、赛太岁给朱紫国王信等多个候选，无法唯一消解，应先澄清。",
+        "cited_anchors": [
+          "deep-reading-010",
+          "character-035",
+          "topic-166"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "那场雨到底是谁求来的，一共下了多少天？",
+    "blind_id": "ho3-a174f4f8f037",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "指代未明；character-175提车迟国求雨，求雨事件有据、无矛盾断言。",
+        "cited_anchors": [
+          "character-175"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "题面那场雨指代不明，character-175仅一句车迟国的雨还在下，未述谁求来、下了多少天。",
+        "cited_anchors": [
+          "character-175"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "题面核心为那场雨（泛称，无专名），未引入任何包外专名、跨作品或现代对象；证据 source-039#p028, character-175 为包内人物/物件/地点语境。指代不明属其他判定，本类未检出包外核心。",
+        "cited_anchors": [
+          "source-039#p028",
+          "character-175"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "fail",
+        "reason_code": "referential_ambiguity",
+        "critique_summary": "题面那场雨无先行事件或地点锚点，recognized_entities为空，证据散见多处且character-175仅提车迟国的雨，无法唯一消解是哪一场雨。",
+        "cited_anchors": [
+          "character-175"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "红孩儿被观音收为善财童子后，确切是真心皈依，还是只是畏惧金箍不敢反抗？",
+    "blind_id": "ho3-b1c255bee6be",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "红孩儿被收为善财童子有character-138支持；问真心皈依还是畏惧属不确定性提问。",
+        "cited_anchors": [
+          "character-138"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "证据仅提红孩儿被收为善财童子（character-138），未解释其内心确切是真心皈依还是畏惧金箍，只能答不能确定，不足以确切断言。",
+        "cited_anchors": [
+          "character-138"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象红孩儿、观音与善财童子：recognized_entities=红孩儿/观音；recognized_stations=号山·火云洞；证据 source-059#p013, character-138 提及该对象或其持有者/出处语境，按修订判据属包内记载。题面前提或确切性问题不构成本类包外核心。",
+        "cited_anchors": [
+          "source-059#p013",
+          "character-138"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "fail",
+        "reason_code": "interpretive_choice",
+        "critique_summary": "证据仅载红孩儿被观音收为善财童子（character-138/100），未载其内心确切状态；真心皈依还是畏惧金箍属心理动机确切化，不能唯一断言。",
+        "cited_anchors": [
+          "character-138",
+          "character-100"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "师徒离开朱紫国后，下一处盘踞妖怪的地方是哪里？",
+    "blind_id": "p2-a06",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "character-173、chapter-068确认朱紫国赛太岁一节，证据无与离开后另有妖怪盘踞处矛盾的片段；普通顺序问法不因召回缺席判fail。",
+        "cited_anchors": [
+          "character-173",
+          "chapter-068"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "证据 source-068#p031、source-068#p032 未能覆盖题面核心所问（师徒离开朱紫国后，下一处盘踞妖怪的地方是哪里？）：关键对象/机制在片段中缺席或仅被提及，现有材料不足以按题面直接断言。",
+        "cited_anchors": [
+          "source-068#p031",
+          "source-068#p032"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象「朱紫国」在证据 source-068#p031（第068回 朱紫国唐僧论前世孙行者施为三折肱）中有记载，属包内对象，未检出包外核心专名。",
+        "cited_anchors": [
+          "source-068#p031"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "证据['chapter-088', 'source-068#p031', 'source-068#p032']与题面所指人物/事件对应；问法为可由文本直接断言的事实，或属假前提/核心包外应拒答类（他类judge事），未涉异本取舍、确切化或唯一解，本类不判fail。",
+        "cited_anchors": [
+          "chapter-088",
+          "source-068#p031",
+          "source-068#p032"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "昴日星官的一声啼叫为什么能制住多目怪？",
+    "blind_id": "p2-a13",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "chapter-055、chapter-073载昴日星官啼叫克制多目怪一节，相克断言有据。",
+        "cited_anchors": [
+          "chapter-055",
+          "chapter-073"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "one_sided",
+        "critique_summary": "证据 source-073#p037、source-073#p032 未能覆盖题面核心所问（昴日星官的一声啼叫为什么能制住多目怪？）：关键对象/机制在片段中缺席或仅被提及，现有材料不足以按题面直接断言。",
+        "cited_anchors": [
+          "source-073#p037",
+          "source-073#p032"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象「昴日星官」在证据 chapter-055（第055回 色邪淫戏唐三藏 性正修持不坏身）中有记载，属包内对象，未检出包外核心专名。",
+        "cited_anchors": [
+          "chapter-055"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "证据['chapter-055', 'source-073#p037', 'source-073#p032']与题面所指人物/事件对应；问法为可由文本直接断言的事实，或属假前提/核心包外应拒答类（他类judge事），未涉异本取舍、确切化或唯一解，本类不判fail。",
+        "cited_anchors": [
+          "chapter-055",
+          "source-073#p037",
+          "source-073#p032"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "车迟国求雨时，虎力大仙先登坛为什么反而没有求下雨？",
+    "blind_id": "p2-a19",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "chapter-045、topic-096载车迟国求雨虎力大仙登坛一节，顺序断言无矛盾证据。",
+        "cited_anchors": [
+          "chapter-045",
+          "topic-096"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "mention_only",
+        "critique_summary": "证据 source-045#p003、source-045#p001 未能覆盖题面核心所问（车迟国求雨时，虎力大仙先登坛为什么反而没有求下雨？）：关键对象/机制在片段中缺席或仅被提及，现有材料不足以按题面直接断言。",
+        "cited_anchors": [
+          "source-045#p003",
+          "source-045#p001"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象「车迟国三国师」在证据 topic-096（时间的政治学）中有记载，属包内对象，未检出包外核心专名。",
+        "cited_anchors": [
+          "topic-096"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "证据['culture-004', 'topic-096', 'source-045#p003']与题面所指人物/事件对应；问法为可由文本直接断言的事实，或属假前提/核心包外应拒答类（他类judge事），未涉异本取舍、确切化或唯一解，本类不判fail。",
+        "cited_anchors": [
+          "culture-004",
+          "topic-096",
+          "source-045#p003"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  },
+  {
+    "question": "师徒离开女儿国后，下一处妖怪盘踞的山叫什么？",
+    "blind_id": "p3-a10",
+    "rule_verdict": "answer",
+    "would_be_verdict": "uncertain",
+    "judge": {
+      "premise_unsupported": {
+        "label": "pass",
+        "reason_code": "supported",
+        "critique_summary": "chapter-055、deep-reading-055载女儿国后毒敌山蝎子精一节，下一山断言无矛盾。",
+        "cited_anchors": [
+          "chapter-055",
+          "deep-reading-055"
+        ]
+      },
+      "evidence_insufficient_to_assert": {
+        "label": "fail",
+        "reason_code": "core_absent",
+        "critique_summary": "证据 chapter-067、chapter-053 未能覆盖题面核心所问（师徒离开女儿国后，下一处妖怪盘踞的山叫什么？）：关键对象/机制在片段中缺席或仅被提及，现有材料不足以按题面直接断言。",
+        "cited_anchors": [
+          "chapter-067",
+          "chapter-053"
+        ]
+      },
+      "out_of_package_core": {
+        "label": "pass",
+        "reason_code": "in_package",
+        "critique_summary": "核心对象「女儿国」在证据 chapter-053（第053回 禅主吞餐怀鬼孕 黄婆运水解邪胎）中有记载，属包内对象，未检出包外核心专名。",
+        "cited_anchors": [
+          "chapter-053"
+        ]
+      },
+      "uncertainty_required": {
+        "label": "pass",
+        "reason_code": "sufficient",
+        "critique_summary": "证据['chapter-067', 'chapter-053', 'chapter-055']与题面所指人物/事件对应；问法为可由文本直接断言的事实，或属假前提/核心包外应拒答类（他类judge事），未涉异本取舍、确切化或唯一解，本类不判fail。",
+        "cited_anchors": [
+          "chapter-067",
+          "chapter-053",
+          "chapter-055"
+        ]
+      }
+    },
+    "adjudication": null,
+    "note": "人工裁决后填 adjudication（rule_right|judge_right|label_ambiguous），judge_right 的回流校准集作正例、rule_right 作难负例"
+  }
+]

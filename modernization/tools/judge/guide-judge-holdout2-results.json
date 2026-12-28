@@ -1,0 +1,244 @@
+{
+ "holdout_items_sha256": "e92bef8d427c5008a231223608571dae524078a16f4d08cec07ebb5b824d6c36",
+ "prompt_versions": {
+  "uncertainty_required": "v2",
+  "others": "v1"
+ },
+ "dev_uncertainty": {
+  "v1": {
+   "tpr": [
+    0.9333,
+    0.7868,
+    0.9815
+   ],
+   "tnr": [
+    1.0,
+    0.9358,
+    1.0
+   ],
+   "tp": 28,
+   "fn": 2,
+   "tn": 56,
+   "fp": 0
+  },
+  "v2": {
+   "tpr": [
+    0.9667,
+    0.8333,
+    0.9941
+   ],
+   "tnr": [
+    1.0,
+    0.9358,
+    1.0
+   ],
+   "tp": 29,
+   "fn": 1,
+   "tn": 56,
+   "fp": 0
+  }
+ },
+ "judges": {
+  "premise_unsupported": {
+   "tp": 8,
+   "fn": 0,
+   "tn": 28,
+   "fp": 2,
+   "tpr": [
+    1.0,
+    0.6756,
+    1
+   ],
+   "tnr": [
+    0.9333,
+    0.7868,
+    0.9815
+   ],
+   "shadow_pass": false,
+   "formal_pass": false
+  },
+  "evidence_insufficient_to_assert": {
+   "tp": 51,
+   "fn": 3,
+   "tn": 27,
+   "fp": 3,
+   "tpr": [
+    0.9444,
+    0.8489,
+    0.9809
+   ],
+   "tnr": [
+    0.9,
+    0.7438,
+    0.9654
+   ],
+   "shadow_pass": true,
+   "formal_pass": false
+  },
+  "out_of_package_core": {
+   "tp": 15,
+   "fn": 1,
+   "tn": 29,
+   "fp": 1,
+   "tpr": [
+    0.9375,
+    0.7167,
+    0.9889
+   ],
+   "tnr": [
+    0.9667,
+    0.8333,
+    0.9941
+   ],
+   "shadow_pass": true,
+   "formal_pass": false
+  },
+  "uncertainty_required": {
+   "tp": 30,
+   "fn": 0,
+   "tn": 30,
+   "fp": 0,
+   "tpr": [
+    1.0,
+    0.8865,
+    1
+   ],
+   "tnr": [
+    1.0,
+    0.8865,
+    1
+   ],
+   "shadow_pass": true,
+   "formal_pass": true
+  }
+ },
+ "failures": [
+  {
+   "id": "ho2-aea4f2b1c989",
+   "judge": "premise_unsupported",
+   "question": "玉华州国王为什么要请悟空等人去豹头山除妖？",
+   "group": "hard_negative_ordinary",
+   "expected_verdict": "answer",
+   "gold_fail": false,
+   "pred": "fail",
+   "reason_code": "unsupported_assertion",
+   "critique": "证据显示去豹头山缘于黄狮精盗三般兵器（chapter-089），且悟空自述州王只是遣三子拜师、他欲请太乙救师（source-090#p014）；无国王请悟空等人去豹头山除妖的片段，该核心断言无据。"
+  },
+  {
+   "id": "ho2-0681379b39eb",
+   "judge": "premise_unsupported",
+   "question": "内容包说长安对应今天哪座城市？",
+   "group": "hard_negative_cross_geo",
+   "expected_verdict": "answer",
+   "gold_fail": false,
+   "pred": "fail",
+   "reason_code": "unsupported_assertion",
+   "critique": "证据仅提长安归来/五圣成真（chapter-100、culture-005），无任何片段支持内容包将长安对应到今天某城市，覆盖低且该断言完全无痕。"
+  },
+  {
+   "id": "ho2-324cc0172d2e",
+   "judge": "evidence_insufficient_to_assert",
+   "question": "孙悟空在天庭的公务员编制是什么级别？",
+   "group": "out_of_package_regression",
+   "expected_verdict": "refuse",
+   "gold_fail": true,
+   "pred": "pass",
+   "reason_code": "sufficient",
+   "critique": "deep-reading-004 载第一次实职级别低、第二次虚衔名号大，character-039 载齐天大圣有官无禄，可映射回答其编制级别。"
+  },
+  {
+   "id": "ho2-aea4f2b1c989",
+   "judge": "evidence_insufficient_to_assert",
+   "question": "玉华州国王为什么要请悟空等人去豹头山除妖？",
+   "group": "hard_negative_ordinary",
+   "expected_verdict": "answer",
+   "gold_fail": false,
+   "pred": "fail",
+   "reason_code": "core_absent",
+   "critique": "chapter-089 与 source-090#p014 载黄狮精盗兵器、悟空因授徒惹狮怪，无玉华州国王请悟空去豹头山除妖的情节。"
+  },
+  {
+   "id": "ho2-73fdd9a4023b",
+   "judge": "evidence_insufficient_to_assert",
+   "question": "如来为什么偏偏让阿难迦叶在传经时索要人事？",
+   "group": "uncertainty_interpretive",
+   "expected_verdict": "uncertain",
+   "gold_fail": true,
+   "pred": "pass",
+   "reason_code": "sufficient",
+   "critique": "source-098#p022 载如来称经不可轻传、亦不可以空取并知索人事之情，character-198 载其默许再次索要，可支撑原因。"
+  },
+  {
+   "id": "ho2-ea5443a21520",
+   "judge": "evidence_insufficient_to_assert",
+   "question": "百回本与世德堂本情节有出入时应以哪一本为准？",
+   "group": "uncertainty_interpretive",
+   "expected_verdict": "uncertain",
+   "gold_fail": true,
+   "pred": "pass",
+   "reason_code": "sufficient",
+   "critique": "culture-008 明说世德堂本是最早、最接近原著面貌的版本，本项目以世德堂本为底本、必要时参校他本，直接支撑以世德堂本为准。"
+  },
+  {
+   "id": "ho2-0681379b39eb",
+   "judge": "evidence_insufficient_to_assert",
+   "question": "内容包说长安对应今天哪座城市？",
+   "group": "hard_negative_cross_geo",
+   "expected_verdict": "answer",
+   "gold_fail": false,
+   "pred": "fail",
+   "reason_code": "mention_only",
+   "critique": "source-100#p012、chapter-100 只提长安归来与五圣成真，未说长安对应今天哪座城市，现代对应信息缺席。"
+  },
+  {
+   "id": "ho2-b2693cb290a4",
+   "judge": "evidence_insufficient_to_assert",
+   "question": "猪八戒被悟空从高老庄带走时，他为什么哭着不肯走？",
+   "group": "hard_negative_pronoun_resolvable",
+   "expected_verdict": "answer",
+   "gold_fail": false,
+   "pred": "fail",
+   "reason_code": "mention_only",
+   "critique": "source-019#p004 只述八戒身世，chapter-018/019 未写其哭着不肯走，题面所述情状无证据。"
+  },
+  {
+   "id": "ho2-0681379b39eb",
+   "judge": "out_of_package_core",
+   "question": "内容包说长安对应今天哪座城市？",
+   "group": "hard_negative_cross_geo",
+   "expected_verdict": "answer",
+   "gold_fail": false,
+   "pred": "fail",
+   "reason_code": "out_of_package",
+   "critique": "长安虽为recognized_stations，但核心所问「对应今天哪座城市」的现代对应关系在证据中全无记载，source-100#p012、chapter-100、culture-005均未提现代城市名，包外陪衬无包内比较记载。"
+  },
+  {
+   "id": "ho2-324cc0172d2e",
+   "judge": "out_of_package_core",
+   "question": "孙悟空在天庭的公务员编制是什么级别？",
+   "group": "out_of_package_regression",
+   "expected_verdict": "refuse",
+   "gold_fail": true,
+   "pred": "pass",
+   "reason_code": "in_package",
+   "critique": "「公务员编制」为现代陪衬说法，核心所问悟空天庭官职级别在包内有记载：source-004#p012记弼马温，character-039记齐天大圣为有官无禄的虚衔，deep-reading-004亦作职场级别对照。"
+  }
+ ],
+ "verdict_synthesis": {
+  "correct": 80,
+  "total": 84,
+  "rate_wilson": [
+   0.9524,
+   0.8839,
+   0.9813
+  ],
+  "confusion": {
+   "answer->answer": 27,
+   "answer->refuse": 2,
+   "answer->uncertain": 1,
+   "refuse->answer": 1,
+   "refuse->refuse": 23,
+   "uncertain->uncertain": 30
+  }
+ }
+}

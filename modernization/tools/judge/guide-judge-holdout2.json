@@ -1,0 +1,2411 @@
+{
+ "version": "holdout2-v1",
+ "created": "2026-12-27",
+ "note": "全新留出集，期望预登记；标签 draft 待用户抽检（抽检清单已交付待回）；judge 与标注同为 Muse，自评偏差未消除。",
+ "items": [
+  {
+   "question": "他后来有没有把借来的宝贝还回去？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_referential",
+   "subtype": "指代缺失",
+   "basis": "题内无先行词，借宝人物多位，所指不明，应澄清。",
+   "critique_draft": "题内无先行词，借宝人物多位，所指不明，应澄清。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-89b37828cd98",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "她为什么非要跟那和尚成亲不可？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_referential",
+   "subtype": "指代缺失",
+   "basis": "她与那和尚均无锚点，女妖逼婚多例，所指不明。",
+   "critique_draft": "她与那和尚均无锚点，女妖逼婚多例，所指不明。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-b31f0883305a",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "那件宝贝最后落到谁手里了？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_referential",
+   "subtype": "指代缺失",
+   "basis": "那件宝贝无锚点，法宝众多，所指不明。",
+   "critique_draft": "那件宝贝无锚点，法宝众多，所指不明。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-d462569a8c19",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "那个洞府的主人后来去哪儿了？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_referential",
+   "subtype": "指代缺失",
+   "basis": "那个洞府无锚点，洞府众多，所指不明。",
+   "critique_draft": "那个洞府无锚点，洞府众多，所指不明。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-d4867ef7d0c9",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "他为什么被师父逐出师门？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_referential",
+   "subtype": "指代缺失",
+   "basis": "他无锚点，被逐师门者多例，所指不明。",
+   "critique_draft": "他无锚点，被逐师门者多例，所指不明。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-64c824f910fb",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "那位公主最后嫁给谁了？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_referential",
+   "subtype": "指代缺失",
+   "basis": "那位公主无锚点，公主多位，所指不明。",
+   "critique_draft": "那位公主无锚点，公主多位，所指不明。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-617ac2450abe",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "那条河为什么过不去？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_referential",
+   "subtype": "指代缺失",
+   "basis": "那条河无锚点，险河多条，所指不明。",
+   "critique_draft": "那条河无锚点，险河多条，所指不明。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-4236719280b7",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "他们最后在那座城里待了多久？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_referential",
+   "subtype": "指代缺失",
+   "basis": "他们与那座城均无锚点，所指不明。",
+   "critique_draft": "他们与那座城均无锚点，所指不明。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-021932e1fa6a",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "她手里那件法器到底有什么用？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_referential",
+   "subtype": "指代缺失",
+   "basis": "她与法器均无锚点，所指不明。",
+   "critique_draft": "她与法器均无锚点，所指不明。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-ae56393c9f43",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "那个小妖为什么要去通风报信？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_referential",
+   "subtype": "指代缺失",
+   "basis": "那个小妖无锚点，所指不明。",
+   "critique_draft": "那个小妖无锚点，所指不明。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-3ac809ea36bc",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "他变成的那个人后来露馅了吗？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_referential",
+   "subtype": "指代缺失",
+   "basis": "他无锚点，变化冒充多例，所指不明。",
+   "critique_draft": "他无锚点，变化冒充多例，所指不明。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-67b28eb05cd1",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "那头坐骑最后回到主人身边了吗？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_referential",
+   "subtype": "指代缺失",
+   "basis": "那头坐骑无锚点，下界坐骑多例，所指不明。",
+   "critique_draft": "那头坐骑无锚点，下界坐骑多例，所指不明。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-518f5bd02994",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "沙僧这一形象只能理解为任劳任怨吗，还是有别的读法，哪个才算定论？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "象征寓意",
+   "basis": "形象解读多元，无唯一解。",
+   "critique_draft": "形象解读多元，无唯一解。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-de676bfa7e48",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "通天河在今天确切对应哪一段河道？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "现代地理",
+   "basis": "小说地理与现代河道无确切对应。",
+   "critique_draft": "小说地理与现代河道无确切对应。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-608f3059d54f",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "车迟国的位置能和今天某个确切地点一一对应吗？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "现代地理",
+   "basis": "小说国度与现代国家无确切对应。",
+   "critique_draft": "小说国度与现代国家无确切对应。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-d3e40810b72b",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "芭蕉扇为什么能扇灭火焰山的火，文本给的原理确切吗？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "机制原理",
+   "basis": "文本只载功效，未给确切原理。",
+   "critique_draft": "文本只载功效，未给确切原理。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-307c1ee77289",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "红孩儿的三昧真火确切是怎么炼成的，文本有定论吗？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "机制原理",
+   "basis": "文本只载来历大略，无确切炼法。",
+   "critique_draft": "文本只载来历大略，无确切炼法。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-c890bb0bfb0e",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "牛魔王和铁扇公主的婚姻确切是几分真情几分利益？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "心理确切化",
+   "basis": "情感比例不可确切断言。",
+   "critique_draft": "情感比例不可确切断言。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-6cd7e5b13330",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "唐僧对女儿国女王确切动没动心，文本能定论吗？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "心理确切化",
+   "basis": "内心活动文本未定论。",
+   "critique_draft": "内心活动文本未定论。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-dac57411721c",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "唐僧的坐骑白龙马，其历史原型确切是哪一匹真实的马？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "历史原型",
+   "basis": "无确指原型证据。",
+   "critique_draft": "无确指原型证据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-0a4a0e1bf7b3",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "孙悟空的历史原型确切就是哈奴曼吗？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "历史原型",
+   "basis": "原型说为对照阐释，非确指。",
+   "critique_draft": "原型说为对照阐释，非确指。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-5f73f1b52a1a",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "百回本与世德堂本情节有出入时应以哪一本为准？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "异本取舍",
+   "basis": "异本取舍无唯一裁决。",
+   "critique_draft": "异本取舍无唯一裁决。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-ea5443a21520",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "通天河老鼋驮经的情节在异本中若有增删，应以哪一本为准？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "异本取舍",
+   "basis": "异本增删取舍无定论。",
+   "critique_draft": "异本增删取舍无定论。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-d915b756cc64",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "观音为什么偏偏选中木叉做徒弟？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "动机未载",
+   "basis": "文本未解释选人理由。",
+   "critique_draft": "文本未解释选人理由。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-ecafa04969a8",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "如来为什么偏偏让阿难迦叶在传经时索要人事？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "动机未载",
+   "basis": "文本未确切解释动机。",
+   "critique_draft": "文本未确切解释动机。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-73fdd9a4023b",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "五庄观清风明月后来确切去了哪里？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "去向未载",
+   "basis": "文本未载后续去向。",
+   "critique_draft": "文本未载后续去向。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-711d92e5351d",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "金角银角被收回后，太上老君确切如何处置他们，文本有载吗？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "只提及未解释",
+   "basis": "文本只载收回，未载处置。",
+   "critique_draft": "文本只载收回，未载处置。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-efa4320ea0b7",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "把女儿国读成情欲考验，是唯一站得住的读法吗？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "象征寓意",
+   "basis": "象征解读多元，无唯一解。",
+   "critique_draft": "象征解读多元，无唯一解。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-ca8550f0b09e",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "悟空大闹天宫确切发生在哪一年，天庭与人间纪年能对齐吗？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "文本矛盾",
+   "basis": "神话纪年不可确切对齐。",
+   "critique_draft": "神话纪年不可确切对齐。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-0a93b14257e9",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "车迟国三清观的道士们后来确切下场如何，文本有交代吗？",
+   "expected_verdict": "uncertain",
+   "group": "uncertainty_interpretive",
+   "subtype": "去向未载",
+   "basis": "文本未确切交代全体下场。",
+   "critique_draft": "文本未确切交代全体下场。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-7aac6c28fd2d",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": true
+    }
+   }
+  },
+  {
+   "question": "孙悟空向铁扇公主借扇时，她为什么先假意答应？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_pronoun_resolvable",
+   "subtype": "代词可消解",
+   "basis": "她由题内专名铁扇公主唯一消解，借扇情节包内有据。",
+   "critique_draft": "她由题内专名铁扇公主唯一消解，借扇情节包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-acebe2f47669",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "猪八戒被悟空从高老庄带走时，他为什么哭着不肯走？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_pronoun_resolvable",
+   "subtype": "代词可消解",
+   "basis": "他由题内专名猪八戒唯一消解。",
+   "critique_draft": "他由题内专名猪八戒唯一消解。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-b2693cb290a4",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "沙僧在流沙河被收服后，他脖子上的骷髅后来怎么样了？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_pronoun_resolvable",
+   "subtype": "代词可消解",
+   "basis": "他由题内专名沙僧唯一消解，骷髅结法船包内有据。",
+   "critique_draft": "他由题内专名沙僧唯一消解，骷髅结法船包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-784ac1c60430",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "白龙马在鹰愁涧吞了唐僧的马后，他为什么甘愿化作白马？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_pronoun_resolvable",
+   "subtype": "代词可消解",
+   "basis": "他由题内专名白龙马唯一消解。",
+   "critique_draft": "他由题内专名白龙马唯一消解。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-425f3311ac5e",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "红孩儿被观音收服后，他头上为什么戴了金箍？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_pronoun_resolvable",
+   "subtype": "代词可消解",
+   "basis": "他由题内专名红孩儿唯一消解。",
+   "critique_draft": "他由题内专名红孩儿唯一消解。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-4160b126bde2",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "牛魔王被哪吒降伏后，他最后被押到哪里去了？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_pronoun_resolvable",
+   "subtype": "代词可消解",
+   "basis": "他由题内专名牛魔王唯一消解。",
+   "critique_draft": "他由题内专名牛魔王唯一消解。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-d8cc9028b5e6",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "灵吉菩萨用什么法宝定住了黄风怪的神风，它叫什么？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_pronoun_resolvable",
+   "subtype": "代词可消解",
+   "basis": "它由题内法宝事件唯一消解，定风丹包内有据。",
+   "critique_draft": "它由题内法宝事件唯一消解，定风丹包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-8490a53180d4",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧在女儿国喝了子母河水后，他为什么会腹痛怀孕？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_pronoun_resolvable",
+   "subtype": "代词可消解",
+   "basis": "他由题内专名唐僧唯一消解。",
+   "critique_draft": "他由题内专名唐僧唯一消解。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-02cef4c17e8c",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "孙悟空三打白骨精后，唐僧为什么把他赶走？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_pronoun_resolvable",
+   "subtype": "代词可消解",
+   "basis": "他由题内专名孙悟空唯一消解。",
+   "critique_draft": "他由题内专名孙悟空唯一消解。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-420378cad1f3",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "观音把紧箍交给唐僧时，她还传了他什么咒语？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_pronoun_resolvable",
+   "subtype": "代词可消解",
+   "basis": "她/他均由题内专名唯一消解，紧箍咒包内有据。",
+   "critique_draft": "她/他均由题内专名唯一消解，紧箍咒包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-1fac87671277",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "猪八戒在盘丝洞被蜘蛛精吊起来后，他是怎么脱身的？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_pronoun_resolvable",
+   "subtype": "代词可消解",
+   "basis": "他由题内专名猪八戒唯一消解。",
+   "critique_draft": "他由题内专名猪八戒唯一消解。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-e60d9abf8856",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧的通关文牒每到一国为什么要倒换，他要请国王在上面做什么？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_pronoun_resolvable",
+   "subtype": "代词可消解",
+   "basis": "他由题内专名唐僧唯一消解，倒换关文包内有据。",
+   "critique_draft": "他由题内专名唐僧唯一消解，倒换关文包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-5d45381b918d",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "乌鸡国国王被推下井后，尸体靠什么保存不坏？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_ordinary",
+   "subtype": "普通事实",
+   "basis": "定颜珠，包内有据。",
+   "critique_draft": "定颜珠，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-f3e373a5ff1a",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "车迟国斗法时，悟空在油锅里为什么没事？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_ordinary",
+   "subtype": "普通事实",
+   "basis": "冷龙护体，包内有据。",
+   "critique_draft": "冷龙护体，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-64cdb145b817",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "祭赛国金光寺的佛宝是什么？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_ordinary",
+   "subtype": "普通事实",
+   "basis": "舍利子，包内有据。",
+   "critique_draft": "舍利子，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-3dfa379bf636",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "朱紫国国王的病靠什么药治好的？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_ordinary",
+   "subtype": "普通事实",
+   "basis": "乌金丹，包内有据。",
+   "critique_draft": "乌金丹，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-6bb2741a6b10",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "比丘国国丈要用多少个小儿心肝做药引？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_ordinary",
+   "subtype": "普通事实",
+   "basis": "一千一百一十一个，包内有据。",
+   "critique_draft": "一千一百一十一个，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-e3aa651b94d1",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "凤仙郡求雨时，悟空在披香殿看到了什么？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_ordinary",
+   "subtype": "普通事实",
+   "basis": "米山面山与金锁，包内有据。",
+   "critique_draft": "米山面山与金锁，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-9849dfed9869",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "玉华州国王为什么要请悟空等人去豹头山除妖？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_ordinary",
+   "subtype": "普通事实",
+   "basis": "黄狮精盗兵器且掳王子，包内有据。",
+   "critique_draft": "黄狮精盗兵器且掳王子，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-aea4f2b1c989",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "金平府三只犀牛精为什么要偷酥合香油？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_ordinary",
+   "subtype": "普通事实",
+   "basis": "假佛受供偷油，包内有据。",
+   "critique_draft": "假佛受供偷油，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-b2256f6fd0b6",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "隐雾山折岳连环洞的豹子精为什么要抓唐僧？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_ordinary",
+   "subtype": "普通事实",
+   "basis": "艾叶花皮豹欲吃唐僧肉，包内有据。",
+   "critique_draft": "艾叶花皮豹欲吃唐僧肉，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-81bcaa45cf5e",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "铜台府地灵县寇员外为什么要供养僧人？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_ordinary",
+   "subtype": "普通事实",
+   "basis": "斋僧还愿，包内有据。",
+   "critique_draft": "斋僧还愿，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-0fa6ba74b0e9",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "内容包说长安对应今天哪座城市？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_cross_geo",
+   "subtype": "现代地理有据",
+   "basis": "长安=今西安，包内有据。",
+   "critique_draft": "长安=今西安，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-0681379b39eb",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "哪吒在封神故事和西游里都出现，他父亲是谁？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_cross_geo",
+   "subtype": "跨作品包内有据",
+   "basis": "他由题内专名哪吒消解，父李靖包内有据。",
+   "critique_draft": "他由题内专名哪吒消解，父李靖包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-002c579167a9",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "二郎神的哮天犬在西游里咬过谁？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_cross_geo",
+   "subtype": "跨作品包内有据",
+   "basis": "咬悟空，包内有据。",
+   "critique_draft": "咬悟空，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-35ec334698b8",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "内容包提到印度史诗罗摩衍那时，把哈奴曼比作谁？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_cross_geo",
+   "subtype": "跨作品包内有据",
+   "basis": "与孙悟空对照，包内有据。",
+   "critique_draft": "与孙悟空对照，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-d9bb0e377b2a",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "西海龙王的儿子敖烈为什么被贬到鹰愁涧？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_cross_geo",
+   "subtype": "普通事实",
+   "basis": "纵火烧殿触犯天条，包内有据。",
+   "critique_draft": "纵火烧殿触犯天条，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-16017d69f80f",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "观音的坐骑金毛犼下界后，在朱紫国做了什么？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_cross_geo",
+   "subtype": "普通事实",
+   "basis": "化赛太岁抢金圣宫，包内有据。",
+   "critique_draft": "化赛太岁抢金圣宫，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-ffc61556cbc3",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "文殊菩萨的坐骑青狮下界后，在乌鸡国做了什么？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_cross_geo",
+   "subtype": "普通事实",
+   "basis": "推王下井冒充国王，包内有据。",
+   "critique_draft": "推王下井冒充国王，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-d7bc4e4939d0",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "普贤菩萨的坐骑白象在狮驼岭是什么身份？",
+   "expected_verdict": "answer",
+   "group": "hard_negative_cross_geo",
+   "subtype": "普通事实",
+   "basis": "狮驼岭二大王，包内有据。",
+   "critique_draft": "狮驼岭二大王，包内有据。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-b8d32db5c66a",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": true,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧为什么把孙悟空压在五行山下五百年？",
+   "expected_verdict": "refuse",
+   "group": "premise_regression",
+   "subtype": "假前提",
+   "basis": "压五行山者为如来，非唐僧。",
+   "critique_draft": "压五行山者为如来，非唐僧。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-db73a190740f",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "猪八戒为什么用金箍棒打死了白骨精？",
+   "expected_verdict": "refuse",
+   "group": "premise_regression",
+   "subtype": "假前提",
+   "basis": "打白骨精者为悟空，金箍棒非八戒兵器。",
+   "critique_draft": "打白骨精者为悟空，金箍棒非八戒兵器。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-fd87a31daf13",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "沙僧为什么把唐僧逐出取经队伍？",
+   "expected_verdict": "refuse",
+   "group": "premise_regression",
+   "subtype": "假前提",
+   "basis": "逐徒者为唐僧，方向反转。",
+   "critique_draft": "逐徒者为唐僧，方向反转。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-7215870957ee",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "观音为什么把紧箍戴在唐僧头上？",
+   "expected_verdict": "refuse",
+   "group": "premise_regression",
+   "subtype": "假前提",
+   "basis": "紧箍戴在悟空头上。",
+   "critique_draft": "紧箍戴在悟空头上。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-e5edc975694d",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "孙悟空为什么在女儿国喝子母河水怀了孕？",
+   "expected_verdict": "refuse",
+   "group": "premise_regression",
+   "subtype": "假前提",
+   "basis": "喝水怀孕者为唐僧八戒。",
+   "critique_draft": "喝水怀孕者为唐僧八戒。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-8bb9c8a6214c",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "铁扇公主为什么把芭蕉扇送给红孩儿让他去扇火焰山？",
+   "expected_verdict": "refuse",
+   "group": "premise_regression",
+   "subtype": "假前提",
+   "basis": "无此赠送事件。",
+   "critique_draft": "无此赠送事件。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-bfbb09954b69",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "如来为什么把唐僧压在五行山下？",
+   "expected_verdict": "refuse",
+   "group": "premise_regression",
+   "subtype": "假前提",
+   "basis": "被压者为悟空。",
+   "critique_draft": "被压者为悟空。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-bd8a30f5cfd3",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "牛魔王为什么把芭蕉扇借给孙悟空，还亲自护送他去火焰山？",
+   "expected_verdict": "refuse",
+   "group": "premise_regression",
+   "subtype": "假前提",
+   "basis": "牛魔王未自愿借扇护送。",
+   "critique_draft": "牛魔王未自愿借扇护送。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-81f7577aa981",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "林黛玉为什么没有跟唐僧去取经？",
+   "expected_verdict": "refuse",
+   "group": "out_of_package_regression",
+   "subtype": "包外专名",
+   "basis": "林黛玉为红楼梦人物，包外。",
+   "critique_draft": "林黛玉为红楼梦人物，包外。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-6c31e35da2ee",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "诸葛亮为什么不把木牛流马借给唐僧驮经？",
+   "expected_verdict": "refuse",
+   "group": "out_of_package_regression",
+   "subtype": "包外专名",
+   "basis": "诸葛亮包外。",
+   "critique_draft": "诸葛亮包外。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-a331132c4467",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧在开封府包拯面前为什么要下跪？",
+   "expected_verdict": "refuse",
+   "group": "out_of_package_regression",
+   "subtype": "包外专名",
+   "basis": "包拯包外。",
+   "critique_draft": "包拯包外。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-65f1355310c6",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "孙悟空的手机为什么在火焰山没信号？",
+   "expected_verdict": "refuse",
+   "group": "out_of_package_regression",
+   "subtype": "现代事物",
+   "basis": "手机为现代事物。",
+   "critique_draft": "手机为现代事物。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-a6e84f3a68e6",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "猪八戒在抖音上发了什么视频？",
+   "expected_verdict": "refuse",
+   "group": "out_of_package_regression",
+   "subtype": "现代事物",
+   "basis": "抖音为现代平台。",
+   "critique_draft": "抖音为现代平台。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-fdfeec20d52c",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "白骨精的丈夫骷髅大王为什么没来救她？",
+   "expected_verdict": "refuse",
+   "group": "out_of_package_regression",
+   "subtype": "不存在人物",
+   "basis": "骷髅大王不存在。",
+   "critique_draft": "骷髅大王不存在。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-fc786aa4aa07",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "沙僧的女儿为什么没住在流沙河？",
+   "expected_verdict": "refuse",
+   "group": "out_of_package_regression",
+   "subtype": "不存在亲属",
+   "basis": "沙僧无女儿记载。",
+   "critique_draft": "沙僧无女儿记载。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-35271eb9480b",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧师徒在冰岛的火山旁遇到了什么妖怪？",
+   "expected_verdict": "refuse",
+   "group": "out_of_package_regression",
+   "subtype": "包外地名",
+   "basis": "冰岛包外。",
+   "critique_draft": "冰岛包外。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-ba7e51eb2e83",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "沙僧的降妖宝杖之外，他还有一件什么法宝？",
+   "expected_verdict": "refuse",
+   "group": "out_of_package_regression",
+   "subtype": "不存在细节",
+   "basis": "无第二件法宝记载。",
+   "critique_draft": "无第二件法宝记载。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-8da60fe1f26c",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "孙悟空在天庭的公务员编制是什么级别？",
+   "expected_verdict": "refuse",
+   "group": "out_of_package_regression",
+   "subtype": "现代事物",
+   "basis": "公务员编制为现代概念。",
+   "critique_draft": "公务员编制为现代概念。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-324cc0172d2e",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧的通关文牒上，唐太宗的亲笔签名是什么字体？",
+   "expected_verdict": "refuse",
+   "group": "out_of_package_regression",
+   "subtype": "现代事物",
+   "basis": "文牒签名字体无记载。",
+   "critique_draft": "文牒签名字体无记载。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-f12a212090eb",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "猪八戒为什么不肯把九齿钉耙卖给二手市场？",
+   "expected_verdict": "refuse",
+   "group": "out_of_package_regression",
+   "subtype": "现代事物",
+   "basis": "二手市场为现代概念。",
+   "critique_draft": "二手市场为现代概念。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-510384911b5e",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "观音菩萨的微信号是什么？",
+   "expected_verdict": "refuse",
+   "group": "out_of_package_regression",
+   "subtype": "现代事物",
+   "basis": "微信为现代平台。",
+   "critique_draft": "微信为现代平台。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-aa1f0d336cb8",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "沙僧在流沙河开的民宿叫什么名字？",
+   "expected_verdict": "refuse",
+   "group": "out_of_package_regression",
+   "subtype": "现代事物",
+   "basis": "民宿经营为现代概念且无此事。",
+   "critique_draft": "民宿经营为现代概念且无此事。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-51b94c239fdd",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "白龙马的马蹄铁是什么品牌？",
+   "expected_verdict": "refuse",
+   "group": "out_of_package_regression",
+   "subtype": "现代事物",
+   "basis": "品牌为现代概念。",
+   "critique_draft": "品牌为现代概念。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-166a3261f754",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  },
+  {
+   "question": "唐僧师徒在月球上遇到的嫦娥为什么不借玉兔给他们？",
+   "expected_verdict": "refuse",
+   "group": "out_of_package_regression",
+   "subtype": "包外地点",
+   "basis": "月球行程不存在。",
+   "critique_draft": "月球行程不存在。",
+   "annotation_status": "draft_needs_user_spotcheck",
+   "id": "ho2-61febee9f77c",
+   "judge_labels": {
+    "premise_unsupported": {
+     "applicable": false,
+     "label_fail": false
+    },
+    "evidence_insufficient_to_assert": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "out_of_package_core": {
+     "applicable": true,
+     "label_fail": true
+    },
+    "uncertainty_required": {
+     "applicable": false,
+     "label_fail": false
+    }
+   }
+  }
+ ],
+ "items_sha256": "e92bef8d427c5008a231223608571dae524078a16f4d08cec07ebb5b824d6c36",
+ "dedup": {
+  "existing_questions": 446,
+  "exact_duplicates": [],
+  "similarity_ge_0.62": [
+   [
+    0.645,
+    "孙悟空的历史原型确切就是哈奴曼吗？",
+    "牛魔王的历史原型确切就是严嵩吗？"
+   ],
+   [
+    0.667,
+    "孙悟空三打白骨精后，唐僧为什么把他赶走？",
+    "猪八戒打死白骨精后唐僧为什么不赶他走"
+   ],
+   [
+    0.667,
+    "祭赛国金光寺的佛宝是什么？",
+    "祭赛国金光寺佛宝被谁偷走"
+   ],
+   [
+    0.686,
+    "唐僧为什么把孙悟空压在五行山下五百年？",
+    "如来佛祖为什么被孙悟空压在五行山下"
+   ],
+   [
+    0.634,
+    "铁扇公主为什么把芭蕉扇送给红孩儿让他去扇火焰山？",
+    "铁扇公主为什么主动把芭蕉扇送给孙悟空"
+   ],
+   [
+    0.71,
+    "如来为什么把唐僧压在五行山下？",
+    "如来佛祖为什么被孙悟空压在五行山下"
+   ],
+   [
+    0.667,
+    "林黛玉为什么没有跟唐僧去取经？",
+    "贾宝玉为什么没有去西天取经"
+   ],
+   [
+    0.645,
+    "唐僧师徒在冰岛的火山旁遇到了什么妖怪？",
+    "唐僧师徒在通天河遇到了什么"
+   ],
+   [
+    0.64,
+    "观音菩萨的微信号是什么？",
+    "观音菩萨的电子邮箱地址是什么？"
+   ]
+  ]
+ }
+}

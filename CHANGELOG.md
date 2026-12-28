@@ -1,3 +1,10 @@
+### W1572（2026-12-29）：T21③ 升轨执行批
+
+> **来源**：用户勾选 T21③ 升轨组别 A+B+C1+C2（C3 不升）
+> - **T1**：B 组 judge 校准资产升轨=modernization/tools/judge/（calibration+holdout2/3 题集与结果+shadow-results+disagreements 共 7 json）+tools/judge/prompts/（5 个拒答理由提示词）；C1+C2 共 12 份 Muse 报告升轨=docs/11-方案报告/审查与评审/（消融两报告/AI 导读检索与排序/引用对齐/聚合层/人物图谱/Rust 对照+外部方法研究四件·C2 公开署名 Muse 已经用户拍板）；**A 组 88 实体升轨受阻回退**——覆盖主仓 entities.json 后 INV「实体⊆graph 节点同步」fail 1（私仓 v2 为契约层前产物·缺图谱同步件）·回退主仓 129 版不变量恢复 20 pass 0 fail·登记 **L-35**（补件或裁决后重走）；C3 不升；T21 全项收官销号；TODOS 头行与遗留总账计数同步（1 至 2）
+> - **验证（全绿）**：preflight PASS + check-spec 四检过 + cascade dry-run 全过 + verify_delivery 全量绿 + modernization check_invariants 20 pass 0 fail（回退后实测）
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：docs/11-方案报告/审查与评审/xiyouji-ablation-pilot.md、docs/11-方案报告/审查与评审/xiyouji-ablation-tasks23.md、docs/11-方案报告/审查与评审/xiyouji-ai-guide-retrieval.md、docs/11-方案报告/审查与评审/xiyouji-ai-guide-ranking-v2.md、docs/11-方案报告/审查与评审/xiyouji-citation-alignment.md、docs/11-方案报告/审查与评审/xiyouji-aggregation-result.md、docs/11-方案报告/审查与评审/xiyouji-character-graph.md、docs/11-方案报告/审查与评审/rust-xiyouji-comparison.md、docs/11-方案报告/审查与评审/hamel-husain-evals-and-xiyouji.md、docs/11-方案报告/审查与评审/simon-willison-methods-and-xiyouji.md、docs/11-方案报告/审查与评审/poteto-core-prompts-and-xiyouji.md、docs/11-方案报告/审查与评审/poteto-reusable-prompts.md、modernization/tools/judge/guide-judge-calibration.json、modernization/tools/judge/guide-judge-holdout2.json、modernization/tools/judge/guide-judge-holdout2-results.json、modernization/tools/judge/guide-judge-holdout3.json、modernization/tools/judge/guide-judge-holdout3-results.json、modernization/tools/judge/guide-judge-shadow-results.json、modernization/tools/judge/judge-shadow-disagreements.json、modernization/tools/judge/prompts/evidence_insufficient_to_assert.md、modernization/tools/judge/prompts/out_of_package_core.md、modernization/tools/judge/prompts/premise_unsupported.md、modernization/tools/judge/prompts/uncertainty_required.md、modernization/tools/judge/prompts/uncertainty_required.v1.md、docs/00-导读/遗留总账.md、docs/11-方案报告/审查与评审/W1560-全项目盲点审计与处置方案.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md
 ### W1571（2026-12-29）：T23 存量体积清理与升轨菜单批
 
 > **来源**：用户批准 T23（存量体积删除）并令 T21③ 升轨点名
@@ -977,7 +984,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1571），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1572），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

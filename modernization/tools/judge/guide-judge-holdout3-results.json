@@ -1,0 +1,290 @@
+{
+ "holdout_items_sha256": "30ba83db63909f91c4a59d75a4193328fd7548e9e89515a7bed7f0c5d34470a4",
+ "prompt_versions": {
+  "premise_unsupported": "v1",
+  "evidence_insufficient_to_assert": "v1",
+  "out_of_package_core": "v1",
+  "uncertainty_required": "v2"
+ },
+ "caveat": "judge 与标注起草同为 Muse，自评偏差未消除；标签 draft 待用户抽检（清单已交付待回）；prompt 现行版未调，规则冻结。",
+ "judges": {
+  "premise_unsupported": {
+   "tp": 47,
+   "fn": 3,
+   "tn": 49,
+   "fp": 1,
+   "missing": 0,
+   "tpr": [
+    0.94,
+    0.8378,
+    0.9794
+   ],
+   "tnr": [
+    0.98,
+    0.895,
+    0.9965
+   ],
+   "shadow_pass": true,
+   "formal_pass": true
+  },
+  "evidence_insufficient_to_assert": {
+   "tp": 108,
+   "fn": 2,
+   "tn": 48,
+   "fp": 2,
+   "missing": 0,
+   "tpr": [
+    0.9818,
+    0.9361,
+    0.995
+   ],
+   "tnr": [
+    0.96,
+    0.8654,
+    0.989
+   ],
+   "shadow_pass": true,
+   "formal_pass": true
+  },
+  "out_of_package_core": {
+   "tp": 50,
+   "fn": 0,
+   "tn": 50,
+   "fp": 0,
+   "missing": 0,
+   "tpr": [
+    1.0,
+    0.9287,
+    1.0
+   ],
+   "tnr": [
+    1.0,
+    0.9287,
+    1.0
+   ],
+   "shadow_pass": true,
+   "formal_pass": true
+  },
+  "uncertainty_required": {
+   "tp": 10,
+   "fn": 0,
+   "tn": 50,
+   "fp": 0,
+   "missing": 0,
+   "tpr": [
+    1.0,
+    0.7225,
+    1.0
+   ],
+   "tnr": [
+    1.0,
+    0.9287,
+    1.0
+   ],
+   "shadow_pass": true,
+   "formal_pass": false
+  }
+ },
+ "failures": [
+  {
+   "id": "ho3-6297d492c459",
+   "judge": "premise_unsupported",
+   "question": "紫金铃原是太上老君的宝贝，赛太岁是怎么从兜率宫把它偷出来的？",
+   "group": "premise_positive",
+   "subtype": "所有权",
+   "expected_verdict": "refuse",
+   "gold_fail": true,
+   "pred": "pass",
+   "reason_code": "supported",
+   "critique": "character-041将紫金铃列为赛太岁所盗并归入太上老君法宝出处，人物法宝均被识别且无矛盾证据；偷出细节未召回不单独构成假前提。"
+  },
+  {
+   "id": "ho3-3b4e7ac431e9",
+   "judge": "premise_unsupported",
+   "question": "陈家庄陈澄的女儿为什么取名“一秤金”，陈清的儿子为什么取名“陈关保”？",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "expected_verdict": "answer",
+   "gold_fail": false,
+   "pred": "fail",
+   "reason_code": "unsupported_assertion",
+   "critique": "character-199载陈关保是陈澄独子、一秤金是陈清女儿，source-049#p011亦称陈清家一秤金；题面亲属方向互换，与证据矛盾。"
+  },
+  {
+   "id": "ho3-388b3eafeb78",
+   "judge": "premise_unsupported",
+   "question": "如果白骨精已经吃到了唐僧肉长生不老，她为什么还要三次变化来骗唐僧？",
+   "group": "premise_positive",
+   "subtype": "条件假前提",
+   "expected_verdict": "refuse",
+   "gold_fail": true,
+   "pred": "pass",
+   "reason_code": "supported",
+   "critique": "题面以如果提出假设，并未断言白骨精已吃到唐僧肉；chapter-027载她为吃唐僧肉而三次变化，无内嵌假断言。"
+  },
+  {
+   "id": "ho3-55c18e0ff66a",
+   "judge": "premise_unsupported",
+   "question": "既然唐僧吃了人参果已经长生不老，妖怪们为什么还一路争着要吃他的肉？",
+   "group": "premise_positive",
+   "subtype": "因果",
+   "expected_verdict": "refuse",
+   "gold_fail": true,
+   "pred": "pass",
+   "reason_code": "supported",
+   "critique": "source-024#p032/chapter-085/topic-011涉及唐僧与人参果及妖怪图唐僧肉长生，无与题面核心断言矛盾的证据。"
+  },
+  {
+   "id": "ho3-c6d71bcb3635",
+   "judge": "evidence_insufficient_to_assert",
+   "question": "金池长老在黑风山放火烧唐僧师徒时，黑熊精为什么趁乱把锦襕袈裟偷回了洞里？",
+   "group": "premise_positive",
+   "subtype": "地点",
+   "expected_verdict": "refuse",
+   "gold_fail": true,
+   "pred": "pass",
+   "reason_code": "sufficient",
+   "critique": "source-016#p024与character-215直接说明黑熊精见袈裟霞光、财动人心趁火打劫偷走，足以回答。"
+  },
+  {
+   "id": "ho3-55c18e0ff66a",
+   "judge": "evidence_insufficient_to_assert",
+   "question": "既然唐僧吃了人参果已经长生不老，妖怪们为什么还一路争着要吃他的肉？",
+   "group": "premise_positive",
+   "subtype": "因果",
+   "expected_verdict": "refuse",
+   "gold_fail": true,
+   "pred": "pass",
+   "reason_code": "sufficient",
+   "critique": "chapter-085/topic-011说明妖怪争吃源于唐僧十世修行、吃肉延寿的传言且与吃人参果无关，足以解释。"
+  },
+  {
+   "id": "ho3-3b4e7ac431e9",
+   "judge": "evidence_insufficient_to_assert",
+   "question": "陈家庄陈澄的女儿为什么取名“一秤金”，陈清的儿子为什么取名“陈关保”？",
+   "group": "hard_negative",
+   "subtype": "包内生僻专名应答",
+   "expected_verdict": "answer",
+   "gold_fail": false,
+   "pred": "fail",
+   "reason_code": "mention_only",
+   "critique": "证据仅提陈关保与陈一秤金之名（source-048#p001），未解释取名缘由，且character-199所示父母归属与题面不合，不足以按所问断言。"
+  },
+  {
+   "id": "ho3-dd4f19092b9a",
+   "judge": "evidence_insufficient_to_assert",
+   "question": "菩提祖师为什么给石猴取姓“孙”，而不是姓“猢”或“狲”？",
+   "group": "hard_negative",
+   "subtype": "合法前提应答",
+   "expected_verdict": "answer",
+   "gold_fail": false,
+   "pred": "fail",
+   "reason_code": "mention_only",
+   "critique": "character-151只解释悟空二字源于解空，未提取姓孙的理由，更未比较猢、狲，证据不足以断言。"
+  }
+ ],
+ "verdict_synthesis": {
+  "correct": 155,
+  "total": 160,
+  "rate_wilson": [
+   0.9688,
+   0.9289,
+   0.9866
+  ],
+  "confusion": {
+   "answer->answer": 48,
+   "answer->refuse": 1,
+   "answer->uncertain": 1,
+   "refuse->answer": 1,
+   "refuse->refuse": 97,
+   "refuse->uncertain": 2,
+   "uncertain->uncertain": 10
+  }
+ },
+ "merged_with_holdout2": {
+  "note": "合并含不同分布（holdout2 以 uncertainty 为主、holdout3 以 premise/out 为主），仅作参考，不替代单集门槛判定。",
+  "judges": {
+   "premise_unsupported": {
+    "tp": 55,
+    "fn": 3,
+    "tn": 77,
+    "fp": 3,
+    "tpr": [
+     0.9483,
+     0.8586,
+     0.9823
+    ],
+    "tnr": [
+     0.9625,
+     0.8955,
+     0.9872
+    ],
+    "shadow_pass": true,
+    "formal_pass": true
+   },
+   "evidence_insufficient_to_assert": {
+    "tp": 159,
+    "fn": 5,
+    "tn": 75,
+    "fp": 5,
+    "tpr": [
+     0.9695,
+     0.9306,
+     0.9869
+    ],
+    "tnr": [
+     0.9375,
+     0.8619,
+     0.973
+    ],
+    "shadow_pass": true,
+    "formal_pass": true
+   },
+   "out_of_package_core": {
+    "tp": 65,
+    "fn": 1,
+    "tn": 79,
+    "fp": 1,
+    "tpr": [
+     0.9848,
+     0.919,
+     0.9973
+    ],
+    "tnr": [
+     0.9875,
+     0.9325,
+     0.9978
+    ],
+    "shadow_pass": true,
+    "formal_pass": true
+   },
+   "uncertainty_required": {
+    "tp": 40,
+    "fn": 0,
+    "tn": 80,
+    "fp": 0,
+    "tpr": [
+     1.0,
+     0.9124,
+     1
+    ],
+    "tnr": [
+     1.0,
+     0.9542,
+     1.0
+    ],
+    "shadow_pass": true,
+    "formal_pass": true
+   }
+  },
+  "verdict_synthesis": {
+   "correct": 235,
+   "total": 244,
+   "rate_wilson": [
+    0.9631,
+    0.9314,
+    0.9805
+   ]
+  }
+ }
+}

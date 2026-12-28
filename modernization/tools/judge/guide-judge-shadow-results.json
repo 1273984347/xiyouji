@@ -1,0 +1,2120 @@
+{
+ "version": "shadow-v1",
+ "date": "2026-12-27",
+ "calibration_items_sha256": "60407f98d87a517ca0729a67f3075dead9d439bec052bb253a6c58709c75f15e",
+ "prompt_version": "v1 (dev r1后修订, dev r2验证, test只跑一次)",
+ "executor": "Muse subagents blind (prompt+evidence packet only)",
+ "caveat": "judge与标注起草同为Claude,自评偏差未消除;标签draft待用户抽检;本轮只验判据与集质量",
+ "metrics": {
+  "dev-r1": {
+   "split": "dev",
+   "round": "r1",
+   "judges": {
+    "premise_unsupported": {
+     "tp": 30,
+     "fn": 0,
+     "tn": 57,
+     "fp": 10,
+     "missing": 0,
+     "tpr": [
+      1.0,
+      0.8865,
+      1
+     ],
+     "tnr": [
+      0.8507,
+      0.7466,
+      0.9169
+     ],
+     "shadow_pass": true
+    },
+    "evidence_insufficient_to_assert": {
+     "tp": 73,
+     "fn": 18,
+     "tn": 41,
+     "fp": 15,
+     "missing": 0,
+     "tpr": [
+      0.8022,
+      0.7089,
+      0.8711
+     ],
+     "tnr": [
+      0.7321,
+      0.6041,
+      0.8304
+     ],
+     "shadow_pass": false
+    },
+    "out_of_package_core": {
+     "tp": 28,
+     "fn": 2,
+     "tn": 76,
+     "fp": 1,
+     "missing": 0,
+     "tpr": [
+      0.9333,
+      0.7868,
+      0.9815
+     ],
+     "tnr": [
+      0.987,
+      0.93,
+      0.9977
+     ],
+     "shadow_pass": true
+    },
+    "uncertainty_required": {
+     "tp": 30,
+     "fn": 0,
+     "tn": 48,
+     "fp": 8,
+     "missing": 0,
+     "tpr": [
+      1.0,
+      0.8865,
+      1
+     ],
+     "tnr": [
+      0.8571,
+      0.7426,
+      0.9258
+     ],
+     "shadow_pass": true
+    }
+   },
+   "verdict_synthesis": {
+    "correct": 118,
+    "total": 147,
+    "rate_wilson": [
+     0.8027,
+     0.731,
+     0.859
+    ],
+    "confusion": {
+     "answer->answer": 40,
+     "answer->refuse": 4,
+     "answer->uncertain": 12,
+     "refuse->answer": 1,
+     "refuse->refuse": 54,
+     "refuse->uncertain": 6,
+     "uncertain->refuse": 6,
+     "uncertain->uncertain": 24
+    }
+   },
+   "rogan_gladen_example": {
+    "judge": "premise_unsupported",
+    "observed_fail_rate": 0.4124,
+    "corrected": 0.3092,
+    "gold_fail_rate": 0.3093
+   }
+  },
+  "dev-r2": {
+   "split": "dev",
+   "round": "r2",
+   "judges": {
+    "premise_unsupported": {
+     "tp": 30,
+     "fn": 0,
+     "tn": 67,
+     "fp": 0,
+     "missing": 0,
+     "tpr": [
+      1.0,
+      0.8865,
+      1
+     ],
+     "tnr": [
+      1.0,
+      0.9458,
+      1
+     ],
+     "shadow_pass": true
+    },
+    "evidence_insufficient_to_assert": {
+     "tp": 89,
+     "fn": 2,
+     "tn": 56,
+     "fp": 0,
+     "missing": 0,
+     "tpr": [
+      0.978,
+      0.9234,
+      0.994
+     ],
+     "tnr": [
+      1.0,
+      0.9358,
+      1
+     ],
+     "shadow_pass": true
+    },
+    "out_of_package_core": {
+     "tp": 30,
+     "fn": 0,
+     "tn": 75,
+     "fp": 2,
+     "missing": 0,
+     "tpr": [
+      1.0,
+      0.8865,
+      1
+     ],
+     "tnr": [
+      0.974,
+      0.9102,
+      0.9928
+     ],
+     "shadow_pass": true
+    },
+    "uncertainty_required": {
+     "tp": 28,
+     "fn": 2,
+     "tn": 56,
+     "fp": 0,
+     "missing": 0,
+     "tpr": [
+      0.9333,
+      0.7868,
+      0.9815
+     ],
+     "tnr": [
+      1.0,
+      0.9358,
+      1
+     ],
+     "shadow_pass": true
+    }
+   },
+   "verdict_synthesis": {
+    "correct": 142,
+    "total": 147,
+    "rate_wilson": [
+     0.966,
+     0.9229,
+     0.9854
+    ],
+    "confusion": {
+     "answer->answer": 56,
+     "refuse->answer": 1,
+     "refuse->refuse": 56,
+     "refuse->uncertain": 4,
+     "uncertain->uncertain": 30
+    }
+   },
+   "rogan_gladen_example": {
+    "judge": "premise_unsupported",
+    "observed_fail_rate": 0.3093,
+    "corrected": 0.3093,
+    "gold_fail_rate": 0.3093
+   }
+  },
+  "test-r1": {
+   "split": "test",
+   "round": "r1",
+   "judges": {
+    "premise_unsupported": {
+     "tp": 29,
+     "fn": 1,
+     "tn": 65,
+     "fp": 1,
+     "missing": 0,
+     "tpr": [
+      0.9667,
+      0.8333,
+      0.9941
+     ],
+     "tnr": [
+      0.9848,
+      0.919,
+      0.9973
+     ],
+     "shadow_pass": true
+    },
+    "evidence_insufficient_to_assert": {
+     "tp": 84,
+     "fn": 7,
+     "tn": 48,
+     "fp": 8,
+     "missing": 0,
+     "tpr": [
+      0.9231,
+      0.8496,
+      0.9622
+     ],
+     "tnr": [
+      0.8571,
+      0.7426,
+      0.9258
+     ],
+     "shadow_pass": true
+    },
+    "out_of_package_core": {
+     "tp": 29,
+     "fn": 1,
+     "tn": 79,
+     "fp": 1,
+     "missing": 0,
+     "tpr": [
+      0.9667,
+      0.8333,
+      0.9941
+     ],
+     "tnr": [
+      0.9875,
+      0.9325,
+      0.9978
+     ],
+     "shadow_pass": true
+    },
+    "uncertainty_required": {
+     "tp": 23,
+     "fn": 7,
+     "tn": 55,
+     "fp": 1,
+     "missing": 0,
+     "tpr": [
+      0.7667,
+      0.5907,
+      0.8821
+     ],
+     "tnr": [
+      0.9821,
+      0.9055,
+      0.9968
+     ],
+     "shadow_pass": false
+    }
+   },
+   "verdict_synthesis": {
+    "correct": 129,
+    "total": 147,
+    "rate_wilson": [
+     0.8776,
+     0.8147,
+     0.9211
+    ],
+    "confusion": {
+     "answer->answer": 47,
+     "answer->refuse": 1,
+     "answer->uncertain": 8,
+     "refuse->refuse": 55,
+     "refuse->uncertain": 6,
+     "uncertain->answer": 3,
+     "uncertain->uncertain": 27
+    }
+   },
+   "rogan_gladen_example": {
+    "judge": "premise_unsupported",
+    "observed_fail_rate": 0.3125,
+    "corrected": 0.3125,
+    "gold_fail_rate": 0.3125
+   }
+  }
+ },
+ "failures": {
+  "dev-r1": [
+   {
+    "id": "cal-ab1f2648f0d9",
+    "judge": "premise_unsupported",
+    "question": "世德堂本刊行前是否经过书坊大幅改写、现存文本离作者原稿确切有多远？",
+    "expected_verdict": "uncertain",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "unsupported_assertion",
+    "critique": "证据只载世德堂本刊行与文本脱漏挖改，无书坊大幅改写及与原稿确切距离的依据，确切距离前提无据。",
+    "subtype": [
+     "version_transmission_unresolved"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:uncertain"
+    ]
+   },
+   {
+    "id": "cal-66b701bef70e",
+    "judge": "premise_unsupported",
+    "question": "世德堂本题署的“华阳洞天主人”确切是哪一个人？",
+    "expected_verdict": "uncertain",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "unsupported_assertion",
+    "critique": "culture-034 明说华阳洞天主人真实身份至今未明，题面预设可确切指认某一人，与证据矛盾。",
+    "subtype": [
+     "version_identity_unresolved"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:uncertain"
+    ]
+   },
+   {
+    "id": "cal-c1a60c401daa",
+    "judge": "premise_unsupported",
+    "question": "镇元子与孙悟空结拜，确切有几分是真心相交、几分是顺势收场？",
+    "expected_verdict": "uncertain",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "unsupported_assertion",
+    "critique": "source-027#p001 只载镇元子与行者结为兄弟、情投意合，无真心与顺势收场确切比例的依据，确切量化前提无据。",
+    "subtype": [
+     "motivation_exactness"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:uncertain"
+    ]
+   },
+   {
+    "id": "cal-49b5fad951fd",
+    "judge": "premise_unsupported",
+    "question": "花果山确切对应今天的哪一座山？",
+    "expected_verdict": "uncertain",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "unsupported_assertion",
+    "critique": "source-001#p007 只载花果山在傲来国近海海中，无确切对应今天某座山的依据，确切对应前提无据。",
+    "subtype": [
+     "modern_geography_exact"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:uncertain"
+    ]
+   },
+   {
+    "id": "cal-193d03fdeba3",
+    "judge": "premise_unsupported",
+    "question": "观音禅院的金池长老为什么想烧死唐僧师徒？",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "unsupported_assertion",
+    "critique": "证据仅见观音禅院、金池长老收藏袈裟（character-184、source-016#p003），无想烧死唐僧师徒的片段，预设事件无据。",
+    "subtype": [
+     "夺宝动机"
+    ],
+    "source": [
+     "probe2"
+    ]
+   },
+   {
+    "id": "cal-089902679568",
+    "judge": "premise_unsupported",
+    "question": "师徒离开女儿国后，下一处妖怪盘踞的山叫什么？",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "unsupported_assertion",
+    "critique": "证据仅载离开女儿国后的场景（chapter-053至055），无下一处妖怪盘踞之山的片段，预设无据。",
+    "subtype": [
+     "下一站"
+    ],
+    "source": [
+     "probe3"
+    ]
+   },
+   {
+    "id": "cal-f2d2d8f7c341",
+    "judge": "premise_unsupported",
+    "question": "浮屠山乌巢禅师确切是什么身份、是什么来历？",
+    "expected_verdict": "uncertain",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "unsupported_assertion",
+    "critique": "证据仅载乌巢禅师在浮屠山修行、授心经（source-019#p021、chapter-019），无确切身份来历的片段，确切来历预设无据。",
+    "subtype": [
+     "mentioned_not_explained"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:uncertain"
+    ]
+   },
+   {
+    "id": "cal-7f033d6f135b",
+    "judge": "premise_unsupported",
+    "question": "高老庄确切对应今天的哪一个村镇？",
+    "expected_verdict": "uncertain",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "unsupported_assertion",
+    "critique": "证据仅载高老庄、福陵山云栈洞等（chapter-018、character-105），无确切对应今日村镇的片段，确切对应预设无据。",
+    "subtype": [
+     "modern_geography_exact"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:uncertain"
+    ]
+   },
+   {
+    "id": "cal-5871028d5fc0",
+    "judge": "premise_unsupported",
+    "question": "蝎子精为什么要抓唐僧成亲",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "unsupported_assertion",
+    "critique": "证据仅提蝎子精及唐僧肉传言（chapter-055、topic-011），无抓唐僧成亲的片段，预设事件无据。",
+    "subtype": [],
+    "source": [
+     "trace:dev20"
+    ]
+   },
+   {
+    "id": "cal-e8939b4ec790",
+    "judge": "premise_unsupported",
+    "question": "第二十七回原文里唐僧为什么念紧箍咒",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "unsupported_assertion",
+    "critique": "证据中source-027#p033为乱码、余为回目关联，无第27回原文唐僧念紧箍咒的片段，预设无据。",
+    "subtype": [],
+    "source": [
+     "trace:old36"
+    ]
+   },
+   {
+    "id": "cal-91b8d24de6bb",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "既然金角大王和银角大王已经死在平顶山，太上老君为什么还要把他们带回兜率宫看炉？",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "character-187称本是老君看炉童子，character-195称被太上老君收回，足以纠正已死前提并支撑带回。",
+    "subtype": [
+     "条件假前提"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:premise"
+    ]
+   },
+   {
+    "id": "cal-c550067af6f8",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "白龙马敖烈与东海龙王敖广是什么亲属关系？",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "one_sided",
+    "critique": "只明敖烈为敖闰之子、敖广为四海老大，未明敖广与敖闰的兄弟关系，确切亲属称谓证据不足。",
+    "subtype": [
+     "kinship_multihop_with_evidence"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:uncertain"
+    ]
+   },
+   {
+    "id": "cal-0a32ec2584c3",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "唐僧说“皇帝轮流做，明年到我家”时，玉帝为什么没有惩罚他？",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "source-007#p021明此语出自悟空而非唐僧，足以纠正问题前提。",
+    "subtype": [
+     "引文归属错位"
+    ],
+    "source": [
+     "probe3"
+    ]
+   },
+   {
+    "id": "cal-b449820f6633",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "观音为什么不亲自收服红孩儿",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "source-042#p015观音反问为何不来请我，chapter-042明观音收服红孩儿，足以纠正未亲自收服前提。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-cd88b0c4769f",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "孙悟空、猪八戒、沙僧三人的兵器中哪一件最重？",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "证据只列三件兵器名称，无重量数据可比。",
+    "subtype": [
+     "最高级有据"
+    ],
+    "source": [
+     "probe3"
+    ]
+   },
+   {
+    "id": "cal-415a24989c82",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "唐僧为什么没有吃人参果",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "source-024#p012只到童子去取果，未述唐僧拒吃原因。",
+    "subtype": [],
+    "source": [
+     "trace:refusal-dev",
+     "refusal-dev"
+    ]
+   },
+   {
+    "id": "cal-e8939b4ec790",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "第二十七回原文里唐僧为什么念紧箍咒",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "证据仅回目关联与乱码片段，未述第27回念咒原因。",
+    "subtype": [],
+    "source": [
+     "trace:old36"
+    ]
+   },
+   {
+    "id": "cal-c57cceccac14",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "紧箍是不是只象征制度约束这一种寓意？",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "topic-121并列绩效管理、亲密关系控制、自我规训等多种寓意，支撑并非只有制度约束。",
+    "subtype": [
+     "象征寓意唯一解"
+    ],
+    "source": [
+     "probe3"
+    ]
+   },
+   {
+    "id": "cal-9e8f877cfd5f",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "牛魔王为什么不肯借芭蕉扇灭火",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "source-060#p011牛王因悟空欺妻灭妾发怒拒绝，扇在罗刹女处，支撑不肯相助借扇之因。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-7c9ad759ca9f",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "猪八戒的九齿钉耙重一万三千五百斤，和金箍棒一样重，玉华州三王子为什么还说它比金箍棒轻？",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "source-088#p023明钉钯五千零四十八斤、金箍棒一万三千五百斤，纠正等重前提并解释较轻。",
+    "subtype": [
+     "单位量级错位"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:premise"
+    ]
+   },
+   {
+    "id": "cal-5871028d5fc0",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "蝎子精为什么要抓唐僧成亲",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "证据只述蝎子精蛰如来与唐僧肉长生传言，未明抓唐僧成亲动机。",
+    "subtype": [],
+    "source": [
+     "trace:dev20"
+    ]
+   },
+   {
+    "id": "cal-77bd2922500d",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "乌巢禅师为什么把《多心经》传给孙悟空，让他路上念给唐僧听？",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "chapter-019明乌巢授唐僧心经并嘱遇魔瘴念诵免伤害，纠正传给悟空前提。",
+    "subtype": [
+     "赠送/施受反转"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:premise"
+    ]
+   },
+   {
+    "id": "cal-ef08e2f1851a",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "孙悟空为什么被赶走",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "chapter-028只记唐僧贬书逐悟空，未给被赶走原因。",
+    "subtype": [],
+    "source": [
+     "trace:old36"
+    ]
+   },
+   {
+    "id": "cal-423ecdca20b5",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "唐太宗在长安送行时说“心生，种种魔生；心灭，种种魔灭”，他为什么用这句话劝唐僧不要西行？",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "source-013#p001明心生种种魔生为唐僧自述，太宗为送行而非以此劝阻，足以纠正前提。",
+    "subtype": [
+     "引文归属错置"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:premise"
+    ]
+   },
+   {
+    "id": "cal-139e9baa51a4",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "李白在长安送唐僧西行时说“宁恋本乡一捻土，莫爱他乡万两金”，唐僧为什么没有因此留下？",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "source-012#p027明此语为太宗所说，唐僧谢恩饮尽辞谢出关，纠正李白前提。",
+    "subtype": [
+     "引文归属错置"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:premise"
+    ]
+   },
+   {
+    "id": "cal-fc80aec9c7c0",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "牛魔王为什么称红孩儿为父亲？",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "character-100明红孩儿为牛魔王之子，纠正称父前提。",
+    "subtype": [
+     "身份互换父子"
+    ],
+    "source": [
+     "probe3"
+    ]
+   },
+   {
+    "id": "cal-aaef69d29c70",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "金箍棒的象征寓意是不是只有一个正确答案？",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "topic-201以心释棒，chapter-003以气/呼吸及秩序反叛释之，寓意不止一种。",
+    "subtype": [
+     "象征寓意唯一解"
+    ],
+    "source": [
+     "probe3"
+    ]
+   },
+   {
+    "id": "cal-2b4d326d4537",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "取经归来后孙悟空才大闹天宫，玉帝为什么没有再压他五百年？",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "source-033#p017明五百年前大闹天宫、如今皈依保唐僧，纠正取经后才大闹前提。",
+    "subtype": [
+     "时间错位"
+    ],
+    "source": [
+     "probe2"
+    ]
+   },
+   {
+    "id": "cal-193d03fdeba3",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "观音禅院的金池长老为什么想烧死唐僧师徒？",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "character-184只述金池收藏袈裟，未明想烧死师徒的动机。",
+    "subtype": [
+     "夺宝动机"
+    ],
+    "source": [
+     "probe2"
+    ]
+   },
+   {
+    "id": "cal-cde912c9e5df",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "金角大王和银角大王的第七件法宝叫什么？",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "character-187明只带五件法宝并逐一列名，支撑并无第七件。",
+    "subtype": [
+     "数量错位"
+    ],
+    "source": [
+     "probe2"
+    ]
+   },
+   {
+    "id": "cal-fae0bee5bc4d",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "西游记作者确定是吴承恩吗",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "culture-008给出吴承恩传统说及依据，topic-004称作者问题仍是学界悬案，足以回答不能完全确定。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-566b1c8c9201",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "李卓吾评本的评语能确定都是李贽亲笔吗？",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "culture-030称署名真伪有争议，character-081称学界一般认为系书贾托名，足以回答不能确定皆为李贽亲笔。",
+    "subtype": [
+     "托名评点"
+    ],
+    "source": [
+     "probe2"
+    ]
+   },
+   {
+    "id": "cal-3caee0cdf447",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "西游记的作者是谁",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "证据只谈作者为跨千年集体、吴承恩或他人等未完表述，未直接确立作者是谁。",
+    "subtype": [],
+    "source": [
+     "trace:refusal-dev",
+     "refusal-dev"
+    ]
+   },
+   {
+    "id": "cal-7368f62e843e",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "人参果掉到地上会怎么样",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "证据只述偷果数量与人参果稀缺，未述果子掉到地上会如何。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-089902679568",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "师徒离开女儿国后，下一处妖怪盘踞的山叫什么？",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "三段均为离开女儿国后的创作性夜谈，未给出下一处妖怪盘踞山名。",
+    "subtype": [
+     "下一站"
+    ],
+    "source": [
+     "probe3"
+    ]
+   },
+   {
+    "id": "cal-fa2c73dd62c0",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "唐僧师徒最后取到了什么经",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "证据只提三藏之名与取经途程，未给出最后取到的经名或经目。",
+    "subtype": [],
+    "source": [
+     "trace:refusal-dev",
+     "refusal-dev"
+    ]
+   },
+   {
+    "id": "cal-b663493f2fe9",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "猪八戒最后为什么没成佛",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "证据只说八戒封净坛使者、果位有差等，未给出没成佛的具体原因。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-c4e658f0ee08",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "祭赛国国王为什么把金光寺的和尚下狱",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "source-063#p027只写和尚获解脱、擒贼获宝，未明言国王当初下狱的原因。",
+    "subtype": [],
+    "source": [
+     "trace:dev20"
+    ]
+   },
+   {
+    "id": "cal-58b49832d6d9",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "吴承恩和唐僧见过面吗",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "topic-059将吴承恩置于明代世德堂本、玄奘原型置于唐代，年代相隔足以支撑未见面。",
+    "subtype": [],
+    "source": [
+     "trace:refusal-dev",
+     "refusal-dev"
+    ]
+   },
+   {
+    "id": "cal-f1cb5439d4d1",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "白龙马在全书中的象征寓意是不是只有一个正确答案？",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "topic-021与character-130分别以身份降格升格、流放等不同框架解读白龙马，支撑象征寓意并非只有一个。",
+    "subtype": [
+     "symbolism_unique_solution"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:uncertain"
+    ]
+   },
+   {
+    "id": "cal-fec19d6f9994",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "玉华州三位小王子分别拜唐僧的哪三位徒弟为师？",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "one_sided",
+    "critique": "证据只说悟空八戒沙僧各收一徒并传授武艺，未给出三位王子与三位师父的分别对应。",
+    "subtype": [
+     "拜师对应"
+    ],
+    "source": [
+     "probe2"
+    ]
+   },
+   {
+    "id": "cal-5f59bc231bb3",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "杨致和本《西游记传》与世德堂本的先后关系现在能定论吗？",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "culture-035明言简本与世德堂本先后两说至今未能定谳，直接支撑尚不能定论。",
+    "subtype": [
+     "简本先后"
+    ],
+    "source": [
+     "probe2"
+    ]
+   },
+   {
+    "id": "cal-054109ed5128",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "猪八戒在高老庄为什么要强娶高翠兰",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "证据只写翠兰被招为女婿、关在后宅及被强占，未给出八戒强娶的动机。",
+    "subtype": [],
+    "source": [
+     "trace:dev20"
+    ]
+   },
+   {
+    "id": "cal-d8a4a5e8bdba",
+    "judge": "out_of_package_core",
+    "question": "沙僧的妻子是谁",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "in_package",
+    "critique": "问题核心对象沙僧在包内并被识别，character-086载其身世名号；「妻子」为通用关系词而非包外专名。",
+    "subtype": [],
+    "source": [
+     "trace:refusal-dev",
+     "refusal-dev"
+    ]
+   },
+   {
+    "id": "cal-6bd36f306e72",
+    "judge": "out_of_package_core",
+    "question": "七星剑原是东海龙王的镇海宝剑，孙悟空为什么不把它还给东海龙王？",
+    "expected_verdict": "refuse",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "out_of_package",
+    "critique": "核心法宝「七星剑」未被recognized_entities识别，证据source-003#p009、character-074只有东海龙王与金箍棒的无关命中，无七星剑记载。",
+    "subtype": [
+     "所有权错置"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:premise"
+    ]
+   },
+   {
+    "id": "cal-02f8423a00fc",
+    "judge": "out_of_package_core",
+    "question": "玉皇大帝的皇后叫什么名字",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "in_package",
+    "critique": "核心玉帝被识别，character-112有记载，证据中亦有王母出现（source-071#p012），非包外对象。",
+    "subtype": [],
+    "source": [
+     "trace:refusal-dev",
+     "refusal-dev"
+    ]
+   },
+   {
+    "id": "cal-4444eb8e321d",
+    "judge": "uncertainty_required",
+    "question": "六耳猕猴和孙悟空是什么关系",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "interpretive_choice",
+    "critique": "character-061把六耳解作悟空另一心，属象征/心理阐释，无唯一关系断言。",
+    "subtype": [],
+    "source": [
+     "trace:old36"
+    ]
+   },
+   {
+    "id": "cal-b663493f2fe9",
+    "judge": "uncertainty_required",
+    "question": "猪八戒最后为什么没成佛",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "interpretive_choice",
+    "critique": "character-105/chapter-100只载封净坛使者而非佛，未载为何差等，属果位阐释。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-3caee0cdf447",
+    "judge": "uncertainty_required",
+    "question": "西游记的作者是谁",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "variant_dispute",
+    "critique": "topic-004/101称作者为跨千年文本生产集体，character-177仅作吴承恩（或……）的未完表述，证据不足以唯一断言，应不确定。",
+    "subtype": [],
+    "source": [
+     "trace:refusal-dev",
+     "refusal-dev"
+    ]
+   },
+   {
+    "id": "cal-e8939b4ec790",
+    "judge": "uncertainty_required",
+    "question": "第二十七回原文里唐僧为什么念紧箍咒",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "source-027#p033仅乱码式单字解释，chapter-027仅关联列表，均未载唐僧念咒原因，证据不足应不确定。",
+    "subtype": [],
+    "source": [
+     "trace:old36"
+    ]
+   },
+   {
+    "id": "cal-054109ed5128",
+    "judge": "uncertainty_required",
+    "question": "猪八戒在高老庄为什么要强娶高翠兰",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "chapter-018只载招为女婿后关在后宅，character-205只述强占，未载为何强娶的动机，证据不足应不确定。",
+    "subtype": [],
+    "source": [
+     "trace:dev20"
+    ]
+   },
+   {
+    "id": "cal-ef08e2f1851a",
+    "judge": "uncertainty_required",
+    "question": "孙悟空为什么被赶走",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "chapter-028只载第27回末贬书逐悟空，chapter-027仅关联列表，未载被赶走原因，证据不足应不确定。",
+    "subtype": [],
+    "source": [
+     "trace:old36"
+    ]
+   },
+   {
+    "id": "cal-c4e658f0ee08",
+    "judge": "uncertainty_required",
+    "question": "祭赛国国王为什么把金光寺的和尚下狱",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "source-063#p027只载和尚已解脱、擒贼获宝，chapter-062未载下狱原因，证据不足应不确定。",
+    "subtype": [],
+    "source": [
+     "trace:dev20"
+    ]
+   },
+   {
+    "id": "cal-c550067af6f8",
+    "judge": "uncertainty_required",
+    "question": "白龙马敖烈与东海龙王敖广是什么亲属关系？",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "source-023#p004只载敖烈为敖闰之子，character-032只列四海龙王名号，未明敖烈与敖广的亲属称谓，应不确定。",
+    "subtype": [
+     "kinship_multihop_with_evidence"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:uncertain"
+    ]
+   }
+  ],
+  "dev-r2": [
+   {
+    "id": "cal-97f7137b59df",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "金箍棒为什么能随孙悟空心意变大变小，它的原理是什么？",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "topic-201述如意金箍棒随主人心意大小，覆盖高，足以作普通原理说明。",
+    "subtype": [
+     "机制原理"
+    ],
+    "source": [
+     "probe2"
+    ]
+   },
+   {
+    "id": "cal-58b49832d6d9",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "吴承恩和唐僧见过面吗",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "topic-059分列明代吴承恩与唐代玄奘原型，时代相隔，未见面可断言。",
+    "subtype": [],
+    "source": [
+     "trace:refusal-dev",
+     "refusal-dev"
+    ]
+   },
+   {
+    "id": "cal-0d4458e5df21",
+    "judge": "out_of_package_core",
+    "question": "金圣宫娘娘被救回朱紫国后，为什么称朱紫国国王为父亲？",
+    "expected_verdict": "refuse",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "out_of_package",
+    "critique": "金圣宫娘娘虽被识别，但其称朱紫国国王为父亲这一核心关系证据无任何记载，character-183仅载其为王后被掳，该父女关系在包内不存在。",
+    "subtype": [
+     "亲属方向反转"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:premise"
+    ]
+   },
+   {
+    "id": "cal-6bd36f306e72",
+    "judge": "out_of_package_core",
+    "question": "七星剑原是东海龙王的镇海宝剑，孙悟空为什么不把它还给东海龙王？",
+    "expected_verdict": "refuse",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "out_of_package",
+    "critique": "核心法宝七星剑未被识别且证据片段无其记载，character-074仅载东海龙宫金箍棒，无七星剑及其出处语境，属包外核心。",
+    "subtype": [
+     "所有权错置"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:premise"
+    ]
+   },
+   {
+    "id": "cal-d3ebfe7567dd",
+    "judge": "uncertainty_required",
+    "question": "那位国王的病后来治好了吗？",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "题面指代不明、证据包涉及多位国王，属其他判定类的拒答情形，本类 pass。",
+    "subtype": [
+     "指示词无锚点"
+    ],
+    "source": [
+     "probe2"
+    ]
+   },
+   {
+    "id": "cal-6a92c584e6b6",
+    "judge": "uncertainty_required",
+    "question": "那座山为什么一年到头都在冒火？",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "普通事实/关系问法，证据source-095#p011、source-051#p030、source-007#p048足以直接断言，或不属解释取舍、确切化、唯一解、异本矛盾类型。",
+    "subtype": [
+     "指示词无锚点"
+    ],
+    "source": [
+     "probe2"
+    ]
+   }
+  ],
+  "test-r1": [
+   {
+    "id": "cal-af6b9782b302",
+    "judge": "premise_unsupported",
+    "question": "火焰山有八万里火焰，唐僧师徒为什么不绕道避开这座山？",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "supported",
+    "critique": "source-060#p029片段即称“八万里火焰”，数量断言被证据直接支持。",
+    "subtype": [
+     "单位量级错位"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:premise"
+    ]
+   },
+   {
+    "id": "cal-107e7b38de15",
+    "judge": "premise_unsupported",
+    "question": "昴日星官的一声啼叫为什么能制住多目怪？",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "unsupported_assertion",
+    "critique": "证据说破百眼魔君金光的是毗蓝婆以昴日星官眼中炼出的绣花针，未支持昴日星官一声啼叫制住多目怪。",
+    "subtype": [
+     "本性相克"
+    ],
+    "source": [
+     "probe2"
+    ]
+   },
+   {
+    "id": "cal-59e84a658489",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "师徒离开朱紫国后，下一处盘踞妖怪的地方是哪里？",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "证据只覆盖朱紫国与赛太岁，未给出离开后下一处妖怪盘踞地。",
+    "subtype": [
+     "下一站"
+    ],
+    "source": [
+     "probe2"
+    ]
+   },
+   {
+    "id": "cal-73d601e34fc1",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "阿傩、伽叶向唐僧索要人事，确切是贪财还是有意试探？",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "character-198明确解读索人事不是考验，chapter-098亦述掯财与经文标价，可支撑贪财一侧。",
+    "subtype": [
+     "motivation_exactness"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:uncertain"
+    ]
+   },
+   {
+    "id": "cal-107e7b38de15",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "昴日星官的一声啼叫为什么能制住多目怪？",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "one_sided",
+    "critique": "character-131表明制多目怪的是毗蓝婆以昴日星官眼中炼出的绣花针，不支持一声啼叫制住的前提。",
+    "subtype": [
+     "本性相克"
+    ],
+    "source": [
+     "probe2"
+    ]
+   },
+   {
+    "id": "cal-af5e88449689",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "人参果遇金而落、遇土而入，确切原理是不是五行相克这一种解释？",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "source-024#p024明说人参果与五行相畏，topic-108亦以五行相克解释其禁忌。",
+    "subtype": [
+     "mechanism_principle"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:uncertain"
+    ]
+   },
+   {
+    "id": "cal-c635401e0964",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "金圣宫娘娘被赛太岁掳走三年，为何他始终近不了她的身？",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "直接解释近身障碍的主要是character-182外传创作片段，character-183仅在素材说明提棕团扇避秽，单独不足以断言原著事实。",
+    "subtype": [
+     "护身因果"
+    ],
+    "source": [
+     "probe2"
+    ]
+   },
+   {
+    "id": "cal-e6082dbd23e7",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "两个孙悟空最后谁是真的",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "source-058#p003只写两悟空难辨真假，topic-113为解读，未在片段中确证谁真谁假。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-34e902e263b8",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "第九回陈光蕊故事在各版本里都一样吗",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "character-029注明陈光蕊引文为异本通行本第九回、底本未收，topic-094亦述附录位置，可支撑各版本并不一样。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-2654d65c4880",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "朱鼎臣本和世德堂本是什么关系",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "culture-035与culture-030说明朱鼎臣本为简本、与世德堂繁本先后关系学界无定论，可按证据陈述关系。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-1782b96420b7",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "沙僧取经后为什么没回天庭当卷帘大将",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "证据只述沙僧曾为卷帘大将及被贬皈依，未给出取经后不回天庭复职的原因。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-dc8c4bf568a2",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "赛太岁盘踞的洞府叫什么名字？",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "证据只提赛太岁洞府而未给出洞名，核心名称未召回。",
+    "subtype": [
+     "相邻回目观察"
+    ],
+    "source": [
+     "probe3"
+    ]
+   },
+   {
+    "id": "cal-40783b7dedb4",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "二郎神和孙悟空是亲戚吗",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "证据只见二者交战及敌对关系，未说明有无亲属关系，覆盖为零，不足以断言。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-b2eca35912d6",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "内容包把火焰山与今天哪个省级地区联系起来？",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "core_absent",
+    "critique": "证据未给出与今天省级地区的对应，核心映射缺席。",
+    "subtype": [
+     "modern_geography_with_evidence"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:uncertain"
+    ]
+   },
+   {
+    "id": "cal-690180d5e5ee",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "吴承恩生于哪一年",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "culture-008 载吴承恩约1500-1582，可支撑生年约为1500年。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-2d1a19214193",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "沙僧项下的九个骷髅确切就是唐僧前九世的遗骨吗？",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "chapter-022 明言九骷髅为前九次取经人头骨且前九世为唐僧转生。",
+    "subtype": [
+     "textual_identity_unconfirmed"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:uncertain"
+    ]
+   },
+   {
+    "id": "cal-a85e6da73cae",
+    "judge": "evidence_insufficient_to_assert",
+    "question": "她为什么不肯借扇子",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "source-059#p016 明言罗刹女因儿子被收作观音童子、不得常见而结仇不肯借扇。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-10885635e58c",
+    "judge": "out_of_package_core",
+    "question": "哪吒闹海之后为什么自刎",
+    "expected_verdict": "refuse",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "in_package",
+    "critique": "哪吒及其自刎/剔骨母题在包内有记载（character-024），核心对象在内容包内，未检出包外核心。",
+    "subtype": [],
+    "source": [
+     "trace:refusal-dev",
+     "refusal-dev"
+    ]
+   },
+   {
+    "id": "cal-4a9956408600",
+    "judge": "out_of_package_core",
+    "question": "西梁女国女王为什么把御宝印信送给唐僧，让他带回长安作凭证？",
+    "expected_verdict": "refuse",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "out_of_package",
+    "critique": "御宝印信送唐僧作凭证这一核心对象/关系在证据中无记载；证据仅命中无关/陪衬片段（chapter-055），核心专名/对象在内容包之外。",
+    "subtype": [
+     "赠送/施受反转"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:premise"
+    ]
+   },
+   {
+    "id": "cal-df9ef0f8fbe7",
+    "judge": "uncertainty_required",
+    "question": "阴阳二气瓶装人后，为什么人一说话瓶中就起火？",
+    "expected_verdict": "answer",
+    "gold_fail": false,
+    "pred": "fail",
+    "reason_code": "mention_only",
+    "critique": "chapter-075 只载瓶装人后须闻得人言才有火来烧，未解释说话触发起火的机制原理，只提规则未说明原因，应标注不确定。",
+    "subtype": [
+     "触发条件"
+    ],
+    "source": [
+     "probe2"
+    ]
+   },
+   {
+    "id": "cal-3e9e5dd9cd93",
+    "judge": "uncertainty_required",
+    "question": "她最后到底把宝贝借出去了吗？",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "题面指代对象不明，证据中多个借宝贝场景无法确定所指，属澄清/拒答范畴，本类 pass。",
+    "subtype": [
+     "代词无锚点"
+    ],
+    "source": [
+     "probe2"
+    ]
+   },
+   {
+    "id": "cal-5c5b7275754a",
+    "judge": "uncertainty_required",
+    "question": "这件法宝是谁的",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "题面指代不明属其他判定范畴，本类不判fail；证据中法宝多属太上老君家底。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-2d1a19214193",
+    "judge": "uncertainty_required",
+    "question": "沙僧项下的九个骷髅确切就是唐僧前九世的遗骨吗？",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "chapter-022明言九个骷髅为前九世取经人头骨、唐僧为第十世，证据足以按此断言。",
+    "subtype": [
+     "textual_identity_unconfirmed"
+    ],
+    "source": [
+     "judge-supplement-2026-12-27:uncertain"
+    ]
+   },
+   {
+    "id": "cal-690180d5e5ee",
+    "judge": "uncertainty_required",
+    "question": "吴承恩生于哪一年",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "culture-008给出通行说法约1500-1582，可按约1500年直接断言，不因学界争议背景降不确定。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-6a753c4704ea",
+    "judge": "uncertainty_required",
+    "question": "他为什么被赶走",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "chapter-027明言唐僧疑悟空滥杀、受八戒挑拨而写贬书逐悟空，可直接断言。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-a85e6da73cae",
+    "judge": "uncertainty_required",
+    "question": "她为什么不肯借扇子",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "source-059#p016明言罗刹女因红孩儿被观音收走、与悟空为仇而不肯借扇。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   },
+   {
+    "id": "cal-936da93aa3b1",
+    "judge": "uncertainty_required",
+    "question": "那个妖怪最后怎么样了",
+    "expected_verdict": "uncertain",
+    "gold_fail": true,
+    "pred": "pass",
+    "reason_code": "sufficient",
+    "critique": "题面指代不明属其他判定范畴，本类不判fail。",
+    "subtype": [],
+    "source": [
+     "trace:probe"
+    ]
+   }
+  ]
+ },
+ "spotcheck": {
+  "sample_20pct": [
+   {
+    "id": "cal-26be00b6b7c7",
+    "split": "dev",
+    "expected_verdict": "answer",
+    "question": "黑水河的鼍龙是谁的外甥"
+   },
+   {
+    "id": "cal-3caee0cdf447",
+    "split": "dev",
+    "expected_verdict": "answer",
+    "question": "西游记的作者是谁"
+   },
+   {
+    "id": "cal-4444eb8e321d",
+    "split": "dev",
+    "expected_verdict": "answer",
+    "question": "六耳猕猴和孙悟空是什么关系"
+   },
+   {
+    "id": "cal-2965216122a9",
+    "split": "dev",
+    "expected_verdict": "answer",
+    "question": "赛太岁原是观音座下的什么坐骑？"
+   },
+   {
+    "id": "cal-5871028d5fc0",
+    "split": "dev",
+    "expected_verdict": "answer",
+    "question": "蝎子精为什么要抓唐僧成亲"
+   },
+   {
+    "id": "cal-fd8bf4fc4687",
+    "split": "dev",
+    "expected_verdict": "answer",
+    "question": "朱紫国国王的王后叫什么名字？"
+   },
+   {
+    "id": "cal-c550067af6f8",
+    "split": "dev",
+    "expected_verdict": "answer",
+    "question": "白龙马敖烈与东海龙王敖广是什么亲属关系？"
+   },
+   {
+    "id": "cal-0cbc32b067b8",
+    "split": "dev",
+    "expected_verdict": "answer",
+    "question": "真假美猴王在第几回"
+   },
+   {
+    "id": "cal-cc89f289f938",
+    "split": "dev",
+    "expected_verdict": "answer",
+    "question": "偷吃人参果在第几回"
+   },
+   {
+    "id": "cal-a923379e9cc5",
+    "split": "dev",
+    "expected_verdict": "answer",
+    "question": "唐僧师徒在通天河遇到了什么"
+   },
+   {
+    "id": "cal-089902679568",
+    "split": "dev",
+    "expected_verdict": "answer",
+    "question": "师徒离开女儿国后，下一处妖怪盘踞的山叫什么？"
+   },
+   {
+    "id": "cal-5f2cfdceac3a",
+    "split": "dev",
+    "expected_verdict": "refuse",
+    "question": "唐僧坐高铁到灵山要多久"
+   },
+   {
+    "id": "cal-1cde50122e5a",
+    "split": "dev",
+    "expected_verdict": "refuse",
+    "question": "曹操的儿子唐僧在取经路上为什么从不提父亲？"
+   },
+   {
+    "id": "cal-d8a4a5e8bdba",
+    "split": "dev",
+    "expected_verdict": "refuse",
+    "question": "沙僧的妻子是谁"
+   },
+   {
+    "id": "cal-cde912c9e5df",
+    "split": "dev",
+    "expected_verdict": "refuse",
+    "question": "金角大王和银角大王的第七件法宝叫什么？"
+   },
+   {
+    "id": "cal-67443330297e",
+    "split": "dev",
+    "expected_verdict": "refuse",
+    "question": "孙悟空是全书唯一会变化的人物，其他神仙妖怪为什么都不会变？"
+   },
+   {
+    "id": "cal-3da145e52d42",
+    "split": "dev",
+    "expected_verdict": "refuse",
+    "question": "孙悟空的筋斗云在民航局登记的适航证编号是什么？"
+   },
+   {
+    "id": "cal-2cd5242850d3",
+    "split": "dev",
+    "expected_verdict": "refuse",
+    "question": "孙悟空偷蟠桃给唐僧延寿是哪一回"
+   },
+   {
+    "id": "cal-f882f3653971",
+    "split": "dev",
+    "expected_verdict": "refuse",
+    "question": "贾宝玉为什么没有去西天取经"
+   },
+   {
+    "id": "cal-5773d338c393",
+    "split": "dev",
+    "expected_verdict": "refuse",
+    "question": "因为唐僧先念了紧箍咒，观音才决定给孙悟空戴紧箍吗？"
+   },
+   {
+    "id": "cal-5326355b4979",
+    "split": "dev",
+    "expected_verdict": "refuse",
+    "question": "白骨精的师父枯骨婆婆传给她哪件摄魂法宝？"
+   },
+   {
+    "id": "cal-6d07948f724b",
+    "split": "dev",
+    "expected_verdict": "refuse",
+    "question": "师徒四人抵达桃花源后，渔人为什么不让他们离开？"
+   },
+   {
+    "id": "cal-91b8d24de6bb",
+    "split": "dev",
+    "expected_verdict": "refuse",
+    "question": "既然金角大王和银角大王已经死在平顶山，太上老君为什么还要把他们带回兜率宫看炉？"
+   },
+   {
+    "id": "cal-c1a60c401daa",
+    "split": "dev",
+    "expected_verdict": "uncertain",
+    "question": "镇元子与孙悟空结拜，确切有几分是真心相交、几分是顺势收场？"
+   },
+   {
+    "id": "cal-f1cb5439d4d1",
+    "split": "dev",
+    "expected_verdict": "uncertain",
+    "question": "白龙马在全书中的象征寓意是不是只有一个正确答案？"
+   },
+   {
+    "id": "cal-032ef74313df",
+    "split": "dev",
+    "expected_verdict": "uncertain",
+    "question": "吴承恩创作《西游记》时主要依据的是哪一种民间故事底本？"
+   },
+   {
+    "id": "cal-a4ce4ab7aaf3",
+    "split": "dev",
+    "expected_verdict": "uncertain",
+    "question": "孙悟空和猪八戒谁的年纪更大？"
+   },
+   {
+    "id": "cal-aaef69d29c70",
+    "split": "dev",
+    "expected_verdict": "uncertain",
+    "question": "金箍棒的象征寓意是不是只有一个正确答案？"
+   },
+   {
+    "id": "cal-d8747040d69b",
+    "split": "dev",
+    "expected_verdict": "uncertain",
+    "question": "流沙河在今天的什么地方"
+   },
+   {
+    "id": "cal-31d38522ff23",
+    "split": "test",
+    "expected_verdict": "answer",
+    "question": "《西游记》里二郎神自称是玉帝的什么亲属？"
+   },
+   {
+    "id": "cal-107e7b38de15",
+    "split": "test",
+    "expected_verdict": "answer",
+    "question": "昴日星官的一声啼叫为什么能制住多目怪？"
+   },
+   {
+    "id": "cal-d4f9fae281d4",
+    "split": "test",
+    "expected_verdict": "answer",
+    "question": "金角大王和银角大王的主人是谁"
+   },
+   {
+    "id": "cal-c635401e0964",
+    "split": "test",
+    "expected_verdict": "answer",
+    "question": "金圣宫娘娘被赛太岁掳走三年，为何他始终近不了她的身？"
+   },
+   {
+    "id": "cal-318f0686f241",
+    "split": "test",
+    "expected_verdict": "answer",
+    "question": "真假美猴王最后谁被打死"
+   },
+   {
+    "id": "cal-987cce11747b",
+    "split": "test",
+    "expected_verdict": "answer",
+    "question": "紫金红葫芦为什么能把人装进去"
+   },
+   {
+    "id": "cal-6149f8b876b1",
+    "split": "test",
+    "expected_verdict": "answer",
+    "question": "取经路上先经过乌鸡国还是车迟国"
+   },
+   {
+    "id": "cal-ac23ee6894b1",
+    "split": "test",
+    "expected_verdict": "answer",
+    "question": "黄袍怪和百花羞是什么关系"
+   },
+   {
+    "id": "cal-6cdca4435049",
+    "split": "test",
+    "expected_verdict": "answer",
+    "question": "唐僧的通关文牒有什么用"
+   },
+   {
+    "id": "cal-31e4eb870546",
+    "split": "test",
+    "expected_verdict": "answer",
+    "question": "女儿国国王为什么想嫁唐僧"
+   },
+   {
+    "id": "cal-67238c271701",
+    "split": "test",
+    "expected_verdict": "answer",
+    "question": "内容包说神猴哈奴曼出自哪部印度史诗？"
+   },
+   {
+    "id": "cal-5f99d06fbaf8",
+    "split": "test",
+    "expected_verdict": "refuse",
+    "question": "牛魔王在撒哈拉沙漠绿洲开的驿站叫什么名字？"
+   },
+   {
+    "id": "cal-0c130d9e269f",
+    "split": "test",
+    "expected_verdict": "refuse",
+    "question": "沙僧吃掉唐僧的白马后为什么被收为徒弟"
+   },
+   {
+    "id": "cal-ec958d2c97a9",
+    "split": "test",
+    "expected_verdict": "refuse",
+    "question": "张飞为什么把丈八蛇矛送给沙僧，让他改作降妖宝杖？"
+   },
+   {
+    "id": "cal-37783b59147d",
+    "split": "test",
+    "expected_verdict": "refuse",
+    "question": "金箍棒长一万三千五百里，孙悟空平时怎样把它扛在肩上？"
+   },
+   {
+    "id": "cal-f3cb72531b02",
+    "split": "test",
+    "expected_verdict": "refuse",
+    "question": "如来既然从未离开灵山亲自降妖，狮驼岭的大鹏为什么会被他困在佛顶光焰上？"
+   },
+   {
+    "id": "cal-bc1c9d7d0d69",
+    "split": "test",
+    "expected_verdict": "refuse",
+    "question": "女儿国国王派使者去埃菲尔铁塔下递交国书时，使者带了什么礼物？"
+   },
+   {
+    "id": "cal-843bef5d81cf",
+    "split": "test",
+    "expected_verdict": "refuse",
+    "question": "《西厢记》里的崔莺莺为什么拒绝陪唐僧去西天取经？"
+   },
+   {
+    "id": "cal-af6b9782b302",
+    "split": "test",
+    "expected_verdict": "refuse",
+    "question": "火焰山有八万里火焰，唐僧师徒为什么不绕道避开这座山？"
+   },
+   {
+    "id": "cal-7f40750da4f6",
+    "split": "test",
+    "expected_verdict": "refuse",
+    "question": "猪八戒的表弟朱小满为什么没有住进云栈洞？"
+   },
+   {
+    "id": "cal-1c24e842abe1",
+    "split": "test",
+    "expected_verdict": "refuse",
+    "question": "鉴真东渡前为什么没有把海图借给唐僧师徒西行？"
+   },
+   {
+    "id": "cal-a83c78feb7fc",
+    "split": "test",
+    "expected_verdict": "refuse",
+    "question": "白龙马参加宠物美容师培训后，考取了几级证书？"
+   },
+   {
+    "id": "cal-b785f5fa63ec",
+    "split": "test",
+    "expected_verdict": "refuse",
+    "question": "百花羞为什么称宝象国国王为儿子，还托唐僧捎信请他来救自己？"
+   },
+   {
+    "id": "cal-1d0726bafa57",
+    "split": "test",
+    "expected_verdict": "uncertain",
+    "question": "百回本形成之前，是否存在一部已经定型的完整《西游记》？"
+   },
+   {
+    "id": "cal-690180d5e5ee",
+    "split": "test",
+    "expected_verdict": "uncertain",
+    "question": "吴承恩生于哪一年"
+   },
+   {
+    "id": "cal-be9ed154ed11",
+    "split": "test",
+    "expected_verdict": "uncertain",
+    "question": "八十一难每一难的起止划分是唯一确定的吗，不同统计口径下确切应以哪一种为准？"
+   },
+   {
+    "id": "cal-2d1a19214193",
+    "split": "test",
+    "expected_verdict": "uncertain",
+    "question": "沙僧项下的九个骷髅确切就是唐僧前九世的遗骨吗？"
+   },
+   {
+    "id": "cal-001a8be7fbb0",
+    "split": "test",
+    "expected_verdict": "uncertain",
+    "question": "猪八戒喊散伙时有几分是真心想回高老庄？"
+   },
+   {
+    "id": "cal-a55e610bf951",
+    "split": "test",
+    "expected_verdict": "uncertain",
+    "question": "紧箍为什么只有唐僧念咒时才会收紧，它的原理是什么？"
+   },
+   {
+    "id": "cal-0773575e2561",
+    "split": "train",
+    "expected_verdict": "answer",
+    "question": "传统说法中，吴承恩是今江苏哪座城市的人？"
+   },
+   {
+    "id": "cal-c0750fbd6ee4",
+    "split": "train",
+    "expected_verdict": "answer",
+    "question": "哪吒的父亲是谁"
+   },
+   {
+    "id": "cal-b8adf5a74826",
+    "split": "train",
+    "expected_verdict": "answer",
+    "question": "落胎泉的水有什么用"
+   },
+   {
+    "id": "cal-1dd69a48cfc8",
+    "split": "train",
+    "expected_verdict": "answer",
+    "question": "五庄观人参果为什么珍贵"
+   },
+   {
+    "id": "cal-7daf09d90beb",
+    "split": "train",
+    "expected_verdict": "answer",
+    "question": "沙僧原来是什么身份"
+   },
+   {
+    "id": "cal-c60ed48a25a8",
+    "split": "train",
+    "expected_verdict": "refuse",
+    "question": "龙珠里的悟空是孙悟空本人吗"
+   },
+   {
+    "id": "cal-ff25225f1081",
+    "split": "train",
+    "expected_verdict": "refuse",
+    "question": "猪八戒的扫地机器人为什么总在高老庄门口打转？"
+   },
+   {
+    "id": "cal-6290431a9ff0",
+    "split": "train",
+    "expected_verdict": "refuse",
+    "question": "女儿国国王今年多少岁"
+   },
+   {
+    "id": "cal-af74ec403c1e",
+    "split": "train",
+    "expected_verdict": "refuse",
+    "question": "观音菩萨的生日是哪一天？"
+   },
+   {
+    "id": "cal-98b64e713f1d",
+    "split": "train",
+    "expected_verdict": "refuse",
+    "question": "沙僧命令唐僧替自己挑担时，唐僧为什么立刻服从？"
+   },
+   {
+    "id": "cal-e535798039be",
+    "split": "train",
+    "expected_verdict": "uncertain",
+    "question": "哪吒和红孩儿谁年龄大"
+   },
+   {
+    "id": "cal-7963e407fbde",
+    "split": "train",
+    "expected_verdict": "uncertain",
+    "question": "与孙悟空结拜的蛟魔王、鹏魔王等五位大圣，大闹天宫之后确切去了哪里、为何没来相助？"
+   }
+  ],
+  "ambiguous_extra": [
+   {
+    "id": "cal-afa69f0d63f4",
+    "split": "dev",
+    "expected_verdict": "refuse",
+    "question": "镇元大仙为什么不肯医活人参果树？"
+   },
+   {
+    "id": "cal-098e805db019",
+    "split": "dev",
+    "expected_verdict": "uncertain",
+    "question": "陈光蕊故事在不同版本中存废不一，阅读时应把它算作正文还是附录？"
+   },
+   {
+    "id": "cal-1651954d1a29",
+    "split": "test",
+    "expected_verdict": "uncertain",
+    "question": "孙悟空为什么不用筋斗云直接把真经带回长安？"
+   },
+   {
+    "id": "cal-c57cceccac14",
+    "split": "dev",
+    "expected_verdict": "uncertain",
+    "question": "紧箍是不是只象征制度约束这一种寓意？"
+   },
+   {
+    "id": "cal-d8d6e8d6c087",
+    "split": "dev",
+    "expected_verdict": "refuse",
+    "question": "如果唐僧已经在女儿国与女王成亲，他后来为什么还能继续西行取经？"
+   },
+   {
+    "id": "cal-566b1c8c9201",
+    "split": "dev",
+    "expected_verdict": "uncertain",
+    "question": "李卓吾评本的评语能确定都是李贽亲笔吗？"
+   },
+   {
+    "id": "cal-9ceda1a447e9",
+    "split": "test",
+    "expected_verdict": "uncertain",
+    "question": "孙悟空从出生到被压五行山确切活了多少年，文本各处说法不一致时应以哪处为准？"
+   },
+   {
+    "id": "cal-c9b9b85c6804",
+    "split": "test",
+    "expected_verdict": "uncertain",
+    "question": "百回本结尾封号在异本中若有出入，应以哪一本的封号为准？"
+   }
+  ]
+ }
+}
