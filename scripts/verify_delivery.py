@@ -125,6 +125,7 @@ EXPECTED_SECTION_NAMES = [
     "契约门禁",
     "发布镜像",
     "快照对拍",
+    "md路径字面",
     "朱砂实底",
     "GSAP写法",
     "仓库布局",
@@ -1331,6 +1332,20 @@ _STRICT_GATES = [
         ok_msg="快照对拍门禁通过（%s）",
         ok_line=-1,
     ),
+    # W1573：权威面 md 散文路径字面存在性（L-34 挂槽·盲点 B9 类防线——lint_links 只覆盖
+    # markdown 链接形态，散文路径提及是盲域·W1542 断链改写漏网同根）·第 89 槽
+    _StrictGate(
+        section="md路径字面",
+        script="check_md_path_literals.py",
+        args=("--gate",),
+        timeout=120,
+        marker="---- 第 89 门禁 md 路径字面：",
+        crash_msg="md 路径字面槽执行异常（第 89 槽·crash 即拦）: %s",
+        fail_msg="权威面 md 死路径字面残留（跑 check_md_path_literals.py 看 FAIL 行·修复或按 L-34 口径豁免）",
+        marker_msg="md 路径字面槽输出缺汇总行（疑似未真正执行·防静默跳过）：%r",
+        ok_msg="md 路径字面门禁通过（%s）",
+        ok_line=-1,
+    ),
     # W899：timeout 600 → 1800——CI runner 上 856 页 browser 实测慢于本地（本地约 4.5 分钟·
     # CI 慢 2~3 倍）⇒ 600s 超时即被判「crash 即拦」红（W831 语义·非判据失败）。
     # 只放宽时限，不改判据与阈值。
@@ -1889,7 +1904,7 @@ _GATE_SUMMARY_MARKERS = {g.section: g.marker for g in _STRICT_GATES if getattr(g
 # 仅 full 档生效的门禁段（刻意登记·不在任何 scope 子集）：仓库全域面，docs/site 变更子集
 # 不触碰其判据分母——漏登记此集合的段会在 R-1 断言红（W713 内联段盲区同族的显式化）。
 _FULL_ONLY_SECTIONS = {"脚本覆盖", "目录文档", "design 资产清单", "明暗两态截图差异", "契约门禁",
-                       "发布镜像", "快照对拍"}
+                       "发布镜像", "快照对拍", "md路径字面"}
 
 
 def _assert_registry_consistent() -> None:

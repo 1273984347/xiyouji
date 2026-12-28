@@ -1,8 +1,8 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 262,
+ "total_scripts": 263,
  "by_category": {
-  "gate": 79,
+  "gate": 80,
   "ci": 27,
   "hook": 2,
   "make": 11,
@@ -2199,6 +2199,20 @@
    "docs": [
     "docs/superpowers/plans/2026-12-02-lfs-text-purity-failclosed-fix.md"
    ]
+  },
+  {
+   "script": "scripts/check_md_path_literals.py",
+   "cat": "gate",
+   "gate_slots": 1,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [],
+   "weak_refs": [
+    "verify_delivery.py"
+   ],
+   "docs": []
   },
   {
    "script": "scripts/check_mobile_viewport.py",

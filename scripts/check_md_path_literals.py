@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""check_md_path_literals.py — 权威面 md 散文路径字面存在性门禁（W1573 挂第 89 槽）。
+
+## 沿革：为什么挂这条槽
+
+W1542/W1544 瘦身批的「断链改写」靠人工改写散文中的路径提及，漏网 2 处（HANDOVER §零 死指针、
+STRUCTURE 报告复盘层旧描述）⇒ W1561 全量补扫实测现役 md 死路径字面 112 目标/143 处（权威面
+6 处实缺陷，含根 README 直指不存在的原文全文 txt）⇒ W1567 T22 权威面归零后按「同类二犯转
+检查」铁律挂槽（L-34 清偿·方案 §10.1/§10.5）。lint_links 只覆盖 markdown 链接形态，本槽
+补的就是「散文中的路径字面」这一盲域。
+
+## 检查口径
+
+- 扫描域（权威面）：根权威 md（README*/STRUCTURE/AGENTS/DESIGN/CONTRIBUTING/SECURITY/CLAUDE）
+  + docs/00-导读 + docs/agent（含 archive-criteria 正本）+ docs/10-方法论沉淀。
+- 匹配形态：`docs|source|assets|dataset|modernization|packaging|mcp-server/...<仓库扩展名>`
+  的路径字面，且磁盘不存在 → 记 FAIL。前面带 `/`（URL 片段）或 `archive/`（W1544 声明惯例
+  指针）的命中不判。
+- 豁免文件：CHANGELOG.md / TODOS.md / docs/00-导读/W批次编号对账表.md / docs/00-导读/遗留总账.md
+  ——历史登记行与证据引用行属合法历史记录（L-34 口径），不判。
+- 清算入账面：docs/11-方案报告/ 与 docs/01-06 内容面等不在本槽域（报告引史与内容面 source_refs
+  语义另案）。
+
+## 用法
+
+    python scripts/check_md_path_literals.py             # 门禁模式（--gate 等价）
+    python scripts/check_md_path_literals.py --gate      # 同上（verify_delivery 调用形态）
+    python scripts/check_md_path_literals.py --self-test # 注入式自测（不触仓库）
+
+退出码：0 全过；1 有残留（gate 模式打印 FAIL 行）；2 参数/环境错（fail-closed）。
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# 根层 md 豁免（仅历史登记/证据引用面）——根权威面（README*/STRUCTURE/AGENTS/DESIGN 等）
+# 是本槽的被扫对象而非豁免对象（W1573 首版把被扫面错写成豁免面·自测负样本揪出）
+AUTH_ROOT_FILES_EXEMPT = {
+    "CHANGELOG.md", "TODOS.md", "HANDOVER.md",  # 历史登记行/在途行引用·L-34 口径豁免
+}
+AUTH_DIRS = [
+    os.path.join("docs", "00-导读"),
+    os.path.join("docs", "agent"),
+    os.path.join("docs", "10-方法论沉淀"),
+]
+AUTH_DIR_EXEMPT = {
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/00-导读/遗留总账.md",
+}
+
+# 路径字面：仓库相对形态 + 仓库扩展名；(?<!archive/) 豁免声明惯例指针，(?<!/) 豁免 URL 片段
+PATH_RE = re.compile(
+    r"(?<!archive/)(?<!/)((?:docs|source|assets|dataset|modernization|packaging|mcp-server)"
+    r"/[A-Za-z0-9\u4e00-\u9fff._/\-]+\.(?:md|py|json|js|html|txt|yml|yaml|jsonld|webmanifest|xml|csv))"
+)
+
+
+def iter_auth_files(root):
+    """产出 (相对路径, 绝对路径)：权威面全部待扫 md 文件。"""
+    base = os.path.join(root) if root else "."
+    for fn in sorted(os.listdir(base)):
+        fp = os.path.join(base, fn)
+        if fn.endswith(".md") and fn not in AUTH_ROOT_FILES_EXEMPT and os.path.isfile(fp):
+            yield fn.replace("\\", "/"), fp
+    for d in AUTH_DIRS:
+        dp = os.path.join(base, d)
+        for dirpath, dirnames, filenames in os.walk(dp):
+            dirnames[:] = [x for x in dirnames if x != "__pycache__"]
+            for fn in sorted(filenames):
+                if not fn.endswith(".md"):
+                    continue
+                fp = os.path.join(dirpath, fn)
+                rel = os.path.relpath(fp, base).replace("\\", "/")
+                if rel in AUTH_DIR_EXEMPT:
+                    continue
+                yield rel, fp
+
+
+def scan_tree(root):
+    """扫描权威面：返回 (残留列表 [(字面, 出处 rel:line)], 扫描文件数)。"""
+    hits = []
+    count = 0
+    for rel, fp in iter_auth_files(root):
+        count += 1
+        try:
+            text = open(fp, encoding="utf-8", errors="ignore").read()
+        except OSError:
+            continue
+        for i, line in enumerate(text.splitlines(), 1):
+            for m in PATH_RE.findall(line):
+                target = os.path.join(root, m.replace("/", os.sep))
+                if not os.path.exists(target):
+                    hits.append((m, f"{rel}:{i}"))
+    return hits, count
+
+
+def run_gate(root=ROOT):
+    hits, count = scan_tree(root)
+    print(f"---- 第 89 门禁 md 路径字面：残留 {len(hits)}（扫描 {count} 文件）----")
+    for lit, src in hits[:20]:
+        print(f"FAIL  {lit}  <- {src}")
+    if len(hits) > 20:
+        print(f"FAIL  ...（其余 {len(hits) - 20} 处略）")
+    return 1 if hits else 0
+
+
+def self_test():
+    """注入式自测：合成最小权威面树——死路径必红、archive 前缀与 URL 片段必放行。"""
+    with tempfile.TemporaryDirectory() as tmp:
+        os.makedirs(os.path.join(tmp, "docs", "00-导读"), exist_ok=True)
+        real_target = os.path.join(tmp, "docs", "00-导读", "真文件.md")
+        with open(real_target, "w", encoding="utf-8") as fh:
+            fh.write("# 真\n")
+        with open(os.path.join(tmp, "README.md"), "w", encoding="utf-8") as fh:
+            fh.write(
+            "# 根\n"
+            "- 死路径：docs/00-导读/不存在.md\n"
+            "- 声明惯例：archive/docs/旧档.md\n"
+            "- URL 片段：https://github.com/x/y/blob/main/docs/真文件.md\n"
+        )
+        hits, count = scan_tree(tmp)
+        lits = [h[0] for h in hits]
+        if count < 1 or lits != ["docs/00-导读/不存在.md"]:
+            print(f"FAIL 自测不符：count={count} hits={lits}")
+            return 1
+        print("OK 自测通过：死路径必红 / archive 前缀与 URL 片段放行")
+        return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="权威面 md 散文路径字面存在性门禁")
+    ap.add_argument("--gate", action="store_true", help="门禁模式（与默认等价）")
+    ap.add_argument("--self-test", action="store_true", help="注入式自测（不触仓库）")
+    args = ap.parse_args(argv)
+    if args.self_test:
+        return self_test()
+    if args.gate or True:
+        if args.self_test and args.gate:
+            print("FAIL --gate 与 --self-test 互斥")
+            return 2
+        return run_gate(ROOT)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
