@@ -1,0 +1,22 @@
+{
+  "batch": "W1560",
+  "steps": {
+    "mutation": [],
+    "csp": [],
+    "cspcheck": [],
+    "sync": [],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json"
+    ],
+    "sync2": []
+  },
+  "step_seconds": {
+    "mutation": 35.2,
+    "csp": 1.1,
+    "cspcheck": 1.0,
+    "sync": 0.3,
+    "gate": 153.4,
+    "sync2": 0.4,
+    "closestatus": 22.3
+  }
+}

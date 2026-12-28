@@ -7,7 +7,7 @@
 > 本文件用于跨 session 交接，记录当前进度、下一步可推进方向、方法论沉淀与待办事项。
 > **交接三层（W1426·文档规范 §3.1）**：本文件＝**状态与断点**（接手第一入口，在途唯一落本锚点〔W1521 收敛〕）；后续队列见 [TODOS.md](TODOS.md)；跨批欠账见 [docs/00-导读/遗留总账.md](docs/00-导读/遗留总账.md)。
 > 创建于 2026-07-25（v2.0.41 W068 后）
-> 最后更新：2026-12-28（W1559 T14 ③ Pages 抽验收口）·2026-12-28（W1558 T15 backlog 对账批）·2026-12-28（W1557 T14 发布镜像与快照门禁①②）·（W1542 及更早批次详见 CHANGELOG.md）
+> 最后更新：2026-12-28（W1560 全项目盲点审计与处置方案落盘）·2026-12-28（W1559 T14 ③ Pages 抽验收口）·2026-12-28（W1558 T15 backlog 对账批）·（W1542 及更早批次详见 CHANGELOG.md）
 > 与 [CHANGELOG.md](CHANGELOG.md)（变更日志）/ [STRUCTURE.md](STRUCTURE.md)（目录结构）/ [README.md](README.md)（项目说明）/ [docs/00-导读/项目说明.md](docs/00-导读/项目说明.md)（项目状态）配套使用。
 > **维护契约（防乱写）**：本文件是项目进度中枢，只允许结构性编辑——① 保持「零 / 一 / 二 / 三」四段骨架不变；②「最后更新」行只写最新 1–3 批摘要（每批 ≤ 1 行），**禁止把历史批次堆进该行**（历史已归档 / 在 CHANGELOG）；③ 每批详细记录只写 CHANGELOG + 归档（历史段禁改）；④ 任何「当前 HEAD / 当前版本」表述必须与 `git rev-parse --short HEAD` 核对后更新；⑤ 本文件是状态快照，与 CHANGELOG（时间线）冲突时以 CHANGELOG 为准；⑥ **在途续接（W1411·用户 2026-12-04 令）**：§一开头「当前在途 = 无|W####」是机器锚点（第 22 槽 C8 与 preflight 第 8 检同源读取）——开工即写批次号 + 断点（当前步骤 / 下一步），每完成一个步骤即同步，收官当批改回「无」（W1521 起在途唯一落 HANDOVER，TODOS 只承载后续队列）。
 > **历史归档**：v2.0.39-v2.2.49（W066-W280）段的详细进度记录已随 W1544 移出至 `archive/docs/HANDOVER-ARCHIVE.md`（git 历史可恢复）。本文件仅保留 v2.2.50+（W277）现役记录与全局概要。
@@ -22,26 +22,26 @@
 
 
 
-**长期阻塞面（W1525 §零指针化·原巨墙 W402-W459 已处置史不再留副本）**：唯一长期阻塞「档 B 真实生成需 LLM_API_KEY」已于 W402 解除（provider 化 Base URL·渡口问津生成式问答·密钥配于本地 .env 已 gitignore）；W403-W459 各批处置史（访问数据基线/S2 分发/GoatCounter 自托管/安全审计 P0-P3/W424 对抗审查与 SRI·CSP/文档健康/内容质量与死链/A1 SD 错位/截图提速/W422 全量治理/W459 V2 收尾）逐批见 [CHANGELOG.md](CHANGELOG.md)（按 W 号 grep），更早交接全文见 `archive/docs/HANDOVER-ARCHIVE.md`。**仍活三件**：① 平行入口 xiyouji-agent-web（OpenAI-compatible 自研引擎·W680 起·引擎三键配于服务端 .env·默认 acceptEdits+可选 TOKEN 认证·仅回环监听）——**代码面可用，引擎凭证当前缺配**（`xiyouji-agent-web/.env` 不存在·W980 订正史；`cp .env.example .env` 配 LLM_API_BASE/LLM_API_KEY/LLM_MODEL 后重启生效·W1531 订正）；② 真实跨访客读者量待回传验证（部署生效后观察后台数据·无流量则停止内容生产）；③ P1-3 密钥吊销轮换需用户在 DeepSeek 控制台操作（机器不可代·仅告知）。当前 HEAD = W1559（T14 ③ Pages live 抽验收口；详见 CHANGELOG）。
+**长期阻塞面（W1525 §零指针化·原巨墙 W402-W459 已处置史不再留副本）**：唯一长期阻塞「档 B 真实生成需 LLM_API_KEY」已于 W402 解除（provider 化 Base URL·渡口问津生成式问答·密钥配于本地 .env 已 gitignore）；W403-W459 各批处置史（访问数据基线/S2 分发/GoatCounter 自托管/安全审计 P0-P3/W424 对抗审查与 SRI·CSP/文档健康/内容质量与死链/A1 SD 错位/截图提速/W422 全量治理/W459 V2 收尾）逐批见 [CHANGELOG.md](CHANGELOG.md)（按 W 号 grep），更早交接全文见 `archive/docs/HANDOVER-ARCHIVE.md`。**仍活三件**：① 平行入口 xiyouji-agent-web（OpenAI-compatible 自研引擎·W680 起·引擎三键配于服务端 .env·默认 acceptEdits+可选 TOKEN 认证·仅回环监听）——**代码面可用，引擎凭证当前缺配**（`xiyouji-agent-web/.env` 不存在·W980 订正史；`cp .env.example .env` 配 LLM_API_BASE/LLM_API_KEY/LLM_MODEL 后重启生效·W1531 订正）；② 真实跨访客读者量待回传验证（部署生效后观察后台数据·无流量则停止内容生产）；③ P1-3 密钥吊销轮换需用户在 DeepSeek 控制台操作（机器不可代·仅告知）。当前 HEAD = W1560（盲点审计与处置方案入库：盲点分层A6B8C6，T16至T20登记TODOS，死指针重指向；详见 CHANGELOG）。
 
-**冻结适用范围（W793 立·单一权威表述）**：内容扩容维持 W626 归档裁决冻结（2026-09-30 起判归档；**2026-10-27 重判=中间态**——账号 10-01 重启、数据链恢复、30 日 UV=78，归档线已脱离但分发线 200 未达·W793 二选一维持；详见 docs/11-方案报告/调研与数据复盘/读者数据复盘.md W981 订正注）；已点名解冻项（WP-D2/E、B-5/B-6 第二步、B-7）均已全部收官，不再另议；工程/治理/门禁批不受限（W626 原文即「仅推进 P0/P1 工程批」）；新增内容扩容批须二选一：**用户点名**，或 **judge_gate 重判为「继续分发」**（**W1395 口径订正·与脚本同源**：分发 = 7 日 UV≥100 或 30 日 UV≥200；中间态 = 其余；归档 = 30 日 UV<30——原文「30 日 UV≥30」误把**脱离归档线**当成**分发线**，同一条款可推出相反结论（2026-12-02 复算实证：78 分 = 中间态，按原文却像已解冻）；数据源现状见 §零 数据链声明）。
+**冻结适用范围（W793 立·单一权威表述）**：内容扩容维持 W626 归档裁决冻结（2026-09-30 起判归档；**2026-10-27 重判=中间态**——账号 10-01 重启、数据链恢复、30 日 UV=78，归档线已脱离但分发线 200 未达·W793 二选一维持；详见《读者数据复盘》（W1542 瘦身移出·git 历史 `bd574a080` 可恢复）W981 订正注）；已点名解冻项（WP-D2/E、B-5/B-6 第二步、B-7）均已全部收官，不再另议；工程/治理/门禁批不受限（W626 原文即「仅推进 P0/P1 工程批」）；新增内容扩容批须二选一：**用户点名**，或 **judge_gate 重判为「继续分发」**（**W1395 口径订正·与脚本同源**：分发 = 7 日 UV≥100 或 30 日 UV≥200；中间态 = 其余；归档 = 30 日 UV<30——原文「30 日 UV≥30」误把**脱离归档线**当成**分发线**，同一条款可推出相反结论（2026-12-02 复算实证：78 分 = 中间态，按原文却像已解冻）；数据源现状见 §零 数据链声明）。
 
 **周期运维阻塞登记（W1517→W1529 已清偿）**：PG 恢复演练于 2026-12-23 执行通过（sessions/messages/feedback/schema_migrations 四表源=恢复行数全等）——「本机无 PostgreSQL 运行时」系误记（%LOCALAPPDATA%/pg16 免安装实例一直在·真实缺口=实例未运行 + backup.sh 依赖 archive_mode 的归档 WAL 而归档 0 段，已根修 -X stream 自包含备份）；清单已回填（最近执行 W1529·下次到期 2027-01-23）；机器哨 check_periodic_ops 实跑逾期 0 项。
-## 一、当前进度（W1559 T14 ③ Pages live 抽验收口；更早批次详见 CHANGELOG.md）
+## 一、当前进度（W1560 三路只读取证判定全项目盲点并批次化为T16至T20落盘处置方案与死指针修复；更早批次详见 CHANGELOG.md）
 
 > **近四批已收官并推送（W1396–W1399·2026-12-03）**：W1396 Harness phase-1（doc-sync 适配器）/ W1397 pre-commit P0 根修 / W1398 Harness phase-2（a11y 单门禁）/ W1399 坑表 E-325 + Delivery Gate 近 19 批耗时实算——四批均已入 `origin/main`（区间 `553a7ad8b`..`6cb9feafd`），CI 全绿，细节见各批 CHANGELOG 段；此前「未 push / 在途」表述已由本批按 git 实况订正。
-> **当前在途 = 无**（T14 ③ 收口批：Pages live 抽验 9/9 全 200 零 404——W1556/W1557/W1558 三笔已推送 `4dacb8dba..14a391af2`、Deploy Pages workflow 绿、CI 其余 workflow 在跑；当前步骤：③ 处置落 TODOS/遗留总账 → spec/级联/收官链；下一步：safe_commit → push → 盯 CI；④ Electron 断言仍待 xiyouji-desktop 检出）
+> **当前在途 = 无**（全项目盲点审计与处置方案：三路只读取证已完成（沉眠面盘点/治理语料 14 议题扫描/横切实体核查 + GitHub 仓库级配置实查）；当前步骤：方案 md 落 docs/11-方案报告/审查与评审/ + TODOS §二 T16-T20 登记 + HANDOVER §零 死指针重指向 + STRUCTURE §11-方案报告 段旧描述订正；下一步：索引刷新 → release_prep spec → batch_cascade → verify full → safe_commit 单笔提交（不推送·等用户口令）；L-32 ④ Electron 断言仍待 xiyouji-desktop 检出）
 > **更早批次（W1396–W1443）已全部收官并推送**——逐批叙事见 [CHANGELOG.md](CHANGELOG.md)（按 W 号检索），此处不再留副本（W973 契约：HANDOVER 五区只进不出 ⇒ 已完成条目清除 + 指针化）。
 
 > **待办单一入口（2026-11-27 用户令）**：未完成项、进行中项与其可复算判据集中在 [TODOS.md](TODOS.md)（只列未完成·完成即删）；本区只记已完成批次的结论。
 
+- **W1560 全项目盲点审计与处置方案落盘**：三路只读取证判定盲点 20 项（A6/B8/C6）+ 排除面 11 项 + 用户动作 5 项，批次化 T16-T20 登记；本批修复 HANDOVER §零 死指针与 STRUCTURE 报告复盘层旧描述（W1542 断链改写漏网两处）
 - **W1559 T14 ③ 收口**：三笔推送后 Deploy Pages 绿，live 抽验 9 URL 全 200 零 404（4 样板页 + 3 数据端点 + index + tag-cloud）——L-32 仅余 ④ Electron 断言（待 xiyouji-desktop 检出）
 - **W1558 T15 backlog 对账批**：§二/§四 登记面逐条 git/测试实况复核（§四 0 未决·登记滞后 0 行·计数链一致·E9 陈旧订正 1 处）+ 台账状态列 token「Backlog 对账已执行」清零触发器
 - **W1557 T14 发布镜像与快照门禁（清偿 L-32 ①②）**：check_content_publish.py 挂第 87 槽（镜像 43/43 同哈希零多杂）+ check_snapshot_parity.py 挂第 88 槽（4 页快照/回退与 HTTP 等值 + 相对端点）+ gates 正本 86→88（86 槽文 W1556 订正）；余 ③④ 残留（Pages 抽验待推送 / Electron 断言待 xiyouji-desktop 检出）
 - **W1556 T11 契约层拓扑核定（清偿 L-31）**：`contract_topology.json` 登记表 + contract.py 端点二级解析（本地池/id 基准/跨文件）+ 5 份 sankey 转 auxiliary + A10 升阻断（0/1156）+ A12 登记表一致性判据（14 判据全绿·自证 10 类注入）
 - **W1555 交接链判据单源化与总账/TODOS 对账**：`utils/update_chain.py` 单源判据覆盖 HANDOVER+TODOS；总账登记 L-31/L-32 未清偿、L-21 重号订正 L-33、章节重排；HANDOVER 指针行去履历
-- **W1554 T13 页面生成器与四样板**：图表级 page spec + 10 archetype + build_pages.py 四样板（HTTP 主路径与离线快照一致）+ 第 43 槽 waitStable 采样饥饿根修
-> 历史概要（W1554 及更早）的详细记录见 [CHANGELOG.md](CHANGELOG.md)（按 W 号检索；滚动淘汰履历见对应批次 CHANGELOG 段——本行只做指针，不记履历）
+> 历史概要（W1555 及更早）的详细记录见 [CHANGELOG.md](CHANGELOG.md)（按 W 号检索；滚动淘汰履历见对应批次 CHANGELOG 段——本行只做指针，不记履历）
 
 > 更早批次条目已清（W973 契约：只进不出复发 ⇒ 逐批叙事见 CHANGELOG.md 按 W 号检索）。
 
