@@ -188,9 +188,10 @@ def test_review_trigger_dir_face_sees_archived_report():
 
 
 def test_review_dirs_covers_both_homes():
-    """形态锁（W1544）：archive/ 移出后目录面仅余迁档常量；缺目录时扫描优雅跳过（登记面兜底）。"""
+    """形态锁（W1568）：目录面双址——现役复盘家（W1568 重建）+迁档常量；archive/ 仍整体移出。"""
     import check_review_trigger as crt
 
-    assert len(crt.REVIEW_DIRS) == 1
-    assert crt.REVIEW_DIRS == (crt.REVIEW_DIR_ARCHIVE,)
+    assert len(crt.REVIEW_DIRS) == 2
+    assert crt.REVIEW_DIRS[0] == crt.REVIEW_DIR, "现役址必须在前（复盘报告落回原家·W1568）"
+    assert crt.REVIEW_DIRS[1] == crt.REVIEW_DIR_ARCHIVE
     assert not (ROOT / crt.REVIEW_DIR_ARCHIVE).is_dir(), "W1544：archive/ 应已整体移出"

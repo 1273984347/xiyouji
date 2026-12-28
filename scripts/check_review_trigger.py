@@ -51,7 +51,10 @@ REVIEW_DIR = os.path.join("docs", "11-方案报告", "工作复盘与优化分�
 #   触发器每批都报「距上篇复盘 4 天」并在 2× 阈值（6 天/60 批/160 提交）时**硬拦假阻塞**（W1164）。
 #   修法：两址并扫、取最新（登记面/目录面双源 thereafter 仍由 pick_latest_review 合并）。
 REVIEW_DIR_ARCHIVE = os.path.join("archive", "docs", "复盘报告")
-REVIEW_DIRS = (REVIEW_DIR_ARCHIVE,)  # W1542：docs/11 现役目录已移出（B 级瘦身），仅迁档目录
+# W1568：恢复现役址双源。病根：W1542 把目录面改成仅迁档目录，W1544 又整体移出 archive/ ⇒
+#   目录面指向死路径，复盘清偿只剩登记面单源（第 163 期复盘开工实证：报告落现役址而哨仍认 W1528）。
+#   修法：现役址+迁档址并扫取最新（双址哲学同 W1391）。
+REVIEW_DIRS = (REVIEW_DIR, REVIEW_DIR_ARCHIVE)
 # W1051 新增：段正文「认领复盘批角色」标记（信号 C）——带否定词前瞻，
 #   「本批不认领复盘批角色」不命中；允许「认领**复盘批**角色」的加粗标记形态。
 RE_REVIEW_BODY = re.compile(

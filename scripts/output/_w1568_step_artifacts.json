@@ -1,0 +1,43 @@
+{
+  "batch": "W1568",
+  "steps": {
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "docs/INDEX.md",
+      "site/rss.xml"
+    ],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json"
+    ],
+    "sync2": []
+  },
+  "step_seconds": {
+    "gate": 143.5,
+    "sync2": 0.4,
+    "closestatus": 22.1,
+    "sync": 0.4,
+    "cascade": 7.9,
+    "archive": 0.2,
+    "rebuild": 0.1,
+    "precheck": 1.4,
+    "selfref": 1.3,
+    "add": 0.2,
+    "pycompile": 0.2,
+    "backfill": 0.4,
+    "stats": 5.8,
+    "versions": 0.2,
+    "refreshartifacts": 42.0,
+    "index": 3.8,
+    "entrymap": 2.1,
+    "docnums": 0.0,
+    "regsurface": 0.2,
+    "mutation": 47.2,
+    "csp": 1.6,
+    "cspcheck": 0.9
+  }
+}
