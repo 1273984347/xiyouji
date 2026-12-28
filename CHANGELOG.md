@@ -1,3 +1,13 @@
+### W1559（2026-12-28）：T14 ③ 收口：Pages live 抽验 9 URL 全 200 零 404（L-32 仅余 ④）
+
+> **来源**：T14 判据 ③（W1557 登记为待推送残留）；用户 2026-12-28 指令「推送」——三笔（W1556 `474764c6a` / W1557 `0f61735e3` / W1558 `14a391af2`）已推 `4dacb8dba..14a391af2`，Deploy Pages workflow 随推成功，遂做 ③ live 抽验收口。
+> - **③ 实测**：`https://1273984347.github.io/xiyouji/` 下 9 URL 全 200 零 404——4 样板页（spec-home / spec-chapter-reader / spec-workbench / spec-character-network）+ 3 数据端点（chapters-metadata / emotional-heatmap / character-relationship-3d 的 `content/dataset/*.json`·即样板页相对 endpoint 的真实解析目标）+ index.html + tag-cloud。
+> - **L-32 现势**：⏳ 清偿中收窄为「仅余 ④」——Electron 断言归 xiyouji-desktop/tests/（仓不在本地·检出后补；打包脚本无需改，extraResources 整取 ../site）。TODOS T14 行与遗留总账 L-32 行同步收窄。
+> - **CI 现势（推送后）**：modernization-invariants ✅ / Deploy Pages ✅ / Dependency Audit ✅ 先出；主 CI / Lighthouse / Security / Screenshot Review 在跑，结论随下批或下轮汇报（本批正文只记已出结论面）。
+> - **验证**：`verify_delivery.py --scope docs` 全绿；`pytest tests/unit` 全绿；收官链 gate 真全量。
+> - **状态**：已落地（认领登记 W1559·已提交·hash 待下批反填）。
+> - **文件**：HANDOVER.md、TODOS.md、CHANGELOG.md、docs/00-导读/遗留总账.md、docs/00-导读/W批次编号对账表.md
+
 ### W1558（2026-12-28）：T15 backlog 对账批：登记面逐条实况复核 + E9 陈旧订正 + token 清零触发器
 
 > **来源**：TODOS T15（W1556 登记·preflight 实证距上次对账 W1528 已 27 批 ≥ 25 触发）；用户 2026-12-28 指令接续队列「T15（backlog 对账）」。
@@ -880,7 +890,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1558），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1559），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
