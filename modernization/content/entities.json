@@ -1,10 +1,24 @@
 {
   "name": "xiyouji-entities",
-  "version": 1,
-  "note": "实体聚合层：条目原文/ID/路径不变，实体只做聚合与导航。variant_type: primary/deep_dive/gaiden/academic/comparison/facet/archive/collection；archive 与 collection 不入 AI 检索索引。",
-  "entity_count": 129,
-  "entry_count": 241,
+  "version": 2,
+  "note": "实体聚合层：条目原文/ID/路径不变，实体只做聚合与导航。variant_type: primary/deep_dive/gaiden/academic/comparison/facet/archive/collection；archive 与 collection 不入 AI 检索索引。2026-12-27 事件层扩充 88 实体（origin=event-layer-expansion-2026-12-27）：87 个无主条目（primary_entry_status=none，不编造正文），人参果挂 topic-008。",
+  "entity_count": 217,
+  "entry_count": 242,
   "entities": [
+    {
+      "entity_id": "aiyehuapi-baozi-jing",
+      "name": "艾叶花皮豹子精",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "艾叶花皮豹子精"
+      ],
+      "note": "具名人物，129实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
     {
       "entity_id": "angri-xingguan",
       "name": "昴日星官",
@@ -52,6 +66,54 @@
           "in_search_index": true
         }
       ]
+    },
+    {
+      "entity_id": "aoqin",
+      "name": "南海龙王敖钦",
+      "aliases": [
+        "南海龙王"
+      ],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "南海龙王敖钦"
+      ],
+      "note": "四海龙王之一，个体未收；建议扩充。"
+    },
+    {
+      "entity_id": "aorun",
+      "name": "西海龙王敖闰",
+      "aliases": [
+        "西海龙王"
+      ],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "西海龙王敖闰"
+      ],
+      "note": "四海龙王之一，个体未收；建议扩充。"
+    },
+    {
+      "entity_id": "aoshun",
+      "name": "北海龙王敖顺",
+      "aliases": [
+        "北海龙王"
+      ],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "北海龙王敖顺"
+      ],
+      "note": "四海龙王之一，现有表仅敖广与四海龙王 group，个体未收；建议扩充。"
     },
     {
       "entity_id": "bagualu",
@@ -276,6 +338,20 @@
       ]
     },
     {
+      "entity_id": "baimian-huli",
+      "name": "白面狐狸",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "白面狐狸"
+      ],
+      "note": "比丘国皇后本相；与现有玉面狐狸（牛魔王之妾）异人，不可归 yumian-huli。"
+    },
+    {
       "entity_id": "baixiangjing",
       "name": "白象精",
       "aliases": [],
@@ -293,6 +369,20 @@
           "in_search_index": true
         }
       ]
+    },
+    {
+      "entity_id": "baixiong-zunzhe",
+      "name": "白雄尊者",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "白雄尊者"
+      ],
+      "note": "具名人物，129实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
     },
     {
       "entity_id": "baiyan-mojun",
@@ -353,6 +443,38 @@
       "related_entities": [
         "tieshan-gongzhu"
       ]
+    },
+    {
+      "entity_id": "bajiaoshan-jia",
+      "name": "芭蕉扇（假）",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "芭蕉扇（假）"
+      ],
+      "note": "罗刹女哄悟空的假扇，与真扇异物，须分账，不可 alias 到 bajiaoshan。"
+    },
+    {
+      "entity_id": "bajiaoshan-pingdingshan",
+      "name": "芭蕉扇（平顶山/老君搧火扇）",
+      "aliases": [
+        "芭蕉扇（平顶山）",
+        "芭蕉扇（太上老君）"
+      ],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "芭蕉扇（太上老君）",
+        "芭蕉扇（平顶山）"
+      ],
+      "note": "太上老君搧火扇，与铁扇公主真扇（bajiaoshan）异物，须分账扩充。；第52回老君执扇收青牛，推定与平顶山搧火扇同物（35回已归还老君），共用建议 id；与铁扇公主扇异物。"
     },
     {
       "entity_id": "baoxiangguo-guwang",
@@ -433,6 +555,20 @@
       ]
     },
     {
+      "entity_id": "bishui-jinjing-shou",
+      "name": "辟水金睛兽",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "辟水金睛兽"
+      ],
+      "note": "牛魔王坐骑，具名异兽；按 character 扩充。"
+    },
+    {
       "entity_id": "change",
       "name": "嫦娥",
       "aliases": [],
@@ -481,6 +617,20 @@
           "in_search_index": true
         }
       ]
+    },
+    {
+      "entity_id": "chechiguo-sengren",
+      "name": "车迟国僧人",
+      "aliases": [],
+      "entity_type": "group",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "车迟国僧人"
+      ],
+      "note": "五百僧群体，有苦役→脱困状态弧线；建议 group 实体。"
     },
     {
       "entity_id": "chenguanbao",
@@ -541,6 +691,48 @@
       ]
     },
     {
+      "entity_id": "dahan-dao",
+      "name": "大捍刀",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "大捍刀"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "daoma-duzhuang",
+      "name": "倒马毒桩",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "倒马毒桩"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "daoyao-chu",
+      "name": "捣药杵",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "捣药杵"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
       "entity_id": "dapeng-jinchi-diao",
       "name": "大鹏金翅雕",
       "aliases": [
@@ -589,6 +781,34 @@
       ]
     },
     {
+      "entity_id": "dingfeng-dan",
+      "name": "定风丹",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "定风丹"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "dingyan-zhu",
+      "name": "定颜珠",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "定颜珠"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
       "entity_id": "dujiaosi-dawang",
       "name": "独角兕大王",
       "aliases": [
@@ -617,6 +837,20 @@
           "facet": "青牛精"
         }
       ]
+    },
+    {
+      "entity_id": "duoxin-jing",
+      "name": "多心经",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "多心经"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
     },
     {
       "entity_id": "erlangshen",
@@ -682,6 +916,62 @@
           "in_search_index": true
         }
       ]
+    },
+    {
+      "entity_id": "feilong-baozhang",
+      "name": "飞龙宝杖",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "飞龙宝杖"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "fengchi-zijin-guan",
+      "name": "凤翅紫金冠",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "凤翅紫金冠"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "fengxian-junhou",
+      "name": "凤仙郡郡侯",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "凤仙郡郡侯"
+      ],
+      "note": "具名人物，129实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "fo-benxing-jing",
+      "name": "佛本行经",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "佛本行经"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
     },
     {
       "entity_id": "gaocuilan",
@@ -833,6 +1123,20 @@
       ]
     },
     {
+      "entity_id": "haomao-jia-zijinling",
+      "name": "毫毛假紫金铃",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "毫毛假紫金铃"
+      ],
+      "note": "悟空毫毛变的假铃，与真紫金铃（zijinling）异物，须分账，不可 alias。"
+    },
+    {
       "entity_id": "heixiong-jing",
       "name": "黑熊精",
       "aliases": [],
@@ -924,6 +1228,20 @@
       ]
     },
     {
+      "entity_id": "huagan-fangtian-ji",
+      "name": "画杆方天戟",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "画杆方天戟"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
       "entity_id": "huangfeng-guai",
       "name": "黄风怪",
       "aliases": [],
@@ -951,6 +1269,20 @@
       ]
     },
     {
+      "entity_id": "huangjin-sheng",
+      "name": "幌金绳",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "幌金绳"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
       "entity_id": "huangmei-laofo",
       "name": "黄眉老佛",
       "aliases": [
@@ -970,6 +1302,76 @@
           "in_search_index": true
         }
       ]
+    },
+    {
+      "entity_id": "huangshi-jing",
+      "name": "黄狮精",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "黄狮精"
+      ],
+      "note": "具名人物，129实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "huli-lingpai",
+      "name": "令牌（虎力大仙）",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "令牌"
+      ],
+      "note": "虎力大仙号令风云雷雨的法器，具名扩充；泛称令牌不另建。"
+    },
+    {
+      "entity_id": "hunshi-mowang",
+      "name": "混世魔王",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "混世魔王"
+      ],
+      "note": "具名人物，129实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "huode-xingjun",
+      "name": "火德星君",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "火德星君"
+      ],
+      "note": "具名人物，129实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "huojian-qiang",
+      "name": "火尖枪",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "火尖枪"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
     },
     {
       "entity_id": "huoyanshan-tudi",
@@ -1067,6 +1469,23 @@
       ]
     },
     {
+      "entity_id": "jiangyao-baozhang",
+      "name": "降妖宝杖",
+      "aliases": [
+        "降妖杖"
+      ],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "降妖宝杖",
+        "降妖杖"
+      ],
+      "note": "沙僧兵器，现有实体表未收；与简称「降妖杖」同指一物共用建议 id。；沙僧兵器简称，与「降妖宝杖」同指一物，共用建议 id，只扩一个实体。"
+    },
+    {
       "entity_id": "jiaye",
       "name": "迦叶",
       "aliases": [
@@ -1097,6 +1516,20 @@
       ]
     },
     {
+      "entity_id": "jiedu-dan",
+      "name": "解毒丹",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "解毒丹"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
       "entity_id": "jieyin-fozu",
       "name": "接引佛祖",
       "aliases": [],
@@ -1116,6 +1549,22 @@
       ]
     },
     {
+      "entity_id": "jin-boyu-rulai",
+      "name": "金钵盂（如来）",
+      "aliases": [
+        "金钵盂"
+      ],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "金钵盂"
+      ],
+      "note": "如来金钵盂罩六耳猕猴，与唐僧紫金钵盂（zijin-boyu）异物，须分账。"
+    },
+    {
       "entity_id": "jinchi-zhanglao",
       "name": "金池长老",
       "aliases": [],
@@ -1133,6 +1582,34 @@
           "in_search_index": true
         }
       ]
+    },
+    {
+      "entity_id": "jindansha",
+      "name": "金丹砂",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "金丹砂"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "jing-longwang",
+      "name": "井龙王",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "井龙王"
+      ],
+      "note": "具名人物，129实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
     },
     {
       "entity_id": "jingangzhuo",
@@ -1197,6 +1674,48 @@
       "related_entities": [
         "xingxian"
       ]
+    },
+    {
+      "entity_id": "jingu-er-jin",
+      "name": "金箍儿",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "金箍儿"
+      ],
+      "note": "如来三箍之一（金箍，套红孩儿），与现有紧箍儿异物；slug 与禁箍儿同音区分。"
+    },
+    {
+      "entity_id": "jingu-er-jin4",
+      "name": "禁箍儿",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "禁箍儿"
+      ],
+      "note": "如来三箍之一（禁箍），与现有紧箍儿（jinguer）异物；slug 加声调数字与金箍儿同音区分。"
+    },
+    {
+      "entity_id": "jinguangsi-baota",
+      "name": "金光寺宝塔",
+      "aliases": [],
+      "entity_type": "place",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "金光寺宝塔"
+      ],
+      "note": "舍利子归处、3处引用作流转终点，具名建筑；建议 place 实体。"
     },
     {
       "entity_id": "jingubang",
@@ -1400,6 +1919,20 @@
       ]
     },
     {
+      "entity_id": "jingxi-gui",
+      "name": "精细鬼",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "精细鬼"
+      ],
+      "note": "具名人物，129实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
       "entity_id": "jinjiao-yinjiao",
       "name": "金角银角",
       "aliases": [
@@ -1457,6 +1990,36 @@
       ]
     },
     {
+      "entity_id": "jinlan-jiasha",
+      "name": "锦襕袈裟",
+      "aliases": [
+        "锦澜袈裟"
+      ],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "锦襕袈裟"
+      ],
+      "note": "取经袈裟，原文亦作锦澜异写；具名宝物未收，建议扩充。"
+    },
+    {
+      "entity_id": "jinnao",
+      "name": "金铙",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "金铙"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
       "entity_id": "jinsheng-gong-niangniang",
       "name": "金圣宫娘娘",
       "aliases": [],
@@ -1490,6 +2053,79 @@
           "in_search_index": true
         }
       ]
+    },
+    {
+      "entity_id": "jinxiang-baiyugui",
+      "name": "金厢白玉圭",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "金厢白玉圭"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "jiuban-tongchui",
+      "name": "九瓣铜锤",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "九瓣铜锤"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "jiuchi-dingpa",
+      "name": "九齿钉耙",
+      "aliases": [
+        "九齿钉钯"
+      ],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "九齿钉耙",
+        "九齿钉钯"
+      ],
+      "note": "八戒兵器，原文作钉钯；现有实体表无九齿钉耙实体，故非 alias_of 而为新实体候选，归一名为九齿钉耙，与「九齿钉耙」同指一物共用建议 id。；八戒兵器，现有实体表未收；与异写「九齿钉钯」同指一物，共用建议 id，只扩一个实体。"
+    },
+    {
+      "entity_id": "jiuge-kulou-xianglian",
+      "name": "九个骷髅项链",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "九个骷髅项链"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "jiugu-cha",
+      "name": "九股叉",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "九股叉"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
     },
     {
       "entity_id": "jiuhuan-xizhang",
@@ -1534,6 +2170,20 @@
       ]
     },
     {
+      "entity_id": "jiuming-haomao",
+      "name": "救命毫毛",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "救命毫毛"
+      ],
+      "note": "观音赐三根救命毫毛，具名宝物；与泛称毫毛（keep）区分。"
+    },
+    {
       "entity_id": "jiutou-chong",
       "name": "九头虫",
       "aliases": [
@@ -1562,6 +2212,48 @@
           "facet": "九头驸马"
         }
       ]
+    },
+    {
+      "entity_id": "jiuye-lingzhicao",
+      "name": "九叶灵芝草",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "九叶灵芝草"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "jiuzhuan-huanhun-dan",
+      "name": "九转还魂丹",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "九转还魂丹"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "kouhong",
+      "name": "寇洪",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "寇洪"
+      ],
+      "note": "具名人物，129实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
     },
     {
       "entity_id": "kuimulang",
@@ -1738,6 +2430,20 @@
       ]
     },
     {
+      "entity_id": "lingli-chong",
+      "name": "伶俐虫",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "伶俐虫"
+      ],
+      "note": "具名人物，129实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
       "entity_id": "lishan-laomu",
       "name": "黎山老母",
       "aliases": [],
@@ -1809,6 +2515,34 @@
           "in_search_index": true
         }
       ]
+    },
+    {
+      "entity_id": "luotai-quanshui",
+      "name": "落胎泉水",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "落胎泉水"
+      ],
+      "note": "具名泉水，3处流转（取水/饮用/余赠）；建议扩充。"
+    },
+    {
+      "entity_id": "miefaguo-guwang",
+      "name": "灭法国王",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "灭法国王"
+      ],
+      "note": "具名人物，129实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
     },
     {
       "entity_id": "milefo",
@@ -2053,6 +2787,34 @@
       ]
     },
     {
+      "entity_id": "ousi-buyun-lv",
+      "name": "藕丝步云履",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "藕丝步云履"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "panlong-guaizhang",
+      "name": "蟠龙拐杖",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "蟠龙拐杖"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
       "entity_id": "pantaoyuan-tudi",
       "name": "蟠桃园的土地",
       "aliases": [],
@@ -2090,6 +2852,20 @@
           "in_search_index": true
         }
       ]
+    },
+    {
+      "entity_id": "pilanpo",
+      "name": "毗蓝婆",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "毗蓝婆"
+      ],
+      "note": "具名人物（卯日星官之母），129实体未收；建议扩充。"
     },
     {
       "entity_id": "puti-zushi",
@@ -2138,6 +2914,20 @@
       ]
     },
     {
+      "entity_id": "qingfeng-mingyue",
+      "name": "清风明月",
+      "aliases": [],
+      "entity_type": "group",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "清风明月"
+      ],
+      "note": "镇元子二童子合称，有共同流转弧线；建议 group 实体。"
+    },
+    {
       "entity_id": "qingshijing",
       "name": "青狮精",
       "aliases": [],
@@ -2155,6 +2945,20 @@
           "in_search_index": true
         }
       ]
+    },
+    {
+      "entity_id": "qixing-jian",
+      "name": "七星剑",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "七星剑"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
     },
     {
       "entity_id": "qujing-tuandui",
@@ -2218,6 +3022,59 @@
       ]
     },
     {
+      "entity_id": "renshenguo",
+      "name": "人参果",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [
+        "topic-008"
+      ],
+      "entries": [
+        {
+          "entry_id": "topic-008",
+          "title": "人参果：那颗长得像婴儿的果子，照见了人与欲望的四种关系",
+          "variant_type": "primary",
+          "genre": "academic",
+          "is_primary": true,
+          "in_search_index": true
+        }
+      ],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "has_entry",
+      "event_names": [
+        "人参果"
+      ],
+      "note": "五庄观仙果，具名宝物未收；数量账未做，扩充时注意枚数守恒另行处理。"
+    },
+    {
+      "entity_id": "renshenguo-beitou-sanmei",
+      "name": "人参果（被偷三枚）",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "人参果（被偷三枚）"
+      ],
+      "note": "被偷三枚为批次子集，与奉客/果宴人参果分账保留，避免持有人链冲突；数量账另行。"
+    },
+    {
+      "entity_id": "renshenguo-shu",
+      "name": "人参果树",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "人参果树"
+      ],
+      "note": "五庄观灵根，非人物非宝物；建议 other 实体。；类型 other 无此分类，归 artifact（灵根/具名物）。"
+    },
+    {
       "entity_id": "renwu-fenlei-zengbu",
       "name": "人物分类增补",
       "aliases": [],
@@ -2256,6 +3113,20 @@
           "in_search_index": true
         }
       ]
+    },
+    {
+      "entity_id": "renzhong-dai",
+      "name": "人种袋",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "人种袋"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
     },
     {
       "entity_id": "rizhi-gongcao",
@@ -2397,6 +3268,20 @@
           "derived_from": "character-056"
         }
       ]
+    },
+    {
+      "entity_id": "ruyi-pidai",
+      "name": "如意皮袋",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "如意皮袋"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
     },
     {
       "entity_id": "ruyi-zhenxian",
@@ -2566,6 +3451,48 @@
       ]
     },
     {
+      "entity_id": "shelizi-fobao",
+      "name": "舍利子佛宝",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "舍利子佛宝"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "shelizi-linglong-neidan",
+      "name": "舍利子玲珑内丹",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "舍利子玲珑内丹"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "shiba-luohan",
+      "name": "十八罗汉",
+      "aliases": [],
+      "entity_type": "group",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "十八罗汉"
+      ],
+      "note": "有独立状态/流转弧线的具名群体，建议扩充为 group 实体（待拍板）。"
+    },
+    {
       "entity_id": "shituoling-sanmo",
       "name": "狮驼岭三魔",
       "aliases": [
@@ -2698,6 +3625,20 @@
           "in_search_index": true
         }
       ]
+    },
+    {
+      "entity_id": "suozi-huangjin-jia",
+      "name": "锁子黄金甲",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "锁子黄金甲"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
     },
     {
       "entity_id": "taibai-jinxing",
@@ -2898,6 +3839,20 @@
       ]
     },
     {
+      "entity_id": "tianzhu-zhen-gongzhu",
+      "name": "天竺国真公主",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "天竺国真公主"
+      ],
+      "note": "真公主与假公主（玉兔精）为二人，须独立实体，不可并入 yutu-jing。"
+    },
+    {
       "entity_id": "tieshan-gongzhu",
       "name": "铁扇公主",
       "aliases": [
@@ -3052,6 +4007,20 @@
       ]
     },
     {
+      "entity_id": "tuolong",
+      "name": "鼍龙",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "鼍龙"
+      ],
+      "note": "泾河龙王之子鼍龙，具名人物未收；建议扩充。"
+    },
+    {
       "entity_id": "tuoluozhuang",
       "name": "驼罗庄",
       "aliases": [],
@@ -3162,6 +4131,20 @@
       ]
     },
     {
+      "entity_id": "wansheng-longwang",
+      "name": "万圣龙王",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "万圣龙王"
+      ],
+      "note": "具名人物，129实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
       "entity_id": "wenshu-puxian",
       "name": "文殊与普贤",
       "aliases": [
@@ -3222,6 +4205,48 @@
       ]
     },
     {
+      "entity_id": "wujiguo-taizi",
+      "name": "乌鸡国太子",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "乌鸡国太子"
+      ],
+      "note": "具名人物，129实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "wujiguo-wanghou",
+      "name": "乌鸡国王后",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "乌鸡国王后"
+      ],
+      "note": "乌鸡国王后，与现有宝象国国王后异人。"
+    },
+    {
+      "entity_id": "wujin-dan",
+      "name": "乌金丹",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "乌金丹"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
       "entity_id": "wuxingshan",
       "name": "五行山",
       "aliases": [],
@@ -3240,6 +4265,20 @@
           "derived_from": "character-135"
         }
       ]
+    },
+    {
+      "entity_id": "wuzi-jing",
+      "name": "无字经",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "无字经"
+      ],
+      "note": "无字经卷与有字真经为两批经，须分账扩充。"
     },
     {
       "entity_id": "xiabing",
@@ -3267,6 +4306,20 @@
           "in_search_index": false
         }
       ]
+    },
+    {
+      "entity_id": "xianghua-baozhu",
+      "name": "香花宝烛",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "香花宝烛"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
     },
     {
       "entity_id": "xiaoyao",
@@ -3372,6 +4425,76 @@
       ]
     },
     {
+      "entity_id": "xiniujiao",
+      "name": "犀牛角",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "犀牛角"
+      ],
+      "note": "进贡玉帝的犀牛角批次；与镇库一只分账。"
+    },
+    {
+      "entity_id": "xiniujiao-zhenku",
+      "name": "犀牛角（镇库）",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "犀牛角（镇库）"
+      ],
+      "note": "留府堂镇库的一只，与进贡角分账保留。"
+    },
+    {
+      "entity_id": "xiuhua-zhen",
+      "name": "绣花针",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "绣花针"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "yalongdong-laomu",
+      "name": "压龙洞老母",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "压龙洞老母"
+      ],
+      "note": "九尾狐狸老母，具名人物未收；建议扩充。"
+    },
+    {
+      "entity_id": "yangzhi-yujingping",
+      "name": "羊脂玉净瓶",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "羊脂玉净瓶"
+      ],
+      "note": "太上老君盛水净瓶（金角银角所持），与观音玉净瓶异物，须分账扩充。"
+    },
+    {
       "entity_id": "yaoguai-puxi",
       "name": "妖怪谱系",
       "aliases": [],
@@ -3429,6 +4552,20 @@
       ]
     },
     {
+      "entity_id": "yinyang-erqi-ping",
+      "name": "阴阳二气瓶",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "阴阳二气瓶"
+      ],
+      "note": "大鹏宝瓶；76回后原文零出现，链止于75回，扩充不虚构后续。"
+    },
+    {
       "entity_id": "youlai-youqu",
       "name": "有来有去",
       "aliases": [],
@@ -3446,6 +4583,20 @@
           "in_search_index": true
         }
       ]
+    },
+    {
+      "entity_id": "youzi-zhenjing",
+      "name": "有字真经",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "有字真经"
+      ],
+      "note": "五千零四十八卷真经，与无字经分账；卷数数量账另行。"
     },
     {
       "entity_id": "yuanshoucheng",
@@ -3542,6 +4693,48 @@
       ]
     },
     {
+      "entity_id": "yuhuazhou-sanwangzi",
+      "name": "玉华州三王子",
+      "aliases": [],
+      "entity_type": "group",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "玉华州三王子"
+      ],
+      "note": "三王子合称，有投拜学艺状态弧线；与单数标签「玉华州王子」不并（见 keep 理由）。"
+    },
+    {
+      "entity_id": "yujingping-guanyin",
+      "name": "玉净瓶（观音）",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "玉净瓶"
+      ],
+      "note": "观音净瓶甘露，与老君羊脂玉净瓶异物，须分账扩充。"
+    },
+    {
+      "entity_id": "yulan",
+      "name": "鱼篮",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "鱼篮"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
       "entity_id": "yumian-huli",
       "name": "玉面狐狸",
       "aliases": [],
@@ -3596,6 +4789,34 @@
           "in_search_index": true
         }
       ]
+    },
+    {
+      "entity_id": "zhaoyaojing-tuota",
+      "name": "照妖镜（托塔天王）",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "照妖镜"
+      ],
+      "note": "托塔天王照妖镜，与文殊照妖镜异物，须分账扩充。"
+    },
+    {
+      "entity_id": "zhaoyaojing-wenshu",
+      "name": "照妖镜（文殊）",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "照妖镜（文殊）"
+      ],
+      "note": "文殊照妖镜照出狮猁王原身，与托塔天王照妖镜异物，须分账。"
     },
     {
       "entity_id": "zhenyuan-daxian",
@@ -3729,6 +4950,34 @@
       ]
     },
     {
+      "entity_id": "zhujie-gangbian",
+      "name": "竹节钢鞭",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "竹节钢鞭"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
+      "entity_id": "zhuzi-guwang",
+      "name": "朱紫国王",
+      "aliases": [],
+      "entity_type": "character",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "朱紫国王"
+      ],
+      "note": "具名人物，129实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
+    },
+    {
       "entity_id": "zijin-boyu",
       "name": "紫金钵盂",
       "aliases": [],
@@ -3750,6 +4999,20 @@
       "related_entities": [
         "tangseng"
       ]
+    },
+    {
+      "entity_id": "zijin-honghulu",
+      "name": "紫金红葫芦",
+      "aliases": [],
+      "entity_type": "artifact",
+      "primary_entry": [],
+      "entries": [],
+      "origin": "event-layer-expansion-2026-12-27",
+      "primary_entry_status": "none",
+      "event_names": [
+        "紫金红葫芦"
+      ],
+      "note": "具名宝物/兵器，现有14个法宝实体未收；建议扩充为新实体（待峥哥拍板，slug为建议值）。"
     },
     {
       "entity_id": "zijinling",

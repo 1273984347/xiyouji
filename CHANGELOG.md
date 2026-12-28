@@ -1,3 +1,10 @@
+### W1575（2026-12-29）：L-35 清偿批
+
+> **来源**：Muse 交付 L-35 补件（graph-supplement-88·私仓提交 c2ed6c1）——用户中转 Muse 接件消息，本批拉取验证并覆盖升轨
+> - **T1**：私仓拉取（网络污染期后台重试第 2 次成功·同批还到 Muse 新站分片件 e595e20 1/11 进行中未动）；补件四声明程序化验证全过——① overlay 两件 sha256 LF 归一后与 README 声明精确匹配 ② 旧 129 节点逐字一致+738 边集合一致（主仓 graph 自基线零改动实测）③ 无占位字段 expansion_isolated·13 字段 schema ④ chapter_appearances 新 88 全覆盖（事件关联 192 条单独成件不污染 schema）；覆盖主仓两件（LF 归一）+check_invariants **20 pass 0 fail**（INV-22 镜像 217 一致·INV-05/09/22 全过）；遗留总账 L-35 翻 ✅ 已闭合（头部计数 2 至 1）——T21③ A 组 88 实体升轨完成·盲点方案 A 组清偿
+> - **验证（全绿）**：preflight PASS（双号在途锚 W1574、W1575·锚解析顿号分隔形态）+ check-spec 四检过 + cascade dry-run 全过 + verify_delivery 全量绿（92 段含第 89 槽）+ check_invariants 20 pass 0 fail
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：modernization/content/entities.json、modernization/stats/character-graph.json、docs/00-导读/遗留总账.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md
 ### W1573（2026-12-29）：第89槽 md 路径字面挂槽批
 
 > **来源**：用户批准第 89 槽挂槽（L-34 清偿·盲点 B9 类防线固化——同类二犯转检查铁律）
@@ -991,7 +998,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1573），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1575），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

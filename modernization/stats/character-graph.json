@@ -1,16 +1,16 @@
 {
  "name": "xiyouji-character-graph",
  "version": 1,
- "note": "explicit=有证据关系; cooccurrence=共现推断信号,非真实关系",
+ "note": "explicit=有证据关系; cooccurrence=共现推断信号,非真实关系; expansion_88=2026-12-27 事件层扩充 88 节点（无边，degree=0）；其 chapter_appearances 由事件账引用派生，与旧 129 节点的 index 口径不同",
  "stats": {
-  "nodes": 129,
+  "nodes": 217,
   "node_types": {
-   "character": 83,
-   "artifact": 14,
+   "character": 107,
+   "artifact": 73,
    "topic": 4,
-   "group": 14,
+   "group": 18,
    "system": 7,
-   "place": 7
+   "place": 8
   },
   "explicit_edges": 107,
   "cooccurrence_edges": 631,
@@ -38,35 +38,123 @@
   },
   "text_docs_scanned": 685,
   "isolated_nodes": [
+   "艾叶花皮豹子精",
+   "南海龙王敖钦",
+   "西海龙王敖闰",
+   "北海龙王敖顺",
+   "白面狐狸",
+   "白雄尊者",
+   "芭蕉扇（假）",
+   "芭蕉扇（平顶山/老君搧火扇）",
    "宝象国国王",
    "宝象国国王后",
    "边缘神祇",
+   "辟水金睛兽",
+   "车迟国僧人",
    "西游记里的吃",
    "次要人物关系网络",
+   "大捍刀",
+   "倒马毒桩",
+   "捣药杵",
    "地府体系",
+   "定风丹",
+   "定颜珠",
+   "多心经",
    "二十八宿",
+   "飞龙宝杖",
+   "凤翅紫金冠",
+   "凤仙郡郡侯",
+   "佛本行经",
    "给孤独长者",
+   "毫毛假紫金铃",
+   "画杆方天戟",
+   "幌金绳",
+   "黄狮精",
+   "令牌（虎力大仙）",
+   "混世魔王",
+   "火德星君",
+   "火尖枪",
    "护送队",
+   "降妖宝杖",
+   "解毒丹",
+   "金钵盂（如来）",
+   "金丹砂",
+   "井龙王",
+   "金箍儿",
+   "禁箍儿",
+   "金光寺宝塔",
    "紧箍咒",
+   "精细鬼",
+   "锦襕袈裟",
+   "金铙",
+   "金厢白玉圭",
+   "九瓣铜锤",
+   "九齿钉耙",
+   "九个骷髅项链",
+   "九股叉",
+   "救命毫毛",
+   "九叶灵芝草",
+   "九转还魂丹",
+   "寇洪",
    "老鼋",
+   "伶俐虫",
+   "落胎泉水",
+   "灭法国王",
    "南天门",
+   "藕丝步云履",
+   "蟠龙拐杖",
    "蟠桃园的土地",
    "辟寒辟暑辟尘",
+   "毗蓝婆",
+   "清风明月",
+   "七星剑",
    "取经团队动力学",
    "取经五众",
+   "人参果",
+   "人参果（被偷三枚）",
+   "人参果树",
    "人物分类增补",
    "人物谱系",
+   "人种袋",
+   "如意皮袋",
    "扫塔人",
+   "舍利子佛宝",
+   "舍利子玲珑内丹",
+   "十八罗汉",
    "四大天王",
    "四海龙王",
+   "锁子黄金甲",
+   "天竺国真公主",
    "铜台府",
+   "鼍龙",
    "驼罗庄",
+   "万圣龙王",
    "乌巢禅师",
    "乌鸡国国王",
+   "乌鸡国太子",
+   "乌鸡国王后",
+   "乌金丹",
+   "无字经",
+   "香花宝烛",
+   "犀牛角",
+   "犀牛角（镇库）",
+   "绣花针",
+   "压龙洞老母",
+   "羊脂玉净瓶",
    "妖怪谱系",
    "妖怪群体组织形态",
    "殷温娇",
-   "月宫"
+   "阴阳二气瓶",
+   "有字真经",
+   "月宫",
+   "玉华州三王子",
+   "玉净瓶（观音）",
+   "鱼篮",
+   "照妖镜（托塔天王）",
+   "照妖镜（文殊）",
+   "竹节钢鞭",
+   "朱紫国王",
+   "紫金红葫芦"
   ],
   "weak_nodes_degree_le_2": [
    "八卦炉",
@@ -1059,10 +1147,907 @@
     "top_members": [
      "玉兔精"
     ]
+   },
+   {
+    "community_id": 73,
+    "size": 1,
+    "members": [
+     "aiyehuapi-baozi-jing"
+    ],
+    "top_members": [
+     "艾叶花皮豹子精"
+    ]
+   },
+   {
+    "community_id": 74,
+    "size": 1,
+    "members": [
+     "aoqin"
+    ],
+    "top_members": [
+     "南海龙王敖钦"
+    ]
+   },
+   {
+    "community_id": 75,
+    "size": 1,
+    "members": [
+     "aorun"
+    ],
+    "top_members": [
+     "西海龙王敖闰"
+    ]
+   },
+   {
+    "community_id": 76,
+    "size": 1,
+    "members": [
+     "aoshun"
+    ],
+    "top_members": [
+     "北海龙王敖顺"
+    ]
+   },
+   {
+    "community_id": 77,
+    "size": 1,
+    "members": [
+     "baimian-huli"
+    ],
+    "top_members": [
+     "白面狐狸"
+    ]
+   },
+   {
+    "community_id": 78,
+    "size": 1,
+    "members": [
+     "baixiong-zunzhe"
+    ],
+    "top_members": [
+     "白雄尊者"
+    ]
+   },
+   {
+    "community_id": 79,
+    "size": 1,
+    "members": [
+     "bajiaoshan-jia"
+    ],
+    "top_members": [
+     "芭蕉扇（假）"
+    ]
+   },
+   {
+    "community_id": 80,
+    "size": 1,
+    "members": [
+     "bajiaoshan-pingdingshan"
+    ],
+    "top_members": [
+     "芭蕉扇（平顶山/老君搧火扇）"
+    ]
+   },
+   {
+    "community_id": 81,
+    "size": 1,
+    "members": [
+     "bishui-jinjing-shou"
+    ],
+    "top_members": [
+     "辟水金睛兽"
+    ]
+   },
+   {
+    "community_id": 82,
+    "size": 1,
+    "members": [
+     "chechiguo-sengren"
+    ],
+    "top_members": [
+     "车迟国僧人"
+    ]
+   },
+   {
+    "community_id": 83,
+    "size": 1,
+    "members": [
+     "dahan-dao"
+    ],
+    "top_members": [
+     "大捍刀"
+    ]
+   },
+   {
+    "community_id": 84,
+    "size": 1,
+    "members": [
+     "daoma-duzhuang"
+    ],
+    "top_members": [
+     "倒马毒桩"
+    ]
+   },
+   {
+    "community_id": 85,
+    "size": 1,
+    "members": [
+     "daoyao-chu"
+    ],
+    "top_members": [
+     "捣药杵"
+    ]
+   },
+   {
+    "community_id": 86,
+    "size": 1,
+    "members": [
+     "dingfeng-dan"
+    ],
+    "top_members": [
+     "定风丹"
+    ]
+   },
+   {
+    "community_id": 87,
+    "size": 1,
+    "members": [
+     "dingyan-zhu"
+    ],
+    "top_members": [
+     "定颜珠"
+    ]
+   },
+   {
+    "community_id": 88,
+    "size": 1,
+    "members": [
+     "duoxin-jing"
+    ],
+    "top_members": [
+     "多心经"
+    ]
+   },
+   {
+    "community_id": 89,
+    "size": 1,
+    "members": [
+     "feilong-baozhang"
+    ],
+    "top_members": [
+     "飞龙宝杖"
+    ]
+   },
+   {
+    "community_id": 90,
+    "size": 1,
+    "members": [
+     "fengchi-zijin-guan"
+    ],
+    "top_members": [
+     "凤翅紫金冠"
+    ]
+   },
+   {
+    "community_id": 91,
+    "size": 1,
+    "members": [
+     "fengxian-junhou"
+    ],
+    "top_members": [
+     "凤仙郡郡侯"
+    ]
+   },
+   {
+    "community_id": 92,
+    "size": 1,
+    "members": [
+     "fo-benxing-jing"
+    ],
+    "top_members": [
+     "佛本行经"
+    ]
+   },
+   {
+    "community_id": 93,
+    "size": 1,
+    "members": [
+     "haomao-jia-zijinling"
+    ],
+    "top_members": [
+     "毫毛假紫金铃"
+    ]
+   },
+   {
+    "community_id": 94,
+    "size": 1,
+    "members": [
+     "huagan-fangtian-ji"
+    ],
+    "top_members": [
+     "画杆方天戟"
+    ]
+   },
+   {
+    "community_id": 95,
+    "size": 1,
+    "members": [
+     "huangjin-sheng"
+    ],
+    "top_members": [
+     "幌金绳"
+    ]
+   },
+   {
+    "community_id": 96,
+    "size": 1,
+    "members": [
+     "huangshi-jing"
+    ],
+    "top_members": [
+     "黄狮精"
+    ]
+   },
+   {
+    "community_id": 97,
+    "size": 1,
+    "members": [
+     "huli-lingpai"
+    ],
+    "top_members": [
+     "令牌（虎力大仙）"
+    ]
+   },
+   {
+    "community_id": 98,
+    "size": 1,
+    "members": [
+     "hunshi-mowang"
+    ],
+    "top_members": [
+     "混世魔王"
+    ]
+   },
+   {
+    "community_id": 99,
+    "size": 1,
+    "members": [
+     "huode-xingjun"
+    ],
+    "top_members": [
+     "火德星君"
+    ]
+   },
+   {
+    "community_id": 100,
+    "size": 1,
+    "members": [
+     "huojian-qiang"
+    ],
+    "top_members": [
+     "火尖枪"
+    ]
+   },
+   {
+    "community_id": 101,
+    "size": 1,
+    "members": [
+     "jiangyao-baozhang"
+    ],
+    "top_members": [
+     "降妖宝杖"
+    ]
+   },
+   {
+    "community_id": 102,
+    "size": 1,
+    "members": [
+     "jiedu-dan"
+    ],
+    "top_members": [
+     "解毒丹"
+    ]
+   },
+   {
+    "community_id": 103,
+    "size": 1,
+    "members": [
+     "jin-boyu-rulai"
+    ],
+    "top_members": [
+     "金钵盂（如来）"
+    ]
+   },
+   {
+    "community_id": 104,
+    "size": 1,
+    "members": [
+     "jindansha"
+    ],
+    "top_members": [
+     "金丹砂"
+    ]
+   },
+   {
+    "community_id": 105,
+    "size": 1,
+    "members": [
+     "jing-longwang"
+    ],
+    "top_members": [
+     "井龙王"
+    ]
+   },
+   {
+    "community_id": 106,
+    "size": 1,
+    "members": [
+     "jingu-er-jin"
+    ],
+    "top_members": [
+     "金箍儿"
+    ]
+   },
+   {
+    "community_id": 107,
+    "size": 1,
+    "members": [
+     "jingu-er-jin4"
+    ],
+    "top_members": [
+     "禁箍儿"
+    ]
+   },
+   {
+    "community_id": 108,
+    "size": 1,
+    "members": [
+     "jinguangsi-baota"
+    ],
+    "top_members": [
+     "金光寺宝塔"
+    ]
+   },
+   {
+    "community_id": 109,
+    "size": 1,
+    "members": [
+     "jingxi-gui"
+    ],
+    "top_members": [
+     "精细鬼"
+    ]
+   },
+   {
+    "community_id": 110,
+    "size": 1,
+    "members": [
+     "jinlan-jiasha"
+    ],
+    "top_members": [
+     "锦襕袈裟"
+    ]
+   },
+   {
+    "community_id": 111,
+    "size": 1,
+    "members": [
+     "jinnao"
+    ],
+    "top_members": [
+     "金铙"
+    ]
+   },
+   {
+    "community_id": 112,
+    "size": 1,
+    "members": [
+     "jinxiang-baiyugui"
+    ],
+    "top_members": [
+     "金厢白玉圭"
+    ]
+   },
+   {
+    "community_id": 113,
+    "size": 1,
+    "members": [
+     "jiuban-tongchui"
+    ],
+    "top_members": [
+     "九瓣铜锤"
+    ]
+   },
+   {
+    "community_id": 114,
+    "size": 1,
+    "members": [
+     "jiuchi-dingpa"
+    ],
+    "top_members": [
+     "九齿钉耙"
+    ]
+   },
+   {
+    "community_id": 115,
+    "size": 1,
+    "members": [
+     "jiuge-kulou-xianglian"
+    ],
+    "top_members": [
+     "九个骷髅项链"
+    ]
+   },
+   {
+    "community_id": 116,
+    "size": 1,
+    "members": [
+     "jiugu-cha"
+    ],
+    "top_members": [
+     "九股叉"
+    ]
+   },
+   {
+    "community_id": 117,
+    "size": 1,
+    "members": [
+     "jiuming-haomao"
+    ],
+    "top_members": [
+     "救命毫毛"
+    ]
+   },
+   {
+    "community_id": 118,
+    "size": 1,
+    "members": [
+     "jiuye-lingzhicao"
+    ],
+    "top_members": [
+     "九叶灵芝草"
+    ]
+   },
+   {
+    "community_id": 119,
+    "size": 1,
+    "members": [
+     "jiuzhuan-huanhun-dan"
+    ],
+    "top_members": [
+     "九转还魂丹"
+    ]
+   },
+   {
+    "community_id": 120,
+    "size": 1,
+    "members": [
+     "kouhong"
+    ],
+    "top_members": [
+     "寇洪"
+    ]
+   },
+   {
+    "community_id": 121,
+    "size": 1,
+    "members": [
+     "lingli-chong"
+    ],
+    "top_members": [
+     "伶俐虫"
+    ]
+   },
+   {
+    "community_id": 122,
+    "size": 1,
+    "members": [
+     "luotai-quanshui"
+    ],
+    "top_members": [
+     "落胎泉水"
+    ]
+   },
+   {
+    "community_id": 123,
+    "size": 1,
+    "members": [
+     "miefaguo-guwang"
+    ],
+    "top_members": [
+     "灭法国王"
+    ]
+   },
+   {
+    "community_id": 124,
+    "size": 1,
+    "members": [
+     "ousi-buyun-lv"
+    ],
+    "top_members": [
+     "藕丝步云履"
+    ]
+   },
+   {
+    "community_id": 125,
+    "size": 1,
+    "members": [
+     "panlong-guaizhang"
+    ],
+    "top_members": [
+     "蟠龙拐杖"
+    ]
+   },
+   {
+    "community_id": 126,
+    "size": 1,
+    "members": [
+     "pilanpo"
+    ],
+    "top_members": [
+     "毗蓝婆"
+    ]
+   },
+   {
+    "community_id": 127,
+    "size": 1,
+    "members": [
+     "qingfeng-mingyue"
+    ],
+    "top_members": [
+     "清风明月"
+    ]
+   },
+   {
+    "community_id": 128,
+    "size": 1,
+    "members": [
+     "qixing-jian"
+    ],
+    "top_members": [
+     "七星剑"
+    ]
+   },
+   {
+    "community_id": 129,
+    "size": 1,
+    "members": [
+     "renshenguo"
+    ],
+    "top_members": [
+     "人参果"
+    ]
+   },
+   {
+    "community_id": 130,
+    "size": 1,
+    "members": [
+     "renshenguo-beitou-sanmei"
+    ],
+    "top_members": [
+     "人参果（被偷三枚）"
+    ]
+   },
+   {
+    "community_id": 131,
+    "size": 1,
+    "members": [
+     "renshenguo-shu"
+    ],
+    "top_members": [
+     "人参果树"
+    ]
+   },
+   {
+    "community_id": 132,
+    "size": 1,
+    "members": [
+     "renzhong-dai"
+    ],
+    "top_members": [
+     "人种袋"
+    ]
+   },
+   {
+    "community_id": 133,
+    "size": 1,
+    "members": [
+     "ruyi-pidai"
+    ],
+    "top_members": [
+     "如意皮袋"
+    ]
+   },
+   {
+    "community_id": 134,
+    "size": 1,
+    "members": [
+     "shelizi-fobao"
+    ],
+    "top_members": [
+     "舍利子佛宝"
+    ]
+   },
+   {
+    "community_id": 135,
+    "size": 1,
+    "members": [
+     "shelizi-linglong-neidan"
+    ],
+    "top_members": [
+     "舍利子玲珑内丹"
+    ]
+   },
+   {
+    "community_id": 136,
+    "size": 1,
+    "members": [
+     "shiba-luohan"
+    ],
+    "top_members": [
+     "十八罗汉"
+    ]
+   },
+   {
+    "community_id": 137,
+    "size": 1,
+    "members": [
+     "suozi-huangjin-jia"
+    ],
+    "top_members": [
+     "锁子黄金甲"
+    ]
+   },
+   {
+    "community_id": 138,
+    "size": 1,
+    "members": [
+     "tianzhu-zhen-gongzhu"
+    ],
+    "top_members": [
+     "天竺国真公主"
+    ]
+   },
+   {
+    "community_id": 139,
+    "size": 1,
+    "members": [
+     "tuolong"
+    ],
+    "top_members": [
+     "鼍龙"
+    ]
+   },
+   {
+    "community_id": 140,
+    "size": 1,
+    "members": [
+     "wansheng-longwang"
+    ],
+    "top_members": [
+     "万圣龙王"
+    ]
+   },
+   {
+    "community_id": 141,
+    "size": 1,
+    "members": [
+     "wujiguo-taizi"
+    ],
+    "top_members": [
+     "乌鸡国太子"
+    ]
+   },
+   {
+    "community_id": 142,
+    "size": 1,
+    "members": [
+     "wujiguo-wanghou"
+    ],
+    "top_members": [
+     "乌鸡国王后"
+    ]
+   },
+   {
+    "community_id": 143,
+    "size": 1,
+    "members": [
+     "wujin-dan"
+    ],
+    "top_members": [
+     "乌金丹"
+    ]
+   },
+   {
+    "community_id": 144,
+    "size": 1,
+    "members": [
+     "wuzi-jing"
+    ],
+    "top_members": [
+     "无字经"
+    ]
+   },
+   {
+    "community_id": 145,
+    "size": 1,
+    "members": [
+     "xianghua-baozhu"
+    ],
+    "top_members": [
+     "香花宝烛"
+    ]
+   },
+   {
+    "community_id": 146,
+    "size": 1,
+    "members": [
+     "xiniujiao"
+    ],
+    "top_members": [
+     "犀牛角"
+    ]
+   },
+   {
+    "community_id": 147,
+    "size": 1,
+    "members": [
+     "xiniujiao-zhenku"
+    ],
+    "top_members": [
+     "犀牛角（镇库）"
+    ]
+   },
+   {
+    "community_id": 148,
+    "size": 1,
+    "members": [
+     "xiuhua-zhen"
+    ],
+    "top_members": [
+     "绣花针"
+    ]
+   },
+   {
+    "community_id": 149,
+    "size": 1,
+    "members": [
+     "yalongdong-laomu"
+    ],
+    "top_members": [
+     "压龙洞老母"
+    ]
+   },
+   {
+    "community_id": 150,
+    "size": 1,
+    "members": [
+     "yangzhi-yujingping"
+    ],
+    "top_members": [
+     "羊脂玉净瓶"
+    ]
+   },
+   {
+    "community_id": 151,
+    "size": 1,
+    "members": [
+     "yinyang-erqi-ping"
+    ],
+    "top_members": [
+     "阴阳二气瓶"
+    ]
+   },
+   {
+    "community_id": 152,
+    "size": 1,
+    "members": [
+     "youzi-zhenjing"
+    ],
+    "top_members": [
+     "有字真经"
+    ]
+   },
+   {
+    "community_id": 153,
+    "size": 1,
+    "members": [
+     "yuhuazhou-sanwangzi"
+    ],
+    "top_members": [
+     "玉华州三王子"
+    ]
+   },
+   {
+    "community_id": 154,
+    "size": 1,
+    "members": [
+     "yujingping-guanyin"
+    ],
+    "top_members": [
+     "玉净瓶（观音）"
+    ]
+   },
+   {
+    "community_id": 155,
+    "size": 1,
+    "members": [
+     "yulan"
+    ],
+    "top_members": [
+     "鱼篮"
+    ]
+   },
+   {
+    "community_id": 156,
+    "size": 1,
+    "members": [
+     "zhaoyaojing-tuota"
+    ],
+    "top_members": [
+     "照妖镜（托塔天王）"
+    ]
+   },
+   {
+    "community_id": 157,
+    "size": 1,
+    "members": [
+     "zhaoyaojing-wenshu"
+    ],
+    "top_members": [
+     "照妖镜（文殊）"
+    ]
+   },
+   {
+    "community_id": 158,
+    "size": 1,
+    "members": [
+     "zhujie-gangbian"
+    ],
+    "top_members": [
+     "竹节钢鞭"
+    ]
+   },
+   {
+    "community_id": 159,
+    "size": 1,
+    "members": [
+     "zhuzi-guwang"
+    ],
+    "top_members": [
+     "朱紫国王"
+    ]
+   },
+   {
+    "community_id": 160,
+    "size": 1,
+    "members": [
+     "zijin-honghulu"
+    ],
+    "top_members": [
+     "紫金红葫芦"
+    ]
    }
   ]
  },
  "nodes": [
+  {
+   "id": "aiyehuapi-baozi-jing",
+   "name": "艾叶花皮豹子精",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    86
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 73
+  },
   {
    "id": "angri-xingguan",
    "name": "昴日星官",
@@ -1102,6 +2087,63 @@
    "weighted_degree": 9.5,
    "betweenness": 0.0,
    "community": 3
+  },
+  {
+   "id": "aoqin",
+   "name": "南海龙王敖钦",
+   "type": "character",
+   "aliases": [
+    "南海龙王"
+   ],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    3
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 74
+  },
+  {
+   "id": "aorun",
+   "name": "西海龙王敖闰",
+   "type": "character",
+   "aliases": [
+    "西海龙王"
+   ],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    3
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 75
+  },
+  {
+   "id": "aoshun",
+   "name": "北海龙王敖顺",
+   "type": "character",
+   "aliases": [
+    "北海龙王"
+   ],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    3
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 76
   },
   {
    "id": "bagualu",
@@ -1215,6 +2257,23 @@
    "community": 8
   },
   {
+   "id": "baimian-huli",
+   "name": "白面狐狸",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    79
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 77
+  },
+  {
    "id": "baixiangjing",
    "name": "白象精",
    "type": "character",
@@ -1230,6 +2289,23 @@
    "weighted_degree": 9.0,
    "betweenness": 0.0,
    "community": 6
+  },
+  {
+   "id": "baixiong-zunzhe",
+   "name": "白雄尊者",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    98
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 78
   },
   {
    "id": "baiyan-mojun",
@@ -1268,6 +2344,44 @@
    "weighted_degree": 3.0,
    "betweenness": 0.0,
    "community": 1
+  },
+  {
+   "id": "bajiaoshan-jia",
+   "name": "芭蕉扇（假）",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    59
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 79
+  },
+  {
+   "id": "bajiaoshan-pingdingshan",
+   "name": "芭蕉扇（平顶山/老君搧火扇）",
+   "type": "artifact",
+   "aliases": [
+    "芭蕉扇（平顶山）",
+    "芭蕉扇（太上老君）"
+   ],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    35,
+    52
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 80
   },
   {
    "id": "baoxiangguo-guwang",
@@ -1340,6 +2454,23 @@
    "community": 22
   },
   {
+   "id": "bishui-jinjing-shou",
+   "name": "辟水金睛兽",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    60
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 81
+  },
+  {
    "id": "change",
    "name": "嫦娥",
    "type": "character",
@@ -1382,6 +2513,24 @@
    "weighted_degree": 1.5,
    "betweenness": 0.0,
    "community": 23
+  },
+  {
+   "id": "chechiguo-sengren",
+   "name": "车迟国僧人",
+   "type": "group",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    44,
+    47
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 82
   },
   {
    "id": "chenguanbao",
@@ -1435,6 +2584,57 @@
    "community": 26
   },
   {
+   "id": "dahan-dao",
+   "name": "大捍刀",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    3
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 83
+  },
+  {
+   "id": "daoma-duzhuang",
+   "name": "倒马毒桩",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    55
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 84
+  },
+  {
+   "id": "daoyao-chu",
+   "name": "捣药杵",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    95
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 85
+  },
+  {
    "id": "dapeng-jinchi-diao",
    "name": "大鹏金翅雕",
    "type": "character",
@@ -1471,6 +2671,41 @@
    "community": 27
   },
   {
+   "id": "dingfeng-dan",
+   "name": "定风丹",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    21,
+    59
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 86
+  },
+  {
+   "id": "dingyan-zhu",
+   "name": "定颜珠",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    38
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 87
+  },
+  {
    "id": "dujiaosi-dawang",
    "name": "独角兕大王",
    "type": "character",
@@ -1488,6 +2723,23 @@
    "weighted_degree": 12.5,
    "betweenness": 5.45,
    "community": 10
+  },
+  {
+   "id": "duoxin-jing",
+   "name": "多心经",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    19
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 88
   },
   {
    "id": "erlangshen",
@@ -1527,6 +2779,74 @@
    "weighted_degree": 0,
    "betweenness": 0.0,
    "community": 28
+  },
+  {
+   "id": "feilong-baozhang",
+   "name": "飞龙宝杖",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    21
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 89
+  },
+  {
+   "id": "fengchi-zijin-guan",
+   "name": "凤翅紫金冠",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    3
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 90
+  },
+  {
+   "id": "fengxian-junhou",
+   "name": "凤仙郡郡侯",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    87
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 91
+  },
+  {
+   "id": "fo-benxing-jing",
+   "name": "佛本行经",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    99
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 92
   },
   {
    "id": "gaocuilan",
@@ -1662,6 +2982,23 @@
    "community": 32
   },
   {
+   "id": "haomao-jia-zijinling",
+   "name": "毫毛假紫金铃",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    71
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 93
+  },
+  {
    "id": "heixiong-jing",
    "name": "黑熊精",
    "type": "character",
@@ -1720,6 +3057,23 @@
    "community": 33
   },
   {
+   "id": "huagan-fangtian-ji",
+   "name": "画杆方天戟",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    3
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 94
+  },
+  {
    "id": "huangfeng-guai",
    "name": "黄风怪",
    "type": "character",
@@ -1741,6 +3095,24 @@
    "community": 11
   },
   {
+   "id": "huangjin-sheng",
+   "name": "幌金绳",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    34,
+    35
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 95
+  },
+  {
    "id": "huangmei-laofo",
    "name": "黄眉老佛",
    "type": "character",
@@ -1760,6 +3132,94 @@
    "weighted_degree": 16.5,
    "betweenness": 74.0,
    "community": 12
+  },
+  {
+   "id": "huangshi-jing",
+   "name": "黄狮精",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    89,
+    90
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 6,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 96
+  },
+  {
+   "id": "huli-lingpai",
+   "name": "令牌（虎力大仙）",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    45
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 97
+  },
+  {
+   "id": "hunshi-mowang",
+   "name": "混世魔王",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    2
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 98
+  },
+  {
+   "id": "huode-xingjun",
+   "name": "火德星君",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    51,
+    52
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 99
+  },
+  {
+   "id": "huojian-qiang",
+   "name": "火尖枪",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    41,
+    43
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 100
   },
   {
    "id": "huoyanshan-tudi",
@@ -1817,6 +3277,28 @@
    "community": 35
   },
   {
+   "id": "jiangyao-baozhang",
+   "name": "降妖宝杖",
+   "type": "artifact",
+   "aliases": [
+    "降妖杖"
+   ],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    22,
+    52,
+    88,
+    89
+   ],
+   "chapter_count": 4,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 101
+  },
+  {
    "id": "jiaye",
    "name": "迦叶",
    "type": "character",
@@ -1837,6 +3319,23 @@
    "community": 7
   },
   {
+   "id": "jiedu-dan",
+   "name": "解毒丹",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    73
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 102
+  },
+  {
    "id": "jieyin-fozu",
    "name": "接引佛祖",
    "type": "character",
@@ -1854,6 +3353,25 @@
    "community": 7
   },
   {
+   "id": "jin-boyu-rulai",
+   "name": "金钵盂（如来）",
+   "type": "artifact",
+   "aliases": [
+    "金钵盂"
+   ],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    58
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 103
+  },
+  {
    "id": "jinchi-zhanglao",
    "name": "金池长老",
    "type": "character",
@@ -1869,6 +3387,40 @@
    "weighted_degree": 1.0,
    "betweenness": 0.0,
    "community": 36
+  },
+  {
+   "id": "jindansha",
+   "name": "金丹砂",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    52
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 104
+  },
+  {
+   "id": "jing-longwang",
+   "name": "井龙王",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    38
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 105
   },
   {
    "id": "jingangzhuo",
@@ -1920,6 +3472,60 @@
    "weighted_degree": 3.0,
    "betweenness": 0.0,
    "community": 13
+  },
+  {
+   "id": "jingu-er-jin",
+   "name": "金箍儿",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    8,
+    42
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 106
+  },
+  {
+   "id": "jingu-er-jin4",
+   "name": "禁箍儿",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    8,
+    17
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 107
+  },
+  {
+   "id": "jinguangsi-baota",
+   "name": "金光寺宝塔",
+   "type": "place",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    62,
+    63
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 108
   },
   {
    "id": "jingubang",
@@ -1975,6 +3581,23 @@
    "community": 38
   },
   {
+   "id": "jingxi-gui",
+   "name": "精细鬼",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    33
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 109
+  },
+  {
    "id": "jinjiao-yinjiao",
    "name": "金角银角",
    "type": "group",
@@ -1998,6 +3621,48 @@
    "community": 5
   },
   {
+   "id": "jinlan-jiasha",
+   "name": "锦襕袈裟",
+   "type": "artifact",
+   "aliases": [
+    "锦澜袈裟"
+   ],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    8,
+    12,
+    16,
+    17,
+    18,
+    45
+   ],
+   "chapter_count": 6,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 110
+  },
+  {
+   "id": "jinnao",
+   "name": "金铙",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    65,
+    66
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 111
+  },
+  {
    "id": "jinsheng-gong-niangniang",
    "name": "金圣宫娘娘",
    "type": "character",
@@ -2013,6 +3678,99 @@
    "weighted_degree": 5.0,
    "betweenness": 0.0,
    "community": 4
+  },
+  {
+   "id": "jinxiang-baiyugui",
+   "name": "金厢白玉圭",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    37,
+    38
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 112
+  },
+  {
+   "id": "jiuban-tongchui",
+   "name": "九瓣铜锤",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    49
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 113
+  },
+  {
+   "id": "jiuchi-dingpa",
+   "name": "九齿钉耙",
+   "type": "artifact",
+   "aliases": [
+    "九齿钉钯"
+   ],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    18,
+    50,
+    52,
+    76,
+    82,
+    89
+   ],
+   "chapter_count": 6,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 114
+  },
+  {
+   "id": "jiuge-kulou-xianglian",
+   "name": "九个骷髅项链",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    22
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 115
+  },
+  {
+   "id": "jiugu-cha",
+   "name": "九股叉",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    3
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 116
   },
   {
    "id": "jiuhuan-xizhang",
@@ -2051,6 +3809,23 @@
    "community": 0
   },
   {
+   "id": "jiuming-haomao",
+   "name": "救命毫毛",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    75
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 117
+  },
+  {
    "id": "jiutou-chong",
    "name": "九头虫",
    "type": "character",
@@ -2070,6 +3845,58 @@
    "weighted_degree": 30.5,
    "betweenness": 85.99,
    "community": 14
+  },
+  {
+   "id": "jiuye-lingzhicao",
+   "name": "九叶灵芝草",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    62,
+    63
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 118
+  },
+  {
+   "id": "jiuzhuan-huanhun-dan",
+   "name": "九转还魂丹",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    39
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 119
+  },
+  {
+   "id": "kouhong",
+   "name": "寇洪",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    97
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 120
   },
   {
    "id": "kuimulang",
@@ -2167,6 +3994,23 @@
    "community": 11
   },
   {
+   "id": "lingli-chong",
+   "name": "伶俐虫",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    33
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 121
+  },
+  {
    "id": "lishan-laomu",
    "name": "黎山老母",
    "type": "character",
@@ -2222,6 +4066,40 @@
    "weighted_degree": 62.5,
    "betweenness": 4.62,
    "community": 3
+  },
+  {
+   "id": "luotai-quanshui",
+   "name": "落胎泉水",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    53
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 122
+  },
+  {
+   "id": "miefaguo-guwang",
+   "name": "灭法国王",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    85
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 2,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 123
   },
   {
    "id": "milefo",
@@ -2402,6 +4280,40 @@
    "community": 46
   },
   {
+   "id": "ousi-buyun-lv",
+   "name": "藕丝步云履",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    3
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 124
+  },
+  {
+   "id": "panlong-guaizhang",
+   "name": "蟠龙拐杖",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    79
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 125
+  },
+  {
    "id": "pantaoyuan-tudi",
    "name": "蟠桃园的土地",
    "type": "character",
@@ -2436,6 +4348,23 @@
    "community": 48
   },
   {
+   "id": "pilanpo",
+   "name": "毗蓝婆",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    73
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 126
+  },
+  {
    "id": "puti-zushi",
    "name": "菩提祖师",
    "type": "character",
@@ -2457,6 +4386,24 @@
    "community": 15
   },
   {
+   "id": "qingfeng-mingyue",
+   "name": "清风明月",
+   "type": "group",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    24,
+    26
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 127
+  },
+  {
    "id": "qingshijing",
    "name": "青狮精",
    "type": "character",
@@ -2472,6 +4419,24 @@
    "weighted_degree": 10.0,
    "betweenness": 0.0,
    "community": 6
+  },
+  {
+   "id": "qixing-jian",
+   "name": "七星剑",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    32,
+    35
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 128
   },
   {
    "id": "qujing-tuandui",
@@ -2531,6 +4496,60 @@
    "community": 0
   },
   {
+   "id": "renshenguo",
+   "name": "人参果",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 1,
+   "primary_entry": [
+    "topic-008"
+   ],
+   "chapter_appearances": [
+    24,
+    26
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 129
+  },
+  {
+   "id": "renshenguo-beitou-sanmei",
+   "name": "人参果（被偷三枚）",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    24
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 130
+  },
+  {
+   "id": "renshenguo-shu",
+   "name": "人参果树",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    25
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 131
+  },
+  {
    "id": "renwu-fenlei-zengbu",
    "name": "人物分类增补",
    "type": "system",
@@ -2565,6 +4584,24 @@
    "weighted_degree": 0,
    "betweenness": 0.0,
    "community": 52
+  },
+  {
+   "id": "renzhong-dai",
+   "name": "人种袋",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    65,
+    66
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 132
   },
   {
    "id": "rizhi-gongcao",
@@ -2605,6 +4642,23 @@
    "weighted_degree": 40.5,
    "betweenness": 162.67,
    "community": 7
+  },
+  {
+   "id": "ruyi-pidai",
+   "name": "如意皮袋",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    41
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 133
   },
   {
    "id": "ruyi-zhenxian",
@@ -2793,6 +4847,58 @@
    "community": 0
   },
   {
+   "id": "shelizi-fobao",
+   "name": "舍利子佛宝",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    62,
+    63
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 134
+  },
+  {
+   "id": "shelizi-linglong-neidan",
+   "name": "舍利子玲珑内丹",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    31
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 135
+  },
+  {
+   "id": "shiba-luohan",
+   "name": "十八罗汉",
+   "type": "group",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    52
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 136
+  },
+  {
    "id": "shituoling-sanmo",
    "name": "狮驼岭三魔",
    "type": "group",
@@ -2965,6 +5071,23 @@
    "weighted_degree": 211.0,
    "betweenness": 459.86,
    "community": 3
+  },
+  {
+   "id": "suozi-huangjin-jia",
+   "name": "锁子黄金甲",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    3
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 137
   },
   {
    "id": "taibai-jinxing",
@@ -3177,6 +5300,24 @@
    "community": 1
   },
   {
+   "id": "tianzhu-zhen-gongzhu",
+   "name": "天竺国真公主",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    93,
+    95
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 138
+  },
+  {
    "id": "tieshan-gongzhu",
    "name": "铁扇公主",
    "type": "character",
@@ -3285,6 +5426,23 @@
    "community": 60
   },
   {
+   "id": "tuolong",
+   "name": "鼍龙",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    43
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 139
+  },
+  {
    "id": "tuoluozhuang",
    "name": "驼罗庄",
    "type": "place",
@@ -3377,6 +5535,24 @@
    "community": 14
   },
   {
+   "id": "wansheng-longwang",
+   "name": "万圣龙王",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    62,
+    63
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 140
+  },
+  {
    "id": "wenshu-puxian",
    "name": "文殊与普贤",
    "type": "group",
@@ -3431,6 +5607,58 @@
    "community": 63
   },
   {
+   "id": "wujiguo-taizi",
+   "name": "乌鸡国太子",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    37,
+    38
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 141
+  },
+  {
+   "id": "wujiguo-wanghou",
+   "name": "乌鸡国王后",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    38
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 142
+  },
+  {
+   "id": "wujin-dan",
+   "name": "乌金丹",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    69
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 143
+  },
+  {
    "id": "wuxingshan",
    "name": "五行山",
    "type": "place",
@@ -3448,6 +5676,23 @@
    "community": 1
   },
   {
+   "id": "wuzi-jing",
+   "name": "无字经",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    98
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 144
+  },
+  {
    "id": "xiabing",
    "name": "虾兵",
    "type": "character",
@@ -3463,6 +5708,23 @@
    "weighted_degree": 3.0,
    "betweenness": 0.0,
    "community": 64
+  },
+  {
+   "id": "xianghua-baozhu",
+   "name": "香花宝烛",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    83
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 145
   },
   {
    "id": "xiaoyao",
@@ -3537,6 +5799,93 @@
    "community": 13
   },
   {
+   "id": "xiniujiao",
+   "name": "犀牛角",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    92
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 146
+  },
+  {
+   "id": "xiniujiao-zhenku",
+   "name": "犀牛角（镇库）",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    92
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 147
+  },
+  {
+   "id": "xiuhua-zhen",
+   "name": "绣花针",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    73
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 148
+  },
+  {
+   "id": "yalongdong-laomu",
+   "name": "压龙洞老母",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    34
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 149
+  },
+  {
+   "id": "yangzhi-yujingping",
+   "name": "羊脂玉净瓶",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    33,
+    34,
+    35
+   ],
+   "chapter_count": 3,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 150
+  },
+  {
    "id": "yaoguai-puxi",
    "name": "妖怪谱系",
    "type": "system",
@@ -3588,6 +5937,23 @@
    "community": 68
   },
   {
+   "id": "yinyang-erqi-ping",
+   "name": "阴阳二气瓶",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    75
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 151
+  },
+  {
    "id": "youlai-youqu",
    "name": "有来有去",
    "type": "character",
@@ -3603,6 +5969,24 @@
    "weighted_degree": 1.0,
    "betweenness": 0.0,
    "community": 69
+  },
+  {
+   "id": "youzi-zhenjing",
+   "name": "有字真经",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    98,
+    99
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 152
   },
   {
    "id": "yuanshoucheng",
@@ -3687,6 +6071,59 @@
    "community": 71
   },
   {
+   "id": "yuhuazhou-sanwangzi",
+   "name": "玉华州三王子",
+   "type": "group",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    88,
+    90
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 153
+  },
+  {
+   "id": "yujingping-guanyin",
+   "name": "玉净瓶（观音）",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    26,
+    42
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 154
+  },
+  {
+   "id": "yulan",
+   "name": "鱼篮",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    49
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 155
+  },
+  {
    "id": "yumian-huli",
    "name": "玉面狐狸",
    "type": "character",
@@ -3723,6 +6160,41 @@
    "weighted_degree": 6.5,
    "betweenness": 0.09,
    "community": 72
+  },
+  {
+   "id": "zhaoyaojing-tuota",
+   "name": "照妖镜（托塔天王）",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    6,
+    61
+   ],
+   "chapter_count": 2,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 156
+  },
+  {
+   "id": "zhaoyaojing-wenshu",
+   "name": "照妖镜（文殊）",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    39
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 157
   },
   {
    "id": "zhenyuan-daxian",
@@ -3841,6 +6313,40 @@
    "community": 0
   },
   {
+   "id": "zhujie-gangbian",
+   "name": "竹节钢鞭",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    43
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 158
+  },
+  {
+   "id": "zhuzi-guwang",
+   "name": "朱紫国王",
+   "type": "character",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    69
+   ],
+   "chapter_count": 1,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 159
+  },
+  {
    "id": "zijin-boyu",
    "name": "紫金钵盂",
    "type": "artifact",
@@ -3856,6 +6362,25 @@
    "weighted_degree": 3.0,
    "betweenness": 0.0,
    "community": 0
+  },
+  {
+   "id": "zijin-honghulu",
+   "name": "紫金红葫芦",
+   "type": "artifact",
+   "aliases": [],
+   "entry_count": 0,
+   "primary_entry": [],
+   "chapter_appearances": [
+    33,
+    34,
+    35
+   ],
+   "chapter_count": 3,
+   "doc_mentions": 0,
+   "degree": 0,
+   "weighted_degree": 0,
+   "betweenness": 0.0,
+   "community": 160
   },
   {
    "id": "zijinling",
