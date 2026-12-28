@@ -212,7 +212,7 @@ xiyouji/
 ```bash
 cd scripts
 pip install -r requirements.txt
-python word_frequency.py --input ../source/原文/西游记-全文.txt --output output/data/word_freq.json
+python word_frequency.py --input ../source/原文/分回/第001回.md --output output/data/word_freq.json
 ```
 
 ### 测试（pytest + Playwright E2E）

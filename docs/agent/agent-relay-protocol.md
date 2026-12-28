@@ -25,7 +25,7 @@
 校验器（stdlib-only·只读·不调度·不写盘）：
 
 ```bash
-python scripts/agent_protocol.py validate --file docs/agent/relay-runs/W1484/findings.json
+python scripts/agent_protocol.py validate --file docs/agent/relay-runs/<run-id>/findings.json   # 示例；relay-runs 已出库（W1520）·历史 run 存 git 历史
 python scripts/agent_protocol.py validate --kind handoff --file <handoff.json>
 python scripts/agent_protocol.py --self-test
 ```
@@ -261,7 +261,7 @@ Governor 命令：`approve`（审批 promotion）/`govern`（仲裁升级）/`li
 - **扫描范围（冻结）**：5 个允许根内 `.md` 共 **470 个文件**：`docs/11-方案报告`、`docs/agent`、`docs/10-方法论沉淀`、`docs/S4-学术投稿/06-文献`、`docs/S4-学术投稿/02-大纲与规划`。排除：正文 `docs/01-06`、`dataset/`、`source/`、`site/`、`archive/`、外链/`file:` 链接、空 fragment、代码块与行内代码。
 - **锚点集合口径**：GitHub 式 heading slug（小写、去标点、空格→`-`、重复标题后缀 `-N`）∪ 显式 `<a name/id>`；链接 fragment URL-decode 后精确匹配（大小写回退）。目标文件内 `.html` 支持 `id/name`；目标缺失单列。
 
-### 11.2 预扫结果（report 在 `docs/agent/relay-runs/W1496-anchor-drift/report.json`）
+### 11.2 预扫结果（report 原在 relay-runs/W1496-anchor-drift/——relay-runs 已出库 W1520·git 历史可恢复）
 
 | 指标 | 数值 |
 |---|---|

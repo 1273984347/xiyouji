@@ -1,3 +1,10 @@
+### W1567（2026-12-29）：T22 权威面死指针清理批
+
+> **来源**：用户令「继续」——按排程 T22（权威面死指针清理批·B9/L-34 清偿）开工
+> - **T1**：十四文件甄别清理——根 README 与 README.en 词频示例改分回实名（source/原文/分回/第001回.md）；协议边界速查两行实名修正（第001回-灵根育孕源流出.md / 可视化数据正确性断言方法论.md）；统计口径口径来源行去死路径留名注 git 历史；文档规范两处（W858 框架交付物落盘位改口至 docs/11-方案报告 现役分区+索引行重指向批次 CHANGELOG 文件行登记）；DESIGN 七处瘦身报告引用去路径留名+注 git 历史（bd574a080）；坑表正本三处与 relay 协议两处与 closeout 提示词一处同口径（relay-runs 已出库 W1520）；**复扫终验权威面 0 残留**（CHANGELOG/台账历史行按 L-34 口径豁免）；L-34 缩窄至挂槽候选——评估结论=建议挂第 89 槽（权威面域常跑·路径字面存在性·豁免 CHANGELOG/台账历史行/archive/ 前缀/遗留总账证据引用），挂槽须四处同步（GATES/EXPECTED_SECTION_NAMES/_FULL_ONLY/gates 正本计数 88 至 89）且属门禁脚本改动须作者批准，TODOS T22 销号
+> - **验证（全绿）**：preflight PASS（取号时点）+ check-spec 四检过 + cascade dry-run 全过 + verify_delivery 全量绿 + 复扫终验 0 残留
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：README.md、README.en.md、DESIGN.md、docs/00-导读/协议边界速查.md、docs/00-导读/统计口径说明.md、docs/00-导读/文档规范.md、docs/00-导读/遗留总账.md、docs/10-方法论沉淀/README.md、docs/agent/closeout-agent-prompt.md、docs/agent/agent-relay-protocol.md、docs/agent/archive-criteria/pitfalls-topics/flow-collab.md、docs/agent/archive-criteria/pitfalls-topics/git-concurrency.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md
 ### W1566（2026-12-28）：T21 私有仓治理可见性与对账批
 
 > **来源**：用户令「继续」——按排程 T21（私有仓治理可见性与对账批）开工
@@ -942,7 +949,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1566），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1567），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
