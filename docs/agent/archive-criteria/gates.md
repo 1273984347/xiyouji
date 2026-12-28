@@ -26,7 +26,7 @@
 | **L1 快检** | 文档面门禁（`--scope docs`） | `py -3 scripts/verify_delivery.py --scope docs` | L0 | L1 快检 |
 | **L2 同步** | stats / docs_index / rebuild_section / search_index / CSP | 各重建脚本（见本文件「真相源与生成物」节） | L1 | — （stock 无独立层） |
 | **L3 渲染与探针** | 探针三件（body/graphic 对比度 + 渲染档案） | `node scripts/svg_text_contrast_probe.js …` · `_w1266_render_legend.py` | L2 | L2 渲染 |
-| **L4 全量 verify** | 86 槽全量（`--scope full`） | `py -3 scripts/verify_delivery.py --scope full` | L3 | L3–L6 打包 |
+| **L4 全量 verify** | 89 槽全量（`--scope full`） | `py -3 scripts/verify_delivery.py --scope full` | L3 | L3–L6 打包 |
 | **L5 单测** | pytest tests/unit（含 W1461/W1474 判据、C7 体积窗） | `py -3 -m pytest tests/unit -q` | L4 | L7–L8 打包 |
 | **L6 CI 预演** | `ci_sim`（重生成、两个口径探针、工作树干净断言） | `py -3 scripts/ci_sim.py` | L5 | L9–L10 打包 |
 
@@ -64,7 +64,7 @@
 
 ### 4.2 交付门禁体系（verify_delivery.py，pre-commit 强制）
 
-> **pre-commit 钩子链（`.githooks/pre-commit`·W1397 根修后为唯一权威提交门禁）**：① gitleaks 敏感信息拦截（不可用则显式 WARN）→ ② `verify_delivery.py --scope auto`（下列 1–86 槽）→ **③ `check_no_brand_refs.py` 品牌字面量守卫（W1421 上提·fail-closed：退出码 1=有新增命中 / 2=判据未执行，两者皆拦）** → ④ 提交前三问提醒 → ⑤ 领先未推送提醒 → ⑥ 残留件计数。
+> **pre-commit 钩子链（`.githooks/pre-commit`·W1397 根修后为唯一权威提交门禁）**：① gitleaks 敏感信息拦截（不可用则显式 WARN）→ ② `verify_delivery.py --scope auto`（下列 1–89 槽）→ **③ `check_no_brand_refs.py` 品牌字面量守卫（W1421 上提·fail-closed：退出码 1=有新增命中 / 2=判据未执行，两者皆拦）** → ④ 提交前三问提醒 → ⑤ 领先未推送提醒 → ⑥ 残留件计数。
 > **为什么 ③ 要上提（W1421 实证）**：该守卫此前**只在 CI `security.yml` 跑**，本地提交面不跑 ⇒ W1412 在 CHANGELOG/归档/台账/spec 写下宿主机品牌字面量时本地全绿，攒 18 笔后才在推送时判红。「判据存在但不在提交面」等于拦不住，与「把纪律变成提交前判据」的取向相悖。
 > **存量基线**：`scripts/output/_brand_refs_baseline.json`（10 条·禁改面历史文献：CHANGELOG 历史段 / archive 归档 / 台账历史行 / 历史批 spec）。判据仍是**零新增**——按「文件 + 归一化整行」指纹放行，换一句话写同一个词照样判红（基线不是文件白名单）。
 
@@ -299,7 +299,7 @@ B 规格的门禁判红（负对照 `expect=PASS` 尤其被串扰误判成判据
 | MUT-006 | 腐蚀插件 | 还原 `""X""` 双引号翻倍 | 红·`硬错误` |
 | MUT-007 | 40 chapter双源 | 内嵌 `total_chapters` 100→99 | 红·`漂移 1 项` |
 | MUT-008 | 46 搜索索引 | 篡改索引条目标题 | 红·`条目数 期望` |
-| MUT-009 | 41 AGENTS分层 | 破坏 gates.md 顶槽（第 86 条）编号形态 | 红·`1 FAIL` |
+| MUT-009 | 41 AGENTS分层 | 破坏 gates.md 顶槽（第 89 条）编号形态 | 红·`文档口径体检` |
 | MUT-010 | 36 孤立选择器 | 注入残缀行 + 下行 `{` | 红·`违例 1 处` |
 | MUT-011 | 34（负对照） | 插入无关 CSS 注释 | **绿** |
 | MUT-012 | 54（负对照） | 新增合法条目（全新 E-401） | **绿** |

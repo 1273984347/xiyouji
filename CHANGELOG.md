@@ -1,3 +1,10 @@
+### W1576（2026-12-29）：对抗审查专项批
+
+> **来源**：用户令「排」——对抗审查触发器 37/40 硬拦前清偿（check_audit_trigger --emit-prompt 机发派发·general-purpose 审查员只读执行 A-G 七项）
+> - **T1**：对抗审查报告落盘（W1537-W1573 区间 37 批·总体判定=声明主体成立·无 P0）——P1-1 登记遗留总账 **L-36**（14 批未推送致备份/拨测休眠·清偿=push 口令或备份解耦批准）；P2-1 登记 **L-37**（第 89 槽扫描器 scripts/site 前缀盲区+Windows 大小写盲判）；P2-2 登记 **L-38**（W1544 退役面注记 sweep 7+ 处·第 89 槽豁免口径内「残留 0」为口径内真）；**P2-3/P2-4/P2-5 本批即修**（正本 gates 三处 86 旧值字面改 89+标记改绑文档口径体检/文档规范 366-371 两行 W1542 后口径改齐/push_mirror_backup docstring 改专用仓口径）；P3 十条留痕本报告；审查员报告全文入库；台账 token「对抗审查已派发」；模板校准戳刷 W1576（收尾义务 7）
+> - **验证（全绿）**：preflight PASS（三哨对齐·遗留总账账实一致）+ check-spec 四检过 + cascade dry-run 全过 + verify_delivery 全量绿（92 段·第 89 槽通过）+ test_mutation_specs 11 passed（MUT-009 顶槽锚/标记同步）
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：docs/11-方案报告/审查与评审/对抗审查报告-W1537-W1573-2026-12-29.md、docs/agent/adversarial-audit-prompt.md、docs/agent/archive-criteria/gates.md、docs/00-导读/文档规范.md、docs/00-导读/遗留总账.md、scripts/push_mirror_backup.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md
 ### W1575（2026-12-29）：L-35 清偿批
 
 > **来源**：Muse 交付 L-35 补件（graph-supplement-88·私仓提交 c2ed6c1）——用户中转 Muse 接件消息，本批拉取验证并覆盖升轨
@@ -998,7 +1005,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1575），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1576），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

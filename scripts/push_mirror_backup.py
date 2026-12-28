@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """push_mirror_backup.py — 仓库备份链（W1569·T18 方案 a·用户批准）。
 
-把当前 main 推到私有远端 xiyouji-private 的 public-mirror 孤儿分支（两仓无共同历史，
-禁推其 main）。推送后 ls-remote 双端校验 SHA 一致；失败/不一致 exit 非 0。
+把当前 main 推到专用私有备份仓 xiyouji-backup 的 public-mirror 孤儿分支。
+推送后 ls-remote 双端校验 SHA 一致；失败/不一致 exit 非 0。
 
 用法：
     python scripts/push_mirror_backup.py                # 推送+校验
@@ -41,7 +41,7 @@ def run(cmd):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="主仓 main -> 私有远端 public-mirror 备份推送")
-    ap.add_argument("--remote", default=DEFAULT_REMOTE)
+    ap.add_argument("--remote", default=DEFAULT_REMOTE, help="默认 backup（专用备份仓）")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
 

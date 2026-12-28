@@ -1,0 +1,21 @@
+{
+  "batch": "W1576",
+  "steps": {
+    "sync": [],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json",
+      "scripts/output/_vermilion_solid_cache.json"
+    ],
+    "sync2": []
+  },
+  "step_seconds": {
+    "sync": 0.5,
+    "gate": 250.6,
+    "sync2": 0.5,
+    "closestatus": 30.4,
+    "regsurface": 0.2,
+    "mutation": 100.9,
+    "csp": 1.8,
+    "cspcheck": 1.2
+  }
+}
