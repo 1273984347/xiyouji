@@ -1,0 +1,60 @@
+{
+  "batch": "W1579",
+  "steps": {
+    "cascade": [],
+    "archive": [],
+    "rebuild": [],
+    "precheck": [],
+    "selfref": [],
+    "add": [],
+    "pycompile": [],
+    "backfill": [],
+    "stats": [],
+    "versions": [],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "site/rss.xml"
+    ],
+    "entrymap": [],
+    "docnums": [],
+    "regsurface": [],
+    "mutation": [],
+    "csp": [],
+    "cspcheck": [],
+    "sync": [],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json",
+      "scripts/output/_vermilion_solid_cache.json"
+    ],
+    "sync2": []
+  },
+  "step_seconds": {
+    "cascade": 11.4,
+    "archive": 0.3,
+    "rebuild": 0.1,
+    "precheck": 2.0,
+    "selfref": 1.9,
+    "add": 0.1,
+    "pycompile": 0.3,
+    "backfill": 0.6,
+    "stats": 8.3,
+    "versions": 0.1,
+    "refreshartifacts": 49.5,
+    "index": 5.1,
+    "entrymap": 2.8,
+    "docnums": 0.0,
+    "regsurface": 0.2,
+    "mutation": 115.5,
+    "csp": 1.8,
+    "cspcheck": 1.2,
+    "sync": 0.5,
+    "gate": 253.4,
+    "sync2": 0.5,
+    "closestatus": 29.5
+  }
+}

@@ -979,7 +979,7 @@ if (!data || data.length === 0) {
 `modernization/brand/assets/`：`seal-mark.svg` / `wordmark-light.svg` / `og-cover.svg` / `icon-512.svg` /
 `icon-maskable-512.svg` / `favicon-32.svg`（SVG 矢量源）。
 生成：`python modernization/brand/generate_assets.py`；预览：`modernization/brand/preview.html`。
-落地顺序（改页面）见 `modernization/brand/README.md` §9，另批执行。
+落地顺序（改页面）见 brand 目录 README §9（modernization/brand 为用户令本地排除件·不入仓·仅本机可见），另批执行。
 
 ## 13. 双品牌令牌与迁移期双轨（Taste-Skill · T12 / W1553）
 

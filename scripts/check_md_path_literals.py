@@ -70,6 +70,9 @@ AUTH_DIR_EXEMPT = {
 
 # 路径字面：仓库相对形态 + 仓库扩展名；(?<!archive/) 豁免声明惯例指针，(?<!/) 豁免 URL 片段
 # W1577（L-37 清偿）：前缀补 scripts/site（权威面散文引用脚本/站点文件同为路径字面）
+# W1578：modernization/brand 为用户令本地排除件（.git/info/exclude·不入仓）——引用属
+# 本地产物指针，磁盘判定在 CI 必误报，故整前缀豁免（同 archive/ 声明惯例精神）。
+LOCAL_ONLY_PREFIX = "modernization/brand/"
 PATH_RE = re.compile(
     r"(?<!archive/)(?<!/)((?:docs|source|assets|dataset|modernization|packaging|mcp-server|scripts|site)"
     r"/[A-Za-z0-9\u4e00-\u9fff._/\-]+\.(?:md|py|json|js|html|txt|yml|yaml|jsonld|webmanifest|xml|csv))"
@@ -109,6 +112,8 @@ def scan_tree(root):
             continue
         for i, line in enumerate(text.splitlines(), 1):
             for m in PATH_RE.findall(line):
+                if m.startswith(LOCAL_ONLY_PREFIX):
+                    continue
                 if not exists_cs(root, m):
                     hits.append((m, f"{rel}:{i}"))
     return hits, count
