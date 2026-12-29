@@ -26,7 +26,7 @@
 
 【第 3 步 · 结构与历史（深挖时）】
 6. STRUCTURE.md → 目录结构
-7. scripts/output/file-index.md → 反向索引（文件 → W → 改动）
+7. file-index（W1521 退役）→ 反向检索改用 git log（文件 → W → 改动）
 8. CHANGELOG.md → 正向时间线（每 W 附来源/执行/验证/状态四件套）
 
 【第 4 步 · 干活铁律】

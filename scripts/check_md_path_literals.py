@@ -52,11 +52,22 @@ AUTH_DIRS = [
 AUTH_DIR_EXEMPT = {
     "docs/00-导读/W批次编号对账表.md",
     "docs/00-导读/遗留总账.md",
+    # W1577：坑表叙事=历史教训记录（同 CHANGELOG 性质·正文引用旧脚本路径属叙事不判）
+    "docs/agent/archive-criteria/pitfalls-topics/cascade-changelog.md",
+    "docs/agent/archive-criteria/pitfalls-topics/css-visual.md",
+    "docs/agent/archive-criteria/pitfalls-topics/data-trust.md",
+    "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md",
+    "docs/agent/archive-criteria/pitfalls-topics/git-concurrency.md",
+    "docs/agent/archive-criteria/pitfalls-topics/js-csp-runtime.md",
+    # W1577：E1 铁律=历史事故记录表；归档分卷=退役机制手册（同叙事豁免）
+    "docs/10-方法论沉淀/E1铁律.md",
+    "docs/10-方法论沉淀/归档分卷维护手册.md",
 }
 
 # 路径字面：仓库相对形态 + 仓库扩展名；(?<!archive/) 豁免声明惯例指针，(?<!/) 豁免 URL 片段
+# W1577（L-37 清偿）：前缀补 scripts/site（权威面散文引用脚本/站点文件同为路径字面）
 PATH_RE = re.compile(
-    r"(?<!archive/)(?<!/)((?:docs|source|assets|dataset|modernization|packaging|mcp-server)"
+    r"(?<!archive/)(?<!/)((?:docs|source|assets|dataset|modernization|packaging|mcp-server|scripts|site)"
     r"/[A-Za-z0-9\u4e00-\u9fff._/\-]+\.(?:md|py|json|js|html|txt|yml|yaml|jsonld|webmanifest|xml|csv))"
 )
 
@@ -94,10 +105,31 @@ def scan_tree(root):
             continue
         for i, line in enumerate(text.splitlines(), 1):
             for m in PATH_RE.findall(line):
-                target = os.path.join(root, m.replace("/", os.sep))
-                if not os.path.exists(target):
+                if not exists_cs(root, m):
                     hits.append((m, f"{rel}:{i}"))
     return hits, count
+
+_dirs_cache = {}
+
+def _listdir_cs(dirpath):
+    """目录 listings 缓存（供大小写敏感存在性判定）。"""
+    key = os.path.normcase(dirpath)
+    if key not in _dirs_cache:
+        try:
+            _dirs_cache[key] = os.listdir(dirpath)
+        except OSError:
+            _dirs_cache[key] = None
+    return _dirs_cache[key]
+
+def exists_cs(root, relpath):
+    """大小写敏感存在性判定（W1228 陷阱：Windows os.path.exists 放行大小写错写）。"""
+    cur = root
+    for seg in relpath.replace("/", os.sep).split(os.sep):
+        listing = _listdir_cs(cur)
+        if listing is None or seg not in listing:
+            return False
+        cur = os.path.join(cur, seg)
+    return os.path.isfile(cur)
 
 
 def run_gate(root=ROOT):

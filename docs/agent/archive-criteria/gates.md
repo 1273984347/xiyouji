@@ -163,7 +163,7 @@
 - C1 结构存在性——模板必须含四项**完整标签串**：`<div class="cite-block">`（第 28 槽 C3）、
   `<div id="dataSource">`（C1/C2/C4 扫描锚点）、`<meta name="description"`（第 26 槽 R1）、
   `<!-- chart-degrade:`（第 30 槽）。**类名 / CSS 选择器命中一律不算证据**。
-  `--target site/data/xxx.html` 时连同新页一起验（`--post` 的第 8 步）。
+  `--target site/data/81-hardships.html` 时连同新页一起验（`--post` 的第 8 步）。
 - C2 检索可复算——`--evidence KEYWORD [--scope all]` 输出命中行号、行文本与形态
   （结构 / CSS / 注释 / 其他）；命中全是非结构时显式告警「类名不构成结构存在的证据」。
 - 默认只约束模板：历史页有各自的合规形态，全量套新契约会误伤存量。

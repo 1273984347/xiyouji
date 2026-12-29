@@ -1,3 +1,10 @@
+### W1577（2026-12-29）：第89槽 CI 红修复批
+
+> **来源**：首推 16 笔后 CI Delivery Gate 稳定红（attempt1/2 双红·非瞬时）——第 89 槽（本会话新挂门禁）在 CI Linux 大小写敏感环境抓出 17 处权威面死路径字面（本地 Windows os.path.exists 大小写不敏感放行·即对抗审查 P2-1 预警的 W1228 陷阱实战命中）
+> - **T1**：第 89 槽扫描器升级清偿 L-37——① PATH_RE 前缀补 scripts/site ② exists 改 exists_cs 逐目录大小写敏感判定（W1228 陷阱根治）③ 豁免补 E1铁律（历史事故表）/归档分卷（退役机制手册）；17 处死路径字面修复——README/README.en 语料示例改分回实名、INDEX 生成来源改口（生成器 W1539 退役）、协议边界速查 bar-chart 改现存可视化页、文档规范 file-index 三行去路径留名、DESIGN/CONTRIBUTING 同族、gates 示例换真实端点、新Agent启动Prompt 行改口、批次流水线 CRLF 案例去死路径；CI Linux 与本地判定已对齐
+> - **验证（全绿）**：preflight PASS + check-spec 四检过 + cascade dry-run 全过 + verify_delivery 全量绿（92 段含第 89 槽）+ 扫描器 --self-test 通过 + 大小写敏感枚举残留 0
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：scripts/check_md_path_literals.py、docs/00-导读/INDEX.md、docs/00-导读/协议边界速查.md、docs/00-导读/文档规范.md、docs/agent/archive-criteria/gates.md、CONTRIBUTING.md、README.md、README.en.md、DESIGN.md、docs/00-导读/新Agent启动Prompt.md、docs/10-方法论沉淀/批次交付流水线.md、docs/00-导读/遗留总账.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md
 ### W1576（2026-12-29）：对抗审查专项批
 
 > **来源**：用户令「排」——对抗审查触发器 37/40 硬拦前清偿（check_audit_trigger --emit-prompt 机发派发·general-purpose 审查员只读执行 A-G 七项）
@@ -1005,7 +1012,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1576），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1577），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
