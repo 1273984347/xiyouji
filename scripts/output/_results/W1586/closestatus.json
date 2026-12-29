@@ -1,0 +1,12 @@
+{
+ "step": "closestatus",
+ "batch": "W1586",
+ "verdict": "fail",
+ "exit_code": 1,
+ "mutations": [],
+ "writes": [],
+ "log_path": "",
+ "duration_ms": 32800,
+ "ts": "2026-12-29T20:28:15Z",
+ "env": {}
+}

@@ -38,3 +38,4 @@ tests/unit/test_w1383_mutation_step.py  test_mutation_step_calls_prepare_then_ap
 tests/unit/test_w1383_mutation_step.py  test_mutation_step_refuses_existing_worktree  # W1530 T7③：拒复用副本守卫随生命周期移入测试台，由 test_lab_refuses_reusing_existing_copy 承接
 modernization/tools/contract_schema.py  weight_scale_range  # W1552 once_call 薄包装内联 M2：单行 dict.get 内联至 in_weight_scale
 modernization/tools/relocate_content_links.py  entries  # W1552 once_call 薄包装内联 M4：index.json 读取内联至 run
+tests/unit/test_w1583_event_layer_v0.py  test_open_threads_honest_uncovered  # W1586 T28 后 thread 通道已覆盖：断言翻转为 balanced_after_t28（数据演化非退役·新函数同批落地）

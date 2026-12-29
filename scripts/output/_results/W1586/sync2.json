@@ -1,0 +1,12 @@
+{
+ "step": "sync2",
+ "batch": "W1586",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [],
+ "log_path": "",
+ "duration_ms": 500,
+ "ts": "2026-12-29T20:28:15Z",
+ "env": {}
+}

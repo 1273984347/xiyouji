@@ -1,3 +1,12 @@
+### W1586（2026-12-30）：T28C类因果线索口径与30条试点批
+
+> **来源**：用户令「开 T28（顺带采影子 2/2）」——Phase 1 出口判据与 T28 前半程一并落地
+> - **T1**：C 类口径 v0 落盘（划分规则四条+命名结构规范+不收录清单·AI 起草待作者终审定版）
+> - **T2**：30 条线索 60 笔 thread_open/close 双锚事件入 events.jsonl（跨弧长线 6+弧内自洽 24·锚点逐条实查哈希钉）——事件 20→80·覆盖 47→58 回·INV-24 五硬检查全绿·thread 配平未了结线索=0
+> - **T3**：影子 2/2 采集（立段后采·时序教训落定）+adapter 转写+diff 等价实证——Phase 1 出口判据达成
+> - **验证（全绿）**：check_invariants 21 pass 0 fail（INV-24 examined=80）+check-spec 四检+cascade dry-run+verify docs 绿
+> - **状态**：已落地（本地提交不推送·T28 后半程=作者终审口径定版后批量 150–200 条）。
+> - **文件**：docs/11-方案报告/设计与架构方案/2026-12-30-C类因果线索口径v0与试点记录.md、modernization/content/events/events.jsonl、modernization/content/events/manifest.json、docs/11-方案报告/设计与架构方案/2026-12-30-批次流水线状态机重构方案.md
 ### W1585（2026-12-30）：批次流水线重构Phase1协议先行批
 
 > **来源**：Phase 0 出口判据达成（W1584 用户确认九条锁版）后按方案 §6 Phase 1 开工
@@ -1076,7 +1085,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1585），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1586），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

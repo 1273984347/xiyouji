@@ -1,0 +1,16 @@
+{
+ "step": "index",
+ "batch": "W1586",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [
+  "docs/INDEX.md",
+  "site/data/search-index-docs.js",
+  "site/rss.xml"
+ ],
+ "log_path": "",
+ "duration_ms": 5100,
+ "ts": "2026-12-29T20:28:15Z",
+ "env": {}
+}

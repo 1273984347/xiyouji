@@ -48,7 +48,10 @@ def test_replay_clean(real):
     events, schema = real
     st, applied = er.replay(er.mainline_events(er.active_events(events)),
                             schema)
-    assert len(applied) == 20
+    # W1586：事件账随批增长 → 与 manifest.json 单源对账（W830 教训·禁字面钉数）
+    manifest_count = json.loads(
+        (EVENTS_DIR / "manifest.json").read_text(encoding="utf-8"))["event_count"]
+    assert len(applied) == manifest_count
     assert st["holders"]["jinlan-jiasha"] == "tangseng"
     assert st["holders"]["bajiaoshan"] == "sunwukong"
     assert st["trials"]["max_no"] == 4
@@ -82,11 +85,12 @@ def test_departures_query(real):
     assert r["rounds"][0]["to_chapter"] == 31
 
 
-def test_open_threads_honest_uncovered(real):
+def test_open_threads_balanced_after_t28(real):
+    # W1586 后 thread 通道已覆盖：30 条试点全配平（未了结=空）
     events, _ = real
     r = er.open_threads(events)
-    assert r["covered"] is False
-    assert "未覆盖" in r["statement"]
+    assert r["covered"] is True
+    assert r["open"] == []
 
 
 def test_supersede_filters_replay(real):
@@ -127,7 +131,9 @@ INV = {"id": "INV-24-events-layer", "statement": "事件层五硬检查（测试
 def test_inv24_passes_on_repo(ctx):
     res = ci.check_events_layer(ctx, INV)
     assert res["status"] == "pass", res.get("failures")
-    assert res["examined"] == 20
+    manifest_count = json.loads(
+        (EVENTS_DIR / "manifest.json").read_text(encoding="utf-8"))["event_count"]
+    assert res["examined"] == manifest_count
 
 
 # ------------------------------------------------------- INV-24 反例 ----

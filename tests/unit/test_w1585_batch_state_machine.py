@@ -232,7 +232,7 @@ class SelfTestEntrypointsTest(unittest.TestCase):
         # 真实事件账随批推进（施工期断言「处于合法态」而非钉死某一态）
         state = json.loads(r.stdout)["state"]
         self.assertIn(state, [None, "claimed", "in_flight", "gates_green",
-                              "closeout_done"])
+                              "closeout_done", "committed"])
 
 
 if __name__ == "__main__":
