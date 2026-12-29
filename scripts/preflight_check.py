@@ -786,6 +786,44 @@ def _step_resume_visibility(self_num, problems):
         print(f"OK    续接可见性：W{self_num} 已在 HANDOVER「当前在途」登记")
 
 
+def _step_batch_hygiene(self_num, problems):
+    """3.46) 批次卫生三检（W1581·用户令「为什么一直出现不解决」）：
+    ① TODOS/HANDOVER 头行主题禁 ·（· 是条目分隔符·主题含 · 会被切分）
+    ② spec 文件名精确断言（_w<N>_spec.json 不存在 → 51 槽静默跳过判据）
+    ③ 台账认领行存在性（认领缺失 preflight 只 WARN → 收官 chain_sync 才炸）
+    三项均由本会话 W1577-W1580 实证违反·升格为 preflight 开工硬判。"""
+    issues = []
+    # ① 头行主题禁 ·
+    for doc, label in [("TODOS.md", "TODOS"), ("HANDOVER.md", "HANDOVER")]:
+        fp = os.path.join(ROOT, doc)
+        if not os.path.isfile(fp):
+            continue
+        for i, ln in enumerate(open(fp, encoding="utf-8", errors="ignore").read().splitlines(), 1):
+            if "最后更新：" not in ln:
+                continue
+            entries = re.findall(r"（W\d{3,4}[^）]*）", ln)
+            for e in entries:
+                if "·" in e:
+                    issues.append(f"{label} 头行 L{i} 主题含分隔符 ·（会被切条目）：{e[:40]}")
+    # ② spec 文件名精确断言（--self 时检查）
+    if self_num is not None:
+        spec = os.path.join(ROOT, "scripts", "output", f"_w{self_num}_spec.json")
+        if not os.path.exists(spec):
+            issues.append(f"scripts/output/_w{self_num}_spec.json 不存在（spec 文件名必须精确 _w<N>_spec.json·带尾缀会导致 51 槽静默跳过）")
+    # ③ 台账认领行存在性
+    if self_num is not None:
+        ledger_fp = os.path.join(ROOT, "docs", "00-导读", "W批次编号对账表.md")
+        ledger = open(ledger_fp, encoding="utf-8", errors="ignore").read() if os.path.isfile(ledger_fp) else ""
+        if f"| W{self_num} |" not in ledger:
+            issues.append(f"台账无 W{self_num} 认领行（append-claim 须在开工前执行）")
+    if issues:
+        for x in issues:
+            print(f"FAIL  批次卫生：{x}")
+        problems.append("批次卫生三检未过（W1581·头行禁·+spec 文件名+认领行）")
+    else:
+        print("OK    批次卫生三检通过（头行无 ··spec 文件名精确·认领行在位）")
+
+
 def _step_ledger_edition(problems):
     """3.47) 台账「CHANGELOG 版段」列不得留占位（W1427）。
 
@@ -1037,6 +1075,8 @@ def main():
 
     # 3.45) 续接可见性（W1411·用户 2026-12-04 令）：开工即登记 TODOS §一 + HANDOVER 在途
     _step_resume_visibility(self_num, problems)
+    # 3.46) 批次卫生三检（W1581·头行禁·+spec 文件名+认领行）
+    _step_batch_hygiene(self_num, problems)
 
     # 3.455) 开批先预约（#16·W1453）：本批号须在有效预约集中（表缺失=不可判，不报）
     _rsv = read_reservations()

@@ -1,3 +1,10 @@
+### W1581（2026-12-29）：preflight 批次卫生三检升格
+
+> **来源**：用户令「为什么一直出现不解决」——四连错根因分析后按首批（低垂果实）实施三项机检升格
+> - **T1**：preflight_check.py 新增  挂 3.46 步——① TODOS/HANDOVER 头行主题禁 ·（· 是条目分隔符·含 · 的主题会被切分→形态失配红）② spec 文件名精确断言（scripts/output/_w<N>_spec.json 不存在即红——带尾缀名如 _w1577b 会导致 51 槽「判据不可执行本回合不判」静默跳过）③ 台账认领行存在性升格 FAIL（此前只 WARN·收官 chain_sync 才炸）；三项均由 W1577-W1580 实证违反升格硬判
+> - **验证（全绿）**：preflight PASS（含新 3.46 步 PASS）+ 正例/反例测试通过（spec 不存在→正确红；认领行缺失→正确红）+ check-spec 四检过 + cascade dry-run 全过 + verify_delivery 全量绿
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：scripts/preflight_check.py、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md
 ### W1580（2026-12-29）：T25 W1544 退役面注记 sweep
 
 > **来源**：用户令「开始吧」——按 TODOS 首项执行 T25（L-38 清偿·对抗审查 P2-2）
@@ -1033,7 +1040,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1580），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1581），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >
