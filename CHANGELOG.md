@@ -1,3 +1,10 @@
+### W1578（2026-12-29）：L-36 翻闭合与 89 槽豁免口径批
+
+> **来源**：推送+CI 实测后双判据达成（备份镜像同步至 backup:public-mirror @ ec52fc24e+Uptime Probe 首跑绿 run 52391247872·9 URL 全 200）——L-36 翻 ✅；同批补 89 槽 check-ignore 豁免口径修 CI Linux 误报
+> - **T1**：89 槽扫描器补 check-ignore 豁免（声明本地产物的路径字面放行——DRL真循环.md:298 对 drl-r1-findings.md 的「本地产物不入仓」引用在 CI Linux 必误报·本地与 CI 判定对齐）；遗留总账 L-36 翻 ✅ 已闭合（W1578·双判据实测）；TODOS T26 删
+> - **验证（全绿）**：preflight PASS + check-spec 四检过 + cascade dry-run 全过 + verify_delivery 全量绿（92 段）+ 扫描器 --self-test 通过
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：scripts/check_md_path_literals.py、docs/00-导读/遗留总账.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md
 ### W1577（2026-12-29）：第89槽 CI 红修复批
 
 > **来源**：首推 16 笔后 CI Delivery Gate 稳定红（attempt1/2 双红·非瞬时）——第 89 槽（本会话新挂门禁）在 CI Linux 大小写敏感环境抓出 17 处权威面死路径字面（本地 Windows os.path.exists 大小写不敏感放行·即对抗审查 P2-1 预警的 W1228 陷阱实战命中）
@@ -1012,7 +1019,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1577），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1578），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

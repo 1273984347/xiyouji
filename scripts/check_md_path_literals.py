@@ -18,6 +18,9 @@ STRUCTURE 报告复盘层旧描述）⇒ W1561 全量补扫实测现役 md 死�
   指针）的命中不判。
 - 豁免文件：CHANGELOG.md / TODOS.md / docs/00-导读/W批次编号对账表.md / docs/00-导读/遗留总账.md
   ——历史登记行与证据引用行属合法历史记录（L-34 口径），不判。
+- 豁免形态补（W1578）：命中 .gitignore 的路径字面放行——声明「本地产物不入仓」的引用
+  （如 DRL真循环.md 对 drl-r1-findings.md 的引用）语义诚实，且 CI 无本地文件时
+  磁盘存在性判定必然误报，故按 check-ignore 口径豁免。
 - 清算入账面：docs/11-方案报告/ 与 docs/01-06 内容面等不在本槽域（报告引史与内容面 source_refs
   语义另案）。
 
@@ -34,6 +37,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import subprocess
 import sys
 import tempfile
 
@@ -132,8 +136,29 @@ def exists_cs(root, relpath):
     return os.path.isfile(cur)
 
 
+def git_ignored(root, literals):
+    """check-ignore 批量过滤：声明本地产物（.gitignore 命中）的引用放行（W1578）。"""
+    if not literals:
+        return set()
+    try:
+        r = subprocess.run(
+            ["git", "-C", root, "check-ignore", "--stdin"],
+            input=os.linesep.join(literals), capture_output=True, text=True, timeout=60,
+        )
+        return set(x for x in r.stdout.splitlines() if x.strip())
+    except (OSError, subprocess.TimeoutExpired):
+        return set()  # git 不可用时 fail-closed：不豁免，按原判据走
+
+
 def run_gate(root=ROOT):
     hits, count = scan_tree(root)
+    literals = [h[0] for h in hits]
+    ignored = git_ignored(root, literals)
+    kept = []
+    for item in hits:
+        if item[0] not in ignored:
+            kept.append(item)
+    hits = kept
     print(f"---- 第 89 门禁 md 路径字面：残留 {len(hits)}（扫描 {count} 文件）----")
     for lit, src in hits[:20]:
         print(f"FAIL  {lit}  <- {src}")
