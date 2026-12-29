@@ -1,19 +1,21 @@
 {
   "batch": "W1578",
   "steps": {
+    "mutation": [],
+    "csp": [],
+    "cspcheck": [],
     "gate": [
       "scripts/output/_prepush_gate_fingerprint.json"
-    ],
-    "sync2": []
+    ]
   },
   "step_seconds": {
+    "mutation": 127.5,
+    "csp": 2.0,
+    "cspcheck": 1.4,
+    "regsurface": 0.3,
     "gate": 141.7,
     "sync2": 0.5,
     "closestatus": 34.7,
-    "regsurface": 0.1,
-    "mutation": 88.7,
-    "csp": 1.8,
-    "cspcheck": 1.2,
     "sync": 0.5
   }
 }

@@ -41,7 +41,8 @@
     "| scripts/output/stats-changelog.json | W1578 | 链内产物自动登记（W1448） |",
     "| scripts/output/stats-index.md | W1578 | 链内产物自动登记（W1448） |",
     "| scripts/output/_w1578_spec.json | W1578 | resume 自动登记（W1450） |",
-    "| scripts/output/_prepush_gate_fingerprint.json | W1578 | 链内产物自动登记（W1448） |"
+    "| scripts/output/_prepush_gate_fingerprint.json | W1578 | 链内产物自动登记（W1448） |",
+    "| scripts/output/_w1580_cascade_files.txt | W1578 | resume 自动登记（W1450） |"
   ],
   "chain_artifacts": [
     "CHANGELOG.md",
@@ -49,7 +50,6 @@
     "HANDOVER.md",
     "pytest.ini",
     "scripts/ENTRY-MAP.md",
-    "scripts/output/_prepush_gate_fingerprint.json",
     "scripts/output/_vermilion_solid_cache.json",
     "scripts/output/_w1266_allrender.json",
     "scripts/output/_w1578_step_artifacts.json",

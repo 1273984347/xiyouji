@@ -50,7 +50,7 @@
 
 | `assets/` | 图片、地图、字体等静态资源 |
 
-| `archive/` | 退役件与历史批次归档（只增不删·check_archive_health 管账） |
+| ~~`archive/`~~ | **已随 W1544 整体移出（57.47 MiB / 1742 文件·git 历史可恢复）**——归档机制同步退役；`check_archive_health` 已改造为「archive/ 已移出·跳过」形态 |
 
 | `dataset/` | 结构化 JSON 数据（可视化/站点数据源） |
 

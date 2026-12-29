@@ -1,3 +1,10 @@
+### W1580（2026-12-29）：T25 W1544 退役面注记 sweep
+
+> **来源**：用户令「开始吧」——按 TODOS 首项执行 T25（L-38 清偿·对抗审查 P2-2）
+> - **T1**：W1544 退役面注记 sweep——全量普查 108 处 archive/ 前缀字面定性（声明惯例/历史叙事合法形态为主·真缺陷仅 STRUCTURE:53 顶层表行把 archive/ 当现存目录）——① STRUCTURE.md 顶层表 archive/ 行改写退役定性 ② docs/00-导读/INDEX.md 生成来源两行改口（gen_folder_docs 已随 W1539 退役）③ 协议边界速查 bar-chart 改现存可视化页 ④ 文档规范 file-index 三行去路径留名 ⑤ CONTRIBUTING/README/README.en/DESIGN/新Agent/批次流水线 同族去路径 ⑥ 89 槽豁免维持不收窄（裁决：108 处全为声明惯例/历史叙事·P2-2 唯一真缺陷是表格行非路径字面·不在此槽判据域）⑦ 扫描器 E1铁律/归档分卷叙事豁免 +2；语义归零复核=复扫 0 处现役口吻真缺陷
+> - **验证（全绿）**：preflight PASS + check-spec 四检过 + cascade dry-run 全过 + verify_delivery 全量绿（92 段含第 89 槽）+ check_invariants 20 pass 0 fail + 普查复扫 0 真缺陷
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：STRUCTURE.md、scripts/check_md_path_literals.py、docs/00-导读/INDEX.md、docs/00-导读/协议边界速查.md、docs/00-导读/文档规范.md、CONTRIBUTING.md、README.md、README.en.md、DESIGN.md、docs/00-导读/新Agent启动Prompt.md、docs/10-方法论沉淀/批次交付流水线.md、docs/00-导读/遗留总账.md、docs/00-导读/W批次编号对账表.md、TODOS.md、HANDOVER.md
 ### W1579（2026-12-29）：第89槽 CI 红二发修复批
 
 > **来源**：W1578 推送后 CI 在 ec52fc24e 复验再浮一处——DESIGN.md:982 引用 modernization/brand/README.md（用户令本地排除件·不入仓·CI 永不可验证）
@@ -1026,7 +1033,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1579），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1580），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

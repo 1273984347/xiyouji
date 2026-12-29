@@ -1,0 +1,23 @@
+{
+  "batch": "W1580",
+  "steps": {
+    "mutation": [],
+    "csp": [],
+    "cspcheck": [],
+    "sync": [],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json",
+      "scripts/output/_vermilion_solid_cache.json"
+    ],
+    "sync2": []
+  },
+  "step_seconds": {
+    "mutation": 125.9,
+    "csp": 2.1,
+    "cspcheck": 1.5,
+    "sync": 0.6,
+    "gate": 278.3,
+    "sync2": 0.5,
+    "closestatus": 35.4
+  }
+}
