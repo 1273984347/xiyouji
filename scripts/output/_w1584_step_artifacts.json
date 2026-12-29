@@ -1,0 +1,18 @@
+{
+  "batch": "W1584",
+  "steps": {
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json"
+    ],
+    "sync2": []
+  },
+  "step_seconds": {
+    "gate": 141.8,
+    "sync2": 0.5,
+    "closestatus": 32.6,
+    "mutation": 113.9,
+    "csp": 2.0,
+    "cspcheck": 1.4,
+    "sync": 0.5
+  }
+}
