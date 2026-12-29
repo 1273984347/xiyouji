@@ -1,3 +1,13 @@
+### W1583（2026-12-30）：事件层v0spike批
+
+> **来源**：TODOS T27（用户 2026-12-30 三点拍板后连做·按 W1582 报告 §6.5 六步判据执行）
+> - **T1 数据面**：content/events/ 四件落盘——schema-v0.json（8 类型+custody 五 mode+use 预留语义+占位实体 unowned/unknown/destroyed/natural+初始状态声明）、events.jsonl 20 笔真锚事件（custody 13+status_change 3+trial 4·锚点实存且哈希钉匹配预校验 20/20·宝物链 5 条：金箍棒 3/锦襕袈裟 3/紧箍 2/九齿钉耙 1/芭蕉扇 4）、closing_manifest.json（5 件合卷带证据锚点）、manifest.json（--manifest-refresh 生成·棘轮 needs_review=0/unresolved=0）
+> - **T2 工具面**：event_replay.py（stdlib only）——active+supersedes 过滤、按 (chapter,seq) 重放、前置条件校验（Conflict 不污染状态）、回末快照（生成物仅 --out 落盘不入库）、3 查询（holder/departures/open-threads·未覆盖显式声明不猜）、试演 rehearse（四档结论+已编码规则内免责声明）
+> - **T3 门禁面**：INV-24-events-layer 挂 check_events_layer 五硬检查（E1 锚点哈希/E2 外键棘轮/E3 链连续/E4 难簿/E5 合卷）+manifest 一致性；注册表 23→24 条
+> - **T4 根修（中途撞线·用户拍板「CHANGELOG 字节窗退役」）**：W1544 归档机制退役时未动 CHANGELOG 字节窗（滚动退役=窗失处置手段·本批到线 262295>262144 超线 151 字节·门禁消息指向已退役工具=结构性死墙）；根修=check_doc_size_budget 增 BYTE_WINDOW_RETIRED 退役面（对账表/pitfalls/AGENTS 字节窗保留）+回归锁 test_c8_changelog_byte_window_retired（防擅自扩退役面/防回窗复挂）+文档规范 §8 与批次流水线槽 22 改口+HANDOVER 方法论 nugget（退役评审三件套：触发器面/处置面/消息文本面）；段数窗 C1 保留（现 103/128·到线前需同款拍板）
+> - **验证（全绿）**：check_invariants 21 pass 0 fail（INV-21 排序回归 Recall@5=1.0 不受新文件影响·INV-22 镜像 217 不破·INV-23 漂移 0）+新增 test_w1583_event_layer_v0.py 16 过（正例 8+反例 8·五检查红路径逐条验证）+试演 demo 实测：删第 27 回悟空离队→后文走 8 条→第 31 回归队爆「声明前状态离队，重放推导=在队」+第 30 回袈裟账末=tangseng（据 9 笔在账事件）
+> - **状态**：已落地（v0 spike 本地提交不推送·公开逐项拍板；占位实体先在 schema 注册计数，entities.json+graph 升轨留 T29·INV-22 镜像约束）；TODOS T27 判据全绿销号
+> - **文件**：modernization/content/events/schema-v0.json、modernization/content/events/events.jsonl、modernization/content/events/closing_manifest.json、modernization/content/events/manifest.json、modernization/tools/event_replay.py、modernization/tools/check_invariants.py、modernization/stats/invariants.json、tests/unit/test_w1583_event_layer_v0.py
 ### W1582（2026-12-30）：事件层评审裁决与报告修订批
 
 > **来源**：用户审阅 rust-xiyouji-comparison 报告（2026-12-27 Muse 落盘·W1572 入库）后裁决方向批准，按评审修订落地
@@ -1049,7 +1059,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1582），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1583），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

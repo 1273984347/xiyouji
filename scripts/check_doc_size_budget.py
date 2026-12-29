@@ -15,6 +15,8 @@ W1340 把段数窗改为**由字节窗推导**——原固定 110 段在 3.7KB/�
   C8 正本体积字节 ≤ MAX_DOC_BYTES（262144·单一事实源在 utils/gate_common·W1315 下沉）
      —— **双阈值「先到者为准」**：段数窗与字节窗任一超即红（W1120 立）
      —— 字节阈值常量自 W1315 起由共享层持有（原寄居 batch_closeout 顶层 ⇒ 入口互引成环）
+     —— CHANGELOG 字节窗自 W1583 起退役（用户拍板·W1544 滚动退役的续篇：只增面无处置手段）；
+        对账表/pitfalls/AGENTS 字节窗保留
   C7  交接文档（HANDOVER + TODOS）「最后更新」链：条目 ≤3 · 单条 ≤40 字「日期（W### 主题）」·
       禁验证细节（W1555 起 TODOS 同判·唯一事实源 utils/update_chain；此前只查 HANDOVER）
   报告值（不判红）：四文件行数 / 交接链条目数 / HANDOVER 里程碑概要块数 / AGENTS 脚注体积
@@ -76,6 +78,11 @@ WINDOWS = {
     os.path.join("CHANGELOG.md"): SEG_WINDOW,
     os.path.join("docs", "00-导读", "W批次编号对账表.md"): LEDGER_WINDOW,
 }
+# W1583（用户 2026-12-30 拍板）：CHANGELOG 字节窗退役——W1544 已拍板退役归档机制
+# （段滚动在容器缺失时优雅跳过），字节窗失去处置手段却仍在判红=结构性死墙
+# （本批实证 262295>262144 超线 151 字节·门禁消息指向已退役工具）。
+# 段数窗 C1 保留（现 103/128·到线前需同款拍板）；对账表字节窗保留（行窗 200 仍在）。
+BYTE_WINDOW_RETIRED = {os.path.join("CHANGELOG.md")}
 # W1278 瘦身治理挂窗（用户批准挂载）：pitfalls/AGENTS 独立字节上限
 # （瘦身后现值棘轮·防回涨——本批 pitfalls 二层化 407.6→284.8KB、AGENTS §4.2/§6 摘要化 48.2→31.8KB 后挂窗）
 BYTE_CAPS = {
@@ -149,7 +156,9 @@ def evaluate_sizes(sizes):
     # W1278 瘦身治理挂窗：pitfalls/AGENTS 独立字节上限（瘦身后现值棘轮·防回涨）
     #   ——BYTE_CAPS 文件未进 sizes（自测注入形态）⇒ 视为未测量跳过（不与 fail-closed 混判）；
     #   实盘取数面 _collect_sizes 已同时采集。
-    cap_map = {rel: MAX_DOC_BYTES for rel in WINDOWS}
+    # W1583：BYTE_WINDOW_RETIRED 面（CHANGELOG）不进字节判（滚动已退役·只增面无处置手段）。
+    cap_map = {rel: MAX_DOC_BYTES for rel in WINDOWS
+               if rel not in BYTE_WINDOW_RETIRED}
     cap_map.update({rel: cap for rel, cap in BYTE_CAPS.items()})
     for rel, cap in cap_map.items():
         n = sizes.get(rel)
@@ -185,9 +194,13 @@ def _collect_sizes():
             lines.append("体积阈值  %-38s 体积读取失败（%s）" % (rel, e))
             continue
         sizes[rel] = len(data)
-        lines.append("体积阈值  %-38s %8d 字节 / 上限 %s 字节  %s"
-                     % (rel, len(data), MAX_DOC_BYTES,
-                        "超限!" if len(data) > MAX_DOC_BYTES else "ok"))
+        if rel in BYTE_WINDOW_RETIRED:
+            lines.append("体积阈值  %-38s %8d 字节 / 字节窗已退役（W1583·段数窗 %d 段仍判）"
+                         % (rel, len(data), WINDOWS.get(rel, 0)))
+        else:
+            lines.append("体积阈值  %-38s %8d 字节 / 上限 %s 字节  %s"
+                         % (rel, len(data), MAX_DOC_BYTES,
+                            "超限!" if len(data) > MAX_DOC_BYTES else "ok"))
     return sizes, lines
 
 
@@ -423,6 +436,26 @@ def main() -> int:
     return 0
 
 
+def _self_test_size_threshold(fails):
+    """W1120 体积第二阈值自测（W1583 起 CHANGELOG 退役面反向锁）。"""
+    cap = MAX_DOC_BYTES
+    at = {rel: cap for rel in WINDOWS}
+    if evaluate_sizes(at) != []:
+        fails.append("负样本：恰好等于字节上限必须 0 FAIL")
+    ledger_rel = [rel for rel in WINDOWS if rel not in BYTE_WINDOW_RETIRED][0]
+    over = dict(at)
+    over[ledger_rel] = cap + 1
+    out_sz = evaluate_sizes(over)
+    if len(out_sz) != 1 or "C8" not in out_sz[0] or "archive_segments" not in out_sz[0]:
+        fails.append("超字节上限（非退役面）必须恰好 1 条 C8 FAIL 且指引 archive_segments")
+    over2 = dict(at)
+    over2[list(WINDOWS)[0]] = cap + 1
+    if evaluate_sizes(over2) != []:
+        fails.append("W1583 退役面：CHANGELOG 超字节上限必须 0 FAIL（BYTE_WINDOW_RETIRED）")
+    if evaluate_sizes({}) == []:
+        fails.append("负样本：体积不可读必须 fail-closed 判红（禁静默跳过）")
+
+
 def _self_test() -> int:
     fails = []
 
@@ -451,18 +484,8 @@ def _self_test() -> int:
     if len(out_led) != 1 or str(LEDGER_WINDOW + 1) not in out_led[0] or "archive_ledger_rows" not in out_led[0]:
         fails.append("台账超窗必须恰好 1 条 FAIL 且指引 archive_ledger_rows")
 
-    # ---- W1120 体积第二阈值（字节）·判据须可证伪 ----
-    cap = MAX_DOC_BYTES
-    at = {rel: cap for rel in WINDOWS}
-    if evaluate_sizes(at) != []:
-        fails.append("负样本：恰好等于字节上限必须 0 FAIL")
-    over = dict(at)
-    over[list(WINDOWS)[0]] = cap + 1
-    out_sz = evaluate_sizes(over)
-    if len(out_sz) != 1 or "C8" not in out_sz[0] or "archive_segments" not in out_sz[0]:
-        fails.append("超字节上限必须恰好 1 条 C8 FAIL 且指引 archive_segments")
-    if evaluate_sizes({}) == []:
-        fails.append("负样本：体积不可读必须 fail-closed 判红（禁静默跳过）")
+    # ---- W1120 体积第二阈值（字节）·判据须可证伪（W1583 起抽独立函数） ----
+    _self_test_size_threshold(fails)
 
     # W1555：交接链判据（条目 ≤3 · 单条 ≤40 字 · 禁验证细节）——正负样本自证
     ok_line = ("> 最后更新：2026-12-28（W1554 T13 四样板落地）·2026-12-28（W1553 T12 双品牌令牌）"

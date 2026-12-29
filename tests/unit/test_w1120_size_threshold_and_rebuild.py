@@ -60,14 +60,22 @@ def test_same_source_constant_is_single_fact():
 
 
 def test_size_threshold_boundary():
-    """字节上限：恰等于放行 / 超 1 字节判红（恰 1 条 C8 + 归档指引）。"""
+    """字节上限（W1583 起非退役面=对账表）：恰等于放行 / 超 1 字节判红（恰 1 条 C8）；
+    CHANGELOG 退役面超字节必须 0 FAIL（防回窗复挂）。"""
     cap = dsb.MAX_DOC_BYTES
     at = {rel: cap for rel in dsb.WINDOWS}
     assert dsb.evaluate_sizes(at) == []
+    ledger = next(rel for rel in dsb.WINDOWS
+                  if rel not in dsb.BYTE_WINDOW_RETIRED)
     over = dict(at)
-    over[list(dsb.WINDOWS)[0]] = cap + 1
+    over[ledger] = cap + 1
     out = dsb.evaluate_sizes(over)
     assert len(out) == 1 and "C8" in out[0] and "archive_segments" in out[0]
+    changelog = next(rel for rel in dsb.WINDOWS
+                     if rel in dsb.BYTE_WINDOW_RETIRED)
+    over2 = dict(at)
+    over2[changelog] = cap + 1
+    assert dsb.evaluate_sizes(over2) == []
 
 
 def test_size_threshold_missing_fails_closed():
@@ -76,17 +84,21 @@ def test_size_threshold_missing_fails_closed():
 
 
 def test_two_thresholds_are_independent():
-    """双阈值独立：段数在窗内但字节超限 ⇒ 仍须判红（先到者为准）。"""
+    """双阈值独立（W1583 起字节判只覆盖非退役面）：段数在窗内但字节超限 ⇒ 仍须判红。"""
     counts = {rel: 1 for rel in dsb.WINDOWS}
     assert dsb.evaluate(counts) == []
-    sizes = {rel: dsb.MAX_DOC_BYTES + 1 for rel in dsb.WINDOWS}
-    assert len(dsb.evaluate_sizes(sizes)) == len(dsb.WINDOWS)
+    capped = [rel for rel in dsb.WINDOWS if rel not in dsb.BYTE_WINDOW_RETIRED]
+    sizes = {rel: dsb.MAX_DOC_BYTES + 1 for rel in capped}
+    assert len(dsb.evaluate_sizes(sizes)) == len(capped)
 
 
 def test_real_tree_within_size_budget():
-    """现网三面必须在字节窗内（防回退锚）。"""
+    """现网字节判覆盖面（非退役面）必须在窗内（防回退锚）；
+    退役面（CHANGELOG）只要求段数窗合规（C1 由 evaluate 面覆盖）。"""
     sizes, _lines = dsb._collect_sizes()
     for rel, n in sizes.items():
+        if rel in dsb.BYTE_WINDOW_RETIRED:
+            continue
         assert n <= dsb.MAX_DOC_BYTES, "%s 体积 %d 超上限" % (rel, n)
 
 

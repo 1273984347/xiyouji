@@ -1,0 +1,101 @@
+{
+  "id": "events-schema",
+  "schema_version": 0,
+  "status": "spike",
+  "authority": "docs/11-方案报告/审查与评审/rust-xiyouji-comparison.md §6 作者评审裁决（2026-12-30）与 §6.5 v0 六步判据",
+  "event_types": {
+    "status_change": {
+      "fields": ["entity", "from_status", "to_status"],
+      "note": "人物状态/处境变化（离队、被擒、变虎、受封）；from_status 须与重放当前状态一致"
+    },
+    "custody": {
+      "fields": ["artifact", "from_entity", "to_entity", "mode"],
+      "modes": {
+        "acquire": "首次入册（登记性入册：from_entity 可为占位实体 unowned，来源前史写 evidence_note）",
+        "transfer": "持有人变更",
+        "lose": "失去（被骗/被抢/被套走）",
+        "return": "归还（回到正当持有人）",
+        "destroy": "毁坏（to_entity=destroyed 占位实体）"
+      },
+      "note": "custody 只管持有权变化；动用（use）不进 v0 事件表，schema 预留 mode=use（from_entity==to_entity 且只校验当前持有人==动用者，不进持有链连续性）"
+    },
+    "ability": {
+      "fields": ["entity", "ability", "mode"],
+      "note": "v0 不录；预留（只记习得点与关键施展）"
+    },
+    "thread_open": {
+      "fields": ["thread_id", "summary"],
+      "note": "v0 不录；C 类口径 AI 起草→30 条试点→作者定版后启用（T28）"
+    },
+    "thread_close": {
+      "fields": ["thread_id", "result", "close_anchor"],
+      "note": "v0 不录；一条线索多次开合用 thread_id+cycle；close 必带 result 与 close_anchor"
+    },
+    "trial": {
+      "fields": ["trial"],
+      "trial_shape": {"no": "1..81 连续", "name": "难名", "happened_chapter": "发生回次（前传难为 null）", "scheme": "难簿口径版本号"},
+      "note": "难簿登记回=99（回末难簿念诵），chapter/锚点指向第 99 回登记现场"
+    },
+    "location": {
+      "fields": ["entity", "station_id"],
+      "note": "v0 不录；只记队伍/关键人物到达或离开路线站，随用随补（D 类）"
+    },
+    "identity": {
+      "fields": ["entity", "appearance_entity", "caster"],
+      "note": "v0 不录；本尊与面貌分离"
+    },
+    "milestone": {
+      "fields": ["key", "value"],
+      "note": "v0 不录；key 走注册表、value 类型化 schema，禁任意 JSON（第二批）"
+    }
+  },
+  "common_fields": {
+    "event_id": "ev-{chapter三位}-{slug}-{short_hash6}（插入不变；seq_in_chapter 仅排序）",
+    "chapter": "事件所在回次（1..100），与锚点同章",
+    "anchor_start": "source-0NN#pNNN",
+    "anchor_end": "source-0NN#pNNN（>= anchor_start）",
+    "seq_in_chapter": "章内序（按原文段落序）",
+    "actors": "参与 entity_id 数组",
+    "evidence_level": "source_direct | interpretation | creation（v0 样例全为 source_direct）",
+    "evidence_note": "证据说明（可引回内段落）",
+    "interpretation_refs": "关联解读 id",
+    "variant_scope": "null=主线；异本线索须标 variant_scope，主线重放只取 null 或主线 scope",
+    "status": "active | superseded | needs_review（重放只取 active 且未被 supersede）",
+    "supersedes": "被本事件取代的 event_id（修正走新事件，不静默改账）"
+  },
+  "state_before_after": "不手工填。事件只带 from_entity/to_entity、from_status/to_status；回末快照由重放器生成（生成物不入库）；校验器比对事件声明前态与重放推导前态",
+  "placeholder_entities": {
+    "unowned": "无主/来源不入账（登记性 acquire 的 from_entity）",
+    "unknown": "持有人不明",
+    "destroyed": "已毁坏",
+    "natural": "自然获得/自生成",
+    "note": "v0 在本 schema 注册并单独计数；升轨进 entities.json+graph 需同步 INV-22 镜像（T29），禁 null 与静默字符串账"
+  },
+  "initial_states": {
+    "note": "账本覆盖窗口起点声明（非锚定事件；窗口前状态不在 v0 账内，查询按覆盖声明回答）",
+    "tangseng": {"status": "在队", "effective_chapter": 13},
+    "sunwukong": {"status": "在队", "effective_chapter": 14},
+    "zhubajie": {"status": "在队", "effective_chapter": 19},
+    "shaseng": {"status": "在队", "effective_chapter": 22}
+  },
+  "status_vocabulary": {
+    "note": "v0 自由字符串+重放前置条件校验；允许表（白名单转移表）第二批 INV 挂起（§6.4）",
+    "known": ["在队", "离队", "变虎"]
+  },
+  "trial_scheme": {
+    "version": "81-hardships-dataset-1",
+    "source": "modernization/content/dataset/81-hardships.json",
+    "note": "难名与发生回次以数据集为准；登记锚点统一指向 source-099 难簿念诵段"
+  },
+  "replay": {
+    "order_key": "(chapter, seq_in_chapter)",
+    "active_filter": "status==active 且无他事件 supersedes 本事件",
+    "preconditions": "每笔事件先校验前置条件（custody from_entity==当前持有人；status_change from_status==当前状态），失败即报回次+事件 id，不污染状态",
+    "snapshots": "回末快照为生成物，不入库；由 event_replay.py --out 显式落盘到 gitignore 外路径"
+  },
+  "ratchet": {
+    "needs_review_max": "见 manifest.json ratchet_state（只减不增）",
+    "unresolved_name_max": "见 manifest.json ratchet_state（只减不增）",
+    "empty_table_check": "events.enabled=true 后空表判失败（v0 enabled=true，manifest 声明）"
+  }
+}

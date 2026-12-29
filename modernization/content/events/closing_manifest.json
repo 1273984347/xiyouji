@@ -1,0 +1,37 @@
+{
+  "id": "closing-manifest-v0",
+  "note": "合卷清单：每件宝物的账末持有人断言，清单本身带证据锚点（§6.4-5：不硬编码件数，检查器读本清单断言重放终态）。v0 只断言已覆盖窗口内账末状态；全量合卷（五众果位/里程碑终值）第二批扩。",
+  "cutoff_chapter": 99,
+  "artifacts": [
+    {
+      "artifact": "jingubang",
+      "expected_holder": "sunwukong",
+      "evidence_anchor": "source-052#p034",
+      "note": "老君收青牛后各取兵器，悟空拿回铁棒；账内此后无易手"
+    },
+    {
+      "artifact": "jinlan-jiasha",
+      "expected_holder": "tangseng",
+      "evidence_anchor": "source-017#p043",
+      "note": "行者捧着袈裟叩头而别归还唐僧；账内此后无易手"
+    },
+    {
+      "artifact": "jinguer",
+      "expected_holder": "sunwukong",
+      "evidence_anchor": "source-014#p038",
+      "note": "金箍生根悟空头上；账内此后无易手"
+    },
+    {
+      "artifact": "jiuchi-dingpa",
+      "expected_holder": "zhubajie",
+      "evidence_anchor": "source-019#p001",
+      "note": "八戒持钯；账内此后无易手"
+    },
+    {
+      "artifact": "bajiaoshan",
+      "expected_holder": "sunwukong",
+      "evidence_anchor": "source-061#p029",
+      "note": "罗刹捧扇献出归悟空；真扇账末在悟空"
+    }
+  ]
+}

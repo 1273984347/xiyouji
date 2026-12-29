@@ -60,10 +60,21 @@ def test_evaluate_ledger_hint_points_to_ledger_tool():
 
 
 def test_real_files_within_window():
-    """现网树必须在窗内（W1340 起段数窗 64·体积窗 262144B 双判）+ 脚注 ≤4KB——防回退锚。"""
+    """现网树必须在窗内（W1340 起段数窗推导·CHANGELOG 字节窗 W1583 退役后只剩段数判）
+    + 脚注 ≤4KB——防回退锚。"""
     counts, _, extra_fails = dsb.collect()
     assert dsb.evaluate(counts) == []
     assert extra_fails == []
+
+
+def test_c8_changelog_byte_window_retired():
+    """W1583 退役回归锁：CHANGELOG 字节超 MAX 不再判红（滚动退役面无处置手段），
+    对账表字节窗保留（防擅自扩退役面 / 防回窗复挂）。"""
+    ledger = os.path.join("docs", "00-导读", "W批次编号对账表.md")
+    big = dsb.MAX_DOC_BYTES + 1
+    assert dsb.evaluate_sizes({"CHANGELOG.md": big, ledger: 1}) == []
+    fails = dsb.evaluate_sizes({"CHANGELOG.md": 1, ledger: big})
+    assert any("W批次编号对账表" in f for f in fails)
 
 
 def test_footnote_cap_fail_closed(tmp_path, monkeypatch):

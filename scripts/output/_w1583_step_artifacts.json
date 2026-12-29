@@ -1,0 +1,44 @@
+{
+  "batch": "W1583",
+  "steps": {
+    "refreshartifacts": [
+      "docs/11-方案报告/设计与架构方案/2026-12-30-批次流水线状态机重构方案.md",
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "site/data/search-index-docs.js",
+      "site/rss.xml"
+    ],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json"
+    ],
+    "sync2": []
+  },
+  "step_seconds": {
+    "gate": 234.3,
+    "sync2": 0.5,
+    "closestatus": 31.8,
+    "sync": 0.6,
+    "cascade": 10.1,
+    "archive": 0.2,
+    "rebuild": 0.2,
+    "precheck": 2.1,
+    "selfref": 2.1,
+    "add": 0.1,
+    "pycompile": 0.3,
+    "backfill": 0.7,
+    "stats": 8.0,
+    "versions": 0.1,
+    "refreshartifacts": 49.7,
+    "index": 5.9,
+    "entrymap": 3.5,
+    "docnums": 0.0,
+    "regsurface": 0.3,
+    "mutation": 119.8,
+    "csp": 2.0,
+    "cspcheck": 1.4
+  }
+}

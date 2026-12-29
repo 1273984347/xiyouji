@@ -1,0 +1,44 @@
+{
+ "id": "events-manifest",
+ "schema_version": 0,
+ "enabled": true,
+ "event_count": 20,
+ "active_count": 20,
+ "type_counts": {
+  "custody": 13,
+  "status_change": 3,
+  "trial": 4
+ },
+ "covered_chapters": [
+  3,
+  12,
+  14,
+  16,
+  17,
+  19,
+  27,
+  30,
+  31,
+  50,
+  52,
+  60,
+  61,
+  99
+ ],
+ "covered_chapter_count": 14,
+ "chapter_window": [
+  3,
+  99
+ ],
+ "needs_review_count": 0,
+ "ratchet_state": {
+  "needs_review_max": 0,
+  "unresolved_name_max": 0
+ },
+ "source_sha256": {
+  "events.jsonl": "f8752d7ca406d81b94725e7d3f2a02992ca8095e4208054cb8fbaee8f2f09357",
+  "schema-v0.json": "ca8ed47df07f8d1473e5830c40420f65da017090bd3308c29fcf1ba5c83d2e62",
+  "closing_manifest.json": "85a1c7a5ff5c90c4d44c91e7027d4c1fe5f16bdde1857a6ffcc90bfd0868f6a2"
+ },
+ "note": "由 event_replay.py --manifest-refresh 生成；ratchet_state 只许改善（needs_review/unresolved 只减不增）"
+}

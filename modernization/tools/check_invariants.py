@@ -714,6 +714,222 @@ def check_anchor_hashes(ctx, inv):
                    f"（清单 {len(pinned)} 条，漂移 {len(drift)}）")
 
 
+def _events_layer_load(ctx):
+    """事件面五件装载（缺失返回 None·锚点两表一并取）。"""
+    ev_dir = ctx.content / "events"
+    if not (ev_dir / "events.jsonl").exists():
+        return None
+    tools_dir = str(pathlib.Path(__file__).resolve().parent)
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    import event_replay as er
+    events = er.load_events(ev_dir)
+    schema = er.load_json(ev_dir, "schema-v0.json")
+    manifest = er.load_json(ev_dir, "manifest.json")
+    closing = er.load_json(ev_dir, "closing_manifest.json")
+    actual, _dup = source_paragraph_hashes(ctx)
+    pinned_path = find_file(ctx.stats, ctx.root, "anchor-hashes.json")
+    pinned = (ctx.load_json(pinned_path).get("hashes") or {}) \
+        if pinned_path else {}
+    return {"er": er, "events": events, "schema": schema,
+            "manifest": manifest, "closing": closing,
+            "actual": actual, "pinned": pinned}
+
+
+def _events_check_anchors(events, actual, pinned, failures):
+    """E1 锚点存在/同章/有序/哈希未漂移 + evidence_level 合法。"""
+    valid_levels = {"source_direct", "interpretation", "creation"}
+    for ev in events:
+        ev_id = ev.get("event_id", "?")
+        ch = ev.get("chapter")
+        a_s, a_e = ev.get("anchor_start"), ev.get("anchor_end")
+        prefix = f"source-{ch:03d}#"
+        if not (isinstance(ch, int) and isinstance(a_s, str)
+                and a_s.startswith(prefix)):
+            failures.append(f"E1 {ev_id}: chapter 与锚点不同章（{a_s}）")
+            continue
+        if a_e is None or not a_e.startswith(prefix):
+            failures.append(f"E1 {ev_id}: anchor_end 缺失或不同章（{a_e}）")
+            continue
+        try:
+            if int(a_s.rsplit("#p", 1)[1]) > int(a_e.rsplit("#p", 1)[1]):
+                failures.append(f"E1 {ev_id}: anchor_start > anchor_end")
+                continue
+        except (ValueError, IndexError):
+            failures.append(f"E1 {ev_id}: 锚点形态非法（{a_s}..{a_e}）")
+            continue
+        for key in (a_s, a_e):
+            if key not in actual:
+                failures.append(f"E1 {ev_id}: 锚点原文不存在 {key}")
+            elif key not in pinned:
+                failures.append(f"E1 {ev_id}: 锚点未钉哈希 {key}")
+            elif pinned[key] != actual[key]:
+                failures.append(f"E1 {ev_id}: 段落哈希漂移 {key}")
+        if ev.get("evidence_level") not in valid_levels:
+            failures.append(f"E1 {ev_id}: evidence_level 非法"
+                            f"（{ev.get('evidence_level')}）")
+
+
+def _events_check_foreign_keys(ctx, events, schema, manifest, failures):
+    """E2 entity_id 可解析（entities ∪ 占位实体）+ artifact 外键 + 棘轮。"""
+    placeholders = set((schema.get("placeholder_entities") or {}).keys())
+    entities = {e["entity_id"]: e
+                for e in (ctx.load_json(ctx.content / "entities.json")
+                          .get("entities") or [])}
+    artifact_ids = {k for k, v in entities.items()
+                    if v.get("entity_type") == "artifact"}
+    refs = set()
+    for ev in events:
+        refs.update(ev.get("actors") or [])
+        for f in ("from_entity", "to_entity", "entity", "artifact"):
+            if ev.get(f):
+                refs.add(ev[f])
+    unresolved = sorted(r for r in refs
+                        if r not in entities and r not in placeholders)
+    for r in unresolved:
+        failures.append(f"E2 entity_id 不可解析: {r}")
+    for ev in events:
+        if ev.get("type") == "custody" and ev.get("artifact") \
+                and ev["artifact"] not in artifact_ids:
+            failures.append(f"E2 {ev.get('event_id')}: artifact 非法宝实体 "
+                            f"{ev['artifact']}")
+    ratchet = manifest.get("ratchet_state") or {}
+    if len(unresolved) > ratchet.get("unresolved_name_max", 0):
+        failures.append(f"E2 unresolved_name 棘轮破：{len(unresolved)} > "
+                        f"{ratchet.get('unresolved_name_max')}")
+
+
+def _events_check_custody_chain(er, ae, schema, failures):
+    """E3 custody 链：重放推导前态==声明前态 + acquire 起链/链连续/use 语义。"""
+    try:
+        er.replay(ae, schema)
+    except er.Conflict as c:
+        failures.append(f"E3 重放冲突：{c}")
+    by_art = {}
+    for ev in ae:
+        if ev.get("type") == "custody":
+            by_art.setdefault(ev["artifact"], []).append(ev)
+    for art, evs in sorted(by_art.items()):
+        if evs[0].get("mode") != "acquire":
+            failures.append(f"E3 {art}: 链首笔须 acquire（现 {evs[0].get('mode')}）")
+        for prev, cur in zip(evs, evs[1:], strict=False):
+            if cur.get("mode") == "acquire":
+                failures.append(f"E3 {art}: 重复 acquire（{cur.get('event_id')}）")
+            if cur.get("mode") in er.CUSTODY_CHAIN_MODES \
+                    and prev.get("to_entity") != cur.get("from_entity"):
+                failures.append(
+                    f"E3 {art}: 链断裂 {prev.get('event_id')} to="
+                    f"{prev.get('to_entity')} → {cur.get('event_id')} from="
+                    f"{cur.get('from_entity')}")
+            if cur.get("mode") == er.CUSTODY_USE \
+                    and cur.get("from_entity") != cur.get("to_entity"):
+                failures.append(f"E3 {art}: use 必须 from==to（{cur.get('event_id')}）")
+    return by_art
+
+
+def _events_check_trials(ae, schema, failures):
+    """E4 trial 序号 1..k 连续/不重名/≤81 + scheme 与 schema 一致。"""
+    trials = sorted((e for e in ae if e.get("type") == "trial"),
+                    key=lambda e: e["trial"]["no"])
+    scheme = (schema.get("trial_scheme") or {}).get("version")
+    seen_names = {}
+    prev_no = 0
+    for e in trials:
+        t = e["trial"]
+        if t["no"] != prev_no + 1:
+            failures.append(f"E4 trial 序号不连续：{prev_no} → {t['no']}")
+        prev_no = t["no"]
+        if t["no"] > 81:
+            failures.append(f"E4 trial 序号超 81：{t['no']}")
+        if t["name"] in seen_names:
+            failures.append(f"E4 trial 重名：{t['name']}"
+                            f"（{seen_names[t['name']]} 与 {e.get('event_id')}）")
+        seen_names[t["name"]] = e.get("event_id")
+        if t.get("scheme") != scheme:
+            failures.append(f"E4 trial scheme 不一致：{t.get('scheme')} ≠ {scheme}")
+    return trials
+
+
+def _events_check_closing(er, ae, schema, closing, actual, pinned, by_art,
+                          failures):
+    """E5 合卷清单来自 closing_manifest（锚点可验）且与重放终态一致。"""
+    closing_n = len(closing.get("artifacts") or [])
+    if not closing_n:
+        failures.append("E5 合卷清单为空")
+        return closing_n
+    cutoff = closing.get("cutoff_chapter") or max(
+        (e["chapter"] for e in ae), default=0)
+    st = None
+    try:
+        st, _ = er.replay(ae, schema, upto_chapter=cutoff)
+    except er.Conflict:
+        pass  # 账面冲突已在 E3 报；终态比对跳过（检查器不得自身崩）
+    for entry in closing.get("artifacts", []):
+        art = entry.get("artifact")
+        key = entry.get("evidence_anchor")
+        if key and (key not in actual or pinned.get(key) != actual.get(key)):
+            failures.append(f"E5 {art}: 合卷证据锚点不可验 {key}")
+        if art not in by_art:
+            failures.append(f"E5 {art}: 清单宝物不在账（先补事件再合卷）")
+        elif st is not None and \
+                st["holders"].get(art) != entry.get("expected_holder"):
+            failures.append(
+                f"E5 {art}: 合卷不符 断言={entry.get('expected_holder')} "
+                f"重放={st['holders'].get(art)}")
+    return closing_n
+
+
+def _events_check_manifest(events, manifest, failures):
+    """manifest 一致性与棘轮（修正走新事件+supersedes，不静默改账）。"""
+    if manifest.get("event_count") != len(events):
+        failures.append(f"manifest event_count={manifest.get('event_count')} "
+                        f"≠ 实际 {len(events)}（跑 --manifest-refresh）")
+    ratchet = manifest.get("ratchet_state") or {}
+    nr = sum(1 for e in events if e.get("status") == "needs_review")
+    if nr != manifest.get("needs_review_count"):
+        failures.append(f"manifest needs_review_count 漂移"
+                        f"（{manifest.get('needs_review_count')} ≠ {nr}）")
+    if nr > ratchet.get("needs_review_max", 0):
+        failures.append(f"E2 needs_review 棘轮破：{nr} > "
+                        f"{ratchet.get('needs_review_max')}")
+    if not manifest.get("enabled"):
+        failures.append("manifest enabled=false（防 vacuous 语义要求 enabled）")
+    event_ids = {x.get("event_id") for x in events}
+    for ev in events:
+        if ev.get("supersedes") and ev.get("supersedes") not in event_ids:
+            failures.append(f"{ev.get('event_id')}: supersedes 指向不存在事件")
+
+
+def check_events_layer(ctx, inv):
+    # INV-24: 事件层五硬检查（W1583 spike·裁决见 rust-xiyouji-comparison §6.4）。
+    # ①事件锚点存在/同章/start<=end/哈希未漂移 ②entity_id 可解析+artifact 外键+
+    # unresolved 棘轮 ③custody 链连续（重放推导前态==事件声明前态；acquire 起链）
+    # ④trial 序号连续不重名不超 81+scheme 一致 ⑤合卷清单来自 closing_manifest
+    # （不硬编码件数）且证据锚点可验。ratchet：needs_review/unresolved 只减不增。
+    data = _events_layer_load(ctx)
+    if data is None:
+        return verdict(inv, 0, ["events 层文件缺失（content/events/events.jsonl）"], "")
+    er = data["er"]
+    events = data["events"]
+    schema = data["schema"]
+    manifest = data["manifest"]
+    failures = []
+    ae = er.mainline_events(er.active_events(events))
+    _events_check_anchors(events, data["actual"], data["pinned"], failures)
+    _events_check_foreign_keys(ctx, events, schema, manifest, failures)
+    by_art = _events_check_custody_chain(er, ae, schema, failures)
+    trials = _events_check_trials(ae, schema, failures)
+    closing_n = _events_check_closing(er, ae, schema, data["closing"],
+                                      data["actual"], data["pinned"], by_art,
+                                      failures)
+    _events_check_manifest(events, manifest, failures)
+    custody_n = sum(1 for e in events if e.get("type") == "custody")
+    examined = len(events)
+    return verdict(inv, examined, failures,
+                   f"事件 {examined} 笔（active 主线 {len(ae)}·custody {custody_n}"
+                   f"·trial {len(trials)}·合卷 {closing_n} 件）五硬检查"
+                   f"（E1 锚点/E2 外键/E3 链/E4 难簿/E5 合卷）+棘轮复算")
+
 
 CHECKS = {name: fn for name, fn in list(globals().items())
           if name.startswith("check_") and callable(fn)}

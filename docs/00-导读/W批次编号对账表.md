@@ -278,4 +278,5 @@
 | W1579 | 第89槽 CI 红二发修复批（brand 本地专属豁免） | 6f475ae0e0e21d4f2310109f73024a5dd233e47b | W1579 | **已收官**（git 反填） | zcode-2026-12-29-ci89b | — | 本会话（W1579） | — |
 | W1580 | T25 W1544 退役面注记 sweep（L-38 清偿） | 1b37723622080eb719de638502eaf2a2a45c2fff | W1580 | **已收官**（git 反填） | zcode-2026-12-29-t25 | — | 本会话（W1580） | — |
 | W1581 | preflight 三项机检升格（头行禁·+spec文件名断言+认领行升格） | 64d3d094c03f8f961a2b536ef800bc380b60f445 | W1581 | **已收官**（git 反填） | zcode-2026-12-29-gates | — | 本会话（W1581） | — |
-| W1582 | 事件层评审裁决与报告修订批（用户五点修正+现势订正+三点拍板落档） | —（待回填） | W1582 | **已收官**（hash 待下批反填） | zcode | — | 本会话（W1582） | docs/11-方案报告/审查与评审/rust-xiyouji-comparison.md,TODOS.md |
+| W1582 | 事件层评审裁决与报告修订批（用户五点修正+现势订正+三点拍板落档） | 98dd5d7cf9aae3bc2abc1263621207cf22d58548 | W1582 | **已收官**（git 反填） | zcode | — | 本会话（W1582） | docs/11-方案报告/审查与评审/rust-xiyouji-comparison.md,TODOS.md |
+| W1583 | 事件层v0spike批（schema样例20条重放器INV24五硬检查查询试演） | —（待回填） | W1583 | **已收官**（hash 待下批反填） | zcode | — | 本会话（W1583） | modernization/content/events,modernization/tools/event_replay.py,modernization/tools/check_invariants.py,modernization/stats/invariants.json,tests/unit/test_w1583_event_layer_v0.py,TODOS.md,HANDOVER.md |
