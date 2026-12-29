@@ -264,6 +264,11 @@ scripts/output/*
 !scripts/output/_w*_spec.json
 !scripts/output/_w*_cascade_files.txt
 !scripts/output/_w*_step_artifacts.json
+# 重构 Phase 1（方案 §5.1/§5.2·2026-12-30 作者批准落地）：状态机事件日志与每步
+# result.json 协议面是「结果以落盘证据为准」的审计正本，须版本化：
+!scripts/output/_batch_events.jsonl
+!scripts/output/_results/
+!scripts/output/_results/**
 # 过程截图不再入库（存量截图由瘦身 A 级迁出；站点正式图片在 site/static 不受影响）
 docs/11-方案报告/**/*.png
 assets/design/**/*.png

@@ -1,3 +1,12 @@
+### W1585（2026-12-30）：批次流水线重构Phase1协议先行批
+
+> **来源**：Phase 0 出口判据达成（W1584 用户确认九条锁版）后按方案 §6 Phase 1 开工
+> - **T1**：batch_events.py 状态机事件日志——七态线性主链（claimed→in_flight→gates_green→closeout_done→committed→pushed→closed）+failed 恢复边（回最后绿态·不重放已绿步副作用）+abandoned 封存（永不复用·铁律 17 放行）+pushed 审批件强制——append-only JSONL 唯一事实源
+> - **T2**：batch_result.py 统一结果协议+结构化 diff（可比字段 verdict/exit/mutations/writes·排除字段 ts/耗时/环境——防重放假红）+adapter_closeout_result.py 外置零侵入适配器（解析 step_artifacts 与收官链日志→协议面）
+> - **T3**：batch_shadow.py 影子编排器（preflight/check-spec/cascade-dry/verify-docs 四决策面·零副作用不切主路径）——本批自身四决策面全绿作首个影子样本（1/2）
+> - **验证（全绿）**：13 正反例测试（跳态/倒序/证据缺键/failed 恢复/封存/审批件/append-only/diff 排除字段）+check-spec 四检+cascade dry-run+verify docs 绿
+> - **状态**：已落地（本地提交不推送·影子 2/2 随下个 modernization 批采集后 Phase 1 出口）。
+> - **文件**：scripts/batch_events.py、scripts/batch_result.py、scripts/batch_shadow.py、scripts/adapter_closeout_result.py、tests/unit/test_w1585_batch_state_machine.py、scripts/output/_batch_events.jsonl、docs/11-方案报告/设计与架构方案/2026-12-30-批次流水线状态机重构方案.md
 ### W1584（2026-12-30）：批次流水线重构Phase0基线冻结批
 
 > **来源**：用户引述 Phase 0 下一动作行即开工令（TODOS T30 架构级重构第一阶段）
@@ -1067,7 +1076,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1584），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1585），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

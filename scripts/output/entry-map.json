@@ -1,13 +1,13 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 263,
+ "total_scripts": 267,
  "by_category": {
   "gate": 80,
   "ci": 27,
   "hook": 2,
   "make": 11,
-  "script": 63,
-  "test": 49,
+  "script": 65,
+  "test": 51,
   "doc": 5,
   "none": 26
  },
@@ -187,6 +187,20 @@
     "docs/agent/archive-criteria/pitfalls-topics/data-trust.md",
     "docs/superpowers/plans/2026-10-02-product-design-suite-applicability-plan.md"
    ]
+  },
+  {
+   "script": "scripts/adapter_closeout_result.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1585_batch_state_machine.py"
+   ],
+   "weak_refs": [],
+   "docs": []
   },
   {
    "script": "scripts/agent_protocol.py",
@@ -467,6 +481,7 @@
    "by_script": [
     "archive_segments.py",
     "backfill_changelog.py",
+    "batch_shadow.py",
     "gen_version_footer.py",
     "preflight_check.py"
    ],
@@ -541,6 +556,7 @@
     "tests/unit/test_w1532_status_closeout.py"
    ],
    "weak_refs": [
+    "adapter_closeout_result.py",
     "check_script_coverage.py",
     "rebuild_section.py"
    ],
@@ -550,6 +566,41 @@
     "docs/agent/archive-criteria/pitfalls-topics/flow-collab.md",
     "docs/agent/periodic-ops-checklist.md",
     "docs/superpowers/plans/2026-12-26-contract-layer-implementation.md"
+   ]
+  },
+  {
+   "script": "scripts/batch_events.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1585_batch_state_machine.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
+  },
+  {
+   "script": "scripts/batch_result.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "adapter_closeout_result.py",
+    "batch_shadow.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1585_batch_state_machine.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
    ]
   },
   {
@@ -571,6 +622,22 @@
    ],
    "docs": [
     "docs/agent/archive-criteria/pitfalls-topics/js-csp-runtime.md"
+   ]
+  },
+  {
+   "script": "scripts/batch_shadow.py",
+   "cat": "test",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1585_batch_state_machine.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
    ]
   },
   {
@@ -4228,6 +4295,7 @@
    "hook": [],
    "by_script": [
     "archive_ledger_rows.py",
+    "batch_shadow.py",
     "check_doc_size_budget.py",
     "check_governance_docs.py",
     "ledger_backfill.py"
@@ -4324,11 +4392,13 @@
   },
   {
    "script": "scripts/release_prep.py",
-   "cat": "test",
+   "cat": "script",
    "gate_slots": 0,
    "ci": [],
    "hook": [],
-   "by_script": [],
+   "by_script": [
+    "batch_shadow.py"
+   ],
    "make": [],
    "tests": [
     "tests/unit/test_release_prep.py"
@@ -4829,6 +4899,7 @@
    ],
    "by_script": [
     "agent_start.py",
+    "batch_shadow.py",
     "build_entry_map.py",
     "check_claude_md.py",
     "check_pitfall_id_unique.py",

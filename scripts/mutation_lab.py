@@ -33,6 +33,9 @@ import sys
 import threading
 import time
 
+# W1585 F7 根修：K 副本基线 git 操作串行化（共享 `.git/objects` 对象写竞态，见 cmd_prepare 注）
+_BASELINE_GIT_LOCK = threading.Lock()
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from utils.gate_common import find_repo_root  # noqa: E402
 
@@ -235,9 +238,21 @@ def cmd_prepare(wt):
         # W1450 根修：副本共享主仓 `core.hooksPath=.githooks` ⇒ 基线 commit 会触发 pre-commit
         # （里面跑 verify full ≈4 分钟）⇒ 实测 120s 超时整链中止。基线是**测试台内部提交**
         # （不入主库·只给差分原点）⇒ `--no-verify` 正确，不是跳过门禁。
-        r = subprocess.run(args, cwd=wt, capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=180)
-        if r.returncode != 0:
-            print("FAIL 副本基线命令失败 %s :: %s" % (args, (r.stdout + r.stderr).strip()[-300:]))
+        # W1585 根修（F7·两批实证 W1584/W1585）：K 副本并发基线 commit 共享主仓
+        # `.git/objects`，同内容 tree 对象并发写同一路径 ⇒ Windows Permission denied
+        # ⇒ fail-closed（变异本体 ran=34 bad=0 仍 rc=1）。修=基线 git 操作进程内串行
+        # （threading 锁）+ 对象写竞态有界重试——竞态窗口即消失，K 并发执行期不受影响。
+        for attempt in range(3):
+            with _BASELINE_GIT_LOCK:
+                r = subprocess.run(args, cwd=wt, capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=180)
+            if r.returncode == 0:
+                break
+            blob = r.stdout + r.stderr
+            if attempt < 2 and ("Permission denied" in blob
+                                or "failed to write commit object" in blob):
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            print("FAIL 副本基线命令失败 %s :: %s" % (args, blob.strip()[-300:]))
             return 1
     print("OK 副本基线就绪：%s" % wt)
     return 0
