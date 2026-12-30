@@ -2,14 +2,14 @@
  "id": "events-manifest",
  "schema_version": 0,
  "enabled": true,
- "event_count": 116,
- "active_count": 116,
+ "event_count": 128,
+ "active_count": 128,
  "type_counts": {
   "custody": 13,
   "status_change": 3,
   "trial": 4,
-  "thread_open": 48,
-  "thread_close": 48
+  "thread_open": 54,
+  "thread_close": 54
  },
  "covered_chapters": [
   3,
@@ -19,6 +19,7 @@
   10,
   11,
   12,
+  13,
   14,
   15,
   16,
@@ -63,6 +64,7 @@
   66,
   67,
   68,
+  69,
   71,
   72,
   73,
@@ -87,7 +89,7 @@
   99,
   100
  ],
- "covered_chapter_count": 74,
+ "covered_chapter_count": 76,
  "chapter_window": [
   3,
   100
@@ -98,7 +100,7 @@
   "unresolved_name_max": 0
  },
  "source_sha256": {
-  "events.jsonl": "9b92f27346f02003d819a18bcb44d9577188b5da32db89fc03446e23a14bcd37",
+  "events.jsonl": "11bb3ffa1a50fad3967551bf2d7bb79baca4bdfadd9d522962b1aae9a57d8c2f",
   "schema-v0.json": "ca8ed47df07f8d1473e5830c40420f65da017090bd3308c29fcf1ba5c83d2e62",
   "closing_manifest.json": "85a1c7a5ff5c90c4d44c91e7027d4c1fe5f16bdde1857a6ffcc90bfd0868f6a2"
  },
