@@ -7,3 +7,7 @@
 {"batch": "W1586", "from_state": "claimed", "to_state": "in_flight", "ts": "2026-12-29T20:01:02Z", "evidence": {"touches": "events.jsonl+口径文档+方案文档"}, "note": null}
 {"batch": "W1586", "from_state": "in_flight", "to_state": "gates_green", "ts": "2026-12-29T20:29:59Z", "evidence": {"preflight_log": "/tmp/pf_w1586.log", "check_spec_log": "release_prep --check-spec PASS"}, "note": null}
 {"batch": "W1586", "from_state": "gates_green", "to_state": "closeout_done", "ts": "2026-12-29T20:29:59Z", "evidence": {"closeout_artifacts": "scripts/output/_w1586_step_artifacts.json", "verify_log": "/tmp/verify_w1586c.log"}, "note": null}
+{"batch": "W1586", "from_state": "closeout_done", "to_state": "committed", "ts": "2026-12-29T20:32:15Z", "evidence": {"commit_hash": "aaf966b32", "ledger_hash_backfilled": "pending-W1587-backfill（旧链过渡形态·Phase 6 改本态事务内回填）"}, "note": null}
+{"batch": "W1587", "from_state": null, "to_state": "claimed", "ts": "2026-12-30T01:30:00Z", "evidence": {"touches": "events.jsonl+口径v1+难线"}, "note": null}
+{"batch": "W1587", "from_state": "claimed", "to_state": "in_flight", "ts": "2026-12-30T02:10:00Z", "evidence": {"touches": "events.jsonl+口径v1+难线36笔"}, "note": null}
+{"batch": "W1587", "from_state": "in_flight", "to_state": "gates_green", "ts": "2026-12-30T02:10:00Z", "evidence": {"inv24": "examined=116 pass", "balance": "open=0", "preflight_log": "/tmp/pf_w1587.log"}, "note": null}

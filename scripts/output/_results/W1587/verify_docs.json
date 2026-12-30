@@ -1,0 +1,14 @@
+{
+ "step": "verify_docs",
+ "batch": "W1587",
+ "verdict": "fail",
+ "exit_code": 1,
+ "mutations": [],
+ "writes": [],
+ "log_path": "",
+ "duration_ms": 34810,
+ "ts": "2026-12-30T14:02:22Z",
+ "env": {
+  "cmd": "C:\\Users\\12739\\AppData\\Local\\Programs\\Python\\Python312\\python.exe scripts/verify_delivery.py"
+ }
+}
