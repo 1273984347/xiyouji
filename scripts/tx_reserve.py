@@ -39,8 +39,10 @@ HANDOVER = ROOT / "HANDOVER.md"
 LOCK = ROOT / "scripts" / "output" / "_ledger.lock"
 STALE_S = 1800          # 锁陈旧超时（秒）——超时或 pid 不存即判陈旧
 W_ROW_RE = re.compile(r"^\|\s*W(\d{3,4})\s*\|")
-INFLIGHT_ANCHOR_RE = re.compile(
-    r"^\s*>\s*\*\*当前在途\s*=\s*(无|W\d{3,4}(?:\s*[、,，/]\s*W\d{3,4})*)", re.M)
+# 在途锚点行形态（W1590 首跑实证 B1）：只认行首 `>` + `**当前在途 =` 的锚点行本体——
+# 旧实现按子串「当前在途 = 无」找行，会命中 HANDOVER 维护契约行里的示例文（「当前在途 = 无|W####」）。
+# 解析 token 仍由 gate_common.parse_handover_inflight 单源负责（此处只定位行）。
+_ANCHOR_LINE_RE = re.compile(r"^\s*>\s*\*\*当前在途\s*=\s*")
 
 
 class TxError(RuntimeError):
@@ -196,25 +198,43 @@ def _runner_spec(root, w, title):
         raise TxError("spec 骨架生成失败 rc=%d" % rc)
 
 
+def _anchor_token(text):
+    """当前在途锚点 token 集合：无 → set()；锚点缺失/不可解析 → None。
+
+    解析单源 = gate_common.parse_handover_inflight（与第 22 槽/preflight 第 8 检同口径）。
+    """
+    from utils import gate_common as _gc
+    return _gc.parse_handover_inflight(text)
+
+
 def _set_handover(handover_path, w, title):
-    """在途锚点改写（幂等）：无→本批；已是本批→跳过；他批在途→拒。"""
+    """在途锚点改写（幂等）：无→本批；已是本批→跳过；他批在途→拒。
+
+    W1590 首跑实证两缺陷（已根修·回归锁见 tests/unit/test_w1589_tx_reserve.py）：
+      B1 旧实现用 `^([^\\n]*当前在途 = 无[^\\n]*\\n)` 找替换行 ⇒ 命中 HANDOVER 维护契约
+         行里的示例文（「当前在途 = 无|W####」）⇒ 把契约行改没、真锚点没动（双锚并存）。
+         修法：只认锚点行形态（行首 `>` + `**当前在途 =`），并断言行数恰好 1。
+      B2 旧模板 `**当前在途 = W%d %s**` 把 title 塞进粗体（title 自带 W 号还重复）⇒
+         batch_closeout.clear_handover_inflight_text 的 `**当前在途 = W\\d+**` 匹配不到
+         ⇒ closestatus 翻不了「无」。修法：`**当前在途 = W%d**（%s；…）`（粗体止于号码）。
+    """
     p = pathlib.Path(handover_path)
     text = p.read_text(encoding="utf-8")
-    for line in text.splitlines():
-        m = INFLIGHT_ANCHOR_RE.match(line)
-        if m:
-            cur = m.group(1)
-            if cur == "W%d" % w:
-                return
-            if cur != "无":
-                raise TxError("他批在途（%s）未清——并发开工拒绝" % cur)
-    new_line = ("**当前在途 = W%d %s**（tx.reserve 骨架登记——当前步骤：开工；"
-                "下一步：施工（本行由批次随后充实））" % (w, title))
-    m = re.search(r"^([^\n]*当前在途 = 无[^\n]*\n)", text, re.M)
-    if not m:
-        raise TxError("HANDOVER 无「当前在途 = 无」锚点行可登记")
-    text = text.replace(m.group(1), "> " + new_line + "\n", 1)
-    p.write_text(text, encoding="utf-8", newline="")
+    cur = _anchor_token(text)
+    if cur is None:
+        raise TxError("HANDOVER 缺「当前在途 = 无|W####」锚点行可登记")
+    if cur == {w}:
+        return
+    if cur:
+        raise TxError("他批在途（%s）未清——并发开工拒绝"
+                      % "、".join("W%d" % x for x in sorted(cur)))
+    hits = [i for i, ln in enumerate(text.splitlines()) if _ANCHOR_LINE_RE.match(ln)]
+    if len(hits) != 1:
+        raise TxError("HANDOVER 在途锚点行应恰好 1 行（现 %d 行）" % len(hits))
+    lines = text.splitlines()
+    lines[hits[0]] = ("> **当前在途 = W%d**（%s；tx.reserve 骨架登记——当前步骤：开工；"
+                      "下一步：施工（本行由批次随后充实））" % (w, title))
+    p.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
 
 
 def tx_reserve(w=None, title="未命名批", touches="", session="tx",
@@ -236,10 +256,12 @@ def tx_reserve(w=None, title="未命名批", touches="", session="tx",
         if batch in used:
             raise TxError("%s 已有状态机事件（号封存不复用）" % batch)
         # 预检（写行之前）：单在途锚可用性——并发第二请求在此被拒，不产生脏行
-        for line in pathlib.Path(handover).read_text(encoding="utf-8").splitlines():
-            m = INFLIGHT_ANCHOR_RE.match(line)
-            if m and m.group(1) != "无":
-                raise TxError("他批在途（%s）未清——并发开工拒绝" % m.group(1))
+        _cur = _anchor_token(pathlib.Path(handover).read_text(encoding="utf-8"))
+        if _cur is None:
+            raise TxError("HANDOVER 缺「当前在途 = 无|W####」锚点行可登记")
+        if _cur:
+            raise TxError("他批在途（%s）未清——并发开工拒绝"
+                          % "、".join("W%d" % x for x in sorted(_cur)))
         if fail_at == "claim":
             raise TxError("注入：认领失败")
         _runner_claim(ledger, w, title, touches, session)

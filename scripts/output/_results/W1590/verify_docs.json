@@ -1,0 +1,14 @@
+{
+ "step": "verify_docs",
+ "batch": "W1590",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [],
+ "log_path": "",
+ "duration_ms": 29118,
+ "ts": "2026-12-31T15:30:32Z",
+ "env": {
+  "cmd": "verify_delivery --scope docs（链后终态面重采）"
+ }
+}

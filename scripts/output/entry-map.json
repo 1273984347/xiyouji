@@ -1,12 +1,12 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 268,
+ "total_scripts": 269,
  "by_category": {
   "gate": 80,
   "ci": 27,
   "hook": 2,
   "make": 11,
-  "script": 67,
+  "script": 68,
   "test": 50,
   "doc": 5,
   "none": 26
@@ -553,7 +553,8 @@
     "tests/unit/test_w1461_pitfall_backfill.py",
     "tests/unit/test_w1525_closeout_timing.py",
     "tests/unit/test_w1531_premise_gates.py",
-    "tests/unit/test_w1532_status_closeout.py"
+    "tests/unit/test_w1532_status_closeout.py",
+    "tests/unit/test_w1589_tx_reserve.py"
    ],
    "weak_refs": [
     "adapter_closeout_result.py",
@@ -575,6 +576,7 @@
    "ci": [],
    "hook": [],
    "by_script": [
+    "derive_views.py",
     "tx_reserve.py"
    ],
    "make": [],
@@ -3204,6 +3206,26 @@
    ]
   },
   {
+   "script": "scripts/derive_views.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "preflight_check.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1590_derive_views.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "HANDOVER.md",
+    "docs/00-导读/W批次编号对账表.md",
+    "docs/10-方法论沉淀/批次交付流水线.md"
+   ]
+  },
+  {
    "script": "scripts/detect_unwrapped_tables.py",
    "cat": "ci",
    "gate_slots": 0,
@@ -4897,7 +4919,6 @@
    ],
    "weak_refs": [],
    "docs": [
-    "HANDOVER.md",
     "docs/00-导读/W批次编号对账表.md",
     "docs/10-方法论沉淀/批次交付流水线.md"
    ]

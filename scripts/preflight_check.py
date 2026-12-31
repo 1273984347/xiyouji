@@ -1095,6 +1095,21 @@ def main():
     except ImportError as _e:
         print("NOTE  3.47 交叉校验跳过（tx_reserve 不可用：%s）" % _e)
 
+    # 3.48) 派生视图对拍（W1590·Phase 3）：状态机事件日志 → HANDOVER 在途锚点/台账状态列
+    # 派生值与现行文档必须三方一致（derive_views.check 同源判据·epoch 不追溯事件层前）。
+    try:
+        import derive_views as _dv
+        _dv_issues = _dv.check_repo(ROOT)
+        if _dv_issues:
+            for _it in _dv_issues:
+                print("FAIL  派生视图对拍：%s" % _it)
+            problems.append("派生视图对拍未过（3.48·HANDOVER 在途/台账状态↔状态机事件）")
+        else:
+            print("OK    派生视图对拍通过（HANDOVER 在途↔台账状态↔状态机事件 三方一致）")
+    except Exception as _e:  # 判据不可用 fail-closed（不得静默跳过）
+        print("FAIL  3.48 派生视图对拍判据不可用（%s）" % _e)
+        problems.append("派生视图对拍判据不可用（fail-closed）")
+
     # 3.455) 开批先预约（#16·W1453）：本批号须在有效预约集中（表缺失=不可判，不报）
     _rsv = read_reservations()
     _rsv_issues = reservation_issues(_rsv, self_num)

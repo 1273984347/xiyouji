@@ -1,3 +1,13 @@
+### W1590（2026-12-31）：Phase3派生视图批
+
+> **来源**：T30 批次流水线架构级重构 Phase 3（部分）·方案 §6 派生视图 + Phase 2 首跑 dogfood
+> - **T1 Phase 2 首跑**：tx_reserve 首次真实开批 W1590 成功（认领行+spec 骨架+HANDOVER 在途+claimed 事件）；首跑暴露并根修 2 缺陷——B1 `_set_handover` 子串匹配命中维护契约行示例文（当前在途 = 无|W####）改坏契约行而真锚点未动（改为只认锚点行形态+断言恰 1 行）；B2 锚点 `**当前在途 = W####**` 粗体止于号码（标题入括号·否则 clear_handover_inflight_text 匹配不到）
+> - **T2 事件债补录**：W1587/W1588 各补 closeout_done→committed 两笔（closeout_artifacts/verify_log/commit_hash 证据键）；W1588 缺 claimed 属历史缺笔如实注记不追溯；两批未推送停在 committed
+> - **T3 派生渲染器**：scripts/derive_views.py 新增——状态机事件 → 派生在途/HANDOVER 锚点/台账状态列三方对拍（复用 gate_common 解析·epoch=1585 不追溯）；--check / --self-test / 报告三模式
+> - **T4 preflight 3.48**：派生视图对拍接入开工 preflight（违例 FAIL·判据不可用 fail-closed）；正反例 9 例+回归锁 2 例
+> - **验证（全绿）**：derive_views --self-test 绿 + 实仓 --check 三方一致（6 批）+ preflight 3.48 实跑 PASS + ruff 风格/结构档过 + 全量 pytest 见收官链
+> - **状态**：已落地（本地提交不推送·W1582-W1589 推送仍待口令）。
+> - **文件**：scripts/derive_views.py、scripts/tx_reserve.py、scripts/preflight_check.py、tests/unit/test_w1590_derive_views.py、tests/unit/test_w1589_tx_reserve.py、scripts/output/_batch_events.jsonl、docs/10-方法论沉淀/批次交付流水线.md、docs/11-方案报告/设计与架构方案/2026-12-30-批次流水线状态机重构方案.md、TODOS.md、HANDOVER.md
 ### W1589（2026-12-31）：Phase2原子事务批
 
 > **来源**：T30 批次流水线架构级重构 Phase 2（方案 §5.3 开工原子事务）——tx_reserve 四动作合并+锁互斥+绕行检测双保险
@@ -1110,7 +1120,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1589），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1590），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

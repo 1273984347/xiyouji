@@ -204,3 +204,37 @@ def test_regsurface_item7_claimed_crosscheck(tmp_path, monkeypatch):
                   encoding="utf-8")
     assert reg._check_claimed_event("1589") == []
     assert reg._check_claimed_event("1580") == []   # 已收官：⑦ 不适用
+
+
+# ---- W1590 首跑回归锁（Phase 2 tx_reserve 首次真跑暴露 B1/B2 两缺陷）----
+
+def test_set_handover_realistic_contract_line_untouched(tmp_path):
+    """B1：维护契约行里的示例文「当前在途 = 无|W####」不得被当锚点改写（旧实现命中它
+    把契约行改没、真锚点没动）；B2：锚点 `**当前在途 = W####**` 粗体止于号码（title 入
+    括号），否则 batch_closeout 的 clear_handover_inflight_text 匹配不到 ⇒ closestatus
+    翻不了「无」。"""
+    import batch_closeout as bc
+    h = tmp_path / "HANDOVER.md"
+    contract = "> **维护契约**：§一开头「当前在途 = 无|W####」是机器锚点——说明文"
+    anchor = "> **当前在途 = 无**（旧说明）"
+    h.write_text(contract + "\n\n" + anchor + "\n", encoding="utf-8")
+    tx._set_handover(h, 1590, "W1590 测试批")
+    text = h.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    assert lines[0] == contract                      # 契约行原样不动
+    assert lines[2].startswith("> **当前在途 = W1590**（W1590 测试批；")
+    assert "W1590 W1590" not in text                 # 标题 W 号不重复进粗体
+    assert tx._anchor_token(text) == {1590}
+    cleared, changed = bc.clear_handover_inflight_text(text, 1590)
+    assert changed and "**当前在途 = 无**" in cleared
+
+
+def test_set_handover_rejects_missing_or_duplicated_anchor(tmp_path):
+    """锚点缺失 / 多锚（B1 事故态）都必须 fail-closed。"""
+    h = tmp_path / "HANDOVER.md"
+    h.write_text("> 无锚点文\n", encoding="utf-8")
+    with pytest.raises(TxError):
+        tx._set_handover(h, 1590, "X")
+    h.write_text("> **当前在途 = 无**（a）\n> **当前在途 = 无**（b）\n", encoding="utf-8")
+    with pytest.raises(TxError):
+        tx._set_handover(h, 1590, "X")
