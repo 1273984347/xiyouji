@@ -1078,6 +1078,23 @@ def main():
     # 3.46) 批次卫生三检（W1581·头行禁·+spec 文件名+认领行）
     _step_batch_hygiene(self_num, problems)
 
+    # 3.47) 开工原子事务交叉校验（W1589·方案 §5.3 双保险②）：台账在途认领行必须
+    # 伴随同号 claimed 事件（abandoned 封存行不在在途面）——旧路径绕行=红。
+    try:
+        import tx_reserve as _txr
+        _viol = _txr.check_claimed_events(
+            os.path.join(ROOT, "docs", "00-导读", "W批次编号对账表.md"),
+            os.path.join(ROOT, "scripts", "output", "_batch_events.jsonl"))
+        if _viol:
+            for _w in _viol:
+                print("FAIL  开工原子事务交叉校验：W%d 在途认领行无同号 claimed 事件"
+                      "（旧路径绕行=红·请改用 scripts/tx_reserve.py）" % _w)
+            problems.append("开工原子事务交叉校验未过（§5.3 双保险②）")
+        else:
+            print("OK    开工原子事务交叉校验通过（在途认领行全部伴随 claimed 事件）")
+    except ImportError as _e:
+        print("NOTE  3.47 交叉校验跳过（tx_reserve 不可用：%s）" % _e)
+
     # 3.455) 开批先预约（#16·W1453）：本批号须在有效预约集中（表缺失=不可判，不报）
     _rsv = read_reservations()
     _rsv_issues = reservation_issues(_rsv, self_num)

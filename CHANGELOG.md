@@ -1,3 +1,12 @@
+### W1589（2026-12-31）：Phase2原子事务批
+
+> **来源**：T30 批次流水线架构级重构 Phase 2（方案 §5.3 开工原子事务）——tx_reserve 四动作合并+锁互斥+绕行检测双保险
+> - **T1 原子事务**：scripts/tx_reserve.py 新增——对账表 max+1 取号→认领行追加→spec 骨架→HANDOVER 在途 四动作一次事务；对账表锁 O_CREAT|O_EXCL（PID+时间戳·锁陈旧须人工确认后删并记审计·不自动删）；失败即 abandoned 封存（号不复用·max+1 自然跳过）；tx_resume 断点续跑幂等
+> - **T2 双保险**：① 三旧入口 wrapper（reserve_w/ledger_backfill/release_prep 执行后断言同号 claimed 事件已落·未登记即红并指向 tx_reserve）；② 结构性交叉校验 preflight 3.47+收官链 regsurface ⑦（同源 check_claimed_events·epoch=1585 不追溯事件层启用前历史行——实测 W1545 等 5 条历史「进行中」行不误报）
+> - **T3 词表与常量**：gate_common DONE_PREFIXES 收 abandoned（封存态不在在途面）；batch_events.EVENT_LOG_EPOCH_BATCH=1585 同源常量（测试锁定==事件日志首笔 batch 号）
+> - **验证（全绿）**：tx_reserve 自测五场景绿+单测 11 例绿+preflight 3.47 与 regsurface ⑦ 实跑绿+ruff 全过
+> - **状态**：已落地（本地提交不推送·W1582-W1588 推送仍待口令）。
+> - **文件**：scripts/tx_reserve.py、scripts/batch_events.py、scripts/reserve_w.py、scripts/ledger_backfill.py、scripts/release_prep.py、scripts/preflight_check.py、scripts/check_registration_surface.py、scripts/batch_closeout.py、scripts/utils/gate_common.py、tests/unit/test_w1589_tx_reserve.py、docs/10-方法论沉淀/批次交付流水线.md、TODOS.md、HANDOVER.md
 ### W1588（2026-12-30）：T28余量线收尾批
 
 > **来源**：T28 后半程收尾——口径 v1 下 source_direct 通道诚实余量清仓（前传-果/果位/果报/行医四族+双叉岭双难线）
@@ -1101,7 +1110,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1588），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1589），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

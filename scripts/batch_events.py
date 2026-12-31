@@ -18,6 +18,12 @@ from datetime import UTC, datetime
 
 DEFAULT_LOG = "scripts/output/_batch_events.jsonl"
 
+# 事件层启用批次（W1589·Phase 2）：`_batch_events.jsonl` 首笔事件即 W1585（Phase 1 状态机
+# 落地批）。W < 本常量的台账行属「事件层启用前」的历史行——没有 claimed 事件可依，
+# tx_reserve.check_claimed_events 不适用（不追溯）。同源锁：tests/unit/test_w1589_tx_reserve.py
+# 断言本常量 == 真实事件日志首笔 batch 号，防两侧漂移。
+EVENT_LOG_EPOCH_BATCH = 1585
+
 # 七态线性主链（§5.1 正本·顺序即现行步骤序）
 STATES = ["claimed", "in_flight", "gates_green", "closeout_done",
           "committed", "pushed", "closed"]

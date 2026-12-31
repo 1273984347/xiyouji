@@ -192,6 +192,7 @@ def reserve():
                          "status": "reserved"}
     save_res(res)
     print("W%d" % cand)
+    return cand
 
 
 def unclaimed_in_ledger(ledger_text, reservations):
@@ -318,7 +319,12 @@ def main():
             sys.exit(2)
         release(sys.argv[2])
     elif mode == "reserve":
-        reserve()
+        _w = reserve()
+        # Phase 2 绕行检测双保险①（方案 §5.3·W1589）：取号后必须已有同号 claimed
+        # 事件——未登记即红并指向 tx_reserve（旧入口保留但不得绕开状态机）。
+        # 用 reserve() 返回的实际新号（不是 max(预约表)——跨克隆共享表可能含他方更大号）。
+        import tx_reserve as _tx
+        _tx.assert_claimed_event(_w)
     else:
         print("未知模式: %s（可用 reserve / list / release）" % mode)
         sys.exit(2)

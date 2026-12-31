@@ -52,7 +52,7 @@ STEPS = [
     ('index',      '搜索索引 + 文档索引（**须在 versions 之后**：版本面推进会改 README/STRUCTURE/项目说明等 docs 条目·索引早于推进则内嵌索引陈旧·W1117 修）'),
     ('entrymap',   '入口索引重生（gen_entry_map **须在 versions/index 之后**：文档提及面已定稿；产物本步自 add + --check 自校验·W1375）'),
     ('docnums',    '文案数字 ↔ 证据件对表闸（清单驱动·读最终产物·W1116）'),
-    ('regsurface', '登记面一致性闸（六项·W1116）'),
+    ('regsurface', '登记面一致性闸（七项·W1116·W1589 增⑦ claimed 事件对拍）'),
     ('mutation',   '判据变异规格自证（mutation_lab --apply --profile：测试台自建 K 个一次性副本并发跑全量·队列取满即止·W1530；不写主树文件·--skip-gate 时也跑）'),
     ('csp',        'generate_csp（**csp/cspcheck 仍为末两步**：前面步骤会改内联脚本）'),
     ('cspcheck',   'generate_csp --check（零漂移校验）'),
@@ -813,11 +813,12 @@ def _run_docnums(spec_path):
 
 
 def _run_regsurface(batch):
-    """登记面一致性闸（W1116·六项·判据在 scripts/check_registration_surface.py）。
+    """登记面一致性闸（W1116·七项·判据在 scripts/check_registration_surface.py）。
 
     六项：① 台账本批认领行存在 ② HANDOVER 最后更新链首 == CHANGELOG 现役段
     ③ CHANGELOG 编号规则段上限 == 现役段 ④ HANDOVER+TODOS 最后更新链条目/单条模板（W1555）
     ⑤ file-index 含本批段 ⑥ 台账正本数据行 ≤ 窗口（行口径复用 archive_ledger_rows.ROW_RE）。
+    第七项（W1589·方案 §5.3 双保险②）：⑦ 本批在途认领行须伴随同号 claimed 事件。
     """
     script = os.path.join(ROOT, 'scripts', 'check_registration_surface.py')
     if not os.path.isfile(script):

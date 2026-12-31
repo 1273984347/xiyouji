@@ -13,3 +13,4 @@
 {"batch": "W1587", "from_state": "in_flight", "to_state": "gates_green", "ts": "2026-12-30T02:10:00Z", "evidence": {"inv24": "examined=116 pass", "balance": "open=0", "preflight_log": "/tmp/pf_w1587.log"}, "note": null}
 {"batch": "W1588", "from_state": "claimed", "to_state": "in_flight", "ts": "2026-12-30T03:00:00Z", "evidence": {"touches": "events.jsonl+余量6线"}, "note": null}
 {"batch": "W1588", "from_state": "in_flight", "to_state": "gates_green", "ts": "2026-12-30T03:00:00Z", "evidence": {"inv24": "examined=128 pass", "balance": "open=0"}, "note": null}
+{"batch": "W1589", "from_state": null, "to_state": "claimed", "ts": "2026-12-30T04:00:00Z", "evidence": {"touches": "tx_reserve+三wrapper+preflight347+词表"}, "note": null}

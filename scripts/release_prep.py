@@ -347,7 +347,13 @@ def main():
     if not args.title or not args.out:
         print("FAIL  --init 需同时给 --title 与 --out")
         return 2
-    return init_spec(args.init, args.title, args.out)
+    rc_init = init_spec(args.init, args.title, args.out)
+    if rc_init == 0:
+        # Phase 2 绕行检测双保险①（方案 §5.3·W1589）：spec 骨架后必须已有同号
+        # claimed 事件——未登记即红并指向 tx_reserve。
+        import tx_reserve as _tx
+        _tx.assert_claimed_event(int(str(args.init).lstrip("Ww")))
+    return rc_init
 
 
 if __name__ == "__main__":

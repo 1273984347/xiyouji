@@ -9,8 +9,10 @@
   ④ HANDOVER + TODOS「最后更新」链条目数/单条模板（W1555：两文档同口径走 utils.update_chain）
   ⑤ file-index 的本批段登记（漏同步 ⇒ 索引健康判红）
   ⑥ 台账正本数据行数（加行前未腾窗 ⇒ 行数窗判红）
+  ⑦ 本批在途认领行须伴随同号 claimed 事件（W1589·方案 §5.3 双保险② regsurface 侧
+     交叉对拍；与 preflight 3.47 同源同判据 tx_reserve.check_claimed_events）
 
-本闸把六项做成可执行断言，收官链末位必跑；任一项不符即判红并给出改法。
+本闸把七项做成可执行断言，收官链末位必跑；任一项不符即判红并给出改法。
 数据行口径复用 scripts/archive_ledger_rows.py 的 ROW_RE（唯一事实源·不另写正则）。
 
 用法：
@@ -126,6 +128,43 @@ def _check_rule_and_index(top, batch, chg, fails, notes):
     else:
         notes.append("CHANGELOG 编号规则段上限 = W%d" % top)
 
+
+def _check_claimed_event(batch):
+    """⑦ W1589·方案 §5.3 双保险②：本批在途认领行须伴随同号 claimed 事件。
+
+    同源判据 = tx_reserve.check_claimed_events（与 preflight 3.47 同一函数，禁两处各写
+    一套）。本批非在途（已收官/abandoned）⑦ 不适用——收官链 regsurface 步在本批
+    closestatus 之前跑、此时本批仍在途，故正常路径必被核到。
+    返回 fails 列表（空=过）。
+    """
+    led = _read(LEDGER)
+    if led is None:
+        return []  # 台账缺失由 ① 报；⑦ 不重复判红
+    st = None
+    for ln in led.splitlines():
+        if re.match(r"^\|\s*W%s\s*\|" % int(batch), ln):
+            cells = ln.split("|")
+            st = cells[5] if len(cells) > 5 else ""
+            break
+    if st is None:
+        return []  # 无本批行 ⇒ ① 已报「认领行未登记」
+    try:
+        import tx_reserve as tx
+        from utils import gate_common as gc
+    except Exception as e:  # 判据不可用 fail-closed（不得静默跳过）
+        return ["⑦ claimed 事件交叉校验不可用（tx_reserve 导入失败：%s）" % e]
+    if not gc.is_inflight_status(st):
+        return []  # 本批已收官/abandoned ⇒ 不在途，⑦ 不适用
+    events = os.path.join(ROOT, "scripts", "output", "_batch_events.jsonl")
+    if not os.path.isfile(events):
+        return ["⑦ 事件日志缺失（%s）⇒ claimed 交叉校验 fail-closed" % events]
+    viol = tx.check_claimed_events(os.path.join(ROOT, LEDGER), events)
+    if int(batch) in viol:
+        return ["⑦ 台账 W%s 在途认领行无同号 claimed 事件 ⇒ 旧路径绕行（方案 §5.3 双保险②）"
+                "——补 claimed 事件（tx_reserve）后重跑" % batch]
+    return []
+
+
 def check_all(batch):
     """返回 (fails, notes)；fails 为可执行改法描述列表。"""
     fails = []
@@ -170,6 +209,7 @@ def check_all(batch):
 
     _check_update_chains(top, [("HANDOVER.md", hov), ("TODOS.md", todos)], fails, notes)
     _check_rule_and_index(top, batch, chg, fails, notes)
+    fails.extend(_check_claimed_event(batch))  # ⑦ W1589 双保险②
     return fails, notes
 
 
@@ -198,7 +238,7 @@ def main(argv=None):
     if fails:
         print("---- 登记面一致性闸：%d FAIL ----" % len(fails))
         return 1
-    print("---- 登记面一致性闸：六项全通过 ----")
+    print("---- 登记面一致性闸：七项全通过 ----")
     return 0
 
 

@@ -726,7 +726,13 @@ def main() -> int:
     if args.self_test:
         return _self_test()
     if args.append_claim:
-        return cmd_append_claim(args, args.ledger)
+        rc_app = cmd_append_claim(args, args.ledger)
+        if rc_app == 0:
+            # Phase 2 绕行检测双保险①（方案 §5.3·W1589）：认领后必须已有同号
+            # claimed 事件——未登记即红并指向 tx_reserve。
+            import tx_reserve as _tx
+            _tx.assert_claimed_event(args.w)
+        return rc_app
     if args.strip_stale_status_tokens:
         return cmd_strip_stale(args, args.ledger)
     if not args.w:
