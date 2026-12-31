@@ -1,3 +1,13 @@
+### W1591（2026-12-31）：T32最后更新链写入器批
+
+> **来源**：T32 先行笔（Phase 3 收尾·F1 病历「TODOS 最后更新链有闸无写入器」销号）
+> - **T1 写入器原语**：utils/update_chain.py 增 upsert_entry——同批号条目替换并置顶·新批置顶·裁剪到 ≤3 条·指针保留；条目过 check_line 同判据（不合规 fail-closed ValueError）
+> - **T2 CLI**：scripts/write_todos_chain.py 新增——--spec（取 head_entry）/ --entry / --apply / --self-test；缺省 dry-run 只报告
+> - **T3 级联面**：batch_cascade 增 _face_todos（cascade --apply 把 spec.head_entry 幂等写进 TODOS 链首·手工前置步骤删除）；backfill_changelog 同面接线；dry-run 面数 4→5
+> - **T4 文档**：流水线文档补「TODOS 链不再手工前置」；方案 Phase 3 行/决策 11 更新；TODOS T32 缩为仅余 §7 注入 6
+> - **验证（全绿）**：write_todos_chain --self-test 绿 + 新增 7 例（含 _face_todos 挂面）+ cascade 实跑自动写 W1591 链首 + 全量 pytest 见收官链
+> - **状态**：已落地（本地提交不推送·W1582-W1590 推送仍待口令）。
+> - **文件**：scripts/utils/update_chain.py、scripts/write_todos_chain.py、scripts/batch_cascade.py、scripts/backfill_changelog.py、tests/unit/test_w1591_update_chain_writer.py、docs/10-方法论沉淀/批次交付流水线.md、docs/11-方案报告/设计与架构方案/2026-12-30-批次流水线状态机重构方案.md、TODOS.md、HANDOVER.md
 ### W1590（2026-12-31）：Phase3派生视图批
 
 > **来源**：T30 批次流水线架构级重构 Phase 3（部分）·方案 §6 派生视图 + Phase 2 首跑 dogfood
@@ -1120,7 +1130,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1590），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1591），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

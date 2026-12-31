@@ -108,3 +108,38 @@ def trim_line(line, keep=MAX_ENTRIES):
     if pointers:
         out += "·" + "·".join(pointers)
     return prefix + out
+
+
+_ENTRY_NUM_RE = re.compile(r"^\d{4}-\d{2}-\d{2}（(?:v[\d.]+ )?W(\d{3,5})")
+
+
+def _entry_num(entry):
+    m = _ENTRY_NUM_RE.match(entry or "")
+    return int(m.group(1)) if m else None
+
+
+def upsert_entry(line, entry, keep=MAX_ENTRIES):
+    """把 entry 幂等 upsert 进「最后更新」链（W1591·写入器原语·F1 病历照单）。
+
+    F1（Phase0 基线记录 §三）：TODOS「最后更新」链此前「有闸无写入器」——判据
+    （check_line/check_registration_surface）在、写入靠手工前置（W1582 实证）。
+    本函数是写入侧唯一原语：**同批号条目替换并置顶 · 新批条目置顶 · 裁到 keep 条**；
+    指针项（（W#### 及更早…））原样保留。entry 须过 check_line 同判据（fail-closed）。
+
+    返回 (new_line, status)；status ∈ inserted / replaced / unchanged。
+    """
+    entry = (entry or "").strip()
+    fails = check_line("最后更新：" + entry)
+    if fails:
+        raise ValueError("最后更新链条目不合规：%s" % fails[0])
+    bn = _entry_num(entry)
+    prefix, entries, pointers = split_line(line)
+    same = [e for e in entries if _entry_num(e) == bn]
+    if entries and entries[0] == entry:
+        return line, "unchanged"
+    others = [e for e in entries if _entry_num(e) != bn]
+    new_entries = [entry] + others
+    out = prefix + "·".join(new_entries[:keep])
+    if pointers:
+        out += "·" + "·".join(pointers)
+    return out, ("replaced" if same else "inserted")

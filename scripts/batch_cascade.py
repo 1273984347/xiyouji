@@ -1023,6 +1023,28 @@ def _face_citation(ctx):
     ctx.pend.append((p, out, nl))
 
 
+def _face_todos(ctx):
+    """TODOS「最后更新」链写入器面（W1591·T32·F1 病历照单·第 11 面）。
+
+    F1（Phase0 基线记录 §三）：TODOS「最后更新」链**有闸无写入器**——判据在
+    （utils.update_chain.check_line / check_registration_surface），写入靠每批手工
+    前置（W1582 实证）。本面把 ctx.entry（spec.head_entry·「YYYY-MM-DD（W#### 主题）」）
+    幂等 upsert 进 TODOS.md 唯一「最后更新」链首（同批号替换·裁到 ≤3 条·指针保留；
+    原语 = utils.update_chain.upsert_entry 单源）⇒ `cascade --apply` 自动写，
+    手工前置步骤删除（check_registration_surface 的同一条判据继续兜底）。
+    """
+    p = "TODOS.md"
+    s, nl = load(p)
+    from utils import update_chain as _uc
+    line = _uc.find_chain_line(s)
+    assert line is not None, "TODOS.md 缺「最后更新」链行（登记面闸判红项·先修复文档）"
+    new_line, st = _uc.upsert_entry(line, str(ctx.entry).strip())
+    if st != "unchanged":
+        print("[TODOS] 最后更新链 entry：%s" % st)
+        s = s.replace(line, new_line, 1)
+    ctx.pend.append((p, s, nl))
+
+
 
 def _apply_pend(pend, batch):
     """apply 阶段：统一落盘 + 写级联清单（W560 newline 坑规避）。"""
@@ -1245,9 +1267,10 @@ def main():
     _face_agents(ctx)
     _face_footers(ctx)
     _face_citation(ctx)
+    _face_todos(ctx)  # W1591：TODOS「最后更新」链写入器面（F1 病历照单·有闸无写入器）
     # ---------- 落盘 ----------
     if not args.apply:
-        print(f"[DRY-RUN] 4 个面断言与改写全部通过：{ctx.batch}（规则 {ctx.new_rule}）。加 --apply 落盘。")
+        print(f"[DRY-RUN] 5 个面断言与改写全部通过：{ctx.batch}（规则 {ctx.new_rule}）。加 --apply 落盘。")
         return 0
     import cascade_lock  # W991：级联运行锁（①层重启·防并行读中态——W971-W989 混行尾假红族根治）
 

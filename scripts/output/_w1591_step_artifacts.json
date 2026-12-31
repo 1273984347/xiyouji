@@ -1,0 +1,48 @@
+{
+  "batch": "W1591",
+  "steps": {
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "site/rss.xml"
+    ],
+    "entrymap": [
+      "scripts/ENTRY-MAP.md",
+      "scripts/output/entry-map.json"
+    ],
+    "sync": [],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json",
+      "scripts/output/_vermilion_solid_cache.json"
+    ],
+    "sync2": []
+  },
+  "step_seconds": {
+    "sync": 0.5,
+    "gate": 317.5,
+    "sync2": 0.5,
+    "closestatus": 58.0,
+    "cascade": 14.2,
+    "archive": 0.3,
+    "rebuild": 0.2,
+    "precheck": 2.2,
+    "selfref": 2.1,
+    "add": 0.1,
+    "pycompile": 0.3,
+    "backfill": 1.1,
+    "stats": 10.8,
+    "versions": 0.1,
+    "refreshartifacts": 54.9,
+    "index": 7.7,
+    "entrymap": 4.9,
+    "docnums": 0.0,
+    "regsurface": 0.4,
+    "mutation": 164.2,
+    "csp": 2.2,
+    "cspcheck": 1.8
+  }
+}

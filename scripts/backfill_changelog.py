@@ -253,7 +253,7 @@ def refresh_current(apply):
     ctx.new_w = top_w
     ctx.new_rule = "（W001-W%d）" % top_w
     ctx.cl_src = cl  # 交接文档面断言需要 CHANGELOG 原文
-    for face in (bc._face_handover, bc._face_footers, bc._face_citation):
+    for face in (bc._face_handover, bc._face_footers, bc._face_citation, bc._face_todos):
         before = len(ctx.pend)
         face(ctx)
         print("  OK  %s（+%d 面）" % (face.__name__, len(ctx.pend) - before))
