@@ -1,0 +1,20 @@
+{
+ "step": "gate",
+ "batch": "W1593",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [
+  "scripts/output/_prepush_gate_fingerprint.json"
+ ],
+ "log_path": "",
+ "duration_ms": 346436,
+ "ts": "2026-12-31T17:52:54Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

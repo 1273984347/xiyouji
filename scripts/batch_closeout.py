@@ -1653,6 +1653,18 @@ def _finish_chain(a, batch, names, step_arts, step_times):
     return ok
 
 
+def _print_or_delegate(a):
+    """--steps 打印 / --dag 委派（W1593 抽出·main 复杂度回 15 以下）。返回 None=继续旧链。"""
+    if a.steps:
+        for n, d in STEPS:
+            print('%-18s %s' % (n, d))
+        return 0
+    if a.dag:
+        import closeout_dag
+        return closeout_dag.run_from_args(a)
+    return None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description='落段收官一键脚本')
     ap.add_argument('--spec', help='本批 spec json 路径')
@@ -1665,11 +1677,18 @@ def main(argv=None):
     ap.add_argument('--resume-from', default='', choices=[''] + [n for n, _d in STEPS],
                     help='从指定步续跑（W1391/S-01：spawn 瞬断后按表序跳过已绿步，免整链重跑；'
                          '假定其前的步已绿，不重复核）')
+    ap.add_argument('--dag', action='store_true',
+                    help='Phase 4 DAG 编排器入口（closeout_dag：并行/写作用域锁/heavy 配额/'
+                         'result.json 状态续跑·W1593）')
+    ap.add_argument('--resume', action='store_true',
+                    help='--dag 模式：按 result.json 协议判绿续跑（不靠人记步骤名·W1593）')
+    ap.add_argument('--max-workers', type=int, default=4, help='--dag 模式：并行节点上限')
+    ap.add_argument('--heavy-slots', type=int, default=2,
+                    help='--dag 模式：heavy 节点并发配额（默认 2=mutation∥gate 允许）')
     a = ap.parse_args(argv)
-    if a.steps:
-        for n, d in STEPS:
-            print('%-18s %s' % (n, d))
-        return 0
+    early = _print_or_delegate(a)
+    if early is not None:
+        return early
     if a.resume_from and a.dry_run:
         print('[closeout] --resume-from 与 --dry-run 互斥：续跑语义是「前面的步已绿」，'
               'dry 跑出来的不是绿')

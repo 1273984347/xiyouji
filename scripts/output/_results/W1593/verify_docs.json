@@ -1,0 +1,14 @@
+{
+ "step": "verify_docs",
+ "batch": "W1593",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [],
+ "log_path": "",
+ "duration_ms": 23319,
+ "ts": "2026-12-31T17:54:42Z",
+ "env": {
+  "cmd": "verify_delivery --scope docs（DAG 链后终态面重采）"
+ }
+}

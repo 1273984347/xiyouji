@@ -51,6 +51,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -277,6 +278,32 @@ def _run(cmd: str, cwd: str) -> tuple[int, str]:
         return 99, "超时（1800s）"
 
 
+def _add_worktree(wt: str, ref: str, attempts: int = 3) -> tuple[int, str]:
+    """建临时 worktree（W1593：并发期有界退避重试）。
+
+    W1530 实证：多进程并发 `git worktree add` 会瞬态抢 `.git/worktrees` 管理面
+    （rc=128 / Windows Permission denied）。mutation_lab 侧已有退避重试；收官链 DAG 化
+    后本步（gate 内）与 mutation 并行——两者都操作同一仓库的 worktree 管理面 ⇒ 本步
+    同样加有界退避（3 次·1.5s 递增）；失败仍返回非 0（语义与旧实现一致）。
+    半成品目录先 `worktree remove --force` + 清理再重试（同 mutation_lab 口径）。
+    """
+    last = ""
+    for i in range(max(1, attempts)):
+        r = subprocess.run(["git", "-c", "core.autocrlf=false", "-C", ROOT,
+                            "worktree", "add", "--detach", wt, ref],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if r.returncode == 0:
+            return 0, ""
+        last = (r.stderr or r.stdout or "").strip()
+        if os.path.exists(wt):
+            subprocess.run(["git", "-C", ROOT, "worktree", "remove", "--force", wt],
+                           capture_output=True, text=True)
+            shutil.rmtree(wt, ignore_errors=True)
+        if i < attempts - 1:
+            time.sleep(1.5 * (i + 1))
+    return 1, last
+
+
 def _cleanup_worktree(wt: str, tmp: str, keep: bool) -> None:
     """收尾：保留或移除临时 worktree（拆出仅为压 main() 的分支数·行为不变）。"""
     if keep:
@@ -305,10 +332,9 @@ def main() -> int:
     print("== CI 侧预演 ==")
     print("目标：%s    worktree：%s" % (args.ref, wt))
 
-    add = subprocess.run(["git", "-c", "core.autocrlf=false", "-C", ROOT, "worktree", "add", "--detach", wt, args.ref],
-                         capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if add.returncode != 0:
-        print("建 worktree 失败：%s" % (add.stderr or add.stdout).strip())
+    add_rc, add_msg = _add_worktree(wt, args.ref)
+    if add_rc != 0:
+        print("建 worktree 失败：%s" % add_msg)
         shutil.rmtree(tmp, ignore_errors=True)
         return 2
 

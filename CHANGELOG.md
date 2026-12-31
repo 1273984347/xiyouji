@@ -1,3 +1,14 @@
+### W1593（2027-01-01）：Phase4收官链DAG化批
+
+> **来源**：T30 批次流水线架构级重构 Phase 4（方案 §6 第 4 行：收官链 DAG 化·§7 注入 4/8/12）
+> - **T1 DAG 声明与校验**：scripts/closeout_dag.py 新增——NODES 23 节点声明表（deps 数据依赖 / writes 写作用域 / heavy / when 轨道条件）；写步全序链、只读步最小依赖前移（selfref 到链首、pycompile 与写步并行）；gate 只依赖 sync（写完成）⇒ mutation ∥ gate 并行；validate_graph（未知依赖/有环）+ write_conflicts 审计 + topo_layers/format_plan（--list）
+> - **T2 调度器**：run_graph——ThreadPoolExecutor 就绪派发、fail-fast（任一节点红不派发下游）、写作用域运行时锁（同作用域串行）、heavy_slots 并发配额（1=退化旧链序/2=mutation∥gate）、续跑判绿跳过；每节点落 result.json 协议（_results/<批>/<节点>.json）；defer_while 窗口延后落盘（gate 运行期间其它节点完成的 result.json 延后到窗口关闭补发——实跑首轮根因：gate 内 verify 纯读前提哨把编排器 result.json 落盘判成未声明变化 ⇒ 避窗而非放宽哨）
+> - **T3 状态机续跑**：--resume 读 result.json 的 verdict=pass 判绿跳过已绿节点（不靠人记步骤名·--resume-from 旧接口保留）；全绿且 closestatus 后编排器追写 closeout_done 事件（红 ⇒ 不追写·状态停 gates_green = §7 注入 4）；sync2 后收尾补登记（chain_sync --apply）把收尾 result.json/事件日志入登记面并暂存；续跑判绿节点的 result.json 并入链内产物面（防越界拦）
+> - **T4 资源与并发根修**：并发期 mutation 副本配额 3→2（MUT_JOBS 错峰）；mutation 节点收尾零泄漏断言（../xiyouji-mut-s* 目录 + worktree 管理面残留 ⇒ 红 = §7 注入 12）；ci_sim worktree add 有界重试（并行期与 mutation 同抢 .git/worktrees 管理面竞态根修）；新轨条件节点 invariants（spec 含 modernization/** 才激活 → check_invariants；旧轨/新轨/跨轨各自触发对应检查 = §7 注入 8）
+> - **T5 入口与文档**：batch_closeout.py 增 --dag/--resume/--max-workers/--heavy-slots（--dag 委派 closeout_dag.run_from_args；旧线性链为默认入口·Phase 6 切主）；流水线第 7 步 DAG 模式说明 + 方案 Phase 4 行/决策 13 + TODOS T30 进度
+> - **验证（全绿）**：closeout_dag --self-test 绿 + 新增 16 例全绿（真实图合法性/并行/写锁/heavy 配额/注入 4/8/12/状态续跑/延后落盘）+ guardrails 风格档+结构档+nested+rewrite+api 全过 + W1593 自身以 --dag 模式收官：首轮 gate 红（verify 纯读前提哨抓到 mutation.json 落盘）⇒ 状态机停 gates_green（注入 4 实跑证据）⇒ 根修 defer_while 后 --resume 按 result.json 判绿跳过 19 节点续跑至全绿（DAG 实跑计时见 step_artifacts）
+> - **状态**：已落地（本地提交不推送·W1582-W1592 推送仍待口令）。
+> - **文件**：scripts/closeout_dag.py、scripts/batch_closeout.py、scripts/ci_sim.py、tests/unit/test_w1593_closeout_dag.py、docs/10-方法论沉淀/批次交付流水线.md、docs/11-方案报告/设计与架构方案/2026-12-30-批次流水线状态机重构方案.md、TODOS.md、HANDOVER.md、scripts/output/_w1593_cascade_files.txt
 ### W1592（2027-01-01）：closestatus前置闸批
 
 > **来源**：T32 余项（Phase 3 收尾·§7 注入 6「closestatus 前在途未清必须红」）
@@ -1140,7 +1151,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1592），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1593），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

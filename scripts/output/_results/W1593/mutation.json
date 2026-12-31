@@ -1,0 +1,20 @@
+{
+ "step": "mutation",
+ "batch": "W1593",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [
+  "scripts/output/_vermilion_solid_cache.json"
+ ],
+ "log_path": "",
+ "duration_ms": 240500,
+ "ts": "2026-12-31T17:18:34Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

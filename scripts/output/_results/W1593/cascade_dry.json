@@ -1,0 +1,14 @@
+{
+ "step": "cascade_dry",
+ "batch": "W1593",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [],
+ "log_path": "",
+ "duration_ms": 219,
+ "ts": "2026-12-31T17:12:04Z",
+ "env": {
+  "cmd": "C:\\Users\\12739\\AppData\\Local\\Programs\\Python\\Python312\\python.exe scripts/batch_cascade.py"
+ }
+}
