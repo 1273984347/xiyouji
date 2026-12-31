@@ -206,7 +206,7 @@
 | `scripts/check_periodic_ops.py` | `preflight_check.py` |
 | `scripts/check_registration_surface.py` | `batch_closeout.py` |
 | `scripts/check_review_trigger.py` | `preflight_check.py` |
-| `scripts/derive_views.py` | `preflight_check.py` |
+| `scripts/derive_views.py` | `batch_closeout.py`、`preflight_check.py` |
 | `scripts/doc_areas.py` | `agent_start.py`、`check_doc_sync.py`（另 1 处） |
 | `scripts/export_design_tokens.py` | `check_chart_colorblind.py`、`check_design_doc_drift.py`（另 1 处） |
 | `scripts/fetch_gate_stats.py` | `stat_event_probe.py` |

@@ -1408,6 +1408,25 @@ def clear_handover_inflight_text(text, w):
     return text[:m.start()] + "**当前在途 = %s**" % tok + text[m.end():], True
 
 
+def _closestatus_precheck(w):
+    """closestatus 前置闸（W1592·§7 注入 6）：在途未清必须红。返回 True=可翻。
+
+    判据 = derive_views.closestatus_precheck_repo：三方对拍零违例（HANDOVER 在途锚点/
+    台账状态列↔状态机事件）+ 派生在途 == [本批]；判据不可用 fail-closed（不得静默放行）。
+    """
+    try:
+        import derive_views as _dv
+        fails = _dv.closestatus_precheck_repo(ROOT, w)
+    except Exception as e:  # 判据不可用 fail-closed
+        print('[closestatus] FAIL 前置闸判据不可用（%s）⇒ 拒翻' % e)
+        return False
+    if fails:
+        for f in fails:
+            print('[closestatus] FAIL 在途未清 ⇒ 拒翻：%s' % f)
+        return False
+    return True
+
+
 def _step_closestatus(a, batch):
     """收官两处翻转（台账 + HANDOVER·W1521 收敛）+ amend 并入本批笔（E-311①·W1447）。
 
@@ -1433,6 +1452,9 @@ def _step_closestatus(a, batch):
             if not _re_led.search(r'^\|\s*W%d\s*\|' % w, fh.read(), flags=_re_led.M):
                 print('[closestatus] 台账无 W%d 行 ⇒ 跳过（批号与在途不符）' % w)
                 return True
+    # W1592（§7 注入 6）：closestatus 前置闸——在途未清必须红（翻面之前先判·红则零写盘）。
+    if not _closestatus_precheck(w):
+        return False
     # W1521：在途状态唯一落 HANDOVER——TODOS §一 不再承载在途；W1532（R3 根治）翻转
     # 收敛为三处：+ 本批 CHANGELOG 现役段状态行（「待提交」→「已提交·hash 待下批反填」，
     # 全史死字段根治）。翻转 CHANGELOG 后必须联动 gen_rss——rss 读 CHANGELOG 现役段

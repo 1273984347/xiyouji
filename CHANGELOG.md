@@ -1,3 +1,13 @@
+### W1592（2027-01-01）：closestatus前置闸批
+
+> **来源**：T32 余项（Phase 3 收尾·§7 注入 6「closestatus 前在途未清必须红」）
+> - **T1 判据**：derive_views.py 增 closestatus_precheck / closestatus_precheck_repo——① 三方对拍零违例（check）② 派生在途 == [本批]；任一不满足即回 fails
+> - **T2 接线**：batch_closeout._step_closestatus 翻面前先跑前置闸（抽 _closestatus_precheck 降复杂度）——在途未清/不一致即拒翻（零写盘）；判据不可用 fail-closed
+> - **T3 T32 销号**：TODOS T32 按判据（注入 6 正反例绿）完成即删；T30 进度更新为 Phase 3 全交付（W1590-W1592）
+> - **T4 文档**：方案 Phase 3 行改全交付 + 决策 12；流水线文档第 7 步补前置闸说明
+> - **验证（全绿）**：新增 5 例（clean / 他批在途 / 本批不在途 / 锚点不一致 / _step_closestatus 红且零写盘）+ 既有派生测试 9 例 + 全量 pytest 见收官链
+> - **状态**：已落地（本地提交不推送·W1582-W1591 推送仍待口令）。
+> - **文件**：scripts/derive_views.py、scripts/batch_closeout.py、tests/unit/test_w1592_closestatus_precheck.py、docs/11-方案报告/设计与架构方案/2026-12-30-批次流水线状态机重构方案.md、docs/10-方法论沉淀/批次交付流水线.md、TODOS.md、HANDOVER.md
 ### W1591（2026-12-31）：T32最后更新链写入器批
 
 > **来源**：T32 先行笔（Phase 3 收尾·F1 病历「TODOS 最后更新链有闸无写入器」销号）
@@ -1130,7 +1140,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1591），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1592），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

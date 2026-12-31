@@ -166,6 +166,29 @@ def check_repo(root=None, epoch=None):
     return check(led, hov, events, epoch=epoch)
 
 
+def closestatus_precheck(ledger_text, handover_text, events, w, epoch=None):
+    """closestatus 前置闸（§7 注入 6·W1592）：closestatus 前在途未清必须红。
+
+    可翻条件（空 fails 才许翻·任一不满足即拒翻并保留现场）：
+      ① 三方对拍零违例（check：HANDOVER 在途锚点 / 台账状态列 ↔ 状态机事件一致）；
+      ② 派生在途集合 == [w]（仅本批在途——他批在途未清、或本批不在途 → 红）。
+    """
+    if epoch is None:
+        epoch = _default_epoch()
+    fails = list(check(ledger_text, handover_text, events, epoch=epoch))
+    inflight = derived_inflight(events, epoch=epoch)
+    if inflight != [w]:
+        fails.append("在途未清：派生在途=%s（closestatus 要求仅本批 W%d 在途）"
+                     % (render_inflight_token(inflight), w))
+    return fails
+
+
+def closestatus_precheck_repo(root, w, epoch=None):
+    """closestatus 前置闸仓库入口（batch_closeout 调用·读三件即判）。"""
+    led, hov, events = _load_repo(root)
+    return closestatus_precheck(led, hov, events, w, epoch=epoch)
+
+
 # ------------------------------------------------------------ self-test ----
 def _st_events():
     ev = [{"batch": "W1600", "to_state": s}

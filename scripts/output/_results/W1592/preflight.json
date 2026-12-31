@@ -1,0 +1,14 @@
+{
+ "step": "preflight",
+ "batch": "W1592",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [],
+ "log_path": "",
+ "duration_ms": 10465,
+ "ts": "2026-12-31T16:25:53Z",
+ "env": {
+  "cmd": "C:\\Users\\12739\\AppData\\Local\\Programs\\Python\\Python312\\python.exe scripts/preflight_check.py"
+ }
+}

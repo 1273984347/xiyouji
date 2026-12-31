@@ -555,7 +555,8 @@
     "tests/unit/test_w1525_closeout_timing.py",
     "tests/unit/test_w1531_premise_gates.py",
     "tests/unit/test_w1532_status_closeout.py",
-    "tests/unit/test_w1589_tx_reserve.py"
+    "tests/unit/test_w1589_tx_reserve.py",
+    "tests/unit/test_w1592_closestatus_precheck.py"
    ],
    "weak_refs": [
     "adapter_closeout_result.py",
@@ -3213,11 +3214,13 @@
    "ci": [],
    "hook": [],
    "by_script": [
+    "batch_closeout.py",
     "preflight_check.py"
    ],
    "make": [],
    "tests": [
-    "tests/unit/test_w1590_derive_views.py"
+    "tests/unit/test_w1590_derive_views.py",
+    "tests/unit/test_w1592_closestatus_precheck.py"
    ],
    "weak_refs": [],
    "docs": [
