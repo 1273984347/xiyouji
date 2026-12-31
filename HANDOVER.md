@@ -30,7 +30,7 @@
 ## 一、当前进度（W1589 开工原子事务tx_reserve四动作合并与绕行双保险；更早批次详见 CHANGELOG.md）
 
 > **近四批已收官并推送（W1396–W1399·2026-12-03）**：W1396 Harness phase-1（doc-sync 适配器）/ W1397 pre-commit P0 根修 / W1398 Harness phase-2（a11y 单门禁）/ W1399 坑表 E-325 + Delivery Gate 近 19 批耗时实算——四批均已入 `origin/main`（区间 `553a7ad8b`..`6cb9feafd`），CI 全绿，细节见各批 CHANGELOG 段；此前「未 push / 在途」表述已由本批按 git 实况订正。
-> **当前在途 = 无**（Phase 2 原子事务批·方案 §5.3 tx.reserve·连做第二线·交付面：scripts/tx_reserve.py（锁 O_CREAT|O_EXCL+PID/时间戳·陈旧人工清理·四动作合并·abandoned 封存号不复用·tx_resume 续跑·自测五场景全绿）+三旧入口 wrapper（reserve_w/ledger_backfill/release_prep 开启类操作后断言 claimed 事件）+preflight 3.47 与 regsurface ⑦ 交叉校验（同源 check_claimed_events·epoch=1585 不追溯历史行）+gate_common DONE_PREFIXES 收 abandoned+batch_events EVENT_LOG_EPOCH_BATCH+测试 11 例；旧入口保留但不得绕开（W1589 自身仍走旧链过渡·Phase 6 切主）；当前步骤：施工面已成（续接根修：_runner_spec 直调 init_spec 防 wrapper 自锁+epoch 判据+regsurface ⑦）；下一步：级联+影子 → 收官提交；W1582-W1588 推送仍待口令）
+> **当前在途 = 无**（Phase 2 原子事务批·方案 §5.3 tx.reserve·连做第二线·交付面：scripts/tx_reserve.py（锁 O_CREAT|O_EXCL+PID/时间戳·陈旧人工清理·四动作合并·abandoned 封存号不复用·tx_resume 续跑·自测五场景全绿）+三旧入口 wrapper（reserve_w/ledger_backfill/release_prep 开启类操作后断言 claimed 事件）+preflight 3.47 与 regsurface ⑦ 交叉校验（同源 check_claimed_events·epoch=1585 不追溯历史行）+gate_common DONE_PREFIXES 收 abandoned+batch_events EVENT_LOG_EPOCH_BATCH+测试 11 例；旧入口保留但不得绕开（W1589 自身仍走旧链过渡·Phase 6 切主）；已收官（commit cc587ba26·hash 待下批反填）；下一步：Phase 3 派生视图；W1582-W1589 推送仍待口令）
 > **更早批次（W1396–W1443）已全部收官并推送**——逐批叙事见 [CHANGELOG.md](CHANGELOG.md)（按 W 号检索），此处不再留副本（W973 契约：HANDOVER 五区只进不出 ⇒ 已完成条目清除 + 指针化）。
 
 > **待办单一入口（2026-11-27 用户令）**：未完成项、进行中项与其可复算判据集中在 [TODOS.md](TODOS.md)（只列未完成·完成即删）；本区只记已完成批次的结论。
