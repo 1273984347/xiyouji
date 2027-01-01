@@ -110,7 +110,8 @@ _SPECS = [
 # 链尾节点（W1596）：不进 closestatus 的 ALL 依赖（否则成环）；seal 必须是最后一个写者。
 _TAIL = ("finalize", "seal")
 
-# seal 差集白名单：gate 绿之后、seal 之前**允许**变化的内容面（closestatus/sync2/finalize 的合法写入）；
+# seal 差集白名单：gate 绿之后、seal 之前**允许**变化的翻面内容面（closestatus/sync2/finalize 的合法写入）；
+# verify 自身声明的写盘面由 verify_write_paths() 从 _STRICT_GATES.writes 单源派生（W1597/E-343），
 # 自记录面（anchor_excluded）不计差集。此外任何路径在 gate 后变化 ⇒ 不铸令牌（fail-closed）。
 SEAL_DELTA_ALLOW = (
     "docs/00-导读/W批次编号对账表.md",   # 台账状态列/hash 翻面
@@ -118,6 +119,25 @@ SEAL_DELTA_ALLOW = (
     "CHANGELOG.md",                     # 现役段状态行翻转
     "site/rss.xml",                     # closestatus 联动 gen_rss
 )
+
+
+def verify_write_paths():
+    """verify_delivery 声明的合法写盘面（单源·_STRICT_GATES.writes）。
+
+    W1597 实证根因（E-343）：closestatus 翻转后必须跑 `verify_delivery.py --scope docs`
+    复核（安全边界③），第 49 槽「朱砂实底」在页面 sha 变化时会重写增量缓存
+    scripts/output/_vermilion_solid_cache.json（verify_delivery 该槽 writes 声明），
+    ⇒ gate 快照之后的差集含该文件。W1596 的 SEAL_DELTA_ALLOW 只列了 4 个翻面件，
+    漏了 verify 自身声明的写盘面 ⇒ seal 误拒不铸令牌。从 writes 声明派生而非手抄路径，
+    两侧永不漂移；白名单外任何内容件变化仍 fail-closed。
+    """
+    from verify_delivery import _STRICT_GATES
+    return tuple(p for g in _STRICT_GATES for p in (g.writes or ()))
+
+
+def seal_delta_allow(spec_rel="", allow=SEAL_DELTA_ALLOW):
+    """seal 差集允许面单源：翻面白名单 + verify 声明写盘面 + 本批 spec。"""
+    return set(allow) | set(verify_write_paths()) | ({spec_rel} if spec_rel else set())
 
 
 def node_names():
@@ -533,7 +553,7 @@ def index_delta_outside(base_text, now_text, allow=SEAL_DELTA_ALLOW, spec_rel=""
     from check_gate_fingerprint import anchor_excluded
     base, now = _index_map(base_text), _index_map(now_text)
     delta = {p for p in set(base) | set(now) if base.get(p) != now.get(p)}
-    allowed = set(allow) | ({spec_rel} if spec_rel else set())
+    allowed = seal_delta_allow(spec_rel, allow)
     return sorted(p for p in delta if p not in allowed and not anchor_excluded(p))
 
 
@@ -580,7 +600,7 @@ def seal_node(a, batch, bc, *, verify_cmd=None, receipt=None):
     base_map, now_map = _index_map(base_text), _index_map(now_text)
     viol = sorted(p for p in set(base_map) | set(now_map)
                   if base_map.get(p) != now_map.get(p)
-                  and p not in set(SEAL_DELTA_ALLOW) | ({spec_rel} if spec_rel else set())
+                  and p not in seal_delta_allow(spec_rel)
                   and not anchor_excluded(p))
     if viol:
         print("[seal] FAIL gate 后白名单外变更 %d 件 ⇒ 不铸令牌：%s" % (len(viol), viol[:6]))

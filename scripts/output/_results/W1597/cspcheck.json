@@ -1,0 +1,18 @@
+{
+ "step": "cspcheck",
+ "batch": "W1597",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [],
+ "log_path": "",
+ "duration_ms": 1781,
+ "ts": "2027-01-01T17:04:14Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

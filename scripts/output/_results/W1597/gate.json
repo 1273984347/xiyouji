@@ -1,0 +1,18 @@
+{
+ "step": "gate",
+ "batch": "W1597",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [],
+ "log_path": "",
+ "duration_ms": 195640,
+ "ts": "2027-01-01T17:10:00Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

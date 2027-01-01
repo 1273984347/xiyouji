@@ -1,3 +1,14 @@
+### W1597（2027-01-02）：W1596 台账hash与pushed事件反填批
+
+> **来源**：作者 2027-01-02 口令「开 W1597，反填 W1596 的台账 hash 和 pushed 事件」，并明确「T34、T35 也开新批，别混进反填批」
+> - **T1 W1596 pushed 事件入账（§5.4）**：落盘审批件 scripts/output/_push_approval_20270102.txt（作者口令「推送」原文 + 2027-01-02 00:30:53 +0800 实测 · HTTPS · 系统 Git · pre-push 9/9 PASS · sha256=bd9a5199e6d78002e4f397ff51789d2bc0219b1a23ce5ff9d9a94fa823b083ad）；按 batch_events 状态机追加 W1596 committed→pushed 事件（origin_head=93c54a3c4 · range=ddfc5e40c..93c54a3c4），状态机 W1596=pushed
+> - **T2 台账 hash 反填**：ledger_backfill.py --w 1596 --from-git 反填 hash 列「—（待回填）→7d56c5882」与状态「**已收官**（7d56c5882·git 反填·共 2 笔·P-43-01）」（行指纹 18845ce9da4d→9b1adb639c78）
+> - **T3 开工事务与在途清理**：tx_reserve 开 W1597（认领行 d28152ab0f9e + spec 骨架 + HANDOVER 在途锚点 + claimed 事件），一并替换 HANDOVER 中 W1596 过期在途备注；T34（依赖高危修复）与 T35（gate∥mutation 时序探针）不并入本批，另开新批
+> - **T4 收官链 seal 判据根修（E-343·W1596 链尾首次跨批实跑暴露）**：首轮 DAG 25 节点全绿至 finalize，seal 以「gate 后白名单外变更 1 件：scripts/output/_vermilion_solid_cache.json」拒铸令牌——取证为 `_step_closestatus` 翻转后 `verify --scope docs` 复核时第 49 槽「朱砂实底」增量缓存重写（verify_delivery._STRICT_GATES 正式声明的 writes 面），而 W1596 的 SEAL_DELTA_ALLOW 仅手抄 4 个翻面件。根修＝`closeout_dag.verify_write_paths()` 从 `_STRICT_GATES.writes` 单源派生、`seal_delta_allow()` 统一 index_delta_outside 与 seal_node 两侧判据 + `test_seal_delta_allow_covers_verify_writes` 测试锁 + 坑表 E-343；不改缓存恢复、不加特例绕过、不沿用旧 gate 快照，修后在最终树重跑全量 gate 再 seal
+> - **验证（全绿）**：W1596 两段式放行链四步实测（放行 +1 / committed 事件 / chore 纯事件笔 / 放行 +2 全绿）+ 推送 pre-push 快档 9/9 PASS；台账反填指纹复核通过；seal 根修局部自测（closeout_dag 25 节点·check_gate_fingerprint 17/17·test_w1596_seal 22 例·ruff 净）；本批收官链全量结果见 scripts/output/_results/W1597/gate.json
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：HANDOVER.md、CHANGELOG.md、scripts/closeout_dag.py、tests/unit/test_w1596_seal.py、pitfalls.md、scripts/output/_batch_events.jsonl、scripts/output/_push_approval_20270102.txt、scripts/output/_w1597_spec.json、scripts/output/_w1597_cascade_files.txt
+
 ### W1596（2027-01-01）：收官链seal节点与令牌锚最终树批
 
 > **来源**：作者 2027-01-01 拍板 (a)「gate 移至链尾 + 事件日志排除出锚」（W1595 三闸汇报·方案 §9-16）
@@ -1194,7 +1205,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1596），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1597），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

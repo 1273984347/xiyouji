@@ -1,0 +1,18 @@
+{
+ "step": "precheck",
+ "batch": "W1597",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [],
+ "log_path": "",
+ "duration_ms": 2608,
+ "ts": "2027-01-01T17:03:32Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

@@ -1,0 +1,94 @@
+{
+  "batch": "W1597",
+  "steps": {
+    "selfref": [
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "TODOS.md",
+      "scripts/output/_w1597_cascade_files.txt",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html",
+      "site/index.html"
+    ],
+    "cascade": [
+      ".agent/skills/puti-shouye/SKILL.md",
+      "AGENTS.md",
+      "STRUCTURE.md",
+      "docs/agent/archive-criteria/pitfalls-topics/cascade-changelog.md",
+      "docs/agent/archive-criteria/pitfalls-topics/css-visual.md",
+      "docs/agent/archive-criteria/pitfalls-topics/data-trust.md",
+      "docs/agent/archive-criteria/pitfalls-topics/git-concurrency.md",
+      "docs/agent/archive-criteria/pitfalls-topics/js-csp-runtime.md",
+      "docs/agent/pitfalls.md",
+      "pytest.ini",
+      "scripts/output/stats-changelog.json",
+      "scripts/output/stats-index.md"
+    ],
+    "archive": [],
+    "rebuild": [],
+    "precheck": [],
+    "add": [],
+    "pycompile": [],
+    "backfill": [],
+    "stats": [],
+    "versions": [],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/chart-legend-render-audit.md",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "site/data/search-index-docs.js"
+    ],
+    "entrymap": [
+      "scripts/output/entry-map.json"
+    ],
+    "regsurface": [],
+    "csp": [
+      "scripts/output/_results/W1597/regsurface.json"
+    ],
+    "docnums": [],
+    "cspcheck": [
+      "scripts/output/_results/W1597/docnums.json"
+    ],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json",
+      "scripts/output/_vermilion_solid_cache.json"
+    ],
+    "sync": [],
+    "mutation": [],
+    "sync2": [],
+    "closestatus": [],
+    "finalize": [],
+    "seal": []
+  },
+  "step_seconds": {
+    "selfref": 2.9,
+    "cascade": 17.4,
+    "archive": 0.4,
+    "rebuild": 0.2,
+    "precheck": 2.6,
+    "add": 0.2,
+    "pycompile": 0.3,
+    "backfill": 1.0,
+    "stats": 10.8,
+    "versions": 0.2,
+    "refreshartifacts": 13.1,
+    "index": 7.2,
+    "entrymap": 3.8,
+    "regsurface": 0.3,
+    "csp": 1.7,
+    "docnums": 0.0,
+    "cspcheck": 1.8,
+    "sync": 0.7,
+    "mutation": 148.3,
+    "gate": 195.6,
+    "sync2": 0.6,
+    "closestatus": 0.0,
+    "finalize": 0.3,
+    "seal": 36.2
+  }
+}

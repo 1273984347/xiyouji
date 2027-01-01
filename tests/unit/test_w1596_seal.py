@@ -33,8 +33,10 @@ from closeout_dag import (  # noqa: E402  # E3 覆盖判据：from-import 形态
     SEAL_DELTA_ALLOW,
     finalize_node,
     index_delta_outside,
+    seal_delta_allow,
     seal_node,
     stage_seal_outputs,
+    verify_write_paths,
 )
 from gate_registry import TRACK_CHECK_NODES  # noqa: E402  # E3 覆盖判据：from-import 形态
 
@@ -111,6 +113,25 @@ def test_index_delta_outside_whitelist_and_self_records():
     removed = "".join(ln for ln in now.splitlines(True) if "docs/x.md" not in ln)
     assert index_delta_outside(base, removed, spec_rel="scripts/output/_w1596_spec.json") == ["docs/x.md"], "删除也算差集"
     assert index_delta_outside(base, now) == ["scripts/output/_w1596_spec.json"], "不传 spec_rel ⇒ spec 变化算差集"
+
+
+def test_seal_delta_allow_covers_verify_writes():
+    """W1597/E-343：白名单须从 verify_delivery 的 writes 声明派生。
+
+    closestatus 翻转后跑 `verify --scope docs`，第 49 槽「朱砂实底」在页面 sha 变化时
+    重写增量缓存 _vermilion_solid_cache.json ⇒ gate 快照后的差集含该文件；W1596 白名单
+    只列 4 个翻面件，seal 误拒。判据修＝单源派生，禁止手抄路径或恢复文件绕过。
+    """
+    from verify_delivery import _STRICT_GATES
+    declared = {p for g in _STRICT_GATES for p in (g.writes or ())}
+    assert declared, "verify 必须声明写盘面"
+    assert declared <= set(verify_write_paths()), "派生面须覆盖全部声明路径"
+    assert declared <= seal_delta_allow(), "seal 允许面须覆盖 verify 写盘面"
+    base = _ls([("docs/x.md", "x1")])
+    now = base + "".join("100644 a1 0\t%s\n" % p for p in sorted(declared))
+    assert index_delta_outside(base, now) == [], "verify 合法写盘面变化不误红 seal"
+    bad = now + "100644 a9 0\tdocs/unexpected.md\n"
+    assert index_delta_outside(base, bad) == ["docs/unexpected.md"], "白名单外真内容仍 fail-closed"
 
 
 # ---------------------------------------------------------------- ③ seal 节点（桩）
