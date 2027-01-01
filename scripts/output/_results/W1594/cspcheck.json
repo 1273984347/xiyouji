@@ -1,0 +1,20 @@
+{
+ "step": "cspcheck",
+ "batch": "W1594",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [
+  "scripts/output/_results/W1594/docnums.json"
+ ],
+ "log_path": "",
+ "duration_ms": 1187,
+ "ts": "2027-01-01T02:03:37Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

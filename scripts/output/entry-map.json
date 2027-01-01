@@ -1,12 +1,12 @@
 {
  "source": "gen_entry_map.py",
- "total_scripts": 271,
+ "total_scripts": 272,
  "by_category": {
   "gate": 80,
   "ci": 27,
   "hook": 2,
   "make": 11,
-  "script": 69,
+  "script": 70,
   "test": 51,
   "doc": 5,
   "none": 26
@@ -558,7 +558,8 @@
     "tests/unit/test_w1532_status_closeout.py",
     "tests/unit/test_w1589_tx_reserve.py",
     "tests/unit/test_w1592_closestatus_precheck.py",
-    "tests/unit/test_w1593_closeout_dag.py"
+    "tests/unit/test_w1593_closeout_dag.py",
+    "tests/unit/test_w1594_gate_token.py"
    ],
    "weak_refs": [
     "adapter_closeout_result.py",
@@ -2024,12 +2025,15 @@
    "by_script": [],
    "make": [],
    "tests": [
-    "tests/unit/test_w1531_premise_gates.py"
+    "tests/unit/test_w1531_premise_gates.py",
+    "tests/unit/test_w1594_gate_token.py"
    ],
    "weak_refs": [
     "pre_push_gate.py"
    ],
-   "docs": []
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
   },
   {
    "script": "scripts/check_glossary.py",
@@ -3137,11 +3141,13 @@
    "ci": [],
    "hook": [],
    "by_script": [
-    "batch_closeout.py"
+    "batch_closeout.py",
+    "gate_registry.py"
    ],
    "make": [],
    "tests": [
-    "tests/unit/test_w1593_closeout_dag.py"
+    "tests/unit/test_w1593_closeout_dag.py",
+    "tests/unit/test_w1594_gate_token.py"
    ],
    "weak_refs": [],
    "docs": [
@@ -3536,6 +3542,24 @@
    ],
    "weak_refs": [],
    "docs": []
+  },
+  {
+   "script": "scripts/gate_registry.py",
+   "cat": "script",
+   "gate_slots": 0,
+   "ci": [],
+   "hook": [],
+   "by_script": [
+    "closeout_dag.py"
+   ],
+   "make": [],
+   "tests": [
+    "tests/unit/test_w1594_gate_token.py"
+   ],
+   "weak_refs": [],
+   "docs": [
+    "docs/00-导读/W批次编号对账表.md"
+   ]
   },
   {
    "script": "scripts/gen_archive_manifest.py",
@@ -4317,7 +4341,8 @@
    "tests": [
     "tests/unit/test_pre_push_gate.py",
     "tests/unit/test_w1461_pitfall_backfill.py",
-    "tests/unit/test_w1531_premise_gates.py"
+    "tests/unit/test_w1531_premise_gates.py",
+    "tests/unit/test_w1594_gate_token.py"
    ],
    "weak_refs": [
     "batch_closeout.py"
@@ -4993,6 +5018,7 @@
     "check_plan_template.py",
     "check_script_coverage.py",
     "ci_sim.py",
+    "gate_registry.py",
     "new_page.py",
     "pre_push_gate.py",
     "risk_precheck.py",

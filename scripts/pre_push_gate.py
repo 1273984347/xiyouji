@@ -34,8 +34,10 @@ pytest（体积窗 C7 / HANDOVER 概要块等判据只在 pytest 面）、不含
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -274,6 +276,37 @@ def _infra_missing(steps, root=None):
 GATE_FINGERPRINT = os.path.join("scripts", "output", "_prepush_gate_fingerprint.json")
 
 
+def _sha256_file(path):
+    """文件字节 sha256（令牌 spec_hash 锚·W1594）。"""
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        h.update(fh.read())
+    return h.hexdigest()
+
+
+def _top_changelog_batch():
+    """CHANGELOG 顶段 W 号（与 mutation_lab._worktree_top_segment_w 同一轻量口径）。"""
+    try:
+        with open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8") as fh:
+            head = fh.read(4000)
+    except OSError:
+        return ""
+    m = re.search(r"^#{2,3}\s+(?:\[?v[0-9.]+\]?\s*[(（]?\s*)?W(\d+)", head, re.M)
+    return m.group(1) if m else ""
+
+
+def _spec_anchor():
+    """spec_hash 锚（W1594·令牌 schema 2）：顶段批号 spec 文件的 sha256。"""
+    w = _top_changelog_batch()
+    if not w:
+        return "", ""
+    rel = os.path.join("scripts", "output", "_w%s_spec.json" % w)
+    path = os.path.join(ROOT, rel)
+    if not os.path.isfile(path):
+        return rel, ""
+    return rel, _sha256_file(path)
+
+
 def write_fingerprint():
     """W1531（前提审计 R2/B3·E-220 机判化）：gate 全绿后落盘树指纹。
 
@@ -282,23 +315,36 @@ def write_fingerprint():
     主笔树跑（210s）后 6h 追加 fix 笔（重建 4 页 reader 未跟 gen_rss），
     第 73 槽 rss 落红溜过 pre-push 快档（五关键槽位不含 reader/RSS 新鲜度）。
     落盘失败只 WARN（指纹缺失=钩子渐进启用，不拦）。
+
+    W1594（Phase 5·方案 §6 第 5 行）升级为令牌 schema 2：+`content_tree`
+    （`git write-tree`＝gate 时点**暂存态**树·W1321 语义：暂存改写即失效）与
+    `spec_hash`（顶段批号 spec 文件 sha256）。legacy 指纹（无 content_tree）
+    由消费方按笔数规则降级兼容。
     """
     rc, out = run(["git", "rev-parse", "HEAD"])
     if rc != 0:
         print("WARN  gate 指纹落盘失败（rev-parse rc=%d）——pre-push 比对将按缺指纹降级" % rc)
         return
+    rc2, out2 = run(["git", "write-tree"])
+    tree = out2.strip() if rc2 == 0 else ""
+    spec_rel, spec_hash = _spec_anchor()
     fp = {
         "head": out.strip(),
         "branch": "main",
         "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "steps": "all-green",
+        "schema": 2,
+        "content_tree": tree,
+        "spec_rel": spec_rel,
+        "spec_hash": spec_hash,
     }
     try:
         os.makedirs(os.path.dirname(GATE_FINGERPRINT), exist_ok=True)
         with open(GATE_FINGERPRINT, "w", encoding="utf-8") as fh:
             json.dump(fp, fh, ensure_ascii=False, indent=1)
-        print("OK    gate 树指纹已落盘 %s（head=%s）"
-              % (GATE_FINGERPRINT, fp["head"][:10]))
+        print("OK    gate 令牌已落盘 %s（head=%s·tree=%s·spec=%s）"
+              % (GATE_FINGERPRINT, fp["head"][:10], tree[:10] or "不可用",
+                 (spec_rel + "@" + spec_hash[:10]) if spec_hash else "未锚"))
     except OSError as exc:
         print("WARN  gate 指纹落盘失败（%s）——pre-push 比对将按缺指纹降级" % exc)
 

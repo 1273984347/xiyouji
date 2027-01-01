@@ -1,3 +1,14 @@
+### W1594（2027-01-01）：Phase5门禁令牌与退役线批
+
+> **来源**：T30 批次流水线架构级重构 Phase 5（方案 §6 第 5 行：门禁聚合+退役线·§7 注入 5/9）
+> - **T1 gate 令牌 schema 2**：pre_push_gate.write_fingerprint 升级——+content_tree（git write-tree＝gate 时点暂存态树·W1321 语义：暂存改写即失效）+spec_hash（顶段批号 spec 文件 sha256）+schema 字段；legacy 指纹由消费方按笔数规则降级兼容
+> - **T2 令牌比对升级**：check_gate_fingerprint.decide_token——「gate 后新增 ≤1 笔 + 待推树 HEAD^{tree}==content_tree + spec 未改写」三重锚；§7 注入 5=真 git 仓用例（暂存改写→HEAD^{tree}≠content_tree→拒推）
+> - **T3 双轨统一注册表+退役线**：scripts/gate_registry.py 新增——四族聚合 173 槽（verify 92 + invariants 24 + DAG 23 + mutation 34）·每槽 §8 两字段（guards_failure_class/last_incident_batch）+retire_after=30·--report 退役候选清单（现役 2 候选：提交范围族·readerRSS 族——均超 30 批未复发·仅评审不自动删）·TRACK_CHECK_NODES 双轨触发单源移入（closeout_dag.required_checks 改读注册表）
+> - **T4 复用前校验双层**：verify 重放缓存自带 HEAD+status 内容 hash（复用前必验）；gate→push 链令牌面由 check_gate_fingerprint 校验——两层各自锚定，谁也不裸信上一次绿
+> - **T5 注入 9**：编排器判据只认结构化 rc——测试锁死「stdout 打 PASS 但 rc=1 ⇒ 节点红」（管道 tail 吞退出码危害面在场不判据）
+> - **验证（全绿）**：新增 9 例（decide_token 矩阵/注入 5 真仓/注入 9/注册表契约/退役线纯函数/令牌落盘 schema2）+ W1531 既有 9 例不破 + gate_registry/check_gate_fingerprint --self-test 绿 + guardrails 全过 + W1594 自身以 --dag 模式收官
+> - **状态**：已落地（本地提交不推送·W1582-W1593 推送仍待口令）。
+> - **文件**：scripts/pre_push_gate.py、scripts/check_gate_fingerprint.py、scripts/gate_registry.py、scripts/closeout_dag.py、tests/unit/test_w1594_gate_token.py、docs/10-方法论沉淀/批次交付流水线.md、docs/11-方案报告/设计与架构方案/2026-12-30-批次流水线状态机重构方案.md、TODOS.md、HANDOVER.md
 ### W1593（2027-01-01）：Phase4收官链DAG化批
 
 > **来源**：T30 批次流水线架构级重构 Phase 4（方案 §6 第 4 行：收官链 DAG 化·§7 注入 4/8/12）
@@ -1151,7 +1162,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1593），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1594），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

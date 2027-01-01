@@ -1,0 +1,21 @@
+{
+ "step": "index",
+ "batch": "W1594",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [
+  "site/rss.xml",
+  "site/sitemap.xml"
+ ],
+ "log_path": "",
+ "duration_ms": 4515,
+ "ts": "2027-01-01T02:03:32Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

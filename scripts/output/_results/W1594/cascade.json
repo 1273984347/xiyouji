@@ -1,0 +1,20 @@
+{
+ "step": "cascade",
+ "batch": "W1594",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [
+  "scripts/output/_results/W1594/selfref.json"
+ ],
+ "log_path": "",
+ "duration_ms": 9827,
+ "ts": "2027-01-01T02:02:29Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "step": "entrymap",
+ "batch": "W1594",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [
+  "scripts/ENTRY-MAP.md",
+  "scripts/output/entry-map.json"
+ ],
+ "log_path": "",
+ "duration_ms": 2515,
+ "ts": "2027-01-01T02:03:34Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

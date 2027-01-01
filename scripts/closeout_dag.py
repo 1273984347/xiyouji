@@ -44,12 +44,8 @@ ALL = "*"
 # dry-run 语义同旧链：只跑到 precheck（含），不落盘
 DRY_NODES = ("cascade", "archive", "rebuild", "precheck")
 
-# 新轨（modernization/**）条件节点 + 双轨检查触发（方案 §2-7 / §7-8）
+# 新轨（modernization/**）条件节点；双轨触发清单单源=gate_registry.TRACK_CHECK_NODES（W1594）
 NEW_TRACK_PREFIX = "modernization/"
-TRACK_CHECKS = {
-    "old": ("cascade", "regsurface", "docnums", "cspcheck", "gate"),
-    "new": ("invariants",),
-}
 
 
 class Node:
@@ -233,10 +229,11 @@ def classify_tracks(paths):
 
 
 def required_checks(tracks):
-    """给定触及轨道 → 必有检查节点名（旧轨/新轨/跨轨各自触发）。"""
+    """给定触及轨道 → 必有检查节点名（单源=gate_registry.TRACK_CHECK_NODES·W1594）。"""
+    from gate_registry import TRACK_CHECK_NODES
     out = []
     for t in sorted(tracks):
-        for c in TRACK_CHECKS.get(t, ()):
+        for c in TRACK_CHECK_NODES.get(t, ()):
             if c not in out:
                 out.append(c)
     return out

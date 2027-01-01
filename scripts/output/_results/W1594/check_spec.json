@@ -1,0 +1,14 @@
+{
+ "step": "check_spec",
+ "batch": "W1594",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [],
+ "log_path": "",
+ "duration_ms": 1223,
+ "ts": "2027-01-01T02:01:50Z",
+ "env": {
+  "cmd": "C:\\Users\\12739\\AppData\\Local\\Programs\\Python\\Python312\\python.exe scripts/release_prep.py"
+ }
+}
