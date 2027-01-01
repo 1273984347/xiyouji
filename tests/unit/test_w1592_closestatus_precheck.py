@@ -50,13 +50,27 @@ def test_precheck_red_when_other_batch_inflight():
     assert any("在途未清" in f and "W1592" in f for f in fails), fails
 
 
-def test_precheck_red_when_self_not_inflight():
-    ev = EV_CLEAN[:-1]  # 本批停在 in_flight？不——去掉 gates_green 前需补：换成本批 committed
-    ev = EV_CLEAN[:-1] + [{"batch": "W1592", "to_state": "gates_green"},
-                          {"batch": "W1592", "to_state": "closeout_done"}]
+def test_precheck_green_when_self_already_closed():
+    """W1596 订正：原「本批不在途 ⇒ 红」样本恰好是**已翻面**形态（末态 closeout_done·台账已收官·
+    在途=无）——链尾 seal 之后改了代码须重跑链，closestatus 再次到达即此态，此前拒翻 ⇒ 翻面后的
+    重跑不可续（W1596 五跑实证）。现判为已翻面 ⇒ 幂等放行（翻转函数本身零写盘）。"""
+    ev = EV_CLEAN + [{"batch": "W1592", "to_state": "closeout_done"}]
     led = LEDGER_CLEAN.replace("在途（认领·未收官）", "**已收官**")
-    fails = _csp(led, "> **当前在途 = 无**（测试）\n", ev, 1592, epoch=1585)
+    assert _csp(led, "> **当前在途 = 无**（测试）\n", ev, 1592, epoch=1585) == []
+
+
+def test_precheck_red_when_self_not_inflight():
+    """本批**未到收官态**却不在途（台账登记在途而无事件 = 登记漂移）⇒ 仍红。"""
+    ev = [{"batch": "W1591", "to_state": "committed"}]
+    fails = _csp(LEDGER_CLEAN, "> **当前在途 = 无**（测试）\n", ev, 1592, epoch=1585)
     assert any("在途未清" in f for f in fails), fails
+
+
+def test_precheck_red_when_already_closed_but_three_way_inconsistent():
+    """已翻面放行的前提是三方对拍零违例：末态 closeout_done 而台账仍是「在途」⇒ 红。"""
+    ev = EV_CLEAN + [{"batch": "W1592", "to_state": "closeout_done"}]
+    fails = _csp(LEDGER_CLEAN, "> **当前在途 = 无**（测试）\n", ev, 1592, epoch=1585)
+    assert any("应为已收官" in f for f in fails), fails
 
 
 def test_precheck_red_when_handover_anchor_mismatch():

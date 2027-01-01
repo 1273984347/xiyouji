@@ -560,7 +560,9 @@
     "tests/unit/test_w1592_closestatus_precheck.py",
     "tests/unit/test_w1593_closeout_dag.py",
     "tests/unit/test_w1594_gate_token.py",
-    "tests/unit/test_w1595_untracked_expand.py"
+    "tests/unit/test_w1595_untracked_expand.py",
+    "tests/unit/test_w1596_git_lock_wait.py",
+    "tests/unit/test_w1596_seal.py"
    ],
    "weak_refs": [
     "adapter_closeout_result.py",
@@ -612,7 +614,8 @@
    "make": [],
    "tests": [
     "tests/unit/test_w1585_batch_state_machine.py",
-    "tests/unit/test_w1593_closeout_dag.py"
+    "tests/unit/test_w1593_closeout_dag.py",
+    "tests/unit/test_w1596_seal.py"
    ],
    "weak_refs": [],
    "docs": [
@@ -831,7 +834,9 @@
     "tests/unit/test_chain_sync.py",
     "tests/unit/test_w1448_chain_autoreg.py",
     "tests/unit/test_w1454_process_guards.py",
-    "tests/unit/test_w1595_untracked_expand.py"
+    "tests/unit/test_w1595_untracked_expand.py",
+    "tests/unit/test_w1596_git_lock_wait.py",
+    "tests/unit/test_w1596_seal.py"
    ],
    "weak_refs": [
     "tracked_files.py"
@@ -2025,13 +2030,15 @@
     "hook:pre-push"
    ],
    "by_script": [
+    "closeout_dag.py",
     "pre_push_gate.py"
    ],
    "make": [],
    "tests": [
     "tests/unit/test_w1531_premise_gates.py",
     "tests/unit/test_w1594_gate_token.py",
-    "tests/unit/test_w1595_gate_receipt.py"
+    "tests/unit/test_w1595_gate_receipt.py",
+    "tests/unit/test_w1596_seal.py"
    ],
    "weak_refs": [
     "pre_push_gate.py"
@@ -3152,7 +3159,9 @@
    "make": [],
    "tests": [
     "tests/unit/test_w1593_closeout_dag.py",
-    "tests/unit/test_w1594_gate_token.py"
+    "tests/unit/test_w1594_gate_token.py",
+    "tests/unit/test_w1596_git_lock_wait.py",
+    "tests/unit/test_w1596_seal.py"
    ],
    "weak_refs": [],
    "docs": [
@@ -3259,11 +3268,11 @@
    "make": [],
    "tests": [
     "tests/unit/test_w1590_derive_views.py",
-    "tests/unit/test_w1592_closestatus_precheck.py"
+    "tests/unit/test_w1592_closestatus_precheck.py",
+    "tests/unit/test_w1596_seal.py"
    ],
    "weak_refs": [],
    "docs": [
-    "HANDOVER.md",
     "docs/00-导读/W批次编号对账表.md",
     "docs/10-方法论沉淀/批次交付流水线.md"
    ]
@@ -3560,7 +3569,8 @@
    "make": [],
    "tests": [
     "tests/unit/test_w1594_gate_token.py",
-    "tests/unit/test_w1595_gate_receipt.py"
+    "tests/unit/test_w1595_gate_receipt.py",
+    "tests/unit/test_w1596_seal.py"
    ],
    "weak_refs": [],
    "docs": [
@@ -4339,7 +4349,8 @@
    "by_script": [
     "batch_closeout.py",
     "build_entry_map.py",
-    "check_gate_fingerprint.py"
+    "check_gate_fingerprint.py",
+    "closeout_dag.py"
    ],
    "make": [
     "gate"
@@ -4349,7 +4360,8 @@
     "tests/unit/test_w1461_pitfall_backfill.py",
     "tests/unit/test_w1531_premise_gates.py",
     "tests/unit/test_w1594_gate_token.py",
-    "tests/unit/test_w1595_gate_receipt.py"
+    "tests/unit/test_w1595_gate_receipt.py",
+    "tests/unit/test_w1596_seal.py"
    ],
    "weak_refs": [
     "batch_closeout.py"
@@ -5062,6 +5074,7 @@
     "check_index_health.py",
     "check_lfs_text_purity.py",
     "check_script_coverage.py",
+    "closeout_dag.py",
     "doc_areas.py",
     "gen_entry_map.py",
     "ledger_close_check.py",

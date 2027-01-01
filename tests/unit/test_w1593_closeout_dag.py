@@ -80,7 +80,10 @@ def test_real_graph_valid_gate_mutation_parallel():
     assert nodes["mutation"].deps == ("sync",)
     closure = dag._closure(nodes)
     assert "gate" not in closure["mutation"] and "mutation" not in closure["gate"]
-    assert set(nodes["closestatus"].deps) == set(nodes) - {"closestatus"}
+    # W1596：closestatus 收束全部内容节点；链尾 finalize/seal 在其后成尾链（不入 ALL 依赖·否则成环）
+    assert set(nodes["closestatus"].deps) == set(nodes) - {"closestatus", "finalize", "seal"}
+    assert nodes["finalize"].deps == ("closestatus",) and nodes["seal"].deps == ("finalize",)
+    assert dag.topo_order(nodes)[-3:] == ["closestatus", "finalize", "seal"]   # seal 必须是最后一个写者
     layer = dag.topo_layers(nodes)
     assert layer["mutation"] == layer["gate"]           # 同层 ⇒ 并行候选
     plan = dag.format_plan(nodes)

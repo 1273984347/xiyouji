@@ -229,10 +229,11 @@ class SelfTestEntrypointsTest(unittest.TestCase):
             cwd=str(ROOT), capture_output=True, text=True,
             encoding="utf-8", errors="ignore", timeout=60)
         self.assertEqual(r.returncode, 0)
-        # 真实事件账随批推进（施工期断言「处于合法态」而非钉死某一态）
+        # 真实事件账随批推进（施工期断言「处于合法态」而非钉死某一态）——合法态取单源 STATES：
+        # W1596 实证手抄清单漏 pushed/closed，W1585 推进到 pushed 后此例即红（活数据禁字面钉同族）
         state = json.loads(r.stdout)["state"]
-        self.assertIn(state, [None, "claimed", "in_flight", "gates_green",
-                              "closeout_done", "committed"])
+        be = _import("batch_events")
+        self.assertIn(state, [None, *be.STATES])
 
 
 if __name__ == "__main__":

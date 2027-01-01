@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import os
 import sys
+from types import SimpleNamespace
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts"))
 
@@ -83,6 +84,38 @@ def test_plan_without_manifest_on_disk_has_no_gap():
     p = cs.plan(_spec(), ["a.md"], manifest_exists=False)
     assert p["row_gap"] is False
     assert p["to_stage"] == ["a.md"]
+
+
+# ---- W1596：本批结果目录是编排器专属写面——续跑残留的 result.json 不得判越界 ----
+
+def test_plan_treats_own_batch_results_dir_as_chain_products(monkeypatch):
+    """三跑实证：上轮 gate/mutation/sync 节点落盘的 result.json（未跟踪·节点未重跑故不在本轮产物集）
+    被 chain_sync 判「越界脏件」断链。现：本批结果目录内脏件 = 链内产物（自动登记）；他批照旧越界。"""
+    monkeypatch.setattr(cs, "os", SimpleNamespace(
+        path=SimpleNamespace(exists=lambda _p: True, join=os.path.join, relpath=os.path.relpath)))
+    spec = _spec()
+    own = ["scripts/output/_results/W9999/gate.json", "scripts/output/_results/W9999/mutation.json",
+           "scripts/output/_results/W9999/gate.index"]
+    dirty = ["a.md", *own, "scripts/output/_results/W1595/gate.json", "c.md"]
+    p = cs.plan(spec, dirty, spec_path="scripts/output/_w9999_spec.json", manifest_exists=True)
+    assert p["strays"] == ["scripts/output/_results/W1595/gate.json", "c.md"]
+    assert p["to_register"] == sorted(own)
+    assert p["to_stage"] == ["a.md"]                     # 已登记的照旧补暂存·不重复
+
+
+def test_plan_results_dir_rule_respects_listing_and_other_batches(monkeypatch):
+    """已登记的结果件不重复登记（to_register 有实存过滤 ⇒ 判它必须桩掉 exists，否则断言空转——
+    W1596 四跑实证：首修漏 not-in-listed 过滤，每跑一次 chain_sync 重复登记一轮）；前缀只认本批目录。"""
+    monkeypatch.setattr(cs, "os", SimpleNamespace(
+        path=SimpleNamespace(exists=lambda _p: True, join=os.path.join, relpath=os.path.relpath)))
+    listed = "scripts/output/_results/W9999/sync.json"
+    spec = _spec(file_index_rows=["| a.md | W9999 | x |", "| %s | W9999 | 链内产物自动登记（W1448） |" % listed])
+    p = cs.plan(spec, [listed, "scripts/output/_results/W9999/gate.json",
+                       "scripts/output/_results/W999/x.json"], manifest_exists=False)
+    assert p["to_register"] == ["scripts/output/_results/W9999/gate.json"], "已登记者不得再登记"
+    assert p["to_register"] == sorted(set(p["to_register"])) and listed not in p["to_register"]
+    assert p["strays"] == ["scripts/output/_results/W999/x.json"]
+    assert cs.results_rel_prefix("") == "" and cs.results_rel_prefix(" W1596 ") == "scripts/output/_results/W1596/"
 
 
 def test_main_dry_run_exit_zero_when_tree_clean(monkeypatch, tmp_path):

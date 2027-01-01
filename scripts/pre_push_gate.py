@@ -336,8 +336,9 @@ def _spec_anchor():
 def _content_anchor():
     """暂存态内容锚（W1594）：index 三元组 (mode,blob,path) 规范化 sha256。
 
-    排除令牌文件自身——write_fingerprint 在锚定之后才落盘令牌 ⇒ 自指不可知
-    （同台账 hash「提交内容含自身 hash ⇒ 同笔内写不对」纪律）。锚随 safe_commit
+    排除自记录面（check_gate_fingerprint.anchor_excluded 单源·W1596：令牌件自身/状态机
+    事件日志/result.json/步产物）——write_fingerprint 在锚定之后才落盘令牌与链尾记账
+    ⇒ 自指不可知（同台账 hash「提交内容含自身 hash ⇒ 同笔内写不对」纪律）。锚随 safe_commit
     的索引态提交进入待推树；消费方（check_gate_fingerprint）对 HEAD 树做同口径
     重算比对——gate 后「暂存改写」再提交 ⇒ 锚变 ⇒ 拒推（§7 注入 5）。
     """

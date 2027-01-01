@@ -47,8 +47,9 @@ INCIDENTS = {
 }
 
 # 双轨触发单源（W1594 起从 closeout_dag 移入）：track → 必有检查节点
+# W1596：旧轨增 seal（链尾封印·在最终暂存树铸令牌——缺它则 feat 笔推不出去·自 enforcing）
 TRACK_CHECK_NODES = {
-    "old": ("cascade", "regsurface", "docnums", "cspcheck", "gate"),
+    "old": ("cascade", "regsurface", "docnums", "cspcheck", "gate", "seal"),
     "new": ("invariants",),
 }
 

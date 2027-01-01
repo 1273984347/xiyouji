@@ -84,6 +84,7 @@ def ensure_manifest_row(spec, manifest):
 # （chain_sync / ci_sim / tracked_files 三处同一 doctrine：只看仓库内容面）。
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from utils import gate_common as _gc  # noqa: E402
+from utils.git_lock import add_with_lock_wait  # noqa: E402
 
 # 兼容既有调用/单测名：语义委托共享层，不在本文件重复实现。
 _is_host_state = _gc.is_host_state_path
@@ -146,6 +147,12 @@ def missing_paths(paths):
     return [p for p in paths if not os.path.exists(os.path.join(ROOT, p))]
 
 
+def results_rel_prefix(batch):
+    """本批 result.json 协议目录前缀（`scripts/output/_results/<批>/`·编排器专属写面）；无批号 ⇒ ""。"""
+    b = str(batch or "").strip()
+    return "scripts/output/_results/%s/" % b if b else ""
+
+
 def plan(spec, dirty, spec_path="", manifest_exists=None, chain_artifacts=None):
     """链后补位计划。
 
@@ -161,6 +168,13 @@ def plan(spec, dirty, spec_path="", manifest_exists=None, chain_artifacts=None):
     to_stage = stable_paths(spec, dirty, spec_path)
     listed = set(row_paths(spec))
     auto = {p for p in (chain_artifacts or ()) if p not in listed and p != manifest}
+    # W1596：本批结果目录（result.json 协议件）是编排器**专属写面**——续跑时上轮失败节点留下的
+    # verdict=fail 件既不在本轮产物集（节点尚未重跑）也不在登记面 ⇒ 曾被判「越界脏件」断链
+    # （三跑实证：gate/mutation/sync.json 三件）。目录内的脏件一律属链内产物；他批结果目录照旧越界。
+    res_prefix = results_rel_prefix(spec.get("batch", ""))
+    # 「已登记不再登记」不可漏（W1596 四跑实证：漏掉 ⇒ 每跑一次 chain_sync 重复登记一轮·141 行/83 路径）
+    auto |= {p for p in dirty
+             if p not in listed and res_prefix and p.replace("\\", "/").startswith(res_prefix)}
     strays = [p for p in stray_paths(spec, dirty, spec_path) if p != manifest and p not in auto]
     # **W1448 修正**：不看 `p in dirty`——`dirty` 只覆盖未暂存面，而链内产物常已被前面
     # 步骤 `git add`（如 refreshartifacts / entrymap 步自 add）⇒ 它们不在 dirty 却已在索引
@@ -216,11 +230,16 @@ def main(argv=None):
     if path and _rel_to_root(path) not in stage:
         stage.append(_rel_to_root(path))          # spec 自身有变 ⇒ 一并暂存
     if stage:
-        r = subprocess.run(["git", "add", "--"] + stage, cwd=ROOT, check=False)
-        print("  ~ 已暂存 %d 件（rc=%d）" % (len(stage), r.returncode))
-        if r.returncode != 0:
+        # W1596（E-339）：外部只读 git 刷索引抢 index.lock ⇒ 有界等锁重试（活锁不删）
+        def _run_add(args):
+            r = subprocess.run(args, cwd=ROOT, check=False, capture_output=True, text=True,
+                               encoding="utf-8", errors="replace")
+            return r.returncode, (r.stdout or "") + (r.stderr or "")
+        rc, _out = add_with_lock_wait(_run_add, stage, log=print)
+        print("  ~ 已暂存 %d 件（rc=%d）" % (len(stage), rc))
+        if rc != 0:
             # W1429 根修：旧实现只打印 rc 不判——rc=128 时仍打印 OK，等于「暂存静默失败」。
-            print("[chain_sync] FAIL：git add 失败（rc=%d）——先处理失败路径再续跑" % r.returncode)
+            print("[chain_sync] FAIL：git add 失败（rc=%d）——先处理失败路径再续跑：%s" % (rc, _out.strip()[-300:]))
             return 1
     if p["strays"]:
         print("[chain_sync] FAIL：%d 件越界脏件未处置（补登记或还原后再跑）" % len(p["strays"]))

@@ -166,18 +166,31 @@ def check_repo(root=None, epoch=None):
     return check(led, hov, events, epoch=epoch)
 
 
+def already_closed(events, w, inflight, fails):
+    """本批是否**已翻面**（closestatus 重跑幂等·W1596）：末态 ∈ DONE_STATES、派生在途=无、三方对拍零违例。
+
+    链尾 seal 之后若还需重新验证（改了脚本/测试/文档）必须重跑链；closestatus 再次到达时三处已翻、
+    在途=无——此前一律按「本批不在途」拒翻 ⇒ 翻面后的重跑不可续（W1596 五跑实证）。
+    三条件缺一不可：末态未到收官态而在途=无 = 登记漂移（拒）；三方有违例 = 不一致（拒）。
+    """
+    state = derive_states(events).get("W%d" % w)
+    return state in DONE_STATES and inflight == [] and not fails
+
+
 def closestatus_precheck(ledger_text, handover_text, events, w, epoch=None):
     """closestatus 前置闸（§7 注入 6·W1592）：closestatus 前在途未清必须红。
 
     可翻条件（空 fails 才许翻·任一不满足即拒翻并保留现场）：
       ① 三方对拍零违例（check：HANDOVER 在途锚点 / 台账状态列 ↔ 状态机事件一致）；
-      ② 派生在途集合 == [w]（仅本批在途——他批在途未清、或本批不在途 → 红）。
+      ② 派生在途集合 == [w]（仅本批在途——他批在途未清、或本批不在途 → 红）；
+         或（重跑幂等·W1596）本批已翻面：末态 ∈ DONE_STATES 且派生在途=无 且 ① 零违例——
+         此时翻转函数本身幂等（「均无需翻转」），放行只为让链尾 finalize/seal 可重跑。
     """
     if epoch is None:
         epoch = _default_epoch()
     fails = list(check(ledger_text, handover_text, events, epoch=epoch))
     inflight = derived_inflight(events, epoch=epoch)
-    if inflight != [w]:
+    if inflight != [w] and not already_closed(events, w, inflight, fails):
         fails.append("在途未清：派生在途=%s（closestatus 要求仅本批 W%d 在途）"
                      % (render_inflight_token(inflight), w))
     return fails
@@ -244,11 +257,30 @@ def _self_test():
     expect_clean("abandoned 封存行不算在途", check(ab_led, hov, ab, epoch=1585))
     if render_inflight_token([]) != "无" or render_inflight_token([1601, 1602]) != "W1601、W1602":
         fails.append("render_inflight_token 形态错")
+    # closestatus 前置闸（W1596）：首翻 / 已翻面重跑幂等 / 本批不在途仍拒
+    head = led.split("\n")[:2]
+    ev_w1600 = ev[:5]                      # W1600 五事件到 committed
+    ev_1604 = [{"batch": "W1604", "to_state": s}
+               for s in ("claimed", "in_flight", "gates_green", "closeout_done")]
+    hov_none = "> **当前在途 = 无**（测试）\n"
+
+    def led_rows(*wns):
+        return "\n".join(head + ["| W%d | 已收官批 | h | c | **已收官** | s | t |" % n for n in wns])
+
+    if closestatus_precheck(led + "\n" + "| W1604 | 已收官批 | h | c | **已收官** | s | t |",
+                            hov, ev + ev_1604, 1601, epoch=1585) != []:
+        fails.append("closestatus 首翻：仅本批在途应放行")
+    if closestatus_precheck(led_rows(1600, 1604), hov_none, ev_w1600 + ev_1604, 1604, epoch=1585) != []:
+        fails.append("closestatus 已翻面重跑应幂等放行（末态 closeout_done·在途=无·三方一致）")
+    if not any("在途未清" in s
+               for s in closestatus_precheck(led_rows(1600), hov_none, ev_w1600, 1604, epoch=1585)):
+        fails.append("closestatus：本批无事件不在途 应拒翻")
     if fails:
         for f in fails:
             print("FAIL  %s" % f)
         return 1
-    print("自测通过：派生在途/锚点对拍/台账对拍/epoch 不追溯/abandoned 非在途/无事件在途判违例")
+    print("自测通过：派生在途/锚点对拍/台账对拍/epoch 不追溯/abandoned 非在途/无事件在途判违例/"
+          "closestatus 首翻与已翻面重跑幂等")
     return 0
 
 

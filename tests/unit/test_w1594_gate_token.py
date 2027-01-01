@@ -147,7 +147,7 @@ def test_registry_families_and_slot_contract():
     assert fams["verify"] == len(gr.verify_sections()) and fams["verify"] >= 50
     assert fams["invariants"] == len(gr.invariant_ids()) == 24
     assert fams["mutation"] == 34
-    assert fams["dag"] == len(gr.dag_nodes()) == 23
+    assert fams["dag"] == len(gr.dag_nodes()) == 25   # W1596：23 + 链尾 finalize/seal
     ids = [s["id"] for s in sl]
     assert len(ids) == len(set(ids)), "四族聚合槽位 id 全局唯一"
     for s in sl:

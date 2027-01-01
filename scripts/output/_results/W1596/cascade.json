@@ -1,0 +1,31 @@
+{
+ "step": "cascade",
+ "batch": "W1596",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [
+  "CHANGELOG.md",
+  "CITATION.cff",
+  "pytest.ini",
+  "scripts/output/_results/W1596/selfref.json",
+  "scripts/output/_w1596_cascade_files.txt",
+  "scripts/output/stats-changelog.json",
+  "scripts/output/stats-index.md",
+  "scripts/output/stats.json",
+  "site/data/cross-time-danmaku.html",
+  "site/data/tag-cloud.html",
+  "site/dukou-engine.html",
+  "site/index.html"
+ ],
+ "log_path": "",
+ "duration_ms": 12343,
+ "ts": "2027-01-01T14:09:58Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

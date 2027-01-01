@@ -269,6 +269,8 @@ scripts/output/*
 !scripts/output/_batch_events.jsonl
 !scripts/output/_results/
 !scripts/output/_results/**
+# 重构方案 §5.4 pushed 口令审批件（2026-12-30 作者评审采纳·「随事件日志入库」·只放行文本小件）
+!scripts/output/_push_approval_*.txt
 # 过程截图不再入库（存量截图由瘦身 A 级迁出；站点正式图片在 site/static 不受影响）
 docs/11-方案报告/**/*.png
 assets/design/**/*.png

@@ -1,12 +1,12 @@
 {
- "head": "2177d30fe290dbc95c3afa5f7028decfc3868955",
+ "head": "ddfc5e40cce7aa23d08c8fd5a18e5f55ec230d30",
  "branch": "main",
- "utc": "2027-01-01T12:24:48Z",
+ "utc": "2027-01-01T15:26:05Z",
  "steps": "all-green",
  "schema": 3,
- "content_anchor": "23ff6813b8efeb43a8dd59528681eb6ed502e1f04bba62f45cc00277aeed5e29",
- "spec_rel": "scripts\\output\\_w1595_spec.json",
- "spec_hash": "4c88637879f422cc2d15c1dda16d3254990e3c1b63b7670be33d9d4291f1ed11",
+ "content_anchor": "d74662d3226417701dee99ca057e680d76ca6c233a26471c93540d18c00ff7c5",
+ "spec_rel": "scripts\\output\\_w1596_spec.json",
+ "spec_hash": "42a0222a9105b399dafb477d55f9f873936e90acced904885483dada8bc99206",
  "run": {
   "partial": true,
   "partial_cause": "ci_sim_dirty_tree",
@@ -18,6 +18,20 @@
    "pytest": "PASS",
    "ci_sim": "SKIP"
   },
-  "summary": "regen PASS · guardrails PASS · jscheck PASS · verify PASS · pytest PASS · ci_sim SKIP"
+  "summary": "regen PASS · guardrails PASS · jscheck PASS · verify PASS · pytest PASS · ci_sim SKIP",
+  "post_gate": {
+   "delta": [
+    "scripts/output/_prepush_gate_fingerprint.json",
+    "scripts/output/_results/W1596/closestatus.json",
+    "scripts/output/_results/W1596/gate.index",
+    "scripts/output/_results/W1596/gate.json",
+    "scripts/output/_results/W1596/mutation.json",
+    "scripts/output/_results/W1596/sync.json",
+    "scripts/output/_results/W1596/sync2.json",
+    "scripts/output/_w1596_spec.json"
+   ],
+   "docs_verify": "PASS",
+   "baseline": "scripts/output/_results/W1596/gate.index"
+  }
  }
 }

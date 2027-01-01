@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # W1315：体积窗/行窗下沉共享层（入口不再兼职常量持有方）
 from utils.gate_common import LEDGER_WINDOW, MAX_DOC_BYTES  # noqa: E402
 from utils.gate_common import manifest_relpath as _manifest_relpath  # noqa: E402
+from utils.git_lock import add_with_lock_wait  # noqa: E402
 
 # W1450 契约断言：清单命名**唯一来源** = gate_common.manifest_relpath。
 # 病根（W1450 定案）：_run_cascade 曾本地拼 `_cascade_files_%s.txt % batch`（老命名），
@@ -109,7 +110,7 @@ def _run_cascade(spec_path, batch, dry=False):
         # `_cascade_files_<批号>.txt`（老命名）⇒ isfile 恒假 ⇒ 本段 18 批从未执行。
         manifest = _manifest_relpath(batch)
         if os.path.isfile(os.path.join(ROOT, manifest)):
-            add_rc, add_out = run(['git', 'add', '--', manifest], cwd=ROOT)
+            add_rc, add_out = add_with_lock_wait(lambda _a: run(_a, cwd=ROOT), [manifest], log=print)
             if add_rc != 0:
                 print('[cascade] FAIL manifest 自 add（rc=%d）：%s'
                       % (add_rc, str(add_out).strip()[:200]))
@@ -579,7 +580,8 @@ def _add_paths(paths):
     chunk = 200
     total = (len(exist) + chunk - 1) // chunk
     for i in range(0, len(exist), chunk):
-        rc, out = run(['git', 'add', '--'] + exist[i:i + chunk])
+        # W1596（E-339）：外部只读 git 刷索引抢 index.lock ⇒ 有界等锁重试（活锁不删）
+        rc, out = add_with_lock_wait(run, exist[i:i + chunk], log=print)
         if rc != 0:
             print('[add] git add 失败（块 %d/%d）=> 中止：' % (i // chunk + 1, total)
                   + out.strip()[-400:])
@@ -901,9 +903,15 @@ def _run_refresh_artifacts(dry=False):
         "scripts/output/chart-legend-render-audit.md",
         "scripts/output/_w1266_allrender.json",
     ]
-    r = subprocess.run(["git", "add", "--"] + artifacts, cwd=root)
-    if r.returncode != 0:
-        print("[refresh-artifacts] FAIL 产物入暂存（rc=%s）" % r.returncode)
+    def _run_add(args):   # W1596（E-339）：抢 index.lock ⇒ 有界等锁重试
+        r = subprocess.run(args, cwd=root, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+        return r.returncode, (r.stdout or "") + (r.stderr or "")
+    rc, add_out = add_with_lock_wait(_run_add, artifacts, log=print)
+    if add_out.strip():
+        sys.stdout.write(add_out[-800:])      # 保留原先直通的 CRLF 警告等输出
+    if rc != 0:
+        print("[refresh-artifacts] FAIL 产物入暂存（rc=%s）" % rc)
         return False
     for chk in ("scripts/check_svg_text_contrast.py", "scripts/check_chart_content_completeness.py"):
         r = subprocess.run([py, chk], cwd=root, capture_output=True, text=True,
@@ -1504,9 +1512,9 @@ def _step_closestatus(a, batch):
         changed.append(os.path.join('site', 'rss.xml'))
         print('[closestatus] gen_rss 已联动（rss 与 CHANGELOG 同笔提交保障）')
     print('[closestatus] 已翻 %d 处：%s' % (len(changed), ' · '.join(changed)))
-    rc, _out = run(['git', 'add', '--'] + changed, cwd=ROOT)
+    rc, _out = add_with_lock_wait(lambda _a: run(_a, cwd=ROOT), changed, log=print)
     if rc != 0:
-        print('[closestatus] FAIL git add 失败（rc=%d）' % rc)
+        print('[closestatus] FAIL git add 失败（rc=%d）：%s' % (rc, _out.strip()[-300:]))
         return False
     # 翻转后复核（已 add ⇒ C4-f 不再误报）：红则保留现场
     rc, out = run([sys.executable, os.path.join('scripts', 'verify_delivery.py'), '--scope', 'docs'])
@@ -1632,7 +1640,7 @@ def _dump_step_artifacts(batch, step_arts, step_times=None):
         print('[closeout] WARN 步产物记录失败：%r' % exc)
         return
     # W1521：目录文档层退役（第 45 槽）——步产物件由 sync 步统一补登记/补暂存。
-    run(['git', 'add', '--', rel], cwd=ROOT)
+    add_with_lock_wait(lambda _a: run(_a, cwd=ROOT), [rel], log=print)
 
 
 def _fmt_step_times(step_times, names):
@@ -1740,29 +1748,59 @@ def main(argv=None):
     if a.dry_run:
         print('[dry-run] 预检通过，未落盘（cascade/archive/rebuild 均以 dry 模式运行）')
         return 0
+    # W1596：链尾（快照 → sync2 → closestatus → finalize/seal）自 main 抽出（结构档降复杂度）
+    if not _chain_tail(a, batch, names, step_arts, step_times):
+        return 1
+    return 0
+
+
+def _chain_tail(a, batch, names, step_arts, step_times):
+    """gate 绿后的链尾（W1596 自 main 抽出）：快照 → sync2 → closestatus → finalize/seal。
+
+    快照与 finalize/seal 以 spec 为前提：无 spec = 无锚可封印（非推送判据形态）⇒ 按既有
+    「无 spec ⇒ 跳过（非阻断·同 cascade/rebuild 语义）」惯例跳过链尾且**不拍快照**——单测的
+    裸 main() 流（哨批号 W9999）因此不再写真仓 scripts/output/_results/<批>/gate.index
+    （W1596 dogfood 实证：该残留会成为 chain_sync 的越界件·E-340）。返回 True=链尾完成。
+    """
     # W1526 R3（漏三件机理根修·sync2）：gate 期 pytest/regen 会改写已登记产物面
     # （W1525 实证 rss/vermilion/w9999 三件以 " M"——X=空格——逃过 W1321 分歧守卫
     # （只拦「已暂存后改写」的 MM）与 C4-f（NOTE）⇒ 索引态提交带旧 blob，chore 追加笔
     # 才归位）。gate 绿后补一记 chain_sync：重写面补登记+补暂存（fail-closed 同 sync）。
+    # W1596：gate 刚绿、任何翻面之前对暂存态拍快照（seal 差集基线·与 DAG 同口径）。
+    import closeout_dag as _cd
+    has_spec = bool(getattr(a, 'spec', None)) and os.path.isfile(a.spec)
+    _snap = _cd.snapshot_index(batch) if has_spec else ''
     before = _status_paths()
     _t0 = time.monotonic()
     if not _step_sync(a, batch):
         print('[closeout] FAIL 步 sync2（gate 后补收）⇒ 修复后 --resume-from gate 续跑')
-        return 1
+        return False
     step_times['sync2'] = round(time.monotonic() - _t0, 1)
     after = _status_paths()
     step_arts['sync2'] = sorted(after - before)
     arts = getattr(a, '_chain_artifacts', None) or set()
     arts |= (after - before)
+    if _snap:
+        arts.add(_snap)
     a._chain_artifacts = arts
     # W1447 链尾：收官三处翻转（不入 STEPS ⇒ 保住「csp/cspcheck 末两步」契约；
     # 本步只改 markdown，须在 gate 绿之后、safe_commit 之前完成）——W1525 起连同步面
     # 落盘与计时汇总收拢进 _finish_chain（main 结构档消号）。
     if not _finish_chain(a, batch, names, step_arts, step_times):
         print('[closeout] FAIL 步 closestatus ⇒ 修复后重跑（可用 --skip-gate 跳过翻转）')
-        return 1
-    print('---- 收官链完成：顺序 ' + ' -> '.join(names) + ' -> closestatus ----')
-    return 0
+        return False
+    order = ' -> '.join(names) + ' -> closestatus'
+    if not has_spec:
+        print('[closeout] 无 spec ⇒ 跳过链尾 finalize/seal（无锚可封印·非推送判据形态·'
+              '提交前须带 spec 跑链或单跑 pre_push_gate）')
+        print('---- 收官链完成（未封印）：顺序 ' + order + ' ----')
+        return True
+    # W1596 链尾封印（与 DAG 同尾）：finalize（记账·spec 定稿）→ seal（最终暂存树铸令牌）→ 自记录面补暂存
+    if _cd.linear_tail(a, batch):
+        print('[closeout] FAIL 链尾 finalize/seal ⇒ 修因后重跑（令牌未铸则推不出去）')
+        return False
+    print('---- 收官链完成：顺序 ' + order + ' -> finalize -> seal ----')
+    return True
 
 
 # ===== W1308 · L-11：台账 hash 回填扩到「错值修指」（在链上口径 + 排除本批 + 悬空改指） =====

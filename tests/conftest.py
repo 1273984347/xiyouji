@@ -2,6 +2,7 @@
 
 将 scripts/ 加入 sys.path，使 `utils` 包与 `B_人物` 命名空间包可被 import。
 """
+import os
 import sys
 from pathlib import Path
 
@@ -32,6 +33,43 @@ def pytest_collection_modifyitems(config, items):
     for item in items:
         if Path(str(item.fspath)).stem in REAL_REPO_TEST_MODULES:
             item.add_marker(pytest.mark.serial_repo)
+
+
+# ---------------------------------------------------------------- 单测写盘哨（W1596·E-340）
+# 「裸 main 测试写真仓产物面」第三现（W1525 → W1526 → W1596）转机器检查：会话首尾比对仓库面，
+# 泄漏即红。判据实现见 tests/_repo_leak_sentinel.py；只在控制器进程判（xdist worker 不判）。
+_TESTS_DIR = str(Path(__file__).resolve().parent)
+if _TESTS_DIR not in sys.path:
+    sys.path.append(_TESTS_DIR)     # 置尾：不抢占 scripts/ 的同名模块解析
+
+import _repo_leak_sentinel as _leak  # noqa: E402
+
+_LEAK_BEFORE = None
+
+
+def _leak_debug(msg):
+    """诊断行（LEAK_SENTINEL_DEBUG=1 时输出到 stderr·供排查哨为何未判/未启用）。"""
+    if os.environ.get("LEAK_SENTINEL_DEBUG"):
+        print("[leak-sentinel] " + msg, file=sys.stderr)
+
+
+def pytest_sessionstart(session):
+    global _LEAK_BEFORE
+    is_worker = bool(getattr(session.config, "workerinput", None))
+    if is_worker:
+        return                      # xdist worker：判据只在控制器（worker 间并发会互相假阳）
+    _LEAK_BEFORE = _leak.snapshot()
+    _leak_debug("sessionstart: before=%s" % ("disabled" if _LEAK_BEFORE is None else len(_LEAK_BEFORE)))
+
+
+def pytest_sessionfinish(session, exitstatus):
+    if getattr(session.config, "workerinput", None) or _LEAK_BEFORE is None:
+        return
+    leaks, new_status = _leak.verdict(_LEAK_BEFORE, _leak.snapshot(), exitstatus)
+    _leak_debug("sessionfinish: leaks=%d exitstatus=%s->%s" % (len(leaks), exitstatus, new_status))
+    if leaks:
+        print(_leak.banner(leaks))
+        session.exitstatus = new_status
 
 
 @pytest.fixture

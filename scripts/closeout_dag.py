@@ -46,6 +46,8 @@ DRY_NODES = ("cascade", "archive", "rebuild", "precheck")
 
 # 新轨（modernization/**）条件节点；双轨触发清单单源=gate_registry.TRACK_CHECK_NODES（W1594）
 NEW_TRACK_PREFIX = "modernization/"
+# 状态机事件日志（链尾记账写作用域 token）
+EVENTS_SCOPE = "scripts/output/_batch_events.jsonl"
 
 
 class Node:
@@ -99,8 +101,23 @@ _SPECS = [
     ("sync2", ("gate",), ("spec", "git-index", "scripts/output/**"), False, None,
      "gate 后补收 chain_sync"),
     ("closestatus", (ALL,), ("ledger", "HANDOVER.md", "CHANGELOG.md", "site/rss.xml", "git-index"),
-     False, None, "收官三处翻转（全部节点绿之后）"),
+     False, None, "收官三处翻转（全部内容节点绿之后·门禁未全绿不得翻面）"),
+    ("finalize", ("closestatus",), ("spec", "git-index", "scripts/output/**", EVENTS_SCOPE), False, None,
+     "链尾记账：closeout_done 事件+补登记+补暂存（seal 之前·spec 定稿）"),
+    ("seal", ("finalize",), ("scripts/output/**"), False, None,
+     "链尾封印：差集⊆翻面白名单 + docs 档复核 → 在最终暂存树上铸令牌"),
 ]
+# 链尾节点（W1596）：不进 closestatus 的 ALL 依赖（否则成环）；seal 必须是最后一个写者。
+_TAIL = ("finalize", "seal")
+
+# seal 差集白名单：gate 绿之后、seal 之前**允许**变化的内容面（closestatus/sync2/finalize 的合法写入）；
+# 自记录面（anchor_excluded）不计差集。此外任何路径在 gate 后变化 ⇒ 不铸令牌（fail-closed）。
+SEAL_DELTA_ALLOW = (
+    "docs/00-导读/W批次编号对账表.md",   # 台账状态列/hash 翻面
+    "HANDOVER.md",                      # 在途清零
+    "CHANGELOG.md",                     # 现役段状态行翻转
+    "site/rss.xml",                     # closestatus 联动 gen_rss
+)
 
 
 def node_names():
@@ -111,10 +128,14 @@ NODE_NAMES = node_names()
 
 
 def build_nodes():
-    """节点表（声明序 OrderedDict 语义·Python 3.7+ dict 保序）。"""
+    """节点表（声明序 OrderedDict 语义·Python 3.7+ dict 保序）。
+
+    ALL 依赖 = 全部**非链尾**节点：closestatus 收束所有内容节点；finalize/seal 在其后成尾链。
+    """
     nodes = {}
     for name, deps, writes, heavy, when, desc in _SPECS:
-        real = tuple(n for n in NODE_NAMES if n != name) if ALL in deps else tuple(deps)
+        real = (tuple(n for n in NODE_NAMES if n != name and n not in _TAIL)
+                if ALL in deps else tuple(deps))
         nodes[name] = Node(name, real, writes, heavy, desc, when)
     return nodes
 
@@ -453,6 +474,206 @@ def record_closeout_done(batch, a, tracks):
     return True
 
 
+# ---------------------------------------------------------------- 链尾封印（W1596·作者拍板 (a)）
+
+def _git_out(*args):
+    r = subprocess.run(["git", "-c", "core.quotepath=false", *args], cwd=ROOT, capture_output=True,
+                       text=True, encoding="utf-8", errors="replace")
+    return r.returncode, r.stdout or "", r.stderr or ""
+
+
+def gate_index_rel(batch):
+    return "scripts/output/_results/%s/gate.index" % batch
+
+
+def node_result_rel(batch, node):
+    """节点 result.json 协议件路径（与 batch_result.write_result 同口径·`_results/<批>/<节点>.json`）。"""
+    return "scripts/output/_results/%s/%s.json" % (batch, node)
+
+
+def seal_result_rel(batch):
+    return node_result_rel(batch, "seal")
+
+
+def snapshot_index(batch):
+    """gate 绿后（sync2 起跑前）对暂存态拍快照——seal 差集的基线（自记录面·不进锚）。"""
+    rc, out, err = _git_out("ls-files", "--stage")
+    if rc != 0:
+        print("[dag] FAIL gate 快照失败（ls-files rc=%d）%s" % (rc, err[:120]))
+        return ""
+    rel = gate_index_rel(batch)
+    path = os.path.join(ROOT, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(out)
+    return rel
+
+
+def _index_map(text):
+    """`git ls-files --stage` 文本 → {path: "mode blob"}。"""
+    out = {}
+    for ln in (text or "").splitlines():
+        if not ln.strip():
+            continue
+        meta, _, path = ln.partition("\t")
+        parts = meta.split()
+        if len(parts) < 3 or not path:
+            continue
+        rel = path.replace("\\", "/")
+        # 同路径多 stage（冲突态）取首条即可——收官链不应出现冲突态
+        out.setdefault(rel, "%s %s" % (parts[0], parts[1]))
+    return out
+
+
+def index_delta_outside(base_text, now_text, allow=SEAL_DELTA_ALLOW, spec_rel=""):
+    """gate 快照 vs 当前暂存态：白名单与自记录面之外的变更路径（空=可封印）。
+
+    纯函数供单测。allow=允许变化的内容面；spec_rel=本批 spec（sync2/finalize 补登记合法改写）。
+    """
+    from check_gate_fingerprint import anchor_excluded
+    base, now = _index_map(base_text), _index_map(now_text)
+    delta = {p for p in set(base) | set(now) if base.get(p) != now.get(p)}
+    allowed = set(allow) | ({spec_rel} if spec_rel else set())
+    return sorted(p for p in delta if p not in allowed and not anchor_excluded(p))
+
+
+def _receipt_matches_gate_result(run, batch):
+    """gate 收据 ↔ gate 节点 result.json 对拍（两件由不同组件在同一时刻写出·防陈旧/手造收据）。"""
+    import batch_result
+    from check_gate_fingerprint import valid_receipt
+    if not valid_receipt(run):
+        return "gate 收据缺失或无效（valid_receipt 判据）"
+    recs = batch_result.read_results(batch, ROOT)
+    g = recs.get("gate") or {}
+    if g.get("verdict") != "pass":
+        return "gate 节点 result.json 非 pass（%r）" % g.get("verdict")
+    return ""
+
+
+def seal_node(a, batch, bc, *, verify_cmd=None, receipt=None):
+    """链尾封印：在**最终暂存树**上铸令牌（全量 gate 已在翻面前跑过·收据沿用其 run）。
+
+    判据（任一不满足 ⇒ 不铸令牌·fail-closed）：
+      ① 差集 ⊆ 白名单：gate 快照之后只有 closestatus 翻面件/本批 spec/自记录面变化；
+      ② docs 档复核绿：翻面件（台账/HANDOVER/CHANGELOG/rss）经 verify --scope docs 重验；
+      ③ gate 收据有效且与 gate 节点 result.json 对拍一致。
+    收据增 post_gate 元数据（差集清单+复核结论）供审计；校验方不强制（独立全量跑的令牌更强）。
+    verify_cmd/receipt 可注入（单测）；缺省读仓内令牌文件的 run 块。
+    """
+    if getattr(a, "skip_gate", False):
+        print("[seal] NOTE --skip-gate ⇒ 不铸令牌（门禁未跑·提交前须单跑 pre_push_gate）")
+        return True
+    import pre_push_gate as ppg
+    from check_gate_fingerprint import anchor_excluded
+    base_path = os.path.join(ROOT, gate_index_rel(batch))
+    if not os.path.isfile(base_path):
+        print("[seal] FAIL 缺 gate 快照 %s（sync2 起跑前应拍）⇒ 不铸令牌" % gate_index_rel(batch))
+        return False
+    with open(base_path, encoding="utf-8") as fh:
+        base_text = fh.read()
+    rc, now_text, err = _git_out("ls-files", "--stage")
+    if rc != 0:
+        print("[seal] FAIL ls-files rc=%d ⇒ 不铸令牌" % rc)
+        return False
+    spec_rel = getattr(a, "spec", None) or ""
+    spec_rel = os.path.relpath(spec_rel, ROOT).replace("\\", "/") if spec_rel else ""
+    base_map, now_map = _index_map(base_text), _index_map(now_text)
+    viol = sorted(p for p in set(base_map) | set(now_map)
+                  if base_map.get(p) != now_map.get(p)
+                  and p not in set(SEAL_DELTA_ALLOW) | ({spec_rel} if spec_rel else set())
+                  and not anchor_excluded(p))
+    if viol:
+        print("[seal] FAIL gate 后白名单外变更 %d 件 ⇒ 不铸令牌：%s" % (len(viol), viol[:6]))
+        return False
+    delta_all = sorted(p for p in set(base_map) | set(now_map) if base_map.get(p) != now_map.get(p))
+    if verify_cmd is None:
+        verify_cmd = [sys.executable, os.path.join("scripts", "verify_delivery.py"), "--scope", "docs"]
+    r = subprocess.run(verify_cmd, cwd=ROOT, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    tail = [ln for ln in (r.stdout or "").splitlines() if ln.strip()][-3:]
+    print("[seal] docs 档复核：%s" % (" | ".join(tail) if tail else "(无输出)"))
+    if r.returncode != 0:
+        print("[seal] FAIL docs 档复核 rc=%d ⇒ 不铸令牌" % r.returncode)
+        return False
+    if receipt is None:
+        import json as _json
+        tok_path = os.path.join(ROOT, "scripts", "output", "_prepush_gate_fingerprint.json")
+        try:
+            with open(tok_path, encoding="utf-8") as fh:
+                tok = _json.load(fh)
+            receipt = tok.get("run")
+            # 收据必须出自**本批**的 gate 运行（令牌 spec_rel 指向本批 spec）——防 --resume/陈旧令牌借用
+            if str(tok.get("spec_rel") or "").replace("\\", "/").lower() != (
+                    "scripts/output/_w%s_spec.json" % str(batch).lower().lstrip("w")):
+                print("[seal] FAIL 令牌 spec_rel=%r 不指向本批 spec ⇒ 收据非本批 gate 运行" % tok.get("spec_rel"))
+                return False
+        except (OSError, ValueError):
+            receipt = None
+    why = _receipt_matches_gate_result(receipt, batch)
+    if why:
+        print("[seal] FAIL %s ⇒ 不铸令牌" % why)
+        return False
+    full = dict(receipt, post_gate={
+        "delta": delta_all, "docs_verify": "PASS",
+        "baseline": gate_index_rel(batch)})
+    ok = ppg.write_fingerprint(full)
+    print("[seal] %s（差集 %d 件全在白名单·docs 复核绿·收据沿用 gate 全量 run）"
+          % ("令牌已在最终暂存树铸成" if ok else "令牌铸写失败", len(delta_all)))
+    return bool(ok)
+
+
+def stage_seal_outputs(batch):
+    """seal 之后落盘的自记录面补暂存（本批结果目录全部 + 令牌 + 步产物）——spec 已在 finalize 定稿。
+
+    W1596 四跑实证：`finalize.json` 在 finalize 自己的 chain_sync **之后**才落盘（on_done 写 result）
+    ⇒ 无人登记/补暂存 ⇒ 以本批结果目录整体为补暂存面（已在索引里的重复 add 是空操作）。
+    """
+    res_dir = os.path.join(ROOT, "scripts/output/_results", batch)
+    abspaths = [p for p in sorted(glob.glob(os.path.join(res_dir, "*"))) if os.path.isfile(p)]
+    abspaths += [os.path.join(ROOT, "scripts/output/_prepush_gate_fingerprint.json"),
+                 os.path.join(ROOT, "scripts/output/_%s_step_artifacts.json" % str(batch).lower())]
+    paths = [os.path.relpath(p, ROOT).replace("\\", "/") for p in abspaths if os.path.isfile(p)]
+    if not paths:
+        return True
+    # W1596（E-339）：外部只读 git 抢锁 ⇒ 有界等锁
+    from utils.git_lock import add_with_lock_wait
+
+    def _run2(args):
+        rc, out, err = _git_out(*args[1:])
+        return rc, out + err
+    rc, _out = add_with_lock_wait(_run2, paths, log=print)
+    if rc != 0:
+        print("[seal] FAIL 自记录面补暂存失败（rc=%d）%s" % (rc, _out.strip()[-120:]))
+        return False
+    print("[seal] 自记录面已暂存 %d 件（本批结果目录全部 + 令牌 + 步产物）" % len(paths))
+    return True
+
+
+def finalize_node(a, batch, bc, out, tracks):
+    """链尾记账（seal 之前）：closeout_done 事件 + 预登记链尾产物 + 补登记/补暂存 ⇒ spec 定稿。
+
+    预登记含 finalize 自己的 result.json——它在下方的 chain_sync **之后**才由 on_done 落盘，
+    不预登记就会成为「无人登记的协议件」（W1596 四跑实证）；seal 侧 stage_seal_outputs 负责补暂存。
+    """
+    if closeout_event_allowed(out, a):
+        record_closeout_done(batch, a, tracks)
+    spec_path = getattr(a, "spec", None)
+    if spec_path and os.path.isfile(spec_path):
+        with open(spec_path, encoding="utf-8") as fh:
+            spec = json.load(fh)
+        rows = spec.setdefault("file_index_rows", [])
+        for rel in (node_result_rel(batch, "finalize"), seal_result_rel(batch), gate_index_rel(batch)):
+            if not any(str(r).strip().strip("|").split("|")[0].strip() == rel for r in rows):
+                rows.append("| %s | %s | seal 节点产物（预登记·W1596） |" % (rel, batch))
+        with open(spec_path, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(spec, fh, ensure_ascii=False, indent=2)
+    rc = _finalize_sync(a, batch, strict=True)
+    if rc:
+        print("[finalize] FAIL chain_sync rc=%d（越界脏件未处置）" % rc)
+        return False
+    return True
+
+
 # ---------------------------------------------------------------- 真实收官驱动
 
 class _RunState:
@@ -468,8 +689,15 @@ class _RunState:
         self.result_rels = []
 
     def before_start(self, name):
-        if name in ("sync", "gate") and not self.a.dry_run:
+        if self.a.dry_run:
+            return
+        if name in ("sync", "gate"):
             self.bc._dump_step_artifacts(self.batch, self.step_arts, self.step_times)
+        if name == "sync2":
+            # W1596：gate 刚绿、任何翻面之前对暂存态拍快照——seal 差集基线（sync2 只依赖 gate）
+            rel = snapshot_index(self.batch)
+            if rel:
+                self.a._chain_artifacts.add(rel)
 
     def on_done(self, name, res):
         import batch_result
@@ -552,6 +780,9 @@ def _make_runners(a, batch, bc):
         "sync2": lambda _ctx: bc._step_sync(a, batch),
         "closestatus": lambda _ctx: bc._step_closestatus(a, batch),
         "mutation": lambda ctx: _mutation_node(a, batch, ctx, bc),
+        # finalize/seal 只在全部内容节点绿后才被派发（fail-fast）⇒ 此处 ok 恒真
+        "finalize": lambda _ctx: finalize_node(a, batch, bc, {"failed": None, "ok": True}, tracks_for_spec(a.spec)),
+        "seal": lambda _ctx: seal_node(a, batch, bc),
     }
     return {n: (fixed[n] if n in fixed else _step_runner(bc, n, a, batch)) for n in NODE_NAMES}
 
@@ -592,23 +823,29 @@ def _resume_green(a, nodes, bc):
     return set(seq[:seq.index(a.resume_from)]), ""
 
 
-def _finalize_sync(a, batch):
-    """收官后最终补登记+补暂存（sync2 之后新落的 result.json/事件日志/翻面件）。"""
+def _finalize_sync(a, batch, strict=False):
+    """收官补登记+补暂存（sync2 之后新落的 result.json/事件日志/翻面件）。
+
+    W1596 起作为 DAG `finalize` 节点在 seal **之前**执行 ⇒ spec 在铸令牌前定稿；
+    strict=True 时 chain_sync 红即返回 rc（节点 fail-closed），否则只 WARN（旧语义）。
+    """
     import chain_sync
     spec_path = getattr(a, "spec", None)
     if not spec_path or not os.path.isfile(spec_path):
-        return
+        return 1 if strict else 0
     with open(spec_path, encoding="utf-8") as fh:
         spec = json.load(fh)
     arts = set(getattr(a, "_chain_artifacts", None) or ())
     arts.add("scripts/output/_%s_step_artifacts.json" % batch.lower())
-    arts.add("scripts/output/_batch_events.jsonl")
+    arts.add(EVENTS_SCOPE)
+    arts.add(gate_index_rel(batch))
     spec["chain_artifacts"] = sorted(set(spec.get("chain_artifacts") or ()) | arts)
     with open(spec_path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(spec, fh, ensure_ascii=False, indent=2)
     rc = chain_sync.main(["--spec", spec_path, "--apply"])
-    if rc != 0:
+    if rc != 0 and not strict:
         print("[dag] WARN 收尾补登记 chain_sync rc=%d（检查越界脏件）" % rc)
+    return rc
 
 
 def _finish_run(a, batch, bc, state, out, tracks):
@@ -620,16 +857,17 @@ def _finish_run(a, batch, bc, state, out, tracks):
     bc._dump_step_artifacts(batch, state.step_arts, state.step_times)
     total = sum(state.step_times.values())
     print("[closeout] 计时汇总（DAG）：%s ｜ 节点合计 %.1fs ｜ 墙钟 %.1fs ｜ 并行重叠 %.1fs"
-          % (bc._fmt_step_times(state.step_times, bc.step_order() + ["sync2"]),
+          % (bc._fmt_step_times(state.step_times, bc.step_order() + ["sync2", "finalize", "seal"]),
              total, out["wall"], max(0.0, total - out["wall"])))
     if failed is not None:
         print("[closeout] FAIL 步 %s（DAG）⇒ 修复后 --resume 按 result.json 协议续跑（已绿节点自动跳过）"
               % failed)
         return 1
-    if closeout_event_allowed(out, a):
-        record_closeout_done(batch, a, tracks)
-    _finalize_sync(a, batch)
-    print("---- 收官链完成（DAG）：%d 节点全绿 → closestatus ----" % len(out["states"]))
+    # W1596：closeout_done 事件与补登记已前移至 finalize 节点；seal 之后只剩自记录面补暂存
+    if not stage_seal_outputs(batch):
+        return 1
+    print("---- 收官链完成（DAG）：%d 节点全绿 → closestatus → finalize → seal（令牌锚=最终暂存树）----"
+          % len(out["states"]))
     return 0
 
 
@@ -722,10 +960,15 @@ def _self_test():
     if "gate" in closure["mutation"] or "mutation" in closure["gate"]:
         print("FAIL mutation 与 gate 不得互相依赖（应可并行）")
         return 1
-    if set(nodes["closestatus"].deps) != set(nodes) - {"closestatus"}:
-        print("FAIL closestatus 应依赖全部其它节点")
+    if set(nodes["closestatus"].deps) != set(nodes) - {"closestatus", "finalize", "seal"}:
+        print("FAIL closestatus 应依赖全部内容节点（链尾 finalize/seal 除外）")
         return 1
-    print("self-test OK: %d 节点无环·写步全序（锁兜底 %d 对）·gate/mutation 仅依赖 sync·closestatus 收束"
+    order = topo_order(nodes) or []
+    if order[-3:] != ["closestatus", "finalize", "seal"]:
+        print("FAIL 链尾应为 closestatus → finalize → seal（实得 %r）" % order[-3:])
+        return 1
+    print("self-test OK: %d 节点无环·写步全序（锁兜底 %d 对）·gate/mutation 仅依赖 sync·"
+          "closestatus 收束内容节点·finalize→seal 封尾（令牌锚=最终暂存树）"
           % (len(nodes), len(write_conflicts(nodes))))
     return 0
 
@@ -764,6 +1007,20 @@ def main(argv=None):
 def run_from_args(a):
     """batch_closeout --dag 委派入口（a 为 batch_closeout.main 的 argparse 命名空间）。"""
     return run_closeout(a)
+
+
+def linear_tail(a, batch):
+    """线性链链尾（与 DAG 同尾·W1596）：closestatus 之后 finalize → seal → 自记录面补暂存。
+
+    线性 main 在 gate 绿后、sync2 之前须先 snapshot_index（差集基线）；本函数返回 0=全过。
+    """
+    _normalize_args(a)
+    a.batch = batch
+    if not finalize_node(a, batch, None, {"failed": None, "ok": True}, tracks_for_spec(a.spec)):
+        return 1
+    if not seal_node(a, batch, None):
+        return 1
+    return 0 if stage_seal_outputs(batch) else 1
 
 
 if __name__ == "__main__":

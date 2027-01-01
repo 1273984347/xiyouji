@@ -1,0 +1,18 @@
+{
+ "step": "docnums",
+ "batch": "W1596",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [],
+ "log_path": "",
+ "duration_ms": 15,
+ "ts": "2027-01-01T15:21:12Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}
