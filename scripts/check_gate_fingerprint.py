@@ -8,14 +8,14 @@ reader/RSS 新鲜度）⇒ 「gate 验过的树 = 待推的树」这一前提是
 
 判据（W1594 升级为令牌 schema 2·W1321 语义锚暂存态）：
   pre_push_gate.py 全绿时落盘 scripts/output/_prepush_gate_fingerprint.json：
-    - schema 2：head + content_tree（`git write-tree`＝gate 时点暂存态树）+
-      spec_hash（顶段批号 spec 文件 sha256）；
+    - schema 2：head + content_anchor（gate 时点**暂存态** index 三元组规范化
+      sha256·排除令牌文件自身＝自指不可知）+ spec_hash（顶段批号 spec 文件 sha256）；
     - legacy：仅 head（渐进兼容·只按笔数规则）。
   本脚本在 pre-push 比对——gate 后新增提交（``git rev-list --count <head>..HEAD``）：
-    ≥2 笔                → 拒推（W1531 原规则）
-    ≤1 笔 + content_tree → 待推树（HEAD^{tree}）必须 == content_tree：
-                            gate 后「暂存改写」再提交 ⇒ 树变 ⇒ 拒推（§7 注入 5）
-    ≤1 笔 + spec_hash    → spec 文件必须与 gate 时点一致（被改写 ⇒ 拒推）
+    ≥2 笔                  → 拒推（W1531 原规则）
+    ≤1 笔 + content_anchor → 待推树（HEAD^{tree} 同口径锚·排除令牌件）必须一致：
+                              gate 后「暂存改写」再提交 ⇒ 锚变 ⇒ 拒推（§7 注入 5）
+    ≤1 笔 + spec_hash      → spec 文件必须与 gate 时点一致（被改写 ⇒ 拒推）
 
 退出码（.githooks/pre-push 按此分流）：
   0 = 放行           1 = 拒推（笔数/树/spec 任一不符）
@@ -42,6 +42,47 @@ RC_REJECT = 1
 RC_MISSING = 2
 RC_CORRUPT = 3
 
+TOKEN_REL = "scripts/output/_prepush_gate_fingerprint.json"
+
+
+def _norm_anchor(triples):
+    """规范化三元组 → sha256（排序后逐行 "mode blob path"）。"""
+    return hashlib.sha256("\n".join(sorted(triples)).encode("utf-8")).hexdigest()
+
+
+def anchor_from_stage(text):
+    """`git ls-files --stage` 文本 → 暂存态内容锚（排除令牌件·gate 侧）。"""
+    triples = []
+    for ln in (text or "").splitlines():
+        if not ln.strip():
+            continue
+        meta, _, path = ln.partition("\t")
+        parts = meta.split()
+        if len(parts) < 3 or not path:
+            continue
+        rel = path.replace("\\", "/")
+        if rel == TOKEN_REL:
+            continue
+        triples.append("%s %s %s" % (parts[0], parts[1], rel))
+    return _norm_anchor(triples)
+
+
+def anchor_from_ls_tree(text):
+    """`git ls-tree -r HEAD` 文本 → 待推树内容锚（同口径·排除令牌件·消费侧）。"""
+    triples = []
+    for ln in (text or "").splitlines():
+        if not ln.strip():
+            continue
+        meta, _, path = ln.partition("\t")
+        parts = meta.split()
+        if len(parts) < 3 or not path:
+            continue
+        rel = path.replace("\\", "/")
+        if rel == TOKEN_REL:
+            continue
+        triples.append("%s %s %s" % (parts[0], parts[2], rel))
+    return _norm_anchor(triples)
+
 
 def decide(fp_head, new_count):
     """W1531 legacy 判定（保留·单测与 legacy 指纹共用）：(指纹 head, 新增笔数) → (退出码, 文案)。"""
@@ -58,9 +99,11 @@ def decide(fp_head, new_count):
 def decide_token(fp, new_count, head_tree, spec_hash_now):
     """schema-2 令牌判定（W1594·纯函数供单测）。
 
-    fp=None → 渐进；content_tree 缺失（legacy）→ 退化笔数规则；
-    注入 5：gate 后「暂存改写」再提交 ⇒ head_tree ≠ content_tree ⇒ 拒推；
+    fp=None → 渐进；content_anchor 缺失（legacy）→ 退化笔数规则；
+    注入 5：gate 后「暂存改写」再提交 ⇒ head_tree（待推内容锚）≠ content_anchor ⇒ 拒推；
     spec 改写 ⇒ spec_hash 不一致 ⇒ 拒推。
+    形参名沿本批 v1（`head_tree`）——锚自指根修后其语义＝**排除令牌件的内容锚**
+    （非裸树 hash）；批内 API 不变（api_diff Strict 零破坏）。
     """
     if fp is None:
         return RC_MISSING, ("[pre-push] 未找到 gate 树指纹（渐进启用不拦）——"
@@ -69,11 +112,11 @@ def decide_token(fp, new_count, head_tree, spec_hash_now):
         return RC_REJECT, ("[pre-push] 拒推：gate 后新增 %d 笔——gate 验过的树 ≠ 待推的树"
                            "（E-220 禁中途追加·W1530 实证形态）⇒ 重跑 python scripts/pre_push_gate.py"
                            % new_count)
-    tree = fp.get("content_tree") or ""
-    if not tree:
+    anchor = fp.get("content_anchor") or ""
+    if not anchor:
         return RC_PASS, ("[pre-push] gate 树指纹比对通过（gate 后新增 %d 笔·legacy 指纹仅笔数规则）"
                          % new_count)
-    if head_tree != tree:
+    if head_tree != anchor:
         return RC_REJECT, ("[pre-push] 拒推：待推树 ≠ gate 验过的暂存态（W1321 语义·§7 注入 5）"
                            "——gate 后内容被改写 ⇒ 重跑 python scripts/pre_push_gate.py")
     want = fp.get("spec_hash") or ""
@@ -81,13 +124,13 @@ def decide_token(fp, new_count, head_tree, spec_hash_now):
     if want and spec_hash_now and spec_hash_now != want:
         return RC_REJECT, ("[pre-push] 拒推：spec 在 gate 后被改写（%s）⇒ 重跑 "
                            "python scripts/pre_push_gate.py" % rel)
-    return RC_PASS, ("[pre-push] gate 令牌比对通过（暂存态树+spec 锚一致·gate 后新增 %d 笔）"
+    return RC_PASS, ("[pre-push] gate 令牌比对通过（暂存态锚+spec 锚一致·gate 后新增 %d 笔）"
                      % new_count)
 
 
 def _git(*args):
-    p = subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True,
-                       encoding="utf-8", errors="replace")
+    p = subprocess.run(["git", "-C", ROOT, "-c", "core.quotepath=false", *args],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
     return p.returncode, (p.stdout or "").strip(), (p.stderr or "").strip()
 
 
@@ -112,10 +155,10 @@ def _self_test():
         got = decide(*args)[0]
         if got != want:
             fails.append("%s: want %d got %d" % (name, want, got))
-    fp2 = {"content_tree": "T1", "spec_hash": "S1", "spec_rel": "spec.json"}
+    fp2 = {"content_anchor": "T1", "spec_hash": "S1", "spec_rel": "spec.json"}
     tok_cases = [
-        ("令牌树一致放行", (fp2, 1, "T1", "S1"), RC_PASS),
-        ("令牌树改写拒推(注入5)", (fp2, 1, "T2", "S1"), RC_REJECT),
+        ("令牌锚一致放行", (fp2, 1, "T1", "S1"), RC_PASS),
+        ("令牌锚改写拒推(注入5)", (fp2, 1, "T2", "S1"), RC_REJECT),
         ("令牌spec改写拒推", (fp2, 1, "T1", "S2"), RC_REJECT),
         ("令牌双笔拒推", (fp2, 2, "T1", "S1"), RC_REJECT),
         ("legacy令牌退化笔数", ({"head": "abc"}, 1, "T1", "S1"), RC_PASS),
@@ -155,13 +198,13 @@ def main() -> int:
     except ValueError:
         print("[pre-push] rev-list 输出不可解析（%r）⇒ 保守拦推" % out[:40])
         return RC_CORRUPT
-    head_tree = ""
-    if fp.get("content_tree"):
-        rc3, out3, err3 = _git("rev-parse", "HEAD^{tree}")
+    head_anchor = ""
+    if fp.get("content_anchor"):
+        rc3, out3, err3 = _git("ls-tree", "-r", "HEAD")
         if rc3 != 0:
             print("[pre-push] HEAD 树解析失败（%s）⇒ 保守拦推" % (err3[:80] or out3[:80]))
             return RC_CORRUPT
-        head_tree = out3
+        head_anchor = anchor_from_ls_tree(out3)
     spec_hash_now = ""
     spec_rel = fp.get("spec_rel") or ""
     spec_hash_want = fp.get("spec_hash") or ""
@@ -169,7 +212,7 @@ def main() -> int:
         spec_path = os.path.join(ROOT, spec_rel)
         if os.path.isfile(spec_path):
             spec_hash_now = _sha256_file(spec_path)
-    rc2, msg = decide_token(fp, new_count, head_tree, spec_hash_now)
+    rc2, msg = decide_token(fp, new_count, head_anchor, spec_hash_now)
     print(msg)
     if rc2 == RC_REJECT:
         rc4, subjects, _ = _git("log", "--reverse", "--format=%h %s",
@@ -178,6 +221,10 @@ def main() -> int:
             for ln in subjects.split("\n"):
                 print("[pre-push]   追加笔: " + ln[:100])
     return rc2
+
+
+# 语义正名别名（W1594 锚自指根修后入参为内容锚·保留 v1 名为批内 API 兼容）
+decide_token_anchor = decide_token
 
 
 if __name__ == "__main__":

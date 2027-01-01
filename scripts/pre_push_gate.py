@@ -307,6 +307,19 @@ def _spec_anchor():
     return rel, _sha256_file(path)
 
 
+def _content_anchor():
+    """暂存态内容锚（W1594）：index 三元组 (mode,blob,path) 规范化 sha256。
+
+    排除令牌文件自身——write_fingerprint 在锚定之后才落盘令牌 ⇒ 自指不可知
+    （同台账 hash「提交内容含自身 hash ⇒ 同笔内写不对」纪律）。锚随 safe_commit
+    的索引态提交进入待推树；消费方（check_gate_fingerprint）对 HEAD 树做同口径
+    重算比对——gate 后「暂存改写」再提交 ⇒ 锚变 ⇒ 拒推（§7 注入 5）。
+    """
+    from check_gate_fingerprint import anchor_from_stage
+    rc, out = run(["git", "-c", "core.quotepath=false", "ls-files", "--stage"])
+    return anchor_from_stage(out) if rc == 0 else ""
+
+
 def write_fingerprint():
     """W1531（前提审计 R2/B3·E-220 机判化）：gate 全绿后落盘树指纹。
 
@@ -316,17 +329,16 @@ def write_fingerprint():
     第 73 槽 rss 落红溜过 pre-push 快档（五关键槽位不含 reader/RSS 新鲜度）。
     落盘失败只 WARN（指纹缺失=钩子渐进启用，不拦）。
 
-    W1594（Phase 5·方案 §6 第 5 行）升级为令牌 schema 2：+`content_tree`
-    （`git write-tree`＝gate 时点**暂存态**树·W1321 语义：暂存改写即失效）与
-    `spec_hash`（顶段批号 spec 文件 sha256）。legacy 指纹（无 content_tree）
-    由消费方按笔数规则降级兼容。
+    W1594（Phase 5·方案 §6 第 5 行）升级为令牌 schema 2：+`content_anchor`
+    （暂存态 index 三元组规范化 sha256·排除令牌文件自身＝自指不可知，W1321 语义：
+    暂存改写即失效）与 `spec_hash`（顶段批号 spec 文件 sha256）。legacy 指纹
+    （无 content_anchor）由消费方按笔数规则降级兼容。
     """
     rc, out = run(["git", "rev-parse", "HEAD"])
     if rc != 0:
         print("WARN  gate 指纹落盘失败（rev-parse rc=%d）——pre-push 比对将按缺指纹降级" % rc)
         return
-    rc2, out2 = run(["git", "write-tree"])
-    tree = out2.strip() if rc2 == 0 else ""
+    anchor = _content_anchor()
     spec_rel, spec_hash = _spec_anchor()
     fp = {
         "head": out.strip(),
@@ -334,7 +346,7 @@ def write_fingerprint():
         "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "steps": "all-green",
         "schema": 2,
-        "content_tree": tree,
+        "content_anchor": anchor,
         "spec_rel": spec_rel,
         "spec_hash": spec_hash,
     }
@@ -342,8 +354,8 @@ def write_fingerprint():
         os.makedirs(os.path.dirname(GATE_FINGERPRINT), exist_ok=True)
         with open(GATE_FINGERPRINT, "w", encoding="utf-8") as fh:
             json.dump(fp, fh, ensure_ascii=False, indent=1)
-        print("OK    gate 令牌已落盘 %s（head=%s·tree=%s·spec=%s）"
-              % (GATE_FINGERPRINT, fp["head"][:10], tree[:10] or "不可用",
+        print("OK    gate 令牌已落盘 %s（head=%s·anchor=%s·spec=%s）"
+              % (GATE_FINGERPRINT, fp["head"][:10], anchor[:10] or "不可用",
                  (spec_rel + "@" + spec_hash[:10]) if spec_hash else "未锚"))
     except OSError as exc:
         print("WARN  gate 指纹落盘失败（%s）——pre-push 比对将按缺指纹降级" % exc)

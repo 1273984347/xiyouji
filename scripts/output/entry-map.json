@@ -2022,7 +2022,9 @@
    "hook": [
     "hook:pre-push"
    ],
-   "by_script": [],
+   "by_script": [
+    "pre_push_gate.py"
+   ],
    "make": [],
    "tests": [
     "tests/unit/test_w1531_premise_gates.py",

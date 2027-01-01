@@ -1,4 +1,4 @@
-"""W1594 Phase 5：gate 令牌（content_tree+spec_hash·W1321 语义锚暂存态）+ 统一门禁注册表/退役线 + §7 注入 9.
+"""W1594 Phase 5：gate 令牌（content_anchor+spec_hash·W1321 语义锚暂存态）+ 统一门禁注册表/退役线 + §7 注入 9/5.
 
 覆盖：
   · decide_token 判定矩阵（笔数 / 暂存态树 / spec 锚 / legacy 退化 / 缺指纹渐进）
@@ -24,12 +24,14 @@ from check_gate_fingerprint import (  # noqa: E402  # E3 覆盖判据：from-imp
     RC_MISSING,
     RC_PASS,
     RC_REJECT,
+    anchor_from_ls_tree,
+    anchor_from_stage,
     decide,
     decide_token,
 )
 from gate_registry import TRACK_CHECK_NODES  # noqa: E402  # E3 覆盖判据：from-import 形态（第 42 门禁）
 
-FP2 = {"content_tree": "T1", "spec_hash": "S1", "spec_rel": "spec.json"}
+FP2 = {"content_anchor": "T1", "spec_hash": "S1", "spec_rel": "spec.json"}
 
 
 # ---------------------------------------------------------------- 注入 5（令牌判定矩阵）
@@ -42,6 +44,8 @@ def test_decide_token_matrix():
     assert decide_token({"head": "abc"}, 1, "T1", "S1")[0] == RC_PASS, "legacy 指纹退化笔数规则"
     assert decide_token(None, 1, "T1", "S1")[0] == RC_MISSING, "缺令牌渐进不拦"
     assert decide_token(FP2, 0, "T1", "")[0] == RC_PASS, "spec 现值缺失不判（容错）"
+    from check_gate_fingerprint import decide_token_anchor  # noqa: E402  # E3 形态
+    assert decide_token_anchor is decide_token, "语义正名别名必须同源（批内 API 不变）"
 
 
 def test_decide_legacy_matrix_unchanged():
@@ -51,7 +55,7 @@ def test_decide_legacy_matrix_unchanged():
 
 
 def test_injection5_staged_rewrite_invalidates_token(tmp_path):
-    """真 git 仓：gate 时点 write-tree=T1 → 暂存改写并提交 → HEAD^{tree}≠T1 ⇒ 拒推。"""
+    """真 git 仓：gate 时点暂存锚=T1 → 暂存改写并提交 → HEAD 树锚≠T1 ⇒ 拒推。"""
     repo = tmp_path / "repo"
     repo.mkdir()
 
@@ -59,24 +63,25 @@ def test_injection5_staged_rewrite_invalidates_token(tmp_path):
         r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True,
                            text=True, encoding="utf-8", errors="replace")
         assert r.returncode == 0, (r.stderr or r.stdout)[-300:]
-        return r.stdout.strip()
+        return r.stdout
 
     g("init", "-q")
     g("config", "user.email", "t@example.com")
     g("config", "user.name", "t")
     (repo / "a.txt").write_text("gate-covered\n", encoding="utf-8")
     g("add", "a.txt")
-    tree_at_gate = g("write-tree")
+    anchor_at_gate = anchor_from_stage(g("ls-files", "--stage"))
     g("commit", "-q", "-m", "gate")
-    head_before = g("rev-parse", "HEAD")
+    head_before = g("rev-parse", "HEAD").strip()
     (repo / "a.txt").write_text("rewritten-after-gate\n", encoding="utf-8")
     g("add", "a.txt")
     g("commit", "-q", "-m", "rewrite")
-    head_tree = g("rev-parse", "HEAD^{tree}")
-    fp = {"head": head_before, "content_tree": tree_at_gate, "spec_hash": ""}
-    assert decide_token(fp, 1, head_tree, "")[0] == RC_REJECT, "注入 5：暂存改写必须使令牌失效"
-    fp_ok = {"head": head_before, "content_tree": head_tree, "spec_hash": ""}
-    assert decide_token(fp_ok, 1, head_tree, "")[0] == RC_PASS
+    head_anchor = anchor_from_ls_tree(g("ls-tree", "-r", "HEAD"))
+    assert head_anchor != anchor_at_gate, "暂存改写 ⇒ 内容锚必变"
+    fp = {"head": head_before, "content_anchor": anchor_at_gate, "spec_hash": ""}
+    assert decide_token(fp, 1, head_anchor, "")[0] == RC_REJECT, "注入 5：暂存改写必须使令牌失效"
+    fp_ok = {"head": head_before, "content_anchor": head_anchor, "spec_hash": ""}
+    assert decide_token(fp_ok, 1, head_anchor, "")[0] == RC_PASS
 
 
 # ---------------------------------------------------------------- 注入 9（rc 为判据）
@@ -109,10 +114,12 @@ def test_injection9_rc_not_stdout():
 
 def test_write_fingerprint_schema2(tmp_path, monkeypatch):
     monkeypatch.setattr(ppg, "GATE_FINGERPRINT", str(tmp_path / "fp.json"))
+    stage = ("100644 blobaaaa 0\ta.txt\n"
+             "100644 blobbbbb 0\tscripts/output/_prepush_gate_fingerprint.json\n")
 
     def fake_run(args):
-        if args[:2] == ["git", "write-tree"]:
-            return (0, "tree123abc\n")
+        if "ls-files" in args and "--stage" in args:
+            return (0, stage)
         return (0, "head123abc\n")
 
     monkeypatch.setattr(ppg, "run", fake_run)
@@ -121,7 +128,9 @@ def test_write_fingerprint_schema2(tmp_path, monkeypatch):
     assert data["head"] == "head123abc"
     assert data["steps"] == "all-green"
     assert data["schema"] == 2
-    assert data["content_tree"] == "tree123abc"
+    import hashlib
+    want = hashlib.sha256(b"100644 blobaaaa a.txt").hexdigest()
+    assert data["content_anchor"] == want, "锚=排除令牌件后的 index 三元组规范化 sha256"
     assert data["spec_rel"].endswith("_spec.json")
     assert len(data["spec_hash"]) == 64, "顶段批号 spec 存在 ⇒ spec_hash 必锚"
 
