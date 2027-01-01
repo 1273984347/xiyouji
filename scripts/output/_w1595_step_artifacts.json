@@ -1,0 +1,89 @@
+{
+  "batch": "W1595",
+  "steps": {
+    "selfref": [
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "scripts/output/_w1595_cascade_files.txt",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html",
+      "site/index.html"
+    ],
+    "cascade": [
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "scripts/output/_results/W1595/",
+      "scripts/output/_w1595_cascade_files.txt",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html",
+      "site/index.html"
+    ],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "site/data/search-index-docs.js",
+      "site/rss.xml"
+    ],
+    "entrymap": [
+      "scripts/output/entry-map.json"
+    ],
+    "sync": [
+      "scripts/output/_results/W1595/add.json",
+      "scripts/output/_results/W1595/archive.json",
+      "scripts/output/_results/W1595/backfill.json",
+      "scripts/output/_results/W1595/cascade.json",
+      "scripts/output/_results/W1595/csp.json",
+      "scripts/output/_results/W1595/cspcheck.json",
+      "scripts/output/_results/W1595/docnums.json",
+      "scripts/output/_results/W1595/entrymap.json",
+      "scripts/output/_results/W1595/index.json",
+      "scripts/output/_results/W1595/precheck.json",
+      "scripts/output/_results/W1595/pycompile.json",
+      "scripts/output/_results/W1595/rebuild.json",
+      "scripts/output/_results/W1595/refreshartifacts.json",
+      "scripts/output/_results/W1595/regsurface.json",
+      "scripts/output/_results/W1595/selfref.json",
+      "scripts/output/_results/W1595/stats.json",
+      "scripts/output/_results/W1595/versions.json"
+    ],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json",
+      "scripts/output/_vermilion_solid_cache.json"
+    ],
+    "mutation": [
+      "scripts/output/_vermilion_solid_cache.json"
+    ],
+    "sync2": [],
+    "closestatus": []
+  },
+  "step_seconds": {
+    "sync": 0.5,
+    "gate": 304.1,
+    "mutation": 188.7,
+    "sync2": 0.4,
+    "closestatus": 25.8,
+    "selfref": 1.9,
+    "cascade": 11.7,
+    "archive": 0.2,
+    "rebuild": 0.2,
+    "precheck": 1.8,
+    "add": 0.1,
+    "pycompile": 0.3,
+    "backfill": 0.5,
+    "stats": 7.5,
+    "versions": 0.1,
+    "refreshartifacts": 10.2,
+    "index": 5.0,
+    "entrymap": 3.0,
+    "regsurface": 0.3,
+    "csp": 1.7,
+    "docnums": 0.0,
+    "cspcheck": 1.4
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "step": "entrymap",
+ "batch": "W1595",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [],
+ "log_path": "",
+ "duration_ms": 2969,
+ "ts": "2027-01-01T12:10:21Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

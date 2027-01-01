@@ -31,7 +31,9 @@ from check_gate_fingerprint import (  # noqa: E402  # E3 覆盖判据：from-imp
 )
 from gate_registry import TRACK_CHECK_NODES  # noqa: E402  # E3 覆盖判据：from-import 形态（第 42 门禁）
 
-FP2 = {"content_anchor": "T1", "spec_hash": "S1", "spec_rel": "spec.json"}
+# W1595 起令牌须带全量收据 run（valid_receipt 同源判据）——本文件只验锚/spec 语义，收据恒给满绿
+RUN_OK = {"partial": False, "partial_cause": "", "steps": {s: "PASS" for s in ppg.STEP_ORDER}}
+FP2 = {"content_anchor": "T1", "spec_hash": "S1", "spec_rel": "spec.json", "run": RUN_OK}
 
 
 # ---------------------------------------------------------------- 注入 5（令牌判定矩阵）
@@ -78,9 +80,9 @@ def test_injection5_staged_rewrite_invalidates_token(tmp_path):
     g("commit", "-q", "-m", "rewrite")
     head_anchor = anchor_from_ls_tree(g("ls-tree", "-r", "HEAD"))
     assert head_anchor != anchor_at_gate, "暂存改写 ⇒ 内容锚必变"
-    fp = {"head": head_before, "content_anchor": anchor_at_gate, "spec_hash": ""}
+    fp = {"head": head_before, "content_anchor": anchor_at_gate, "spec_hash": "", "run": RUN_OK}
     assert decide_token(fp, 1, head_anchor, "")[0] == RC_REJECT, "注入 5：暂存改写必须使令牌失效"
-    fp_ok = {"head": head_before, "content_anchor": head_anchor, "spec_hash": ""}
+    fp_ok = {"head": head_before, "content_anchor": head_anchor, "spec_hash": "", "run": RUN_OK}
     assert decide_token(fp_ok, 1, head_anchor, "")[0] == RC_PASS
 
 
@@ -110,7 +112,7 @@ def test_injection9_rc_not_stdout():
     assert out2["states"]["n"] == "pass"
 
 
-# ---------------------------------------------------------------- 令牌落盘（schema 2）
+# ---------------------------------------------------------------- 令牌落盘（schema 2 锚字段·W1595 起嵌收据升 schema 3）
 
 def test_write_fingerprint_schema2(tmp_path, monkeypatch):
     monkeypatch.setattr(ppg, "GATE_FINGERPRINT", str(tmp_path / "fp.json"))
@@ -123,11 +125,11 @@ def test_write_fingerprint_schema2(tmp_path, monkeypatch):
         return (0, "head123abc\n")
 
     monkeypatch.setattr(ppg, "run", fake_run)
-    ppg.write_fingerprint()
+    assert ppg.write_fingerprint(RUN_OK) is True
     data = json.loads((tmp_path / "fp.json").read_text(encoding="utf-8"))
     assert data["head"] == "head123abc"
     assert data["steps"] == "all-green"
-    assert data["schema"] == 2
+    assert data["schema"] == 3 and data["run"] == RUN_OK, "W1595：令牌嵌全量收据"
     import hashlib
     want = hashlib.sha256(b"100644 blobaaaa a.txt").hexdigest()
     assert data["content_anchor"] == want, "锚=排除令牌件后的 index 三元组规范化 sha256"
@@ -166,9 +168,12 @@ def test_track_check_nodes_single_source():
 def test_retire_candidates_math():
     cands = {(c["family"], c["id"]) for c in gr.retire_candidates(max_batch=1593)}
     assert ("verify", "提交范围") in cands, "W1448 → 145 批未复发"
-    assert ("verify", "readerRSS新鲜度") in cands, "W1530 → 63 批未复发"
+    # W1595 订正：readerRSS 族 W1594 fix 笔二犯（手工令牌绕过全量）⇒ last_incident=1594 ⇒ 不再是候选
+    assert ("verify", "readerRSS新鲜度") not in cands, "W1594 二犯 ⇒ 退役候选必须被拉回"
     assert ("dag", "gate") not in cands, "W1593 → 0 批（不到阈值）"
     assert gr.retire_candidates(max_batch=1450) == [], "无病历到期 ⇒ 空候选"
+    again = {(c["family"], c["id"]) for c in gr.retire_candidates(max_batch=1624)}
+    assert ("verify", "readerRSS新鲜度") in again, "自 W1594 起 30 批未复发才回候选"
 
 
 def test_gate_registry_self_test_execution():

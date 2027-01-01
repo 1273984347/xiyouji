@@ -1,10 +1,23 @@
 {
- "head": "ce4c00ea9d8c3f54ae1fb11c2b82ca555c73096d",
+ "head": "c42511cf703c71c56ae7fe564724e6720dade407",
  "branch": "main",
- "utc": "2027-01-01T02:34:22Z",
+ "utc": "2027-01-01T12:16:53Z",
  "steps": "all-green",
- "schema": 2,
- "content_anchor": "bd368ecb23c377c2af1c29ecc6168fefc19c98d574fdf6100717781fdf673515",
- "spec_rel": "scripts\\output\\_w1594_spec.json",
- "spec_hash": "04607c0354eb80787e173450cf926543eec4ae4fa4f4ddf7988d5c7f3278576b"
+ "schema": 3,
+ "content_anchor": "3bd7efc415b6c60988f9e02e04a85771db7053862af2d74c14f0937179b505b2",
+ "spec_rel": "scripts\\output\\_w1595_spec.json",
+ "spec_hash": "417f2aaa72228d1af18afb3e24dba2787357f06088c479a1412f30707ab1bb45",
+ "run": {
+  "partial": true,
+  "partial_cause": "ci_sim_dirty_tree",
+  "steps": {
+   "regen": "PASS",
+   "guardrails": "PASS",
+   "jscheck": "PASS",
+   "verify": "PASS",
+   "pytest": "PASS",
+   "ci_sim": "SKIP"
+  },
+  "summary": "regen PASS · guardrails PASS · jscheck PASS · verify PASS · pytest PASS · ci_sim SKIP"
+ }
 }

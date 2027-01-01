@@ -1,0 +1,18 @@
+{
+ "step": "rebuild",
+ "batch": "W1595",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [],
+ "log_path": "",
+ "duration_ms": 155,
+ "ts": "2027-01-01T12:09:51Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

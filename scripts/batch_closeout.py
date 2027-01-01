@@ -197,8 +197,14 @@ def _status_paths():
     **W1448 踩坑记录**：首版用非 `-z` 形态 ⇒ 4 件中文路径（台账归档件 / 项目说明 /
     两份方案报告）被八进制转义、与 spec 中文名不匹配、误判越界（E-201 第 N 次复发·
     坑表早已写明「唯一可还原形态是 -z」）。生产路径一律 `-z`。
+
+    **W1595 根修（`--untracked-files=all`）**：porcelain 缺省把**整目录未跟踪**折叠成
+    一条 `?? dir/`。DAG 逐步快照在首节点落 result.json 时命中全新目录
+    `_results/<批>/`（W1593/W1594 未触发=影子采样件在链前已建目录）⇒ 链内产物集混入
+    目录项 ⇒ #12 断言 `ls-files` 回的是文件路径 ⇒ 目录项永失配 ⇒ sync 必红。
+    展开到文件后快照/越界/补暂存三面同为文件级口径。
     """
-    rc, out = run(['git', 'status', '--porcelain', '-z'], cwd=ROOT)
+    rc, out = run(['git', 'status', '--porcelain', '-z', '--untracked-files=all'], cwd=ROOT)
     return parse_status_paths_z(out) if rc == 0 else set()
 
 

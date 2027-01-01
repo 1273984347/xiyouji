@@ -1,3 +1,17 @@
+### W1595（2027-01-01）：gate令牌收据根修与RSS陈旧修复批
+
+> **来源**：W1594 fix 笔（c42511cf7）后 HEAD 全量门禁第 73 槽红（reader/RSS 陈旧）⇒ 取证根因 = gate 令牌完整性缺口（方案 §9-15·坑表 E-338）
+> - **根因（时间线实证）**：W1594 fix 笔改令牌 schema 后手工直调 `pre_push_gate.write_fingerprint` 重写令牌——令牌 utc 02:34:22Z 与提交 02:34:30Z 仅隔 8 秒（regen→verify→pytest→ci_sim 全量链不可能跑完）⇒ 该笔改了 CHANGELOG 正文而 site/rss.xml 未跟、第 73 槽在 HEAD 真红，却持 `steps: all-green` 令牌过了 pre-push；同批查出第二缺口：`--skip-regen` 未计入 partial（flag 自身文档即「非推送判据形态」）⇒ 可产出「真全量·推送判据」令牌却不跑 regen。连带发现 W1590–W1594 chore 笔（committed 事件）令牌均为同款手工刷新形态
+> - **T1 收据判据单源**：`check_gate_fingerprint.RECEIPT_STEPS`（步序单源·pre_push_gate.STEP_ORDER 漂移即 import 期 RuntimeError）+`valid_receipt`（写入方 fail-fast 与校验方 fail-closed 同源：dict·`partial_cause` ∈ {"", ci_sim_dirty_tree} 且与 partial 严格一致·steps 键集==步集·regen/verify/pytest 必须 PASS·guardrails/jscheck 允许 SKIP=无可检项·ci_sim 仅自跳过成因下允许 SKIP）
+> - **T2 写入方**：`make_receipt(results, user_skip, ci_sim_auto_note)` 由 aggregate 产出收据——用户 `--skip-*` ⇒ None 不落令牌；ci_sim 提交前树脏自跳过 ⇒ 如实记 `partial=true`+成因（收官链 gate 节点的结构性形态·推送面由 pre-push 钩子 `ci_sim --push-gate --fast` 补位）；`write_fingerprint(receipt)` 无有效收据拒写返回 False（令牌 schema 3 嵌 `run`）；`plan_run` partial 口径覆盖全部 skip 开关；main 显式打印「用户 --skip-* 不落 gate 令牌」
+> - **T3 校验方**：`decide_token` 在 legacy 退化分支之后先验收据——有 content_anchor 而无有效 run 的 schema 2 令牌拒推（W1594 fix 笔形态·现场实证 rc=1 并列出追加笔）；锚/spec 比对语义不破（§7 注入 5 仍拒）
+> - **T4 实例修复**：`gen_rss.py` 重跑 ⇒ 第 73 槽单验 0 FAIL（rss 内容逐字节未变——fix 笔只改 W1594 段正文未动版段标题·红在时间面不在内容面；本批新增版段由链内 closestatus 联动带进同笔）
+> - **T5 注册表记账**：gate_registry INCIDENTS readerRSS 族 last_incident_batch 1530→1594（63 批未复发刚进退役候选即二犯 ⇒ 不退役·退役候选测试同步为 1624 才回候选）
+> - **T6 文档与坑表**：E-338 入 flow-collab（「放行凭证只能由真全量链落盘」五条纪律+「凭证 utc 与提交仅隔数秒」判别法+「刷新动作要有合法路径」）+反查表；流水线 §6 令牌段改口 schema 3 与 chore 笔合法取令牌路径；方案 §9 决策 15（含 Phase 6 前置补充：凭证不可手写基线·候选改进=committed 事件由下批开工事务反填）；TODOS T30 进度+T31 重号订正（事件层扩面裁决改 T33）
+> - **T7 收官链潜伏缺陷根修（本批首跑实证·首犯）**：DAG 逐步快照在首节点落 result.json 时命中**全新目录** `_results/W1595/`（W1593/W1594 未触发=影子采样件在链前已建目录）⇒ `git status --porcelain` 把整目录未跟踪折叠成一条目录项进链内产物集 ⇒ sync #12 断言 `ls-files` 回文件路径 ⇒ 目录项永失配 ⇒ sync 必红；根修 = `batch_closeout._status_paths` 与 `chain_sync.dirty_paths` 两处取数面加 `--untracked-files=all`（快照/越界/补暂存三面同为文件级口径）+ 真仓回归 3 例（危害面在场断言+#12 端到端+反向锁不放宽）
+> - **验证（全绿）**：新增 17 例=tests/unit/test_w1595_gate_receipt.py 14 例（收据矩阵/无收据拒写零落盘/schema3 嵌收据/make_receipt 语义/skip-regen 降级/W1594 fix 笔形态拒推/main 接线端到端：净树净收据·树脏自跳过成因收据·三种用户 skip 零落盘·红零落盘/注册表记账/两模块自检）+ tests/unit/test_w1595_untracked_expand.py 3 例 + W1594 9 例与 W1531 9 例改收据形态不破 + test_pre_push_gate 14 例 + 既有 chain_sync / 链自动登记 / cascade 守卫三套 30 例不破（取数面改口径零回归）+ ruff 净 + check_gate_fingerprint --self-test 13/13 + gate_registry --self-test 绿 + 坑表拆分判据 C1-C7 全过 + 本批以 --dag 模式收官（链内 gate 令牌即首枚带收据令牌）
+> - **状态**：已落地（本地提交不推送·W1582-W1594 推送仍待口令）。
+> - **文件**：scripts/pre_push_gate.py、scripts/check_gate_fingerprint.py、scripts/gate_registry.py、tests/unit/test_w1595_gate_receipt.py、tests/unit/test_w1595_untracked_expand.py、scripts/batch_closeout.py、scripts/chain_sync.py、tests/unit/test_w1594_gate_token.py、tests/unit/test_w1531_premise_gates.py、site/rss.xml、docs/agent/archive-criteria/pitfalls-topics/flow-collab.md、pitfalls.md、docs/10-方法论沉淀/批次交付流水线.md、docs/11-方案报告/设计与架构方案/2026-12-30-批次流水线状态机重构方案.md、TODOS.md、HANDOVER.md、scripts/output/_w1595_cascade_files.txt
 ### W1594（2027-01-01）：Phase5门禁令牌与退役线批
 
 > **来源**：T30 批次流水线架构级重构 Phase 5（方案 §6 第 5 行：门禁聚合+退役线·§7 注入 5/9）
@@ -1162,7 +1176,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1594），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1595），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

@@ -30,6 +30,16 @@ pytest（体积窗 C7 / HANDOVER 概要块等判据只在 pytest 面）、不含
     0 = 所选步全绿（--skip-* 或 ci_sim 自跳过时汇总行标「非推送判据」）
     1 = 有步红
     2 = 基础设施缺失（fail-closed：判据脚本本体不在/不可执行 ⇒ 宁可中止不放行）
+
+## gate 令牌（W1531 立·W1594 schema 2·W1595 schema 3 全量收据）
+
+    令牌只由**真全量链**落盘：main 在 aggregate 后构造收据 make_receipt(results, user_skip,
+    ci_sim_auto_note) → write_fingerprint(receipt)。**用户主动 --skip-*（任一）不落令牌**；
+    ci_sim 因工作树未提交自动跳过（收官链 gate 节点在提交前跑·结构性形态）⇒ 收据如实记
+    partial=True + partial_cause=ci_sim_dirty_tree（推送面由 .githooks/pre-push 的
+    ci_sim --push-gate --fast 补位）。write_fingerprint 无有效收据**拒写**（手工/脚本直调不可
+    产出令牌——W1594 fix 笔根因：改 schema 后手工重写令牌，utc 与提交仅隔 8 秒，全量链根本
+    没跑 ⇒ 第 73 槽红过闸）。收据判据 valid_receipt 与消费方 check_gate_fingerprint.decide_token 同源。
 """
 from __future__ import annotations
 
@@ -43,8 +53,20 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_SCRIPTS = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
+from check_gate_fingerprint import (  # noqa: E402
+    RECEIPT_CAUSE_CI_SIM_DIRTY,
+    RECEIPT_CAUSE_CLEAN,
+    RECEIPT_STEPS,
+    valid_receipt,
+)
 
 STEP_ORDER = ("regen", "guardrails", "jscheck", "verify", "pytest", "ci_sim")
+if STEP_ORDER != RECEIPT_STEPS:   # 步序单源锁：收据步集（check_gate_fingerprint）与本编排器同步
+    raise RuntimeError("pre_push_gate.STEP_ORDER 与 check_gate_fingerprint.RECEIPT_STEPS 漂移")
 STEP_DESC = {
     "regen": "run_all.py 数据再生（CI Delivery Gate 前置步同轨·W1279 缺口根修）",
     "guardrails": "agent-guardrails（ruff 风格/结构档 + api_diff·铁律 20）",
@@ -83,13 +105,17 @@ def _ci_sim_should_run(tree_dirty):
 def plan_run(skip, tree_dirty):
     """运行计划（纯函数·供单测）：返回 (steps, partial, ci_sim_skip_note)。
 
-    判据降级口径：命令行 --skip-* **或 ci_sim 因工作树未提交自跳过** ⇒ 本次不是推送判据
+    判据降级口径：**任一** --skip-*（含 --skip-regen：W1279 立 regen 的原意即「本地全绿
+    ≠CI 全绿」，跳过它就不是推送判据——W1595 前漏计 regen 致 --skip-regen 可产出
+    「真全量·推送判据」令牌）或 ci_sim 因工作树未提交自跳过 ⇒ 汇总行标「非推送判据」
     （自跳过与「本批无 .py 改动致 guardrails SKIP」不同：后者是无可检项，不降低覆盖）。
+    令牌面（W1595）：用户 --skip-* ⇒ 不落令牌；仅 ci_sim 自跳过 ⇒ 落带成因收据的令牌
+    （main 以 user_skip 与 ci_sim 自跳过注记分别判·不靠 partial 一个布尔）。
     tree_dirty 须由调用方在**任何步骤开始前**快照——步骤本身会重写跟踪态生成物
     （W1215 审查实证：全量 pytest 触发 w1167_nav_inject --dry-run 重写 _w1167_nav_plan.json）。
     """
     steps = select_steps(skip)
-    partial = bool(skip.get("pytest") or skip.get("ci_sim"))
+    partial = any(skip.get(s) for s in STEP_ORDER)
     note = ""
     if "ci_sim" in steps:
         ok, why = _ci_sim_should_run(tree_dirty)
@@ -320,7 +346,23 @@ def _content_anchor():
     return anchor_from_stage(out) if rc == 0 else ""
 
 
-def write_fingerprint():
+def make_receipt(results, user_skip, ci_sim_auto_note=""):
+    """gate 收据（W1595·令牌 schema 3）：results → {"partial", "partial_cause", "steps", "summary"}。
+
+    user_skip（任一 --skip-*）⇒ None：用户主动跳步的运行没有「真全量」可作证，不落令牌。
+    ci_sim_auto_note 非空 = ci_sim 因工作树未提交自动跳过（收官链 gate 节点的结构性形态）
+    ⇒ 收据如实记 partial=True + 成因 ci_sim_dirty_tree（消费方 valid_receipt 同源认可）。
+    """
+    if user_skip:
+        return None
+    cause = RECEIPT_CAUSE_CI_SIM_DIRTY if ci_sim_auto_note else RECEIPT_CAUSE_CLEAN
+    return {"partial": bool(ci_sim_auto_note),
+            "partial_cause": cause,
+            "steps": {name: status for name, status, _t, _n in results},
+            "summary": " · ".join("%s %s" % (n, s) for n, s, _t, _n in results)}
+
+
+def write_fingerprint(receipt=None):
     """W1531（前提审计 R2/B3·E-220 机判化）：gate 全绿后落盘树指纹。
 
     消费方=.githooks/pre-push（check_gate_fingerprint.py）：gate 后新增提交 ≥2 笔
@@ -333,11 +375,20 @@ def write_fingerprint():
     （暂存态 index 三元组规范化 sha256·排除令牌文件自身＝自指不可知，W1321 语义：
     暂存改写即失效）与 `spec_hash`（顶段批号 spec 文件 sha256）。legacy 指纹
     （无 content_anchor）由消费方按笔数规则降级兼容。
+
+    W1595 升级 schema 3：+`run`（全量收据·make_receipt 产出）。**无有效收据拒写**并
+    返回 False——W1594 fix 笔根因：改 schema 后手工直调本函数重写令牌（utc 与提交
+    仅隔 8 秒，全量链没跑）⇒ CHANGELOG 改了 rss 未跟、第 73 槽红却持 all-green 令牌。
+    收据判据 valid_receipt 与消费方同源。返回 True=已落盘 / False=拒写或落盘失败。
     """
+    if not valid_receipt(receipt):
+        print("FAIL  gate 令牌拒写：无有效全量收据（令牌只能由本脚本真全量链落盘·"
+              "手工/脚本直调不可产出令牌）⇒ 请跑 python scripts/pre_push_gate.py")
+        return False
     rc, out = run(["git", "rev-parse", "HEAD"])
     if rc != 0:
         print("WARN  gate 指纹落盘失败（rev-parse rc=%d）——pre-push 比对将按缺指纹降级" % rc)
-        return
+        return False
     anchor = _content_anchor()
     spec_rel, spec_hash = _spec_anchor()
     fp = {
@@ -345,20 +396,24 @@ def write_fingerprint():
         "branch": "main",
         "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "steps": "all-green",
-        "schema": 2,
+        "schema": 3,
         "content_anchor": anchor,
         "spec_rel": spec_rel,
         "spec_hash": spec_hash,
+        "run": receipt,
     }
     try:
         os.makedirs(os.path.dirname(GATE_FINGERPRINT), exist_ok=True)
         with open(GATE_FINGERPRINT, "w", encoding="utf-8") as fh:
             json.dump(fp, fh, ensure_ascii=False, indent=1)
-        print("OK    gate 令牌已落盘 %s（head=%s·anchor=%s·spec=%s）"
+        print("OK    gate 令牌已落盘 %s（head=%s·anchor=%s·spec=%s·收据 %s）"
               % (GATE_FINGERPRINT, fp["head"][:10], anchor[:10] or "不可用",
-                 (spec_rel + "@" + spec_hash[:10]) if spec_hash else "未锚"))
+                 (spec_rel + "@" + spec_hash[:10]) if spec_hash else "未锚",
+                 receipt.get("summary") or ""))
     except OSError as exc:
         print("WARN  gate 指纹落盘失败（%s）——pre-push 比对将按缺指纹降级" % exc)
+        return False
+    return True
 
 
 def main(argv=None):
@@ -404,7 +459,13 @@ def main(argv=None):
         print("  " + ln)
     print(verdict)
     if code == 0:
-        write_fingerprint()
+        # 令牌面（W1595）：用户主动 --skip-* ⇒ 不落令牌；仅 ci_sim 自跳过 ⇒ 带成因收据落令牌
+        user_skip = any(skip.get(s) for s in STEP_ORDER)
+        receipt = make_receipt(results, user_skip, ci_sim_skip)
+        if receipt is None:
+            print("NOTE  用户 --skip-* 模式（非推送判据）——不落 gate 令牌；推送判据须无 --skip-* 重跑")
+        else:
+            write_fingerprint(receipt)
     return code
 
 

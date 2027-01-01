@@ -1,0 +1,20 @@
+{
+ "step": "refreshartifacts",
+ "batch": "W1595",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [
+  "scripts/output/chart-legend-render-audit.md"
+ ],
+ "log_path": "",
+ "duration_ms": 10250,
+ "ts": "2027-01-01T12:10:13Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

@@ -2,12 +2,12 @@
 
 
 > **📖 阅读契约（W707）**：首段型+查表型——接手时只读「零、当前阻塞」+「一、当前进度」+ 文件末尾「最后更新」链；「三、方法论沉淀」「四、待办」按需查；历史批次细节在 CHANGELOG（grep 查）勿在本文件找。
-> **🚪 新 Agent 必读三件套（W1025）**：① 本文件（当前状态与阻塞）② [pitfalls.md](pitfalls.md)（444<!--stats:pitfalls_total--> 条坑·六主题·**索引壳 + 六主题正本在 docs/agent/archive-criteria/pitfalls-topics/**——**只读前 10 条高频也强于不读**：W1019–W1024 六批踩的坑有 11 条属这里已写过的形态）③ [docs/agent/gates.md](docs/agent/gates.md)（89<!--stats:gate_count--> 槽判据）。三件之外按需再查；交接/审查/收官各有一份模板见 `docs/agent/`。
+> **🚪 新 Agent 必读三件套（W1025）**：① 本文件（当前状态与阻塞）② [pitfalls.md](pitfalls.md)（445<!--stats:pitfalls_total--> 条坑·六主题·**索引壳 + 六主题正本在 docs/agent/archive-criteria/pitfalls-topics/**——**只读前 10 条高频也强于不读**：W1019–W1024 六批踩的坑有 11 条属这里已写过的形态）③ [docs/agent/gates.md](docs/agent/gates.md)（89<!--stats:gate_count--> 槽判据）。三件之外按需再查；交接/审查/收官各有一份模板见 `docs/agent/`。
 > 轨标：教学讲解
 > 本文件用于跨 session 交接，记录当前进度、下一步可推进方向、方法论沉淀与待办事项。
 > **交接三层（W1426·文档规范 §3.1）**：本文件＝**状态与断点**（接手第一入口，在途唯一落本锚点〔W1521 收敛〕）；后续队列见 [TODOS.md](TODOS.md)；跨批欠账见 [docs/00-导读/遗留总账.md](docs/00-导读/遗留总账.md)。
 > 创建于 2026-07-25（v2.0.41 W068 后）
-> 最后更新：2027-01-01（W1594 Phase5门禁令牌与退役线批）·2027-01-01（W1593 Phase4收官链DAG化批）·2027-01-01（W1592 closestatus前置闸批）·（W1542 及更早批次详见 CHANGELOG.md）
+> 最后更新：2027-01-01（W1595 gate令牌收据根修与RSS陈旧修复批）·2027-01-01（W1594 Phase5门禁令牌与退役线批）·2027-01-01（W1593 Phase4收官链DAG化批）·（W1542 及更早批次详见 CHANGELOG.md）
 > 与 [CHANGELOG.md](CHANGELOG.md)（变更日志）/ [STRUCTURE.md](STRUCTURE.md)（目录结构）/ [README.md](README.md)（项目说明）/ [docs/00-导读/项目说明.md](docs/00-导读/项目说明.md)（项目状态）配套使用。
 > **维护契约（防乱写）**：本文件是项目进度中枢，只允许结构性编辑——① 保持「零 / 一 / 二 / 三」四段骨架不变；②「最后更新」行只写最新 1–3 批摘要（每批 ≤ 1 行），**禁止把历史批次堆进该行**（历史已归档 / 在 CHANGELOG）；③ 每批详细记录只写 CHANGELOG + 归档（历史段禁改）；④ 任何「当前 HEAD / 当前版本」表述必须与 `git rev-parse --short HEAD` 核对后更新；⑤ 本文件是状态快照，与 CHANGELOG（时间线）冲突时以 CHANGELOG 为准；⑥ **在途续接（W1411·用户 2026-12-04 令）**：§一开头「当前在途 = 无|W####」是机器锚点（第 22 槽 C8 与 preflight 第 8 检同源读取）——开工即写批次号 + 断点（当前步骤 / 下一步），每完成一个步骤即同步，收官当批改回「无」（W1521 起在途唯一落 HANDOVER，TODOS 只承载后续队列）。
 > **历史归档**：v2.0.39-v2.2.49（W066-W280）段的详细进度记录已随 W1544 移出至 `archive/docs/HANDOVER-ARCHIVE.md`（git 历史可恢复）。本文件仅保留 v2.2.50+（W277）现役记录与全局概要。
@@ -22,26 +22,26 @@
 
 
 
-**长期阻塞面（W1525 §零指针化·原巨墙 W402-W459 已处置史不再留副本）**：唯一长期阻塞「档 B 真实生成需 LLM_API_KEY」已于 W402 解除（provider 化 Base URL·渡口问津生成式问答·密钥配于本地 .env 已 gitignore）；W403-W459 各批处置史（访问数据基线/S2 分发/GoatCounter 自托管/安全审计 P0-P3/W424 对抗审查与 SRI·CSP/文档健康/内容质量与死链/A1 SD 错位/截图提速/W422 全量治理/W459 V2 收尾）逐批见 [CHANGELOG.md](CHANGELOG.md)（按 W 号 grep），更早交接全文见 `archive/docs/HANDOVER-ARCHIVE.md`。**仍活三件**：① 平行入口 xiyouji-agent-web（OpenAI-compatible 自研引擎·W680 起·引擎三键配于服务端 .env·默认 acceptEdits+可选 TOKEN 认证·仅回环监听）——**代码面可用，引擎凭证当前缺配**（`xiyouji-agent-web/.env` 不存在·W980 订正史；`cp .env.example .env` 配 LLM_API_BASE/LLM_API_KEY/LLM_MODEL 后重启生效·W1531 订正）；② 真实跨访客读者量待回传验证（部署生效后观察后台数据·无流量则停止内容生产）；③ P1-3 密钥吊销轮换需用户在 DeepSeek 控制台操作（机器不可代·仅告知）。当前 HEAD = W1594（gate令牌锚暂存态与双轨注册表退役线；详见 CHANGELOG）。
+**长期阻塞面（W1525 §零指针化·原巨墙 W402-W459 已处置史不再留副本）**：唯一长期阻塞「档 B 真实生成需 LLM_API_KEY」已于 W402 解除（provider 化 Base URL·渡口问津生成式问答·密钥配于本地 .env 已 gitignore）；W403-W459 各批处置史（访问数据基线/S2 分发/GoatCounter 自托管/安全审计 P0-P3/W424 对抗审查与 SRI·CSP/文档健康/内容质量与死链/A1 SD 错位/截图提速/W422 全量治理/W459 V2 收尾）逐批见 [CHANGELOG.md](CHANGELOG.md)（按 W 号 grep），更早交接全文见 `archive/docs/HANDOVER-ARCHIVE.md`。**仍活三件**：① 平行入口 xiyouji-agent-web（OpenAI-compatible 自研引擎·W680 起·引擎三键配于服务端 .env·默认 acceptEdits+可选 TOKEN 认证·仅回环监听）——**代码面可用，引擎凭证当前缺配**（`xiyouji-agent-web/.env` 不存在·W980 订正史；`cp .env.example .env` 配 LLM_API_BASE/LLM_API_KEY/LLM_MODEL 后重启生效·W1531 订正）；② 真实跨访客读者量待回传验证（部署生效后观察后台数据·无流量则停止内容生产）；③ P1-3 密钥吊销轮换需用户在 DeepSeek 控制台操作（机器不可代·仅告知）。当前 HEAD = W1595（gate令牌绑定全量收据与RSS陈旧修复；详见 CHANGELOG）。
 
 **冻结适用范围（W793 立·单一权威表述）**：内容扩容维持 W626 归档裁决冻结（2026-09-30 起判归档；**2026-10-27 重判=中间态**——账号 10-01 重启、数据链恢复、30 日 UV=78，归档线已脱离但分发线 200 未达·W793 二选一维持；详见《读者数据复盘》（W1542 瘦身移出·git 历史 `bd574a080` 可恢复）W981 订正注）；已点名解冻项（WP-D2/E、B-5/B-6 第二步、B-7）均已全部收官，不再另议；工程/治理/门禁批不受限（W626 原文即「仅推进 P0/P1 工程批」）；新增内容扩容批须二选一：**用户点名**，或 **judge_gate 重判为「继续分发」**（**W1395 口径订正·与脚本同源**：分发 = 7 日 UV≥100 或 30 日 UV≥200；中间态 = 其余；归档 = 30 日 UV<30——原文「30 日 UV≥30」误把**脱离归档线**当成**分发线**，同一条款可推出相反结论（2026-12-02 复算实证：78 分 = 中间态，按原文却像已解冻）；数据源现状见 §零 数据链声明）。
 
 **周期运维阻塞登记（W1517→W1529 已清偿）**：PG 恢复演练于 2026-12-23 执行通过（sessions/messages/feedback/schema_migrations 四表源=恢复行数全等）——「本机无 PostgreSQL 运行时」系误记（%LOCALAPPDATA%/pg16 免安装实例一直在·真实缺口=实例未运行 + backup.sh 依赖 archive_mode 的归档 WAL 而归档 0 段，已根修 -X stream 自包含备份）；清单已回填（最近执行 W1529·下次到期 2027-01-23）；机器哨 check_periodic_ops 实跑逾期 0 项。
-## 一、当前进度（W1594 gate令牌锚暂存态与双轨注册表退役线；更早批次详见 CHANGELOG.md）
+## 一、当前进度（W1595 gate令牌绑定全量收据与RSS陈旧修复；更早批次详见 CHANGELOG.md）
 
 > **近四批已收官并推送（W1396–W1399·2026-12-03）**：W1396 Harness phase-1（doc-sync 适配器）/ W1397 pre-commit P0 根修 / W1398 Harness phase-2（a11y 单门禁）/ W1399 坑表 E-325 + Delivery Gate 近 19 批耗时实算——四批均已入 `origin/main`（区间 `553a7ad8b`..`6cb9feafd`），CI 全绿，细节见各批 CHANGELOG 段；此前「未 push / 在途」表述已由本批按 git 实况订正。
-> **当前在途 = 无**（W1594 Phase5门禁令牌与退役线批；tx.reserve 骨架登记——当前步骤：开工；下一步：施工（本行由批次随后充实））
+> **当前在途 = 无**（gate令牌收据根修与RSS陈旧修复批；当前步骤：代码/测试/坑表/文档面已施工，进入收官链；下一步：级联落盘 → DAG 收官链 → 提交 → 状态机推进 committed。根因与修法：W1594 fix 笔手工重写 gate 令牌（令牌 utc 与提交仅隔 8 秒·全量链未跑）⇒ CHANGELOG 改了 rss 未跟、第 73 槽在 HEAD 真红；本批令牌升 schema 3 绑定全量收据（`write_fingerprint` 无收据拒写·用户 `--skip-*` 不落令牌·ci_sim 提交前自跳过如实入收据成因·`--skip-regen` 计入 partial·`decide_token` 验不到收据即拒推）+ 第 73 槽 rss 重生成 + 注册表 readerRSS 族 W1594 二犯记账（退出退役候选）+ 坑表 E-338）
 > **更早批次（W1396–W1443）已全部收官并推送**——逐批叙事见 [CHANGELOG.md](CHANGELOG.md)（按 W 号检索），此处不再留副本（W973 契约：HANDOVER 五区只进不出 ⇒ 已完成条目清除 + 指针化）。
 
 > **待办单一入口（2026-11-27 用户令）**：未完成项、进行中项与其可复算判据集中在 [TODOS.md](TODOS.md)（只列未完成·完成即删）；本区只记已完成批次的结论。
 
+- **W1595 gate令牌收据根修与RSS陈旧修复批**：W1594 fix 笔手工重写 gate 令牌（令牌 utc 与提交仅隔 8 秒·全量链未跑）⇒ CHANGELOG 改了 rss 未跟、第 73 槽在 HEAD 真红却持 all-green 令牌过闸；根修 = 令牌 schema 3 绑定全量收据（`write_fingerprint` 无收据拒写·用户 `--skip-*` 不落令牌·ci_sim 自跳过如实入收据成因·无收据令牌拒推·`--skip-regen` 计入 partial）+ rss 重生成 + 注册表 readerRSS 族 W1594 二犯记账（退出退役候选）+ 坑表 E-338 + chore 笔合法取令牌路径入流水线文档
 - **W1594 Phase5门禁令牌与退役线批**：gate 令牌 schema 2（content_tree=write-tree 暂存态树+spec_hash·pre-push 三重锚比对·暂存改写即失效=§7 注入 5）+双轨统一注册表 gate_registry.py（四族 173 槽·§8 退役线字段/候选清单仅评审·TRACK_CHECK_NODES 单源）+注入 9 rc 判据测试锁
 - **W1593 Phase4收官链DAG化批**：scripts/closeout_dag.py 依赖 DAG 编排器（23 节点·gate 仅依赖写完成⇒mutation∥gate 并行·写作用域锁·heavy 配额/错峰·--resume 读 result.json 判绿续跑·红不追写 closeout_done）+batch_closeout --dag 入口+ci_sim worktree 并发重试+新轨条件节点 invariants·§7 注入 4/8/12 正反例
 - **W1592 closestatus前置闸批**：derive_views.closestatus_precheck(_repo)（三方对拍零违例+派生在途==[本批]）+batch_closeout._step_closestatus 翻面前拒翻（零写盘·fail-closed）——§7 注入 6 绿；TODOS T32 销号·Phase 3 全交付（W1590-W1592）
 - **W1591 T32最后更新链写入器批**：utils.update_chain.upsert_entry 原语+scripts/write_todos_chain.py CLI+batch_cascade._face_todos 级联面（cascade --apply 自动写 TODOS 最后更新链·手工前置删除·F1 病历销号）
 - **W1590 Phase3派生视图批**：Phase 2 首跑 tx_reserve 开 W1590（暴露并根修 B1 锚点行定位/B2 锚点规范形态）+W1587/W1588 事件债补录+scripts/derive_views.py 派生渲染器（HANDOVER 在途/台账状态↔状态机事件三方对拍·epoch=1585）+preflight 3.48 判据接入
-- **W1589 Phase2原子事务批**：tx_reserve 开工原子事务四动作（max+1 取号+认领行+spec 骨架+HANDOVER 在途）合并·对账表锁 O_CREAT|O_EXCL·失败即 abandoned 封存号不复用·tx_resume 续跑·三旧入口 wrapper+preflight 3.47/regsurface ⑦ 双保险（方案 §5.3 Phase 2）
-> 历史概要（W1589 及更早）的详细记录见 [CHANGELOG.md](CHANGELOG.md)（按 W 号检索；滚动淘汰履历见对应批次 CHANGELOG 段——本行只做指针，不记履历）
+> 历史概要（W1590 及更早）的详细记录见 [CHANGELOG.md](CHANGELOG.md)（按 W 号检索；滚动淘汰履历见对应批次 CHANGELOG 段——本行只做指针，不记履历）
 
 > 更早批次条目已清（W973 契约：只进不出复发 ⇒ 逐批叙事见 CHANGELOG.md 按 W 号检索）。
 
@@ -83,7 +83,7 @@
 - **反馈回路的位置与延迟决定 CI 轮数——验证搬回本地、纪律物理化；收官第 7 步与推送同批；仓内 hook 需每克隆一次性启用**（W1288·E-310/E-311/E-312·跨项目通用）：① **CI 轮数被放大通常不是纪律松**，而是唯一反馈通道是「推 ⇒ 等 20-30 分钟 ⇒ 看结果」，回路延迟**反向塑造**「一改一推」（「推前必跑本地验收」在延迟面前必然失效）⇒ 问题在流程形状不在自制力 ⇒ 修法主体是**把验证搬回本地且与 CI 等价**+ 用仓内 pre-push hook 让闸门**物理化**；② **收官链第 7 步（台账状态/hash 回填）必须与推送同批完成**——「回填类永不单独开 PR」不是「不回填」（实测累积 4 批登记滞后 ⇒ 开工告警成噪音 ⇒ 真滞后也看不见）；③ **仓内版本化的 hook ≠ 已生效**——`core.hooksPath` 不随 clone 走 ⇒ 每个克隆须一次性 `git config core.hooksPath .githooks`，否则是**静默失效的假机制**（比没有机制更危险：制造「已有防护」的错觉）
 
 > **经验总入口（W755 指针化·W973 真指针化收口）**：现役坑位与门禁读
-> [pitfalls.md](pitfalls.md)（444<!--stats:pitfalls_total--> 条·六主题·正本在 docs/agent/archive-criteria/pitfalls-topics/）与 [docs/agent/gates.md](docs/agent/gates.md)（89<!--stats:gate_count--> 槽）；
+> [pitfalls.md](pitfalls.md)（445<!--stats:pitfalls_total--> 条·六主题·正本在 docs/agent/archive-criteria/pitfalls-topics/）与 [docs/agent/gates.md](docs/agent/gates.md)（89<!--stats:gate_count--> 槽）；
 > 诊断 SOP 读 [docs/10-方法论沉淀/](docs/10-方法论沉淀/README.md)；
 > 本区历史叙事全文已迁 archive/docs/HANDOVER-ARCHIVE.md（W973·grep 查）。
 ## 四、待办事项（短期）

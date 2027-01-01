@@ -90,9 +90,13 @@ _is_host_state = _gc.is_host_state_path
 
 
 def dirty_paths(root=ROOT):
-    """工作树 + 索引里的脏件（含未跟踪·排除 tmpe/ 等由 .gitignore 处理的面与宿主运行态点号目录）。"""
+    """工作树 + 索引里的脏件（含未跟踪·排除 tmpe/ 等由 .gitignore 处理的面与宿主运行态点号目录）。
+
+    W1595：`--untracked-files=all`——与 batch_closeout._status_paths 同口径（整目录未跟踪
+    不折叠成 `dir/`）：补暂存按文件命中登记行，越界判定报具体文件而非目录项。
+    """
     out = subprocess.run(
-        ["git", "-c", "core.quotepath=false", "status", "--porcelain"],
+        ["git", "-c", "core.quotepath=false", "status", "--porcelain", "--untracked-files=all"],
         cwd=root, capture_output=True, text=True, encoding="utf-8", check=False,
     )
     if out.returncode != 0:

@@ -126,7 +126,9 @@ def test_gate_fingerprint_self_test_execution():
 def test_write_fingerprint(tmp_path, monkeypatch):
     monkeypatch.setattr(ppg, "GATE_FINGERPRINT", str(tmp_path / "fp.json"))
     monkeypatch.setattr(ppg, "run", lambda args: (0, "abcdef12345\n"))
-    ppg.write_fingerprint()
+    # W1595 起须带全量收据（无收据拒写）
+    receipt = ppg.make_receipt([(s, "PASS", 1.0, "") for s in ppg.STEP_ORDER], user_skip=False)
+    assert ppg.write_fingerprint(receipt) is True
     data = json.loads((tmp_path / "fp.json").read_text(encoding="utf-8"))
     assert data["head"] == "abcdef12345"
     assert data["steps"] == "all-green"

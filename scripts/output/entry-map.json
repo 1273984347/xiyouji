@@ -559,7 +559,8 @@
     "tests/unit/test_w1589_tx_reserve.py",
     "tests/unit/test_w1592_closestatus_precheck.py",
     "tests/unit/test_w1593_closeout_dag.py",
-    "tests/unit/test_w1594_gate_token.py"
+    "tests/unit/test_w1594_gate_token.py",
+    "tests/unit/test_w1595_untracked_expand.py"
    ],
    "weak_refs": [
     "adapter_closeout_result.py",
@@ -829,7 +830,8 @@
    "tests": [
     "tests/unit/test_chain_sync.py",
     "tests/unit/test_w1448_chain_autoreg.py",
-    "tests/unit/test_w1454_process_guards.py"
+    "tests/unit/test_w1454_process_guards.py",
+    "tests/unit/test_w1595_untracked_expand.py"
    ],
    "weak_refs": [
     "tracked_files.py"
@@ -2028,7 +2030,8 @@
    "make": [],
    "tests": [
     "tests/unit/test_w1531_premise_gates.py",
-    "tests/unit/test_w1594_gate_token.py"
+    "tests/unit/test_w1594_gate_token.py",
+    "tests/unit/test_w1595_gate_receipt.py"
    ],
    "weak_refs": [
     "pre_push_gate.py"
@@ -3556,7 +3559,8 @@
    ],
    "make": [],
    "tests": [
-    "tests/unit/test_w1594_gate_token.py"
+    "tests/unit/test_w1594_gate_token.py",
+    "tests/unit/test_w1595_gate_receipt.py"
    ],
    "weak_refs": [],
    "docs": [
@@ -4344,7 +4348,8 @@
     "tests/unit/test_pre_push_gate.py",
     "tests/unit/test_w1461_pitfall_backfill.py",
     "tests/unit/test_w1531_premise_gates.py",
-    "tests/unit/test_w1594_gate_token.py"
+    "tests/unit/test_w1594_gate_token.py",
+    "tests/unit/test_w1595_gate_receipt.py"
    ],
    "weak_refs": [
     "batch_closeout.py"

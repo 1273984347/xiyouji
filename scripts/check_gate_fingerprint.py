@@ -6,14 +6,18 @@ pre_push_gate 05:04 全绿（210s）后 6 小时追加 fix 笔（重建 4 页 re
 gen_rss），第 73 槽 rss 落红溜过 pre-push 快档（FAST_GATES 五关键槽位不含
 reader/RSS 新鲜度）⇒ 「gate 验过的树 = 待推的树」这一前提是裸前提。
 
-判据（W1594 升级为令牌 schema 2·W1321 语义锚暂存态）：
+判据（W1594 升级为令牌 schema 2·W1321 语义锚暂存态；W1595 升级 schema 3·+全量收据）：
   pre_push_gate.py 全绿时落盘 scripts/output/_prepush_gate_fingerprint.json：
+    - schema 3：schema 2 全部字段 + run（全量收据：各步状态 + partial=False）——
+      write_fingerprint 无有效收据拒写（手工/脚本直调不可产出令牌）；
     - schema 2：head + content_anchor（gate 时点**暂存态** index 三元组规范化
       sha256·排除令牌文件自身＝自指不可知）+ spec_hash（顶段批号 spec 文件 sha256）；
+      **无 run 收据的 schema 2 令牌拒推**（W1594 fix 笔手工写入形态）；
     - legacy：仅 head（渐进兼容·只按笔数规则）。
   本脚本在 pre-push 比对——gate 后新增提交（``git rev-list --count <head>..HEAD``）：
     ≥2 笔                  → 拒推（W1531 原规则）
-    ≤1 笔 + content_anchor → 待推树（HEAD^{tree} 同口径锚·排除令牌件）必须一致：
+    ≤1 笔 + content_anchor → 先验全量收据 run（valid_receipt·同源判据），
+                              再验待推树（HEAD^{tree} 同口径锚·排除令牌件）一致：
                               gate 后「暂存改写」再提交 ⇒ 锚变 ⇒ 拒推（§7 注入 5）
     ≤1 笔 + spec_hash      → spec 文件必须与 gate 时点一致（被改写 ⇒ 拒推）
 
@@ -43,6 +47,52 @@ RC_MISSING = 2
 RC_CORRUPT = 3
 
 TOKEN_REL = "scripts/output/_prepush_gate_fingerprint.json"
+
+# 全量收据（W1595·令牌 schema 3）：令牌只能由 pre_push_gate **真全量链**落盘。
+# W1594 fix 笔实证（根因）：改令牌 schema 后手工直调 write_fingerprint 重写令牌——
+# 令牌 utc 02:34:22Z 与提交 02:34:30Z 仅隔 8 秒，不可能跑完 regen→verify→pytest→
+# ci_sim ⇒ CHANGELOG 改了 rss 未跟（第 73 槽红）却持 all-green 令牌过 pre-push。
+# 收据 = 各步状态 + partial 成因：写入方 fail-fast（无收据拒写）、本模块校验方
+# fail-closed（无收据拒推）**同源判据** valid_receipt。
+RECEIPT_STEPS = ("regen", "guardrails", "jscheck", "verify", "pytest", "ci_sim")
+RECEIPT_SKIP_OK = ("guardrails", "jscheck")   # 仅「无可检项」步允许 SKIP（本批无 .py/.js 改动·不降低覆盖）
+# partial 的唯一合法成因：收官链 gate 节点在**提交前**跑（工作树必脏）⇒ ci_sim 自动跳过
+# （预演目标 HEAD 不含未提交批·W1215 语义）；推送面由 .githooks/pre-push 的
+# `ci_sim --push-gate --fast` 补位。用户主动 --skip-* 不是合法成因 ⇒ 不落令牌（pre_push_gate.main）。
+RECEIPT_CAUSE_CLEAN = ""
+RECEIPT_CAUSE_CI_SIM_DIRTY = "ci_sim_dirty_tree"
+
+
+def valid_receipt(run):
+    """收据有效性（纯函数·写入方与校验方共用）。
+
+    有效 ⇔ dict · partial_cause ∈ {"", "ci_sim_dirty_tree"} 且 partial 与成因严格一致
+    （无成因 ⇒ partial False 且 ci_sim PASS；ci_sim_dirty_tree ⇒ partial True 且 ci_sim SKIP）
+    · steps 键集 == RECEIPT_STEPS（缺步/多键皆无效）· regen/verify/pytest 必须 PASS
+    （guardrails/jscheck 允许 SKIP=无可检项）。用户 --skip-* 产不出合法收据。
+    """
+    if not isinstance(run, dict):
+        return False
+    cause = run.get("partial_cause")
+    if cause not in (RECEIPT_CAUSE_CLEAN, RECEIPT_CAUSE_CI_SIM_DIRTY):
+        return False
+    if run.get("partial") is not (cause != RECEIPT_CAUSE_CLEAN):
+        return False
+    steps = run.get("steps")
+    if not isinstance(steps, dict) or set(steps) != set(RECEIPT_STEPS):
+        return False
+    want_ci = "SKIP" if cause == RECEIPT_CAUSE_CI_SIM_DIRTY else "PASS"
+    if steps["ci_sim"] != want_ci:
+        return False
+    for name, status in steps.items():
+        if name == "ci_sim":
+            continue
+        if status == "PASS":
+            continue
+        if status == "SKIP" and name in RECEIPT_SKIP_OK:
+            continue
+        return False
+    return True
 
 
 def _norm_anchor(triples):
@@ -116,6 +166,10 @@ def decide_token(fp, new_count, head_tree, spec_hash_now):
     if not anchor:
         return RC_PASS, ("[pre-push] gate 树指纹比对通过（gate 后新增 %d 笔·legacy 指纹仅笔数规则）"
                          % new_count)
+    if not valid_receipt(fp.get("run")):
+        return RC_REJECT, ("[pre-push] 拒推：gate 令牌无有效全量收据（W1595 前手工/局部模式写入形态·"
+                           "W1594 fix 笔实证）⇒ 重跑 python scripts/pre_push_gate.py"
+                           "（令牌禁手写·write_fingerprint 无收据拒写）")
     if head_tree != anchor:
         return RC_REJECT, ("[pre-push] 拒推：待推树 ≠ gate 验过的暂存态（W1321 语义·§7 注入 5）"
                            "——gate 后内容被改写 ⇒ 重跑 python scripts/pre_push_gate.py")
@@ -155,7 +209,10 @@ def _self_test():
         got = decide(*args)[0]
         if got != want:
             fails.append("%s: want %d got %d" % (name, want, got))
-    fp2 = {"content_anchor": "T1", "spec_hash": "S1", "spec_rel": "spec.json"}
+    run_ok = {"partial": False, "partial_cause": "", "steps": {s: "PASS" for s in RECEIPT_STEPS}}
+    fp2 = {"content_anchor": "T1", "spec_hash": "S1", "spec_rel": "spec.json", "run": run_ok}
+    fp_noreceipt = {k: v for k, v in fp2.items() if k != "run"}
+    fp_partial = dict(fp2, run=dict(run_ok, partial=True))
     tok_cases = [
         ("令牌锚一致放行", (fp2, 1, "T1", "S1"), RC_PASS),
         ("令牌锚改写拒推(注入5)", (fp2, 1, "T2", "S1"), RC_REJECT),
@@ -163,6 +220,8 @@ def _self_test():
         ("令牌双笔拒推", (fp2, 2, "T1", "S1"), RC_REJECT),
         ("legacy令牌退化笔数", ({"head": "abc"}, 1, "T1", "S1"), RC_PASS),
         ("令牌缺指纹渐进", (None, 1, "T1", "S1"), RC_MISSING),
+        ("无收据令牌拒推(W1595)", (fp_noreceipt, 1, "T1", "S1"), RC_REJECT),
+        ("partial收据令牌拒推(W1595)", (fp_partial, 1, "T1", "S1"), RC_REJECT),
     ]
     for name, args, want in tok_cases:
         got = decide_token(*args)[0]
