@@ -1,6 +1,6 @@
 # 文字取证职责书（千里眼·顺风耳位 · W1035 建）
 
-> **上次校准：W1576**（W1536 审查回批同步：与对抗审查模板同戳，清偿「最近审查批 W1536 > 校准戳」警告；W1535 复核回写：过期口径、退役/归档不算待清理、单笔待反填；同族模板机器对拍：`check_audit_trigger.py` 扫描本戳 ≥20 批 WARN / ≥40 批 preflight FAIL；派发 prompt 用 `python scripts/check_audit_trigger.py --emit-role-prompt text-audit` 自动填充占位符，缺省取在途台账文档面）
+> **上次校准：W1599**（W1599 治理批复核回写：与对抗审查模板同戳——本批 verify --scope docs 92 段 0 FAIL·文本面（过期口径/退役归档豁免/单笔待反填形态）无新发现·对抗审查报告 P3 的 EOL w/crlf 存量属本机 checkout 产物不入库；同族模板机器对拍：`check_audit_trigger.py` 扫描本戳 ≥20 批 WARN / ≥40 批 preflight FAIL；派发 prompt 用 `python scripts/check_audit_trigger.py --emit-role-prompt text-audit` 自动填充占位符，缺省取在途台账文档面）
 > **何时用**：对文档做文字清理（去过期/重复/冗长/废话）之前，先派人**只诊断**。
 > **编制位出处**：《取经编制表》§2 丙组 · **千里眼 · 顺风耳 · 取证官**（"一个看、一个听，都是只取事实，不下结论"）。
 

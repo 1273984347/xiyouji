@@ -4,7 +4,7 @@
 > **维护契约**：① 本文件只列**未完成**项——每完成一项先跑该行的「判据」，再**从本文件删除**，结论写入 CHANGELOG（批次面）与 HANDOVER（状态面）；② 新增项必须带**判据**（可执行、可复算），无判据不进表；③ **续接可见性（W1411 立·W1521 收敛为单源）**：在途状态唯一落 [HANDOVER.md](HANDOVER.md)「当前在途」（本文件不再承载在途，原 §一 已退役）；后续任务随时登记 §二；任何时刻中断，接手方按 HANDOVER → 台账即可续做；④ 每会话并行会话各自登记后续项，收官只删自己那项。⑤ **「最后更新」头行模板（W1555 立·第 74 槽 C7 + 登记面闸机器判红）**：只留最新 1–3 批，每条只写「YYYY-MM-DD（W### 主题）」且 ≤40 字；禁止写判据/实测/单测等验证细节、禁止堆历史（结论写 CHANGELOG）；超出即红，判据唯一事实源 `scripts/utils/update_chain.py`。
 > **交接三层（W1426·文档规范 §3.1）**：本文件＝**后续队列**（状态与断点见 [HANDOVER.md](HANDOVER.md)）；跨批未清偿欠账只在 [docs/00-导读/遗留总账.md](docs/00-导读/遗留总账.md) 记 L-xx。被排期的欠账须在本文件写明「清偿 L-xx」，收官回填总账——**不得只写总账**（账本沉底＝中断后接不上）。
 > 录入规则细则见 [docs/00-导读/文档规范.md](docs/00-导读/文档规范.md)；批次流程见 [docs/10-方法论沉淀/批次交付流水线.md](docs/10-方法论沉淀/批次交付流水线.md)。
-> 最后更新：2027-01-02（W1598 T34依赖高危修复批）·2027-01-02（W1597 前批台账hash与pushed事件反填批）·2027-01-01（W1596 收官链seal节点与令牌锚最终树批）·（W1550 及更早批次详见 CHANGELOG.md）
+> 最后更新：2027-01-02（W1599 治理周期批：对抗审查派发与Backlog对账）·2027-01-02（W1598 T34依赖高危修复批）·2027-01-02（W1597 前批台账hash与pushed事件反填批）·（W1550 及更早批次详见 CHANGELOG.md）
 
 
 ## 一、挂起交付（下一批首笔提交带走）
@@ -17,6 +17,7 @@
 | # | 方向 | 事项 | 判据（怎么算做完） |
 |---|---|---|---|
 | T36 | xiyouji-agent-web 剩余 6 项依赖 high（W1598 作者裁决「登记风险」） | `check_dep_vulns.py --strict` exit 1·6 项 high 全在 xiyouji-agent-web：`@tdesign/web-components-chat@1.3.5`、`cherry-markdown@0.11.17`（内嵌 `jsdom@20.0.3`+`parse5@7.3.0`）、`domutils@3.2.2`、`htmlparser2@10.1.0`、`jsdom@29.1.1`、`parse5@8.1.1`——`fixAvailable=True` 但非 `--force` 不可消解；agent-web 为仅回环监听平行入口（引擎凭证缺配·非公开部署面）·Dependency Audit 工作流对剩余 high 走 GitHub issue 登记不判红 | 待 cherry-markdown / @tdesign/web-components-chat 上游修复版可升级时：改 package.json 跨 major + 实测 agent-web 构建与回归 + `python scripts/check_dep_vulns.py --strict` exit 0；在此之前保持登记风险基线（W1598 已安全修复 4 份 lockfile·high 10→6） |
+| T37 | 清偿 L-39：对抗审查 B 项源码深读欠账 | W1599 两轮审查派发（全区间版 110min 超时终止·收敛版 40min 中断）均未完成 B 项——closeout_dag/check_gate_fingerprint/batch_closeout/tx_reserve/batch_events 五核心件边界与并发深读欠账（总账 L-39·已以最小面补证 self-test+valid_receipt 现势） | 下次对抗审查触发（或主动提前）时 B 项优先补：逐文件出具 P 级清单；或对五核心件开专项审查批；收官时本行删除并回填总账 L-39 状态 |
 | T35 | 收官链 gate∥mutation 时序探针负载假红 | W1596 dogfood 二跑：DAG 默认 `--heavy-slots 2` 下 mutation（34 规格·重 CPU 210s）与 gate 并行，verify 第 43 门禁浏览器探针 `site/en/narrative-experiment.html :: PROBE dom-unstable (regress) ms=7322 stable=false samples=7`（采样预算 3000ms 被拖到 7.3s 仍采不到连续稳定签名）；单跑 `node scripts/check_chart_values.js --check` 228 页 0 FAIL·probe_error 0 页 ⇒ 负载假红非内容回归（同族 W1554 采样饥饿假红：已修的是「样本数不足」通道，本次是「样本够但签名持续变」通道）；本批以 `--heavy-slots 1` 串行化 heavy 节点收官 | 三选一待作者拍板：a 默认改 `--heavy-slots 1`（弃 Phase 4 的 gate∥mutation 并行收益换探针稳定）/ b 第 43 门禁对 `regress` 类 dom-unstable 加「串行复测定性」（单页复测一次·稳定即过·仍不稳才红·把 W1554「先单跑定性」机器化）/ c 探针采样时抑制页内动效（仅对 regress 类）。拍板后按项开批并补坑表 |
 | T33 | 事件层扩面裁决（原误登 T31·W1595 重号订正） | T28 批量收官于 source_direct 通道诚实规模 54 线（W1588·低于报告估算 150–200：差距=估算含解读推断通道与 cycle 线）——扩面三选一待作者拍板：a 接受 54 线为 v1 正本 / b 开 interpretation 通道 v1.1（解读文档现成因果判断·不进主线重放单独通道）/ c T29 cycle 线（紧箍咒 N 次等） | 作者裁决入账后按裁决执行（a=清零销号·b/c=按通道开批） |
 | T5 | S2 分享发布 | 12 篇 A2 随笔 + 15 篇 A4 专题 → 博客 / 公众号 / 知乎（**外发动作需用户拍板**） | 用户裁决后逐篇发布并回填链接 |

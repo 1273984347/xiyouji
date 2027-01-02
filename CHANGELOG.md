@@ -1,3 +1,13 @@
+### W1599（2027-01-02）：治理周期批：对抗审查派发与Backlog对账
+
+> **来源**：作者口令「治理批先单独开，对抗审查 22 批对账 40 批也一起；T35 先单跑定性，把回归类 dom-unstable 加串行复测定性」——对抗审查触发器 23 批 ≥ 20 + Backlog 触发器 40 批 ≥ 25 同批清偿；T35（b 方案）另开新批不混入
+> - **T1 对抗审查回批（W1577–W1598 区间）**：两轮派发——全区间版 110min 未出报告被派发会话终止（22 批上下文预算过大）；收敛版（W1596–W1598 重点码+时限指令）约 40min 完成 A/D 项。两份报告合并结论：**P0/P1 零实锤**；唯一 P2 疑点（链尾 seal 令牌 partial 背书未推提交）经派发会话取证裁定**销项·非缺陷**——`_results/W1598/gate.json verdict=pass`·`partial_cause=ci_sim_dirty_tree` 为 W1595 `valid_receipt` 判据唯一合法成因·guardrails/jscheck SKIP 属 RECEIPT_SKIP_OK「无可检项」·head 落后是 W1596 链尾 seal 设计（令牌锚=提交前最终暂存树）·现势实证 `valid_receipt=True`+`check_gate_fingerprint --self-test 17/17`+`closeout_dag --self-test 25 节点`+现势 rc=0；P3 两项（EOL w/crlf 存量为本机 checkout 产物不入库·pytest 2802 实跑 vs 2814 收集差 12=skip 口径）备注留痕；声明对拍全过（差集 11 件/anchor 1fd5ea3c75/hash 反填/事件日志追加式/台账反填态）；**B 项源码深读两轮均未完成 ⇒ 登记遗留总账 L-39**（下次触发优先补·教训回写模板：派发须收敛范围+时限指令+超时即出覆盖声明报告）
+> - **T2 Backlog 对账（W1021 触发器 40 批·按 W1558 五项先例）**：① 未决待办=TODOS §二 8 条全为待拍板/方向候选形态·无「已做完仍挂」滞后（T34 已由 W1598 裁决口径收官）；② 登记滞后 5 行（W1545/1546/1548/1549/1550·epoch 前历史行）`ledger_backfill --from-git` 反填清偿（77dd15360/2f9819393/487f0278d/560d80b29/45f9ee879）；③ 计数链 N1–N5 全一致；④ 形态锚 89 槽三方一致；⑤ §二 抽查无陈旧；对账注记落 HANDOVER §四·台账 W1599 状态列写 token「Backlog 对账已执行」（审查回批机制设计：在途行不计数·收官翻面后生效）
+> - **T3 模板校准（同族四戳统一 W1599）**：对抗审查模板补 C 项「链尾 seal 令牌 partial 分辨」检查项（两份独立报告均误报该合法形态 ⇒ 判据进清单）+「成本与节奏参考」补派发时限纪律三条；closeout/reconcile/text-audit 三同族模板校准戳同步刷新（各带复核批注）
+> - **验证（全绿）**：W1599 台账 token 双写（对抗审查已派发+Backlog 对账已执行）；`check_gate_fingerprint --self-test 17/17`·`closeout_dag --self-test 25 节点`·`verify --scope docs` 92 段 0 FAIL（两份审查报告实测）；全量 pytest 绿（结果见 scripts/output/_results/W1599/gate.json）
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：HANDOVER.md、docs/00-导读/遗留总账.md、docs/agent/adversarial-audit-prompt.md、docs/agent/closeout-agent-prompt.md、docs/agent/reconcile-agent-prompt.md、docs/agent/text-audit-agent-prompt.md、scripts/output/_batch_events.jsonl、scripts/output/_w1599_spec.json
+
 ### W1598（2027-01-02）：T34依赖高危修复批
 
 > **来源**：作者口令「T34、T35 也开新批，别混进反填批」开 W1598；T34 施工后裁决「按登记风险收官，6 项记入 TODOS」
@@ -1215,7 +1225,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1598），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1599），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

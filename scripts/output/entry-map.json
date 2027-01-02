@@ -3165,7 +3165,6 @@
    ],
    "weak_refs": [],
    "docs": [
-    "HANDOVER.md",
     "docs/00-导读/W批次编号对账表.md",
     "docs/10-方法论沉淀/批次交付流水线.md"
    ]

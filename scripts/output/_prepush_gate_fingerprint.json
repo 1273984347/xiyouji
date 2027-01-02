@@ -1,40 +1,40 @@
 {
- "head": "5b61ce50cc3b9d91dadd0b4b25a9bf865b1ee7af",
+ "head": "0832c1beea29a4fcdba65ad5b9a8fef8a435d707",
  "branch": "main",
- "utc": "2027-01-02T11:48:19Z",
+ "utc": "2027-01-02T12:20:42Z",
  "steps": "all-green",
  "schema": 3,
- "content_anchor": "1fd5ea3c7524fbd463a2925a5f8d133bd1bad9f9759b1d3f5ce5ab160e150272",
- "spec_rel": "scripts\\output\\_w1598_spec.json",
- "spec_hash": "ee28ed994ad1d7bfcdce2f6eb29a49e424b1b91c633c7c7b1a9d14980851510b",
+ "content_anchor": "198122fff838d44817f88a4abf8001c8a35c0aa33db7c539f9ef2401196cd9d9",
+ "spec_rel": "scripts\\output\\_w1599_spec.json",
+ "spec_hash": "53fce2db1d3c0cb81690b2ef041bcd212b16f4a36ab95b998a36764a4215c7d9",
  "run": {
   "partial": true,
   "partial_cause": "ci_sim_dirty_tree",
   "steps": {
    "regen": "PASS",
    "guardrails": "SKIP",
-   "jscheck": "SKIP",
+   "jscheck": "PASS",
    "verify": "PASS",
    "pytest": "PASS",
    "ci_sim": "SKIP"
   },
-  "summary": "regen PASS · guardrails SKIP · jscheck SKIP · verify PASS · pytest PASS · ci_sim SKIP",
+  "summary": "regen PASS · guardrails SKIP · jscheck PASS · verify PASS · pytest PASS · ci_sim SKIP",
   "post_gate": {
    "delta": [
     "HANDOVER.md",
     "docs/00-导读/W批次编号对账表.md",
     "scripts/output/_prepush_gate_fingerprint.json",
-    "scripts/output/_results/W1598/closestatus.json",
-    "scripts/output/_results/W1598/gate.index",
-    "scripts/output/_results/W1598/gate.json",
-    "scripts/output/_results/W1598/mutation.json",
-    "scripts/output/_results/W1598/sync.json",
-    "scripts/output/_results/W1598/sync2.json",
+    "scripts/output/_results/W1599/closestatus.json",
+    "scripts/output/_results/W1599/gate.index",
+    "scripts/output/_results/W1599/gate.json",
+    "scripts/output/_results/W1599/mutation.json",
+    "scripts/output/_results/W1599/sync.json",
+    "scripts/output/_results/W1599/sync2.json",
     "scripts/output/_vermilion_solid_cache.json",
-    "scripts/output/_w1598_spec.json"
+    "scripts/output/_w1599_spec.json"
    ],
    "docs_verify": "PASS",
-   "baseline": "scripts/output/_results/W1598/gate.index"
+   "baseline": "scripts/output/_results/W1599/gate.index"
   }
  }
 }

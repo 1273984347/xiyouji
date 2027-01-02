@@ -1,0 +1,87 @@
+{
+  "batch": "W1599",
+  "steps": {
+    "selfref": [
+      "CITATION.cff",
+      "scripts/output/_w1599_cascade_files.txt",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html",
+      "site/index.html"
+    ],
+    "cascade": [
+      "CITATION.cff",
+      "scripts/output/_w1599_cascade_files.txt",
+      "scripts/output/stats.json",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html",
+      "site/index.html"
+    ],
+    "archive": [],
+    "rebuild": [],
+    "precheck": [],
+    "add": [],
+    "pycompile": [],
+    "backfill": [],
+    "stats": [],
+    "versions": [],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "site/data/search-index-docs.js",
+      "site/rss.xml"
+    ],
+    "entrymap": [
+      "scripts/output/entry-map.json"
+    ],
+    "regsurface": [],
+    "csp": [
+      "scripts/output/_results/W1599/regsurface.json"
+    ],
+    "docnums": [],
+    "cspcheck": [
+      "scripts/output/_results/W1599/docnums.json"
+    ],
+    "sync": [],
+    "mutation": [],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json",
+      "scripts/output/_vermilion_solid_cache.json"
+    ],
+    "sync2": [],
+    "closestatus": [],
+    "finalize": [],
+    "seal": []
+  },
+  "step_seconds": {
+    "selfref": 1.9,
+    "cascade": 12.8,
+    "archive": 0.3,
+    "rebuild": 0.2,
+    "precheck": 1.8,
+    "add": 0.1,
+    "pycompile": 0.2,
+    "backfill": 0.4,
+    "stats": 8.7,
+    "versions": 0.1,
+    "refreshartifacts": 46.9,
+    "index": 5.7,
+    "entrymap": 3.0,
+    "regsurface": 0.3,
+    "csp": 1.2,
+    "docnums": 0.0,
+    "cspcheck": 1.3,
+    "sync": 0.6,
+    "mutation": 113.0,
+    "gate": 225.1,
+    "sync2": 0.6,
+    "closestatus": 29.2,
+    "finalize": 0.2,
+    "seal": 28.6
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "step": "selfref",
+ "batch": "W1599",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [
+  "CITATION.cff",
+  "scripts/output/_w1599_cascade_files.txt",
+  "site/data/cross-time-danmaku.html",
+  "site/data/tag-cloud.html",
+  "site/dukou-engine.html",
+  "site/index.html"
+ ],
+ "log_path": "",
+ "duration_ms": 1906,
+ "ts": "2027-01-02T12:12:39Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

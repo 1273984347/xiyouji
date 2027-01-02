@@ -1,6 +1,6 @@
 # 对账官职责书（谛听位 · W1035 建）
 
-> **上次校准：W1576**（W1536 审查回批同步：与对抗审查模板同戳，清偿「最近审查批 W1536 > 校准戳」警告；W1535 复核回写：在途单源、台账归档全卷、单笔待反填、遗留总账；同族模板机器对拍：`check_audit_trigger.py` 扫描本戳 ≥20 批 WARN / ≥40 批 preflight FAIL；派发 prompt 用 `python scripts/check_audit_trigger.py --emit-role-prompt reconcile --targets "…"` 自动填充占位符）
+> **上次校准：W1599**（W1599 治理批复核回写：与对抗审查模板同戳——本批 Backlog 对账按 W1558 先例五项执行（TODOS 8 条全为待拍板形态·登记滞后 5 行已反填清偿·N1–N5 一致·形态锚 89 槽·§二 无陈旧）·reconcile 面无新发现；同族模板机器对拍：`check_audit_trigger.py` 扫描本戳 ≥20 批 WARN / ≥40 批 preflight FAIL；派发 prompt 用 `python scripts/check_audit_trigger.py --emit-role-prompt reconcile --targets "…"` 自动填充占位符）
 > **何时用**：登记面与实况可能背离时——Backlog 对账、台账核对、文档声明核对、季度盘点。
 > **编制位出处**：《取经编制表》§2 丙组 · **谛听 · 只验证**（回目锚点 58）。编制表标注该位**当前位空**，本职责书即为该位的载体。
 

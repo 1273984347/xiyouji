@@ -1,6 +1,6 @@
 # 对抗式审查派发模板（W1000 沉淀 · 触发器 scripts/check_audit_trigger.py）
 
-> **上次校准：W1576**（W1536 对抗审查回批：补退役面断链/死字段残留检查；校准含义见文末「模板自身的维护」；W1514 起由 `check_audit_trigger.py`
+> **上次校准：W1599**（W1599 审查回批：① C 项补「链尾 seal 令牌 partial 分辨」检查项——两份独立报告均把 `ci_sim_dirty_tree` 合法形态误报为疑点，证明该判据须写进清单；② 新增派发时限纪律——22 批全区间对 subagent 上下文预算过大，两轮超时（110min 终止/40min 中断）实证须收敛范围+时限指令+超时即出覆盖声明报告；③ B 项源码深读欠账登记遗留总账 L-39。校准含义见文末「模板自身的维护」；W1514 起由 `check_audit_trigger.py`
 > 机器对拍：距校准 ≥20 批 WARN、≥40 批 preflight FAIL；审查批晚于校准戳亦 WARN）
 >
 > **何时用**：触发器 ≥20 批点名时，或重大机制落地后主动派发。派发者 = 任意会话，
@@ -47,6 +47,13 @@ C. 门禁实跑：verify_delivery --scope docs 与 --scope full、check_doc_size
    OK/WARN/FAIL 行序列一致；依赖安全按 `.github/workflows/dependency-audit.yml` 口径核对
    `check_dep_vulns.py --strict --json --skip-python`（high/critical 判红，low/moderate 报告；
    ignore-with-expiry 须有理由与到期条件；npm 修复禁 `--force` 跨 major 除非用户批准，W1527/W1534）。
+   **W1599 校准新增·链尾 seal 令牌 partial 分辨**：看到 `scripts/output/_prepush_gate_fingerprint.json`
+   为 `partial=true·partial_cause=ci_sim_dirty_tree` 且 head 落后于当前 HEAD 时，先按 W1595/W1596
+   判据分辨——`ci_sim_dirty_tree` 是唯一合法 partial 成因（收官链 gate 在提交前跑·工作树必脏 ⇒
+   ci_sim 自跳过，推送面由 `.githooks/pre-push` 的 `ci_sim --push-gate --fast` 补位）；guardrails/
+   jscheck SKIP 属 `RECEIPT_SKIP_OK`「无可检项」；head 落后是链尾 seal 设计（令牌锚=提交前最终暂存树·
+   排除自记录面）。只有「用户主动 `--skip-*` 不落令牌」「partial 与成因不一致」「成因非白名单」才是
+   真缺陷。实证：W1599 两份独立报告均把该合法形态误报为 P2 疑点 ⇒ 分辨判据必须进清单，勿再误报。
 D. 代码审查（读源码找缺陷·重点边界与并发）：{{CHANGED_SCOPE}}
    **W1513 校准新增**：① 生成物比较判据不得用字节相等替代语义对拍（gzip/zlib 跨平台字节差异曾让
    W1512 Linux CI 红——只比解码内容+结构，不比压缩字节）；② ignores/白名单不得吞掉子项目源码——
@@ -116,4 +123,9 @@ G. 多 Agent 并发现场：最近提交交错 / 在途改动 / index.lock；
 ## 成本与节奏参考
 
 - W998 首跑：subagent 约 40 分钟 / 3.9M tokens / 59 次工具调用，覆盖 A-G 全项；
+- **W1599 实证·派发时限纪律**：22 批全区间（W1577–W1598·含流水线重构大量新码）对 subagent
+  上下文预算过大——全区间版 110 分钟未出报告被派发会话终止；收敛版（3 批重点码+时限指令）
+  约 40 分钟完成 A/D 项但 B/C 仍超时中断。**纪律**：① 派发 prompt 必须带时限指令与「超时即出
+  覆盖声明报告」要求；② 区间 >10 批时按模块分组派发或明确「B 项只审声明改动最重的 N 个文件」；
+  ③ 未覆盖项必须登记遗留总账（L-39 先例），禁以「跑过」当「审过」；
 - 20 批阈值下约每周触发一次（按当前并行节奏）；重大机制落地后可主动提前派发。
