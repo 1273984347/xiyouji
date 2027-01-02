@@ -1,0 +1,18 @@
+{
+ "step": "regsurface",
+ "batch": "W1598",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [],
+ "log_path": "",
+ "duration_ms": 172,
+ "ts": "2027-01-02T11:44:25Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

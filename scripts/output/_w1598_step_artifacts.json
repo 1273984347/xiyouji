@@ -1,0 +1,89 @@
+{
+  "batch": "W1598",
+  "steps": {
+    "selfref": [
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "scripts/output/_w1598_cascade_files.txt",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html",
+      "site/index.html"
+    ],
+    "cascade": [
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "scripts/output/_results/W1598/selfref.json",
+      "scripts/output/_w1598_cascade_files.txt",
+      "scripts/output/stats.json",
+      "site/data/cross-time-danmaku.html",
+      "site/data/tag-cloud.html",
+      "site/dukou-engine.html",
+      "site/index.html"
+    ],
+    "archive": [],
+    "rebuild": [],
+    "precheck": [],
+    "add": [],
+    "pycompile": [],
+    "backfill": [],
+    "stats": [],
+    "versions": [],
+    "refreshartifacts": [
+      "scripts/output/_w1266_allrender.json",
+      "scripts/output/chart-legend-render-audit.json",
+      "scripts/output/chart-legend-render-audit.md",
+      "scripts/output/svg_text_contrast_graphic_report.json",
+      "scripts/output/svg_text_contrast_report.json"
+    ],
+    "index": [
+      "site/rss.xml",
+      "site/sitemap.xml"
+    ],
+    "entrymap": [],
+    "regsurface": [],
+    "csp": [
+      "scripts/output/_results/W1598/regsurface.json"
+    ],
+    "docnums": [],
+    "cspcheck": [
+      "scripts/output/_results/W1598/docnums.json"
+    ],
+    "sync": [],
+    "mutation": [],
+    "gate": [
+      "scripts/output/_prepush_gate_fingerprint.json",
+      "scripts/output/_vermilion_solid_cache.json"
+    ],
+    "sync2": [],
+    "closestatus": [],
+    "finalize": [],
+    "seal": []
+  },
+  "step_seconds": {
+    "selfref": 1.5,
+    "cascade": 22.1,
+    "archive": 0.2,
+    "rebuild": 0.1,
+    "precheck": 1.0,
+    "add": 0.1,
+    "pycompile": 0.2,
+    "backfill": 0.2,
+    "stats": 5.1,
+    "versions": 0.1,
+    "refreshartifacts": 41.5,
+    "index": 3.9,
+    "entrymap": 1.7,
+    "regsurface": 0.2,
+    "csp": 0.8,
+    "docnums": 0.0,
+    "cspcheck": 0.8,
+    "sync": 0.4,
+    "mutation": 65.6,
+    "gate": 132.8,
+    "sync2": 0.3,
+    "closestatus": 15.9,
+    "finalize": 0.1,
+    "seal": 16.2
+  }
+}

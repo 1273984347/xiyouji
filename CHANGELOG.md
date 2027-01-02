@@ -1,3 +1,13 @@
+### W1598（2027-01-02）：T34依赖高危修复批
+
+> **来源**：作者口令「T34、T35 也开新批，别混进反填批」开 W1598；T34 施工后裁决「按登记风险收官，6 项记入 TODOS」
+> - **T1 安全修复（不 --force·只改 lockfile）**：`python scripts/check_dep_vulns.py --fix` 对 4 个 npm 面跑 `npm audit fix --package-lock-only`（scripts / scripts/lighthouse / xiyouji-agent-web / xiyouji-desktop），基线 36 条（critical 0 / high 10 / moderate 21 / low 5）→ 修后 21 条（high 6 / moderate 15 / low 0）——清掉 scripts/lighthouse `ws` 8.0.0–8.23.3、xiyouji-agent-web `tar`、xiyouji-desktop `js-yaml`/`tar`；`--strict` 仍 exit 1（剩余 6 high）
+> - **T2 剩余 6 项取证与裁决登记**：6 项 high 全在 xiyouji-agent-web（`@tdesign/web-components-chat@1.3.5`、`cherry-markdown@0.11.17`、`domutils@3.2.2`、`htmlparser2@10.1.0`、`jsdom@29.1.1`、`parse5@8.1.1`）——lockfile 实证 `cherry-markdown@0.11.17` 内嵌 `jsdom@20.0.3`+`parse5@7.3.0` 加顶层旧传递依赖，`fixAvailable=True` 但非 `--force` 不可消解；agent-web 为仅回环监听平行入口（引擎凭证缺配·非公开部署面）·Dependency Audit 工作流对剩余 high 走 GitHub issue 登记不判红（`set +e` + issue 同标题去重）⇒ 作者裁决「登记风险」，TODOS 删 T34（验收口径修订为安全修复已尽）立 T36（判据=上游修复版可升级时跨 major + 实测构建 + `--strict` exit 0）
+> - **T3 W1597 收官随批入库**：W1597 推送（01:42:11·HTTPS·pre-push 9/9 PASS·`93c54a3c4..5b61ce50c`）后按 §5.4 落盘审批件 `scripts/output/_push_approval_20270102_w1597.txt`（sha256=28c4b446d90266e6e8ad95bd075133028ebd038ccc4a2d23b0a6825faea88ec8）+ 追加 W1597 `pushed` 事件（origin_head=5b61ce50c）+ `ledger_backfill --w 1597 --from-git` 反填台账 hash=`c1db8946d`（指纹 36f0bae8ce1b→c7de3e81a99e）；tx_reserve 开 W1598（认领行 d3a3cbfe2247）
+> - **验证（全绿）**：`check_dep_vulns.py --strict` 修前 rc=1（10 high）/修后 rc=1（6 high·登记风险基线）；spec 四检全过 + preflight PASS；全量 pytest 绿（结果见 scripts/output/_results/W1598/gate.json）
+> - **状态**：已落地（级联+提交后以 gh run list 为准）。
+> - **文件**：TODOS.md、HANDOVER.md、scripts/package-lock.json、scripts/lighthouse/package-lock.json、xiyouji-agent-web/package-lock.json、xiyouji-desktop/package-lock.json、scripts/output/_batch_events.jsonl、scripts/output/_push_approval_20270102_w1597.txt、scripts/output/_w1598_spec.json
+
 ### W1597（2027-01-02）：W1596 台账hash与pushed事件反填批
 
 > **来源**：作者 2027-01-02 口令「开 W1597，反填 W1596 的台账 hash 和 pushed 事件」，并明确「T34、T35 也开新批，别混进反填批」
@@ -1205,7 +1215,7 @@
 
 ## [Unreleased]
 
-> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1597），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
+> **W### 编号规则**：每个版本段标注唯一 W### ID（W001-W1598），v0.8 内部细分 W008.1-W008.7（B0-B7）。每个 W 附四件套字段（来源/文件/验证/状态）。反向索引见 scripts/output/file-index.md（file-index 已于 W1521 退役·反向检索用 git log）（给定文件查改几次）。
 >
 > **v/W 双键口径（W706）**：时间点查询以 W 号为准（单调键）；v 号在 W659-W667 合并段/并行批次区间不单调（v2.3.262〔W661〕列于 v2.3.261〔W666〕后）；v 号形态演化（阶段标签化·方案 D）经盘点 docs/superpowers/plans/2026-10-11-version-space-inventory.md 后另批实施。
 >

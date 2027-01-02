@@ -1,0 +1,18 @@
+{
+ "step": "add",
+ "batch": "W1598",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [],
+ "log_path": "",
+ "duration_ms": 62,
+ "ts": "2027-01-02T11:43:31Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

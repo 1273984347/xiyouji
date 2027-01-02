@@ -1,0 +1,28 @@
+{
+ "step": "cascade",
+ "batch": "W1598",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [
+  "CHANGELOG.md",
+  "CITATION.cff",
+  "scripts/output/_results/W1598/selfref.json",
+  "scripts/output/_w1598_cascade_files.txt",
+  "scripts/output/stats.json",
+  "site/data/cross-time-danmaku.html",
+  "site/data/tag-cloud.html",
+  "site/dukou-engine.html",
+  "site/index.html"
+ ],
+ "log_path": "",
+ "duration_ms": 22078,
+ "ts": "2027-01-02T11:43:29Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

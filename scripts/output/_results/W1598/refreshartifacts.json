@@ -1,0 +1,24 @@
+{
+ "step": "refreshartifacts",
+ "batch": "W1598",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [
+  "scripts/output/_w1266_allrender.json",
+  "scripts/output/chart-legend-render-audit.json",
+  "scripts/output/chart-legend-render-audit.md",
+  "scripts/output/svg_text_contrast_graphic_report.json",
+  "scripts/output/svg_text_contrast_report.json"
+ ],
+ "log_path": "",
+ "duration_ms": 41485,
+ "ts": "2027-01-02T11:44:19Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}

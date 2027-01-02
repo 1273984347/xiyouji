@@ -1,0 +1,21 @@
+{
+ "step": "gate",
+ "batch": "W1598",
+ "verdict": "pass",
+ "exit_code": 0,
+ "mutations": [],
+ "writes": [
+  "scripts/output/_prepush_gate_fingerprint.json",
+  "scripts/output/_vermilion_solid_cache.json"
+ ],
+ "log_path": "",
+ "duration_ms": 132765,
+ "ts": "2027-01-02T11:47:46Z",
+ "env": {
+  "dag": true,
+  "tracks": [
+   "old"
+  ],
+  "err": ""
+ }
+}
